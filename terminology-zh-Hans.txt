@@ -1,0 +1,18 @@
+#
+# 簡体字中国語（zh-Hans）の用語を統一するための定義ファイルです。
+#
+# 行形式： 統一用語 : バリエーション１, バリエーション２，…
+# 空白は検査時に除去されるため、複数語の禁止表現は空白なしのパターンになる点に注意（親が本文へ直接 grep して0件を確認する）。
+#
+# 標準用語（種。翻訳中に積み上げて確定していく）
+# route = 路由 / routing = 路由 / request = 请求 / response = 响应
+# controller = 控制器 / session = 会话 / validation = 验证
+# database = 数据库 / table = 表 / column = 列 / migration = 迁移
+# queue = 队列 / authentication = 认证 / authorization = 授权
+# directory = 目录 / file = 文件 / user = 用户 / password = ***
+# email = 电子邮件 / screen = 屏幕 / middleware = 中间件 / job = 任务
+# view = 视图 / guard = 守卫 / provider = 服务提供者 / facade = 门面
+#
+# 禁止表現の種（混同しやすい訳語）
+# 「要求」は request の訳語に使わない（「请求」に統一）。「回应」ではなく「响应」。
+#
