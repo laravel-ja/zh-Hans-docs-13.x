@@ -1,34 +1,34 @@
-# HTTP Client
+# HTTP 客户端
 
-- [Introduction](#introduction)
-- [Making Requests](#making-requests)
-    - [Request Data](#request-data)
-    - [Headers](#headers)
-    - [Authentication](#authentication)
-    - [Timeout](#timeout)
-    - [Retries](#retries)
-    - [Error Handling](#error-handling)
-    - [Guzzle Middleware](#guzzle-middleware)
-    - [Guzzle Options](#guzzle-options)
-- [Concurrent Requests](#concurrent-requests)
-    - [Request Pooling](#request-pooling)
-    - [Request Batching](#request-batching)
-- [Macros](#macros)
-- [Testing](#testing)
-    - [Faking Responses](#faking-responses)
-    - [Inspecting Requests](#inspecting-requests)
-    - [Preventing Stray Requests](#preventing-stray-requests)
-- [Events](#events)
+- [简介](#introduction)
+- [发起请求](#making-requests)
+    - [请求数据](#request-data)
+    - [标头](#headers)
+    - [认证](#authentication)
+    - [超时](#timeout)
+    - [重试](#retries)
+    - [错误处理](#error-handling)
+    - [Guzzle 中间件](#guzzle-middleware)
+    - [Guzzle 选项](#guzzle-options)
+- [并发请求](#concurrent-requests)
+    - [请求池化](#request-pooling)
+    - [请求批处理](#request-batching)
+- [宏](#macros)
+- [测试](#testing)
+    - [伪造响应](#faking-responses)
+    - [检查请求](#inspecting-requests)
+    - [防止游离请求](#preventing-stray-requests)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Laravel provides an expressive, minimal API around the [Guzzle HTTP client](http://docs.guzzlephp.org/en/stable/), allowing you to quickly make outgoing HTTP requests to communicate with other web applications. Laravel's wrapper around Guzzle is focused on its most common use cases and a wonderful developer experience.
+Laravel 围绕 [Guzzle HTTP 客户端](http://docs.guzzlephp.org/en/stable/) 提供了一个富有表现力且极简的 API，让您能够快速发起出站 HTTP 请求与其他 Web 应用进行通信。Laravel 对 Guzzle 的封装专注于最常见的用例，并提供出色的开发者体验。
 
 <a name="making-requests"></a>
-## Making Requests
+## 发起请求
 
-To make requests, you may use the `head`, `get`, `post`, `put`, `patch`, and `delete` methods provided by the `Http` facade. First, let's examine how to make a basic `GET` request to another URL:
+要发起请求，您可以使用 `Http` 门面提供的 `head`、`get`、`post`、`put`、`patch` 和 `delete` 方法。首先，我们来看一下如何向另一个 URL 发起基本的 `GET` 请求：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -36,7 +36,7 @@ use Illuminate\Support\Facades\Http;
 $response = Http::get('http://example.com');
 ```
 
-The `get` method returns an instance of `Illuminate\Http\Client\Response`, which provides a variety of methods that may be used to inspect the response:
+`get` 方法返回一个 `Illuminate\Http\Client\Response` 实例，该实例提供了多种可用于检查响应的方法：
 
 ```php
 $response->body() : string;
@@ -53,13 +53,13 @@ $response->header($header) : string;
 $response->headers() : array;
 ```
 
-The `Illuminate\Http\Client\Response` object also implements the PHP `ArrayAccess` interface, allowing you to access JSON response data directly on the response:
+`Illuminate\Http\Client\Response` 对象还实现了 PHP 的 `ArrayAccess` 接口，允许您直接在响应上访问 JSON 响应数据：
 
 ```php
 return Http::get('http://example.com/users/1')['name'];
 ```
 
-In addition to the response methods listed above, the following methods may be used to determine if the response has a specific status code:
+除了上面列出的响应方法之外，还可以使用以下方法判断响应是否具有特定的状态码：
 
 ```php
 $response->ok() : bool;                  // 200 OK
@@ -81,9 +81,9 @@ $response->serverError() : bool;         // >= 500 Server Error
 ```
 
 <a name="uri-templates"></a>
-#### URI Templates
+#### URI 模板
 
-The HTTP client also allows you to construct request URLs using the [URI template specification](https://www.rfc-editor.org/rfc/rfc6570). To define the URL parameters that can be expanded by your URI template, you may use the `withUrlParameters` method:
+HTTP 客户端还允许您使用 [URI 模板规范](https://www.rfc-editor.org/rfc/rfc6570) 构造请求 URL。要定义可由 URI 模板展开的 URL 参数，您可以使用 `withUrlParameters` 方法：
 
 ```php
 Http::withUrlParameters([
@@ -95,18 +95,18 @@ Http::withUrlParameters([
 ```
 
 <a name="dumping-requests"></a>
-#### Dumping Requests
+#### 打印请求
 
-If you would like to dump the outgoing request instance before it is sent and terminate the script's execution, you may add the `dd` method to the beginning of your request definition:
+如果您希望在发送之前打印出站请求实例并终止脚本的执行，可以在请求定义的开头添加 `dd` 方法：
 
 ```php
 return Http::dd()->get('http://example.com');
 ```
 
 <a name="request-data"></a>
-### Request Data
+### 请求数据
 
-Of course, it is common when making `POST`, `PUT`, and `PATCH` requests to send additional data with your request, so these methods accept an array of data as their second argument. By default, data will be sent using the `application/json` content type:
+当然，在发起 `POST`、`PUT` 和 `PATCH` 请求时附带额外数据是很常见的，因此这些方法接受一个数据数组作为第二个参数。默认情况下，数据将使用 `application/json` 内容类型发送：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -118,9 +118,9 @@ $response = Http::post('http://example.com/users', [
 ```
 
 <a name="get-request-query-parameters"></a>
-#### GET Request Query Parameters
+#### GET 请求查询参数
 
-When making `GET` requests, you may either append a query string to the URL directly or pass an array of key / value pairs as the second argument to the `get` method:
+发起 `GET` 请求时，您既可以直接将查询字符串追加到 URL，也可以将键 / 值对数组作为第二个参数传递给 `get` 方法：
 
 ```php
 $response = Http::get('http://example.com/users', [
@@ -129,7 +129,7 @@ $response = Http::get('http://example.com/users', [
 ]);
 ```
 
-Alternatively, the `withQueryParameters` method may be used:
+或者，也可以使用 `withQueryParameters` 方法：
 
 ```php
 Http::retry(3, 100)->withQueryParameters([
@@ -139,9 +139,9 @@ Http::retry(3, 100)->withQueryParameters([
 ```
 
 <a name="sending-form-url-encoded-requests"></a>
-#### Sending Form URL Encoded Requests
+#### 发送表单 URL 编码请求
 
-If you would like to send data using the `application/x-www-form-urlencoded` content type, you should call the `asForm` method before making your request:
+如果您希望使用 `application/x-www-form-urlencoded` 内容类型发送数据，应在发起请求之前调用 `asForm` 方法：
 
 ```php
 $response = Http::asForm()->post('http://example.com/users', [
@@ -151,9 +151,9 @@ $response = Http::asForm()->post('http://example.com/users', [
 ```
 
 <a name="sending-a-raw-request-body"></a>
-#### Sending a Raw Request Body
+#### 发送原始请求体
 
-You may use the `withBody` method if you would like to provide a raw request body when making a request. The content type may be provided via the method's second argument:
+如果您希望在发起请求时提供原始请求体，可以使用 `withBody` 方法。内容类型可以通过该方法的第二个参数提供：
 
 ```php
 $response = Http::withBody(
@@ -162,9 +162,9 @@ $response = Http::withBody(
 ```
 
 <a name="multi-part-requests"></a>
-#### Multi-Part Requests
+#### 多部分请求
 
-If you would like to send files as multi-part requests, you should call the `attach` method before making your request. This method accepts the name of the file and its contents. If needed, you may provide a third argument which will be considered the file's filename, while a fourth argument may be used to provide headers associated with the file:
+如果您希望以多部分请求发送文件，应在发起请求之前调用 `attach` 方法。该方法接受文件的名称及其内容。如有需要，您可以提供第三个参数作为文件的文件名，第四个参数则可用于提供与该文件关联的标头：
 
 ```php
 $response = Http::attach(
@@ -172,7 +172,7 @@ $response = Http::attach(
 )->post('http://example.com/attachments');
 ```
 
-Instead of passing the raw contents of a file, you may pass a stream resource:
+除了传递文件的原始内容，您也可以传递流资源：
 
 ```php
 $photo = fopen('photo.jpg', 'r');
@@ -183,9 +183,9 @@ $response = Http::attach(
 ```
 
 <a name="headers"></a>
-### Headers
+### 标头
 
-Headers may be added to requests using the `withHeaders` method. This `withHeaders` method accepts an array of key / value pairs:
+可以使用 `withHeaders` 方法向请求添加标头。`withHeaders` 方法接受一个键 / 值对数组：
 
 ```php
 $response = Http::withHeaders([
@@ -196,19 +196,19 @@ $response = Http::withHeaders([
 ]);
 ```
 
-You may use the `accept` method to specify the content type that your application is expecting in response to your request:
+您可以使用 `accept` 方法指定应用程序期望在响应中接收的内容类型：
 
 ```php
 $response = Http::accept('application/json')->get('http://example.com/users');
 ```
 
-For convenience, you may use the `acceptJson` method to quickly specify that your application expects the `application/json` content type in response to your request:
+为方便起见，您可以使用 `acceptJson` 方法快速指定应用程序期望在响应中接收 `application/json` 内容类型：
 
 ```php
 $response = Http::acceptJson()->get('http://example.com/users');
 ```
 
-The `withHeaders` method merges new headers into the request's existing headers. If needed, you may replace all of the headers entirely using the `replaceHeaders` method:
+`withHeaders` 方法会将新标头合并到请求现有的标头中。如有需要，您可以使用 `replaceHeaders` 方法完全替换所有标头：
 
 ```php
 $response = Http::withHeaders([
@@ -221,9 +221,9 @@ $response = Http::withHeaders([
 ```
 
 <a name="authentication"></a>
-### Authentication
+### 认证
 
-You may specify basic and digest authentication credentials using the `withBasicAuth` and `withDigestAuth` methods, respectively:
+您可以分别使用 `withBasicAuth` 和 `withDigestAuth` 方法指定基本认证和摘要认证凭据：
 
 ```php
 // Basic authentication...
@@ -234,41 +234,41 @@ $response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* ... */
 ```
 
 <a name="bearer-tokens"></a>
-#### Bearer Tokens
+#### Bearer 令牌
 
-If you would like to quickly add a bearer token to the request's `Authorization` header, you may use the `withToken` method:
+如果您希望快速向请求的 `Authorization` 标头添加 Bearer 令牌，可以使用 `withToken` 方法：
 
 ```php
 $response = Http::withToken('token')->post(/* ... */);
 ```
 
 <a name="timeout"></a>
-### Timeout
+### 超时
 
-The `timeout` method may be used to specify the maximum number of seconds to wait for a response. By default, the HTTP client will timeout after 30 seconds:
+`timeout` 方法可用于指定等待响应的最大秒数。默认情况下，HTTP 客户端在 30 秒后超时：
 
 ```php
 $response = Http::timeout(3)->get(/* ... */);
 ```
 
-If the given timeout is exceeded, an instance of `Illuminate\Http\Client\ConnectionException` will be thrown.
+如果超过指定的超时时间，将抛出 `Illuminate\Http\Client\ConnectionException` 实例。
 
-You may specify the maximum number of seconds to wait while trying to connect to a server using the `connectTimeout` method. The default is 10 seconds:
+您可以使用 `connectTimeout` 方法指定尝试连接到服务器时等待的最大秒数。默认值为 10 秒：
 
 ```php
 $response = Http::connectTimeout(3)->get(/* ... */);
 ```
 
 <a name="retries"></a>
-### Retries
+### 重试
 
-If you would like the HTTP client to automatically retry the request if a client or server error occurs, you may use the `retry` method. The `retry` method accepts the maximum number of times the request should be attempted and the number of milliseconds that Laravel should wait in between attempts:
+如果您希望 HTTP 客户端在发生客户端或服务器错误时自动重试请求，可以使用 `retry` 方法。`retry` 方法接受请求应尝试的最大次数以及 Laravel 在两次尝试之间应等待的毫秒数：
 
 ```php
 $response = Http::retry(3, 100)->post(/* ... */);
 ```
 
-If you would like to manually calculate the number of milliseconds to sleep between attempts, you may pass a closure as the second argument to the `retry` method:
+如果您希望手动计算两次尝试之间休眠的毫秒数，可以将闭包作为第二个参数传递给 `retry` 方法：
 
 ```php
 use Exception;
@@ -278,13 +278,13 @@ $response = Http::retry(3, function (int $attempt, Exception $exception) {
 })->post(/* ... */);
 ```
 
-For convenience, you may also provide an array as the first argument to the `retry` method. This array will be used to determine how many milliseconds to sleep between subsequent attempts:
+为方便起见，您也可以将一个数组作为第一个参数传递给 `retry` 方法。该数组将用于确定后续尝试之间休眠的毫秒数：
 
 ```php
 $response = Http::retry([100, 200])->post(/* ... */);
 ```
 
-If needed, you may pass a third argument to the `retry` method. The third argument should be a callable that determines if the retries should actually be attempted. For example, you may wish to only retry the request if the initial request encounters a `ConnectionException`:
+如有需要，您可以将第三个参数传递给 `retry` 方法。第三个参数应是一个可调用对象，用于确定是否实际尝试重试。例如，您可能希望仅当初始请求遇到 `ConnectionException` 时才重试该请求：
 
 ```php
 use Illuminate\Http\Client\ConnectionException;
@@ -296,7 +296,7 @@ $response = Http::retry(3, 100, function (Throwable $exception, PendingRequest $
 })->post(/* ... */);
 ```
 
-If a request attempt fails, you may wish to make a change to the request before a new attempt is made. You can achieve this by modifying the request argument provided to the callable you provided to the `retry` method. For example, you might want to retry the request with a new authorization token if the first attempt returned an authentication error:
+如果一次请求尝试失败，您可能希望在新一次尝试之前更改请求。您可以通过修改传递给 `retry` 方法的可调用对象所接收的请求参数来实现这一点。例如，如果第一次尝试返回了认证错误，您可能希望使用新的授权令牌重试请求：
 
 ```php
 use Illuminate\Http\Client\PendingRequest;
@@ -314,19 +314,19 @@ $response = Http::withToken($this->getToken())->retry(2, 0, function (Throwable 
 })->post(/* ... */);
 ```
 
-If all of the requests fail, an instance of `Illuminate\Http\Client\RequestException` will be thrown. If you would like to disable this behavior, you may provide a `throw` argument with a value of `false`. When disabled, the last response received by the client will be returned after all retries have been attempted:
+如果所有请求都失败，将抛出 `Illuminate\Http\Client\RequestException` 实例。如果您希望禁用此行为，可以提供值为 `false` 的 `throw` 参数。禁用后，在尝试完所有重试之后，将返回客户端收到的最后一个响应：
 
 ```php
 $response = Http::retry(3, 100, throw: false)->post(/* ... */);
 ```
 
 > [!WARNING]
-> If all of the requests fail because of a connection issue, a `Illuminate\Http\Client\ConnectionException` will still be thrown even when the `throw` argument is set to `false`.
+> 如果所有请求因连接问题而失败，即使 `throw` 参数设置为 `false`，仍将抛出 `Illuminate\Http\Client\ConnectionException`。
 
 <a name="error-handling"></a>
-### Error Handling
+### 错误处理
 
-Unlike Guzzle's default behavior, Laravel's HTTP client wrapper does not throw exceptions on client or server errors (`400` and `500` level responses from servers). You may determine if one of these errors was returned using the `successful`, `clientError`, or `serverError` methods:
+与 Guzzle 的默认行为不同，Laravel 的 HTTP 客户端封装不会在客户端或服务器错误（来自服务器的 `400` 和 `500` 级别响应）时抛出异常。您可以使用 `successful`、`clientError` 或 `serverError` 方法判断是否返回了这类错误：
 
 ```php
 // Determine if the status code is >= 200 and < 300...
@@ -346,9 +346,9 @@ $response->onError(callable $callback);
 ```
 
 <a name="throwing-exceptions"></a>
-#### Throwing Exceptions
+#### 抛出异常
 
-If you have a response instance and would like to throw an instance of `Illuminate\Http\Client\RequestException` if the response status code indicates a client or server error, you may use the `throw` or `throwIf` methods:
+如果您拥有一个响应实例，并希望在响应状态码表示客户端或服务器错误时抛出 `Illuminate\Http\Client\RequestException` 实例，可以使用 `throw` 或 `throwIf` 方法：
 
 ```php
 use Illuminate\Http\Client\Response;
@@ -385,15 +385,15 @@ $response->throwIfClientError();
 return $response['user']['id'];
 ```
 
-The `Illuminate\Http\Client\RequestException` instance has a public `$response` property which will allow you to inspect the returned response.
+`Illuminate\Http\Client\RequestException` 实例有一个公共的 `$response` 属性，允许您检查返回的响应。
 
-The `throw` method returns the response instance if no error occurred, allowing you to chain other operations onto the `throw` method:
+如果未发生错误，`throw` 方法会返回响应实例，允许您在 `throw` 方法之后链式调用其他操作：
 
 ```php
 return Http::post(/* ... */)->throw()->json();
 ```
 
-If you would like to perform some additional logic before the exception is thrown, you may pass a closure to the `throw` method. The exception will be thrown automatically after the closure is invoked, so you do not need to re-throw the exception from within the closure:
+如果您希望在抛出异常之前执行一些额外逻辑，可以将闭包传递给 `throw` 方法。闭包调用后会自动抛出异常，因此无需在闭包内部重新抛出该异常：
 
 ```php
 use Illuminate\Http\Client\Response;
@@ -404,7 +404,7 @@ return Http::post(/* ... */)->throw(function (Response $response, RequestExcepti
 })->json();
 ```
 
-By default, `RequestException` messages are truncated to 120 characters when logged or reported. To customize or disable this behavior, you may utilize the `truncateAt` and `dontTruncate` methods when configuring your application's registered behavior in your `bootstrap/app.php` file:
+默认情况下，`RequestException` 消息在记录或报告时会被截断为 120 个字符。要自定义或禁用此行为，您可以在 `bootstrap/app.php` 文件中配置应用程序的注册行为时使用 `truncateAt` 和 `dontTruncate` 方法：
 
 ```php
 use Illuminate\Http\Client\RequestException;
@@ -418,16 +418,16 @@ use Illuminate\Http\Client\RequestException;
 })
 ```
 
-Alternatively, you may customize the exception truncation behavior per request using the `truncateExceptionsAt` method:
+或者，您可以使用 `truncateExceptionsAt` 方法按请求自定义异常截断行为：
 
 ```php
 return Http::truncateExceptionsAt(240)->post(/* ... */);
 ```
 
 <a name="guzzle-middleware"></a>
-### Guzzle Middleware
+### Guzzle 中间件
 
-Since Laravel's HTTP client is powered by Guzzle, you may take advantage of [Guzzle Middleware](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) to manipulate the outgoing request or inspect the incoming response. To manipulate the outgoing request, register a Guzzle middleware via the `withRequestMiddleware` method:
+由于 Laravel 的 HTTP 客户端由 Guzzle 提供支持，您可以利用 [Guzzle 中间件](https://docs.guzzlephp.org/en/stable/handlers-and-middleware.html) 来操控出站请求或检查传入的响应。要操控出站请求，请通过 `withRequestMiddleware` 方法注册 Guzzle 中间件：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -440,7 +440,7 @@ $response = Http::withRequestMiddleware(
 )->get('http://example.com');
 ```
 
-Likewise, you can inspect the incoming HTTP response by registering a middleware via the `withResponseMiddleware` method:
+同样，您可以通过 `withResponseMiddleware` 方法注册中间件来检查传入的 HTTP 响应：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -458,9 +458,9 @@ $response = Http::withResponseMiddleware(
 ```
 
 <a name="global-middleware"></a>
-#### Global Middleware
+#### 全局中间件
 
-Sometimes, you may want to register a middleware that applies to every outgoing request and incoming response. To accomplish this, you may use the `globalRequestMiddleware` and `globalResponseMiddleware` methods. Typically, these methods should be invoked in the `boot` method of your application's `AppServiceProvider`:
+有时，您可能希望注册一个适用于每个出站请求和传入响应的中间件。为此，您可以使用 `globalRequestMiddleware` 和 `globalResponseMiddleware` 方法。通常，这些方法应在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -475,9 +475,9 @@ Http::globalResponseMiddleware(fn ($response) => $response->withHeader(
 ```
 
 <a name="guzzle-options"></a>
-### Guzzle Options
+### Guzzle 选项
 
-You may specify additional [Guzzle request options](http://docs.guzzlephp.org/en/stable/request-options.html) for an outgoing request using the `withOptions` method. The `withOptions` method accepts an array of key / value pairs:
+您可以使用 `withOptions` 方法为出站请求指定额外的 [Guzzle 请求选项](http://docs.guzzlephp.org/en/stable/request-options.html)。`withOptions` 方法接受一个键 / 值对数组：
 
 ```php
 $response = Http::withOptions([
@@ -486,9 +486,9 @@ $response = Http::withOptions([
 ```
 
 <a name="global-options"></a>
-#### Global Options
+#### 全局选项
 
-To configure default options for every outgoing request, you may utilize the `globalOptions` method. Typically, this method should be invoked from the `boot` method of your application's `AppServiceProvider`:
+要为每个出站请求配置默认选项，您可以使用 `globalOptions` 方法。通常，该方法应在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -505,14 +505,14 @@ public function boot(): void
 ```
 
 <a name="concurrent-requests"></a>
-## Concurrent Requests
+## 并发请求
 
-Sometimes, you may wish to make multiple HTTP requests concurrently. In other words, you want several requests to be dispatched at the same time instead of issuing the requests sequentially. This can lead to substantial performance improvements when interacting with slow HTTP APIs.
+有时，您可能希望并发地发出多个 HTTP 请求。换句话说，您希望同时分发多个请求，而不是按顺序逐个发出请求。在与较慢的 HTTP API 交互时，这可以带来显著的性能提升。
 
 <a name="request-pooling"></a>
-### Request Pooling
+### 请求池化
 
-Thankfully, you may accomplish this using the `pool` method. The `pool` method accepts a closure which receives an `Illuminate\Http\Client\Pool` instance, allowing you to easily add requests to the request pool for dispatching:
+值得庆幸的是，您可以使用 `pool` 方法来实现这一点。`pool` 方法接受一个闭包，该闭包接收一个 `Illuminate\Http\Client\Pool` 实例，让您可以轻松地将请求添加到请求池中以进行分发：
 
 ```php
 use Illuminate\Http\Client\Pool;
@@ -529,7 +529,7 @@ return $responses[0]->ok() &&
        $responses[2]->ok();
 ```
 
-As you can see, each response instance can be accessed based on the order it was added to the pool. If you wish, you can name the requests using the `as` method, which allows you to access the corresponding responses by name:
+如您所见，每个响应实例都可以根据其添加到池中的顺序进行访问。如果您愿意，可以使用 `as` 方法为请求命名，这样就可以按名称访问相应的响应：
 
 ```php
 use Illuminate\Http\Client\Pool;
@@ -544,7 +544,7 @@ $responses = Http::pool(fn (Pool $pool) => [
 return $responses['first']->ok();
 ```
 
-The maximum concurrency of the request pool may be controlled by providing the `concurrency` argument to the `pool` method. This value determines the maximum number of HTTP requests that may be concurrently in-flight while processing the request pool:
+可以通过向 `pool` 方法提供 `concurrency` 参数来控制请求池的最大并发数。该值决定了在处理请求池时，可同时处于进行中的 HTTP 请求的最大数量：
 
 ```php
 $responses = Http::pool(fn (Pool $pool) => [
@@ -552,7 +552,7 @@ $responses = Http::pool(fn (Pool $pool) => [
 ], concurrency: 5);
 ```
 
-If a pooled request fails at the connection level (for example, a timeout or DNS failure), the corresponding entry in the `$responses` array will be an `Illuminate\Http\Client\ConnectionException` instance instead of a `Response` instance:
+如果池中的某个请求在连接层面失败（例如超时或 DNS 失败），`$responses` 数组中对应的条目将是一个 `Illuminate\Http\Client\ConnectionException` 实例，而不是 `Response` 实例：
 
 ```php
 foreach ($responses as $response) {
@@ -565,9 +565,9 @@ foreach ($responses as $response) {
 ```
 
 <a name="customizing-concurrent-requests"></a>
-#### Customizing Concurrent Requests
+#### 自定义并发请求
 
-The `pool` method cannot be chained with other HTTP client methods such as the `withHeaders` or `middleware` methods. If you want to apply custom headers or middleware to pooled requests, you should configure those options on each request in the pool:
+`pool` 方法不能与 `withHeaders` 或 `middleware` 等其他 HTTP 客户端方法链式调用。如果您想为池中的请求应用自定义标头或中间件，应在池中的每个请求上配置这些选项：
 
 ```php
 use Illuminate\Http\Client\Pool;
@@ -585,9 +585,9 @@ $responses = Http::pool(fn (Pool $pool) => [
 ```
 
 <a name="request-batching"></a>
-### Request Batching
+### 请求批处理
 
-Another way of working with concurrent requests in Laravel is to use the `batch` method. Like the `pool` method, it accepts a closure which receives an `Illuminate\Http\Client\Batch` instance, allowing you to easily add requests to the request pool for dispatching, but it also allows you to define completion callbacks:
+在 Laravel 中处理并发请求的另一种方式是使用 `batch` 方法。与 `pool` 方法类似，它接受一个闭包，该闭包接收一个 `Illuminate\Http\Client\Batch` 实例，让您可以轻松地将请求添加到请求池中以进行分发，但它还允许您定义完成回调：
 
 ```php
 use Illuminate\Http\Client\Batch;
@@ -613,7 +613,7 @@ $responses = Http::batch(fn (Batch $batch) => [
 })->send();
 ```
 
-Like the `pool` method, you can use the `as` method to name your requests:
+与 `pool` 方法一样，您可以使用 `as` 方法为请求命名：
 
 ```php
 $responses = Http::batch(fn (Batch $batch) => [
@@ -623,9 +623,9 @@ $responses = Http::batch(fn (Batch $batch) => [
 ])->send();
 ```
 
-After a `batch` is started by calling the `send` method, you can't add new requests to it. Trying to do so will result in a `Illuminate\Http\Client\BatchInProgressException` exception being thrown.
+在通过调用 `send` 方法启动 `batch` 后，您无法再向其添加新请求。尝试这样做将抛出 `Illuminate\Http\Client\BatchInProgressException` 异常。
 
-The maximum concurrency of the request batch may be controlled via the `concurrency` method. This value determines the maximum number of HTTP requests that may be concurrently in-flight while processing the request batch:
+可以通过 `concurrency` 方法控制请求批次的最大并发数。该值决定了在处理请求批次时，可同时处于进行中的 HTTP 请求的最大数量：
 
 ```php
 $responses = Http::batch(fn (Batch $batch) => [
@@ -634,9 +634,9 @@ $responses = Http::batch(fn (Batch $batch) => [
 ```
 
 <a name="inspecting-batches"></a>
-#### Inspecting Batches
+#### 检查批次
 
-The `Illuminate\Http\Client\Batch` instance that is provided to batch completion callbacks has a variety of properties and methods to assist you in interacting with and inspecting a given batch of requests:
+传递给批次完成回调的 `Illuminate\Http\Client\Batch` 实例提供了多种属性和方法，帮助您与给定的一批请求进行交互并检查它：
 
 ```php
 // The number of requests assigned to the batch...
@@ -658,9 +658,9 @@ $batch->finished();
 $batch->hasFailures();
 ```
 <a name="deferring-batches"></a>
-#### Deferring Batches
+#### 延迟批次
 
-When the `defer` method is invoked, the batch of requests is not executed immediately. Instead, Laravel will execute the batch after the current application request's HTTP response has been sent to the user, keeping your application feeling fast and responsive:
+调用 `defer` 方法时，请求批次不会立即执行。相反，Laravel 会在当前应用请求的 HTTP 响应发送给用户之后执行该批次，从而让您的应用感觉快速且响应灵敏：
 
 ```php
 use Illuminate\Http\Client\Batch;
@@ -676,9 +676,9 @@ $responses = Http::batch(fn (Batch $batch) => [
 ```
 
 <a name="macros"></a>
-## Macros
+## 宏
 
-The Laravel HTTP client allows you to define "macros", which can serve as a fluent, expressive mechanism to configure common request paths and headers when interacting with services throughout your application. To get started, you may define the macro within the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+Laravel HTTP 客户端允许您定义“宏”，它可以作为一种流畅、富有表现力的机制，在您的应用程序中与各类服务交互时配置常用的请求路径和标头。要开始使用，您可以在应用程序的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中定义宏：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -696,21 +696,21 @@ public function boot(): void
 }
 ```
 
-Once your macro has been configured, you may invoke it from anywhere in your application to create a pending request with the specified configuration:
+配置好宏之后，您可以在应用程序的任何地方调用它，以创建具有指定配置的待发送请求：
 
 ```php
 $response = Http::github()->get('/');
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-Many Laravel services provide functionality to help you easily and expressively write tests, and Laravel's HTTP client is no exception. The `Http` facade's `fake` method allows you to instruct the HTTP client to return stubbed / dummy responses when requests are made.
+许多 Laravel 服务都提供帮助您轻松且富有表现力地编写测试的功能，Laravel 的 HTTP 客户端也不例外。`Http` 门面的 `fake` 方法允许您指示 HTTP 客户端在发出请求时返回存根 / 虚拟响应。
 
 <a name="faking-responses"></a>
-### Faking Responses
+### 伪造响应
 
-For example, to instruct the HTTP client to return empty, `200` status code responses for every request, you may call the `fake` method with no arguments:
+例如，要指示 HTTP 客户端为每个请求返回空的 `200` 状态码响应，可以不带任何参数调用 `fake` 方法：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -721,9 +721,9 @@ $response = Http::post(/* ... */);
 ```
 
 <a name="faking-specific-urls"></a>
-#### Faking Specific URLs
+#### 伪造特定 URL
 
-Alternatively, you may pass an array to the `fake` method. The array's keys should represent URL patterns that you wish to fake and their associated responses. The `*` character may be used as a wildcard character. You may use the `Http` facade's `response` method to construct stub / fake responses for these endpoints:
+或者，您可以将数组传递给 `fake` 方法。数组的键应表示您希望伪造的 URL 模式及其关联的响应。`*` 字符可用作通配符。您可以使用 `Http` 门面的 `response` 方法为这些端点构造存根 / 伪造响应：
 
 ```php
 Http::fake([
@@ -735,7 +735,7 @@ Http::fake([
 ]);
 ```
 
-Any requests made to URLs that have not been faked will actually be executed. If you would like to specify a fallback URL pattern that will stub all unmatched URLs, you may use a single `*` character:
+对未伪造的 URL 发出的任何请求都会实际执行。如果您希望指定一个回退 URL 模式来为所有未匹配的 URL 提供存根响应，可以使用单个 `*` 字符：
 
 ```php
 Http::fake([
@@ -747,7 +747,7 @@ Http::fake([
 ]);
 ```
 
-For convenience, simple string, JSON, and empty responses may be generated by providing a string, array, or integer as the response:
+为方便起见，可以通过提供字符串、数组或整数作为响应来生成简单的字符串、JSON 和空响应：
 
 ```php
 Http::fake([
@@ -757,12 +757,12 @@ Http::fake([
 ]);
 ```
 
-Calling `fake` again does not replace the stubs you have already registered. New stubs are added after the existing ones, and the first stub that matches a request's URL provides its response. So if a test fakes a URL and later calls `fake` with the same URL pattern, the earlier stub keeps responding. Every matching stub is still invoked on each request, so a [response sequence](#faking-response-sequences) registered for the same URL is consumed even when an earlier stub provides the response.
+再次调用 `fake` 不会替换已注册的存根。新存根会添加在现有存根之后，第一个匹配请求 URL 的存根会提供其响应。因此，如果测试伪造了某个 URL，随后又使用相同的 URL 模式调用 `fake`，则较早的存根会继续提供响应。每个匹配的存根仍会在每次请求时被调用，因此即使较早的存根提供了响应，为同一 URL 注册的[响应序列](#faking-response-sequences)也会被消耗。
 
 <a name="faking-connection-exceptions"></a>
-#### Faking Exceptions
+#### 伪造异常
 
-Sometimes you may need to test your application's behavior if the HTTP client encounters an `Illuminate\Http\Client\ConnectionException` when attempting to make a request. You can instruct the HTTP client to throw a connection exception using the `failedConnection` method:
+有时，您可能需要测试当 HTTP 客户端在尝试发起请求时遇到 `Illuminate\Http\Client\ConnectionException` 时应用程序的行为。您可以使用 `failedConnection` 方法指示 HTTP 客户端抛出连接异常：
 
 ```php
 Http::fake([
@@ -770,7 +770,7 @@ Http::fake([
 ]);
 ```
 
-To test your application's behavior if a `Illuminate\Http\Client\RequestException` is thrown, you may use the `failedRequest` method:
+要测试在抛出 `Illuminate\Http\Client\RequestException` 时应用程序的行为，可以使用 `failedRequest` 方法：
 
 ```php
 $this->mock(GithubService::class)
@@ -781,9 +781,9 @@ $this->mock(GithubService::class)
 ```
 
 <a name="faking-response-sequences"></a>
-#### Faking Response Sequences
+#### 伪造响应序列
 
-Sometimes you may need to specify that a single URL should return a series of fake responses in a specific order. You may accomplish this using the `Http::sequence` method to build the responses:
+有时，您可能需要指定单个 URL 按特定顺序返回一系列伪造响应。您可以使用 `Http::sequence` 方法构建这些响应：
 
 ```php
 Http::fake([
@@ -795,7 +795,7 @@ Http::fake([
 ]);
 ```
 
-When all the responses in a response sequence have been consumed, any further requests will cause the response sequence to throw an exception. If you would like to specify a default response that should be returned when a sequence is empty, you may use the `whenEmpty` method:
+当响应序列中的所有响应都被消耗完后，任何进一步的请求都会导致响应序列抛出异常。如果您希望指定当序列为空时应返回的默认响应，可以使用 `whenEmpty` 方法：
 
 ```php
 Http::fake([
@@ -807,7 +807,7 @@ Http::fake([
 ]);
 ```
 
-If you would like to fake a sequence of responses but do not need to specify a specific URL pattern that should be faked, you may use the `Http::fakeSequence` method:
+如果您希望伪造一系列响应，但不需要指定要伪造的特定 URL 模式，可以使用 `Http::fakeSequence` 方法：
 
 ```php
 Http::fakeSequence()
@@ -816,9 +816,9 @@ Http::fakeSequence()
 ```
 
 <a name="fake-callback"></a>
-#### Fake Callback
+#### 伪造回调
 
-If you require more complicated logic to determine what responses to return for certain endpoints, you may pass a closure to the `fake` method. This closure will receive an instance of `Illuminate\Http\Client\Request` and should return a response instance. Within your closure, you may perform whatever logic is necessary to determine what type of response to return:
+如果您需要更复杂的逻辑来确定某些端点应返回什么响应，可以将闭包传递给 `fake` 方法。该闭包将接收一个 `Illuminate\Http\Client\Request` 实例，并应返回一个响应实例。在闭包内部，您可以执行任何必要的逻辑来确定返回哪种类型的响应：
 
 ```php
 use Illuminate\Http\Client\Request;
@@ -829,11 +829,11 @@ Http::fake(function (Request $request) {
 ```
 
 <a name="inspecting-requests"></a>
-### Inspecting Requests
+### 检查请求
 
-When faking responses, you may occasionally wish to inspect the requests the client receives in order to make sure your application is sending the correct data or headers. You may accomplish this by calling the `Http::assertSent` method after calling `Http::fake`.
+伪造响应时，您有时可能希望检查客户端接收到的请求，以确保应用程序发送了正确的数据或标头。您可以在调用 `Http::fake` 之后调用 `Http::assertSent` 方法来实现这一点。
 
-The `assertSent` method accepts a closure which will receive an `Illuminate\Http\Client\Request` instance and should return a boolean value indicating if the request matches your expectations. In order for the test to pass, at least one request must have been issued matching the given expectations:
+`assertSent` 方法接受一个闭包，该闭包将接收一个 `Illuminate\Http\Client\Request` 实例，并应返回一个布尔值，指示请求是否与您的预期匹配。要使测试通过，至少必须发出一个符合给定预期的请求：
 
 ```php
 use Illuminate\Http\Client\Request;
@@ -856,7 +856,7 @@ Http::assertSent(function (Request $request) {
 });
 ```
 
-If needed, you may assert that a specific request was not sent using the `assertNotSent` method:
+如有需要，您可以使用 `assertNotSent` 方法断言某个特定请求未被发送：
 
 ```php
 use Illuminate\Http\Client\Request;
@@ -874,7 +874,7 @@ Http::assertNotSent(function (Request $request) {
 });
 ```
 
-You may use the `assertSentCount` method to assert how many requests were "sent" during the test:
+您可以使用 `assertSentCount` 方法断言测试期间“发送”了多少个请求：
 
 ```php
 Http::fake();
@@ -882,7 +882,7 @@ Http::fake();
 Http::assertSentCount(5);
 ```
 
-Or, you may use the `assertNothingSent` method to assert that no requests were sent during the test:
+或者，您可以使用 `assertNothingSent` 方法断言测试期间没有发送任何请求：
 
 ```php
 Http::fake();
@@ -891,9 +891,9 @@ Http::assertNothingSent();
 ```
 
 <a name="recording-requests-and-responses"></a>
-#### Recording Requests / Responses
+#### 记录请求 / 响应
 
-You may use the `recorded` method to gather all requests and their corresponding responses. The `recorded` method returns a collection of arrays that contains instances of `Illuminate\Http\Client\Request` and `Illuminate\Http\Client\Response`:
+您可以使用 `recorded` 方法收集所有请求及其对应的响应。`recorded` 方法返回一个数组集合，其中包含 `Illuminate\Http\Client\Request` 和 `Illuminate\Http\Client\Response` 实例：
 
 ```php
 Http::fake([
@@ -909,7 +909,7 @@ $recorded = Http::recorded();
 [$request, $response] = $recorded[0];
 ```
 
-Additionally, the `recorded` method accepts a closure which will receive an instance of `Illuminate\Http\Client\Request` and `Illuminate\Http\Client\Response` and may be used to filter request / response pairs based on your expectations:
+此外，`recorded` 方法接受一个闭包，该闭包将接收 `Illuminate\Http\Client\Request` 和 `Illuminate\Http\Client\Response` 实例，可用于根据您的预期筛选请求 / 响应对：
 
 ```php
 use Illuminate\Http\Client\Request;
@@ -930,9 +930,9 @@ $recorded = Http::recorded(function (Request $request, Response $response) {
 ```
 
 <a name="preventing-stray-requests"></a>
-### Preventing Stray Requests
+### 防止游离请求
 
-If you would like to ensure that all requests sent via the HTTP client have been faked throughout your individual test or complete test suite, you can call the `preventStrayRequests` method. After calling this method, any requests that do not have a corresponding fake response will throw an exception rather than making the actual HTTP request:
+如果您希望确保在单个测试或整个测试套件中，通过 HTTP 客户端发送的所有请求都已被伪造，可以调用 `preventStrayRequests` 方法。调用该方法后，任何没有对应伪造响应的请求都将抛出异常，而不会发起实际的 HTTP 请求：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -950,7 +950,7 @@ Http::get('https://github.com/laravel/framework');
 Http::get('https://laravel.com');
 ```
 
-Sometimes, you may wish to prevent most stray requests while still allowing specific requests to execute. To accomplish this, you may pass an array of URL patterns to the `allowStrayRequests` method. Any request matching one of the given patterns will be allowed, while all other requests will continue to throw an exception:
+有时，您可能希望阻止大多数游离请求，同时仍允许特定请求执行。为此，您可以将 URL 模式数组传递给 `allowStrayRequests` 方法。匹配给定模式之一的任何请求都将被允许，而所有其他请求将继续抛出异常：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -969,11 +969,11 @@ Http::get('https://laravel.com');
 ```
 
 <a name="events"></a>
-## Events
+## 事件
 
-Laravel fires three events during the process of sending HTTP requests. The `RequestSending` event is fired prior to a request being sent, while the `ResponseReceived` event is fired after a response is received for a given request. The `ConnectionFailed` event is fired if no response is received for a given request.
+Laravel 在发送 HTTP 请求的过程中会触发三个事件。`RequestSending` 事件在请求发送之前触发，而 `ResponseReceived` 事件在收到给定请求的响应之后触发。如果给定请求未收到响应，则会触发 `ConnectionFailed` 事件。
 
-The `RequestSending` and `ConnectionFailed` events both contain a public `$request` property that you may use to inspect the `Illuminate\Http\Client\Request` instance. Likewise, the `ResponseReceived` event contains a `$request` property as well as a `$response` property which may be used to inspect the `Illuminate\Http\Client\Response` instance. You may create [event listeners](/docs/{{version}}/events) for these events within your application:
+`RequestSending` 和 `ConnectionFailed` 事件都包含一个公共的 `$request` 属性，您可以使用它检查 `Illuminate\Http\Client\Request` 实例。同样，`ResponseReceived` 事件包含一个 `$request` 属性以及一个 `$response` 属性，可用于检查 `Illuminate\Http\Client\Response` 实例。您可以在应用程序中为这些事件创建[事件监听器](/docs/{{version}}/events)：
 
 ```php
 use Illuminate\Http\Client\Events\RequestSending;

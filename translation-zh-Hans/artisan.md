@@ -1,42 +1,42 @@
-# Artisan Console
+# Artisan 控制台
 
-- [Introduction](#introduction)
-    - [Tinker (REPL)](#tinker)
-- [Writing Commands](#writing-commands)
-    - [Generating Commands](#generating-commands)
-    - [Command Structure](#command-structure)
-    - [Closure Commands](#closure-commands)
-    - [Isolatable Commands](#isolatable-commands)
-- [Defining Input Expectations](#defining-input-expectations)
-    - [Arguments](#arguments)
-    - [Options](#options)
-    - [Input Arrays](#input-arrays)
-    - [Input Descriptions](#input-descriptions)
-    - [Prompting for Missing Input](#prompting-for-missing-input)
-- [Command I/O](#command-io)
-    - [Retrieving Input](#retrieving-input)
-    - [Prompting for Input](#prompting-for-input)
-    - [Writing Output](#writing-output)
-- [Registering Commands](#registering-commands)
-- [Programmatically Executing Commands](#programmatically-executing-commands)
-    - [Calling Commands From Other Commands](#calling-commands-from-other-commands)
-- [Signal Handling](#signal-handling)
-- [The Dev Command](#the-dev-command)
-    - [Customizing Dev Processes](#customizing-dev-processes)
-    - [Filtering Dev Processes](#filtering-dev-processes)
-- [Stub Customization](#stub-customization)
-- [Events](#events)
+- [简介](#introduction)
+    - [Tinker（REPL）](#tinker)
+- [编写命令](#writing-commands)
+    - [生成命令](#generating-commands)
+    - [命令结构](#command-structure)
+    - [闭包命令](#closure-commands)
+    - [可隔离命令](#isolatable-commands)
+- [定义输入预期](#defining-input-expectations)
+    - [参数](#arguments)
+    - [选项](#options)
+    - [输入数组](#input-arrays)
+    - [输入描述](#input-descriptions)
+    - [提示缺失输入](#prompting-for-missing-input)
+- [命令 I/O](#command-io)
+    - [获取输入](#retrieving-input)
+    - [提示输入](#prompting-for-input)
+    - [写入输出](#writing-output)
+- [注册命令](#registering-commands)
+- [以编程方式执行命令](#programmatically-executing-commands)
+    - [从其他命令调用命令](#calling-commands-from-other-commands)
+- [信号处理](#signal-handling)
+- [dev 命令](#the-dev-command)
+    - [自定义 dev 进程](#customizing-dev-processes)
+    - [过滤 dev 进程](#filtering-dev-processes)
+- [存根自定义](#stub-customization)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Artisan is the command line interface included with Laravel. Artisan exists at the root of your application as the `artisan` script and provides a number of helpful commands you can use while building your application. To view a list of all available Artisan commands, you may use the `list` command:
+Artisan 是 Laravel 附带的命令行界面。Artisan 以 `artisan` 脚本的形式存在于应用程序的根目录中，并提供许多有用的命令，供您在构建应用程序时使用。要查看所有可用 Artisan 命令的列表，您可以使用 `list` 命令：
 
 ```shell
 php artisan list
 ```
 
-Every command also includes a "help" screen which displays and describes the command's available arguments and options. To view a help screen, precede the name of the command with `help`:
+每个命令还包含一个“帮助”屏幕，用于显示并说明该命令可用的参数和选项。要查看帮助屏幕，请在命令名称前加上 `help`：
 
 ```shell
 php artisan help migrate
@@ -45,51 +45,51 @@ php artisan help migrate
 <a name="laravel-sail"></a>
 #### Laravel Sail
 
-If you are using [Laravel Sail](/docs/{{version}}/sail) as your local development environment, remember to use the `sail` command line to invoke Artisan commands. Sail will execute your Artisan commands within your application's Docker containers:
+如果您使用 [Laravel Sail](/docs/{{version}}/sail) 作为本地开发环境，请记得使用 `sail` 命令行来调用 Artisan 命令。Sail 会在应用程序的 Docker 容器中执行您的 Artisan 命令：
 
 ```shell
 ./vendor/bin/sail artisan list
 ```
 
 <a name="tinker"></a>
-### Tinker (REPL)
+### Tinker（REPL）
 
-[Laravel Tinker](https://github.com/laravel/tinker) is a powerful REPL for the Laravel framework, powered by the [PsySH](https://github.com/bobthecow/psysh) package.
+[Laravel Tinker](https://github.com/laravel/tinker) 是 Laravel 框架的一个强大 REPL，由 [PsySH](https://github.com/bobthecow/psysh) 包提供支持。
 
 <a name="installation"></a>
-#### Installation
+#### 安装
 
-All Laravel applications include Tinker by default. However, you may install Tinker using Composer if you have previously removed it from your application:
+默认情况下，所有 Laravel 应用程序都包含 Tinker。但是，如果您之前已将其从应用程序中移除，则可以使用 Composer 安装 Tinker：
 
 ```shell
 composer require laravel/tinker
 ```
 
 > [!NOTE]
-> Looking for hot reloading, multiline code editing, and autocompletion when interacting with your Laravel application? Check out [Tinkerwell](https://tinkerwell.app)!
+> 在与您的 Laravel 应用程序交互时，是否在寻找热重载、多行代码编辑和自动补全功能？请查看 [Tinkerwell](https://tinkerwell.app)！
 
 <a name="usage"></a>
-#### Usage
+#### 用法
 
-Tinker allows you to interact with your entire Laravel application on the command line, including your Eloquent models, jobs, events, and more. To enter the Tinker environment, run the `tinker` Artisan command:
+Tinker 允许您在命令行中与整个 Laravel 应用程序进行交互，包括您的 Eloquent 模型、任务、事件等。要进入 Tinker 环境，请运行 `tinker` Artisan 命令：
 
 ```shell
 php artisan tinker
 ```
 
-You can publish Tinker's configuration file using the `vendor:publish` command:
+您可以使用 `vendor:publish` 命令发布 Tinker 的配置文件：
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Tinker\TinkerServiceProvider"
 ```
 
 > [!WARNING]
-> The `dispatch` helper function and `dispatch` method on the `Dispatchable` class depend on garbage collection to place the job on the queue. Therefore, when using Tinker, you should use `Bus::dispatch` or `Queue::push` to dispatch jobs.
+> `dispatch` 辅助函数和 `Dispatchable` 类上的 `dispatch` 方法都依赖垃圾回收来将任务放入队列。因此，在使用 Tinker 时，您应该使用 `Bus::dispatch` 或 `Queue::push` 来分发任务。
 
 <a name="command-allow-list"></a>
-#### Command Allow List
+#### 命令允许列表
 
-Tinker utilizes an "allow" list to determine which Artisan commands are allowed to be run within its shell. By default, you may run the `clear-compiled`, `down`, `env`, `inspire`, `migrate`, `migrate:install`, `up`, and `optimize` commands. If you would like to allow more commands you may add them to the `commands` array in your `tinker.php` configuration file:
+Tinker 使用“允许”列表来确定其 shell 中允许运行哪些 Artisan 命令。默认情况下，您可以运行 `clear-compiled`、`down`、`env`、`inspire`、`migrate`、`migrate:install`、`up` 和 `optimize` 命令。如果您想允许更多命令，可以将它们添加到 `tinker.php` 配置文件的 `commands` 数组中：
 
 ```php
 'commands' => [
@@ -98,9 +98,9 @@ Tinker utilizes an "allow" list to determine which Artisan commands are allowed 
 ```
 
 <a name="classes-that-should-not-be-aliased"></a>
-#### Classes That Should Not Be Aliased
+#### 不应设置别名的类
 
-Typically, Tinker automatically aliases classes as you interact with them in Tinker. However, you may wish to never alias some classes. You may accomplish this by listing the classes in the `dont_alias` array of your `tinker.php` configuration file:
+通常，Tinker 会在您与类交互时自动为这些类设置别名。但是，您可能希望某些类永远不被设置别名。您可以通过在 `tinker.php` 配置文件的 `dont_alias` 数组中列出这些类来实现：
 
 ```php
 'dont_alias' => [
@@ -109,25 +109,25 @@ Typically, Tinker automatically aliases classes as you interact with them in Tin
 ```
 
 <a name="writing-commands"></a>
-## Writing Commands
+## 编写命令
 
-In addition to the commands provided with Artisan, you may build your own custom commands. Commands are typically stored in the `app/Console/Commands` directory; however, you are free to choose your own storage location as long as you instruct Laravel to [scan other directories for Artisan commands](#registering-commands).
+除了 Artisan 提供的命令之外，您还可以构建自己的自定义命令。命令通常存储在 `app/Console/Commands` 目录中；不过，只要您指示 Laravel [扫描其他目录中的 Artisan 命令](#registering-commands)，就可以自由选择自己的存储位置。
 
 <a name="generating-commands"></a>
-### Generating Commands
+### 生成命令
 
-To create a new command, you may use the `make:command` Artisan command. This command will create a new command class in the `app/Console/Commands` directory. Don't worry if this directory does not exist in your application - it will be created the first time you run the `make:command` Artisan command:
+要创建新命令，您可以使用 `make:command` Artisan 命令。该命令将在 `app/Console/Commands` 目录中创建一个新的命令类。如果您的应用程序中不存在此目录，不必担心——首次运行 `make:command` Artisan 命令时会自动创建它：
 
 ```shell
 php artisan make:command SendEmails
 ```
 
 <a name="command-structure"></a>
-### Command Structure
+### 命令结构
 
-After generating your command, you should define the command's signature and description using the `Signature` and `Description` attributes. The `Signature` attribute also allows you to define [your command's input expectations](#defining-input-expectations). The `handle` method will be called when your command is executed. You may place your command logic in this method.
+生成命令后，您应使用 `Signature` 和 `Description` 属性定义命令的签名和描述。`Signature` 属性还允许您定义[命令的输入预期](#defining-input-expectations)。命令被执行时将调用 `handle` 方法。您可以将命令逻辑放在此方法中。
 
-Let's take a look at an example command. Note that we are able to request any dependencies we need via the command's `handle` method. The Laravel [service container](/docs/{{version}}/container) will automatically inject all dependencies that are type-hinted in this method's signature:
+让我们看一个示例命令。请注意，我们可以通过命令的 `handle` 方法请求所需的任何依赖。Laravel [服务容器](/docs/{{version}}/container)会自动注入该方法签名中类型提示的所有依赖：
 
 ```php
 <?php
@@ -155,12 +155,12 @@ class SendEmails extends Command
 ```
 
 > [!NOTE]
-> For greater code reuse, it is good practice to keep your console commands light and let them defer to application services to accomplish their tasks. In the example above, note that we inject a service class to do the "heavy lifting" of sending the emails.
+> 为了获得更好的代码复用，良好实践是保持控制台命令简洁，并让它们委托给应用程序服务来完成任务。在上面的示例中，请注意我们注入了一个服务类来完成发送电子邮件的“繁重工作”。
 
 <a name="exit-codes"></a>
-#### Exit Codes
+#### 退出码
 
-If nothing is returned from the `handle` method and the command executes successfully, the command will exit with a `0` exit code, indicating success. However, the `handle` method may optionally return an integer to manually specify the command's exit code:
+如果 `handle` 方法没有返回任何内容且命令成功执行，命令将以 `0` 退出码退出，表示成功。但是，`handle` 方法可以选择性地返回一个整数，以手动指定命令的退出码：
 
 ```php
 $this->error('Something went wrong.');
@@ -168,18 +168,18 @@ $this->error('Something went wrong.');
 return 1;
 ```
 
-If you would like to "fail" the command from any method within the command, you may utilize the `fail` method. The `fail` method will immediately terminate execution of the command and return an exit code of `1`:
+如果您想从命令内的任何方法让命令“失败”，可以使用 `fail` 方法。`fail` 方法会立即终止命令执行并返回退出码 `1`：
 
 ```php
 $this->fail('Something went wrong.');
 ```
 
 <a name="closure-commands"></a>
-### Closure Commands
+### 闭包命令
 
-Closure-based commands provide an alternative to defining console commands as classes. In the same way that route closures are an alternative to controllers, think of command closures as an alternative to command classes.
+基于闭包的命令提供了一种替代将控制台命令定义为类的方式。正如路由闭包是控制器的替代方案，您可以将命令闭包视为命令类的替代方案。
 
-Even though the `routes/console.php` file does not define HTTP routes, it defines console-based entry points (routes) into your application. Within this file, you may define all of your closure-based console commands using the `Artisan::command` method. The `command` method accepts two arguments: the [command signature](#defining-input-expectations) and a closure which receives the command's arguments and options:
+尽管 `routes/console.php` 文件并不定义 HTTP 路由，但它定义了应用程序中基于控制台的入口点（路由）。在此文件中，您可以使用 `Artisan::command` 方法定义所有基于闭包的控制台命令。`command` 方法接受两个参数：[命令签名](#defining-input-expectations)以及一个接收命令参数和选项的闭包：
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -187,12 +187,12 @@ Artisan::command('mail:send {user}', function (string $user) {
 });
 ```
 
-The closure is bound to the underlying command instance, so you have full access to all of the helper methods you would typically be able to access on a full command class.
+闭包绑定到底层命令实例，因此您可以完全访问通常在完整命令类上能够访问的所有辅助方法。
 
 <a name="type-hinting-dependencies"></a>
-#### Type-Hinting Dependencies
+#### 类型提示依赖
 
-In addition to receiving your command's arguments and options, command closures may also type-hint additional dependencies that you would like resolved out of the [service container](/docs/{{version}}/container):
+除了接收命令的参数和选项外，命令闭包还可以对您希望从[服务容器](/docs/{{version}}/container)中解析的其他依赖进行类型提示：
 
 ```php
 use App\Models\User;
@@ -205,9 +205,9 @@ Artisan::command('mail:send {user}', function (DripEmailer $drip, string $user) 
 ```
 
 <a name="closure-command-descriptions"></a>
-#### Closure Command Descriptions
+#### 闭包命令描述
 
-When defining a closure-based command, you may use the `purpose` method to add a description to the command. This description will be displayed when you run the `php artisan list` or `php artisan help` commands:
+定义基于闭包的命令时，您可以使用 `purpose` 方法为命令添加描述。当您运行 `php artisan list` 或 `php artisan help` 命令时，将显示此描述：
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -216,12 +216,12 @@ Artisan::command('mail:send {user}', function (string $user) {
 ```
 
 <a name="isolatable-commands"></a>
-### Isolatable Commands
+### 可隔离命令
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `memcached`, `redis`, `dynamodb`, `database`, `file`, or `array` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> 要使用此功能，您的应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为应用程序的默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
 
-Sometimes you may wish to ensure that only one instance of a command can run at a time. To accomplish this, you may implement the `Illuminate\Contracts\Console\Isolatable` interface on your command class:
+有时您可能希望确保一次只能运行命令的一个实例。为此，您可以在命令类上实现 `Illuminate\Contracts\Console\Isolatable` 接口：
 
 ```php
 <?php
@@ -237,22 +237,22 @@ class SendEmails extends Command implements Isolatable
 }
 ```
 
-When you mark a command as `Isolatable`, Laravel automatically makes the `--isolated` option available for the command without needing to explicitly define it in the command's options. When the command is invoked with that option, Laravel will ensure that no other instances of that command are already running. Laravel accomplishes this by attempting to acquire an atomic lock using your application's default cache driver. If other instances of the command are running, the command will not execute; however, the command will still exit with a successful exit status code:
+当您将命令标记为 `Isolatable` 时，Laravel 会自动为该命令提供 `--isolated` 选项，无需在命令的选项中显式定义它。当使用该选项调用命令时，Laravel 将确保没有该命令的其他实例正在运行。Laravel 通过尝试使用应用程序的默认缓存驱动获取原子锁来实现这一点。如果该命令的其他实例正在运行，则该命令不会执行；但是，该命令仍将以成功的退出状态码退出：
 
 ```shell
 php artisan mail:send 1 --isolated
 ```
 
-If you would like to specify the exit status code that the command should return if it is not able to execute, you may provide the desired status code via the `isolated` option:
+如果您想指定命令无法执行时应返回的退出状态码，可以通过 `isolated` 选项提供所需的状态码：
 
 ```shell
 php artisan mail:send 1 --isolated=12
 ```
 
 <a name="lock-id"></a>
-#### Lock ID
+#### 锁 ID
 
-By default, Laravel will use the command's name to generate the string key that is used to acquire the atomic lock in your application's cache. However, you may customize this key by defining an `isolatableId` method on your Artisan command class, allowing you to integrate the command's arguments or options into the key:
+默认情况下，Laravel 将使用命令名称生成用于在应用程序缓存中获取原子锁的字符串键。但是，您可以通过在 Artisan 命令类上定义 `isolatableId` 方法来自定义此键，从而将命令的参数或选项集成到键中：
 
 ```php
 /**
@@ -265,9 +265,9 @@ public function isolatableId(): string
 ```
 
 <a name="lock-expiration-time"></a>
-#### Lock Expiration Time
+#### 锁过期时间
 
-By default, isolation locks expire after the command is finished. Or, if the command is interrupted and unable to finish, the lock will expire after one hour. However, you may adjust the lock expiration time by defining an `isolationLockExpiresAt` method on your command:
+默认情况下，隔离锁在命令完成后过期。或者，如果命令被中断而无法完成，锁将在一小时后过期。但是，您可以通过在命令上定义 `isolationLockExpiresAt` 方法来调整锁过期时间：
 
 ```php
 use DateTimeInterface;
@@ -283,14 +283,14 @@ public function isolationLockExpiresAt(): DateTimeInterface|DateInterval
 ```
 
 <a name="defining-input-expectations"></a>
-## Defining Input Expectations
+## 定义输入预期
 
-When writing console commands, it is common to gather input from the user through arguments or options. Laravel makes it very convenient to define the input you expect from the user using the `signature` property on your commands. The `signature` property allows you to define the name, arguments, and options for the command in a single, expressive, route-like syntax.
+编写控制台命令时，通常通过参数或选项从用户处收集输入。Laravel 使您可以使用命令上的 `signature` 属性非常方便地定义您期望从用户处获得的输入。`signature` 属性允许您以单一、富有表现力、类似路由的语法定义命令的名称、参数和选项。
 
 <a name="arguments"></a>
-### Arguments
+### 参数
 
-All user supplied arguments and options are wrapped in curly braces. In the following example, the command defines one required argument: `user`:
+所有用户提供的参数和选项都包裹在花括号中。在以下示例中，命令定义了一个必需参数：`user`：
 
 ```php
 /**
@@ -301,7 +301,7 @@ All user supplied arguments and options are wrapped in curly braces. In the foll
 protected $signature = 'mail:send {user}';
 ```
 
-You may also make arguments optional or define default values for arguments:
+您还可以使参数变为可选，或为参数定义默认值：
 
 ```php
 // Optional argument...
@@ -312,9 +312,9 @@ You may also make arguments optional or define default values for arguments:
 ```
 
 <a name="options"></a>
-### Options
+### 选项
 
-Options, like arguments, are another form of user input. Options are prefixed by two hyphens (`--`) when they are provided via the command line. There are two types of options: those that receive a value and those that don't. Options that don't receive a value serve as a boolean "switch". Let's take a look at an example of this type of option:
+选项与参数一样，是用户输入的另一种形式。通过命令行提供选项时，选项以两个连字符（`--`）为前缀。选项有两种类型：接收值的选项和不接收值的选项。不接收值的选项充当布尔“开关”。让我们看一个此类选项的示例：
 
 ```php
 /**
@@ -325,16 +325,16 @@ Options, like arguments, are another form of user input. Options are prefixed by
 protected $signature = 'mail:send {user} {--queue}';
 ```
 
-In this example, the `--queue` switch may be specified when calling the Artisan command. If the `--queue` switch is passed, the value of the option will be `true`. Otherwise, the value will be `false`:
+在此示例中，调用 Artisan 命令时可以指定 `--queue` 开关。如果传递了 `--queue` 开关，选项的值将为 `true`。否则，值将为 `false`：
 
 ```shell
 php artisan mail:send 1 --queue
 ```
 
 <a name="options-with-values"></a>
-#### Options With Values
+#### 带值的选项
 
-Next, let's take a look at an option that expects a value. If the user must specify a value for an option, you should suffix the option name with a `=` sign:
+接下来，让我们看一个期望值的选项。如果用户必须为选项指定值，则应在选项名称后加上 `=` 符号：
 
 ```php
 /**
@@ -345,73 +345,73 @@ Next, let's take a look at an option that expects a value. If the user must spec
 protected $signature = 'mail:send {user} {--queue=}';
 ```
 
-In this example, the user may pass a value for the option like so. If the option is not specified when invoking the command, its value will be `null`:
+在此示例中，用户可以像这样为选项传递值。如果在调用命令时未指定该选项，其值将为 `null`：
 
 ```shell
 php artisan mail:send 1 --queue=default
 ```
 
-You may assign default values to options by specifying the default value after the option name. If no option value is passed by the user, the default value will be used:
+您可以通过在选项名称之后指定默认值来为选项分配默认值。如果用户未传递任何选项值，则将使用默认值：
 
 ```php
 'mail:send {user} {--queue=default}'
 ```
 
 <a name="option-shortcuts"></a>
-#### Option Shortcuts
+#### 选项快捷方式
 
-To assign a shortcut when defining an option, you may specify it before the option name and use the `|` character as a delimiter to separate the shortcut from the full option name:
+定义选项时若要分配快捷方式，您可以在选项名称之前指定快捷方式，并使用 `|` 字符作为分隔符，将快捷方式与完整选项名称分开：
 
 ```php
 'mail:send {user} {--Q|queue=}'
 ```
 
-When invoking the command on your terminal, option shortcuts should be prefixed with a single hyphen and no `=` character should be included when specifying a value for the option:
+在终端上调用命令时，选项快捷方式应以单个连字符为前缀，并且在为选项指定值时不应包含 `=` 字符：
 
 ```shell
 php artisan mail:send 1 -Qdefault
 ```
 
 <a name="input-arrays"></a>
-### Input Arrays
+### 输入数组
 
-If you would like to define arguments or options to expect multiple input values, you may use the `*` character. First, let's take a look at an example that specifies such an argument:
+如果您想定义期望多个输入值的参数或选项，可以使用 `*` 字符。首先，让我们看一个指定此类参数的示例：
 
 ```php
 'mail:send {user*}'
 ```
 
-When running this command, the `user` arguments may be passed in order to the command line. For example, the following command will set the value of `user` to an array with `1` and `2` as its values:
+运行此命令时，可以按顺序将 `user` 参数传递给命令行。例如，以下命令将把 `user` 的值设置为以 `1` 和 `2` 为值的数组：
 
 ```shell
 php artisan mail:send 1 2
 ```
 
-This `*` character can be combined with an optional argument definition to allow zero or more instances of an argument:
+此 `*` 字符可以与可选参数定义结合使用，以允许参数的零个或多个实例：
 
 ```php
 'mail:send {user?*}'
 ```
 
 <a name="option-arrays"></a>
-#### Option Arrays
+#### 选项数组
 
-When defining an option that expects multiple input values, each option value passed to the command should be prefixed with the option name:
+定义期望多个输入值的选项时，传递给命令的每个选项值都应加上选项名称作为前缀：
 
 ```php
 'mail:send {--id=*}'
 ```
 
-Such a command may be invoked by passing multiple `--id` arguments:
+可以通过传递多个 `--id` 参数来调用此类命令：
 
 ```shell
 php artisan mail:send --id=1 --id=2
 ```
 
 <a name="input-descriptions"></a>
-### Input Descriptions
+### 输入描述
 
-You may assign descriptions to input arguments and options by separating the argument name from the description using a colon. If you need a little extra room to define your command, feel free to spread the definition across multiple lines:
+您可以使用冒号将参数名称与描述分开，从而为输入参数和选项分配描述。如果您需要更多空间来定义命令，可以随意将定义分散到多行：
 
 ```php
 /**
@@ -425,9 +425,9 @@ protected $signature = 'mail:send
 ```
 
 <a name="prompting-for-missing-input"></a>
-### Prompting for Missing Input
+### 提示缺失输入
 
-If your command contains required arguments, the user will receive an error message when they are not provided. Alternatively, you may configure your command to automatically prompt the user when required arguments are missing by implementing the `PromptsForMissingInput` interface:
+如果您的命令包含必需参数，则在未提供这些参数时用户将收到错误消息。或者，您可以通过实现 `PromptsForMissingInput` 接口来配置命令，在缺少必需参数时自动提示用户：
 
 ```php
 <?php
@@ -450,7 +450,7 @@ class SendEmails extends Command implements PromptsForMissingInput
 }
 ```
 
-If Laravel needs to gather a required argument from the user, it will automatically ask the user for the argument by intelligently phrasing the question using either the argument name or description. If you wish to customize the question used to gather the required argument, you may implement the `promptForMissingArgumentsUsing` method, returning an array of questions keyed by the argument names:
+如果 Laravel 需要从用户处收集必需参数，它将使用参数名称或描述智能地组织问题，从而自动向用户询问该参数。如果您希望自定义用于收集必需参数的问题，可以实现 `promptForMissingArgumentsUsing` 方法，返回一个以参数名称为键的问题数组：
 
 ```php
 /**
@@ -466,7 +466,7 @@ protected function promptForMissingArgumentsUsing(): array
 }
 ```
 
-You may also provide placeholder text by using a tuple containing the question and placeholder:
+您还可以使用包含问题和占位符的元组来提供占位符文本：
 
 ```php
 return [
@@ -474,7 +474,7 @@ return [
 ];
 ```
 
-If you would like complete control over the prompt, you may provide a closure that should prompt the user and return their answer:
+如果您希望完全控制提示，可以提供一个用于提示用户并返回其答案的闭包：
 
 ```php
 use App\Models\User;
@@ -494,9 +494,9 @@ return [
 ```
 
 > [!NOTE]
-The comprehensive [Laravel Prompts](/docs/{{version}}/prompts) documentation includes additional information on the available prompts and their usage.
+全面的 [Laravel Prompts](/docs/{{version}}/prompts) 文档包含了有关可用提示及其用法的更多信息。
 
-If you wish to prompt the user to select or enter [options](#options), you may include prompts in your command's `handle` method. However, if you only wish to prompt the user when they have also been automatically prompted for missing arguments, then you may implement the `afterPromptingForMissingArguments` method:
+如果您希望提示用户选择或输入[选项](#options)，可以在命令的 `handle` 方法中包含提示。但是，如果您只想在用户也被自动提示缺失参数后才提示用户，那么可以实现 `afterPromptingForMissingArguments` 方法：
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -518,12 +518,12 @@ protected function afterPromptingForMissingArguments(InputInterface $input, Outp
 ```
 
 <a name="command-io"></a>
-## Command I/O
+## 命令 I/O
 
 <a name="retrieving-input"></a>
-### Retrieving Input
+### 获取输入
 
-While your command is executing, you will likely need to access the values for the arguments and options accepted by your command. To do so, you may use the `argument` and `option` methods. If an argument or option does not exist, `null` will be returned:
+在命令执行期间，您可能需要访问命令接受的参数和选项的值。为此，您可以使用 `argument` 和 `option` 方法。如果参数或选项不存在，将返回 `null`：
 
 ```php
 /**
@@ -535,13 +535,13 @@ public function handle(): void
 }
 ```
 
-If you need to retrieve all of the arguments as an `array`, call the `arguments` method:
+如果您需要以 `array` 形式获取所有参数，请调用 `arguments` 方法：
 
 ```php
 $arguments = $this->arguments();
 ```
 
-Options may be retrieved just as easily as arguments using the `option` method. To retrieve all of the options as an array, call the `options` method:
+选项可以像参数一样轻松地使用 `option` 方法获取。要以数组形式获取所有选项，请调用 `options` 方法：
 
 ```php
 // Retrieve a specific option...
@@ -551,7 +551,7 @@ $queueName = $this->option('queue');
 $options = $this->options();
 ```
 
-You may use the `input` method to retrieve a command's arguments and options as an `Illuminate\Console\CommandInput` instance, which provides the same typed accessors that are available on HTTP requests and other data containers:
+您可以使用 `input` 方法将命令的参数和选项作为 `Illuminate\Console\CommandInput` 实例获取，该实例提供与 HTTP 请求和其他数据容器相同的类型化访问器：
 
 ```php
 use App\Enums\ReportType;
@@ -567,19 +567,19 @@ public function handle(): void
 }
 ```
 
-The `input` method may also be used to retrieve a single input value from either the arguments or options:
+`input` 方法还可用于从参数或选项中获取单个输入值：
 
 ```php
 $queue = $this->input('queue', 'default');
 ```
 
 <a name="prompting-for-input"></a>
-### Prompting for Input
+### 提示输入
 
 > [!NOTE]
-> [Laravel Prompts](/docs/{{version}}/prompts) is a PHP package for adding beautiful and user-friendly forms to your command-line applications, with browser-like features including placeholder text and validation.
+> [Laravel Prompts](/docs/{{version}}/prompts) 是一个 PHP 包，用于向命令行应用程序添加美观且用户友好的表单，并具有占位符文本和验证等类似浏览器的功能。
 
-In addition to displaying output, you may also ask the user to provide input during the execution of your command. The `ask` method will prompt the user with the given question, accept their input, and then return the user's input back to your command:
+除了显示输出之外，您还可以在命令执行期间要求用户提供输入。`ask` 方法将使用给定的问题提示用户，接受其输入，然后将用户的输入返回给您的命令：
 
 ```php
 /**
@@ -593,22 +593,22 @@ public function handle(): void
 }
 ```
 
-The `ask` method also accepts an optional second argument which specifies the default value that should be returned if no user input is provided:
+`ask` 方法还接受一个可选的第二个参数，用于指定在没有提供用户输入时应返回的默认值：
 
 ```php
 $name = $this->ask('What is your name?', 'Taylor');
 ```
 
-The `secret` method is similar to `ask`, but the user's input will not be visible to them as they type in the console. This method is useful when asking for sensitive information such as passwords:
+`secret` 方法与 `ask` 类似，但用户在控制台中键入时，其输入对他们不可见。此方法在询问密码等敏感信息时很有用：
 
 ```php
 $password = $this->secret('What is the password?');
 ```
 
 <a name="asking-for-confirmation"></a>
-#### Asking for Confirmation
+#### 请求确认
 
-If you need to ask the user for a simple "yes or no" confirmation, you may use the `confirm` method. By default, this method will return `false`. However, if the user enters `y` or `yes` in response to the prompt, the method will return `true`.
+如果您需要向用户询问简单的“是或否”确认，可以使用 `confirm` 方法。默认情况下，此方法将返回 `false`。但是，如果用户响应提示输入 `y` 或 `yes`，该方法将返回 `true`。
 
 ```php
 if ($this->confirm('Do you wish to continue?')) {
@@ -616,7 +616,7 @@ if ($this->confirm('Do you wish to continue?')) {
 }
 ```
 
-If necessary, you may specify that the confirmation prompt should return `true` by default by passing `true` as the second argument to the `confirm` method:
+如有必要，您可以通过将 `true` 作为第二个参数传递给 `true` 方法，指定确认提示默认返回 `confirm`：
 
 ```php
 if ($this->confirm('Do you wish to continue?', true)) {
@@ -625,15 +625,15 @@ if ($this->confirm('Do you wish to continue?', true)) {
 ```
 
 <a name="auto-completion"></a>
-#### Auto-Completion
+#### 自动补全
 
-The `anticipate` method can be used to provide auto-completion for possible choices. The user can still provide any answer, regardless of the auto-completion hints:
+`anticipate` 方法可用于为可能的选项提供自动补全。无论自动补全提示如何，用户仍然可以提供任何答案：
 
 ```php
 $name = $this->anticipate('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-Alternatively, you may pass a closure as the second argument to the `anticipate` method. The closure will be called each time the user types an input character. The closure should accept a string parameter containing the user's input so far, and return an array of options for auto-completion:
+或者，您可以将闭包作为第二个参数传递给 `anticipate` 方法。每次用户键入一个输入字符时都会调用该闭包。闭包应接受一个包含用户当前输入的字符串参数，并返回用于自动补全的选项数组：
 
 ```php
 use App\Models\Address;
@@ -647,9 +647,9 @@ $name = $this->anticipate('What is your address?', function (string $input) {
 ```
 
 <a name="multiple-choice-questions"></a>
-#### Multiple Choice Questions
+#### 多项选择题
 
-If you need to give the user a predefined set of choices when asking a question, you may use the `choice` method. You may set the array index of the default value to be returned if no option is chosen by passing the index as the third argument to the method:
+如果您在提问时需要向用户提供一组预定义的选项，可以使用 `choice` 方法。您可以通过将索引作为第三个参数传递给该方法，设置未选择任何选项时要返回的默认值的数组索引：
 
 ```php
 $name = $this->choice(
@@ -659,7 +659,7 @@ $name = $this->choice(
 );
 ```
 
-In addition, the `choice` method accepts optional fourth and fifth arguments for determining the maximum number of attempts to select a valid response and whether multiple selections are permitted:
+此外，`choice` 方法还接受可选的第四个和第五个参数，用于确定选择有效响应的最大尝试次数以及是否允许选择多项：
 
 ```php
 $name = $this->choice(
@@ -672,9 +672,9 @@ $name = $this->choice(
 ```
 
 <a name="writing-output"></a>
-### Writing Output
+### 写入输出
 
-To send output to the console, you may use the `line`, `newLine`, `info`, `comment`, `question`, `warn`, `alert`, and `error` methods. Each of these methods will use appropriate ANSI colors for their purpose. For example, let's display some general information to the user. Typically, the `info` method will display in the console as green colored text:
+要将输出发送到控制台，您可以使用 `line`、`newLine`、`info`、`comment`、`question`、`warn`、`alert` 和 `error` 方法。这些方法各自会根据其用途使用适当的 ANSI 颜色。例如，让我们向用户显示一些一般信息。通常，`info` 方法会在控制台中显示为绿色文本：
 
 ```php
 /**
@@ -688,19 +688,19 @@ public function handle(): void
 }
 ```
 
-To display an error message, use the `error` method. Error message text is typically displayed in red:
+要显示错误消息，请使用 `error` 方法。错误消息文本通常以红色显示：
 
 ```php
 $this->error('Something went wrong!');
 ```
 
-You may use the `line` method to display plain, uncolored text:
+您可以使用 `line` 方法显示普通、无颜色的文本：
 
 ```php
 $this->line('Display this on the screen');
 ```
 
-You may use the `newLine` method to display a blank line:
+您可以使用 `newLine` 方法显示空行：
 
 ```php
 // Write a single blank line...
@@ -711,9 +711,9 @@ $this->newLine(3);
 ```
 
 <a name="tables"></a>
-#### Tables
+#### 表格
 
-The `table` method makes it easy to correctly format multiple rows / columns of data. All you need to do is provide the column names and the data for the table and Laravel will automatically calculate the appropriate width and height of the table for you:
+`table` 方法使格式化多行/列数据变得简单。您只需提供表格的列名称和数据，Laravel 就会自动为您计算适当的表格宽度和高度：
 
 ```php
 use App\Models\User;
@@ -725,9 +725,9 @@ $this->table(
 ```
 
 <a name="progress-bars"></a>
-#### Progress Bars
+#### 进度条
 
-For long running tasks, it can be helpful to show a progress bar that informs users how complete the task is. Using the `withProgressBar` method, Laravel will display a progress bar and advance its progress for each iteration over a given iterable value:
+对于长时间运行的任务，显示一个进度条来告知用户任务完成程度可能会很有帮助。使用 `withProgressBar` 方法，Laravel 将显示进度条，并为给定可迭代值的每次迭代推进其进度：
 
 ```php
 use App\Models\User;
@@ -737,7 +737,7 @@ $users = $this->withProgressBar(User::all(), function (User $user) {
 });
 ```
 
-Sometimes, you may need more manual control over how a progress bar is advanced. First, define the total number of steps the process will iterate through. Then, advance the progress bar after processing each item:
+有时，您可能需要对进度条的推进方式进行更手动的控制。首先，定义此过程将迭代的总步数。然后，在处理每个项目后推进进度条：
 
 ```php
 $users = App\Models\User::all();
@@ -756,12 +756,12 @@ $bar->finish();
 ```
 
 > [!NOTE]
-> For more advanced options, check out the [Symfony Progress Bar component documentation](https://symfony.com/doc/current/components/console/helpers/progressbar.html).
+> 有关更多高级选项，请查看 [Symfony 进度条组件文档](https://symfony.com/doc/current/components/console/helpers/progressbar.html)。
 
 <a name="registering-commands"></a>
-## Registering Commands
+## 注册命令
 
-By default, Laravel automatically registers all commands within the `app/Console/Commands` directory. However, you can instruct Laravel to scan other directories for Artisan commands using the `withCommands` method in your application's `bootstrap/app.php` file:
+默认情况下，Laravel 会自动注册 `app/Console/Commands` 目录中的所有命令。但是，您可以使用应用程序 `bootstrap/app.php` 文件中的 `withCommands` 方法指示 Laravel 扫描其他目录中的 Artisan 命令：
 
 ```php
 ->withCommands([
@@ -769,7 +769,7 @@ By default, Laravel automatically registers all commands within the `app/Console
 ])
 ```
 
-If necessary, you may also manually register commands by providing the command's class name to the `withCommands` method:
+如有必要，您还可以通过将命令的类名提供给 `withCommands` 方法来手动注册命令：
 
 ```php
 use App\Domain\Orders\Commands\SendEmails;
@@ -779,12 +779,12 @@ use App\Domain\Orders\Commands\SendEmails;
 ])
 ```
 
-When Artisan boots, all the commands in your application will be resolved by the [service container](/docs/{{version}}/container) and registered with Artisan.
+当 Artisan 启动时，应用程序中的所有命令将由[服务容器](/docs/{{version}}/container)解析并向 Artisan 注册。
 
 <a name="programmatically-executing-commands"></a>
-## Programmatically Executing Commands
+## 以编程方式执行命令
 
-Sometimes you may wish to execute an Artisan command outside of the CLI. For example, you may wish to execute an Artisan command from a route or controller. You may use the `call` method on the `Artisan` facade to accomplish this. The `call` method accepts either the command's signature name or class name as its first argument, and an array of command parameters as the second argument. The exit code will be returned:
+有时您可能希望在 CLI 之外执行 Artisan 命令。例如，您可能希望从路由或控制器执行 Artisan 命令。您可以使用 `Artisan` 门面上的 `call` 方法来实现。`call` 方法接受命令的签名名称或类名作为其第一个参数，以及命令参数数组作为第二个参数。将返回退出码：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -799,16 +799,16 @@ Route::post('/user/{user}/mail', function (string $user) {
 });
 ```
 
-Alternatively, you may pass the entire Artisan command to the `call` method as a string:
+或者，您可以将整个 Artisan 命令作为字符串传递给 `call` 方法：
 
 ```php
 Artisan::call('mail:send 1 --queue=default');
 ```
 
 <a name="passing-array-values"></a>
-#### Passing Array Values
+#### 传递数组值
 
-If your command defines an option that accepts an array, you may pass an array of values to that option:
+如果您的命令定义了一个接受数组的选项，您可以为该选项传递一个值数组：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -822,9 +822,9 @@ Route::post('/mail', function () {
 ```
 
 <a name="passing-boolean-values"></a>
-#### Passing Boolean Values
+#### 传递布尔值
 
-If you need to specify the value of an option that does not accept string values, such as the `--force` flag on the `migrate:refresh` command, you should pass `true` or `false` as the value of the option:
+如果您需要指定不接受字符串值的选项的值，例如 `migrate:refresh` 命令上的 `--force` 标志，则应传递 `true` 或 `false` 作为该选项的值：
 
 ```php
 $exitCode = Artisan::call('migrate:refresh', [
@@ -833,9 +833,9 @@ $exitCode = Artisan::call('migrate:refresh', [
 ```
 
 <a name="queueing-artisan-commands"></a>
-#### Queueing Artisan Commands
+#### 将 Artisan 命令加入队列
 
-Using the `queue` method on the `Artisan` facade, you may even queue Artisan commands so they are processed in the background by your [queue workers](/docs/{{version}}/queues). Before using this method, make sure you have configured your queue and are running a queue listener:
+使用 `Artisan` 门面上的 `queue` 方法，您甚至可以将 Artisan 命令加入队列，以便由[队列 worker](/docs/{{version}}/queues)在后台处理。在使用此方法之前，请确保您已配置队列并正在运行队列监听器：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -850,7 +850,7 @@ Route::post('/user/{user}/mail', function (string $user) {
 });
 ```
 
-Using the `onConnection` and `onQueue` methods, you may specify the connection or queue the Artisan command should be dispatched to:
+使用 `onConnection` 和 `onQueue` 方法，您可以指定 Artisan 命令应分发到的连接或队列：
 
 ```php
 Artisan::queue('mail:send', [
@@ -859,9 +859,9 @@ Artisan::queue('mail:send', [
 ```
 
 <a name="calling-commands-from-other-commands"></a>
-### Calling Commands From Other Commands
+### 从其他命令调用命令
 
-Sometimes you may wish to call other commands from an existing Artisan command. You may do so using the `call` method. This `call` method accepts the command name and an array of command arguments / options:
+有时您可能希望从现有 Artisan 命令调用其他命令。您可以使用 `call` 方法来做到这一点。此 `call` 方法接受命令名称以及命令参数/选项数组：
 
 ```php
 /**
@@ -877,7 +877,7 @@ public function handle(): void
 }
 ```
 
-If you would like to call another console command and suppress all of its output, you may use the `callSilently` method. The `callSilently` method has the same signature as the `call` method:
+如果您想调用另一个控制台命令并抑制其所有输出，可以使用 `callSilently` 方法。`callSilently` 方法与 `call` 方法具有相同的签名：
 
 ```php
 $this->callSilently('mail:send', [
@@ -886,9 +886,9 @@ $this->callSilently('mail:send', [
 ```
 
 <a name="signal-handling"></a>
-## Signal Handling
+## 信号处理
 
-As you may know, operating systems allow signals to be sent to running processes. For example, the `SIGTERM` signal is how operating systems ask a program to terminate gracefully. If you wish to listen for signals in your Artisan console commands and execute code when they occur, you may use the `trap` method:
+您可能知道，操作系统允许向正在运行的进程发送信号。例如，`SIGTERM` 信号是操作系统要求程序优雅终止的方式。如果您希望在 Artisan 控制台命令中监听信号并在信号发生时执行代码，可以使用 `trap` 方法：
 
 ```php
 /**
@@ -904,7 +904,7 @@ public function handle(): void
 }
 ```
 
-To listen for multiple signals at once, you may provide an array of signals to the `trap` method:
+要一次监听多个信号，您可以将信号数组提供给 `trap` 方法：
 
 ```php
 $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
@@ -915,22 +915,22 @@ $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
 ```
 
 <a name="the-dev-command"></a>
-## The Dev Command
+## dev 命令
 
-The `dev` Artisan command starts all of the processes needed for local development in a single terminal window. By default, it concurrently runs the PHP development server, a queue worker, log tailing via [Pail](/docs/{{version}}/logging#tailing-log-messages-using-pail), and Vite asset compilation:
+`dev` Artisan 命令在单个终端窗口中启动本地开发所需的所有进程。默认情况下，它会并发运行 PHP 开发服务器、队列 worker、通过 [Pail](/docs/{{version}}/logging#tailing-log-messages-using-pail) 进行的日志尾部跟踪以及 Vite 资源编译：
 
 ```shell
 php artisan dev
 ```
 
-Under the hood, the `dev` command uses the `@laravel/multiplex` npm package to manage the processes, giving each process its own tab with searchable, scrollable output. Each process is labeled and color-coded so you can easily distinguish between them. If a process crashes, it will be restarted automatically, and when you quit, all of the output is written back to your terminal so nothing is lost.
+在底层，`dev` 命令使用 `@laravel/multiplex` npm 包来管理进程，为每个进程提供独立的标签页，输出可搜索、可滚动。每个进程都有标签和颜色编码，以便您可以轻松区分它们。如果进程崩溃，它将自动重启；当您退出时，所有输出都会写回您的终端，因此不会丢失任何内容。
 
 > [!NOTE]
-> The `dev` command requires Node 22.13 or later. On Windows, it falls back to the `concurrently` npm package and the tabbed interface is not available.
+> `dev` 命令需要 Node 22.13 或更高版本。在 Windows 上，它会回退到 `concurrently` npm 包，并且标签页界面不可用。
 
-The default processes are:
+默认进程如下：
 
-| Name | Command |
+| 名称 | 命令 |
 | --- | --- |
 | `server` | `php artisan serve` |
 | `queue` | `php artisan queue:listen --tries=1 --timeout=0` |
@@ -938,12 +938,12 @@ The default processes are:
 | `vite` | `npm run dev` |
 
 > [!NOTE]
-> The `vite` process automatically detects your Node package manager (npm, pnpm, Yarn, or Bun) and uses the appropriate run command.
+> `vite` 进程会自动检测您的 Node 包管理器（npm、pnpm、Yarn 或 Bun），并使用相应的运行命令。
 
 <a name="customizing-dev-processes"></a>
-### Customizing Dev Processes
+### 自定义 dev 进程
 
-You may customize the processes that the `dev` command runs by using the `DevCommands` class, typically within the `boot` method of your application's `AppServiceProvider`. The `register` method accepts a command string and an optional name:
+您可以使用 `DevCommands` 类自定义 `dev` 命令运行的进程，通常位于应用程序 `AppServiceProvider` 的 `boot` 方法中。`register` 方法接受命令字符串和一个可选名称：
 
 ```php
 use Illuminate\Foundation\DevCommands;
@@ -957,13 +957,13 @@ public function boot(): void
 }
 ```
 
-When registering an Artisan command, you may use the `artisan` method which automatically prefixes the command with `php artisan`:
+注册 Artisan 命令时，您可以使用 `artisan` 方法，它会自动为命令添加 `php artisan` 前缀：
 
 ```php
 DevCommands::artisan('horizon', 'horizon');
 ```
 
-Likewise, the `node` method prefixes the command with your detected package manager's run command (e.g. `npm run`), and the `nodeExec` method prefixes the command with the package manager's exec command (e.g. `npx`):
+同样，`node` 方法会为命令添加检测到的包管理器的运行命令前缀（例如 `npm run`），而 `nodeExec` 方法会为命令添加包管理器的 exec 命令前缀（例如 `npx`）：
 
 ```php
 DevCommands::node('storybook', 'storybook');
@@ -971,13 +971,13 @@ DevCommands::node('storybook', 'storybook');
 DevCommands::nodeExec('tailwindcss -i resources/css/app.css -o public/css/app.css --watch', 'tailwind');
 ```
 
-If you register a process with the same name as a default process, your process will replace the default. For example, you may customize the server process to use a different port:
+如果您注册的进程与默认进程同名，您的进程将替换默认进程。例如，您可以自定义服务器进程以使用不同的端口：
 
 ```php
 DevCommands::artisan('serve --host=localhost --port=9000', 'server');
 ```
 
-You may also customize the color of a process label in your terminal. The available color methods are `blue`, `purple`, `pink`, `orange`, `green`, and `yellow`. You may also pass a custom hex color to the `color` method:
+您还可以自定义终端中进程标签的颜色。可用的颜色方法有 `blue`、`purple`、`pink`、`orange`、`green` 和 `yellow`。您还可以向 `color` 方法传递自定义十六进制颜色：
 
 ```php
 DevCommands::register('my-command', 'my-process')->green();
@@ -985,33 +985,33 @@ DevCommands::register('my-command', 'my-process')->green();
 DevCommands::register('my-command', 'my-process')->color('#ff6347');
 ```
 
-To see all registered dev processes without starting them, use the `dev:list` command:
+要在不启动它们的情况下查看所有已注册的 dev 进程，请使用 `dev:list` 命令：
 
 ```shell
 php artisan dev:list
 ```
 
 <a name="restarting-failed-processes"></a>
-#### Restarting Failed Processes
+#### 重启失败的进程
 
-If a process crashes, Laravel will restart it after a short delay, up to five times, before marking it as failed. A process that dies within a second of starting is not restarted, since it likely never started successfully in the first place. Restarting a process manually with `r` resets the counter.
+如果进程崩溃，Laravel 将在短暂延迟后重启它，最多五次，然后将其标记为失败。在启动后一秒内死亡的进程不会被重启，因为它很可能一开始就没有成功启动。使用 `r` 手动重启进程会重置计数器。
 
-You may disable this behavior for a single run using the `--no-restart` option:
+您可以使用 `--no-restart` 选项为单次运行禁用此行为：
 
 ```shell
 php artisan dev --no-restart
 ```
 
-Or, you may disable it for your entire application using the `disableAutoRestart` method:
+或者，您可以使用 `disableAutoRestart` 方法为整个应用程序禁用它：
 
 ```php
 DevCommands::disableAutoRestart();
 ```
 
 <a name="filtering-dev-processes"></a>
-### Filtering Dev Processes
+### 过滤 dev 进程
 
-You may instruct the `dev` command to only run specific processes when it is invoked using the `only` method. Similarly, you may exclude specific processes using the `except` method:
+您可以使用 `only` 方法指示 `dev` 命令在调用时仅运行特定进程。同样，您可以使用 `except` 方法排除特定进程：
 
 ```php
 // Only run the server and vite processes...
@@ -1021,7 +1021,7 @@ DevCommands::only('server', 'vite');
 DevCommands::except('queue');
 ```
 
-You may exclude commands registered by packages or Laravel's default commands using the `withoutVendorCommands` and `withoutDefaultCommands` methods:
+您可以使用 `withoutVendorCommands` 和 `withoutDefaultCommands` 方法排除由包或 Laravel 的默认命令注册的命令：
 
 ```php
 DevCommands::withoutVendorCommands();
@@ -1030,17 +1030,17 @@ DevCommands::withoutDefaultCommands();
 ```
 
 <a name="stub-customization"></a>
-## Stub Customization
+## 存根自定义
 
-The Artisan console's `make` commands are used to create a variety of classes, such as controllers, jobs, migrations, and tests. These classes are generated using "stub" files that are populated with values based on your input. However, you may want to make small changes to files generated by Artisan. To accomplish this, you may use the `stub:publish` command to publish the most common stubs to your application so that you can customize them:
+Artisan 控制台的 `make` 命令用于创建各种类，例如控制器、任务、迁移和测试。这些类使用“存根”文件生成，其中的值根据您的输入填充。但是，您可能希望对 Artisan 生成的文件进行小幅修改。为此，您可以使用 `stub:publish` 命令将最常见的存根发布到您的应用程序，以便对其进行自定义：
 
 ```shell
 php artisan stub:publish
 ```
 
-The published stubs will be located within a `stubs` directory in the root of your application. Any changes you make to these stubs will be reflected when you generate their corresponding classes using Artisan's `make` commands.
+发布的存根将位于应用程序根目录下的 `stubs` 目录中。当您使用 Artisan 的 `make` 命令生成相应的类时，您对这些存根所做的任何更改都会反映出来。
 
 <a name="events"></a>
-## Events
+## 事件
 
-Artisan dispatches three events when running commands: `Illuminate\Console\Events\ArtisanStarting`, `Illuminate\Console\Events\CommandStarting`, and `Illuminate\Console\Events\CommandFinished`. The `ArtisanStarting` event is dispatched immediately when Artisan starts running. Next, the `CommandStarting` event is dispatched immediately before a command runs. Finally, the `CommandFinished` event is dispatched once a command finishes executing.
+Artisan 在运行命令时分发三个事件：`Illuminate\Console\Events\ArtisanStarting`、`Illuminate\Console\Events\CommandStarting` 和 `Illuminate\Console\Events\CommandFinished`。`ArtisanStarting` 事件在 Artisan 开始运行时立即分发。接下来，`CommandStarting` 事件在命令运行前立即分发。最后，`CommandFinished` 事件在命令执行完成后分发。

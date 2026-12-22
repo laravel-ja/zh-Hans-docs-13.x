@@ -1,34 +1,34 @@
-# HTTP Responses
+# HTTP 响应
 
-- [Creating Responses](#creating-responses)
-    - [Attaching Headers to Responses](#attaching-headers-to-responses)
-    - [Attaching Cookies to Responses](#attaching-cookies-to-responses)
-    - [Cookies and Encryption](#cookies-and-encryption)
-- [Redirects](#redirects)
-    - [Redirecting to Named Routes](#redirecting-named-routes)
-    - [Redirecting to Controller Actions](#redirecting-controller-actions)
-    - [Redirecting to External Domains](#redirecting-external-domains)
-    - [Redirecting With Flashed Session Data](#redirecting-with-flashed-session-data)
-- [Other Response Types](#other-response-types)
-    - [View Responses](#view-responses)
-    - [JSON Responses](#json-responses)
-    - [Markdown Responses](#markdown-responses)
-    - [File Downloads](#file-downloads)
-    - [File Responses](#file-responses)
-- [Streamed Responses](#streamed-responses)
-    - [Consuming Streamed Responses](#consuming-streamed-responses)
-    - [Streamed JSON Responses](#streamed-json-responses)
-    - [Event Streams (SSE)](#event-streams)
-    - [Streamed Downloads](#streamed-downloads)
-- [Response Macros](#response-macros)
+- [创建响应](#creating-responses)
+    - [向响应附加标头](#attaching-headers-to-responses)
+    - [向响应附加 Cookie](#attaching-cookies-to-responses)
+    - [Cookie 与加密](#cookies-and-encryption)
+- [重定向](#redirects)
+    - [重定向到命名路由](#redirecting-named-routes)
+    - [重定向到控制器动作](#redirecting-controller-actions)
+    - [重定向到外部域名](#redirecting-external-domains)
+    - [携带闪存会话数据进行重定向](#redirecting-with-flashed-session-data)
+- [其他响应类型](#other-response-types)
+    - [视图响应](#view-responses)
+    - [JSON 响应](#json-responses)
+    - [Markdown 响应](#markdown-responses)
+    - [文件下载](#file-downloads)
+    - [文件响应](#file-responses)
+- [流式响应](#streamed-responses)
+    - [消费流式响应](#consuming-streamed-responses)
+    - [流式 JSON 响应](#streamed-json-responses)
+    - [事件流 (SSE)](#event-streams)
+    - [流式下载](#streamed-downloads)
+- [响应宏](#response-macros)
 
 <a name="creating-responses"></a>
-## Creating Responses
+## 创建响应
 
 <a name="strings-arrays"></a>
-#### Strings and Arrays
+#### 字符串与数组
 
-All routes and controllers should return a response to be sent back to the user's browser. Laravel provides several different ways to return responses. The most basic response is returning a string from a route or controller. The framework will automatically convert the string into a full HTTP response:
+所有路由和控制器都应返回一个响应，以发送回用户的浏览器。Laravel 提供了多种不同的方式来返回响应。最基本的响应是从路由或控制器返回一个字符串。框架会自动将该字符串转换为完整的 HTTP 响应：
 
 ```php
 Route::get('/', function () {
@@ -36,7 +36,7 @@ Route::get('/', function () {
 });
 ```
 
-In addition to returning strings from your routes and controllers, you may also return arrays. The framework will automatically convert the array into a JSON response:
+除了从路由和控制器返回字符串之外，您还可以返回数组。框架会自动将该数组转换为 JSON 响应：
 
 ```php
 Route::get('/', function () {
@@ -45,14 +45,14 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> Did you know you can also return [Eloquent collections](/docs/{{version}}/eloquent-collections) from your routes or controllers? They will automatically be converted to JSON. Give it a shot!
+> 您知道还可以从路由或控制器返回 [Eloquent 集合](/docs/{{version}}/eloquent-collections)吗？它们会自动被转换为 JSON。不妨试一试！
 
 <a name="response-objects"></a>
-#### Response Objects
+#### 响应对象
 
-Typically, you won't just be returning simple strings or arrays from your route actions. Instead, you will be returning full `Illuminate\Http\Response` instances or [views](/docs/{{version}}/views).
+通常，您不会只是从路由动作返回简单的字符串或数组。相反，您将返回完整的 `Illuminate\Http\Response` 实例或[视图](/docs/{{version}}/views)。
 
-Returning a full `Response` instance allows you to customize the response's HTTP status code and headers. A `Response` instance inherits from the `Symfony\Component\HttpFoundation\Response` class, which provides a variety of methods for building HTTP responses:
+返回完整的 `Response` 实例允许您自定义响应的 HTTP 状态码和标头。`Response` 实例继承自 `Symfony\Component\HttpFoundation\Response` 类，该类提供了多种用于构建 HTTP 响应的方法：
 
 ```php
 Route::get('/home', function () {
@@ -62,9 +62,9 @@ Route::get('/home', function () {
 ```
 
 <a name="eloquent-models-and-collections"></a>
-#### Eloquent Models and Collections
+#### Eloquent 模型与集合
 
-You may also return [Eloquent ORM](/docs/{{version}}/eloquent) models and collections directly from your routes and controllers. When you do, Laravel will automatically convert the models and collections to JSON responses while respecting the model's [hidden attributes](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json):
+您还可以直接从路由和控制器返回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型和集合。这样做时，Laravel 会自动将模型和集合转换为 JSON 响应，同时尊重模型的[隐藏属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
 
 ```php
 use App\Models\User;
@@ -75,9 +75,9 @@ Route::get('/user/{user}', function (User $user) {
 ```
 
 <a name="attaching-headers-to-responses"></a>
-### Attaching Headers to Responses
+### 向响应附加标头
 
-Keep in mind that most response methods are chainable, allowing for the fluent construction of response instances. For example, you may use the `header` method to add a series of headers to the response before sending it back to the user:
+请记住，大多数响应方法都是可链式调用的，从而允许流畅地构建响应实例。例如，您可以使用 `header` 方法在将响应发送回用户之前向其添加一系列标头：
 
 ```php
 return response($content)
@@ -86,7 +86,7 @@ return response($content)
     ->header('X-Header-Two', 'Header Value');
 ```
 
-Or, you may use the `withHeaders` method to specify an array of headers to be added to the response:
+或者，您可以使用 `withHeaders` 方法指定要添加到响应的标头数组：
 
 ```php
 return response($content)
@@ -97,7 +97,7 @@ return response($content)
     ]);
 ```
 
-You can remove specific headers from an outgoing response using the `withoutHeader` method:
+您可以使用 `withoutHeader` 方法从发出的响应中移除特定的标头：
 
 ```php
 return response($content)->withoutHeader('X-Debug');
@@ -106,9 +106,9 @@ return response($content)->withoutHeader(['X-Debug', 'X-Powered-By']);
 ```
 
 <a name="cache-control-middleware"></a>
-#### Cache Control Middleware
+#### 缓存控制中间件
 
-Laravel includes a `cache.headers` middleware, which may be used to quickly set the `Cache-Control` header for a group of routes. Directives should be provided using the "snake case" equivalent of the corresponding cache-control directive and should be separated by a semicolon. If `etag` is specified in the list of directives, an xxh128 hash of the response content will automatically be set as the ETag identifier:
+Laravel 包含一个 `cache.headers` 中间件，可用于快速为一组路由设置 `Cache-Control` 标头。指令应使用对应 cache-control 指令的“蛇形命名”（snake case）形式提供，并以分号分隔。如果指令列表中指定了 `etag`，则响应内容的 xxh128 哈希将自动被设置为 ETag 标识符：
 
 ```php
 Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_revalidate=600;etag')->group(function () {
@@ -123,9 +123,9 @@ Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_reva
 ```
 
 <a name="attaching-cookies-to-responses"></a>
-### Attaching Cookies to Responses
+### 向响应附加 Cookie
 
-You may attach a cookie to an outgoing `Illuminate\Http\Response` instance using the `cookie` method. You should pass the name, value, and the number of minutes the cookie should be considered valid to this method:
+您可以使用 `cookie` 方法将 Cookie 附加到发出的 `Illuminate\Http\Response` 实例。您应该向该方法传递名称、值以及该 Cookie 被视为有效的分钟数：
 
 ```php
 return response('Hello World')->cookie(
@@ -133,7 +133,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-The `cookie` method also accepts a few more arguments which are used less frequently. Generally, these arguments have the same purpose and meaning as the arguments that would be given to PHP's native [setcookie](https://secure.php.net/manual/en/function.setcookie.php) method:
+`cookie` 方法还接受一些较少使用的额外参数。通常，这些参数的用途和含义与传递给 PHP 原生 [setcookie](https://secure.php.net/manual/en/function.setcookie.php) 方法的参数相同：
 
 ```php
 return response('Hello World')->cookie(
@@ -141,7 +141,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-If you would like to ensure that a cookie is sent with the outgoing response but you do not yet have an instance of that response, you can use the `Cookie` facade to "queue" cookies for attachment to the response when it is sent. The `queue` method accepts the arguments needed to create a cookie instance. These cookies will be attached to the outgoing response before it is sent to the browser:
+如果您希望确保 Cookie 随发出的响应一起发送，但您还没有该响应的实例，您可以使用 `Cookie` 门面来“排队” Cookie，以便在响应发送时将其附加。`queue` 方法接受创建 Cookie 实例所需的参数。这些 Cookie 将在响应发送到浏览器之前附加到发出的响应：
 
 ```php
 use Illuminate\Support\Facades\Cookie;
@@ -150,9 +150,9 @@ Cookie::queue('name', 'value', $minutes);
 ```
 
 <a name="generating-cookie-instances"></a>
-#### Generating Cookie Instances
+#### 生成 Cookie 实例
 
-If you would like to generate a `Symfony\Component\HttpFoundation\Cookie` instance that can be attached to a response instance at a later time, you may use the global `cookie` helper. This cookie will not be sent back to the client unless it is attached to a response instance:
+如果您希望生成一个可以在稍后附加到响应实例的 `Symfony\Component\HttpFoundation\Cookie` 实例，您可以使用全局 `cookie` 辅助函数。除非该 Cookie 被附加到响应实例，否则它不会被发送回客户端：
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -161,9 +161,9 @@ return response('Hello World')->cookie($cookie);
 ```
 
 <a name="expiring-cookies-early"></a>
-#### Expiring Cookies Early
+#### 提前使 Cookie 过期
 
-You may remove a cookie by expiring it via the `withoutCookie` or `withoutCookies` method of an outgoing response:
+您可以通过发出响应的 `withoutCookie` 或 `withoutCookies` 方法使 Cookie 过期来移除它：
 
 ```php
 return response('Hello World')->withoutCookie('name');
@@ -175,16 +175,16 @@ return response('Hello World')->withoutCookies([
 ]);
 ```
 
-If you do not yet have an instance of the outgoing response, you may use the `Cookie` facade's `expire` method to expire a cookie:
+如果您还没有发出响应的实例，您可以使用 `Cookie` 门面的 `expire` 方法使 Cookie 过期：
 
 ```php
 Cookie::expire('name');
 ```
 
 <a name="cookies-and-encryption"></a>
-### Cookies and Encryption
+### Cookie 与加密
 
-By default, thanks to the `Illuminate\Cookie\Middleware\EncryptCookies` middleware, all cookies generated by Laravel are encrypted and signed so that they can't be modified or read by the client. If you would like to disable encryption for a subset of cookies generated by your application, you may use the `encryptCookies` method in your application's `bootstrap/app.php` file:
+默认情况下，得益于 `Illuminate\Cookie\Middleware\EncryptCookies` 中间件，Laravel 生成的所有 Cookie 都会经过加密和签名，因此客户端无法修改或读取它们。如果您希望为应用程序生成的某一部分 Cookie 禁用加密，您可以在应用程序的 `bootstrap/app.php` 文件中使用 `encryptCookies` 方法：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -195,12 +195,12 @@ By default, thanks to the `Illuminate\Cookie\Middleware\EncryptCookies` middlewa
 ```
 
 > [!NOTE]
-> In general, cookie encryption should never be disabled, as this exposes your cookies to potential client-side data exposure and tampering.
+> 通常情况下，绝不应禁用 Cookie 加密，因为这会使得您的 Cookie 面临潜在的客户端数据泄露和篡改风险。
 
 <a name="redirects"></a>
-## Redirects
+## 重定向
 
-Redirect responses are instances of the `Illuminate\Http\RedirectResponse` class, and contain the proper headers needed to redirect the user to another URL. There are several ways to generate a `RedirectResponse` instance. The simplest method is to use the global `redirect` helper:
+重定向响应是 `Illuminate\Http\RedirectResponse` 类的实例，包含将用户重定向到另一个 URL 所需的适当标头。有几种方法可以生成 `RedirectResponse` 实例。最简单的方法是使用全局 `redirect` 辅助函数：
 
 ```php
 Route::get('/dashboard', function () {
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-Sometimes you may wish to redirect the user to their previous location, such as when a submitted form is invalid. You may do so by using the global `back` helper function. Since this feature utilizes the [session](/docs/{{version}}/session), make sure the route calling the `back` function is using the `web` middleware group:
+有时您可能希望将用户重定向到他们之前的位置，例如当提交的表单无效时。您可以使用全局 `back` 辅助函数来实现。由于此功能利用了[会话](/docs/{{version}}/session)，请确保调用 `back` 函数的路由使用了 `web` 中间件组：
 
 ```php
 Route::post('/user/profile', function () {
@@ -219,15 +219,15 @@ Route::post('/user/profile', function () {
 ```
 
 <a name="redirecting-named-routes"></a>
-### Redirecting to Named Routes
+### 重定向到命名路由
 
-When you call the `redirect` helper with no parameters, an instance of `Illuminate\Routing\Redirector` is returned, allowing you to call any method on the `Redirector` instance. For example, to generate a `RedirectResponse` to a named route, you may use the `route` method:
+当您不带参数调用 `redirect` 辅助函数时，会返回一个 `Illuminate\Routing\Redirector` 实例，允许您在该 `Redirector` 实例上调用任何方法。例如，要生成指向命名路由的 `RedirectResponse`，您可以使用 `route` 方法：
 
 ```php
 return redirect()->route('login');
 ```
 
-If your route has parameters, you may pass them as the second argument to the `route` method:
+如果您的路由带有参数，您可以将其作为第二个参数传递给 `route` 方法：
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -236,9 +236,9 @@ return redirect()->route('profile', ['id' => 1]);
 ```
 
 <a name="populating-parameters-via-eloquent-models"></a>
-#### Populating Parameters via Eloquent Models
+#### 通过 Eloquent 模型填充参数
 
-If you are redirecting to a route with an "ID" parameter that is being populated from an Eloquent model, you may pass the model itself. The ID will be extracted automatically:
+如果您要重定向到带有“ID”参数且该参数由 Eloquent 模型填充的路由，您可以直接传递该模型。ID 将被自动提取：
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -246,7 +246,7 @@ If you are redirecting to a route with an "ID" parameter that is being populated
 return redirect()->route('profile', [$user]);
 ```
 
-If you would like to customize the value that is placed in the route parameter, you can specify the column in the route parameter definition (`/profile/{id:slug}`) or you can override the `getRouteKey` method on your Eloquent model:
+如果您希望自定义放置到路由参数中的值，您可以在路由参数定义中指定列（`/profile/{id:slug}`），或者覆盖 Eloquent 模型上的 `getRouteKey` 方法：
 
 ```php
 /**
@@ -259,9 +259,9 @@ public function getRouteKey(): mixed
 ```
 
 <a name="redirecting-controller-actions"></a>
-### Redirecting to Controller Actions
+### 重定向到控制器动作
 
-You may also generate redirects to [controller actions](/docs/{{version}}/controllers). To do so, pass the controller and action name to the `action` method:
+您还可以生成到[控制器动作](/docs/{{version}}/controllers)的重定向。为此，请将控制器和动作名称传递给 `action` 方法：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -269,7 +269,7 @@ use App\Http\Controllers\UserController;
 return redirect()->action([UserController::class, 'index']);
 ```
 
-If your controller route requires parameters, you may pass them as the second argument to the `action` method:
+如果您的控制器路由需要参数，您可以将其作为第二个参数传递给 `action` 方法：
 
 ```php
 return redirect()->action(
@@ -278,18 +278,18 @@ return redirect()->action(
 ```
 
 <a name="redirecting-external-domains"></a>
-### Redirecting to External Domains
+### 重定向到外部域名
 
-Sometimes you may need to redirect to a domain outside of your application. You may do so by calling the `away` method, which creates a `RedirectResponse` without any additional URL encoding, validation, or verification:
+有时您可能需要重定向到应用程序之外的域名。您可以通过调用 `away` 方法来实现，该方法会创建一个 `RedirectResponse`，而不会进行任何额外的 URL 编码、验证或校验：
 
 ```php
 return redirect()->away('https://www.google.com');
 ```
 
 <a name="redirecting-with-flashed-session-data"></a>
-### Redirecting With Flashed Session Data
+### 携带闪存会话数据进行重定向
 
-Redirecting to a new URL and [flashing data to the session](/docs/{{version}}/session#flash-data) are usually done at the same time. Typically, this is done after successfully performing an action when you flash a success message to the session. For convenience, you may create a `RedirectResponse` instance and flash data to the session in a single, fluent method chain:
+重定向到新 URL 和[将数据闪存到会话](/docs/{{version}}/session#flash-data)通常同时进行。通常，这是在成功执行某个动作后将成功消息闪存到会话时完成的。为了方便，您可以在单个流畅的方法链中创建 `RedirectResponse` 实例并将数据闪存到会话：
 
 ```php
 Route::post('/user/profile', function () {
@@ -299,7 +299,7 @@ Route::post('/user/profile', function () {
 });
 ```
 
-After the user is redirected, you may display the flashed message from the [session](/docs/{{version}}/session). For example, using [Blade syntax](/docs/{{version}}/blade):
+用户被重定向后，您可以显示来自[会话](/docs/{{version}}/session)的闪存消息。例如，使用 [Blade 语法](/docs/{{version}}/blade)：
 
 ```blade
 @if (session('status'))
@@ -310,23 +310,23 @@ After the user is redirected, you may display the flashed message from the [sess
 ```
 
 <a name="redirecting-with-input"></a>
-#### Redirecting With Input
+#### 携带输入进行重定向
 
-You may use the `withInput` method provided by the `RedirectResponse` instance to flash the current request's input data to the session before redirecting the user to a new location. This is typically done if the user has encountered a validation error. Once the input has been flashed to the session, you may easily [retrieve it](/docs/{{version}}/requests#retrieving-old-input) during the next request to repopulate the form:
+您可以使用 `RedirectResponse` 实例提供的 `withInput` 方法，在将用户重定向到新位置之前将当前请求的输入数据闪存到会话。如果用户遇到了验证错误，通常会这样做。一旦输入被闪存到会话，您就可以在下一个请求期间轻松地[检索它](/docs/{{version}}/requests#retrieving-old-input)以重新填充表单：
 
 ```php
 return back()->withInput();
 ```
 
 <a name="other-response-types"></a>
-## Other Response Types
+## 其他响应类型
 
-The `response` helper may be used to generate other types of response instances. When the `response` helper is called without arguments, an implementation of the `Illuminate\Contracts\Routing\ResponseFactory` [contract](/docs/{{version}}/contracts) is returned. This contract provides several helpful methods for generating responses.
+`response` 辅助函数可用于生成其他类型的响应实例。当不带参数调用 `response` 辅助函数时，会返回一个 `Illuminate\Contracts\Routing\ResponseFactory` [契约](/docs/{{version}}/contracts)的实现。该契约提供了几个有用的方法来生成响应。
 
 <a name="view-responses"></a>
-### View Responses
+### 视图响应
 
-If you need control over the response's status and headers but also need to return a [view](/docs/{{version}}/views) as the response's content, you should use the `view` method:
+如果您需要控制响应的状态和标头，同时也需要返回一个[视图](/docs/{{version}}/views)作为响应的内容，您应该使用 `view` 方法：
 
 ```php
 return response()
@@ -334,12 +334,12 @@ return response()
     ->header('Content-Type', $type);
 ```
 
-Of course, if you do not need to pass a custom HTTP status code or custom headers, you may use the global `view` helper function.
+当然，如果您不需要传递自定义的 HTTP 状态码或自定义标头，您可以使用全局 `view` 辅助函数。
 
 <a name="json-responses"></a>
-### JSON Responses
+### JSON 响应
 
-The `json` method will automatically set the `Content-Type` header to `application/json`, as well as convert the given array to JSON using the `json_encode` PHP function:
+`json` 方法会自动将 `Content-Type` 标头设置为 `application/json`，并使用 `json_encode` PHP 函数将给定的数组转换为 JSON：
 
 ```php
 return response()->json([
@@ -348,7 +348,7 @@ return response()->json([
 ]);
 ```
 
-If you would like to create a JSONP response, you may use the `json` method in combination with the `withCallback` method:
+如果您想创建 JSONP 响应，您可以将 `json` 方法与 `withCallback` 方法结合使用：
 
 ```php
 return response()
@@ -357,24 +357,24 @@ return response()
 ```
 
 <a name="markdown-responses"></a>
-### Markdown Responses
+### Markdown 响应
 
-The `markdown` method may be used to return Markdown content with the `Content-Type` header set to `text/markdown`:
+`markdown` 方法可用于返回 Markdown 内容，并将 `Content-Type` 标头设置为 `text/markdown`：
 
 ```php
 return response()->markdown("# Hello\n\nWorld");
 ```
 
-You may pass a custom HTTP status code and an array of additional headers as the second and third arguments:
+您可以将自定义的 HTTP 状态码和额外标头数组作为第二个和第三个参数传递：
 
 ```php
 return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
 ```
 
 <a name="file-downloads"></a>
-### File Downloads
+### 文件下载
 
-The `download` method may be used to generate a response that forces the user's browser to download the file at the given path. The `download` method accepts a filename as the second argument to the method, which will determine the filename that is seen by the user downloading the file. Finally, you may pass an array of HTTP headers as the third argument to the method:
+`download` 方法可用于生成一个响应，强制用户的浏览器下载给定路径下的文件。`download` 方法接受一个文件名作为该方法的第二个参数，它将决定用户下载文件时看到的文件名。最后，您可以将 HTTP 标头数组作为该方法的第三个参数传递：
 
 ```php
 return response()->download($pathToFile);
@@ -383,12 +383,12 @@ return response()->download($pathToFile, $name, $headers);
 ```
 
 > [!WARNING]
-> Symfony HttpFoundation, which manages file downloads, requires the file being downloaded to have an ASCII filename.
+> 负责管理文件下载的 Symfony HttpFoundation 要求被下载的文件具有 ASCII 文件名。
 
 <a name="file-responses"></a>
-### File Responses
+### 文件响应
 
-The `file` method may be used to display a file, such as an image or PDF, directly in the user's browser instead of initiating a download. This method accepts the absolute path to the file as its first argument and an array of headers as its second argument:
+`file` 方法可用于直接在用户的浏览器中显示文件（例如图像或 PDF），而不是启动下载。该方法接受文件的绝对路径作为第一个参数，以及标头数组作为第二个参数：
 
 ```php
 return response()->file($pathToFile);
@@ -397,9 +397,9 @@ return response()->file($pathToFile, $headers);
 ```
 
 <a name="streamed-responses"></a>
-## Streamed Responses
+## 流式响应
 
-By streaming data to the client as it is generated, you can significantly reduce memory usage and improve performance, especially for very large responses. Streamed responses allow the client to begin processing data before the server has finished sending it:
+通过在数据生成时将其流式传输到客户端，您可以显著减少内存使用并提高性能，尤其是对于非常大的响应。流式响应允许客户端在服务器完成发送之前就开始处理数据：
 
 ```php
 Route::get('/stream', function () {
@@ -414,7 +414,7 @@ Route::get('/stream', function () {
 });
 ```
 
-For convenience, if the closure you provide to the `stream` method returns a [Generator](https://www.php.net/manual/en/language.generators.overview.php), Laravel will automatically flush the output buffer between strings returned by the generator, as well as disable Nginx output buffering:
+为了方便，如果您提供给 `stream` 方法的闭包返回一个 [Generator](https://www.php.net/manual/en/language.generators.overview.php)，Laravel 会自动在生成器返回的字符串之间刷新输出缓冲区，并禁用 Nginx 的输出缓冲：
 
 ```php
 Route::post('/chat', function () {
@@ -429,9 +429,9 @@ Route::post('/chat', function () {
 ```
 
 <a name="consuming-streamed-responses"></a>
-### Consuming Streamed Responses
+### 消费流式响应
 
-Streamed responses may be consumed using Laravel's `stream` npm package, which provides a convenient API for interacting with Laravel response and event streams. To get started, install the `@laravel/stream-react`, `@laravel/stream-vue`, or `@laravel/stream-svelte` package:
+可以使用 Laravel 的 `stream` npm 包来消费流式响应，它提供了一个方便的 API 来与 Laravel 响应和事件流交互。首先，安装 `@laravel/stream-react`、`@laravel/stream-vue` 或 `@laravel/stream-svelte` 包：
 
 ```shell tab=React
 npm install @laravel/stream-react
@@ -445,7 +445,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-Then, `useStream` may be used to consume the event stream. After providing your stream URL, the hook will automatically update the `data` with the concatenated response as content is returned from your Laravel application:
+然后，可以使用 `useStream` 来消费事件流。提供流 URL 后，当您的 Laravel 应用程序返回内容时，该钩子会自动用拼接后的响应更新 `data`：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -518,12 +518,12 @@ const sendMessage = () => {
 </div>
 ```
 
-When sending data back to the stream via `send`, the active connection to the stream is canceled before sending the new data. All requests are sent as JSON `POST` requests.
+通过 `send` 向流发送数据时，会在发送新数据之前取消与流的活动连接。所有请求都以 JSON `POST` 请求的形式发送。
 
 > [!WARNING]
-> Since the `useStream` hook makes a `POST` request to your application, a valid CSRF token is required. The easiest way to provide the CSRF token is to [include it via a meta tag in your application layout's head](/docs/{{version}}/csrf#csrf-x-csrf-token).
+> 由于 `useStream` 钩子会向您的应用程序发出 `POST` 请求，因此需要一个有效的 CSRF 令牌。提供 CSRF 令牌的最简单方法是[通过应用程序布局的 head 中的 meta 标签包含它](/docs/{{version}}/csrf#csrf-x-csrf-token)。
 
-The second argument given to `useStream` is an options object that you may use to customize the stream consumption behavior. The default values for this object are shown below:
+传递给 `useStream` 的第二个参数是一个选项对象，您可以用它来自定义流的消费行为。该对象的默认值如下所示：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -587,9 +587,9 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-`onResponse` is triggered after a successful initial response from the stream and the raw [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) is passed to the callback. `onData` is called as each chunk is received - the current chunk is passed to the callback. `onFinish` is called when a stream has finished and when an error is thrown during the fetch / read cycle.
+`onResponse` 在流成功返回初始响应后触发，原始 [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) 会被传递给回调。`onData` 在接收到每个块时调用——当前块会被传递给回调。`onFinish` 在流完成时以及 fetch / 读取周期中抛出错误时调用。
 
-By default, a request is not made to the stream on initialization. You may pass an initial payload to the stream by using the `initialInput` option:
+默认情况下，初始化时不会向流发出请求。您可以使用 `initialInput` 选项向流传递初始载荷：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -635,7 +635,7 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-To cancel a stream manually, you may use the `cancel` method returned from the hook:
+要手动取消流，您可以使用钩子返回的 `cancel` 方法：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -680,7 +680,7 @@ const stream = useStream("chat");
 </div>
 ```
 
-Each time the `useStream` hook is used, a random `id` is generated to identify the stream. This is sent back to the server with each request in the `X-STREAM-ID` header. When consuming the same stream from multiple components, you can read and write to the stream by providing your own `id`:
+每次使用 `useStream` 钩子时，都会生成一个随机 `id` 来标识该流。它会在每次请求中通过 `X-STREAM-ID` 标头发送回服务器。当从多个组件消费同一个流时，您可以通过提供自己的 `id` 来读写该流：
 
 ```tsx tab=React
 // App.tsx
@@ -781,9 +781,9 @@ const stream = useStream("chat", { id });
 ```
 
 <a name="streamed-json-responses"></a>
-### Streamed JSON Responses
+### 流式 JSON 响应
 
-If you need to stream JSON data incrementally, you may utilize the `streamJson` method. This method is especially useful for large datasets that need to be sent progressively to the browser in a format that can be easily parsed by JavaScript:
+如果您需要增量地流式传输 JSON 数据，可以使用 `streamJson` 方法。该方法特别适用于需要以 JavaScript 易于解析的格式逐步发送到浏览器的大型数据集：
 
 ```php
 use App\Models\User;
@@ -795,7 +795,7 @@ Route::get('/users.json', function () {
 });
 ```
 
-The `useJsonStream` hook is identical to the [useStream hook](#consuming-streamed-responses) except that it will attempt to parse the data as JSON once it has finished streaming:
+`useJsonStream` 钩子与 [useStream 钩子](#consuming-streamed-responses)相同，不同之处在于它会在流式传输完成后尝试将数据解析为 JSON：
 
 ```tsx tab=React
 import { useJsonStream } from "@laravel/stream-react";
@@ -887,9 +887,9 @@ const loadUsers = () => {
 ```
 
 <a name="event-streams"></a>
-### Event Streams (SSE)
+### 事件流 (SSE)
 
-The `eventStream` method may be used to return a server-sent events (SSE) streamed response using the `text/event-stream` content type. The `eventStream` method accepts a closure which should [yield](https://www.php.net/manual/en/language.generators.overview.php) responses to the stream as the responses become available:
+`eventStream` 方法可用于使用 `text/event-stream` 内容类型返回服务器发送事件（SSE）流式响应。`eventStream` 方法接受一个闭包，该闭包应在响应可用时向流 [yield](https://www.php.net/manual/en/language.generators.overview.php) 响应：
 
 ```php
 Route::get('/chat', function () {
@@ -903,7 +903,7 @@ Route::get('/chat', function () {
 });
 ```
 
-If you would like to customize the name of the event, you may yield an instance of the `StreamedEvent` class:
+如果您想自定义事件的名称，可以 yield 一个 `StreamedEvent` 类的实例：
 
 ```php
 use Illuminate\Http\StreamedEvent;
@@ -915,9 +915,9 @@ yield new StreamedEvent(
 ```
 
 <a name="consuming-event-streams"></a>
-#### Consuming Event Streams
+#### 消费事件流
 
-Event streams may be consumed using Laravel's `stream` npm package, which provides a convenient API for interacting with Laravel event streams. To get started, install the `@laravel/stream-react`, `@laravel/stream-vue`, or `@laravel/stream-svelte` package:
+可以使用 Laravel 的 `stream` npm 包来消费事件流，它提供了一个方便的 API 来与 Laravel 事件流交互。首先，安装 `@laravel/stream-react`、`@laravel/stream-vue` 或 `@laravel/stream-svelte` 包：
 
 ```shell tab=React
 npm install @laravel/stream-react
@@ -931,7 +931,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-Then, `useEventStream` may be used to consume the event stream. After providing your stream URL, the hook will automatically update the `message` with the concatenated response as messages are returned from your Laravel application:
+然后，可以使用 `useEventStream` 来消费事件流。提供流 URL 后，当您的 Laravel 应用程序返回消息时，该钩子会自动用拼接后的响应更新 `message`：
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -965,7 +965,7 @@ const eventStream = useEventStream("/chat");
 <div>{$eventStream.message}</div>
 ```
 
-The second argument given to `useEventStream` is an options object that you may use to customize the stream consumption behavior. The default values for this object are shown below:
+传递给 `useEventStream` 的第二个参数是一个选项对象，您可以用它来自定义流的消费行为。该对象的默认值如下所示：
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -1033,7 +1033,7 @@ const eventStream = useEventStream("/chat", {
 </script>
 ```
 
-Event streams may also be manually consumed via an [EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) object by your application's frontend. The `eventStream` method will automatically send a `</stream>` update to the event stream when the stream is complete:
+事件流也可以由应用程序的前端通过 [EventSource](https://developer.mozilla.org/en-US/docs/Web/API/EventSource) 对象手动消费。`eventStream` 方法会在流完成时自动向事件流发送一个 `</stream>` 更新：
 
 ```js
 const source = new EventSource('/chat');
@@ -1049,7 +1049,7 @@ source.addEventListener('update', (event) => {
 });
 ```
 
-To customize the final event that is sent to the event stream, you may provide a `StreamedEvent` instance to the `eventStream` method's `endStreamWith` argument:
+要自定义发送到事件流的最终事件，您可以向 `eventStream` 方法的 `endStreamWith` 参数提供一个 `StreamedEvent` 实例：
 
 ```php
 return response()->eventStream(function () {
@@ -1058,9 +1058,9 @@ return response()->eventStream(function () {
 ```
 
 <a name="streamed-downloads"></a>
-### Streamed Downloads
+### 流式下载
 
-Sometimes you may wish to turn the string response of a given operation into a downloadable response without having to write the contents of the operation to disk. You may use the `streamDownload` method in this scenario. This method accepts a callback, filename, and an optional array of headers as its arguments:
+有时您可能希望将给定操作的字符串响应转换为可下载的响应，而无需将该操作的内容写入磁盘。在这种情况下，您可以使用 `streamDownload` 方法。该方法接受回调、文件名和可选的标头数组作为参数：
 
 ```php
 use App\Services\GitHub;
@@ -1073,9 +1073,9 @@ return response()->streamDownload(function () {
 ```
 
 <a name="response-macros"></a>
-## Response Macros
+## 响应宏
 
-If you would like to define a custom response that you can re-use in a variety of your routes and controllers, you may use the `macro` method on the `Response` facade. Typically, you should call this method from the `boot` method of one of your application's [service providers](/docs/{{version}}/providers), such as the `App\Providers\AppServiceProvider` service provider:
+如果您希望定义一个可以在各种路由和控制器中复用的自定义响应，您可以在 `Response` 门面上使用 `macro` 方法。通常，您应该从应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法，例如 `App\Providers\AppServiceProvider` 服务提供者：
 
 ```php
 <?php
@@ -1099,7 +1099,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The `macro` function accepts a name as its first argument and a closure as its second argument. The macro's closure will be executed when calling the macro name from a `ResponseFactory` implementation or the `response` helper:
+`macro` 函数接受一个名称作为第一个参数，以及一个闭包作为第二个参数。当从 `ResponseFactory` 实现或 `response` 辅助函数调用该宏名称时，宏的闭包将被执行：
 
 ```php
 return response()->caps('foo');

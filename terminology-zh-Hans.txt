@@ -72,3 +72,9 @@
 # utility class = 工具类 / accessor = 访问器 / mutator = 修改器 / attribute casting = 属性转换
 # cast（名詞）= 类型转换 / Castables・Castable は英語のまま
 #
+# 翻訳中に確定した用語（第8波・2026-12-22）
+# helper = 辅助函数 / hook = 钩子 / chunk = 块 / yield は英語のまま / streamed = 流式
+# forward slash = 正斜杠 / fallback route = 回退路由 / method spoofing = 方法伪造
+# stray request = 游离请求 / request pooling = 请求池化 / request batching = 请求批处理
+# batch = 批次 / Bearer token = Bearer 令牌 / stub = 存根
+#
