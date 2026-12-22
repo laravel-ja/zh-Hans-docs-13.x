@@ -85,3 +85,11 @@
 # Gate = 门禁 / policy = 策略 / provider（Vagrant）= 提供者 / bucket = 存储桶
 # bookmarklet = 书签小工具 / legacy = 遗留 / staging = 预发布
 #
+# 翻訳中に確定した用語（第10波・2026-12-22）
+# provider（認証文脈）= 提供者 / service provider = 服务提供者 / user provider = 用户提供者
+# starter kit = 入门套件 / throttling = 节流 / rate limiting = 速率限制
+# recorder = 记录器 / ingest = 摄入 / entry = 条目 / bucket = 桶 / trimming = 修剪
+# balancing = 均衡 / silenced = 静默 / Supervisor は英語のまま / nonce は英語のまま
+# cache store = 缓存存储 / cache item = 缓存项 / memoization = 记忆化 / owner token = 所有者令牌
+# failover = 故障转移 / stale-while-revalidate は英語のまま（初出は括注）
+#

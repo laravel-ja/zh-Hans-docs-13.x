@@ -1,69 +1,69 @@
 # Laravel Horizon
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-    - [Dashboard Authorization](#dashboard-authorization)
-    - [Max Job Attempts](#max-job-attempts)
-    - [Job Timeout](#job-timeout)
-    - [Job Backoff](#job-backoff)
-    - [Other Worker Options](#other-worker-options)
-    - [Silenced Jobs](#silenced-jobs)
-- [Balancing Strategies](#balancing-strategies)
-    - [Auto Balancing](#auto-balancing)
-    - [Simple Balancing](#simple-balancing)
-    - [No Balancing](#no-balancing)
-- [Upgrading Horizon](#upgrading-horizon)
-- [Running Horizon](#running-horizon)
-    - [Deploying Horizon](#deploying-horizon)
-- [Tags](#tags)
-- [Notifications](#notifications)
-- [Metrics](#metrics)
-- [Deleting Failed Jobs](#deleting-failed-jobs)
-- [Clearing Jobs From Queues](#clearing-jobs-from-queues)
+- [简介](#introduction)
+- [安装](#installation)
+    - [配置](#configuration)
+    - [仪表板授权](#dashboard-authorization)
+    - [最大任务尝试次数](#max-job-attempts)
+    - [任务超时](#job-timeout)
+    - [任务退避](#job-backoff)
+    - [其他 worker 选项](#other-worker-options)
+    - [静默任务](#silenced-jobs)
+- [均衡策略](#balancing-strategies)
+    - [自动均衡](#auto-balancing)
+    - [简单均衡](#simple-balancing)
+    - [无均衡](#no-balancing)
+- [升级 Horizon](#upgrading-horizon)
+- [运行 Horizon](#running-horizon)
+    - [部署 Horizon](#deploying-horizon)
+- [标签](#tags)
+- [通知](#notifications)
+- [指标](#metrics)
+- [删除失败任务](#deleting-failed-jobs)
+- [清空队列中的任务](#clearing-jobs-from-queues)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
 > [!NOTE]
-> Before digging into Laravel Horizon, you should familiarize yourself with Laravel's base [queue services](/docs/{{version}}/queues). Horizon augments Laravel's queue with additional features that may be confusing if you are not already familiar with the basic queue features offered by Laravel.
+> 在深入了解 Laravel Horizon 之前，您应先熟悉 Laravel 的基础[队列服务](/docs/{{version}}/queues)。Horizon 为 Laravel 的队列增加了额外功能，如果您还不熟悉 Laravel 提供的基本队列功能，这些功能可能会让您感到困惑。
 
-[Laravel Horizon](https://github.com/laravel/horizon) provides a beautiful dashboard and code-driven configuration for your Laravel powered [Redis queues](/docs/{{version}}/queues). Horizon allows you to easily monitor key metrics of your queue system such as job throughput, runtime, and job failures.
+[Laravel Horizon](https://github.com/laravel/horizon) 为您的 Laravel 驱动的 [Redis 队列](/docs/{{version}}/queues) 提供了精美的仪表板和代码驱动的配置。Horizon 让您可以轻松监控队列系统的关键指标，例如任务吞吐量、运行时间和任务失败情况。
 
-When using Horizon, all of your queue worker configuration is stored in a single, simple configuration file. By defining your application's worker configuration in a version controlled file, you may easily scale or modify your application's queue workers when deploying your application.
+使用 Horizon 时，您的所有队列 worker 配置都存储在一个简单的配置文件中。通过在受版本控制的文件中定义应用程序的 worker 配置，您可以在部署应用程序时轻松扩展或修改应用程序的队列 worker。
 
 <img src="https://laravel.com/img/docs/horizon-example.png">
 
 <a name="installation"></a>
-## Installation
+## 安装
 
 > [!WARNING]
-> Laravel Horizon requires that you use [Redis](https://redis.io) to power your queue. Therefore, you should ensure that your queue connection is set to `redis` in your application's `config/queue.php` configuration file. Horizon is not compatible with Redis Cluster at this time.
+> Laravel Horizon 要求您使用 [Redis](https://redis.io) 来驱动队列。因此，您应确保应用程序的 `config/queue.php` 配置文件中的队列连接设置为 `redis`。Horizon 目前与 Redis 集群不兼容。
 
-You may install Horizon into your project using the Composer package manager:
+您可以使用 Composer 包管理器将 Horizon 安装到项目中：
 
 ```shell
 composer require laravel/horizon
 ```
 
-After installing Horizon, publish its assets using the `horizon:install` Artisan command:
+安装 Horizon 后，请使用 `horizon:install` Artisan 命令发布其资源：
 
 ```shell
 php artisan horizon:install
 ```
 
 <a name="configuration"></a>
-### Configuration
+### 配置
 
-After publishing Horizon's assets, its primary configuration file will be located at `config/horizon.php`. This configuration file allows you to configure the queue worker options for your application. Each configuration option includes a description of its purpose, so be sure to thoroughly explore this file.
+发布 Horizon 的资源后，其主配置文件将位于 `config/horizon.php`。该配置文件允许您配置应用程序的队列 worker 选项。每个配置选项都包含对其用途的说明，因此请务必仔细阅读此文件。
 
 > [!WARNING]
-> Horizon uses a Redis connection named `horizon` internally. This Redis connection name is reserved and should not be assigned to another Redis connection in the `database.php` configuration file or as the value of the `use` option in the `horizon.php` configuration file.
+> Horizon 在内部使用名为 `horizon` 的 Redis 连接。该 Redis 连接名称是保留的，不应在 `database.php` 配置文件中分配给其他 Redis 连接，也不应作为 `horizon.php` 配置文件中 `use` 选项的值。
 
 <a name="content-security-policy-csp-nonce"></a>
-#### Content Security Policy (CSP) Nonce
+#### 内容安全策略 (CSP) Nonce
 
-If you would like to use a [nonce attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce) on the script and style tags used in Horizon views as part of your [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP), you may use the `Horizon::cspNonce` method to specify the nonce to use. This method should typically be invoked within middleware so that a new nonce is assigned for each request:
+如果您希望作为[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的一部分，在 Horizon 视图使用的脚本和样式标签上使用 [nonce 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，则可以使用 `Horizon::cspNonce` 方法指定要使用的 nonce。通常应在中间件中调用此方法，以便为每个请求分配新的 nonce：
 
 ```php
 use Closure;
@@ -79,7 +79,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-You may add this middleware to the `middleware` option in your application's `config/horizon.php` configuration file:
+您可以将此中间件添加到应用程序 `config/horizon.php` 配置文件的 `middleware` 选项中：
 
 ```php
 'middleware' => [
@@ -89,9 +89,9 @@ You may add this middleware to the `middleware` option in your application's `co
 ```
 
 <a name="environments"></a>
-#### Environments
+#### 环境
 
-After installation, the primary Horizon configuration option that you should familiarize yourself with is the `environments` configuration option. This configuration option is an array of environments that your application runs on and defines the worker process options for each environment. By default, this entry contains a `production` and `local` environment. However, you are free to add more environments as needed:
+安装后，您应熟悉的主要 Horizon 配置选项是 `environments` 配置选项。该配置选项是一个由应用程序运行所在环境组成的数组，并为每个环境定义 worker 进程选项。默认情况下，此条目包含 `production` 和 `local` 环境。不过，您可以根据需要自由添加更多环境：
 
 ```php
 'environments' => [
@@ -111,7 +111,7 @@ After installation, the primary Horizon configuration option that you should fam
 ],
 ```
 
-You may also define a wildcard environment (`*`) which will be used when no other matching environment is found:
+您还可以定义通配符环境（`*`），当找不到其他匹配的环境时将使用它：
 
 ```php
 'environments' => [
@@ -125,22 +125,22 @@ You may also define a wildcard environment (`*`) which will be used when no othe
 ],
 ```
 
-When you start Horizon, it will use the worker process configuration options for the environment that your application is running on. Typically, the environment is determined by the value of the `APP_ENV` [environment variable](/docs/{{version}}/configuration#determining-the-current-environment). For example, the default `local` Horizon environment is configured to start three worker processes and automatically balance the number of worker processes assigned to each queue. The default `production` environment is configured to start a maximum of 10 worker processes and automatically balance the number of worker processes assigned to each queue.
+当您启动 Horizon 时，它将使用应用程序运行所在环境的 worker 进程配置选项。通常，环境由 `APP_ENV` [环境变量](/docs/{{version}}/configuration#determining-the-current-environment) 的值决定。例如，默认的 `local` Horizon 环境被配置为启动三个 worker 进程，并自动均衡分配给每个队列的 worker 进程数量。默认的 `production` 环境被配置为最多启动 10 个 worker 进程，并自动均衡分配给每个队列的 worker 进程数量。
 
 > [!WARNING]
-> You should ensure that the `environments` portion of your `horizon` configuration file contains an entry for each [environment](/docs/{{version}}/configuration#environment-configuration) on which you plan to run Horizon.
+> 您应确保 `horizon` 配置文件的 `environments` 部分包含计划运行 Horizon 的每个[环境](/docs/{{version}}/configuration#environment-configuration) 对应的条目。
 
 <a name="supervisors"></a>
-#### Supervisors
+#### Supervisor
 
-As you can see in Horizon's default configuration file, each environment can contain one or more "supervisors". By default, the configuration file defines this supervisor as `supervisor-1`; however, you are free to name your supervisors whatever you want. Each supervisor is essentially responsible for "supervising" a group of worker processes and takes care of balancing worker processes across queues.
+如您在 Horizon 的默认配置文件中看到的，每个环境可以包含一个或多个“supervisor”。默认情况下，配置文件将此 supervisor 定义为 `supervisor-1`；不过，您可以随意为 supervisor 命名。每个 supervisor 本质上负责“监督”一组 worker 进程，并负责在各队列之间均衡 worker 进程。
 
-You may add additional supervisors to a given environment if you would like to define a new group of worker processes that should run in that environment. You may choose to do this if you would like to define a different balancing strategy or worker process count for a given queue used by your application.
+如果您希望定义一组应在该环境中运行的新的 worker 进程，可以为给定环境添加额外的 supervisor。如果您希望为应用程序使用的某个队列定义不同的均衡策略或 worker 进程数量，可以选择这样做。
 
 <a name="maintenance-mode"></a>
-#### Maintenance Mode
+#### 维护模式
 
-While your application is in [maintenance mode](/docs/{{version}}/configuration#maintenance-mode), queued jobs will not be processed by Horizon unless the supervisor's `force` option is defined as `true` within the Horizon configuration file:
+当您的应用程序处于[维护模式](/docs/{{version}}/configuration#maintenance-mode)时，除非在 Horizon 配置文件中将 supervisor 的 `force` 选项定义为 `true`，否则 Horizon 不会处理队列任务：
 
 ```php
 'environments' => [
@@ -154,14 +154,14 @@ While your application is in [maintenance mode](/docs/{{version}}/configuration#
 ```
 
 <a name="default-values"></a>
-#### Default Values
+#### 默认值
 
-Within Horizon's default configuration file, you will notice a `defaults` configuration option. This configuration option specifies the default values for your application's [supervisors](#supervisors). The supervisor's default configuration values will be merged into the supervisor's configuration for each environment, allowing you to avoid unnecessary repetition when defining your supervisors.
+在 Horizon 的默认配置文件中，您会注意到一个 `defaults` 配置选项。该配置选项为应用程序的 [supervisor](#supervisors) 指定默认值。supervisor 的默认配置值将合并到每个环境中该 supervisor 的配置中，从而在定义 supervisor 时避免不必要的重复。
 
 <a name="dashboard-authorization"></a>
-### Dashboard Authorization
+### 仪表板授权
 
-The Horizon dashboard may be accessed via the `/horizon` route. By default, you will only be able to access this dashboard in the `local` environment. However, within your `app/Providers/HorizonServiceProvider.php` file, there is an [authorization gate](/docs/{{version}}/authorization#gates) definition. This authorization gate controls access to Horizon in **non-local** environments. You are free to modify this gate as needed to restrict access to your Horizon installation:
+Horizon 仪表板可以通过 `/horizon` 路由访问。默认情况下，您只能在 `local` 环境中访问该仪表板。不过，在您的 `app/Providers/HorizonServiceProvider.php` 文件中，有一个[授权门禁](/docs/{{version}}/authorization#gates)定义。该授权门禁控制着**非本地**环境中对 Horizon 的访问。您可以按需修改此门禁，以限制对 Horizon 安装的访问：
 
 ```php
 /**
@@ -180,17 +180,17 @@ protected function gate(): void
 ```
 
 <a name="alternative-authentication-strategies"></a>
-#### Alternative Authentication Strategies
+#### 替代认证策略
 
-Remember that Laravel automatically injects the authenticated user into the gate closure. If your application is providing Horizon security via another method, such as IP restrictions, then your Horizon users may not need to "login". Therefore, you will need to change `function (User $user)` closure signature above to `function (User $user = null)` in order to force Laravel to not require authentication.
+请记住，Laravel 会自动将已认证的用户注入到门禁闭包中。如果您的应用程序通过其他方式（例如 IP 限制）提供 Horizon 的安全性，那么您的 Horizon 用户可能不需要“登录”。因此，您需要将上面的 `function (User $user)` 闭包签名改为 `function (User $user = null)`，以强制 Laravel 不要求认证。
 
 <a name="max-job-attempts"></a>
-### Max Job Attempts
+### 最大任务尝试次数
 
 > [!NOTE]
-> Before refining these options, make sure you are familiar with Laravel's default [queue services](/docs/{{version}}/queues#max-job-attempts-and-timeout) and the concept of 'attempts'.
+> 在调整这些选项之前，请确保您已熟悉 Laravel 默认的[队列服务](/docs/{{version}}/queues#max-job-attempts-and-timeout)以及“尝试次数”的概念。
 
-You can define the maximum number of attempts a job can consume within a supervisor's configuration:
+您可以在 supervisor 的配置中定义任务可消耗的最大尝试次数：
 
 ```php
 'environments' => [
@@ -204,18 +204,18 @@ You can define the maximum number of attempts a job can consume within a supervi
 ```
 
 > [!NOTE]
-> This option is similar to the `--tries` option when using the Artisan command to process queues.
+> 此选项类似于使用 Artisan 命令处理队列时的 `--tries` 选项。
 
-Adjusting the `tries` option is essential when using middlewares such as `WithoutOverlapping` or `RateLimited` because they consume attempts. To handle this, adjust the `tries` configuration value either at the supervisor level or by defining the `$tries` property on the job class.
+当使用 `WithoutOverlapping` 或 `RateLimited` 等中间件时，调整 `tries` 选项至关重要，因为它们会消耗尝试次数。为此，您可以在 supervisor 级别调整 `tries` 配置值，或在任务类上定义 `$tries` 属性。
 
-If you don't set the `tries` option, Horizon defaults to a single attempt, unless the job class defines `$tries`, which takes precedence over the Horizon configuration.
+如果您未设置 `tries` 选项，Horizon 默认为单次尝试，除非任务类定义了 `$tries`，它将优先于 Horizon 配置。
 
-Setting `tries` or `$tries` to 0 allows unlimited attempts, which is ideal when the number of attempts is uncertain. To prevent endless failures, you can limit the number of exceptions allowed by setting the `$maxExceptions` property on the job class.
+将 `tries` 或 `$tries` 设置为 0 将允许无限次尝试，这在尝试次数不确定时非常理想。为防止无限失败，您可以通过在任务类上设置 `$maxExceptions` 属性来限制允许的异常数量。
 
 <a name="job-timeout"></a>
-### Job Timeout
+### 任务超时
 
-Similarly, you can set a `timeout` value at the supervisor level, which specifies how many seconds a worker process can run a job before it's forcefully terminated. Once terminated, the job will either be retried or marked as failed, depending on your queue configuration:
+同样，您可以在 supervisor 级别设置 `timeout` 值，它指定 worker 进程可以运行任务多少秒后被强制终止。一旦终止，任务将根据您的队列配置被重试或标记为失败：
 
 ```php
 'environments' => [
@@ -229,12 +229,12 @@ Similarly, you can set a `timeout` value at the supervisor level, which specifie
 ```
 
 > [!WARNING]
-> When using the `auto` balancing strategy, Horizon will consider in-progress workers as "hanging" and force-kill them after the Horizon timeout during scale down. Always ensure the Horizon timeout is greater than any job-level timeout, otherwise jobs may be terminated mid-execution. In addition, the `timeout` value should always be at least a few seconds shorter than the `retry_after` value defined in your `config/queue.php` configuration file. Otherwise, your jobs may be processed twice.
+> 使用 `auto` 均衡策略时，在缩容期间，Horizon 会将正在处理中的 worker 视为“挂起”，并在超过 Horizon 超时时间后将其强制终止。请始终确保 Horizon 超时时间大于任何任务级别的超时时间，否则任务可能会在执行中途被终止。此外，`timeout` 值应始终至少比 `config/queue.php` 配置文件中定义的 `retry_after` 值短几秒。否则，您的任务可能会被处理两次。
 
 <a name="job-backoff"></a>
-### Job Backoff
+### 任务退避
 
-You can define the `backoff` value at the supervisor level to specify how long Horizon should wait before retrying a job that encounters an unhandled exception:
+您可以在 supervisor 级别定义 `backoff` 值，以指定 Horizon 在重试遇到未处理异常的任务之前应等待多长时间：
 
 ```php
 'environments' => [
@@ -247,7 +247,7 @@ You can define the `backoff` value at the supervisor level to specify how long H
 ],
 ```
 
-You may also configure "exponential" backoffs by using an array for the `backoff` value. In this example, the retry delay will be 1 second for the first retry, 5 seconds for the second retry, 10 seconds for the third retry, and 10 seconds for every subsequent retry if there are more attempts remaining:
+您还可以通过为 `backoff` 值使用数组来配置“指数”退避。在此示例中，如果仍有剩余尝试次数，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试均为 10 秒：
 
 ```php
 'environments' => [
@@ -261,9 +261,9 @@ You may also configure "exponential" backoffs by using an array for the `backoff
 ```
 
 <a name="other-worker-options"></a>
-### Other Worker Options
+### 其他 worker 选项
 
-In addition to `tries`, `timeout`, and `backoff`, each supervisor accepts several other options that control how its worker processes behave and when they are automatically restarted. Periodically restarting workers is a good practice for long-running processes, as it helps guard against memory leaks:
+除了 `tries`、`timeout` 和 `backoff` 之外，每个 supervisor 还接受其他几个选项，用于控制其 worker 进程的行为方式以及何时自动重启。对于长时间运行的进程，定期重启 worker 是一种良好的做法，因为它有助于防止内存泄漏：
 
 ```php
 'environments' => [
@@ -283,19 +283,19 @@ In addition to `tries`, `timeout`, and `backoff`, each supervisor accepts severa
 
 <div class="content-list" markdown="1">
 
-- `memory` defines the maximum amount of memory, in megabytes, that a single worker process may consume before it is restarted. By default, this value is `128`.
-- `maxJobs` defines the number of jobs a worker should process before restarting. A value of `0` indicates that workers should not be restarted based on the number of jobs processed. By default, this value is `0`.
-- `maxTime` defines the number of seconds a worker should run before restarting. A value of `0` indicates that workers should not be restarted based on time. By default, this value is `0`.
-- `sleep` defines the number of seconds a worker should wait when no job is available before polling the queue for new jobs again. By default, this value is `3`.
-- `rest` defines the number of seconds to pause between processing each job. By default, this value is `0`.
-- `nice` defines the "niceness" (scheduling priority) of the worker processes. A higher value gives the process a lower priority. By default, this value is `0`.
+- `memory` 定义单个 worker 进程在被重启之前可消耗的最大内存量（以兆字节为单位）。默认情况下，此值为 `128`。
+- `maxJobs` 定义 worker 在重启之前应处理的任务数量。值为 `0` 表示 worker 不应基于已处理的任务数量而被重启。默认情况下，此值为 `0`。
+- `maxTime` 定义 worker 在重启之前应运行的秒数。值为 `0` 表示 worker 不应基于时间而被重启。默认情况下，此值为 `0`。
+- `sleep` 定义当没有可用任务时，worker 在再次轮询队列获取新任务之前应等待的秒数。默认情况下，此值为 `3`。
+- `rest` 定义处理每个任务之间暂停的秒数。默认情况下，此值为 `0`。
+- `nice` 定义 worker 进程的“niceness”（调度优先级）。值越高，该进程的优先级越低。默认情况下，此值为 `0`。
 
 </div>
 
 <a name="silenced-jobs"></a>
-### Silenced Jobs
+### 静默任务
 
-Sometimes, you may not be interested in viewing certain jobs dispatched by your application or third-party packages. Instead of these jobs taking up space in your "Completed Jobs" list, you can silence them. To get started, add the job's class name to the `silenced` configuration option in your application's `horizon` configuration file:
+有时，您可能不希望查看应用程序或第三方包分发的某些任务。与其让这些任务占用“已完成任务”列表的空间，您可以将它们静默。要开始使用，请将任务类的类名添加到应用程序 `horizon` 配置文件的 `silenced` 配置选项中：
 
 ```php
 'silenced' => [
@@ -303,7 +303,7 @@ Sometimes, you may not be interested in viewing certain jobs dispatched by your 
 ],
 ```
 
-In addition to silencing individual job classes, Horizon also supports silencing jobs based on [tags](#tags). This can be useful if you want to hide multiple jobs that share a common tag:
+除了静默单个任务类之外，Horizon 还支持基于[标签](#tags) 来静默任务。如果您想隐藏共享同一标签的多个任务，这会很有用：
 
 ```php
 'silenced_tags' => [
@@ -311,7 +311,7 @@ In addition to silencing individual job classes, Horizon also supports silencing
 ],
 ```
 
-Alternatively, the job you wish to silence can implement the `Laravel\Horizon\Contracts\Silenced` interface. If a job implements this interface, it will automatically be silenced, even if it is not present in the `silenced` configuration array:
+或者，您希望静默的任务可以实现 `Laravel\Horizon\Contracts\Silenced` 接口。如果任务实现了此接口，即使它不在 `silenced` 配置数组中，它也会被自动静默：
 
 ```php
 use Laravel\Horizon\Contracts\Silenced;
@@ -325,25 +325,25 @@ class ProcessPodcast implements ShouldQueue, Silenced
 ```
 
 <a name="balancing-strategies"></a>
-## Balancing Strategies
+## 均衡策略
 
-Each supervisor can process one or more queues but unlike Laravel's default queue system, Horizon allows you to choose from three worker balancing strategies: `auto`, `simple`, and `false`.
+每个 supervisor 可以处理一个或多个队列，但与 Laravel 的默认队列系统不同，Horizon 允许您从三种 worker 均衡策略中进行选择：`auto`、`simple` 和 `false`。
 
 <a name="auto-balancing"></a>
-### Auto Balancing
+### 自动均衡
 
-The `auto` strategy, which is the default strategy, adjusts the number of worker processes per queue based on the current workload of the queue. For example, if your `notifications` queue has 1,000 pending jobs while your `default` queue is empty, Horizon will allocate more workers to your `notifications` queue until the queue is empty.
+`auto` 策略是默认策略，它根据队列当前的工作负载调整每个队列的 worker 进程数量。例如，如果您的 `notifications` 队列有 1,000 个待处理任务，而 `default` 队列为空，Horizon 将为 `notifications` 队列分配更多 worker，直到该队列为空。
 
-When using the `auto` strategy, you may also configure the `minProcesses` and `maxProcesses` configuration options:
+使用 `auto` 策略时，您还可以配置 `minProcesses` 和 `maxProcesses` 配置选项：
 
 <div class="content-list" markdown="1">
 
-- `minProcesses` defines the minimum number of worker processes per queue. This value must be greater than or equal to 1.
-- `maxProcesses` defines the maximum total number of worker processes Horizon may scale up to across all queues. This value should typically be greater than the number of queues multiplied by the `minProcesses` value. To prevent the supervisor from spawning any processes, you may set this value to 0.
+- `minProcesses` 定义每个队列的 worker 进程最小数量。此值必须大于或等于 1。
+- `maxProcesses` 定义 Horizon 在所有队列中可扩展到的 worker 进程最大总数。此值通常应大于队列数量乘以 `minProcesses` 值。若要阻止 supervisor 生成任何进程，可以将此值设置为 0。
 
 </div>
 
-For example, you may configure Horizon to maintain at least one process per queue and scale up to a total of 10 worker processes:
+例如，您可以将 Horizon 配置为每个队列至少保留一个进程，并最多扩展到总计 10 个 worker 进程：
 
 ```php
 'environments' => [
@@ -362,24 +362,24 @@ For example, you may configure Horizon to maintain at least one process per queu
 ],
 ```
 
-The `autoScalingStrategy` configuration option determines how Horizon will assign more worker processes to queues. You can choose between three strategies:
+`autoScalingStrategy` 配置选项决定 Horizon 如何为队列分配更多 worker 进程。您可以在三种策略之间进行选择：
 
 <div class="content-list" markdown="1">
 
-- The `time` strategy will assign workers based on the total estimated amount of time it will take to clear the queue.
-- The `size` strategy will assign workers based on the total number of jobs on the queue.
-- The `log` strategy will assign workers based on the logarithm of the number of jobs on the queue. This prevents a significantly larger queue from receiving a disproportionately large share of workers.
+- `time` 策略将根据清除队列所需的总预计时间来分配 worker。
+- `size` 策略将根据队列上的任务总数来分配 worker。
+- `log` 策略将根据队列上任务数量的对数来分配 worker。这可以防止规模大得多的队列获得不成比例的过多 worker。
 
 </div>
 
-The `balanceMaxShift` and `balanceCooldown` configuration values determine how quickly Horizon will scale to meet worker demand. In the example above, a maximum of one new process will be created or destroyed every three seconds. You are free to tweak these values as necessary based on your application's needs.
+`balanceMaxShift` 和 `balanceCooldown` 配置值决定 Horizon 扩展以满足 worker 需求的速度。在上面的示例中，每三秒最多创建或销毁一个新进程。您可以根据应用程序的需要自由调整这些值。
 
 <a name="auto-queue-priorities"></a>
-#### Queue Priorities and Auto Balancing
+#### 队列优先级与自动均衡
 
-When using the `auto` balancing strategy, Horizon does not enforce strict priority between queues. The order of queues in a supervisor's configuration does not affect how worker processes are assigned. Instead, Horizon relies on the selected `autoScalingStrategy` to dynamically allocate worker processes based on queue load.
+使用 `auto` 均衡策略时，Horizon 不会在队列之间强制执行严格的优先级。supervisor 配置中队列的顺序不会影响 worker 进程的分配方式。相反，Horizon 依赖所选的 `autoScalingStrategy` 根据队列负载动态分配 worker 进程。
 
-For example, in the following configuration, the high queue is not prioritized over the default queue, despite appearing first in the list:
+例如，在以下配置中，尽管 high 队列在列表中最先出现，但它并不比 default 队列具有更高优先级：
 
 ```php
 'environments' => [
@@ -394,7 +394,7 @@ For example, in the following configuration, the high queue is not prioritized o
 ],
 ```
 
-If you need to enforce a relative priority between queues, you may define multiple supervisors and explicitly allocate processing resources:
+如果您需要在队列之间强制实施相对优先级，可以定义多个 supervisor 并显式分配处理资源：
 
 ```php
 'environments' => [
@@ -415,15 +415,15 @@ If you need to enforce a relative priority between queues, you may define multip
 ],
 ```
 
-In this example, the default `queue` can scale up to 10 processes, while the `images` queue is limited to one process. This configuration ensures that your queues can scale independently.
+在此示例中，默认的 `queue` 最多可扩展到 10 个进程，而 `images` 队列被限制为一个进程。此配置确保您的队列可以独立扩展。
 
 > [!NOTE]
-> When dispatching resource-intensive jobs, it's sometimes best to assign them to a dedicated queue with a limited `maxProcesses` value. Otherwise, these jobs could consume excessive CPU resources and overload your system.
+> 在分发资源密集型任务时，有时最好将它们分配给具有受限 `maxProcesses` 值的专用队列。否则，这些任务可能会消耗过多的 CPU 资源并使系统过载。
 
 <a name="simple-balancing"></a>
-### Simple Balancing
+### 简单均衡
 
-The `simple` strategy distributes worker processes evenly across the specified queues. With this strategy, Horizon does not automatically scale the number of worker processes. Rather, it uses a fixed number of processes:
+`simple` 策略将 worker 进程均匀分配到指定的队列。使用此策略时，Horizon 不会自动扩展 worker 进程数量，而是使用固定数量的进程：
 
 ```php
 'environments' => [
@@ -438,9 +438,9 @@ The `simple` strategy distributes worker processes evenly across the specified q
 ],
 ```
 
-In the example above, Horizon will assign 5 processes to each queue, splitting the total of 10 evenly.
+在上面的示例中，Horizon 将为每个队列分配 5 个进程，将总共 10 个进程均匀拆分。
 
-If you'd like to control the number of worker processes assigned to each queue individually, you can define multiple supervisors:
+如果您希望单独控制分配给每个队列的 worker 进程数量，可以定义多个 supervisor：
 
 ```php
 'environments' => [
@@ -461,12 +461,12 @@ If you'd like to control the number of worker processes assigned to each queue i
 ],
 ```
 
-With this configuration, Horizon will assign 10 processes to the `default` queue and 2 processes to the `notifications` queue.
+使用此配置，Horizon 将为 `default` 队列分配 10 个进程，为 `notifications` 队列分配 2 个进程。
 
 <a name="no-balancing"></a>
-### No Balancing
+### 无均衡
 
-When the `balance` option is set to `false`, Horizon processes queues strictly in the order they're listed, similar to Laravel's default queue system. However, it will still scale the number of worker processes if jobs begin to accumulate:
+当 `balance` 选项设置为 `false` 时，Horizon 会严格按照队列列出的顺序处理队列，类似于 Laravel 的默认队列系统。不过，如果任务开始堆积，它仍会扩展 worker 进程数量：
 
 ```php
 'environments' => [
@@ -482,32 +482,32 @@ When the `balance` option is set to `false`, Horizon processes queues strictly i
 ],
 ```
 
-In the example above, jobs in the `default` queue are always prioritized over jobs in the `notifications` queue. For instance, if there are 1,000 jobs in `default` and only 10 in `notifications`, Horizon will fully process all `default` jobs before handling any from `notifications`.
+在上面的示例中，`default` 队列中的任务始终优先于 `notifications` 队列中的任务。例如，如果 `default` 中有 1,000 个任务，而 `notifications` 中只有 10 个，Horizon 会先完整处理所有 `default` 任务，然后才处理 `notifications` 中的任务。
 
-You can control Horizon's ability to scale worker processes using the `minProcesses` and `maxProcesses` options:
+您可以使用 `minProcesses` 和 `maxProcesses` 选项控制 Horizon 扩展 worker 进程的能力：
 
 <div class="content-list" markdown="1">
 
-- `minProcesses` defines the minimum number of worker processes in total. This value must be greater than or equal to 1.
-- `maxProcesses` defines the maximum total number of worker processes Horizon may scale up to.
+- `minProcesses` 定义 worker 进程总计的最小数量。此值必须大于或等于 1。
+- `maxProcesses` 定义 Horizon 可扩展到的 worker 进程最大总数。
 
 </div>
 
 <a name="upgrading-horizon"></a>
-## Upgrading Horizon
+## 升级 Horizon
 
-When upgrading to a new major version of Horizon, it's important that you carefully review [the upgrade guide](https://github.com/laravel/horizon/blob/master/UPGRADE.md).
+升级到新的 Horizon 主版本时，务必仔细阅读[升级指南](https://github.com/laravel/horizon/blob/master/UPGRADE.md)。
 
 <a name="running-horizon"></a>
-## Running Horizon
+## 运行 Horizon
 
-Once you have configured your supervisors and workers in your application's `config/horizon.php` configuration file, you may start Horizon using the `horizon` Artisan command. This single command will start all of the configured worker processes for the current environment:
+在应用程序的 `config/horizon.php` 配置文件中配置好 supervisor 和 worker 后，您可以使用 `horizon` Artisan 命令启动 Horizon。这一条命令将启动当前环境中所有已配置的 worker 进程：
 
 ```shell
 php artisan horizon
 ```
 
-You may pause the Horizon process and instruct it to continue processing jobs using the `horizon:pause` and `horizon:continue` Artisan commands:
+您可以使用 `horizon:pause` 和 `horizon:continue` Artisan 命令暂停 Horizon 进程，并指示其继续处理任务：
 
 ```shell
 php artisan horizon:pause
@@ -515,7 +515,7 @@ php artisan horizon:pause
 php artisan horizon:continue
 ```
 
-You may also pause and continue specific Horizon [supervisors](#supervisors) using the `horizon:pause-supervisor` and `horizon:continue-supervisor` Artisan commands:
+您还可以使用 `horizon:pause-supervisor` 和 `horizon:continue-supervisor` Artisan 命令暂停和继续特定的 Horizon [supervisor](#supervisors)：
 
 ```shell
 php artisan horizon:pause-supervisor supervisor-1
@@ -523,46 +523,46 @@ php artisan horizon:pause-supervisor supervisor-1
 php artisan horizon:continue-supervisor supervisor-1
 ```
 
-You may check the current status of the Horizon process using the `horizon:status` Artisan command:
+您可以使用 `horizon:status` Artisan 命令查看 Horizon 进程的当前状态：
 
 ```shell
 php artisan horizon:status
 ```
 
-You may check the current status of a specific Horizon [supervisor](#supervisors) using the `horizon:supervisor-status` Artisan command:
+您可以使用 `horizon:supervisor-status` Artisan 命令查看特定 Horizon [supervisor](#supervisors) 的当前状态：
 
 ```shell
 php artisan horizon:supervisor-status supervisor-1
 ```
 
-You may gracefully terminate the Horizon process using the `horizon:terminate` Artisan command. Any jobs that are currently being processed will be completed and then Horizon will stop executing:
+您可以使用 `horizon:terminate` Artisan 命令优雅地终止 Horizon 进程。当前正在处理的任何任务都将完成，然后 Horizon 将停止执行：
 
 ```shell
 php artisan horizon:terminate
 ```
 
 <a name="automatically-restarting-horizon"></a>
-#### Automatically Restarting Horizon
+#### 自动重启 Horizon
 
-During local development, you may run the `horizon:listen` command. When using the `horizon:listen` command, you don't have to manually restart Horizon when you want to reload your updated code. Before using this feature, you should ensure that [Node](https://nodejs.org) is installed within your local development environment. In addition, you should install the [Chokidar](https://github.com/paulmillr/chokidar) file-watching library within your project:
+在本地开发期间，您可以运行 `horizon:listen` 命令。使用 `horizon:listen` 命令时，当您想重新加载更新后的代码时，无需手动重启 Horizon。在使用此功能之前，您应确保本地开发环境中已安装 [Node](https://nodejs.org)。此外，您应在项目中安装 [Chokidar](https://github.com/paulmillr/chokidar) 文件监视库：
 
 ```shell
 npm install --save-dev chokidar
 ```
 
-Once Chokidar is installed, you may start Horizon using the `horizon:listen` command:
+安装 Chokidar 后，您可以使用 `horizon:listen` 命令启动 Horizon：
 
 ```shell
 php artisan horizon:listen
 ```
 
-When running within Docker or Vagrant, you should use the `--poll` option:
+在 Docker 或 Vagrant 中运行时，应使用 `--poll` 选项：
 
 ```shell
 php artisan horizon:listen --poll
 ```
 
-You may configure the directories and files that should be watched using the `watch` configuration option within your application's `config/horizon.php` configuration file:
+您可以使用应用程序 `config/horizon.php` 配置文件中的 `watch` 配置选项来配置应监视的目录和文件：
 
 ```php
 'watch' => [
@@ -579,32 +579,32 @@ You may configure the directories and files that should be watched using the `wa
 ```
 
 <a name="deploying-horizon"></a>
-### Deploying Horizon
+### 部署 Horizon
 
-When you're ready to deploy Horizon to your application's actual server, you should configure a process monitor to monitor the `php artisan horizon` command and restart it if it exits unexpectedly. Don't worry, we'll discuss how to install a process monitor below.
+当您准备好将 Horizon 部署到应用程序的实际服务器时，应配置一个进程监视器来监视 `php artisan horizon` 命令，并在其意外退出时重启它。别担心，我们将在下面讨论如何安装进程监视器。
 
-During your application's deployment process, you should instruct the Horizon process to terminate so that it will be restarted by your process monitor and receive your code changes:
+在应用程序的部署过程中，您应指示 Horizon 进程终止，以便它将被进程监视器重启并接收您的代码更改：
 
 ```shell
 php artisan horizon:terminate
 ```
 
 <a name="installing-supervisor"></a>
-#### Installing Supervisor
+#### 安装 Supervisor
 
-Supervisor is a process monitor for the Linux operating system and will automatically restart your `horizon` process if it stops executing. To install Supervisor on Ubuntu, you may use the following command. If you are not using Ubuntu, you can likely install Supervisor using your operating system's package manager:
+Supervisor 是面向 Linux 操作系统的进程监视器，如果您的 `horizon` 进程停止执行，它将自动重启该进程。要在 Ubuntu 上安装 Supervisor，可以使用以下命令。如果您未使用 Ubuntu，很可能可以使用操作系统的包管理器来安装 Supervisor：
 
 ```shell
 sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> If configuring Supervisor yourself sounds overwhelming, consider using [Laravel Cloud](https://cloud.laravel.com), which can manage background processes for your Laravel applications.
+> 如果您觉得自行配置 Supervisor 太过繁琐，可以考虑使用 [Laravel Cloud](https://cloud.laravel.com)，它可以为您的 Laravel 应用程序管理后台进程。
 
 <a name="supervisor-configuration"></a>
-#### Supervisor Configuration
+#### Supervisor 配置
 
-Supervisor configuration files are typically stored within your server's `/etc/supervisor/conf.d` directory. Within this directory, you may create any number of configuration files that instruct supervisor how your processes should be monitored. For example, let's create a `horizon.conf` file that starts and monitors a `horizon` process:
+Supervisor 配置文件通常存储在服务器的 `/etc/supervisor/conf.d` 目录中。在此目录中，您可以创建任意数量的配置文件，用于指示 supervisor 应如何监视您的进程。例如，让我们创建一个 `horizon.conf` 文件，用于启动并监视 `horizon` 进程：
 
 ```ini
 [program:horizon]
@@ -618,15 +618,15 @@ stdout_logfile=/home/forge/example.com/horizon.log
 stopwaitsecs=3600
 ```
 
-When defining your Supervisor configuration, you should ensure that the value of `stopwaitsecs` is greater than the number of seconds consumed by your longest running job. Otherwise, Supervisor may kill the job before it is finished processing.
+定义 Supervisor 配置时，您应确保 `stopwaitsecs` 的值大于最长运行任务所消耗的秒数。否则，Supervisor 可能会在任务完成处理之前将其终止。
 
 > [!NOTE]
-> While the examples above are valid for Ubuntu based servers, the location and file extension expected of Supervisor configuration files may vary between other server operating systems. Please consult your server's documentation for more information.
+> 虽然上面的示例适用于基于 Ubuntu 的服务器，但 Supervisor 配置文件的位置和文件扩展名在其他服务器操作系统之间可能有所不同。请查阅服务器文档以获取更多信息。
 
 <a name="starting-supervisor"></a>
-#### Starting Supervisor
+#### 启动 Supervisor
 
-Once the configuration file has been created, you may update the Supervisor configuration and start the monitored processes using the following commands:
+创建配置文件后，您可以使用以下命令更新 Supervisor 配置并启动被监视的进程：
 
 ```shell
 sudo supervisorctl reread
@@ -637,12 +637,12 @@ sudo supervisorctl start horizon
 ```
 
 > [!NOTE]
-> For more information on running Supervisor, consult the [Supervisor documentation](http://supervisord.org/index.html).
+> 有关运行 Supervisor 的更多信息，请查阅 [Supervisor 文档](http://supervisord.org/index.html)。
 
 <a name="tags"></a>
-## Tags
+## 标签
 
-Horizon allows you to assign "tags" to jobs, including mailables, broadcast events, notifications, and queued event listeners. In fact, Horizon will intelligently and automatically tag most jobs depending on the Eloquent models that are attached to the job. For example, take a look at the following job:
+Horizon 允许您为任务分配“标签”，包括 mailable、广播事件、通知和队列化的事件监听器。事实上，Horizon 会根据附加到任务上的 Eloquent 模型，智能地自动为大多数任务添加标签。例如，请看以下任务：
 
 ```php
 <?php
@@ -674,7 +674,7 @@ class RenderVideo implements ShouldQueue
 }
 ```
 
-If this job is queued with an `App\Models\Video` instance that has an `id` attribute of `1`, it will automatically receive the tag `App\Models\Video:1`. This is because Horizon will search the job's properties for any Eloquent models. If Eloquent models are found, Horizon will intelligently tag the job using the model's class name and primary key:
+如果此任务在入队时带有一个 `id` 属性为 `1` 的 `App\Models\Video` 实例，它将自动获得标签 `App\Models\Video:1`。这是因为 Horizon 会搜索任务的属性以查找任何 Eloquent 模型。如果找到 Eloquent 模型，Horizon 将使用模型的类名和主键智能地为任务添加标签：
 
 ```php
 use App\Jobs\RenderVideo;
@@ -686,9 +686,9 @@ RenderVideo::dispatch($video);
 ```
 
 <a name="manually-tagging-jobs"></a>
-#### Manually Tagging Jobs
+#### 手动为任务添加标签
 
-If you would like to manually define the tags for one of your queueable objects, you may define a `tags` method on the class:
+如果您希望手动为某个可队列化对象定义标签，可以在该类上定义一个 `tags` 方法：
 
 ```php
 class RenderVideo implements ShouldQueue
@@ -706,9 +706,9 @@ class RenderVideo implements ShouldQueue
 ```
 
 <a name="manually-tagging-event-listeners"></a>
-#### Manually Tagging Event Listeners
+#### 手动为事件监听器添加标签
 
-When retrieving the tags for a queued event listener, Horizon will automatically pass the event instance to the `tags` method, allowing you to add event data to the tags:
+当获取队列化事件监听器的标签时，Horizon 会自动将事件实例传递给 `tags` 方法，使您可以将事件数据添加到标签中：
 
 ```php
 class SendRenderNotifications implements ShouldQueue
@@ -726,12 +726,12 @@ class SendRenderNotifications implements ShouldQueue
 ```
 
 <a name="notifications"></a>
-## Notifications
+## 通知
 
 > [!NOTE]
-> When configuring Horizon to send Slack or SMS notifications, you should review the [prerequisites for the relevant notification channel](/docs/{{version}}/notifications).
+> 当配置 Horizon 发送 Slack 或 SMS 通知时，您应查阅[相关通知频道的先决条件](/docs/{{version}}/notifications)。
 
-If you would like to be notified when one of your queues has a long wait time, you may use the `Horizon::routeMailNotificationsTo`, `Horizon::routeSlackNotificationsTo`, and `Horizon::routeSmsNotificationsTo` methods. You may call these methods from the `boot` method of your application's `App\Providers\HorizonServiceProvider`:
+如果您希望在某个队列的等待时间过长时收到通知，可以使用 `Horizon::routeMailNotificationsTo`、`Horizon::routeSlackNotificationsTo` 和 `Horizon::routeSmsNotificationsTo` 方法。您可以在应用程序 `App\Providers\HorizonServiceProvider` 的 `boot` 方法中调用这些方法：
 
 ```php
 /**
@@ -748,9 +748,9 @@ public function boot(): void
 ```
 
 <a name="configuring-notification-wait-time-thresholds"></a>
-#### Configuring Notification Wait Time Thresholds
+#### 配置通知等待时间阈值
 
-You may configure how many seconds are considered a "long wait" within your application's `config/horizon.php` configuration file. The `waits` configuration option within this file allows you to control the long wait threshold for each connection / queue combination. Any undefined connection / queue combinations will default to a long wait threshold of 60 seconds:
+您可以在应用程序的 `config/horizon.php` 配置文件中配置多少秒被视为“长时间等待”。该文件中的 `waits` 配置选项允许您控制每种连接 / 队列组合的长时间等待阈值。任何未定义的连接 / 队列组合将默认为 60 秒的长时间等待阈值：
 
 ```php
 'waits' => [
@@ -760,12 +760,12 @@ You may configure how many seconds are considered a "long wait" within your appl
 ],
 ```
 
-Setting a queue's threshold to `0` will disable long wait notifications for that queue.
+将队列的阈值设置为 `0` 将禁用该队列的长时间等待通知。
 
 <a name="metrics"></a>
-## Metrics
+## 指标
 
-Horizon includes a metrics dashboard which provides information regarding your job and queue wait times and throughput. In order to populate this dashboard, you should configure Horizon's `snapshot` Artisan command to run every five minutes in your application's `routes/console.php` file:
+Horizon 包含一个指标仪表板，提供有关任务和队列等待时间及吞吐量的信息。为了填充此仪表板，您应在应用程序的 `routes/console.php` 文件中将 Horizon 的 `snapshot` Artisan 命令配置为每五分钟运行一次：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -773,7 +773,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 ```
 
-You may configure how many snapshots Horizon retains for its metrics graphs using the `metrics.trim_snapshots` option in your application's `config/horizon.php` configuration file. Because this option limits the number of snapshots rather than their age, the retention period depends on how frequently the `horizon:snapshot` command runs:
+您可以使用应用程序 `config/horizon.php` 配置文件中的 `metrics.trim_snapshots` 选项配置 Horizon 为其指标图表保留多少个快照。由于此选项限制的是快照数量而非其存在时间，保留期限取决于 `horizon:snapshot` 命令运行的频率：
 
 ```php
 'metrics' => [
@@ -784,37 +784,37 @@ You may configure how many snapshots Horizon retains for its metrics graphs usin
 ],
 ```
 
-If you would like to delete all metric data, you can invoke the `horizon:clear-metrics` Artisan command:
+如果您希望删除所有指标数据，可以调用 `horizon:clear-metrics` Artisan 命令：
 
 ```shell
 php artisan horizon:clear-metrics
 ```
 
 <a name="deleting-failed-jobs"></a>
-## Deleting Failed Jobs
+## 删除失败任务
 
-If you would like to delete a failed job, you may use the `horizon:forget` command. The `horizon:forget` command accepts the ID or UUID of the failed job as its only argument:
+如果您希望删除失败的任务，可以使用 `horizon:forget` 命令。`horizon:forget` 命令接受失败任务的 ID 或 UUID 作为其唯一参数：
 
 ```shell
 php artisan horizon:forget 5
 ```
 
-If you would like to delete all failed jobs, you may provide the `--all` option to the `horizon:forget` command:
+如果您希望删除所有失败任务，可以为 `horizon:forget` 命令提供 `--all` 选项：
 
 ```shell
 php artisan horizon:forget --all
 ```
 
 <a name="clearing-jobs-from-queues"></a>
-## Clearing Jobs From Queues
+## 清空队列中的任务
 
-If you would like to delete all jobs from your application's default queue, you may do so using the `horizon:clear` Artisan command:
+如果您希望删除应用程序默认队列中的所有任务，可以使用 `horizon:clear` Artisan 命令：
 
 ```shell
 php artisan horizon:clear
 ```
 
-You may provide the `queue` option to delete jobs from a specific queue:
+您可以提供 `queue` 选项来删除特定队列中的任务：
 
 ```shell
 php artisan horizon:clear --queue=emails

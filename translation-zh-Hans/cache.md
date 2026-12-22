@@ -1,52 +1,52 @@
-# Cache
+# 缓存
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-- [Cache Usage](#cache-usage)
-    - [Obtaining a Cache Instance](#obtaining-a-cache-instance)
-    - [Retrieving Items From the Cache](#retrieving-items-from-the-cache)
-    - [Storing Items in the Cache](#storing-items-in-the-cache)
-    - [Extending Item Lifetime](#extending-item-lifetime)
-    - [Removing Items From the Cache](#removing-items-from-the-cache)
-    - [Cache Memoization](#cache-memoization)
-    - [The Cache Helper](#the-cache-helper)
-- [Cache Tags](#cache-tags)
-    - [Storing Tagged Cache Items](#storing-tagged-cache-items)
-    - [Accessing Tagged Cache Items](#accessing-tagged-cache-items)
-    - [Removing Tagged Cache Items](#removing-tagged-cache-items)
-- [Atomic Locks](#atomic-locks)
-    - [Managing Locks](#managing-locks)
-    - [Managing Locks Across Processes](#managing-locks-across-processes)
-    - [Refreshing Locks](#refreshing-locks)
-    - [Concurrency Limiting](#concurrency-limiting)
-- [Cache Failover](#cache-failover)
-- [Adding Custom Cache Drivers](#adding-custom-cache-drivers)
-    - [Writing the Driver](#writing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
-- [Events](#events)
+- [简介](#introduction)
+- [配置](#configuration)
+    - [驱动先决条件](#driver-prerequisites)
+- [缓存使用](#cache-usage)
+    - [获取缓存实例](#obtaining-a-cache-instance)
+    - [从缓存中检索项](#retrieving-items-from-the-cache)
+    - [在缓存中存储项](#storing-items-in-the-cache)
+    - [延长项的生命周期](#extending-item-lifetime)
+    - [从缓存中移除项](#removing-items-from-the-cache)
+    - [缓存记忆化](#cache-memoization)
+    - [缓存辅助函数](#the-cache-helper)
+- [缓存标签](#cache-tags)
+    - [存储带标签的缓存项](#storing-tagged-cache-items)
+    - [访问带标签的缓存项](#accessing-tagged-cache-items)
+    - [移除带标签的缓存项](#removing-tagged-cache-items)
+- [原子锁](#atomic-locks)
+    - [管理锁](#managing-locks)
+    - [跨进程管理锁](#managing-locks-across-processes)
+    - [刷新锁](#refreshing-locks)
+    - [并发限制](#concurrency-limiting)
+- [缓存故障转移](#cache-failover)
+- [添加自定义缓存驱动](#adding-custom-cache-drivers)
+    - [编写驱动](#writing-the-driver)
+    - [注册驱动](#registering-the-driver)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Some of the data retrieval or processing tasks performed by your application could be CPU intensive or take several seconds to complete. When this is the case, it is common to cache the retrieved data for a time so it can be retrieved quickly on subsequent requests for the same data. The cached data is usually stored in a very fast data store such as [Memcached](https://memcached.org) or [Redis](https://redis.io).
+您的应用程序执行的某些数据检索或处理任务可能非常消耗 CPU，或者需要数秒才能完成。在这种情况下，通常的做法是将检索到的数据缓存一段时间，以便后续对相同数据的请求能够快速检索。缓存数据通常存储在非常快的数据存储中，例如 [Memcached](https://memcached.org) 或 [Redis](https://redis.io)。
 
-Thankfully, Laravel provides an expressive, unified API for various cache backends, allowing you to take advantage of their blazing fast data retrieval and speed up your web application.
+所幸，Laravel 为各种缓存后端提供了富有表现力且统一的 API，让您能够利用其极快的数据检索能力并加速您的 Web 应用程序。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-Your application's cache configuration file is located at `config/cache.php`. In this file, you may specify which cache store you would like to be used by default throughout your application. Laravel supports popular caching backends like [Memcached](https://memcached.org), [Redis](https://redis.io), [DynamoDB](https://aws.amazon.com/dynamodb), relational databases, and filesystem disks out of the box. In addition, a file based cache driver is available, while `array` and `null` cache drivers provide convenient cache backends for your automated tests.
+您应用程序的缓存配置文件位于 `config/cache.php`。在该文件中，您可以指定整个应用程序默认使用的缓存存储。Laravel 开箱即支持流行的缓存后端，如 [Memcached](https://memcached.org)、[Redis](https://redis.io)、[DynamoDB](https://aws.amazon.com/dynamodb)、关系数据库和文件系统磁盘。此外，还提供了基于文件的缓存驱动，而 `array` 和 `null` 缓存驱动为您的自动化测试提供了便捷的缓存后端。
 
-The cache configuration file also contains a variety of other options that you may review. By default, Laravel is configured to use the `database` cache driver, which stores the serialized, cached objects in your application's database.
+缓存配置文件还包含各种其他选项，您可以自行查阅。默认情况下，Laravel 配置为使用 `database` 缓存驱动，它将会序列化的缓存对象存储在您的应用程序数据库中。
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### 驱动先决条件
 
 <a name="prerequisites-database"></a>
-#### Database
+#### 数据库
 
-When using the `database` cache driver, you will need a database table to contain the cache data. Typically, this is included in Laravel's default `0001_01_01_000001_create_cache_table.php` [database migration](/docs/{{version}}/migrations); however, if your application does not contain this migration, you may use the `make:cache-table` Artisan command to create it:
+使用 `database` 缓存驱动时，您需要一个数据库表来存放缓存数据。通常，这包含在 Laravel 默认的 `0001_01_01_000001_create_cache_table.php` [数据库迁移](/docs/{{version}}/migrations)中；不过，如果您的应用程序不包含此迁移，可以使用 `make:cache-table` Artisan 命令创建它：
 
 ```shell
 php artisan make:cache-table
@@ -57,7 +57,7 @@ php artisan migrate
 <a name="memcached"></a>
 #### Memcached
 
-Using the Memcached driver requires the [Memcached PECL package](https://pecl.php.net/package/memcached) to be installed. You may list all of your Memcached servers in the `config/cache.php` configuration file. This file already contains a `memcached.servers` entry to get you started:
+使用 Memcached 驱动需要安装 [Memcached PECL 包](https://pecl.php.net/package/memcached)。您可以在 `config/cache.php` 配置文件中列出所有 Memcached 服务器。该文件已经包含一个 `memcached.servers` 条目供您入门：
 
 ```php
 'memcached' => [
@@ -73,7 +73,7 @@ Using the Memcached driver requires the [Memcached PECL package](https://pecl.ph
 ],
 ```
 
-If needed, you may set the `host` option to a UNIX socket path. If you do this, the `port` option should be set to `0`:
+如有需要，您可以将 `host` 选项设置为 UNIX 套接字路径。如果这样做，`port` 选项应设置为 `0`：
 
 ```php
 'memcached' => [
@@ -92,14 +92,14 @@ If needed, you may set the `host` option to a UNIX socket path. If you do this, 
 <a name="redis"></a>
 #### Redis
 
-Before using a Redis cache with Laravel, you will need to either install the PhpRedis PHP extension via PECL or install the `predis/predis` package via Composer. [Laravel Sail](/docs/{{version}}/sail) already includes this extension. In addition, official Laravel application platforms such as [Laravel Cloud](https://cloud.laravel.com) and [Laravel Forge](https://forge.laravel.com) have the PhpRedis extension installed by default.
+在 Laravel 中使用 Redis 缓存之前，您需要通过 PECL 安装 PhpRedis PHP 扩展，或通过 Composer 安装 `predis/predis` 包。[Laravel Sail](/docs/{{version}}/sail) 已包含此扩展。此外，官方 Laravel 应用平台如 [Laravel Cloud](https://cloud.laravel.com) 和 [Laravel Forge](https://forge.laravel.com) 默认已安装 PhpRedis 扩展。
 
-For more information on configuring Redis, consult its [Laravel documentation page](/docs/{{version}}/redis#configuration).
+有关配置 Redis 的更多信息，请查阅其 [Laravel 文档页面](/docs/{{version}}/redis#configuration)。
 
 <a name="storage"></a>
-#### Storage
+#### 存储
 
-The `storage` cache driver allows you to store cached values on any of your application's configured [filesystem disks](/docs/{{version}}/filesystem). This can be useful when you want to use an existing disk, such as an S3 disk, as a key / value cache store:
+`storage` 缓存驱动允许您将缓存值存储在应用程序已配置的任何[文件系统磁盘](/docs/{{version}}/filesystem)上。当您希望将现有磁盘（例如 S3 磁盘）用作键 / 值缓存存储时，这会很有用：
 
 ```php
 'storage' => [
@@ -112,19 +112,19 @@ The `storage` cache driver allows you to store cached values on any of your appl
 <a name="dynamodb"></a>
 #### DynamoDB
 
-Before using the [DynamoDB](https://aws.amazon.com/dynamodb) cache driver, you must create a DynamoDB table to store all of the cached data. Typically, this table should be named `cache`. However, you should name the table based on the value of the `stores.dynamodb.table` configuration value within the `cache` configuration file. The table name may also be set via the `DYNAMODB_CACHE_TABLE` environment variable.
+在使用 [DynamoDB](https://aws.amazon.com/dynamodb) 缓存驱动之前，您必须创建一个 DynamoDB 表来存储所有缓存数据。通常，该表应命名为 `cache`。不过，您应根据 `cache` 配置文件中的 `stores.dynamodb.table` 配置值来命名表。表名也可以通过 `DYNAMODB_CACHE_TABLE` 环境变量设置。
 
-This table should also have a string partition key with a name that corresponds to the value of the `stores.dynamodb.attributes.key` configuration item within your application's `cache` configuration file. By default, the partition key should be named `key`.
+该表还应具有一个字符串分区键，其名称对应于应用程序 `cache` 配置文件中的 `stores.dynamodb.attributes.key` 配置项的值。默认情况下，分区键应命名为 `key`。
 
-Typically, DynamoDB will not proactively remove expired items from a table. Therefore, you should [enable Time to Live (TTL)](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) on the table. When configuring the table's TTL settings, you should set the TTL attribute name to `expires_at`.
+通常，DynamoDB 不会主动从表中删除过期项。因此，您应在该表上[启用生存时间（TTL）](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html)。配置表的 TTL 设置时，应将 TTL 属性名称设置为 `expires_at`。
 
-Next, install the AWS SDK so that your Laravel application can communicate with DynamoDB:
+接下来，安装 AWS SDK，以便您的 Laravel 应用程序能够与 DynamoDB 通信：
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-In addition, you should ensure that values are provided for the DynamoDB cache store configuration options. Typically these options, such as `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`, should be defined in your application's `.env` configuration file:
+此外，您应确保为 DynamoDB 缓存存储配置选项提供值。通常，`AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 等选项应在应用程序的 `.env` 配置文件中定义：
 
 ```php
 'dynamodb' => [
@@ -140,17 +140,17 @@ In addition, you should ensure that values are provided for the DynamoDB cache s
 <a name="mongodb"></a>
 #### MongoDB
 
-If you are using MongoDB, a `mongodb` cache driver is provided by the official `mongodb/laravel-mongodb` package and can be configured using a `mongodb` database connection. MongoDB supports TTL indexes, which can be used to automatically clear expired cache items.
+如果您使用 MongoDB，官方 `mongodb/laravel-mongodb` 包提供了 `mongodb` 缓存驱动，可通过 `mongodb` 数据库连接进行配置。MongoDB 支持 TTL 索引，可用于自动清除过期的缓存项。
 
-For more information on configuring MongoDB, please refer to the MongoDB [Cache and Locks documentation](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/).
+有关配置 MongoDB 的更多信息，请参阅 MongoDB [缓存与锁文档](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/)。
 
 <a name="cache-usage"></a>
-## Cache Usage
+## 缓存使用
 
 <a name="obtaining-a-cache-instance"></a>
-### Obtaining a Cache Instance
+### 获取缓存实例
 
-To obtain a cache store instance, you may use the `Cache` facade, which is what we will use throughout this documentation. The `Cache` facade provides convenient, terse access to the underlying implementations of the Laravel cache contracts:
+要获取缓存存储实例，您可以使用 `Cache` 门面，本文档通篇都将使用它。`Cache` 门面为 Laravel 缓存契约的底层实现提供了便捷、简洁的访问方式：
 
 ```php
 <?php
@@ -176,9 +176,9 @@ class UserController extends Controller
 ```
 
 <a name="accessing-multiple-cache-stores"></a>
-#### Accessing Multiple Cache Stores
+#### 访问多个缓存存储
 
-Using the `Cache` facade, you may access various cache stores via the `store` method. The key passed to the `store` method should correspond to one of the stores listed in the `stores` configuration array in your `cache` configuration file:
+使用 `Cache` 门面，您可以通过 `store` 方法访问各种缓存存储。传递给 `store` 方法的键应对应于 `cache` 配置文件中 `stores` 配置数组所列出的某个存储：
 
 ```php
 $value = Cache::store('file')->get('foo');
@@ -187,9 +187,9 @@ Cache::store('redis')->put('bar', 'baz', 600); // 10 Minutes
 ```
 
 <a name="retrieving-items-from-the-cache"></a>
-### Retrieving Items From the Cache
+### 从缓存中检索项
 
-The `Cache` facade's `get` method is used to retrieve items from the cache. If the item does not exist in the cache, `null` will be returned. If you wish, you may pass a second argument to the `get` method specifying the default value you wish to be returned if the item doesn't exist:
+`Cache` 门面的 `get` 方法用于从缓存中检索项。如果缓存中不存在该项，将返回 `null`。如果愿意，您可以向 `get` 方法传递第二个参数，指定当该项不存在时希望返回的默认值：
 
 ```php
 $value = Cache::get('key');
@@ -197,7 +197,7 @@ $value = Cache::get('key');
 $value = Cache::get('key', 'default');
 ```
 
-You may even pass a closure as the default value. The result of the closure will be returned if the specified item does not exist in the cache. Passing a closure allows you to defer the retrieval of default values from a database or other external service:
+您甚至可以传递一个闭包作为默认值。如果缓存中不存在指定的项，将返回闭包的结果。传递闭包可以让您延迟从数据库或其他外部服务检索默认值：
 
 ```php
 $value = Cache::get('key', function () {
@@ -206,9 +206,9 @@ $value = Cache::get('key', function () {
 ```
 
 <a name="determining-item-existence"></a>
-#### Determining Item Existence
+#### 判断项是否存在
 
-The `has` method may be used to determine if an item exists in the cache. This method will also return `false` if the item exists but its value is `null`:
+`has` 方法可用于判断缓存中是否存在某项。如果该项存在但其值为 `null`，该方法也会返回 `false`：
 
 ```php
 if (Cache::has('key')) {
@@ -217,9 +217,9 @@ if (Cache::has('key')) {
 ```
 
 <a name="incrementing-decrementing-values"></a>
-#### Incrementing / Decrementing Values
+#### 递增 / 递减值
 
-The `increment` and `decrement` methods may be used to adjust the value of integer items in the cache. Both of these methods accept an optional second argument indicating the amount by which to increment or decrement the item's value:
+`increment` 和 `decrement` 方法可用于调整缓存中整数项的值。这两个方法都接受一个可选的第二个参数，表示要递增或递减该项值的数量：
 
 ```php
 // Initialize the value if it does not exist...
@@ -233,9 +233,9 @@ Cache::decrement('key', $amount);
 ```
 
 <a name="retrieve-store"></a>
-#### Retrieve and Store
+#### 检索并存储
 
-Sometimes you may wish to retrieve an item from the cache, but also store a default value if the requested item doesn't exist. For example, you may wish to retrieve all users from the cache or, if they don't exist, retrieve them from the database and add them to the cache. You may do this using the `Cache::remember` method:
+有时您可能希望从缓存中检索某项，但如果所请求的项不存在，则存储一个默认值。例如，您可能希望从缓存中检索所有用户，如果不存在，则从数据库中检索它们并将其添加到缓存中。您可以使用 `Cache::remember` 方法做到这一点：
 
 ```php
 $value = Cache::remember('users', $seconds, function () {
@@ -243,9 +243,9 @@ $value = Cache::remember('users', $seconds, function () {
 });
 ```
 
-If the item does not exist in the cache, the closure passed to the `remember` method will be executed and its result will be placed in the cache.
+如果缓存中不存在该项，传递给 `remember` 方法的闭包将被执行，其结果将放入缓存中。
 
-If you need to know whether the item was retrieved from the cache instead of by executing the given closure, you may use the `rememberWithWarmth` method. This method returns an array containing the cached value and a boolean indicating whether the item was "warm", meaning it was retrieved from the cache and not resolved from the closure:
+如果您需要知道该项是从缓存中检索的，而不是通过执行给定闭包获得的，可以使用 `rememberWithWarmth` 方法。该方法返回一个数组，包含缓存值以及一个布尔值，指示该项是否为“热”（warm），即它是从缓存中检索的，而不是由闭包解析的：
 
 ```php
 [$value, $warm] = Cache::rememberWithWarmth('users', $seconds, function () {
@@ -253,7 +253,7 @@ If you need to know whether the item was retrieved from the cache instead of by 
 });
 ```
 
-You may use the `rememberForever` method to retrieve an item from the cache or store it forever if it does not exist:
+您可以使用 `rememberForever` 方法从缓存中检索某项，如果不存在则永久存储它：
 
 ```php
 $value = Cache::rememberForever('users', function () {
@@ -262,13 +262,13 @@ $value = Cache::rememberForever('users', function () {
 ```
 
 <a name="swr"></a>
-#### Stale While Revalidate
+#### 陈旧内容重新验证
 
-When using the `Cache::remember` method, some users may experience slow response times if the cached value has expired. For certain types of data, it can be useful to allow partially stale data to be served while the cached value is recalculated in the background, preventing some users from experiencing slow response times while cached values are calculated. This is often referred to as the "stale-while-revalidate" pattern, and the `Cache::flexible` method provides an implementation of this pattern.
+使用 `Cache::remember` 方法时，如果缓存值已过期，一些用户可能会遇到较慢的响应。对于某些类型的数据，在后台重新计算缓存值的同时允许提供部分陈旧数据会很有用，从而避免部分用户在计算缓存值时遇到较慢的响应。这通常被称为“stale-while-revalidate”（陈旧内容重新验证）模式，而 `Cache::flexible` 方法提供了该模式的一种实现。
 
-The flexible method accepts an array that specifies how long the cached value is considered "fresh" and when it becomes "stale". The first value in the array represents the number of seconds the cache is considered fresh, while the second value defines how long it can be served as stale data before recalculation is necessary.
+flexible 方法接受一个数组，用于指定缓存值被视为“新鲜”的时长以及何时变为“陈旧”。数组中的第一个值表示缓存被视为新鲜的秒数，而第二个值定义了在必须重新计算之前可以将其作为陈旧数据提供多久。
 
-If a request is made within the fresh period (before the first value), the cache is returned immediately without recalculation. If a request is made during the stale period (between the two values), the stale value is served to the user, and a [deferred function](/docs/{{version}}/helpers#deferred-functions) is registered to refresh the cached value after the response is sent to the user. If a request is made after the second value, the cache is considered expired, and the value is recalculated immediately, which may result in a slower response for the user:
+如果在新鲜期内（第一个值之前）发出请求，将立即返回缓存而无需重新计算。如果在陈旧期（两个值之间）发出请求，将把陈旧值提供给用户，并注册一个[延迟函数](/docs/{{version}}/helpers#deferred-functions)，以便在响应发送给用户后刷新缓存值。如果在第二个值之后发出请求，缓存被视为已过期，将立即重新计算该值，这可能会导致该用户的响应较慢：
 
 ```php
 $value = Cache::flexible('users', [5, 10], function () {
@@ -277,9 +277,9 @@ $value = Cache::flexible('users', [5, 10], function () {
 ```
 
 <a name="retrieve-delete"></a>
-#### Retrieve and Delete
+#### 检索并删除
 
-If you need to retrieve an item from the cache and then delete the item, you may use the `pull` method. Like the `get` method, `null` will be returned if the item does not exist in the cache:
+如果您需要从缓存中检索某项然后删除该项，可以使用 `pull` 方法。与 `get` 方法一样，如果缓存中不存在该项，将返回 `null`：
 
 ```php
 $value = Cache::pull('key');
@@ -288,72 +288,72 @@ $value = Cache::pull('key', 'default');
 ```
 
 <a name="storing-items-in-the-cache"></a>
-### Storing Items in the Cache
+### 在缓存中存储项
 
-You may use the `put` method on the `Cache` facade to store items in the cache:
+您可以使用 `Cache` 门面上的 `put` 方法将项存储在缓存中：
 
 ```php
 Cache::put('key', 'value', $seconds = 10);
 ```
 
-If the storage time is not passed to the `put` method, the item will be stored indefinitely:
+如果未向 `put` 方法传递存储时间，则该项将被无限期存储：
 
 ```php
 Cache::put('key', 'value');
 ```
 
-Instead of passing the number of seconds as an integer, you may also pass a `DateTime` instance representing the desired expiration time of the cached item:
+除了将秒数作为整数传递外，您还可以传递一个 `DateTime` 实例，表示缓存项所需的过期时间：
 
 ```php
 Cache::put('key', 'value', now()->plus(minutes: 10));
 ```
 
 <a name="store-if-not-present"></a>
-#### Store if Not Present
+#### 仅在不存在时存储
 
-The `add` method will only add the item to the cache if it does not already exist in the cache store. The method will return `true` if the item is actually added to the cache. Otherwise, the method will return `false`. The `add` method is an atomic operation:
+`add` 方法仅在缓存存储中尚不存在该项时才将其添加到缓存。如果该项实际被添加到缓存，该方法将返回 `true`。否则，该方法将返回 `false`。`add` 方法是原子操作：
 
 ```php
 Cache::add('key', 'value', $seconds);
 ```
 
 <a name="extending-item-lifetime"></a>
-### Extending Item Lifetime
+### 延长项的生命周期
 
-The `touch` method allows you to extend the lifetime (TTL) of an existing cache item. The `touch` method will return `true` if the cache item exists and its expiration time was successfully extended. If the item does not exist in the cache, the method will return `false`:
+`touch` 方法允许您延长现有缓存项的生命周期（TTL）。如果缓存项存在且其过期时间成功延长，`touch` 方法将返回 `true`。如果缓存中不存在该项，该方法将返回 `false`：
 
 ```php
 Cache::touch('key', 3600);
 ```
 
-You may provide a `DateTimeInterface`, `DateInterval`, or `Carbon` instance to specify an exact expiration time:
+您可以提供 `DateTimeInterface`、`DateInterval` 或 `Carbon` 实例来指定确切的过期时间：
 
 ```php
 Cache::touch('key', now()->addHours(2));
 ```
 
 <a name="storing-items-forever"></a>
-#### Storing Items Forever
+#### 永久存储项
 
-The `forever` method may be used to store an item in the cache permanently. Since these items will not expire, they must be manually removed from the cache using the `forget` method:
+`forever` 方法可用于将项永久存储在缓存中。由于这些项不会过期，必须使用 `forget` 方法手动将它们从缓存中移除：
 
 ```php
 Cache::forever('key', 'value');
 ```
 
 > [!NOTE]
-> If you are using the Memcached driver, items that are stored "forever" may be removed when the cache reaches its size limit.
+> 如果您使用 Memcached 驱动，当缓存达到其大小限制时，存储为“永久”的项可能会被移除。
 
 <a name="removing-items-from-the-cache"></a>
-### Removing Items From the Cache
+### 从缓存中移除项
 
-You may remove items from the cache using the `forget` method:
+您可以使用 `forget` 方法从缓存中移除项：
 
 ```php
 Cache::forget('key');
 ```
 
-You may also remove items by providing a zero or negative number of expiration seconds:
+您也可以通过提供零或负数的过期秒数来移除项：
 
 ```php
 Cache::put('key', 'value', 0);
@@ -361,27 +361,27 @@ Cache::put('key', 'value', 0);
 Cache::put('key', 'value', -5);
 ```
 
-You may clear the entire cache using the `flush` method:
+您可以使用 `flush` 方法清除整个缓存：
 
 ```php
 Cache::flush();
 ```
 
-You may clear all atomic locks in the cache using the `flushLocks` method:
+您可以使用 `flushLocks` 方法清除缓存中的所有原子锁：
 
 ```php
 Cache::flushLocks();
 ```
 
 > [!WARNING]
-> Flushing the cache does not respect your configured cache "prefix" and will remove all entries from the cache. Consider this carefully when clearing a cache which is shared by other applications.
+> 清除缓存不会遵循您配置的缓存“前缀”，并将移除缓存中的所有条目。在清除与其他应用程序共享的缓存时，请仔细考虑这一点。
 
 <a name="cache-memoization"></a>
-### Cache Memoization
+### 缓存记忆化
 
-Laravel's `memo` cache driver allows you to temporarily store resolved cache values in memory during a single request or job execution. This prevents repeated cache hits within the same execution, significantly improving performance.
+Laravel 的 `memo` 缓存驱动允许您在单个请求或任务执行期间将解析后的缓存值临时保存在内存中。这避免了同一次执行中的重复缓存命中，显著提高了性能。
 
-To use the memoized cache, invoke the `memo` method:
+要使用记忆化缓存，请调用 `memo` 方法：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -389,7 +389,7 @@ use Illuminate\Support\Facades\Cache;
 $value = Cache::memo()->get('key');
 ```
 
-The `memo` method optionally accepts the name of a cache store, which specifies the underlying cache store the memoized driver will decorate:
+`memo` 方法可选地接受缓存存储的名称，用于指定记忆化驱动所装饰的底层缓存存储：
 
 ```php
 // Using the default cache store...
@@ -399,7 +399,7 @@ $value = Cache::memo()->get('key');
 $value = Cache::memo('redis')->get('key');
 ```
 
-The first `get` call for a given key retrieves the value from your cache store, but subsequent calls within the same request or job will retrieve the value from memory:
+对给定键的第一次 `get` 调用会从缓存存储中检索值，但在同一请求或任务中的后续调用将从内存中检索值：
 
 ```php
 // Hits the cache...
@@ -409,7 +409,7 @@ $value = Cache::memo()->get('key');
 $value = Cache::memo()->get('key');
 ```
 
-When calling methods that modify cache values (such as `put`, `increment`, `remember`, etc.), the memoized cache automatically forgets the memoized value and delegates the mutating method call to the underlying cache store:
+当调用修改缓存值的方法（例如 `put`、`increment`、`remember` 等）时，记忆化缓存会自动忘记已记忆的值，并将修改方法的调用委托给底层缓存存储：
 
 ```php
 Cache::memo()->put('name', 'Taylor'); // Writes to underlying cache...
@@ -421,15 +421,15 @@ Cache::memo()->get('name');           // Hits underlying cache again...
 ```
 
 <a name="the-cache-helper"></a>
-### The Cache Helper
+### 缓存辅助函数
 
-In addition to using the `Cache` facade, you may also use the global `cache` function to retrieve and store data via the cache. When the `cache` function is called with a single, string argument, it will return the value of the given key:
+除了使用 `Cache` 门面之外，您还可以使用全局 `cache` 函数通过缓存检索和存储数据。当 `cache` 函数以单个字符串参数调用时，它将返回给定键的值：
 
 ```php
 $value = cache('key');
 ```
 
-If you provide an array of key / value pairs and an expiration time to the function, it will store values in the cache for the specified duration:
+如果您向该函数提供键 / 值对数组和过期时间，它将在指定的持续时间内将值存储在缓存中：
 
 ```php
 cache(['key' => 'value'], $seconds);
@@ -437,7 +437,7 @@ cache(['key' => 'value'], $seconds);
 cache(['key' => 'value'], now()->plus(minutes: 10));
 ```
 
-When the `cache` function is called without any arguments, it returns an instance of the `Illuminate\Contracts\Cache\Factory` implementation, allowing you to call other caching methods:
+当 `cache` 函数不带任何参数调用时，它返回 `Illuminate\Contracts\Cache\Factory` 实现的实例，允许您调用其他缓存方法：
 
 ```php
 cache()->remember('users', $seconds, function () {
@@ -446,18 +446,18 @@ cache()->remember('users', $seconds, function () {
 ```
 
 > [!NOTE]
-> When testing calls to the global `cache` function, you may use the `Cache::shouldReceive` method just as if you were [testing the facade](/docs/{{version}}/mocking#mocking-facades).
+> 在测试对全局 `cache` 函数的调用时，您可以像[测试门面](/docs/{{version}}/mocking#mocking-facades)时一样使用 `Cache::shouldReceive` 方法。
 
 <a name="cache-tags"></a>
-## Cache Tags
+## 缓存标签
 
 > [!WARNING]
-> Cache tags are not supported when using the `file`, `dynamodb`, `database`, or `storage` cache drivers.
+> 使用 `file`、`dynamodb`、`database` 或 `storage` 缓存驱动时不支持缓存标签。
 
 <a name="storing-tagged-cache-items"></a>
-### Storing Tagged Cache Items
+### 存储带标签的缓存项
 
-Cache tags allow you to tag related items in the cache and then flush all cached values that have been assigned a given tag. You may access a tagged cache by passing in an ordered array of tag names. For example, let's access a tagged cache and `put` a value into the cache:
+缓存标签允许您为缓存中的相关项打标签，然后清除所有已分配给定标签的缓存值。您可以通过传入有序的标签名称数组来访问带标签的缓存。例如，让我们访问一个带标签的缓存并将一个值 `put` 到缓存中：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -467,9 +467,9 @@ Cache::tags(['people', 'authors'])->put('Anne', $anne, $seconds);
 ```
 
 <a name="accessing-tagged-cache-items"></a>
-### Accessing Tagged Cache Items
+### 访问带标签的缓存项
 
-Items stored via tags may not be accessed without also providing the tags that were used to store the value. To retrieve a tagged cache item, pass the same ordered list of tags to the `tags` method, then call the `get` method with the key you wish to retrieve:
+通过标签存储的项，如果不同时提供存储该值时使用的标签，则无法访问。要检索带标签的缓存项，请将相同的有序标签列表传递给 `tags` 方法，然后使用要检索的键调用 `get` 方法：
 
 ```php
 $john = Cache::tags(['people', 'artists'])->get('John');
@@ -478,30 +478,30 @@ $anne = Cache::tags(['people', 'authors'])->get('Anne');
 ```
 
 <a name="removing-tagged-cache-items"></a>
-### Removing Tagged Cache Items
+### 移除带标签的缓存项
 
-You may flush all items that are assigned a tag or list of tags. For example, the following code would remove all caches tagged with either `people`, `authors`, or both. So, both `Anne` and `John` would be removed from the cache:
+您可以清除所有分配了某个标签或标签列表的项。例如，以下代码将移除所有带有 `people`、`authors` 或两者标签的缓存。因此，`Anne` 和 `John` 都将从缓存中移除：
 
 ```php
 Cache::tags(['people', 'authors'])->flush();
 ```
 
-In contrast, the code below would remove only cached values tagged with `authors`, so `Anne` would be removed, but not `John`:
+相反，下面的代码将只移除标记为 `authors` 的缓存值，因此 `Anne` 将被移除，而 `John` 不会：
 
 ```php
 Cache::tags('authors')->flush();
 ```
 
 <a name="atomic-locks"></a>
-## Atomic Locks
+## 原子锁
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `memcached`, `redis`, `dynamodb`, `database`, `file`, or `array` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> 要使用此功能，您的应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为应用程序的默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
 
 <a name="managing-locks"></a>
-### Managing Locks
+### 管理锁
 
-Atomic locks allow for the manipulation of distributed locks without worrying about race conditions. For example, [Laravel Cloud](https://cloud.laravel.com) uses atomic locks to ensure that only one remote task is being executed on a server at a time. You may create and manage locks using the `Cache::lock` method:
+原子锁允许操作分布式锁而无需担心竞态条件。例如，[Laravel Cloud](https://cloud.laravel.com) 使用原子锁来确保一台服务器上一次只执行一个远程任务。您可以使用 `Cache::lock` 方法创建和管理锁：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -515,7 +515,7 @@ if ($lock->get()) {
 }
 ```
 
-The `get` method also accepts a closure. After the closure is executed, Laravel will automatically release the lock:
+`get` 方法还接受一个闭包。闭包执行后，Laravel 将自动释放锁：
 
 ```php
 Cache::lock('foo', 10)->get(function () {
@@ -523,7 +523,7 @@ Cache::lock('foo', 10)->get(function () {
 });
 ```
 
-If the lock is not available at the moment you request it, you may instruct Laravel to wait for a specified number of seconds. If the lock cannot be acquired within the specified time limit, an `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown:
+如果在请求锁时锁不可用，您可以指示 Laravel 等待指定的秒数。如果在指定时间限制内无法获取锁，将抛出 `Illuminate\Contracts\Cache\LockTimeoutException`：
 
 ```php
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -541,7 +541,7 @@ try {
 }
 ```
 
-The example above may be simplified by passing a closure to the `block` method. When a closure is passed to this method, Laravel will attempt to acquire the lock for the specified number of seconds and will automatically release the lock once the closure has been executed:
+上面的示例可以通过向 `block` 方法传递闭包来简化。当向该方法传递闭包时，Laravel 将尝试在指定的秒数内获取锁，并在闭包执行完毕后自动释放锁：
 
 ```php
 Cache::lock('foo', 10)->block(5, function () {
@@ -550,11 +550,11 @@ Cache::lock('foo', 10)->block(5, function () {
 ```
 
 <a name="managing-locks-across-processes"></a>
-### Managing Locks Across Processes
+### 跨进程管理锁
 
-Sometimes, you may wish to acquire a lock in one process and release it in another process. For example, you may acquire a lock during a web request and wish to release the lock at the end of a queued job that is triggered by that request. In this scenario, you should pass the lock's scoped "owner token" to the queued job so that the job can re-instantiate the lock using the given token.
+有时，您可能希望在一个进程中获取锁并在另一个进程中释放它。例如，您可能在 Web 请求期间获取锁，并希望在由该请求触发的队列任务结束时释放锁。在这种情况下，您应该将锁的作用域化“所有者令牌”传递给队列任务，以便该任务能够使用给定令牌重新实例化锁。
 
-In the example below, we will dispatch a queued job if a lock is successfully acquired. In addition, we will pass the lock's owner token to the queued job via the lock's `owner` method:
+在下面的示例中，如果成功获取锁，我们将分发一个队列任务。此外，我们将通过锁的 `owner` 方法将锁的所有者令牌传递给队列任务：
 
 ```php
 $podcast = Podcast::find($id);
@@ -566,22 +566,22 @@ if ($lock->get()) {
 }
 ```
 
-Within our application's `ProcessPodcast` job, we can restore and release the lock using the owner token:
+在我们应用程序的 `ProcessPodcast` 任务中，我们可以使用所有者令牌恢复并释放锁：
 
 ```php
 Cache::restoreLock('processing', $this->owner)->release();
 ```
 
-If you would like to release a lock without respecting its current owner, you may use the `forceRelease` method:
+如果您希望在不考虑当前所有者的情况下释放锁，可以使用 `forceRelease` 方法：
 
 ```php
 Cache::lock('processing')->forceRelease();
 ```
 
 <a name="refreshing-locks"></a>
-### Refreshing Locks
+### 刷新锁
 
-If you need to extend the expiration of a lock that you currently own, you may use the `refresh` method. If no number of seconds is provided, the lock's original duration will be used. This is useful for long-running operations where you prefer to acquire a short lock and periodically extend it instead of acquiring a lock with a very long expiration time:
+如果您需要延长当前拥有的锁的过期时间，可以使用 `refresh` 方法。如果未提供秒数，将使用锁的原始持续时间。这对于长时间运行的操作很有用：您更愿意获取一个短期锁并定期延长它，而不是获取一个具有很长过期时间的锁：
 
 ```php
 $lock = Cache::lock('generate-reports', 60);
@@ -599,9 +599,9 @@ if ($lock->get()) {
 ```
 
 <a name="concurrency-limiting"></a>
-### Concurrency Limiting
+### 并发限制
 
-Laravel's atomic lock functionality also provides a few ways to limit concurrent execution of closures. Use `withoutOverlapping` when you want to allow only one running instance across your infrastructure:
+Laravel 的原子锁功能还提供了几种限制闭包并发执行的方法。当您希望整个基础设施中只允许一个运行实例时，使用 `withoutOverlapping`：
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -609,7 +609,7 @@ Cache::withoutOverlapping('foo', function () {
 });
 ```
 
-By default, the lock is held until the closure finishes executing, and the method waits up to 10 seconds to acquire the lock. You may customize these values using additional arguments:
+默认情况下，锁会一直保持到闭包执行完毕，并且该方法最多等待 10 秒来获取锁。您可以使用附加参数自定义这些值：
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -617,9 +617,9 @@ Cache::withoutOverlapping('foo', function () {
 }, lockFor: 120, waitFor: 5);
 ```
 
-If the lock cannot be acquired within the specified wait time, an `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown.
+如果在指定的等待时间内无法获取锁，将抛出 `Illuminate\Contracts\Cache\LockTimeoutException`。
 
-If you want controlled parallelism, use the `funnel` method to set a maximum number of concurrent executions. The `funnel` method works with any cache driver that supports locks:
+如果您想要受控的并行度，可以使用 `funnel` 方法设置最大并发执行数。`funnel` 方法可与任何支持锁的缓存驱动一起使用：
 
 ```php
 Cache::funnel('foo')
@@ -633,9 +633,9 @@ Cache::funnel('foo')
     });
 ```
 
-The `funnel` key identifies the resource being limited. The `limit` method defines the maximum concurrent executions. The `releaseAfter` method sets a safety timeout in seconds before an acquired slot is automatically released. The `block` method sets how many seconds to wait for an available slot.
+`funnel` 键标识被限制的资源。`limit` 方法定义最大并发执行数。`releaseAfter` 方法设置安全超时（以秒为单位），超时后已获取的槽位将被自动释放。`block` 方法设置等待可用槽位的秒数。
 
-If you prefer to handle the timeout via exceptions instead of providing a failure closure, you may omit the second closure. An `Illuminate\Cache\Limiters\LimiterTimeoutException` will be thrown if the lock cannot be acquired within the specified wait time:
+如果您更愿意通过异常来处理超时，而不是提供失败闭包，可以省略第二个闭包。如果在指定的等待时间内无法获取锁，将抛出 `Illuminate\Cache\Limiters\LimiterTimeoutException`：
 
 ```php
 use Illuminate\Cache\Limiters\LimiterTimeoutException;
@@ -653,7 +653,7 @@ try {
 }
 ```
 
-If you would like to use a specific cache store for the concurrency limiter, you may invoke the `funnel` method on the desired store:
+如果您想为并发限制器使用特定的缓存存储，可以在所需存储上调用 `funnel` 方法：
 
 ```php
 Cache::store('redis')->funnel('foo')
@@ -665,14 +665,14 @@ Cache::store('redis')->funnel('foo')
 ```
 
 > [!NOTE]
-> The `funnel` method requires the cache store to implement the `Illuminate\Contracts\Cache\LockProvider` interface. If you attempt to use `funnel` with a cache store that does not support locks, a `BadMethodCallException` will be thrown.
+> `funnel` 方法要求缓存存储实现 `Illuminate\Contracts\Cache\LockProvider` 接口。如果您尝试对不支持锁的缓存存储使用 `funnel`，将抛出 `BadMethodCallException`。
 
 <a name="cache-failover"></a>
-## Cache Failover
+## 缓存故障转移
 
-The `failover` cache driver provides automatic failover functionality when interacting with the cache. If the primary cache store of the `failover` store fails for any reason, Laravel will automatically attempt to use the next configured store in the list. This is particularly useful for ensuring high availability in production environments where cache reliability is critical.
+`failover` 缓存驱动在与缓存交互时提供自动故障转移功能。如果 `failover` 存储的主缓存存储因任何原因失败，Laravel 将自动尝试使用列表中下一个已配置的存储。这对于在生产环境中确保高可用性特别有用，因为在这些环境中缓存可靠性至关重要。
 
-To configure a failover cache store, specify the `failover` driver and provide an array of store names to attempt in order. By default, Laravel includes an example failover configuration in your application's `config/cache.php` configuration file:
+要配置故障转移缓存存储，请指定 `failover` 驱动并提供要按顺序尝试的存储名称数组。默认情况下，Laravel 在应用程序的 `config/cache.php` 配置文件中包含一个示例故障转移配置：
 
 ```php
 'failover' => [
@@ -684,21 +684,21 @@ To configure a failover cache store, specify the `failover` driver and provide a
 ],
 ```
 
-Once you have configured a store that uses the `failover` driver, you will need to set the failover store as your default cache store in your application's `.env` file to make use of the failover functionality:
+配置好使用 `failover` 驱动的存储后，您需要在应用程序的 `.env` 文件中将故障转移存储设置为默认缓存存储，才能使用故障转移功能：
 
 ```ini
 CACHE_STORE=failover
 ```
 
-When a cache store operation fails and failover is activated, Laravel will dispatch the `Illuminate\Cache\Events\CacheFailedOver` event, allowing you to report or log that a cache store has failed.
+当缓存存储操作失败并激活故障转移时，Laravel 将分发 `Illuminate\Cache\Events\CacheFailedOver` 事件，让您能够报告或记录某个缓存存储已发生故障。
 
 <a name="adding-custom-cache-drivers"></a>
-## Adding Custom Cache Drivers
+## 添加自定义缓存驱动
 
 <a name="writing-the-driver"></a>
-### Writing the Driver
+### 编写驱动
 
-To create our custom cache driver, we first need to implement the `Illuminate\Contracts\Cache\Store` [contract](/docs/{{version}}/contracts). So, a MongoDB cache implementation might look something like this:
+要创建自定义缓存驱动，我们首先需要实现 `Illuminate\Contracts\Cache\Store` [契约](/docs/{{version}}/contracts)。因此，一个 MongoDB 缓存实现可能如下所示：
 
 ```php
 <?php
@@ -723,7 +723,7 @@ class MongoStore implements Store
 }
 ```
 
-We just need to implement each of these methods using a MongoDB connection. For an example of how to implement each of these methods, take a look at the `Illuminate\Cache\MemcachedStore` in the [Laravel framework source code](https://github.com/laravel/framework). Once our implementation is complete, we can finish our custom driver registration by calling the `Cache` facade's `extend` method:
+我们只需要使用 MongoDB 连接来实现这些方法中的每一个。有关如何实现这些方法的示例，请查看 [Laravel 框架源代码](https://github.com/laravel/framework)中的 `Illuminate\Cache\MemcachedStore`。一旦实现完成，我们就可以通过调用 `Cache` 门面的 `extend` 方法来完成自定义驱动的注册：
 
 ```php
 Cache::extend('mongo', function (Application $app) {
@@ -732,12 +732,12 @@ Cache::extend('mongo', function (Application $app) {
 ```
 
 > [!NOTE]
-> If you're wondering where to put your custom cache driver code, you could create an `Extensions` namespace within your `app` directory. However, keep in mind that Laravel does not have a rigid application structure and you are free to organize your application according to your preferences.
+> 如果您想知道把自定义缓存驱动代码放在哪里，可以在 `app` 目录中创建一个 `Extensions` 命名空间。不过请记住，Laravel 没有严格的应用结构，您可以自由地按照自己的偏好组织应用程序。
 
 <a name="registering-the-driver"></a>
-### Registering the Driver
+### 注册驱动
 
-To register the custom cache driver with Laravel, we will use the `extend` method on the `Cache` facade. Since other service providers may attempt to read cached values within their `boot` method, we will register our custom driver within a `booting` callback. By using the `booting` callback, we can ensure that the custom driver is registered just before the `boot` method is called on our application's service providers but after the `register` method is called on all of the service providers. We will register our `booting` callback within the `register` method of our application's `App\Providers\AppServiceProvider` class:
+要将自定义缓存驱动注册到 Laravel，我们将使用 `Cache` 门面上的 `extend` 方法。由于其他服务提供者可能会在其 `boot` 方法中尝试读取缓存值，我们将把自定义驱动注册在 `booting` 回调中。通过使用 `booting` 回调，我们可以确保自定义驱动刚好在我们应用程序服务提供者的 `boot` 方法被调用之前、所有服务提供者的 `register` 方法被调用之后完成注册。我们将在应用程序的 `App\Providers\AppServiceProvider` 类的 `register` 方法中注册 `booting` 回调：
 
 ```php
 <?php
@@ -773,18 +773,18 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The first argument passed to the `extend` method is the name of the driver. This will correspond to your `driver` option in the `config/cache.php` configuration file. The second argument is a closure that should return an `Illuminate\Cache\Repository` instance. The closure will be passed an `$app` instance, which is an instance of the [service container](/docs/{{version}}/container).
+传递给 `extend` 方法的第一个参数是驱动名称。这将对应于 `config/cache.php` 配置文件中的 `driver` 选项。第二个参数是一个闭包，应返回 `Illuminate\Cache\Repository` 实例。该闭包将接收一个 `$app` 实例，它是[服务容器](/docs/{{version}}/container)的实例。
 
-Once your extension is registered, update the `CACHE_STORE` environment variable or `default` option within your application's `config/cache.php` configuration file to the name of your extension.
+扩展注册完成后，请将 `CACHE_STORE` 环境变量或应用程序 `config/cache.php` 配置文件中的 `default` 选项更新为扩展的名称。
 
 <a name="events"></a>
-## Events
+## 事件
 
-To execute code on every cache operation, you may listen for various [events](/docs/{{version}}/events) dispatched by the cache:
+要在每次缓存操作时执行代码，您可以监听缓存分发的各种[事件](/docs/{{version}}/events)：
 
 <div class="overflow-auto">
 
-| Event Name                                      |
+| 事件名称                                        |
 |-------------------------------------------------|
 | `Illuminate\Cache\Events\CacheFlushed`          |
 | `Illuminate\Cache\Events\CacheFlushing`         |
@@ -806,7 +806,7 @@ To execute code on every cache operation, you may listen for various [events](/d
 
 </div>
 
-To increase performance, you may disable cache events by setting the `events` configuration option to `false` for a given cache store in your application's `config/cache.php` configuration file:
+为了提高性能，您可以针对给定的缓存存储，在应用程序的 `config/cache.php` 配置文件中将 `events` 配置选项设置为 `false` 来禁用缓存事件：
 
 ```php
 'database' => [
