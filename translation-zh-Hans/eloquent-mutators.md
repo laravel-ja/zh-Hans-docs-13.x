@@ -1,39 +1,39 @@
-# Eloquent: Mutators & Casting
+# Eloquent：修改器与类型转换
 
-- [Introduction](#introduction)
-- [Accessors and Mutators](#accessors-and-mutators)
-    - [Defining an Accessor](#defining-an-accessor)
-    - [Defining a Mutator](#defining-a-mutator)
-- [Attribute Casting](#attribute-casting)
-    - [Array and JSON Casting](#array-and-json-casting)
-    - [Vector Casting](#vector-casting)
-    - [Binary Casting](#binary-casting)
-    - [Date Casting](#date-casting)
-    - [Enum Casting](#enum-casting)
-    - [Encrypted Casting](#encrypted-casting)
-    - [Query Time Casting](#query-time-casting)
-- [Custom Casts](#custom-casts)
-    - [Value Object Casting](#value-object-casting)
-    - [Array / JSON Serialization](#array-json-serialization)
-    - [Inbound Casting](#inbound-casting)
-    - [Cast Parameters](#cast-parameters)
-    - [Comparing Cast Values](#comparing-cast-values)
+- [简介](#introduction)
+- [访问器与修改器](#accessors-and-mutators)
+    - [定义访问器](#defining-an-accessor)
+    - [定义修改器](#defining-a-mutator)
+- [属性转换](#attribute-casting)
+    - [数组与 JSON 转换](#array-and-json-casting)
+    - [向量转换](#vector-casting)
+    - [二进制转换](#binary-casting)
+    - [日期转换](#date-casting)
+    - [枚举转换](#enum-casting)
+    - [加密转换](#encrypted-casting)
+    - [查询时转换](#query-time-casting)
+- [自定义转换](#custom-casts)
+    - [值对象转换](#value-object-casting)
+    - [数组 / JSON 序列化](#array-json-serialization)
+    - [入站转换](#inbound-casting)
+    - [转换参数](#cast-parameters)
+    - [比较转换值](#comparing-cast-values)
     - [Castables](#castables)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Accessors, mutators, and attribute casting allow you to transform Eloquent attribute values when you retrieve or set them on model instances. For example, you may want to use the [Laravel encrypter](/docs/{{version}}/encryption) to encrypt a value while it is stored in the database, and then automatically decrypt the attribute when you access it on an Eloquent model. Or, you may want to convert a JSON string that is stored in your database to an array when it is accessed via your Eloquent model.
+访问器、修改器和属性转换让您能够在检索或设置模型实例上的 Eloquent 属性值时对这些值进行转换。例如，您可能希望使用 [Laravel 加密器](/docs/{{version}}/encryption)在值存储到数据库时对其进行加密，然后在 Eloquent 模型上访问该属性时自动解密。或者，您可能希望将存储在数据库中的 JSON 字符串，在通过 Eloquent 模型访问时转换为数组。
 
 <a name="accessors-and-mutators"></a>
-## Accessors and Mutators
+## 访问器与修改器
 
 <a name="defining-an-accessor"></a>
-### Defining an Accessor
+### 定义访问器
 
-An accessor transforms an Eloquent attribute value when it is accessed. To define an accessor, create a protected method on your model to represent the accessible attribute. This method name should correspond to the "camel case" representation of the true underlying model attribute / database column when applicable.
+访问器在访问 Eloquent 属性值时对该值进行转换。要定义访问器，请在模型上创建一个受保护的方法来表示可访问的属性。在适用的情况下，该方法名应与底层真实模型属性 / 数据库列的“camel case（驼峰式）”表示形式相对应。
 
-In this example, we'll define an accessor for the `first_name` attribute. The accessor will automatically be called by Eloquent when attempting to retrieve the value of the `first_name` attribute. All attribute accessor / mutator methods must declare a return type-hint of `Illuminate\Database\Eloquent\Casts\Attribute`:
+在本例中，我们将为 `first_name` 属性定义一个访问器。当尝试检索 `first_name` 属性的值时，Eloquent 会自动调用该访问器。所有属性访问器 / 修改器方法都必须声明 `Illuminate\Database\Eloquent\Casts\Attribute` 的返回类型提示：
 
 ```php
 <?php
@@ -57,9 +57,9 @@ class User extends Model
 }
 ```
 
-All accessor methods return an `Attribute` instance which defines how the attribute will be accessed and, optionally, mutated. In this example, we are only defining how the attribute will be accessed. To do so, we supply the `get` argument to the `Attribute` class constructor.
+所有访问器方法都返回一个 `Attribute` 实例，该实例定义了属性将如何被访问，以及（可选地）如何被修改。在本例中，我们只定义了属性如何被访问。为此，我们将 `get` 参数提供给 `Attribute` 类的构造函数。
 
-As you can see, the original value of the column is passed to the accessor, allowing you to manipulate and return the value. To access the value of the accessor, you may simply access the `first_name` attribute on a model instance:
+如您所见，列的原始值会传递给访问器，使您能够操作并返回该值。要访问访问器的值，您只需在模型实例上访问 `first_name` 属性：
 
 ```php
 use App\Models\User;
@@ -70,12 +70,12 @@ $firstName = $user->first_name;
 ```
 
 > [!NOTE]
-> If you would like these computed values to be added to the array / JSON representations of your model, [you will need to append them](/docs/{{version}}/eloquent-serialization#appending-values-to-json).
+> 如果您希望将这些计算值添加到模型的数组 / JSON 表示中，[您需要将它们追加](/docs/{{version}}/eloquent-serialization#appending-values-to-json)。
 
 <a name="building-value-objects-from-multiple-attributes"></a>
-#### Building Value Objects From Multiple Attributes
+#### 从多个属性构建值对象
 
-Sometimes your accessor may need to transform multiple model attributes into a single "value object". To do so, your `get` closure may accept a second argument of `$attributes`, which will be automatically supplied to the closure and will contain an array of all of the model's current attributes:
+有时，您的访问器可能需要将多个模型属性转换为单个“值对象”。为此，您的 `get` 闭包可以接受第二个参数 `$attributes`，该参数会自动提供给该闭包，并包含模型当前所有属性的数组：
 
 ```php
 use App\Support\Address;
@@ -96,9 +96,9 @@ protected function address(): Attribute
 ```
 
 <a name="accessor-caching"></a>
-#### Accessor Caching
+#### 访问器缓存
 
-When returning value objects from accessors, any changes made to the value object will automatically be synced back to the model before the model is saved. This is possible because Eloquent retains instances returned by accessors so it can return the same instance each time the accessor is invoked:
+当访问器返回值对象时，对该值对象所做的任何更改都会在模型保存之前自动同步回模型。这是可行的，因为 Eloquent 会保留访问器返回的实例，从而在每次调用访问器时都能返回同一个实例：
 
 ```php
 use App\Models\User;
@@ -111,7 +111,7 @@ $user->address->lineTwo = 'Updated Address Line 2 Value';
 $user->save();
 ```
 
-However, you may sometimes wish to enable caching for primitive values like strings and booleans, particularly if they are computationally intensive. To accomplish this, you may invoke the `shouldCache` method when defining your accessor:
+不过，您有时可能希望为字符串和布尔值之类的原语值启用缓存，特别是在计算开销较大的情况下。为此，您可以在定义访问器时调用 `shouldCache` 方法：
 
 ```php
 protected function hash(): Attribute
@@ -122,7 +122,7 @@ protected function hash(): Attribute
 }
 ```
 
-If you would like to disable the object caching behavior of attributes, you may invoke the `withoutObjectCaching` method when defining the attribute:
+如果您希望禁用属性的对象缓存行为，可以在定义属性时调用 `withoutObjectCaching` 方法：
 
 ```php
 /**
@@ -140,9 +140,9 @@ protected function address(): Attribute
 ```
 
 <a name="defining-a-mutator"></a>
-### Defining a Mutator
+### 定义修改器
 
-A mutator transforms an Eloquent attribute value when it is set. To define a mutator, you may provide the `set` argument when defining your attribute. Let's define a mutator for the `first_name` attribute. This mutator will be automatically called when we attempt to set the value of the `first_name` attribute on the model:
+修改器在设置 Eloquent 属性值时对该值进行转换。要定义修改器，您可以在定义属性时提供 `set` 参数。让我们为 `first_name` 属性定义一个修改器。当我们尝试在模型上设置 `first_name` 属性的值时，会自动调用该修改器：
 
 ```php
 <?php
@@ -167,7 +167,7 @@ class User extends Model
 }
 ```
 
-The mutator closure will receive the value that is being set on the attribute, allowing you to manipulate the value and return the manipulated value. To use our mutator, we only need to set the `first_name` attribute on an Eloquent model:
+修改器闭包会接收正在设置到属性上的值，使您能够操作该值并返回处理后的值。要使用我们的修改器，我们只需在 Eloquent 模型上设置 `first_name` 属性：
 
 ```php
 use App\Models\User;
@@ -177,12 +177,12 @@ $user = User::find(1);
 $user->first_name = 'Sally';
 ```
 
-In this example, the `set` callback will be called with the value `Sally`. The mutator will then apply the `strtolower` function to the name and set its resulting value in the model's internal `$attributes` array.
+在本例中，将以值 `Sally` 调用 `set` 回调。然后，修改器会对该名称应用 `strtolower` 函数，并将其结果值设置到模型内部的 `$attributes` 数组中。
 
 <a name="mutating-multiple-attributes"></a>
-#### Mutating Multiple Attributes
+#### 修改多个属性
 
-Sometimes your mutator may need to set multiple attributes on the underlying model. To do so, you may return an array from the `set` closure. Each key in the array should correspond with an underlying attribute / database column associated with the model:
+有时，您的修改器可能需要在底层模型上设置多个属性。为此，您可以从 `set` 闭包返回一个数组。数组中的每个键都应与模型关联的底层属性 / 数据库列相对应：
 
 ```php
 use App\Support\Address;
@@ -207,11 +207,11 @@ protected function address(): Attribute
 ```
 
 <a name="attribute-casting"></a>
-## Attribute Casting
+## 属性转换
 
-Attribute casting provides functionality similar to accessors and mutators without requiring you to define any additional methods on your model. Instead, your model's `casts` method provides a convenient way of converting attributes to common data types.
+属性转换提供了与访问器和修改器类似的功能，而无需在模型上定义任何额外的方法。相反，模型的 `casts` 方法提供了一种将属性转换为常见数据类型的便捷方式。
 
-The `casts` method should return an array where the key is the name of the attribute being cast and the value is the type you wish to cast the column to. The supported cast types are:
+`casts` 方法应返回一个数组，其中键是要转换的属性名称，值是您希望将该列转换成的类型。支持的转换类型如下：
 
 <div class="content-list" markdown="1">
 
@@ -242,7 +242,7 @@ The `casts` method should return an array where the key is the name of the attri
 
 </div>
 
-To demonstrate attribute casting, let's cast the `is_admin` attribute, which is stored in our database as an integer (`0` or `1`) to a boolean value:
+为了演示属性转换，让我们将 `is_admin` 属性（在我们的数据库中以整数（`0` 或 `1`）的形式存储）转换为布尔值：
 
 ```php
 <?php
@@ -267,7 +267,7 @@ class User extends Model
 }
 ```
 
-After defining the cast, the `is_admin` attribute will always be cast to a boolean when you access it, even if the underlying value is stored in the database as an integer:
+定义转换后，当您访问 `is_admin` 属性时，它始终会被转换为布尔值，即使底层值在数据库中以整数形式存储：
 
 ```php
 $user = App\Models\User::find(1);
@@ -277,7 +277,7 @@ if ($user->is_admin) {
 }
 ```
 
-If you need to add a new, temporary cast at runtime, you may use the `mergeCasts` method. These cast definitions will be added to any of the casts already defined on the model:
+如果您需要在运行时添加新的临时转换，可以使用 `mergeCasts` 方法。这些转换定义将被添加到模型上已定义的任何转换中：
 
 ```php
 $user->mergeCasts([
@@ -287,12 +287,12 @@ $user->mergeCasts([
 ```
 
 > [!WARNING]
-> Attributes that are `null` will not be cast. In addition, you should never define a cast (or an attribute) that has the same name as a relationship or assign a cast to the model's primary key.
+> 值为 `null` 的属性不会被转换。此外，切勿定义与关系同名的转换（或属性），也不要为模型的主键指定转换。
 
 <a name="stringable-casting"></a>
-#### Stringable Casting
+#### Stringable 转换
 
-You may use the `Illuminate\Database\Eloquent\Casts\AsStringable` cast class to cast a model attribute to a [fluent Illuminate\Support\Stringable object](/docs/{{version}}/strings#fluent-strings-method-list):
+您可以使用 `Illuminate\Database\Eloquent\Casts\AsStringable` 转换类，将模型属性转换为[流畅的 Illuminate\Support\Stringable 对象](/docs/{{version}}/strings#fluent-strings-method-list)：
 
 ```php
 <?php
@@ -319,9 +319,9 @@ class User extends Model
 ```
 
 <a name="array-and-json-casting"></a>
-### Array and JSON Casting
+### 数组与 JSON 转换
 
-The `array` cast is particularly useful when working with columns that are stored as serialized JSON. For example, if your database has a `JSON` or `TEXT` field type that contains serialized JSON, adding the `array` cast to that attribute will automatically deserialize the attribute to a PHP array when you access it on your Eloquent model:
+`array` 转换在处理以序列化 JSON 存储的列时特别有用。例如，如果您的数据库有一个 `JSON` 或 `TEXT` 字段类型，其中包含序列化 JSON，则为该属性添加 `array` 转换后，当您在 Eloquent 模型上访问该属性时，它会自动将属性反序列化为 PHP 数组：
 
 ```php
 <?php
@@ -346,7 +346,7 @@ class User extends Model
 }
 ```
 
-Once the cast is defined, you may access the `options` attribute and it will automatically be deserialized from JSON into a PHP array. When you set the value of the `options` attribute, the given array will automatically be serialized back into JSON for storage:
+定义转换后，您可以访问 `options` 属性，它将自动从 JSON 反序列化为 PHP 数组。当您设置 `options` 属性的值时，给定的数组将自动序列化回 JSON 以便存储：
 
 ```php
 use App\Models\User;
@@ -362,7 +362,7 @@ $user->options = $options;
 $user->save();
 ```
 
-To update a single field of a JSON attribute with a more terse syntax, you may [make the attribute mass assignable](/docs/{{version}}/eloquent#mass-assignment-json-columns) and use the `->` operator when calling the `update` method:
+要以更简洁的语法更新 JSON 属性的单个字段，您可以[使该属性可批量赋值](/docs/{{version}}/eloquent#mass-assignment-json-columns)，并在调用 `update` 方法时使用 `->` 运算符：
 
 ```php
 $user = User::find(1);
@@ -371,9 +371,9 @@ $user->update(['options->key' => 'value']);
 ```
 
 <a name="json-and-unicode"></a>
-#### JSON and Unicode
+#### JSON 与 Unicode
 
-If you would like to store an array attribute as JSON with unescaped Unicode characters, you may use the `json:unicode` cast:
+如果您希望将数组属性存储为包含未转义 Unicode 字符的 JSON，可以使用 `json:unicode` 转换：
 
 ```php
 /**
@@ -390,9 +390,9 @@ protected function casts(): array
 ```
 
 <a name="array-object-and-collection-casting"></a>
-#### Array Object and Collection Casting
+#### 数组对象与集合转换
 
-Although the standard `array` cast is sufficient for many applications, it does have some disadvantages. Since the `array` cast returns a primitive type, it is not possible to mutate an offset of the array directly. For example, the following code will trigger a PHP error:
+尽管标准的 `array` 转换对许多应用程序来说已经足够，但它确实有一些缺点。由于 `array` 转换返回的是原语类型，因此无法直接修改数组的偏移量。例如，以下代码会触发 PHP 错误：
 
 ```php
 $user = User::find(1);
@@ -400,7 +400,7 @@ $user = User::find(1);
 $user->options['key'] = $value;
 ```
 
-To solve this, Laravel offers an `AsArrayObject` cast that casts your JSON attribute to an [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) class. This feature is implemented using Laravel's [custom cast](#custom-casts) implementation, which allows Laravel to intelligently cache and transform the mutated object such that individual offsets may be modified without triggering a PHP error. To use the `AsArrayObject` cast, simply assign it to an attribute:
+为解决此问题，Laravel 提供了 `AsArrayObject` 转换，它可以将您的 JSON 属性转换为 [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) 类。此功能是使用 Laravel 的[自定义转换](#custom-casts)实现来完成的，它允许 Laravel 智能地缓存和转换被修改的对象，从而可以修改单个偏移量而不会触发 PHP 错误。要使用 `AsArrayObject` 转换，只需将其分配给属性：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -418,7 +418,7 @@ protected function casts(): array
 }
 ```
 
-Similarly, Laravel offers an `AsCollection` cast that casts your JSON attribute to a Laravel [Collection](/docs/{{version}}/collections) instance:
+同样，Laravel 提供了 `AsCollection` 转换，它可以将您的 JSON 属性转换为 Laravel 的 [Collection](/docs/{{version}}/collections) 实例：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -436,7 +436,7 @@ protected function casts(): array
 }
 ```
 
-By default, assigning `null` to an attribute cast with `AsArrayObject` or `AsCollection` will store the JSON `null` value in the database. If you would like `null` values to be stored as native SQL `NULL` values instead, you may invoke the `nullable` method when defining the cast:
+默认情况下，为使用 `AsArrayObject` 或 `AsCollection` 转换的属性分配 `null` 时，会在数据库中存储 JSON 的 `null` 值。如果您希望将 `null` 值存储为本机 SQL 的 `NULL` 值，可以在定义转换时调用 `nullable` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -454,15 +454,15 @@ protected function casts(): array
 }
 ```
 
-The `nullable` method may also be combined with a custom collection class:
+`nullable` 方法也可以与自定义集合类结合使用：
 
 ```php
 'options' => AsCollection::nullable(OptionCollection::class),
 ```
 
-The `AsArrayObject` cast also provides a `nullable` method with the same behavior.
+`AsArrayObject` 转换也提供了具有相同行为的 `nullable` 方法。
 
-If you would like the `AsCollection` cast to instantiate a custom collection class instead of Laravel's base collection class, you may provide the collection class name as a cast argument:
+如果您希望 `AsCollection` 转换实例化自定义集合类而不是 Laravel 的基础集合类，可以将集合类名作为转换参数提供：
 
 ```php
 use App\Collections\OptionCollection;
@@ -481,7 +481,7 @@ protected function casts(): array
 }
 ```
 
-The `of` method may be used to indicate collection items should be mapped into a given class via the collection's [mapInto method](/docs/{{version}}/collections#method-mapinto):
+`of` 方法可用于指示集合项应通过集合的 [mapInto 方法](/docs/{{version}}/collections#method-mapinto)映射到给定类：
 
 ```php
 use App\ValueObjects\Option;
@@ -500,7 +500,7 @@ protected function casts(): array
 }
 ```
 
-When mapping collections to objects, the object should implement the `Illuminate\Contracts\Support\Arrayable` and `JsonSerializable` interfaces to define how their instances should be serialized into the database as JSON:
+当将集合映射到对象时，对象应实现 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口，以定义其实例应如何序列化为 JSON 并存储到数据库中：
 
 ```php
 <?php
@@ -553,9 +553,9 @@ class Option implements Arrayable, JsonSerializable
 ```
 
 <a name="vector-casting"></a>
-### Vector Casting
+### 向量转换
 
-You may use the `Illuminate\Database\Eloquent\Casts\AsVector` cast class to cast a database vector column to and from a PHP array:
+您可以使用 `Illuminate\Database\Eloquent\Casts\AsVector` 转换类，在数据库向量列与 PHP 数组之间进行转换：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -573,12 +573,12 @@ protected function casts(): array
 }
 ```
 
-When setting the attribute, the cast accepts a PHP array or an `Arrayable` instance, such as a Laravel collection. When retrieving the attribute, the cast returns an array of floats.
+设置属性时，转换接受 PHP 数组或 `Arrayable` 实例，例如 Laravel 集合。检索属性时，转换返回一个浮点数数组。
 
 <a name="binary-casting"></a>
-### Binary Casting
+### 二进制转换
 
-If your Eloquent model has a [binary type](/docs/{{version}}/migrations#column-method-binary) `uuid` or `ulid` column in addition to your model's auto-incrementing ID column, you may use the `AsBinary` cast to automatically cast the value to and from its binary representation:
+如果您的 Eloquent 模型除自增 ID 列之外，还有一个[二进制类型](/docs/{{version}}/migrations#column-method-binary)的 `uuid` 或 `ulid` 列，您可以使用 `AsBinary` 转换，在值与其二进制表示之间自动转换：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsBinary;
@@ -597,7 +597,7 @@ protected function casts(): array
 }
 ```
 
-Once the cast has been defined on the model, you may set the UUID / ULID attribute value to an object instance or a string. Eloquent will automatically cast the value to its binary representation. When retrieving the attribute's value, you will always receive a plain-text string value:
+在模型上定义转换后，您可以将 UUID / ULID 属性值设置为对象实例或字符串。Eloquent 会自动将该值转换为其二进制表示。检索属性值时，您始终会收到纯文本字符串值：
 
 ```php
 use Illuminate\Support\Str;
@@ -610,11 +610,11 @@ return $user->uuid;
 ```
 
 <a name="date-casting"></a>
-### Date Casting
+### 日期转换
 
-By default, Eloquent will cast the `created_at` and `updated_at` columns to instances of [Carbon](https://github.com/briannesbitt/Carbon), which extends the PHP `DateTime` class and provides an assortment of helpful methods. You may cast additional date attributes by defining additional date casts within your model's `casts` method. Typically, dates should be cast using the `datetime` or `immutable_datetime` cast types.
+默认情况下，Eloquent 会将 `created_at` 和 `updated_at` 列转换为 [Carbon](https://github.com/briannesbitt/Carbon) 实例，Carbon 扩展了 PHP 的 `DateTime` 类并提供了各种实用的方法。您可以在模型的 `casts` 方法中定义额外的日期转换，以转换其他日期属性。通常，日期应使用 `datetime` 或 `immutable_datetime` 转换类型进行转换。
 
-When defining a `date` or `datetime` cast, you may also specify the date's format. This format will be used when the [model is serialized to an array or JSON](/docs/{{version}}/eloquent-serialization):
+定义 `date` 或 `datetime` 转换时，您还可以指定日期格式。该格式将在[模型序列化为数组或 JSON](/docs/{{version}}/eloquent-serialization)时使用：
 
 ```php
 /**
@@ -630,9 +630,9 @@ protected function casts(): array
 }
 ```
 
-When a column is cast as a date, you may set the corresponding model attribute value to a UNIX timestamp, date string (`Y-m-d`), date-time string, or a `DateTime` / `Carbon` instance. The date's value will be correctly converted and stored in your database.
+当某一列被转换为日期时，您可以将对应的模型属性值设置为 UNIX 时间戳、日期字符串（`Y-m-d`）、日期时间字符串，或 `DateTime` / `Carbon` 实例。日期的值将被正确转换并存储到数据库中。
 
-You may customize the default serialization format for all of your model's dates by defining a `serializeDate` method on your model. This method does not affect how your dates are formatted for storage in the database:
+您可以通过在模型上定义 `serializeDate` 方法，自定义模型所有日期的默认序列化格式。该方法不会影响日期格式化后存储到数据库的方式：
 
 ```php
 /**
@@ -644,7 +644,7 @@ protected function serializeDate(DateTimeInterface $date): string
 }
 ```
 
-To specify the format that should be used when actually storing a model's dates within your database, you should use the `dateFormat` argument on your model's `Table` attribute:
+要指定实际将模型日期存储到数据库时应使用的格式，您应使用模型 `Table` 属性上的 `dateFormat` 参数：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -657,16 +657,16 @@ class Flight extends Model
 ```
 
 <a name="date-casting-and-timezones"></a>
-#### Date Casting, Serialization, and Timezones
+#### 日期转换、序列化与时区
 
-By default, the `date` and `datetime` casts will serialize dates to a UTC ISO-8601 date string (`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`), regardless of the timezone specified in your application's `timezone` configuration option. You are strongly encouraged to always use this serialization format, as well as to store your application's dates in the UTC timezone by not changing your application's `timezone` configuration option from its default `UTC` value. Consistently using the UTC timezone throughout your application will provide the maximum level of interoperability with other date manipulation libraries written in PHP and JavaScript.
+默认情况下，`date` 和 `datetime` 转换会将日期序列化为 UTC ISO-8601 日期字符串（`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`），而不管应用程序的 `timezone` 配置选项中指定的是什么时区。强烈建议您始终使用此序列化格式，并通过不更改应用程序 `timezone` 配置选项的默认值 `UTC`，将应用程序的日期存储在 UTC 时区中。在整个应用程序中一致地使用 UTC 时区，将最大限度地提高与用 PHP 和 JavaScript 编写的其他日期操作库的互操作性。
 
-If a custom format is applied to the `date` or `datetime` cast, such as `datetime:Y-m-d H:i:s`, the inner timezone of the Carbon instance will be used during date serialization. Typically, this will be the timezone specified in your application's `timezone` configuration option. However, it's important to note that `timestamp` columns such as `created_at` and `updated_at` are exempt from this behavior and are always formatted in UTC, regardless of the application's timezone setting.
+如果为 `date` 或 `datetime` 转换应用了自定义格式，例如 `datetime:Y-m-d H:i:s`，则在日期序列化期间将使用 Carbon 实例的内部时区。通常，这将是应用程序 `timezone` 配置选项中指定的时区。但是，需要注意的是，`created_at` 和 `updated_at` 之类的 `timestamp` 列不受此行为影响，无论应用程序的时区设置如何，它们始终以 UTC 格式化。
 
 <a name="enum-casting"></a>
-### Enum Casting
+### 枚举转换
 
-Eloquent also allows you to cast your attribute values to PHP [Enums](https://www.php.net/manual/en/language.enumerations.backed.php). To accomplish this, you may specify the attribute and enum you wish to cast in your model's `casts` method:
+Eloquent 还允许您将属性值转换为 PHP [枚举（Enums）](https://www.php.net/manual/en/language.enumerations.backed.php)。为此，您可以在模型的 `casts` 方法中指定要转换的属性和枚举：
 
 ```php
 use App\Enums\ServerStatus;
@@ -684,7 +684,7 @@ protected function casts(): array
 }
 ```
 
-Once you have defined the cast on your model, the specified attribute will be automatically cast to and from an enum when you interact with the attribute:
+在模型上定义转换后，当您与该属性交互时，指定属性将自动在枚举与属性值之间转换：
 
 ```php
 if ($server->status == ServerStatus::Provisioned) {
@@ -695,9 +695,9 @@ if ($server->status == ServerStatus::Provisioned) {
 ```
 
 <a name="casting-arrays-of-enums"></a>
-#### Casting Arrays of Enums
+#### 转换枚举数组
 
-Sometimes you may need your model to store an array of enum values within a single column. To accomplish this, you may utilize the `AsEnumArrayObject` or `AsEnumCollection` casts provided by Laravel:
+有时您可能需要让模型在单个列中存储枚举值数组。为此，您可以利用 Laravel 提供的 `AsEnumArrayObject` 或 `AsEnumCollection` 转换：
 
 ```php
 use App\Enums\ServerStatus;
@@ -717,21 +717,21 @@ protected function casts(): array
 ```
 
 <a name="encrypted-casting"></a>
-### Encrypted Casting
+### 加密转换
 
-The `encrypted` cast will encrypt a model's attribute value using Laravel's built-in [encryption](/docs/{{version}}/encryption) features. In addition, the `encrypted:array`, `encrypted:collection`, `encrypted:object`, `AsEncryptedArrayObject`, and `AsEncryptedCollection` casts work like their unencrypted counterparts; however, as you might expect, the underlying value is encrypted when stored in your database.
+`encrypted` 转换会使用 Laravel 内置的[加密](/docs/{{version}}/encryption)功能来加密模型的属性值。此外，`encrypted:array`、`encrypted:collection`、`encrypted:object`、`AsEncryptedArrayObject` 和 `AsEncryptedCollection` 转换的工作方式与其未加密的对应项相同；不过，正如您所料，底层值在存储到数据库时是加密的。
 
-As the final length of the encrypted text is not predictable and is longer than its plain text counterpart, make sure the associated database column is of `TEXT` type or larger. In addition, since the values are encrypted in the database, you will not be able to query or search encrypted attribute values.
+由于加密文本的最终长度不可预测，且比其明文更长，请确保相关的数据库列为 `TEXT` 类型或更大。此外，由于这些值在数据库中是加密的，您将无法查询或搜索加密的属性值。
 
 <a name="key-rotation"></a>
-#### Key Rotation
+#### 密钥轮换
 
-As you may know, Laravel encrypts strings using the `key` configuration value specified in your application's `app` configuration file. Typically, this value corresponds to the value of the `APP_KEY` environment variable. If you need to rotate your application's encryption key, you may [gracefully do so](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys).
+您可能知道，Laravel 使用应用程序 `app` 配置文件中指定的 `key` 配置值来加密字符串。通常，该值对应于 `APP_KEY` 环境变量。如果您需要轮换应用程序的加密密钥，可以[平稳地完成](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys)。
 
 <a name="query-time-casting"></a>
-### Query Time Casting
+### 查询时转换
 
-Sometimes you may need to apply casts while executing a query, such as when selecting a raw value from a table. For example, consider the following query:
+有时您可能需要在执行查询时应用转换，例如从表中选择原始值时。例如，考虑以下查询：
 
 ```php
 use App\Models\Post;
@@ -744,7 +744,7 @@ $users = User::select([
 ])->get();
 ```
 
-The `last_posted_at` attribute on the results of this query will be a simple string. It would be wonderful if we could apply a `datetime` cast to this attribute when executing the query. Thankfully, we may accomplish this using the `withCasts` method:
+该查询结果上的 `last_posted_at` 属性将是一个简单的字符串。如果能在执行查询时对该属性应用 `datetime` 转换就太好了。幸运的是，我们可以使用 `withCasts` 方法来实现：
 
 ```php
 $users = User::select([
@@ -757,15 +757,15 @@ $users = User::select([
 ```
 
 <a name="custom-casts"></a>
-## Custom Casts
+## 自定义转换
 
-Laravel has a variety of built-in, helpful cast types; however, you may occasionally need to define your own cast types. To create a cast, execute the `make:cast` Artisan command. The new cast class will be placed in your `app/Casts` directory:
+Laravel 提供了各种内置的实用转换类型；不过，您有时可能需要定义自己的转换类型。要创建转换，请执行 `make:cast` Artisan 命令。新的转换类将放置在您的 `app/Casts` 目录中：
 
 ```shell
 php artisan make:cast AsJson
 ```
 
-All custom cast classes implement the `CastsAttributes` interface. Classes that implement this interface must define a `get` and `set` method. The `get` method is responsible for transforming a raw value from the database into a cast value, while the `set` method should transform a cast value into a raw value that can be stored in the database. As an example, we will re-implement the built-in `json` cast type as a custom cast type:
+所有自定义转换类都实现 `CastsAttributes` 接口。实现该接口的类必须定义 `get` 和 `set` 方法。`get` 方法负责将数据库中的原始值转换为转换值，而 `set` 方法应将转换值转换为可存储在数据库中的原始值。作为示例，我们将把内置的 `json` 转换类型重新实现为自定义转换类型：
 
 ```php
 <?php
@@ -808,7 +808,7 @@ class AsJson implements CastsAttributes
 }
 ```
 
-Once you have defined a custom cast type, you may attach it to a model attribute using its class name:
+定义自定义转换类型后，您可以使用其类名将其附加到模型属性：
 
 ```php
 <?php
@@ -835,11 +835,11 @@ class User extends Model
 ```
 
 <a name="value-object-casting"></a>
-### Value Object Casting
+### 值对象转换
 
-You are not limited to casting values to primitive types. You may also cast values to objects. Defining custom casts that cast values to objects is very similar to casting to primitive types; however, if your value object encompasses more than one database column, the `set` method must return an array of key / value pairs that will be used to set raw, storable values on the model. If your value object only affects a single column, you should simply return the storable value.
+您并不局限于将值转换为原语类型。您还可以将值转换为对象。定义将值转换为对象的自定义转换与转换为原语类型非常相似；但是，如果您的值对象涵盖多个数据库列，则 `set` 方法必须返回一个键 / 值对数组，用于在模型上设置原始的、可存储的值。如果您的值对象只影响单个列，您只需返回可存储的值即可。
 
-As an example, we will define a custom cast class that casts multiple model values into a single `Address` value object. We will assume the `Address` value object has two public properties: `lineOne` and `lineTwo`:
+作为示例，我们将定义一个自定义转换类，将多个模型值转换为单个 `Address` 值对象。我们假设 `Address` 值对象有两个公共属性：`lineOne` 和 `lineTwo`：
 
 ```php
 <?php
@@ -894,7 +894,7 @@ class AsAddress implements CastsAttributes
 }
 ```
 
-When casting to value objects, any changes made to the value object will automatically be synced back to the model before the model is saved:
+转换为值对象时，对该值对象所做的任何更改都会在模型保存之前自动同步回模型：
 
 ```php
 use App\Models\User;
@@ -907,14 +907,14 @@ $user->save();
 ```
 
 > [!NOTE]
-> If you plan to serialize your Eloquent models containing value objects to JSON or arrays, you should implement the `Illuminate\Contracts\Support\Arrayable` and `JsonSerializable` interfaces on the value object.
+> 如果您计划将包含值对象的 Eloquent 模型序列化为 JSON 或数组，您应在值对象上实现 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口。
 
 <a name="value-object-caching"></a>
-#### Value Object Caching
+#### 值对象缓存
 
-When attributes that are cast to value objects are resolved, they are cached by Eloquent. Therefore, the same object instance will be returned if the attribute is accessed again.
+当被转换为值对象的属性被解析时，它们会被 Eloquent 缓存。因此，如果再次访问该属性，将返回同一个对象实例。
 
-If you would like to disable the object caching behavior of custom cast classes, you may declare a public `withoutObjectCaching` property on your custom cast class:
+如果您希望禁用自定义转换类的对象缓存行为，可以在自定义转换类上声明一个公共的 `withoutObjectCaching` 属性：
 
 ```php
 class AsAddress implements CastsAttributes
@@ -926,11 +926,11 @@ class AsAddress implements CastsAttributes
 ```
 
 <a name="array-json-serialization"></a>
-### Array / JSON Serialization
+### 数组 / JSON 序列化
 
-When an Eloquent model is converted to an array or JSON using the `toArray` and `toJson` methods, your custom cast value objects will typically be serialized as well as long as they implement the `Illuminate\Contracts\Support\Arrayable` and `JsonSerializable` interfaces. However, when using value objects provided by third-party libraries, you may not have the ability to add these interfaces to the object.
+当使用 `toArray` 和 `toJson` 方法将 Eloquent 模型转换为数组或 JSON 时，只要自定义转换的值对象实现了 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口，它们通常也会被序列化。但是，当使用第三方库提供的值对象时，您可能无法向该对象添加这些接口。
 
-Therefore, you may specify that your custom cast class will be responsible for serializing the value object. To do so, your custom cast class should implement the `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes` interface. This interface states that your class should contain a `serialize` method which should return the serialized form of your value object:
+因此，您可以指定由自定义转换类负责序列化该值对象。为此，您的自定义转换类应实现 `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes` 接口。该接口要求您的类包含一个 `serialize` 方法，该方法应返回值对象的序列化形式：
 
 ```php
 /**
@@ -949,17 +949,17 @@ public function serialize(
 ```
 
 <a name="inbound-casting"></a>
-### Inbound Casting
+### 入站转换
 
-Occasionally, you may need to write a custom cast class that only transforms values that are being set on the model and does not perform any operations when attributes are being retrieved from the model.
+有时，您可能需要编写一个自定义转换类，它只转换正在设置到模型上的值，而在从模型检索属性时不执行任何操作。
 
-Inbound only custom casts should implement the `CastsInboundAttributes` interface, which only requires a `set` method to be defined. The `make:cast` Artisan command may be invoked with the `--inbound` option to generate an inbound only cast class:
+仅入站的自定义转换应实现 `CastsInboundAttributes` 接口，该接口只要求定义 `set` 方法。可以使用 `--inbound` 选项调用 `make:cast` Artisan 命令来生成仅入站的转换类：
 
 ```shell
 php artisan make:cast AsHash --inbound
 ```
 
-A classic example of an inbound only cast is a "hashing" cast. For example, we may define a cast that hashes inbound values via a given algorithm:
+仅入站转换的一个经典示例是“哈希”转换。例如，我们可以定义一个使用给定算法对入站值进行哈希的转换：
 
 ```php
 <?php
@@ -997,9 +997,9 @@ class AsHash implements CastsInboundAttributes
 ```
 
 <a name="cast-parameters"></a>
-### Cast Parameters
+### 转换参数
 
-When attaching a custom cast to a model, cast parameters may be specified by separating them from the class name using a `:` character and comma-delimiting multiple parameters. The parameters will be passed to the constructor of the cast class:
+将自定义转换附加到模型时，可以通过使用 `:` 字符将转换参数与类名分隔开，并用逗号分隔多个参数来指定转换参数。这些参数将被传递给转换类的构造函数：
 
 ```php
 /**
@@ -1016,11 +1016,11 @@ protected function casts(): array
 ```
 
 <a name="comparing-cast-values"></a>
-### Comparing Cast Values
+### 比较转换值
 
-If you would like to define how two given cast values should be compared to determine if they have been changed, your custom cast class may implement the `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` interface. This allows you to have fine-grained control over which values Eloquent considers changed and thus saves to the database when a model is updated.
+如果您希望定义如何比较两个给定的转换值以确定它们是否已更改，您的自定义转换类可以实现 `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` 接口。这使您能够精细地控制 Eloquent 认为哪些值已更改，从而在模型更新时将其保存到数据库。
 
-This interface states that your class should contain a `compare` method which should return `true` if the given values are considered equal:
+该接口要求您的类包含一个 `compare` 方法，如果给定的值被视为相等，该方法应返回 `true`：
 
 ```php
 /**
@@ -1045,7 +1045,7 @@ public function compare(
 <a name="castables"></a>
 ### Castables
 
-You may want to allow your application's value objects to define their own custom cast classes. Instead of attaching the custom cast class to your model, you may alternatively attach a value object class that implements the `Illuminate\Contracts\Database\Eloquent\Castable` interface:
+您可能希望允许应用程序的值对象定义自己的自定义转换类。您可以改为附加一个实现 `Illuminate\Contracts\Database\Eloquent\Castable` 接口的值对象类，而不是将自定义转换类附加到模型：
 
 ```php
 use App\ValueObjects\Address;
@@ -1058,7 +1058,7 @@ protected function casts(): array
 }
 ```
 
-Objects that implement the `Castable` interface must define a `castUsing` method that returns the class name of the custom caster class that is responsible for casting to and from the `Castable` class:
+实现 `Castable` 接口的对象必须定义一个 `castUsing` 方法，该方法返回负责与 `Castable` 类相互转换的自定义转换类的类名：
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class Address implements Castable
 }
 ```
 
-When using `Castable` classes, you may still provide arguments in the `casts` method definition. The arguments will be passed to the `castUsing` method:
+使用 `Castable` 类时，您仍然可以在 `casts` 方法定义中提供参数。这些参数将传递给 `castUsing` 方法：
 
 ```php
 use App\ValueObjects\Address;
@@ -1096,9 +1096,9 @@ protected function casts(): array
 ```
 
 <a name="anonymous-cast-classes"></a>
-#### Castables & Anonymous Cast Classes
+#### Castables 与匿名转换类
 
-By combining "castables" with PHP's [anonymous classes](https://www.php.net/manual/en/language.oop5.anonymous.php), you may define a value object and its casting logic as a single castable object. To accomplish this, return an anonymous class from your value object's `castUsing` method. The anonymous class should implement the `CastsAttributes` interface:
+通过将“castables”与 PHP 的[匿名类](https://www.php.net/manual/en/language.oop5.anonymous.php)结合，您可以将值对象及其转换逻辑定义为单个可转换对象。为此，请从值对象的 `castUsing` 方法返回一个匿名类。该匿名类应实现 `CastsAttributes` 接口：
 
 ```php
 <?php

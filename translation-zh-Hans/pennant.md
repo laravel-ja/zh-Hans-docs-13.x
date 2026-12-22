@@ -1,76 +1,76 @@
 # Laravel Pennant
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Configuration](#configuration)
-- [Defining Features](#defining-features)
-    - [Class Based Features](#class-based-features)
-- [Checking Features](#checking-features)
-    - [Conditional Execution](#conditional-execution)
-    - [The `HasFeatures` Trait](#the-has-features-trait)
-    - [Blade Directive](#blade-directive)
-    - [Middleware](#middleware)
-    - [Intercepting Feature Checks](#intercepting-feature-checks)
-    - [In-Memory Cache](#in-memory-cache)
-- [Scope](#scope)
-    - [Specifying the Scope](#specifying-the-scope)
-    - [Global Scope](#global-scope)
-    - [Default Scope](#default-scope)
-    - [Nullable Scope](#nullable-scope)
-    - [Identifying Scope](#identifying-scope)
-    - [Serializing Scope](#serializing-scope)
-- [Rich Feature Values](#rich-feature-values)
-- [Retrieving Multiple Features](#retrieving-multiple-features)
-- [Eager Loading](#eager-loading)
-- [Updating Values](#updating-values)
-    - [Bulk Updates](#bulk-updates)
-    - [Purging Features](#purging-features)
-- [Testing](#testing)
-- [Adding Custom Pennant Drivers](#adding-custom-pennant-drivers)
-    - [Implementing the Driver](#implementing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
-    - [Defining Features Externally](#defining-features-externally)
-- [Events](#events)
+- [简介](#introduction)
+- [安装](#installation)
+- [配置](#configuration)
+- [定义功能](#defining-features)
+    - [基于类的功能](#class-based-features)
+- [检查功能](#checking-features)
+    - [条件执行](#conditional-execution)
+    - [`HasFeatures` trait](#the-has-features-trait)
+    - [Blade 指令](#blade-directive)
+    - [中间件](#middleware)
+    - [拦截功能检查](#intercepting-feature-checks)
+    - [内存缓存](#in-memory-cache)
+- [作用域](#scope)
+    - [指定作用域](#specifying-the-scope)
+    - [全局作用域](#global-scope)
+    - [默认作用域](#default-scope)
+    - [可空作用域](#nullable-scope)
+    - [识别作用域](#identifying-scope)
+    - [序列化作用域](#serializing-scope)
+- [丰富的功能值](#rich-feature-values)
+- [检索多个功能](#retrieving-multiple-features)
+- [预加载](#eager-loading)
+- [更新值](#updating-values)
+    - [批量更新](#bulk-updates)
+    - [清除功能](#purging-features)
+- [测试](#testing)
+- [添加自定义 Pennant 驱动程序](#adding-custom-pennant-drivers)
+    - [实现驱动程序](#implementing-the-driver)
+    - [注册驱动程序](#registering-the-driver)
+    - [在外部定义功能](#defining-features-externally)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Pennant](https://github.com/laravel/pennant) is a simple and light-weight feature flag package - without the cruft. Feature flags enable you to incrementally roll out new application features with confidence, A/B test new interface designs, complement a trunk-based development strategy, and much more.
+[Laravel Pennant](https://github.com/laravel/pennant) 是一个简单、轻量的功能标志包——没有多余的累赘。功能标志使您能够自信地逐步推出新的应用程序功能，对新界面设计进行 A/B 测试，补充基于主干的开发策略，等等。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-First, install Pennant into your project using the Composer package manager:
+首先，使用 Composer 包管理器将 Pennant 安装到您的项目中：
 
 ```shell
 composer require laravel/pennant
 ```
 
-Next, you should publish the Pennant configuration and migration files using the `vendor:publish` Artisan command:
+接下来，您应该使用 `vendor:publish` Artisan 命令发布 Pennant 的配置和迁移文件：
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-Finally, you should run your application's database migrations. This will create a `features` table that Pennant uses to power its `database` driver:
+最后，您应该运行应用程序的数据库迁移。这将创建一个 `features` 表，Pennant 使用该表来驱动其 `database` 驱动程序：
 
 ```shell
 php artisan migrate
 ```
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-After publishing Pennant's assets, its configuration file will be located at `config/pennant.php`. This configuration file allows you to specify the default storage mechanism that will be used by Pennant to store resolved feature flag values.
+发布 Pennant 的资源后，其配置文件将位于 `config/pennant.php`。该配置文件允许您指定 Pennant 用来存储已解析功能标志值的默认存储机制。
 
-Pennant includes support for storing resolved feature flag values in an in-memory array via the `array` driver. Or, Pennant can store resolved feature flag values persistently in a relational database via the `database` driver, which is the default storage mechanism used by Pennant.
+Pennant 支持通过 `array` 驱动程序将已解析的功能标志值存储在内存数组中。或者，Pennant 可以通过 `database` 驱动程序将已解析的功能标志值持久存储在关系数据库中，这是 Pennant 使用的默认存储机制。
 
 <a name="defining-features"></a>
-## Defining Features
+## 定义功能
 
-To define a feature, you may use the `define` method offered by the `Feature` facade. You will need to provide a name for the feature, as well as a closure that will be invoked to resolve the feature's initial value.
+要定义功能，您可以使用 `Feature` 门面提供的 `define` 方法。您需要提供功能的名称，以及一个将被调用来解析该功能初始值的闭包。
 
-Typically, features are defined in a service provider using the `Feature` facade. The closure will receive the "scope" for the feature check. Most commonly, the scope is the currently authenticated user. In this example, we will define a feature for incrementally rolling out a new API to our application's users:
+通常，功能在服务提供者中使用 `Feature` 门面来定义。闭包将接收用于功能检查的“作用域”。最常见的情况下，作用域是当前已认证的用户。在这个示例中，我们将定义一个功能，用于逐步向应用程序的用户推出新的 API：
 
 ```php
 <?php
@@ -98,28 +98,28 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-As you can see, we have the following rules for our feature:
+如您所见，我们为该功能定义了以下规则：
 
-- All internal team members should be using the new API.
-- Any high traffic customers should not be using the new API.
-- Otherwise, the feature should be randomly assigned to users with a 1 in 100 chance of being active.
+- 所有内部团队成员都应该使用新的 API。
+- 任何高流量客户都不应使用新的 API。
+- 否则，该功能应随机分配给用户，处于激活状态的概率为 1/100。
 
-The first time the `new-api` feature is checked for a given user, the result of the closure will be stored by the storage driver. The next time the feature is checked against the same user, the value will be retrieved from storage and the closure will not be invoked.
+首次针对给定用户检查 `new-api` 功能时，闭包的结果将由存储驱动程序存储。下一次针对同一用户检查该功能时，将从存储中检索该值，而不会调用闭包。
 
-For convenience, if a feature definition only returns a lottery, you may omit the closure completely:
+为了方便起见，如果功能定义只返回一个抽奖结果，您可以完全省略闭包：
 
     Feature::define('site-redesign', Lottery::odds(1, 1000));
 
 <a name="class-based-features"></a>
-### Class Based Features
+### 基于类的功能
 
-Pennant also allows you to define class-based features. Unlike closure-based feature definitions, there is no need to register a class-based feature in a service provider. To create a class-based feature, you may invoke the `pennant:feature` Artisan command. By default, the feature class will be placed in your application's `app/Features` directory:
+Pennant 还允许您定义基于类的功能。与基于闭包的功能定义不同，基于类的功能无需在服务提供者中注册。要创建基于类的功能，您可以调用 `pennant:feature` Artisan 命令。默认情况下，功能类将放置在应用程序的 `app/Features` 目录中：
 
 ```shell
 php artisan pennant:feature NewApi
 ```
 
-When writing a feature class, you only need to define a `resolve` method, which will be invoked to resolve the feature's initial value for a given scope. Again, the scope will typically be the currently authenticated user:
+编写功能类时，您只需要定义一个 `resolve` 方法，该方法将被调用来解析给定作用域下该功能的初始值。同样，作用域通常是当前已认证的用户：
 
 ```php
 <?php
@@ -145,7 +145,7 @@ class NewApi
 }
 ```
 
-If you would like to manually resolve an instance of a class-based feature, you may invoke the `instance` method on the `Feature` facade:
+如果您想手动解析基于类功能的实例，可以调用 `Feature` 门面上的 `instance` 方法：
 
 ```php
 use App\Features\NewApi;
@@ -155,11 +155,11 @@ $instance = Feature::instance(NewApi::class);
 ```
 
 > [!NOTE]
-> Feature classes are resolved via the [container](/docs/{{version}}/container), so you may inject dependencies into the feature class's constructor when needed.
+> 功能类通过[容器](/docs/{{version}}/container)解析，因此您可以在需要时向功能类的构造函数注入依赖项。
 
-#### Customizing the Stored Feature Name
+#### 自定义存储的功能名称
 
-By default, Pennant will store the feature class's fully qualified class name. If you would like to decouple the stored feature name from the application's internal structure, you may add the `Name` attribute on the feature class. The value of this attribute will be stored in place of the class name:
+默认情况下，Pennant 将存储功能类的完全限定类名。如果您希望将存储的功能名称与应用程序的内部结构解耦，可以在功能类上添加 `Name` 属性。该属性的值将代替类名被存储：
 
 ```php
 <?php
@@ -176,9 +176,9 @@ class NewApi
 ```
 
 <a name="checking-features"></a>
-## Checking Features
+## 检查功能
 
-To determine if a feature is active, you may use the `active` method on the `Feature` facade. By default, features are checked against the currently authenticated user:
+要确定功能是否处于激活状态，您可以使用 `Feature` 门面上的 `active` 方法。默认情况下，功能是针对当前已认证的用户进行检查的：
 
 ```php
 <?php
@@ -205,7 +205,7 @@ class PodcastController
 }
 ```
 
-Although features are checked against the currently authenticated user by default, you may easily check the feature against another user or [scope](#scope). To accomplish this, use the `for` method offered by the `Feature` facade:
+尽管默认情况下功能是针对当前已认证的用户进行检查的，但您可以轻松地针对其他用户或[作用域](#scope)检查功能。为此，请使用 `Feature` 门面提供的 `for` 方法：
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -213,7 +213,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-Pennant also offers some additional convenience methods that may prove useful when determining if a feature is active or not:
+Pennant 还提供了一些额外的便捷方法，在确定功能是否处于激活状态时可能会很有用：
 
 ```php
 // Determine if all of the given features are active...
@@ -233,12 +233,12 @@ Feature::someAreInactive(['new-api', 'site-redesign']);
 ```
 
 > [!NOTE]
-> When using Pennant outside of an HTTP context, such as in an Artisan command or a queued job, you should typically [explicitly specify the feature's scope](#specifying-the-scope). Alternatively, you may define a [default scope](#default-scope) that accounts for both authenticated HTTP contexts and unauthenticated contexts.
+> 在 HTTP 上下文之外使用 Pennant 时（例如在 Artisan 命令或队列任务中），您通常应该[显式指定功能的作用域](#specifying-the-scope)。或者，您可以定义一个[默认作用域](#default-scope)，同时兼顾已认证的 HTTP 上下文和未认证的上下文。
 
 <a name="checking-class-based-features"></a>
-#### Checking Class Based Features
+#### 检查基于类的功能
 
-For class-based features, you should provide the class name when checking the feature:
+对于基于类的功能，您在检查功能时应提供类名：
 
 ```php
 <?php
@@ -267,9 +267,9 @@ class PodcastController
 ```
 
 <a name="conditional-execution"></a>
-### Conditional Execution
+### 条件执行
 
-The `when` method may be used to fluently execute a given closure if a feature is active. Additionally, a second closure may be provided and will be executed if the feature is inactive:
+如果功能处于激活状态，可以使用 `when` 方法流畅地执行给定的闭包。此外，还可以提供第二个闭包，在功能未激活时执行：
 
 ```php
 <?php
@@ -298,7 +298,7 @@ class PodcastController
 }
 ```
 
-The `unless` method serves as the inverse of the `when` method, executing the first closure if the feature is inactive:
+`unless` 方法是 `when` 方法的逆操作，在功能未激活时执行第一个闭包：
 
 ```php
 return Feature::unless(NewApi::class,
@@ -308,9 +308,9 @@ return Feature::unless(NewApi::class,
 ```
 
 <a name="the-has-features-trait"></a>
-### The `HasFeatures` Trait
+### `HasFeatures` trait
 
-Pennant's `HasFeatures` trait may be added to your application's `User` model (or any other model that has features) to provide a fluent, convenient way to check features directly from the model:
+可以将 Pennant 的 `HasFeatures` trait 添加到应用程序的 `User` 模型（或任何其他具有功能的模型）中，以提供一种流畅、便捷的方式直接从模型检查功能：
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class User extends Authenticatable
 }
 ```
 
-Once the trait has been added to your model, you may easily check features by invoking the `features` method:
+将 trait 添加到模型后，您可以通过调用 `features` 方法轻松地检查功能：
 
 ```php
 if ($user->features()->active('new-api')) {
@@ -336,7 +336,7 @@ if ($user->features()->active('new-api')) {
 }
 ```
 
-Of course, the `features` method provides access to many other convenient methods for interacting with features:
+当然，`features` 方法还提供了许多其他用于与功能交互的便捷方法：
 
 ```php
 // Values...
@@ -365,9 +365,9 @@ $user->features()->unless('new-api',
 ```
 
 <a name="blade-directive"></a>
-### Blade Directive
+### Blade 指令
 
-To make checking features in Blade a seamless experience, Pennant offers the `@feature` and `@featureany` directive:
+为了让在 Blade 中检查功能变得无缝顺畅，Pennant 提供了 `@feature` 和 `@featureany` 指令：
 
 ```blade
 @feature('site-redesign')
@@ -382,9 +382,9 @@ To make checking features in Blade a seamless experience, Pennant offers the `@f
 ```
 
 <a name="middleware"></a>
-### Middleware
+### 中间件
 
-Pennant also includes a [middleware](/docs/{{version}}/middleware) that may be used to verify the currently authenticated user has access to a feature before a route is even invoked. You may assign the middleware to a route and specify the features that are required to access the route. If any of the specified features are inactive for the currently authenticated user, a `400 Bad Request` HTTP response will be returned by the route. Multiple features may be passed to the static `using` method.
+Pennant 还包含一个[中间件](/docs/{{version}}/middleware)，可用于在路由甚至还未被调用之前，验证当前已认证的用户是否有权访问某个功能。您可以将该中间件分配给路由，并指定访问该路由所需的功能。如果指定的任何功能对当前已认证的用户未激活，该路由将返回 `400 Bad Request` HTTP 响应。可以将多个功能传递给静态的 `using` 方法。
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -396,9 +396,9 @@ Route::get('/api/servers', function () {
 ```
 
 <a name="customizing-the-response"></a>
-#### Customizing the Response
+#### 自定义响应
 
-If you would like to customize the response that is returned by the middleware when one of the listed features is inactive, you may use the `whenInactive` method provided by the `EnsureFeaturesAreActive` middleware. Typically, this method should be invoked within the `boot` method of one of your application's service providers:
+如果您想自定义当列出的某个功能未激活时中间件返回的响应，可以使用 `EnsureFeaturesAreActive` 中间件提供的 `whenInactive` 方法。通常，该方法应在应用程序的某个服务提供者的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Http\Request;
@@ -421,11 +421,11 @@ public function boot(): void
 ```
 
 <a name="intercepting-feature-checks"></a>
-### Intercepting Feature Checks
+### 拦截功能检查
 
-Sometimes it can be useful to perform some in-memory checks before retrieving the stored value of a given feature. Imagine you are developing a new API behind a feature flag and want the ability to disable the new API without losing any of the resolved feature values in storage. If you notice a bug in the new API, you could easily disable it for everyone except internal team members, fix the bug, and then re-enable the new API for the users that previously had access to the feature.
+有时，在检索给定功能的存储值之前执行一些内存检查会很有用。设想您正在一个功能标志后面开发新的 API，并希望能够在不清除存储中任何已解析功能值的情况下禁用新 API。如果您发现新 API 中存在缺陷，可以轻松地对除内部团队成员之外的所有人禁用该 API，修复缺陷，然后为之前有权访问该功能的用户重新启用新 API。
 
-You can achieve this with a [class-based feature's](#class-based-features) `before` method. When present, the `before` method is always run in-memory before retrieving the value from storage. If a non-`null` value is returned from the method, it will be used in place of the feature's stored value for the duration of the request:
+您可以通过[基于类的功能](#class-based-features)的 `before` 方法来实现这一点。如果存在 `before` 方法，它会在从存储中检索值之前始终在内存中运行。如果该方法返回非 `null` 值，则会在该请求期间使用它来代替功能的存储值：
 
 ```php
 <?php
@@ -462,7 +462,7 @@ class NewApi
 }
 ```
 
-You could also use this feature to schedule the global rollout of a feature that was previously behind a feature flag:
+您也可以利用这一特性来安排某个此前处于功能标志之后的功能的全局推出：
 
 ```php
 <?php
@@ -493,23 +493,23 @@ class NewApi
 ```
 
 <a name="in-memory-cache"></a>
-### In-Memory Cache
+### 内存缓存
 
-When checking a feature, Pennant will create an in-memory cache of the result. If you are using the `database` driver, this means that re-checking the same feature flag within a single request will not trigger additional database queries. This also ensures that the feature has a consistent result for the duration of the request.
+检查功能时，Pennant 会在内存中缓存结果。如果您使用的是 `database` 驱动程序，这意味着在单个请求内重复检查同一功能标志不会触发额外的数据库查询。这还确保了该功能在请求期间具有一致的结果。
 
-If you need to manually flush the in-memory cache, you may use the `flushCache` method offered by the `Feature` facade:
+如果您需要手动刷新内存缓存，可以使用 `Feature` 门面提供的 `flushCache` 方法：
 
 ```php
 Feature::flushCache();
 ```
 
 <a name="scope"></a>
-## Scope
+## 作用域
 
 <a name="specifying-the-scope"></a>
-### Specifying the Scope
+### 指定作用域
 
-As discussed, features are typically checked against the currently authenticated user. However, this may not always suit your needs. Therefore, it is possible to specify the scope you would like to check a given feature against via the `Feature` facade's `for` method:
+如前所述，功能通常是针对当前已认证的用户进行检查的。但是，这可能并不总是符合您的需求。因此，您可以通过 `Feature` 门面的 `for` 方法指定您希望针对其检查给定功能的作用域：
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -517,7 +517,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-Of course, feature scopes are not limited to "users". Imagine you have built a new billing experience that you are rolling out to entire teams rather than individual users. Perhaps you would like the oldest teams to have a slower rollout than the newer teams. Your feature resolution closure might look something like the following:
+当然，功能作用域并不限于“用户”。设想您构建了一个新的计费体验，并正在将其推出给整个团队而不是单个用户。也许您希望最早创建的团队比新团队推出得更慢。您的功能解析闭包可能如下所示：
 
 ```php
 use App\Models\Team;
@@ -538,7 +538,7 @@ Feature::define('billing-v2', function (Team $team) {
 });
 ```
 
-You will notice that the closure we have defined is not expecting a `User`, but is instead expecting a `Team` model. To determine if this feature is active for a user's team, you should pass the team to the `for` method offered by the `Feature` facade:
+您会注意到，我们定义的闭包期望的不是 `User`，而是 `Team` 模型。要确定该功能对用户所属团队是否激活，您应该将团队传递给 `Feature` 门面提供的 `for` 方法：
 
 ```php
 if (Feature::for($user->team)->active('billing-v2')) {
@@ -549,9 +549,9 @@ if (Feature::for($user->team)->active('billing-v2')) {
 ```
 
 <a name="global-scope"></a>
-### Global Scope
+### 全局作用域
 
-To check or interact with a feature using a global scope, regardless of the configured default scope resolver, use the `globally` method. This is useful for application-wide feature flags, such as temporarily enabling maintenance behavior or rolling out a feature to every user:
+要使用全局作用域检查或与功能交互（无论配置的默认作用域解析器是什么），请使用 `globally` 方法。这对于应用程序范围的功能标志非常有用，例如临时启用维护行为或向每个用户推出某个功能：
 
 ```php
 Feature::globally()->active('new-api');
@@ -560,9 +560,9 @@ Feature::globally()->activate('new-api');
 ```
 
 <a name="default-scope"></a>
-### Default Scope
+### 默认作用域
 
-It is also possible to customize the default scope Pennant uses to check features. For example, maybe all of your features are checked against the currently authenticated user's team instead of the user. Instead of having to call `Feature::for($user->team)` every time you check a feature, you may instead specify the team as the default scope. Typically, this should be done in one of your application's service providers:
+您也可以自定义 Pennant 用于检查功能的默认作用域。例如，也许您所有的功能都是针对当前已认证用户所属的团队而不是用户进行检查的。您不必每次检查功能时都调用 `Feature::for($user->team)`，而是可以将团队指定为默认作用域。通常，这应在应用程序的某个服务提供者中完成：
 
 ```php
 <?php
@@ -587,7 +587,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-If no scope is explicitly provided via the `for` method, the feature check will now use the currently authenticated user's team as the default scope:
+如果未通过 `for` 方法显式提供作用域，功能检查现在将使用当前已认证用户所属的团队作为默认作用域：
 
 ```php
 Feature::active('billing-v2');
@@ -598,13 +598,13 @@ Feature::for($user->team)->active('billing-v2');
 ```
 
 <a name="nullable-scope"></a>
-### Nullable Scope
+### 可空作用域
 
-If the scope you provide when checking a feature is `null` and the feature's definition does not support `null` via a nullable type or by including `null` in a union type, Pennant will automatically return `false` as the feature's result value.
+如果您在检查功能时提供的作用域为 `null`，而该功能的定义既没有通过可空类型支持 `null`，也没有在联合类型中包含 `null`，那么 Pennant 将自动返回 `false` 作为该功能的结果值。
 
-So, if the scope you are passing to a feature is potentially `null` and you want the feature's value resolver to be invoked, you should account for that in your feature's definition. A `null` scope may occur if you check a feature within an Artisan command, queued job, or unauthenticated route. Since there is usually not an authenticated user in these contexts, the default scope will be `null`.
+因此，如果您传递给功能的作用域可能为 `null`，并且您希望调用功能的值解析器，则应在功能定义中考虑这种情况。在 Artisan 命令、队列任务或未认证的路由中检查功能时，作用域可能为 `null`。由于这些上下文中通常没有已认证的用户，因此默认作用域将为 `null`。
 
-If you do not always [explicitly specify your feature scope](#specifying-the-scope) then you should ensure the scope's type is "nullable" and handle the `null` scope value within your feature definition logic:
+如果您不总是[显式指定功能作用域](#specifying-the-scope)，那么您应该确保作用域的类型为“可空”，并在功能定义逻辑中处理 `null` 作用域值：
 
 ```php
 use App\Models\User;
@@ -621,13 +621,13 @@ Feature::define('new-api', fn (User|null $user) => match (true) {// [tl! add]
 ```
 
 <a name="identifying-scope"></a>
-### Identifying Scope
+### 识别作用域
 
-Pennant's built-in `array` and `database` storage drivers know how to properly store scope identifiers for all PHP data types as well as Eloquent models. However, if your application utilizes a third-party Pennant driver, that driver may not know how to properly store an identifier for an Eloquent model or other custom types in your application.
+Pennant 内置的 `array` 和 `database` 存储驱动程序知道如何为所有 PHP 数据类型以及 Eloquent 模型正确存储作用域标识符。但是，如果您的应用程序使用了第三方 Pennant 驱动程序，该驱动程序可能不知道如何正确存储 Eloquent 模型或应用程序中其他自定义类型的标识符。
 
-In light of this, Pennant allows you to format scope values for storage by implementing the `FeatureScopeable` contract on the objects in your application that are used as Pennant scopes.
+有鉴于此，Pennant 允许您通过在应用程序中用作 Pennant 作用域的对象上实现 `FeatureScopeable` 契约，来格式化要存储的作用域值。
 
-For example, imagine you are using two different feature drivers in a single application: the built-in `database` driver and a third-party "Flag Rocket" driver. The "Flag Rocket" driver does not know how to properly store an Eloquent model. Instead, it requires a `FlagRocketUser` instance. By implementing the `toFeatureIdentifier` defined by the `FeatureScopeable` contract, we can customize the storable scope value provided to each driver used by our application:
+例如，设想您在单个应用程序中使用了两种不同的功能驱动程序：内置的 `database` 驱动程序和第三方的“Flag Rocket”驱动程序。“Flag Rocket”驱动程序不知道如何正确存储 Eloquent 模型，而是需要一个 `FlagRocketUser` 实例。通过实现 `FeatureScopeable` 契约定义的 `toFeatureIdentifier`，我们可以为应用程序使用的每个驱动程序自定义提供的可存储作用域值：
 
 ```php
 <?php
@@ -654,11 +654,11 @@ class User extends Model implements FeatureScopeable
 ```
 
 <a name="serializing-scope"></a>
-### Serializing Scope
+### 序列化作用域
 
-By default, Pennant will use a fully qualified class name when storing a feature associated with an Eloquent model. If you are already using an [Eloquent morph map](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types), you may choose to have Pennant also use the morph map to decouple the stored feature from your application structure.
+默认情况下，Pennant 在存储与 Eloquent 模型关联的功能时将使用完全限定类名。如果您已经在使用 [Eloquent 多态映射](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types)，您也可以选择让 Pennant 使用该多态映射，以将存储的功能与应用程序结构解耦。
 
-To achieve this, after defining your Eloquent morph map in a service provider, you may invoke the `Feature` facade's `useMorphMap` method:
+为此，在服务提供者中定义 Eloquent 多态映射之后，您可以调用 `Feature` 门面的 `useMorphMap` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -673,11 +673,11 @@ Feature::useMorphMap();
 ```
 
 <a name="rich-feature-values"></a>
-## Rich Feature Values
+## 丰富的功能值
 
-Until now, we have primarily shown features as being in a binary state, meaning they are either "active" or "inactive", but Pennant also allows you to store rich values as well.
+到目前为止，我们主要展示的功能都处于二元状态，即要么“激活”要么“未激活”，但 Pennant 也允许您存储丰富的值。
 
-For example, imagine you are testing three new colors for the "Buy now" button of your application. Instead of returning `true` or `false` from the feature definition, you may instead return a string:
+例如，设想您正在为应用程序的“立即购买”按钮测试三种新颜色。您可以从功能定义中返回一个字符串，而不必返回 `true` 或 `false`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -690,13 +690,13 @@ Feature::define('purchase-button', fn (User $user) => Arr::random([
 ]));
 ```
 
-You may retrieve the value of the `purchase-button` feature using the `value` method:
+您可以使用 `value` 方法检索 `purchase-button` 功能的值：
 
 ```php
 $color = Feature::value('purchase-button');
 ```
 
-Pennant's included Blade directive also makes it easy to conditionally render content based on the current value of the feature:
+Pennant 附带的 Blade 指令还可以根据功能的当前值轻松地条件渲染内容：
 
 ```blade
 @feature('purchase-button', 'blue-sapphire')
@@ -709,9 +709,9 @@ Pennant's included Blade directive also makes it easy to conditionally render co
 ```
 
 > [!NOTE]
-> When using rich values, it is important to know that a feature is considered "active" when it has any value other than `false`.
+> 使用丰富的值时，重要的是要了解：当功能具有除 `false` 之外的任何值时，它就被视为“激活”。
 
-When calling the [conditional `when`](#conditional-execution) method, the feature's rich value will be provided to the first closure:
+调用[条件 `when`](#conditional-execution) 方法时，功能的丰富值将提供给第一个闭包：
 
 ```php
 Feature::when('purchase-button',
@@ -720,7 +720,7 @@ Feature::when('purchase-button',
 );
 ```
 
-Likewise, when calling the conditional `unless` method, the feature's rich value will be provided to the optional second closure:
+同样，调用条件 `unless` 方法时，功能的丰富值将提供给可选的第二个闭包：
 
 ```php
 Feature::unless('purchase-button',
@@ -730,9 +730,9 @@ Feature::unless('purchase-button',
 ```
 
 <a name="retrieving-multiple-features"></a>
-## Retrieving Multiple Features
+## 检索多个功能
 
-The `values` method allows the retrieval of multiple features for a given scope:
+`values` 方法允许检索给定作用域的多个功能：
 
 ```php
 Feature::values(['billing-v2', 'purchase-button']);
@@ -743,7 +743,7 @@ Feature::values(['billing-v2', 'purchase-button']);
 // ]
 ```
 
-Or, you may use the `all` method to retrieve the values of all defined features for a given scope:
+或者，您可以使用 `all` 方法检索给定作用域下所有已定义功能的值：
 
 ```php
 Feature::all();
@@ -755,9 +755,9 @@ Feature::all();
 // ]
 ```
 
-However, class-based features are dynamically registered and are not known by Pennant until they are explicitly checked. This means your application's class-based features may not appear in the results returned by the `all` method if they have not already been checked during the current request.
+但是，基于类的功能是动态注册的，在显式检查之前 Pennant 并不知道它们。这意味着，如果应用程序中基于类的功能在当前请求期间尚未被检查过，它们可能不会出现在 `all` 方法返回的结果中。
 
-If you would like to ensure that feature classes are always included when using the `all` method, you may use Pennant's feature discovery capabilities. To get started, invoke the `discover` method in one of your application's service providers:
+如果您希望确保在使用 `all` 方法时始终包含功能类，可以使用 Pennant 的功能发现能力。要开始使用，请在应用程序的某个服务提供者中调用 `discover` 方法：
 
 ```php
 <?php
@@ -781,7 +781,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-The `discover` method will register all of the feature classes in your application's `app/Features` directory. The `all` method will now include these classes in its results, regardless of whether they have been checked during the current request:
+`discover` 方法将注册应用程序 `app/Features` 目录中的所有功能类。现在，无论这些类在当前请求期间是否已被检查过，`all` 方法都会将它们包含在结果中：
 
 ```php
 Feature::all();
@@ -795,11 +795,11 @@ Feature::all();
 ```
 
 <a name="eager-loading"></a>
-## Eager Loading
+## 预加载
 
-Although Pennant keeps an in-memory cache of all resolved features for a single request, it is still possible to encounter performance issues. To alleviate this, Pennant offers the ability to eager load feature values.
+尽管 Pennant 会为单个请求在内存中缓存所有已解析的功能，但仍有可能遇到性能问题。为了缓解这一问题，Pennant 提供了预加载功能值的能力。
 
-To illustrate this, imagine that we are checking if a feature is active within a loop:
+为了说明这一点，设想我们在循环中检查某个功能是否处于激活状态：
 
 ```php
 use Laravel\Pennant\Feature;
@@ -811,7 +811,7 @@ foreach ($users as $user) {
 }
 ```
 
-Assuming we are using the database driver, this code will execute a database query for every user in the loop - executing potentially hundreds of queries. However, using Pennant's `load` method, we can remove this potential performance bottleneck by eager loading the feature values for a collection of users or scopes:
+假设我们使用的是 database 驱动程序，这段代码将为循环中的每个用户执行一次数据库查询——可能执行数百次查询。然而，使用 Pennant 的 `load` 方法，我们可以通过为用户的集合或作用域预加载功能值来消除这一潜在的性能瓶颈：
 
 ```php
 Feature::for($users)->load(['notifications-beta']);
@@ -823,7 +823,7 @@ foreach ($users as $user) {
 }
 ```
 
-To load feature values only when they have not already been loaded, you may use the `loadMissing` method:
+如果您只想在功能值尚未加载时才加载它们，可以使用 `loadMissing` 方法：
 
 ```php
 Feature::for($users)->loadMissing([
@@ -833,18 +833,18 @@ Feature::for($users)->loadMissing([
 ]);
 ```
 
-You may load all defined features using the `loadAll` method:
+您可以使用 `loadAll` 方法加载所有已定义的功能：
 
 ```php
 Feature::for($users)->loadAll();
 ```
 
 <a name="updating-values"></a>
-## Updating Values
+## 更新值
 
-When a feature's value is resolved for the first time, the underlying driver will store the result in storage. This is often necessary to ensure a consistent experience for your users across requests. However, at times, you may want to manually update the feature's stored value.
+首次解析功能的值时，底层驱动程序会将结果存储到存储中。这通常是必要的，以确保您的用户在不同请求之间获得一致的体验。但是，有时您可能希望手动更新功能的存储值。
 
-To accomplish this, you may use the `activate` and `deactivate` methods to toggle a feature "on" or "off":
+要实现这一点，您可以使用 `activate` 和 `deactivate` 方法将功能切换为“开”或“关”：
 
 ```php
 use Laravel\Pennant\Feature;
@@ -856,24 +856,24 @@ Feature::activate('new-api');
 Feature::for($user->team)->deactivate('billing-v2');
 ```
 
-It is also possible to manually set a rich value for a feature by providing a second argument to the `activate` method:
+您也可以通过向 `activate` 方法提供第二个参数来手动为功能设置丰富的值：
 
 ```php
 Feature::activate('purchase-button', 'seafoam-green');
 ```
 
-To instruct Pennant to forget the stored value for a feature, you may use the `forget` method. When the feature is checked again, Pennant will resolve the feature's value from its feature definition:
+要指示 Pennant 忘记某个功能的存储值，可以使用 `forget` 方法。当再次检查该功能时，Pennant 将从其功能定义中解析该功能的值：
 
 ```php
 Feature::forget('purchase-button');
 ```
 
 <a name="bulk-updates"></a>
-### Bulk Updates
+### 批量更新
 
-To update stored feature values in bulk, you may use the `activateForEveryone` and `deactivateForEveryone` methods.
+要批量更新存储的功能值，可以使用 `activateForEveryone` 和 `deactivateForEveryone` 方法。
 
-For example, imagine you are now confident in the `new-api` feature's stability and have landed on the best `'purchase-button'` color for your checkout flow - you can update the stored value for all users accordingly:
+例如，设想您现在对 `new-api` 功能的稳定性充满信心，并且已经为结账流程确定了最佳的 `'purchase-button'` 颜色——您可以相应地更新所有用户的存储值：
 
 ```php
 use Laravel\Pennant\Feature;
@@ -883,21 +883,21 @@ Feature::activateForEveryone('new-api');
 Feature::activateForEveryone('purchase-button', 'seafoam-green');
 ```
 
-Alternatively, you may deactivate the feature for all users:
+或者，您可以为所有用户停用该功能：
 
 ```php
 Feature::deactivateForEveryone('new-api');
 ```
 
 > [!NOTE]
-> This will only update the resolved feature values that have been stored by Pennant's storage driver. You will also need to update the feature definition in your application.
+> 这只会更新已由 Pennant 的存储驱动程序存储的已解析功能值。您还需要更新应用程序中的功能定义。
 
 <a name="purging-features"></a>
-### Purging Features
+### 清除功能
 
-Sometimes, it can be useful to purge an entire feature from storage. This is typically necessary if you have removed the feature from your application or you have made adjustments to the feature's definition that you would like to rollout to all users.
+有时，从存储中清除整个功能会很有用。如果您已从应用程序中移除该功能，或者对功能定义做出了调整并希望将其推出给所有用户，通常就需要这样做。
 
-You may remove all stored values for a feature using the `purge` method:
+您可以使用 `purge` 方法移除某个功能的所有存储值：
 
 ```php
 // Purging a single feature...
@@ -907,13 +907,13 @@ Feature::purge('new-api');
 Feature::purge(['new-api', 'purchase-button']);
 ```
 
-If you would like to purge _all_ features from storage, you may invoke the `purge` method without any arguments:
+如果您想从存储中清除_所有_功能，可以在不传任何参数的情况下调用 `purge` 方法：
 
 ```php
 Feature::purge();
 ```
 
-As it can be useful to purge features as part of your application's deployment pipeline, Pennant includes a `pennant:purge` Artisan command which will purge the provided features from storage:
+由于在应用程序的部署流水线中清除功能可能很有用，Pennant 包含一个 `pennant:purge` Artisan 命令，它将从存储中清除所提供的功能：
 
 ```shell
 php artisan pennant:purge new-api
@@ -921,22 +921,22 @@ php artisan pennant:purge new-api
 php artisan pennant:purge new-api purchase-button
 ```
 
-It is also possible to purge all features _except_ those in a given feature list. For example, imagine you wanted to purge all features but keep the values for the "new-api" and "purchase-button" features in storage. To accomplish this, you can pass those feature names to the `--except` option:
+也可以清除_除了_给定功能列表中的功能之外的所有功能。例如，设想您想清除所有功能，但保留存储中“new-api”和“purchase-button”功能的值。为此，您可以将这些功能名称传递给 `--except` 选项：
 
 ```shell
 php artisan pennant:purge --except=new-api --except=purchase-button
 ```
 
-For convenience, the `pennant:purge` command also supports an `--except-registered` flag. This flag indicates that all features except those explicitly registered in a service provider should be purged:
+为了方便起见，`pennant:purge` 命令还支持 `--except-registered` 标志。该标志表示应清除除服务提供者中显式注册的功能之外的所有功能：
 
 ```shell
 php artisan pennant:purge --except-registered
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-When testing code that interacts with feature flags, the easiest way to control the feature flag's returned value in your tests is to simply re-define the feature. For example, imagine you have the following feature defined in one of your application's service provider:
+在测试与功能标志交互的代码时，在测试中控制功能标志返回值最简单的方法就是重新定义该功能。例如，设想您在应用程序的某个服务提供者中定义了以下功能：
 
 ```php
 use Illuminate\Support\Arr;
@@ -949,7 +949,7 @@ Feature::define('purchase-button', fn () => Arr::random([
 ]));
 ```
 
-To modify the feature's returned value in your tests, you may re-define the feature at the beginning of the test. The following test will always pass, even though the `Arr::random()` implementation is still present in the service provider:
+要在测试中修改功能的返回值，您可以在测试开始时重新定义该功能。即使服务提供者中仍然存在 `Arr::random()` 实现，以下测试也始终会通过：
 
 ```php tab=Pest
 use Laravel\Pennant\Feature;
@@ -972,7 +972,7 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-The same approach may be used for class-based features:
+同样的方法也可用于基于类的功能：
 
 ```php tab=Pest
 use Laravel\Pennant\Feature;
@@ -996,12 +996,12 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-If your feature is returning a `Lottery` instance, there are a handful of useful [testing helpers available](/docs/{{version}}/helpers#testing-lotteries).
+如果您的功能返回 `Lottery` 实例，可以使用一些有用的[测试辅助方法](/docs/{{version}}/helpers#testing-lotteries)。
 
 <a name="store-configuration"></a>
-#### Store Configuration
+#### 存储配置
 
-You may configure the store that Pennant will use during testing by defining the `PENNANT_STORE` environment variable in your application's `phpunit.xml` file:
+您可以通过在应用程序的 `phpunit.xml` 文件中定义 `PENNANT_STORE` 环境变量，来配置 Pennant 在测试期间使用的存储：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1015,12 +1015,12 @@ You may configure the store that Pennant will use during testing by defining the
 ```
 
 <a name="adding-custom-pennant-drivers"></a>
-## Adding Custom Pennant Drivers
+## 添加自定义 Pennant 驱动程序
 
 <a name="implementing-the-driver"></a>
-#### Implementing the Driver
+#### 实现驱动程序
 
-If none of Pennant's existing storage drivers fit your application's needs, you may write your own storage driver. Your custom driver should implement the `Laravel\Pennant\Contracts\Driver` interface:
+如果 Pennant 现有的存储驱动程序都不符合您应用程序的需求，您可以编写自己的存储驱动程序。您的自定义驱动程序应实现 `Laravel\Pennant\Contracts\Driver` 接口：
 
 ```php
 <?php
@@ -1042,15 +1042,15 @@ class RedisFeatureDriver implements Driver
 }
 ```
 
-Now, we just need to implement each of these methods using a Redis connection. For an example of how to implement each of these methods, take a look at the `Laravel\Pennant\Drivers\DatabaseDriver` in the [Pennant source code](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)
+现在，我们只需要使用 Redis 连接实现这些方法即可。有关如何实现每个方法的示例，请查看[Pennant 源代码](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)中的 `Laravel\Pennant\Drivers\DatabaseDriver`
 
 > [!NOTE]
-> Laravel does not ship with a directory to contain your extensions. You are free to place them anywhere you like. In this example, we have created an `Extensions` directory to house the `RedisFeatureDriver`.
+> Laravel 并未附带用于存放扩展的目录。您可以将它们放在任何喜欢的位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `RedisFeatureDriver`。
 
 <a name="registering-the-driver"></a>
-#### Registering the Driver
+#### 注册驱动程序
 
-Once your driver has been implemented, you are ready to register it with Laravel. To add additional drivers to Pennant, you may use the `extend` method provided by the `Feature` facade. You should call the `extend` method from the `boot` method of one of your application's [service provider](/docs/{{version}}/providers):
+实现驱动程序后，您就可以将其注册到 Laravel 中了。要向 Pennant 添加额外的驱动程序，可以使用 `Feature` 门面提供的 `extend` 方法。您应该在应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法：
 
 ```php
 <?php
@@ -1084,7 +1084,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-Once the driver has been registered, you may use the `redis` driver in your application's `config/pennant.php` configuration file:
+驱动程序注册后，您可以在应用程序的 `config/pennant.php` 配置文件中使用 `redis` 驱动程序：
 
 ```php
 'stores' => [
@@ -1100,9 +1100,9 @@ Once the driver has been registered, you may use the `redis` driver in your appl
 ```
 
 <a name="defining-features-externally"></a>
-### Defining Features Externally
+### 在外部定义功能
 
-If your driver is a wrapper around a third-party feature flag platform, you will likely define features on the platform rather than using Pennant's `Feature::define` method. If that is the case, your custom driver should also implement the `Laravel\Pennant\Contracts\DefinesFeaturesExternally` interface:
+如果您的驱动程序是对第三方功能标志平台的封装，您很可能是在该平台上定义功能，而不是使用 Pennant 的 `Feature::define` 方法。如果是这种情况，您的自定义驱动程序还应实现 `Laravel\Pennant\Contracts\DefinesFeaturesExternally` 接口：
 
 ```php
 <?php
@@ -1123,24 +1123,24 @@ class FeatureFlagServiceDriver implements Driver, DefinesFeaturesExternally
 }
 ```
 
-The `definedFeaturesForScope` method should return a list of feature names defined for the provided scope.
+`definedFeaturesForScope` 方法应返回为所提供作用域定义的功能名称列表。
 
 <a name="events"></a>
-## Events
+## 事件
 
-Pennant dispatches a variety of events that can be useful when tracking feature flags throughout your application.
+Pennant 会分发各种事件，这些事件在跟踪整个应用程序中的功能标志时非常有用。
 
 ### `Laravel\Pennant\Events\FeatureRetrieved`
 
-This event is dispatched whenever a [feature is checked](#checking-features). This event may be useful for creating and tracking metrics against a feature flag's usage throughout your application.
+每当[检查功能](#checking-features)时，都会分发此事件。此事件可用于为整个应用程序中功能标志的使用情况创建和跟踪指标。
 
 ### `Laravel\Pennant\Events\FeatureResolved`
 
-This event is dispatched the first time a feature's value is resolved for a specific scope.
+首次为特定作用域解析功能的值时，会分发此事件。
 
 ### `Laravel\Pennant\Events\UnknownFeatureResolved`
 
-This event is dispatched the first time an unknown feature is resolved for a specific scope. Listening to this event may be useful if you have intended to remove a feature flag but have accidentally left stray references to it throughout your application:
+首次为特定作用域解析未知功能时，会分发此事件。如果您打算移除某个功能标志，却不小心在整个应用程序中留下了对它的零散引用，那么监听此事件可能会很有用：
 
 ```php
 <?php
@@ -1168,13 +1168,13 @@ class AppServiceProvider extends ServiceProvider
 
 ### `Laravel\Pennant\Events\DynamicallyRegisteringFeatureClass`
 
-This event is dispatched when a [class-based feature](#class-based-features) is dynamically checked for the first time during a request.
+当[基于类的功能](#class-based-features)在请求期间首次被动态检查时，会分发此事件。
 
 ### `Laravel\Pennant\Events\UnexpectedNullScopeEncountered`
 
-This event is dispatched when a `null` scope is passed to a feature definition that [doesn't support null](#nullable-scope).
+当向[不支持 null](#nullable-scope) 的功能定义传递 `null` 作用域时，会分发此事件。
 
-This situation is handled gracefully and the feature will return `false`. However, if you would like to opt out of this feature's default graceful behavior, you may register a listener for this event in the `boot` method of your application's `AppServiceProvider`:
+这种情况会被优雅地处理，功能将返回 `false`。但是，如果您想退出此功能的默认优雅行为，可以在应用程序 `AppServiceProvider` 的 `boot` 方法中为此事件注册一个监听器：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -1191,20 +1191,20 @@ public function boot(): void
 
 ### `Laravel\Pennant\Events\FeatureUpdated`
 
-This event is dispatched when updating a feature for a scope, usually by calling `activate` or `deactivate`.
+在为某个作用域更新功能时（通常通过调用 `activate` 或 `deactivate`）会分发此事件。
 
 ### `Laravel\Pennant\Events\FeatureUpdatedForAllScopes`
 
-This event is dispatched when updating a feature for all scopes, usually by calling `activateForEveryone` or `deactivateForEveryone`.
+在为所有作用域更新功能时（通常通过调用 `activateForEveryone` 或 `deactivateForEveryone`）会分发此事件。
 
 ### `Laravel\Pennant\Events\FeatureDeleted`
 
-This event is dispatched when deleting a feature for a scope, usually by calling `forget`.
+在为某个作用域删除功能时（通常通过调用 `forget`）会分发此事件。
 
 ### `Laravel\Pennant\Events\FeaturesPurged`
 
-This event is dispatched when purging specific features.
+在清除特定功能时，会分发此事件。
 
 ### `Laravel\Pennant\Events\AllFeaturesPurged`
 
-This event is dispatched when purging all features.
+在清除所有功能时，会分发此事件。

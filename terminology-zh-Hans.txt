@@ -65,3 +65,10 @@
 # queued event listener = 队列化的事件监听器 / contract = 契约 / interface = 接口 / subscriber = 订阅者
 # scoped event fakes = 作用域事件伪造
 #
+# 翻訳中に確定した用語（第7波・2026-12-22）
+# data wrapping = 数据包裹 / lazy attribute evaluation = 惰性属性求值 / sparse fieldsets = 稀疏字段集
+# feature = 功能 / feature flag = 功能标志 / store = 存储 / bundle = 打包 / manifest = 清单
+# font provider = 字体提供者 / prefetch = 预取 / nonce は英語のまま / fallback font faces = 回退字体面
+# utility class = 工具类 / accessor = 访问器 / mutator = 修改器 / attribute casting = 属性转换
+# cast（名詞）= 类型转换 / Castables・Castable は英語のまま
+#
