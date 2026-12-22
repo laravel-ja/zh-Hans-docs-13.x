@@ -50,3 +50,10 @@
 # seeder = 填充器 / pending attributes = 待定属性 / muting events = 静默事件
 # prunable = 可修剪 / mass pruning = 批量修剪 / upsert = Upsert（英語のまま）/ replicating models = 复制模型 / key = 键
 #
+# 翻訳中に確定した用語（第5波・2026-12-22）
+# Query Builder = 查询构造器 / lateral join = 横向连接 / Query Pipes = 查询管道 / facade = 门面
+# squash = 压缩 / schema = schema（英語のまま）/ blueprint = Blueprint（クラス名として英語のまま）
+# round robin = 轮转 / transport = 传输 / envelope = 信封 / headers = 标头 / message stream = 消息流
+# callout = 标注框 / spinner = 旋转指示器 / ghost text = 幽灵文本 / Textarea = 文本域
+# Stream 見出し = 流式输出 / 見出し「Prompts」は Laravel Prompts のまま英語
+#

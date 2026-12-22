@@ -1,62 +1,62 @@
-# Database: Query Builder
+# 数据库：查询构造器
 
-- [Introduction](#introduction)
-- [Running Database Queries](#running-database-queries)
-    - [Chunking Results](#chunking-results)
-    - [Streaming Results Lazily](#streaming-results-lazily)
-    - [Aggregates](#aggregates)
-- [Select Statements](#select-statements)
-- [Raw Expressions](#raw-expressions)
-- [Joins](#joins)
-- [Unions](#unions)
-- [Basic Where Clauses](#basic-where-clauses)
-    - [Where Clauses](#where-clauses)
-    - [Or Where Clauses](#or-where-clauses)
-    - [Where Not Clauses](#where-not-clauses)
-    - [Where Any / All / None Clauses](#where-any-all-none-clauses)
-    - [JSON Where Clauses](#json-where-clauses)
-    - [Additional Where Clauses](#additional-where-clauses)
-    - [Logical Grouping](#logical-grouping)
-- [Advanced Where Clauses](#advanced-where-clauses)
-    - [Where Exists Clauses](#where-exists-clauses)
-    - [Subquery Where Clauses](#subquery-where-clauses)
-    - [Full Text Where Clauses](#full-text-where-clauses)
-    - [Vector Similarity Clauses](#vector-similarity-clauses)
-- [Ordering, Grouping, Limit and Offset](#ordering-grouping-limit-and-offset)
-    - [Ordering](#ordering)
-    - [Grouping](#grouping)
-    - [Limit and Offset](#limit-and-offset)
-- [Conditional Clauses](#conditional-clauses)
-- [Insert Statements](#insert-statements)
-    - [Upserts](#upserts)
-- [Update Statements](#update-statements)
-    - [Updating JSON Columns](#updating-json-columns)
-    - [Increment and Decrement](#increment-and-decrement)
-- [Delete Statements](#delete-statements)
-- [Pessimistic Locking](#pessimistic-locking)
-- [Reusable Query Components](#reusable-query-components)
-- [Debugging](#debugging)
+- [简介](#introduction)
+- [运行数据库查询](#running-database-queries)
+    - [分块结果](#chunking-results)
+    - [延迟流式处理结果](#streaming-results-lazily)
+    - [聚合](#aggregates)
+- [Select 语句](#select-statements)
+- [原生表达式](#raw-expressions)
+- [连接](#joins)
+- [联合](#unions)
+- [基础 Where 子句](#basic-where-clauses)
+    - [Where 子句](#where-clauses)
+    - [Or Where 子句](#or-where-clauses)
+    - [Where Not 子句](#where-not-clauses)
+    - [Where Any / All / None 子句](#where-any-all-none-clauses)
+    - [JSON Where 子句](#json-where-clauses)
+    - [其他 Where 子句](#additional-where-clauses)
+    - [逻辑分组](#logical-grouping)
+- [高级 Where 子句](#advanced-where-clauses)
+    - [Where Exists 子句](#where-exists-clauses)
+    - [子查询 Where 子句](#subquery-where-clauses)
+    - [全文 Where 子句](#full-text-where-clauses)
+    - [向量相似性子句](#vector-similarity-clauses)
+- [排序、分组、限制和偏移](#ordering-grouping-limit-and-offset)
+    - [排序](#ordering)
+    - [分组](#grouping)
+    - [限制和偏移](#limit-and-offset)
+- [条件子句](#conditional-clauses)
+- [插入语句](#insert-statements)
+    - [Upsert](#upserts)
+- [更新语句](#update-statements)
+    - [更新 JSON 列](#updating-json-columns)
+    - [递增和递减](#increment-and-decrement)
+- [删除语句](#delete-statements)
+- [悲观锁](#pessimistic-locking)
+- [可复用查询组件](#reusable-query-components)
+- [调试](#debugging)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Laravel's database query builder provides a convenient, fluent interface to creating and running database queries. It can be used to perform most database operations in your application and works perfectly with all of Laravel's supported database systems.
+Laravel 的数据库查询构造器提供了一个方便、流畅的接口来创建和运行数据库查询。它可用于执行应用程序中的大多数数据库操作，并且与 Laravel 支持的所有数据库系统完美配合。
 
-The Laravel query builder uses PDO parameter binding to protect your application against SQL injection attacks. There is no need to clean or sanitize strings passed to the query builder as query bindings.
-
-> [!WARNING]
-> PDO does not support binding column names. Therefore, you should never allow user input to dictate the column names referenced by your queries, including "order by" columns.
+Laravel 查询构造器使用 PDO 参数绑定来保护您的应用程序免受 SQL 注入攻击。无需清理或净化作为查询绑定传递给查询构造器的字符串。
 
 > [!WARNING]
-> Only the value of a where clause is bound as a query parameter. When passing user input to a method that accepts both an operator and a value, such as `whereNot`, `whereRelation`, or `wherePivot`, you should always specify the operator explicitly. For example, use `whereNot('email', '=', $email)` instead of `whereNot('email', $email)`. When the operator is omitted, these methods may interpret a value such as `<>` as the operator.
+> PDO 不支持绑定列名。因此，您绝不应允许用户输入决定查询引用的列名，包括 “order by” 列。
+
+> [!WARNING]
+> where 子句只有值作为查询参数绑定。当向同时接受运算符和值的方法（如 `whereNot`、`whereRelation` 或 `wherePivot`）传递用户输入时，您应始终明确指定运算符。例如，使用 `whereNot('email', '=', $email)` 而不是 `whereNot('email', $email)`。当省略运算符时，这些方法可能会将 `<>` 之类的值解释为运算符。
 
 <a name="running-database-queries"></a>
-## Running Database Queries
+## 运行数据库查询
 
 <a name="retrieving-all-rows-from-a-table"></a>
-#### Retrieving All Rows From a Table
+#### 从表中检索所有行
 
-You may use the `table` method provided by the `DB` facade to begin a query. The `table` method returns a fluent query builder instance for the given table, allowing you to chain more constraints onto the query and then finally retrieve the results of the query using the `get` method:
+您可以使用 `DB` 门面提供的 `table` 方法开始查询。`table` 方法为给定表返回一个流畅的查询构造器实例，允许您在查询上链式添加更多约束，最后使用 `get` 方法检索查询结果：
 
 ```php
 <?php
@@ -80,7 +80,7 @@ class UserController extends Controller
 }
 ```
 
-The `get` method returns an `Illuminate\Support\Collection` instance containing the results of the query where each result is an instance of the PHP `stdClass` object. You may access each column's value by accessing the column as a property of the object:
+`get` 方法返回一个 `Illuminate\Support\Collection` 实例，其中包含查询结果，每个结果都是 PHP `stdClass` 对象的实例。您可以通过将列作为对象的属性访问来获取每列的值：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -93,12 +93,12 @@ foreach ($users as $user) {
 ```
 
 > [!NOTE]
-> Laravel collections provide a variety of extremely powerful methods for mapping and reducing data. For more information on Laravel collections, check out the [collection documentation](/docs/{{version}}/collections).
+> Laravel 集合提供了各种极其强大的方法来映射和缩减数据。有关 Laravel 集合的更多信息，请查看[集合文档](/docs/{{version}}/collections)。
 
 <a name="retrieving-a-single-row-column-from-a-table"></a>
-#### Retrieving a Single Row / Column From a Table
+#### 从表中检索单行 / 单列
 
-If you just need to retrieve a single row from a database table, you may use the `DB` facade's `first` method. This method will return a single `stdClass` object:
+如果您只需要从数据库表中检索单行，可以使用 `DB` 门面的 `first` 方法。该方法将返回单个 `stdClass` 对象：
 
 ```php
 $user = DB::table('users')->where('name', 'John')->first();
@@ -106,34 +106,34 @@ $user = DB::table('users')->where('name', 'John')->first();
 return $user->email;
 ```
 
-If you would like to retrieve a single row from a database table, but throw an `Illuminate\Database\RecordNotFoundException` if no matching row is found, you may use the `firstOrFail` method. If the `RecordNotFoundException` is not caught, a 404 HTTP response is automatically sent back to the client:
+如果您想从数据库表中检索单行，但在找不到匹配行时抛出 `Illuminate\Database\RecordNotFoundException`，可以使用 `firstOrFail` 方法。如果未捕获 `RecordNotFoundException`，将自动向客户端发送 404 HTTP 响应：
 
 ```php
 $user = DB::table('users')->where('name', 'John')->firstOrFail();
 ```
 
-If you don't need an entire row, you may extract a single value from a record using the `value` method. This method will return the value of the column directly:
+如果您不需要整行，可以使用 `value` 方法从记录中提取单个值。该方法将直接返回该列的值：
 
 ```php
 $email = DB::table('users')->where('name', 'John')->value('email');
 ```
 
-The `soleValue` method retrieves the column's value only if exactly one row matches the query. If no matching row is found, an `Illuminate\Database\RecordsNotFoundException` will be thrown. If more than one row matches, an `Illuminate\Database\MultipleRecordsFoundException` will be thrown:
+`soleValue` 方法仅在恰好一行与查询匹配时检索该列的值。如果找不到匹配行，将抛出 `Illuminate\Database\RecordsNotFoundException`。如果匹配多行，将抛出 `Illuminate\Database\MultipleRecordsFoundException`：
 
 ```php
 $email = DB::table('users')->where('name', 'John')->soleValue('email');
 ```
 
-To retrieve a single row by its `id` column value, use the `find` method:
+要根据 `id` 列值检索单行，请使用 `find` 方法：
 
 ```php
 $user = DB::table('users')->find(3);
 ```
 
 <a name="retrieving-a-list-of-column-values"></a>
-#### Retrieving a List of Column Values
+#### 检索列值列表
 
-If you would like to retrieve an `Illuminate\Support\Collection` instance containing the values of a single column, you may use the `pluck` method. In this example, we'll retrieve a collection of user titles:
+如果您想检索包含单列值的 `Illuminate\Support\Collection` 实例，可以使用 `pluck` 方法。在此示例中，我们将检索用户标题的集合：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -145,7 +145,7 @@ foreach ($titles as $title) {
 }
 ```
 
-You may specify the column that the resulting collection should use as its keys by providing a second argument to the `pluck` method:
+您可以通过向 `pluck` 方法提供第二个参数来指定结果集合用作键的列：
 
 ```php
 $titles = DB::table('users')->pluck('title', 'name');
@@ -156,9 +156,9 @@ foreach ($titles as $name => $title) {
 ```
 
 <a name="chunking-results"></a>
-### Chunking Results
+### 分块结果
 
-If you need to work with thousands of database records, consider using the `chunk` method provided by the `DB` facade. This method retrieves a small chunk of results at a time and feeds each chunk into a closure for processing. For example, let's retrieve the entire `users` table in chunks of 100 records at a time:
+如果您需要处理数千条数据库记录，可以考虑使用 `DB` 门面提供的 `chunk` 方法。该方法一次检索一小块结果，并将每个块传递给闭包处理。例如，让我们每次以 100 条记录为一块来检索整个 `users` 表：
 
 ```php
 use Illuminate\Support\Collection;
@@ -171,7 +171,7 @@ DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
 });
 ```
 
-You may stop further chunks from being processed by returning `false` from the closure:
+您可以通过从闭包中返回 `false` 来停止处理后续块：
 
 ```php
 DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
@@ -181,7 +181,7 @@ DB::table('users')->orderBy('id')->chunk(100, function (Collection $users) {
 });
 ```
 
-If you are updating database records while chunking results, your chunk results could change in unexpected ways. If you plan to update the retrieved records while chunking, it is always best to use the `chunkById` method instead. This method will automatically paginate the results based on the record's primary key:
+如果您在分块结果的同时更新数据库记录，分块结果可能会以意想不到的方式发生变化。如果您计划在分块时更新检索到的记录，最好使用 `chunkById` 方法。该方法将根据记录的主键自动对结果分页：
 
 ```php
 DB::table('users')->where('active', false)
@@ -194,7 +194,7 @@ DB::table('users')->where('active', false)
     });
 ```
 
-Since the `chunkById` and `lazyById` methods add their own "where" conditions to the query being executed, you should typically [logically group](#logical-grouping) your own conditions within a closure:
+由于 `chunkById` 和 `lazyById` 方法会向正在执行的查询添加它们自己的 “where” 条件，您通常应在闭包中[逻辑分组](#logical-grouping)自己的条件：
 
 ```php
 DB::table('users')->where(function ($query) {
@@ -209,12 +209,12 @@ DB::table('users')->where(function ($query) {
 ```
 
 > [!WARNING]
-> When updating or deleting records inside the chunk callback, any changes to the primary key or foreign keys could affect the chunk query. This could potentially result in records not being included in the chunked results.
+> 在分块回调内更新或删除记录时，对主键或外键的任何更改都可能影响分块查询。这可能导致记录未被包含在分块结果中。
 
 <a name="streaming-results-lazily"></a>
-### Streaming Results Lazily
+### 延迟流式处理结果
 
-The `lazy` method works similarly to [the chunk method](#chunking-results) in the sense that it executes the query in chunks. However, instead of passing each chunk into a callback, the `lazy()` method returns a [LazyCollection](/docs/{{version}}/collections#lazy-collections), which lets you interact with the results as a single stream:
+`lazy` 方法的工作方式与[分块方法](#chunking-results)类似，都会分块执行查询。然而，`lazy()` 方法不是将每个块传递给回调，而是返回一个 [LazyCollection](/docs/{{version}}/collections#lazy-collections)，让您可以将结果作为单个流进行交互：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -224,7 +224,7 @@ DB::table('users')->orderBy('id')->lazy()->each(function (object $user) {
 });
 ```
 
-Once again, if you plan to update the retrieved records while iterating over them, it is best to use the `lazyById` or `lazyByIdDesc` methods instead. These methods will automatically paginate the results based on the record's primary key:
+同样，如果您计划在迭代检索到的记录时更新它们，最好使用 `lazyById` 或 `lazyByIdDesc` 方法。这些方法将根据记录的主键自动对结果分页：
 
 ```php
 DB::table('users')->where('active', false)
@@ -236,12 +236,12 @@ DB::table('users')->where('active', false)
 ```
 
 > [!WARNING]
-> When updating or deleting records while iterating over them, any changes to the primary key or foreign keys could affect the chunk query. This could potentially result in records not being included in the results.
+> 在迭代记录时更新或删除记录，对主键或外键的任何更改都可能影响分块查询。这可能导致记录未被包含在结果中。
 
 <a name="aggregates"></a>
-### Aggregates
+### 聚合
 
-The query builder also provides a variety of methods for retrieving aggregate values like `count`, `max`, `min`, `avg`, and `sum`. You may call any of these methods after constructing your query:
+查询构造器还提供了多种检索聚合值的方法，如 `count`、`max`、`min`、`avg` 和 `sum`。您可以在构造查询后调用这些方法中的任何一个：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -251,7 +251,7 @@ $users = DB::table('users')->count();
 $price = DB::table('orders')->max('price');
 ```
 
-Of course, you may combine these methods with other clauses to fine-tune how your aggregate value is calculated:
+当然，您可以将这些方法与其他子句结合使用，以微调聚合值的计算方式：
 
 ```php
 $price = DB::table('orders')
@@ -260,9 +260,9 @@ $price = DB::table('orders')
 ```
 
 <a name="determining-if-records-exist"></a>
-#### Determining if Records Exist
+#### 判断记录是否存在
 
-Instead of using the `count` method to determine if any records exist that match your query's constraints, you may use the `exists` and `doesntExist` methods:
+除了使用 `count` 方法判断是否存在符合查询约束的记录之外，您还可以使用 `exists` 和 `doesntExist` 方法：
 
 ```php
 if (DB::table('orders')->where('finalized', 1)->exists()) {
@@ -275,12 +275,12 @@ if (DB::table('orders')->where('finalized', 1)->doesntExist()) {
 ```
 
 <a name="select-statements"></a>
-## Select Statements
+## Select 语句
 
 <a name="specifying-a-select-clause"></a>
-#### Specifying a Select Clause
+#### 指定 Select 子句
 
-You may not always want to select all columns from a database table. Using the `select` method, you can specify a custom "select" clause for the query:
+您可能并不总是想从数据库表中选择所有列。使用 `select` 方法，您可以为查询指定自定义的 “select” 子句：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -290,13 +290,13 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `distinct` method allows you to force the query to return distinct results:
+`distinct` 方法允许您强制查询返回不重复的结果：
 
 ```php
 $users = DB::table('users')->distinct()->get();
 ```
 
-If you already have a query builder instance and you wish to add a column to its existing select clause, you may use the `addSelect` method:
+如果您已经有一个查询构造器实例，并希望向其现有的 select 子句添加列，可以使用 `addSelect` 方法：
 
 ```php
 $query = DB::table('users')->select('name');
@@ -305,9 +305,9 @@ $users = $query->addSelect('age')->get();
 ```
 
 <a name="raw-expressions"></a>
-## Raw Expressions
+## 原生表达式
 
-Sometimes you may need to insert an arbitrary string into a query. To create a raw string expression, you may use the `raw` method provided by the `DB` facade:
+有时您可能需要将任意字符串插入查询中。要创建原生字符串表达式，可以使用 `DB` 门面提供的 `raw` 方法：
 
 ```php
 $users = DB::table('users')
@@ -318,17 +318,17 @@ $users = DB::table('users')
 ```
 
 > [!WARNING]
-> Raw statements will be injected into the query as strings, so you should be extremely careful to avoid creating SQL injection vulnerabilities.
+> 原生语句将作为字符串注入查询中，因此您应极其小心，避免造成 SQL 注入漏洞。
 
 <a name="raw-methods"></a>
-### Raw Methods
+### 原生方法
 
-Instead of using the `DB::raw` method, you may also use the following methods to insert a raw expression into various parts of your query. **Remember, Laravel cannot guarantee that any query using raw expressions is protected against SQL injection vulnerabilities.**
+除了使用 `DB::raw` 方法，您还可以使用以下方法将原生表达式插入查询的各个部分。**请记住，Laravel 无法保证任何使用原生表达式的查询都能免受 SQL 注入漏洞的影响。**
 
 <a name="selectraw"></a>
 #### `selectRaw`
 
-The `selectRaw` method can be used in place of `addSelect(DB::raw(/* ... */))`. This method accepts an optional array of bindings as its second argument:
+`selectRaw` 方法可用于替代 `addSelect(DB::raw(/* ... */))`。该方法接受一个可选的绑定数组作为第二个参数：
 
 ```php
 $orders = DB::table('orders')
@@ -339,7 +339,7 @@ $orders = DB::table('orders')
 <a name="whereraw-orwhereraw"></a>
 #### `whereRaw / orWhereRaw`
 
-The `whereRaw` and `orWhereRaw` methods can be used to inject a raw "where" clause into your query. These methods accept an optional array of bindings as their second argument:
+`whereRaw` 和 `orWhereRaw` 方法可用于将原生的 “where” 子句注入查询。这些方法接受一个可选的绑定数组作为第二个参数：
 
 ```php
 $orders = DB::table('orders')
@@ -350,7 +350,7 @@ $orders = DB::table('orders')
 <a name="havingraw-orhavingraw"></a>
 #### `havingRaw / orHavingRaw`
 
-The `havingRaw` and `orHavingRaw` methods may be used to provide a raw string as the value of the "having" clause. These methods accept an optional array of bindings as their second argument:
+`havingRaw` 和 `orHavingRaw` 方法可用于提供原生字符串作为 “having” 子句的值。这些方法接受一个可选的绑定数组作为第二个参数：
 
 ```php
 $orders = DB::table('orders')
@@ -363,7 +363,7 @@ $orders = DB::table('orders')
 <a name="orderbyraw"></a>
 #### `orderByRaw`
 
-The `orderByRaw` method may be used to provide a raw string as the value of the "order by" clause:
+`orderByRaw` 方法可用于提供原生字符串作为 “order by” 子句的值：
 
 ```php
 $orders = DB::table('orders')
@@ -374,7 +374,7 @@ $orders = DB::table('orders')
 <a name="groupbyraw"></a>
 #### `groupByRaw`
 
-The `groupByRaw` method may be used to provide a raw string as the value of the `group by` clause:
+`groupByRaw` 方法可用于提供原生字符串作为 `group by` 子句的值：
 
 ```php
 $orders = DB::table('orders')
@@ -384,12 +384,12 @@ $orders = DB::table('orders')
 ```
 
 <a name="joins"></a>
-## Joins
+## 连接
 
 <a name="inner-join-clause"></a>
-#### Inner Join Clause
+#### 内连接子句
 
-The query builder may also be used to add join clauses to your queries. To perform a basic "inner join", you may use the `join` method on a query builder instance. The first argument passed to the `join` method is the name of the table you need to join to, while the remaining arguments specify the column constraints for the join. You may even join multiple tables in a single query:
+查询构造器还可用于向查询添加连接子句。要执行基本的 “inner join”，可以在查询构造器实例上使用 `join` 方法。传递给 `join` 方法的第一个参数是您需要连接到的表名，其余参数指定连接的列约束。您甚至可以在单个查询中连接多个表：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -402,9 +402,9 @@ $users = DB::table('users')
 ```
 
 <a name="left-join-right-join-clause"></a>
-#### Left Join / Right Join Clause
+#### 左连接 / 右连接子句
 
-If you would like to perform a "left join" or "right join" instead of an "inner join", use the `leftJoin` or `rightJoin` methods. These methods have the same signature as the `join` method:
+如果您想执行 “left join” 或 “right join” 而不是 “inner join”，请使用 `leftJoin` 或 `rightJoin` 方法。这些方法具有与 `join` 方法相同的签名：
 
 ```php
 $users = DB::table('users')
@@ -417,9 +417,9 @@ $users = DB::table('users')
 ```
 
 <a name="cross-join-clause"></a>
-#### Cross Join Clause
+#### 交叉连接子句
 
-You may use the `crossJoin` method to perform a "cross join". Cross joins generate a cartesian product between the first table and the joined table:
+您可以使用 `crossJoin` 方法执行 “cross join”。交叉连接会在第一个表和连接的表之间生成笛卡尔积：
 
 ```php
 $sizes = DB::table('sizes')
@@ -428,9 +428,9 @@ $sizes = DB::table('sizes')
 ```
 
 <a name="advanced-join-clauses"></a>
-#### Advanced Join Clauses
+#### 高级连接子句
 
-You may also specify more advanced join clauses. To get started, pass a closure as the second argument to the `join` method. The closure will receive a `Illuminate\Database\Query\JoinClause` instance which allows you to specify constraints on the "join" clause:
+您还可以指定更高级的连接子句。首先，将闭包作为第二个参数传递给 `join` 方法。该闭包将接收一个 `Illuminate\Database\Query\JoinClause` 实例，允许您指定 “join” 子句的约束：
 
 ```php
 DB::table('users')
@@ -440,7 +440,7 @@ DB::table('users')
     ->get();
 ```
 
-If you would like to use a "where" clause on your joins, you may use the `where` and `orWhere` methods provided by the `JoinClause` instance. Instead of comparing two columns, these methods will compare the column against a value:
+如果您想在连接中使用 “where” 子句，可以使用 `JoinClause` 实例提供的 `where` 和 `orWhere` 方法。这些方法不是比较两列，而是将列与值进行比较：
 
 ```php
 DB::table('users')
@@ -452,9 +452,9 @@ DB::table('users')
 ```
 
 <a name="subquery-joins"></a>
-#### Subquery Joins
+#### 子查询连接
 
-You may use the `joinSub`, `leftJoinSub`, and `rightJoinSub` methods to join a query to a subquery. Each of these methods receives three arguments: the subquery, its table alias, and a closure that defines the related columns. In this example, we will retrieve a collection of users where each user record also contains the `created_at` timestamp of the user's most recently published blog post:
+您可以使用 `joinSub`、`leftJoinSub` 和 `rightJoinSub` 方法将查询连接到子查询。这些方法均接收三个参数：子查询、其表别名，以及定义相关列的闭包。在此示例中，我们将检索用户集合，其中每条用户记录还包含该用户最近发布博客文章的 `created_at` 时间戳：
 
 ```php
 $latestPosts = DB::table('posts')
@@ -469,14 +469,14 @@ $users = DB::table('users')
 ```
 
 <a name="lateral-joins"></a>
-#### Lateral Joins
+#### 横向连接
 
 > [!WARNING]
-> Lateral joins are currently supported by PostgreSQL, MySQL >= 8.0.14, and SQL Server.
+> 目前 PostgreSQL、MySQL >= 8.0.14 和 SQL Server 支持横向连接。
 
-You may use the `joinLateral` and `leftJoinLateral` methods to perform a "lateral join" with a subquery. Each of these methods receives two arguments: the subquery and its table alias. The join condition(s) should be specified within the `where` clause of the given subquery. Lateral joins are evaluated for each row and can reference columns outside the subquery.
+您可以使用 `joinLateral` 和 `leftJoinLateral` 方法执行与子查询的 “lateral join”。这些方法均接收两个参数：子查询及其表别名。连接条件应在给定子查询的 `where` 子句中指定。横向连接针对每一行进行评估，并且可以引用子查询外部的列。
 
-In this example, we will retrieve a collection of users as well as the user's three most recent blog posts. Each user can produce up to three rows in the result set: one for each of their most recent blog posts. The join condition is specified with a `whereColumn` clause within the subquery, referencing the current user row:
+在此示例中，我们将检索用户集合以及每位用户最近的三篇博客文章。每位用户在结果集中最多可产生三行：每篇最近的博客文章一行。连接条件通过子查询中的 `whereColumn` 子句指定，引用当前用户行：
 
 ```php
 $latestPosts = DB::table('posts')
@@ -491,9 +491,9 @@ $users = DB::table('users')
 ```
 
 <a name="unions"></a>
-## Unions
+## 联合
 
-The query builder also provides a convenient method to "union" two or more queries together. For example, you may create an initial query and use the `union` method to union it with more queries:
+查询构造器还提供了一个便捷的方法，将两个或多个查询“联合”起来。例如，您可以创建初始查询，并使用 `union` 方法将其与其他查询联合：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -507,17 +507,17 @@ $users = DB::table('users')
     ->get();
 ```
 
-In addition to the `union` method, the query builder provides a `unionAll` method. Queries that are combined using the `unionAll` method will not have their duplicate results removed. The `unionAll` method has the same method signature as the `union` method.
+除了 `union` 方法，查询构造器还提供了 `unionAll` 方法。使用 `unionAll` 方法合并的查询不会移除重复结果。`unionAll` 方法与 `union` 方法具有相同的方法签名。
 
 <a name="basic-where-clauses"></a>
-## Basic Where Clauses
+## 基础 Where 子句
 
 <a name="where-clauses"></a>
-### Where Clauses
+### Where 子句
 
-You may use the query builder's `where` method to add "where" clauses to the query. The most basic call to the `where` method requires three arguments. The first argument is the name of the column. The second argument is an operator, which can be any of the database's supported operators. The third argument is the value to compare against the column's value.
+您可以使用查询构造器的 `where` 方法向查询添加 “where” 子句。`where` 方法最基本的调用需要三个参数。第一个参数是列名。第二个参数是运算符，可以是数据库支持的任何运算符。第三个参数是与列值比较的值。
 
-For example, the following query retrieves users where the value of the `votes` column is equal to `100` and the value of the `age` column is greater than `35`:
+例如，以下查询检索 `votes` 列的值等于 `100` 且 `age` 列的值大于 `35` 的用户：
 
 ```php
 $users = DB::table('users')
@@ -526,13 +526,13 @@ $users = DB::table('users')
     ->get();
 ```
 
-For convenience, if you want to verify that a column is `=` to a given value, you may pass the value as the second argument to the `where` method. Laravel will assume you would like to use the `=` operator:
+为方便起见，如果您想验证某列是否 `=` 给定值，可以将该值作为第二个参数传递给 `where` 方法。Laravel 将假定您想使用 `=` 运算符：
 
 ```php
 $users = DB::table('users')->where('votes', 100)->get();
 ```
 
-You may also provide an associative array to the `where` method to quickly query against multiple columns:
+您还可以向 `where` 方法提供关联数组，以快速查询多个列：
 
 ```php
 $users = DB::table('users')->where([
@@ -541,7 +541,7 @@ $users = DB::table('users')->where([
 ])->get();
 ```
 
-As previously mentioned, you may use any operator that is supported by your database system:
+如前所述，您可以使用数据库系统支持的任何运算符：
 
 ```php
 $users = DB::table('users')
@@ -557,7 +557,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also pass an array of conditions to the `where` function. Each element of the array should be an array containing the three arguments typically passed to the `where` method:
+您还可以向 `where` 函数传递条件数组。数组的每个元素都应是一个包含通常传递给 `where` 方法的三个参数的数组：
 
 ```php
 $users = DB::table('users')->where([
@@ -567,15 +567,15 @@ $users = DB::table('users')->where([
 ```
 
 > [!WARNING]
-> PDO does not support binding column names. Therefore, you should never allow user input to dictate the column names referenced by your queries, including "order by" columns.
+> PDO 不支持绑定列名。因此，您绝不应允许用户输入决定查询引用的列名，包括 “order by” 列。
 
 > [!WARNING]
-> MySQL and MariaDB automatically typecast strings to integers in string-number comparisons. In this process, non-numeric strings are converted to `0`, which can lead to unexpected results. For example, if your table has a `secret` column with a value of `aaa` and you run `User::where('secret', 0)`, that row will be returned. To avoid this, ensure all values are typecast to their appropriate types before using them in queries.
+> MySQL 和 MariaDB 在字符串与数字比较时会自动将字符串类型转换为整数。在此过程中，非数字字符串会被转换为 `0`，这可能导致意外结果。例如，如果您的表有一个值为 `aaa` 的 `secret` 列，并且您运行 `User::where('secret', 0)`，该行将被返回。为避免这种情况，请确保在查询中使用所有值之前将其类型转换为适当的类型。
 
 <a name="or-where-clauses"></a>
-### Or Where Clauses
+### Or Where 子句
 
-When chaining together calls to the query builder's `where` method, the "where" clauses will be joined together using the `and` operator. However, you may use the `orWhere` method to join a clause to the query using the `or` operator. The `orWhere` method accepts the same arguments as the `where` method:
+当链式调用查询构造器的 `where` 方法时，“where” 子句将使用 `and` 运算符连接在一起。但是，您可以使用 `orWhere` 方法使用 `or` 运算符将子句连接到查询。`orWhere` 方法接受与 `where` 方法相同的参数：
 
 ```php
 $users = DB::table('users')
@@ -584,7 +584,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-If you need to group an "or" condition within parentheses, you may pass a closure as the first argument to the `orWhere` method:
+如果您需要在括号内对 “or” 条件进行分组，可以将闭包作为第一个参数传递给 `orWhere` 方法：
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -598,19 +598,19 @@ $users = DB::table('users')
     ->get();
 ```
 
-The example above will produce the following SQL:
+上面的示例将生成以下 SQL：
 
 ```sql
 select * from users where votes > 100 or (name = 'Abigail' and votes > 50)
 ```
 
 > [!WARNING]
-> You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
+> 您应始终对 `orWhere` 调用进行分组，以避免应用全局作用域时出现意外行为。
 
 <a name="where-not-clauses"></a>
-### Where Not Clauses
+### Where Not 子句
 
-The `whereNot` and `orWhereNot` methods may be used to negate a given group of query constraints. For example, the following query excludes products that are on clearance or which have a price that is less than ten:
+`whereNot` 和 `orWhereNot` 方法可用于对给定的一组查询约束取反。例如，以下查询排除正在清仓或价格低于十的产品：
 
 ```php
 $products = DB::table('products')
@@ -621,7 +621,7 @@ $products = DB::table('products')
     ->get();
 ```
 
-The `whereNot` and `orWhereNot` methods also accept a column, operator, and value:
+`whereNot` 和 `orWhereNot` 方法也接受列、运算符和值：
 
 ```php
 $users = DB::table('users')
@@ -630,9 +630,9 @@ $users = DB::table('users')
 ```
 
 <a name="where-any-all-none-clauses"></a>
-### Where Any / All / None Clauses
+### Where Any / All / None 子句
 
-Sometimes you may need to apply the same query constraints to multiple columns. For example, you may want to retrieve all records where any columns in a given list are `LIKE` a given value. You may accomplish this using the `whereAny` method:
+有时您可能需要将相同的查询约束应用于多个列。例如，您可能希望检索给定列表中任意列 `LIKE` 给定值的所有记录。您可以使用 `whereAny` 方法来实现：
 
 ```php
 $users = DB::table('users')
@@ -645,7 +645,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The query above will result in the following SQL:
+上面的查询将生成以下 SQL：
 
 ```sql
 SELECT *
@@ -657,7 +657,7 @@ WHERE active = true AND (
 )
 ```
 
-Similarly, the `whereAll` method may be used to retrieve records where all of the given columns match a given constraint:
+类似地，`whereAll` 方法可用于检索所有给定列均匹配给定约束的记录：
 
 ```php
 $posts = DB::table('posts')
@@ -669,7 +669,7 @@ $posts = DB::table('posts')
     ->get();
 ```
 
-The query above will result in the following SQL:
+上面的查询将生成以下 SQL：
 
 ```sql
 SELECT *
@@ -680,7 +680,7 @@ WHERE published = true AND (
 )
 ```
 
-The `whereNone` method may be used to retrieve records where none of the given columns match a given constraint:
+`whereNone` 方法可用于检索所有给定列均不匹配给定约束的记录：
 
 ```php
 $albums = DB::table('albums')
@@ -693,7 +693,7 @@ $albums = DB::table('albums')
     ->get();
 ```
 
-The query above will result in the following SQL:
+上面的查询将生成以下 SQL：
 
 ```sql
 SELECT *
@@ -706,9 +706,9 @@ WHERE published = true AND NOT (
 ```
 
 <a name="json-where-clauses"></a>
-### JSON Where Clauses
+### JSON Where 子句
 
-Laravel also supports querying JSON column types on databases that provide support for JSON column types. Currently, this includes MariaDB 10.3+, MySQL 8.0+, PostgreSQL 12.0+, SQL Server 2017+, and SQLite 3.39.0+. To query a JSON column, use the `->` operator:
+Laravel 还支持在提供 JSON 列类型支持的数据库上查询 JSON 列类型。目前，这包括 MariaDB 10.3+、MySQL 8.0+、PostgreSQL 12.0+、SQL Server 2017+ 和 SQLite 3.39.0+。要查询 JSON 列，请使用 `->` 运算符：
 
 ```php
 $users = DB::table('users')
@@ -720,7 +720,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may use the `whereJsonContains` and `whereJsonDoesntContain` methods to query JSON arrays:
+您可以使用 `whereJsonContains` 和 `whereJsonDoesntContain` 方法查询 JSON 数组：
 
 ```php
 $users = DB::table('users')
@@ -732,7 +732,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-If your application uses the MariaDB, MySQL, or PostgreSQL databases, you may pass an array of values to the `whereJsonContains` and `whereJsonDoesntContain` methods:
+如果您的应用程序使用 MariaDB、MySQL 或 PostgreSQL 数据库，您可以向 `whereJsonContains` 和 `whereJsonDoesntContain` 方法传递值数组：
 
 ```php
 $users = DB::table('users')
@@ -744,7 +744,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-In addition, you may use the `whereJsonContainsKey` or `whereJsonDoesntContainKey` methods to retrieve the results that include or do not include a JSON key:
+此外，您可以使用 `whereJsonContainsKey` 或 `whereJsonDoesntContainKey` 方法检索包含或不包含 JSON 键的结果：
 
 ```php
 $users = DB::table('users')
@@ -756,7 +756,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Finally, you may use `whereJsonLength` method to query JSON arrays by their length:
+最后，您可以使用 `whereJsonLength` 方法按其长度查询 JSON 数组：
 
 ```php
 $users = DB::table('users')
@@ -769,11 +769,11 @@ $users = DB::table('users')
 ```
 
 <a name="additional-where-clauses"></a>
-### Additional Where Clauses
+### 其他 Where 子句
 
 **whereLike / orWhereLike / whereNotLike / orWhereNotLike**
 
-The `whereLike` method allows you to add "LIKE" clauses to your query for pattern matching. These methods provide a database-agnostic way of performing string matching queries, with the ability to toggle case-sensitivity. By default, string matching is case-insensitive:
+`whereLike` 方法允许您向查询添加 “LIKE” 子句以进行模式匹配。这些方法提供了一种与数据库无关的字符串匹配查询方式，并能够切换区分大小写。默认情况下，字符串匹配不区分大小写：
 
 ```php
 $users = DB::table('users')
@@ -781,7 +781,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You can enable a case-sensitive search via the `caseSensitive` argument:
+您可以通过 `caseSensitive` 参数启用区分大小写的搜索：
 
 ```php
 $users = DB::table('users')
@@ -789,7 +789,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `orWhereLike` method allows you to add an "or" clause with a LIKE condition:
+`orWhereLike` 方法允许您添加带有 LIKE 条件的 “or” 子句：
 
 ```php
 $users = DB::table('users')
@@ -798,7 +798,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereNotLike` method allows you to add "NOT LIKE" clauses to your query:
+`whereNotLike` 方法允许您向查询添加 “NOT LIKE” 子句：
 
 ```php
 $users = DB::table('users')
@@ -806,7 +806,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Similarly, you can use `orWhereNotLike` to add an "or" clause with a NOT LIKE condition:
+类似地，您可以使用 `orWhereNotLike` 添加带有 NOT LIKE 条件的 “or” 子句：
 
 ```php
 $users = DB::table('users')
@@ -816,11 +816,11 @@ $users = DB::table('users')
 ```
 
 > [!WARNING]
-> The `whereLike` case-sensitive search option is currently not supported on SQL Server.
+> SQL Server 目前不支持 `whereLike` 的区分大小写搜索选项。
 
 **whereIn / whereNotIn / orWhereIn / orWhereNotIn**
 
-The `whereIn` method verifies that a given column's value is contained within the given array:
+`whereIn` 方法验证给定列的值是否包含在给定数组中：
 
 ```php
 $users = DB::table('users')
@@ -828,7 +828,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereNotIn` method verifies that the given column's value is not contained in the given array:
+`whereNotIn` 方法验证给定列的值是否不包含在给定数组中：
 
 ```php
 $users = DB::table('users')
@@ -836,7 +836,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also provide a query object as the `whereIn` method's second argument:
+您还可以提供查询对象作为 `whereIn` 方法的第二个参数：
 
 ```php
 $activeUsers = DB::table('users')->select('id')->where('is_active', 1);
@@ -846,7 +846,7 @@ $comments = DB::table('comments')
     ->get();
 ```
 
-The example above will produce the following SQL:
+上面的示例将生成以下 SQL：
 
 ```sql
 select * from comments where user_id in (
@@ -857,11 +857,11 @@ select * from comments where user_id in (
 ```
 
 > [!NOTE]
-> If you are adding a large array of integer bindings to your query, the `whereIntegerInRaw` or `whereIntegerNotInRaw` methods may be used to greatly reduce your memory usage.
+> 如果您要向查询添加大量整数绑定数组，可以使用 `whereIntegerInRaw` 或 `whereIntegerNotInRaw` 方法大幅减少内存使用。
 
 **whereBetween / orWhereBetween**
 
-The `whereBetween` method verifies that a column's value is between two values:
+`whereBetween` 方法验证列的值是否位于两个值之间：
 
 ```php
 $users = DB::table('users')
@@ -871,7 +871,7 @@ $users = DB::table('users')
 
 **whereNotBetween / orWhereNotBetween**
 
-The `whereNotBetween` method verifies that a column's value lies outside of two values:
+`whereNotBetween` 方法验证列的值是否位于两个值之外：
 
 ```php
 $users = DB::table('users')
@@ -881,7 +881,7 @@ $users = DB::table('users')
 
 **whereBetweenColumns / whereNotBetweenColumns / orWhereBetweenColumns / orWhereNotBetweenColumns**
 
-The `whereBetweenColumns` method verifies that a column's value is between the two values of two columns in the same table row:
+`whereBetweenColumns` 方法验证列的值是否位于同一表行中两个列的两个值之间：
 
 ```php
 $patients = DB::table('patients')
@@ -889,7 +889,7 @@ $patients = DB::table('patients')
     ->get();
 ```
 
-The `whereNotBetweenColumns` method verifies that a column's value lies outside the two values of two columns in the same table row:
+`whereNotBetweenColumns` 方法验证列的值是否位于同一表行中两个列的两个值之外：
 
 ```php
 $patients = DB::table('patients')
@@ -899,7 +899,7 @@ $patients = DB::table('patients')
 
 **whereValueBetween / whereValueNotBetween / orWhereValueBetween / orWhereValueNotBetween**
 
-The `whereValueBetween` method verifies that a given value is between the values of two columns of the same type in the same table row:
+`whereValueBetween` 方法验证给定值是否位于同一表行中两个同类型列的值之间：
 
 ```php
 $products = DB::table('products')
@@ -907,7 +907,7 @@ $products = DB::table('products')
     ->get();
 ```
 
-The `whereValueNotBetween` method verifies that a value lies outside the values of two columns in the same table row:
+`whereValueNotBetween` 方法验证值是否位于同一表行中两个列的值之外：
 
 ```php
 $products = DB::table('products')
@@ -917,7 +917,7 @@ $products = DB::table('products')
 
 **whereNull / whereNotNull / orWhereNull / orWhereNotNull**
 
-The `whereNull` method verifies that the value of the given column is `NULL`:
+`whereNull` 方法验证给定列的值为 `NULL`：
 
 ```php
 $users = DB::table('users')
@@ -925,7 +925,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereNotNull` method verifies that the column's value is not `NULL`:
+`whereNotNull` 方法验证列的值不为 `NULL`：
 
 ```php
 $users = DB::table('users')
@@ -935,7 +935,7 @@ $users = DB::table('users')
 
 **whereNullSafeEquals / orWhereNullSafeEquals**
 
-The `whereNullSafeEquals` and `orWhereNullSafeEquals` methods may be used to compare a column's value against a given value while treating two `NULL` values as equal:
+`whereNullSafeEquals` 和 `orWhereNullSafeEquals` 方法可用于将列的值与给定值进行比较，同时将两个 `NULL` 值视为相等：
 
 ```php
 $lastLoginIp = $request->input('last_login_ip');
@@ -947,7 +947,7 @@ $users = DB::table('users')
 
 **whereDate / whereMonth / whereDay / whereYear / whereTime**
 
-The `whereDate` method may be used to compare a column's value against a date:
+`whereDate` 方法可用于将列的值与日期进行比较：
 
 ```php
 $users = DB::table('users')
@@ -955,7 +955,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereMonth` method may be used to compare a column's value against a specific month:
+`whereMonth` 方法可用于将列的值与特定月份进行比较：
 
 ```php
 $users = DB::table('users')
@@ -963,7 +963,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereDay` method may be used to compare a column's value against a specific day of the month:
+`whereDay` 方法可用于将列的值与月份中的特定日期进行比较：
 
 ```php
 $users = DB::table('users')
@@ -971,7 +971,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereYear` method may be used to compare a column's value against a specific year:
+`whereYear` 方法可用于将列的值与特定年份进行比较：
 
 ```php
 $users = DB::table('users')
@@ -979,7 +979,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `whereTime` method may be used to compare a column's value against a specific time:
+`whereTime` 方法可用于将列的值与特定时间进行比较：
 
 ```php
 $users = DB::table('users')
@@ -989,7 +989,7 @@ $users = DB::table('users')
 
 **wherePast / whereFuture / whereToday / whereBeforeToday / whereAfterToday**
 
-The `wherePast` and `whereFuture` methods may be used to determine if a column's value is in the past or future:
+`wherePast` 和 `whereFuture` 方法可用于判断列的值是在过去还是未来：
 
 ```php
 $invoices = DB::table('invoices')
@@ -1001,7 +1001,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-The `whereNowOrPast` and `whereNowOrFuture` methods may be used to determine if a column's value is in the past or future, inclusive of the current date and time:
+`whereNowOrPast` 和 `whereNowOrFuture` 方法可用于判断列的值是否在过去或未来，包括当前日期和时间：
 
 ```php
 $invoices = DB::table('invoices')
@@ -1013,7 +1013,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-The `whereToday`, `whereBeforeToday`, and `whereAfterToday` methods may be used to determine if a column's value is today, before today, or after today, respectively:
+`whereToday`、`whereBeforeToday` 和 `whereAfterToday` 方法可分别用于判断列的值是否为今天、今天之前或今天之后：
 
 ```php
 $invoices = DB::table('invoices')
@@ -1029,7 +1029,7 @@ $invoices = DB::table('invoices')
     ->get();
 ```
 
-Similarly, the `whereTodayOrBefore` and `whereTodayOrAfter` methods may be used to determine if a column's value is before today or after today, inclusive of today's date:
+类似地，`whereTodayOrBefore` 和 `whereTodayOrAfter` 方法可用于判断列的值是否在今天之前或今天之后，包括今天的日期：
 
 ```php
 $invoices = DB::table('invoices')
@@ -1043,7 +1043,7 @@ $invoices = DB::table('invoices')
 
 **whereColumn / orWhereColumn**
 
-The `whereColumn` method may be used to verify that two columns are equal:
+`whereColumn` 方法可用于验证两个列是否相等：
 
 ```php
 $users = DB::table('users')
@@ -1051,7 +1051,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also pass a comparison operator to the `whereColumn` method:
+您还可以向 `whereColumn` 方法传递比较运算符：
 
 ```php
 $users = DB::table('users')
@@ -1059,7 +1059,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You may also pass an array of column comparisons to the `whereColumn` method. These conditions will be joined using the `and` operator:
+您还可以向 `whereColumn` 方法传递列比较数组。这些条件将使用 `and` 运算符连接：
 
 ```php
 $users = DB::table('users')
@@ -1070,9 +1070,9 @@ $users = DB::table('users')
 ```
 
 <a name="logical-grouping"></a>
-### Logical Grouping
+### 逻辑分组
 
-Sometimes you may need to group several "where" clauses within parentheses in order to achieve your query's desired logical grouping. In fact, you should generally always group calls to the `orWhere` method in parentheses in order to avoid unexpected query behavior. To accomplish this, you may pass a closure to the `where` method:
+有时您可能需要在括号内将多个 “where” 子句分组，以实现查询所需的逻辑分组。事实上，您通常应始终在括号内对 `orWhere` 方法的调用进行分组，以避免意外的查询行为。为此，您可以将闭包传递给 `where` 方法：
 
 ```php
 $users = DB::table('users')
@@ -1084,22 +1084,22 @@ $users = DB::table('users')
     ->get();
 ```
 
-As you can see, passing a closure into the `where` method instructs the query builder to begin a constraint group. The closure will receive a query builder instance which you can use to set the constraints that should be contained within the parenthesis group. The example above will produce the following SQL:
+如您所见，将闭包传递给 `where` 方法会指示查询构造器开始一个约束组。该闭包将接收一个查询构造器实例，您可以使用该实例设置应包含在括号组内的约束。上面的示例将生成以下 SQL：
 
 ```sql
 select * from users where name = 'John' and (votes > 100 or title = 'Admin')
 ```
 
 > [!WARNING]
-> You should always group `orWhere` calls in order to avoid unexpected behavior when global scopes are applied.
+> 您应始终对 `orWhere` 调用进行分组，以避免应用全局作用域时出现意外行为。
 
 <a name="advanced-where-clauses"></a>
-## Advanced Where Clauses
+## 高级 Where 子句
 
 <a name="where-exists-clauses"></a>
-### Where Exists Clauses
+### Where Exists 子句
 
-The `whereExists` method allows you to write "where exists" SQL clauses. The `whereExists` method accepts a closure which will receive a query builder instance, allowing you to define the query that should be placed inside of the "exists" clause:
+`whereExists` 方法允许您编写 “where exists” SQL 子句。`whereExists` 方法接受一个闭包，该闭包将接收一个查询构造器实例，允许您定义应放置在 “exists” 子句内的查询：
 
 ```php
 $users = DB::table('users')
@@ -1111,7 +1111,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Alternatively, you may provide a query object to the `whereExists` method instead of a closure:
+或者，您可以向 `whereExists` 方法提供查询对象而不是闭包：
 
 ```php
 $orders = DB::table('orders')
@@ -1123,7 +1123,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Both of the examples above will produce the following SQL:
+上面的两个示例都将生成以下 SQL：
 
 ```sql
 select * from users
@@ -1135,9 +1135,9 @@ where exists (
 ```
 
 <a name="subquery-where-clauses"></a>
-### Subquery Where Clauses
+### 子查询 Where 子句
 
-Sometimes you may need to construct a "where" clause that compares the results of a subquery to a given value. You may accomplish this by passing a closure and a value to the `where` method. For example, the following query will retrieve all users who have a recent "membership" of a given type;
+有时您可能需要构造一个 “where” 子句，将子查询的结果与给定值进行比较。您可以通过向 `where` 方法传递闭包和值来实现。例如，以下查询将检索具有给定类型的最新 “membership” 的所有用户；
 
 ```php
 use App\Models\User;
@@ -1152,7 +1152,7 @@ $users = User::where(function (Builder $query) {
 }, 'Pro')->get();
 ```
 
-Or, you may need to construct a "where" clause that compares a column to the results of a subquery. You may accomplish this by passing a column, operator, and closure to the `where` method. For example, the following query will retrieve all income records where the amount is less than average;
+或者，您可能需要构造一个 “where” 子句，将列与子查询的结果进行比较。您可以通过向 `where` 方法传递列、运算符和闭包来实现。例如，以下查询将检索金额低于平均水平的所有收入记录；
 
 ```php
 use App\Models\Income;
@@ -1164,12 +1164,12 @@ $incomes = Income::where('amount', '<', function (Builder $query) {
 ```
 
 <a name="full-text-where-clauses"></a>
-### Full Text Where Clauses
+### 全文 Where 子句
 
 > [!WARNING]
-> Full text where clauses are currently supported by MariaDB, MySQL, and PostgreSQL.
+> 目前 MariaDB、MySQL 和 PostgreSQL 支持全文 where 子句。
 
-The `whereFullText` and `orWhereFullText` methods may be used to add full text "where" clauses to a query for columns that have [full text indexes](/docs/{{version}}/migrations#available-index-types). These methods will be transformed into the appropriate SQL for the underlying database system by Laravel. For example, a `MATCH AGAINST` clause will be generated for applications utilizing MariaDB or MySQL:
+`whereFullText` 和 `orWhereFullText` 方法可用于为具有[全文索引](/docs/{{version}}/migrations#available-index-types)的列向查询添加全文 “where” 子句。Laravel 会将这些方法转换为底层数据库系统的相应 SQL。例如，对于使用 MariaDB 或 MySQL 的应用程序，将生成 `MATCH AGAINST` 子句：
 
 ```php
 $users = DB::table('users')
@@ -1178,12 +1178,12 @@ $users = DB::table('users')
 ```
 
 <a name="vector-similarity-clauses"></a>
-### Vector Similarity Clauses
+### 向量相似性子句
 
 > [!NOTE]
-> Vector similarity clauses are currently supported on PostgreSQL connections using the `pgvector` extension and MariaDB 11.7 or later. For information on defining vector columns and indexes, consult the [migration documentation](/docs/{{version}}/migrations#available-column-types).
+> 目前，使用 `pgvector` 扩展的 PostgreSQL 连接和 MariaDB 11.7 或更高版本支持向量相似性子句。有关定义向量列和索引的信息，请查阅[迁移文档](/docs/{{version}}/migrations#available-column-types)。
 
-The `whereVectorSimilarTo` method filters results by cosine similarity to a given vector and orders the results by relevance. The `minSimilarity` threshold should be a value between `0.0` and `1.0`, where `1.0` is identical:
+`whereVectorSimilarTo` 方法按与给定向量的余弦相似度过滤结果，并按相关性排序结果。`minSimilarity` 阈值应为 `0.0` 到 `1.0` 之间的值，其中 `1.0` 表示完全相同：
 
 ```php
 $documents = DB::table('documents')
@@ -1192,7 +1192,7 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-When a plain string is given as the vector argument, Laravel will automatically generate embeddings for it using the [Laravel AI SDK](/docs/{{version}}/ai-sdk#embeddings):
+当给定纯字符串作为向量参数时，Laravel 将使用 [Laravel AI SDK](/docs/{{version}}/ai-sdk#embeddings) 自动为其生成嵌入：
 
 ```php
 $documents = DB::table('documents')
@@ -1201,7 +1201,7 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-By default, `whereVectorSimilarTo` also orders results by distance (most similar first). You may disable this ordering by passing `false` as the `order` argument:
+默认情况下，`whereVectorSimilarTo` 还会按距离对结果排序（最相似的在前）。您可以通过将 `false` 作为 `order` 参数传递来禁用此排序：
 
 ```php
 $documents = DB::table('documents')
@@ -1211,7 +1211,7 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-If you need more control, you may use the `selectVectorDistance`, `whereVectorDistanceLessThan`, and `orderByVectorDistance` methods independently:
+如果您需要更多控制，可以独立使用 `selectVectorDistance`、`whereVectorDistanceLessThan` 和 `orderByVectorDistance` 方法：
 
 ```php
 $documents = DB::table('documents')
@@ -1223,22 +1223,22 @@ $documents = DB::table('documents')
     ->get();
 ```
 
-When utilizing PostgreSQL, the `pgvector` extension must be loaded before `vector` columns can be created:
+使用 PostgreSQL 时，必须先加载 `pgvector` 扩展才能创建 `vector` 列：
 
 ```php
 Schema::ensureVectorExtensionExists();
 ```
 
 <a name="ordering-grouping-limit-and-offset"></a>
-## Ordering, Grouping, Limit and Offset
+## 排序、分组、限制和偏移
 
 <a name="ordering"></a>
-### Ordering
+### 排序
 
 <a name="orderby"></a>
-#### The `orderBy` Method
+#### `orderBy` 方法
 
-The `orderBy` method allows you to sort the results of the query by a given column. The first argument accepted by the `orderBy` method should be the column you wish to sort by, while the second argument determines the direction of the sort and may be either `asc` or `desc`:
+`orderBy` 方法允许您按给定列对查询结果进行排序。`orderBy` 方法接受的第一个参数应是您希望排序的列，而第二个参数决定排序方向，可以是 `asc` 或 `desc`：
 
 ```php
 $users = DB::table('users')
@@ -1246,7 +1246,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-To sort by multiple columns, you may simply invoke `orderBy` as many times as necessary:
+要按多个列排序，您只需根据需要多次调用 `orderBy`：
 
 ```php
 $users = DB::table('users')
@@ -1255,7 +1255,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-The sort direction is optional, and is ascending by default. If you want to sort in descending order, you can specify the second parameter for the `orderBy` method, or just use `orderByDesc`:
+排序方向是可选的，默认为升序。如果您想按降序排序，可以为 `orderBy` 方法指定第二个参数，或者直接使用 `orderByDesc`：
 
 ```php
 $users = DB::table('users')
@@ -1263,7 +1263,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-Finally, using the `->` operator, the results can be sorted by a value within a JSON column:
+最后，使用 `->` 运算符，结果可以按 JSON 列中的值排序：
 
 ```php
 $corporations = DB::table('corporations')
@@ -1273,9 +1273,9 @@ $corporations = DB::table('corporations')
 ```
 
 <a name="latest-oldest"></a>
-#### The `latest` and `oldest` Methods
+#### `latest` 和 `oldest` 方法
 
-The `latest` and `oldest` methods allow you to easily order results by date. By default, the result will be ordered by the table's `created_at` column. Or, you may pass the column name that you wish to sort by:
+`latest` 和 `oldest` 方法允许您按日期轻松对结果排序。默认情况下，结果将按表的 `created_at` 列排序。或者，您可以传递希望排序的列名：
 
 ```php
 $user = DB::table('users')
@@ -1284,9 +1284,9 @@ $user = DB::table('users')
 ```
 
 <a name="sequence-ordering"></a>
-#### Sequence Ordering
+#### 序列排序
 
-The `inOrderOf` method allows you to order query results using a sequence of values, such as strings or enums:
+`inOrderOf` 方法允许您使用值序列（如字符串或枚举）对查询结果排序：
 
 ```php
 $orders = DB::table('orders')
@@ -1295,9 +1295,9 @@ $orders = DB::table('orders')
 ```
 
 <a name="random-ordering"></a>
-#### Random Ordering
+#### 随机排序
 
-The `inRandomOrder` method may be used to sort the query results randomly. For example, you may use this method to fetch a random user:
+`inRandomOrder` 方法可用于随机排序查询结果。例如，您可以使用此方法获取随机用户：
 
 ```php
 $randomUser = DB::table('users')
@@ -1306,9 +1306,9 @@ $randomUser = DB::table('users')
 ```
 
 <a name="removing-existing-orderings"></a>
-#### Removing Existing Orderings
+#### 移除现有排序
 
-The `reorder` method removes all of the "order by" clauses that have previously been applied to the query:
+`reorder` 方法移除之前应用于查询的所有 “order by” 子句：
 
 ```php
 $query = DB::table('users')->orderBy('name');
@@ -1316,7 +1316,7 @@ $query = DB::table('users')->orderBy('name');
 $unorderedUsers = $query->reorder()->get();
 ```
 
-You may pass a column and direction when calling the `reorder` method in order to remove all existing "order by" clauses and apply an entirely new order to the query:
+在调用 `reorder` 方法时，您可以传递列和方向，以移除所有现有的 “order by” 子句并对查询应用全新的排序：
 
 ```php
 $query = DB::table('users')->orderBy('name');
@@ -1324,7 +1324,7 @@ $query = DB::table('users')->orderBy('name');
 $usersOrderedByEmail = $query->reorder('email', 'desc')->get();
 ```
 
-For convenience, you may use the `reorderDesc` method to reorder the query results in descending order:
+为方便起见，您可以使用 `reorderDesc` 方法按降序重新排序查询结果：
 
 ```php
 $query = DB::table('users')->orderBy('name');
@@ -1333,12 +1333,12 @@ $usersOrderedByEmail = $query->reorderDesc('email')->get();
 ```
 
 <a name="grouping"></a>
-### Grouping
+### 分组
 
 <a name="groupby-having"></a>
-#### The `groupBy` and `having` Methods
+#### `groupBy` 和 `having` 方法
 
-As you might expect, the `groupBy` and `having` methods may be used to group the query results. The `having` method's signature is similar to that of the `where` method:
+正如您所料，`groupBy` 和 `having` 方法可用于对查询结果进行分组。`having` 方法的签名与 `where` 方法类似：
 
 ```php
 $users = DB::table('users')
@@ -1347,7 +1347,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-You can use the `havingBetween` method to filter the results within a given range:
+您可以使用 `havingBetween` 方法筛选给定范围内的结果：
 
 ```php
 $report = DB::table('orders')
@@ -1357,7 +1357,7 @@ $report = DB::table('orders')
     ->get();
 ```
 
-You may pass multiple arguments to the `groupBy` method to group by multiple columns:
+您可以向 `groupBy` 方法传递多个参数以按多个列分组：
 
 ```php
 $users = DB::table('users')
@@ -1366,12 +1366,12 @@ $users = DB::table('users')
     ->get();
 ```
 
-To build more advanced `having` statements, see the [havingRaw](#raw-methods) method.
+要构建更高级的 `having` 语句，请参阅 [havingRaw](#raw-methods) 方法。
 
 <a name="limit-and-offset"></a>
-### Limit and Offset
+### 限制和偏移
 
-You may use the `limit` and `offset` methods to limit the number of results returned from the query or to skip a given number of results in the query:
+您可以使用 `limit` 和 `offset` 方法限制查询返回的结果数量，或跳过查询中给定数量的结果：
 
 ```php
 $users = DB::table('users')
@@ -1381,9 +1381,9 @@ $users = DB::table('users')
 ```
 
 <a name="conditional-clauses"></a>
-## Conditional Clauses
+## 条件子句
 
-Sometimes you may want certain query clauses to apply to a query based on another condition. For instance, you may only want to apply a `where` statement if a given input value is present on the incoming HTTP request. You may accomplish this using the `when` method:
+有时您可能希望根据另一个条件将某些查询子句应用于查询。例如，您可能只想在传入的 HTTP 请求中存在给定输入值时应用 `where` 语句。您可以使用 `when` 方法来实现：
 
 ```php
 $role = $request->input('role');
@@ -1395,9 +1395,9 @@ $users = DB::table('users')
     ->get();
 ```
 
-The `when` method only executes the given closure when the first argument is `true`. If the first argument is `false`, the closure will not be executed. So, in the example above, the closure given to the `when` method will only be invoked if the `role` field is present on the incoming request and evaluates to `true`.
+`when` 方法仅在第一个参数为 `true` 时执行给定闭包。如果第一个参数为 `false`，则不会执行该闭包。因此，在上面的示例中，只有在传入请求中存在 `role` 字段且其求值为 `true` 时，才会调用传递给 `when` 方法的闭包。
 
-You may pass another closure as the third argument to the `when` method. This closure will only execute if the first argument evaluates as `false`. To illustrate how this feature may be used, we will use it to configure the default ordering of a query:
+您可以将另一个闭包作为第三个参数传递给 `when` 方法。该闭包仅在第一个参数求值为 `false` 时执行。为了说明如何使用此功能，我们将使用它来配置查询的默认排序：
 
 ```php
 $sortByVotes = $request->boolean('sort_by_votes');
@@ -1412,9 +1412,9 @@ $users = DB::table('users')
 ```
 
 <a name="insert-statements"></a>
-## Insert Statements
+## 插入语句
 
-The query builder also provides an `insert` method that may be used to insert records into the database table. The `insert` method accepts an array of column names and values:
+查询构造器还提供了一个 `insert` 方法，可用于将记录插入数据库表。`insert` 方法接受列名和值的数组：
 
 ```php
 DB::table('users')->insert([
@@ -1423,7 +1423,7 @@ DB::table('users')->insert([
 ]);
 ```
 
-You may insert several records at once by passing an array of arrays. Each array represents a record that should be inserted into the table:
+您可以通过传递数组的数组一次插入多条记录。每个数组代表应插入表中的一条记录：
 
 ```php
 DB::table('users')->insert([
@@ -1432,7 +1432,7 @@ DB::table('users')->insert([
 ]);
 ```
 
-The `insertOrIgnore` method will ignore errors while inserting records into the database. When using this method, you should be aware that duplicate record errors will be ignored and other types of errors may also be ignored depending on the database engine. For example, `insertOrIgnore` will [bypass MySQL's strict mode](https://dev.mysql.com/doc/refman/en/sql-mode.html#ignore-effect-on-execution):
+`insertOrIgnore` 方法在将记录插入数据库时会忽略错误。使用此方法时，您应注意重复记录错误将被忽略，并且根据数据库引擎的不同，其他类型的错误也可能被忽略。例如，`insertOrIgnore` 将[绕过 MySQL 的严格模式](https://dev.mysql.com/doc/refman/en/sql-mode.html#ignore-effect-on-execution)：
 
 ```php
 DB::table('users')->insertOrIgnore([
@@ -1441,7 +1441,7 @@ DB::table('users')->insertOrIgnore([
 ]);
 ```
 
-The `insertUsing` method will insert new records into the table while using a subquery to determine the data that should be inserted:
+`insertUsing` 方法将使用子查询确定应插入的数据，同时向表中插入新记录：
 
 ```php
 DB::table('pruned_users')->insertUsing([
@@ -1452,9 +1452,9 @@ DB::table('pruned_users')->insertUsing([
 ```
 
 <a name="auto-incrementing-ids"></a>
-#### Auto-Incrementing IDs
+#### 自增 ID
 
-If the table has an auto-incrementing id, use the `insertGetId` method to insert a record and then retrieve the ID:
+如果表具有自增 id，请使用 `insertGetId` 方法插入记录，然后检索该 ID：
 
 ```php
 $id = DB::table('users')->insertGetId(
@@ -1463,12 +1463,12 @@ $id = DB::table('users')->insertGetId(
 ```
 
 > [!WARNING]
-> When using PostgreSQL the `insertGetId` method expects the auto-incrementing column to be named `id`. If you would like to retrieve the ID from a different "sequence", you may pass the column name as the second parameter to the `insertGetId` method.
+> 使用 PostgreSQL 时，`insertGetId` 方法期望自增列命名为 `id`。如果您想从不同的 “序列” 检索 ID，可以将列名作为第二个参数传递给 `insertGetId` 方法。
 
 <a name="upserts"></a>
-### Upserts
+### Upsert
 
-The `upsert` method will insert records that do not exist and update the records that already exist with new values that you may specify. The method's first argument consists of the values to insert or update, while the second argument lists the column(s) that uniquely identify records within the associated table. The method's third and final argument is an array of columns that should be updated if a matching record already exists in the database:
+`upsert` 方法将插入不存在的记录，并使用您指定的新值更新已存在的记录。该方法的第一个参数包含要插入或更新的值，第二个参数列出在关联表中唯一标识记录的列。该方法的第三个也是最后一个参数是一个列数组，如果数据库中已存在匹配记录，则应更新这些列：
 
 ```php
 DB::table('flights')->upsert(
@@ -1481,15 +1481,15 @@ DB::table('flights')->upsert(
 );
 ```
 
-In the example above, Laravel will attempt to insert two records. If a record already exists with the same `departure` and `destination` column values, Laravel will update that record's `price` column.
+在上面的示例中，Laravel 将尝试插入两条记录。如果已存在具有相同 `departure` 和 `destination` 列值的记录，Laravel 将更新该记录的 `price` 列。
 
 > [!WARNING]
-> All databases except SQL Server require the columns in the second argument of the `upsert` method to have a "primary" or "unique" index. In addition, the MariaDB and MySQL database drivers ignore the second argument of the `upsert` method and always use the "primary" and "unique" indexes of the table to detect existing records.
+> 除 SQL Server 外，所有数据库都要求 `upsert` 方法第二个参数中的列具有 “主” 或 “唯一” 索引。此外，MariaDB 和 MySQL 数据库驱动忽略 `upsert` 方法的第二个参数，并始终使用表的 “主” 和 “唯一” 索引来检测现有记录。
 
 <a name="update-statements"></a>
-## Update Statements
+## 更新语句
 
-In addition to inserting records into the database, the query builder can also update existing records using the `update` method. The `update` method, like the `insert` method, accepts an array of column and value pairs indicating the columns to be updated. The `update` method returns the number of affected rows. You may constrain the `update` query using `where` clauses:
+除了将记录插入数据库外，查询构造器还可以使用 `update` 方法更新现有记录。`update` 方法与 `insert` 方法一样，接受列和值对的数组，指示要更新的列。`update` 方法返回受影响的行数。您可以使用 `where` 子句约束 `update` 查询：
 
 ```php
 $affected = DB::table('users')
@@ -1498,11 +1498,11 @@ $affected = DB::table('users')
 ```
 
 <a name="update-or-insert"></a>
-#### Update or Insert
+#### 更新或插入
 
-Sometimes you may want to update an existing record in the database or create it if no matching record exists. In this scenario, the `updateOrInsert` method may be used. The `updateOrInsert` method accepts two arguments: an array of conditions by which to find the record, and an array of column and value pairs indicating the columns to be updated.
+有时您可能想更新数据库中的现有记录，或者在不存在匹配记录时创建它。在这种情况下，可以使用 `updateOrInsert` 方法。`updateOrInsert` 方法接受两个参数：用于查找记录的条件数组，以及指示要更新的列的列和值对数组。
 
-The `updateOrInsert` method will attempt to locate a matching database record using the first argument's column and value pairs. If the record exists, it will be updated with the values in the second argument. If the record cannot be found, a new record will be inserted with the merged attributes of both arguments:
+`updateOrInsert` 方法将尝试使用第一个参数的列和值对定位匹配的数据库记录。如果记录存在，则将使用第二个参数中的值更新它。如果找不到记录，则将插入一条新记录，其属性为两个参数的合并属性：
 
 ```php
 DB::table('users')
@@ -1512,7 +1512,7 @@ DB::table('users')
     );
 ```
 
-You may provide a closure to the `updateOrInsert` method to customize the attributes that are updated or inserted into the database based on the existence of a matching record:
+您可以向 `updateOrInsert` 方法提供闭包，根据是否存在匹配记录来自定义更新或插入数据库的属性：
 
 ```php
 DB::table('users')->updateOrInsert(
@@ -1529,9 +1529,9 @@ DB::table('users')->updateOrInsert(
 ```
 
 <a name="updating-json-columns"></a>
-### Updating JSON Columns
+### 更新 JSON 列
 
-When updating a JSON column, you should use `->` syntax to update the appropriate key in the JSON object. This operation is supported on MariaDB 10.3+, MySQL 5.7+, and PostgreSQL 9.5+:
+更新 JSON 列时，应使用 `->` 语法更新 JSON 对象中的相应键。MariaDB 10.3+、MySQL 5.7+ 和 PostgreSQL 9.5+ 支持此操作：
 
 ```php
 $affected = DB::table('users')
@@ -1540,9 +1540,9 @@ $affected = DB::table('users')
 ```
 
 <a name="increment-and-decrement"></a>
-### Increment and Decrement
+### 递增和递减
 
-The query builder also provides convenient methods for incrementing or decrementing the value of a given column. Both of these methods accept at least one argument: the column to modify. A second argument may be provided to specify the amount by which the column should be incremented or decremented:
+查询构造器还提供了便捷的方法来递增或递减给定列的值。这两个方法都至少接受一个参数：要修改的列。可以提供第二个参数来指定列应递增或递减的幅度：
 
 ```php
 DB::table('users')->increment('votes');
@@ -1554,13 +1554,13 @@ DB::table('users')->decrement('votes');
 DB::table('users')->decrement('votes', 5);
 ```
 
-If needed, you may also specify additional columns to update during the increment or decrement operation:
+如果需要，您还可以指定在递增或递减操作期间要更新的其他列：
 
 ```php
 DB::table('users')->increment('votes', 1, ['name' => 'John']);
 ```
 
-In addition, you may increment or decrement multiple columns at once using the `incrementEach` and `decrementEach` methods:
+此外，您可以使用 `incrementEach` 和 `decrementEach` 方法一次递增或递减多个列：
 
 ```php
 DB::table('users')->incrementEach([
@@ -1570,9 +1570,9 @@ DB::table('users')->incrementEach([
 ```
 
 <a name="delete-statements"></a>
-## Delete Statements
+## 删除语句
 
-The query builder's `delete` method may be used to delete records from the table. The `delete` method returns the number of affected rows. You may constrain `delete` statements by adding "where" clauses before calling the `delete` method:
+查询构造器的 `delete` 方法可用于从表中删除记录。`delete` 方法返回受影响的行数。您可以在调用 `delete` 方法之前添加 “where” 子句来约束 `delete` 语句：
 
 ```php
 $deleted = DB::table('users')->delete();
@@ -1581,9 +1581,9 @@ $deleted = DB::table('users')->where('votes', '>', 100)->delete();
 ```
 
 <a name="pessimistic-locking"></a>
-## Pessimistic Locking
+## 悲观锁
 
-The query builder also includes a few functions to help you achieve "pessimistic locking" when executing your `select` statements. To execute a statement with a "shared lock", you may call the `sharedLock` method. A shared lock prevents the selected rows from being modified until your transaction is committed:
+查询构造器还包括一些函数，帮助您在执行 `select` 语句时实现 “悲观锁”。要执行带有 “共享锁” 的语句，可以调用 `sharedLock` 方法。共享锁可防止选中的行在您的事务提交之前被修改：
 
 ```php
 DB::table('users')
@@ -1592,7 +1592,7 @@ DB::table('users')
     ->get();
 ```
 
-Alternatively, you may use the `lockForUpdate` method. A "for update" lock prevents the selected records from being modified or from being selected with another shared lock:
+或者，您可以使用 `lockForUpdate` 方法。“for update” 锁可防止选中的记录被修改，也防止它们被另一个共享锁选中：
 
 ```php
 DB::table('users')
@@ -1601,7 +1601,7 @@ DB::table('users')
     ->get();
 ```
 
-While not obligatory, it is recommended to wrap pessimistic locks within a [transaction](/docs/{{version}}/database#database-transactions). This ensures that the data retrieved remains unaltered in the database until the entire operation completes. In case of a failure, the transaction will roll back any changes and release the locks automatically:
+虽然并非强制，但建议将悲观锁包裹在[事务](/docs/{{version}}/database#database-transactions)中。这确保检索到的数据在整个操作完成之前保持数据库中的原始状态。如果发生失败，事务将回滚所有更改并自动释放锁：
 
 ```php
 DB::transaction(function () {
@@ -1632,9 +1632,9 @@ DB::transaction(function () {
 ```
 
 <a name="reusable-query-components"></a>
-## Reusable Query Components
+## 可复用查询组件
 
-If you have repeated query logic throughout your application, you may extract the logic into reusable objects using the query builder's `tap` and `pipe` methods. Imagine you have these two different queries in your application:
+如果您的应用程序中重复出现查询逻辑，您可以使用查询构造器的 `tap` 和 `pipe` 方法将逻辑提取到可复用对象中。假设您的应用程序中有以下两个不同的查询：
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -1662,7 +1662,7 @@ DB::table('flights')
     ->get();
 ```
 
-You may like to extract the destination filtering that is common between the queries into a reusable object:
+您可能希望将查询之间共有的目的地筛选提取到一个可复用对象中：
 
 ```php
 <?php
@@ -1688,7 +1688,7 @@ class DestinationFilter
 }
 ```
 
-Then, you can use the query builder's `tap` method to apply the object's logic to the query:
+然后，您可以使用查询构造器的 `tap` 方法将该对象的逻辑应用于查询：
 
 ```php
 use App\Scopes\DestinationFilter;
@@ -1716,11 +1716,11 @@ DB::table('flights')
 ```
 
 <a name="query-pipes"></a>
-#### Query Pipes
+#### 查询管道
 
-The `tap` method will always return the query builder. If you would like to extract an object that executes the query and returns another value, you may use the `pipe` method instead.
+`tap` 方法将始终返回查询构造器。如果您想提取一个执行查询并返回另一个值的对象，可以使用 `pipe` 方法代替。
 
-Consider the following query object that contains shared [pagination](/docs/{{version}}/pagination) logic used throughout an application. Unlike the `DestinationFilter`, which applies query conditions to the query, the `Paginate` object executes the query and returns a paginator instance:
+考虑以下包含应用程序中共享的[分页](/docs/{{version}}/pagination)逻辑的查询对象。与将查询条件应用于查询的 `DestinationFilter` 不同，`Paginate` 对象执行查询并返回分页器实例：
 
 ```php
 <?php
@@ -1748,7 +1748,7 @@ class Paginate
 }
 ```
 
-Using the query builder's `pipe` method, we can leverage this object to apply our shared pagination logic:
+使用查询构造器的 `pipe` 方法，我们可以利用此对象应用共享的分页逻辑：
 
 ```php
 $flights = DB::table('flights')
@@ -1757,9 +1757,9 @@ $flights = DB::table('flights')
 ```
 
 <a name="debugging"></a>
-## Debugging
+## 调试
 
-You may use the `dd` and `dump` methods while building a query to dump the current query bindings and SQL. The `dd` method will display the debug information and then stop executing the request. The `dump` method will display the debug information but allow the request to continue executing:
+您可以在构建查询时使用 `dd` 和 `dump` 方法打印当前查询绑定和 SQL。`dd` 方法将显示调试信息，然后停止执行请求。`dump` 方法将显示调试信息，但允许请求继续执行：
 
 ```php
 DB::table('users')->where('votes', '>', 100)->dd();
@@ -1767,7 +1767,7 @@ DB::table('users')->where('votes', '>', 100)->dd();
 DB::table('users')->where('votes', '>', 100)->dump();
 ```
 
-The `dumpRawSql` and `ddRawSql` methods may be invoked on a query to dump the query's SQL with all parameter bindings properly substituted:
+可以在查询上调用 `dumpRawSql` 和 `ddRawSql` 方法，打印已正确替换所有参数绑定的查询 SQL：
 
 ```php
 DB::table('users')->where('votes', '>', 100)->dumpRawSql();

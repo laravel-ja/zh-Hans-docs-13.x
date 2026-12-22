@@ -1,71 +1,71 @@
-# Mail
+# 邮件
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-    - [Failover Configuration](#failover-configuration)
-    - [Round Robin Configuration](#round-robin-configuration)
-- [Generating Mailables](#generating-mailables)
-- [Writing Mailables](#writing-mailables)
-    - [Configuring the Sender](#configuring-the-sender)
-    - [Configuring the View](#configuring-the-view)
-    - [View Data](#view-data)
-    - [Attachments](#attachments)
-    - [Inline Attachments](#inline-attachments)
-    - [Attachable Objects](#attachable-objects)
-    - [Headers](#headers)
-    - [Tags and Metadata](#tags-and-metadata)
-    - [Customizing the Symfony Message](#customizing-the-symfony-message)
-- [Markdown Mailables](#markdown-mailables)
-    - [Generating Markdown Mailables](#generating-markdown-mailables)
-    - [Writing Markdown Messages](#writing-markdown-messages)
-    - [Customizing the Components](#customizing-the-components)
-- [Sending Mail](#sending-mail)
-    - [Queueing Mail](#queueing-mail)
-- [Rendering Mailables](#rendering-mailables)
-    - [Previewing Mailables in the Browser](#previewing-mailables-in-the-browser)
-- [Localizing Mailables](#localizing-mailables)
-- [Testing](#testing-mailables)
-    - [Testing Mailable Content](#testing-mailable-content)
-    - [Testing Mailable Sending](#testing-mailable-sending)
-- [Mail and Local Development](#mail-and-local-development)
-- [Events](#events)
-- [Custom Transports](#custom-transports)
-    - [Additional Symfony Transports](#additional-symfony-transports)
+- [简介](#introduction)
+    - [配置](#configuration)
+    - [驱动先决条件](#driver-prerequisites)
+    - [故障转移配置](#failover-configuration)
+    - [轮转配置](#round-robin-configuration)
+- [生成 mailable](#generating-mailables)
+- [编写 mailable](#writing-mailables)
+    - [配置发件人](#configuring-the-sender)
+    - [配置视图](#configuring-the-view)
+    - [视图数据](#view-data)
+    - [附件](#attachments)
+    - [内联附件](#inline-attachments)
+    - [可附加对象](#attachable-objects)
+    - [标头](#headers)
+    - [标签与元数据](#tags-and-metadata)
+    - [自定义 Symfony 消息](#customizing-the-symfony-message)
+- [Markdown mailable](#markdown-mailables)
+    - [生成 Markdown mailable](#generating-markdown-mailables)
+    - [编写 Markdown 消息](#writing-markdown-messages)
+    - [自定义组件](#customizing-the-components)
+- [发送邮件](#sending-mail)
+    - [将邮件加入队列](#queueing-mail)
+- [渲染 mailable](#rendering-mailables)
+    - [在浏览器中预览 mailable](#previewing-mailables-in-the-browser)
+- [本地化 mailable](#localizing-mailables)
+- [测试](#testing-mailables)
+    - [测试 mailable 内容](#testing-mailable-content)
+    - [测试 mailable 发送](#testing-mailable-sending)
+- [邮件与本地开发](#mail-and-local-development)
+- [事件](#events)
+- [自定义传输](#custom-transports)
+    - [额外的 Symfony 传输](#additional-symfony-transports)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Sending email doesn't have to be complicated. Laravel provides a clean, simple email API powered by the popular [Symfony Mailer](https://symfony.com/doc/current/mailer.html) component. Laravel and Symfony Mailer provide drivers for sending email via SMTP, Cloudflare, Mailgun, Postmark, Resend, Amazon SES, and `sendmail`, allowing you to quickly get started sending mail through a local or cloud-based service of your choice.
+发送电子邮件不必复杂。Laravel 提供了由广受欢迎的 [Symfony Mailer](https://symfony.com/doc/current/mailer.html) 组件驱动的简洁、简单的电子邮件 API。Laravel 和 Symfony Mailer 提供了通过 SMTP、Cloudflare、Mailgun、Postmark、Resend、Amazon SES 和 `sendmail` 发送电子邮件的驱动，让您能够快速通过所选的本地或基于云的服务开始发送邮件。
 
 <a name="configuration"></a>
-### Configuration
+### 配置
 
-Laravel's email services may be configured via your application's `config/mail.php` configuration file. Each mailer configured within this file may have its own unique configuration and even its own unique "transport", allowing your application to use different email services to send certain email messages. For example, your application might use Postmark to send transactional emails while using Amazon SES to send bulk emails.
+Laravel 的电子邮件服务可以通过应用程序的 `config/mail.php` 配置文件进行配置。此文件中配置的每个邮件发送器都可以拥有自己独特的配置，甚至自己独特的“传输”，从而允许您的应用程序使用不同的电子邮件服务发送特定的电子邮件消息。例如，您的应用程序可能使用 Postmark 发送事务性电子邮件，同时使用 Amazon SES 发送批量电子邮件。
 
-Within your `mail` configuration file, you will find a `mailers` configuration array. This array contains a sample configuration entry for each of the major mail drivers / transports supported by Laravel, while the `default` configuration value determines which mailer will be used by default when your application needs to send an email message.
+在您的 `mail` 配置文件中，您会找到一个 `mailers` 配置数组。此数组包含 Laravel 支持的每个主要邮件驱动 / 传输的示例配置条目，而 `default` 配置值决定了当您的应用程序需要发送电子邮件消息时默认使用哪个邮件发送器。
 
 <a name="driver-prerequisites"></a>
-### Driver / Transport Prerequisites
+### 驱动 / 传输先决条件
 
-The API based drivers such as Mailgun, Postmark, and Resend are often simpler and faster than sending mail via SMTP servers. Whenever possible, we recommend that you use one of these drivers.
+基于 API 的驱动（如 Mailgun、Postmark 和 Resend）通常比通过 SMTP 服务器发送邮件更简单、更快速。只要有可能，我们建议您使用这些驱动之一。
 
 <a name="cloudflare-driver"></a>
-#### Cloudflare Driver
+#### Cloudflare 驱动
 
-To use the Cloudflare driver, install Symfony's HTTP Client via Composer:
+要使用 Cloudflare 驱动，请通过 Composer 安装 Symfony 的 HTTP 客户端：
 
 ```shell
 composer require symfony/http-client
 ```
 
-Next, you will need to make two changes in your application's `config/mail.php` configuration file. First, set your default mailer to `cloudflare`:
+接下来，您需要在应用程序的 `config/mail.php` 配置文件中进行两处更改。首先，将默认邮件发送器设置为 `cloudflare`：
 
 ```php
 'default' => env('MAIL_MAILER', 'cloudflare'),
 ```
 
-Second, add the following configuration array to your array of `mailers`:
+其次，将以下配置数组添加到您的 `mailers` 数组中：
 
 ```php
 'cloudflare' => [
@@ -73,7 +73,7 @@ Second, add the following configuration array to your array of `mailers`:
 ],
 ```
 
-After configuring your application's default mailer, add the following options to your `config/services.php` configuration file:
+配置好应用程序的默认邮件发送器后，将以下选项添加到您的 `config/services.php` 配置文件中：
 
 ```php
 'cloudflare' => [
@@ -83,21 +83,21 @@ After configuring your application's default mailer, add the following options t
 ```
 
 <a name="mailgun-driver"></a>
-#### Mailgun Driver
+#### Mailgun 驱动
 
-To use the Mailgun driver, install Symfony's Mailgun Mailer transport via Composer:
+要使用 Mailgun 驱动，请通过 Composer 安装 Symfony 的 Mailgun Mailer 传输：
 
 ```shell
 composer require symfony/mailgun-mailer symfony/http-client
 ```
 
-Next, you will need to make two changes in your application's `config/mail.php` configuration file. First, set your default mailer to `mailgun`:
+接下来，您需要在应用程序的 `config/mail.php` 配置文件中进行两处更改。首先，将默认邮件发送器设置为 `mailgun`：
 
 ```php
 'default' => env('MAIL_MAILER', 'mailgun'),
 ```
 
-Second, add the following configuration array to your array of `mailers`:
+其次，将以下配置数组添加到您的 `mailers` 数组中：
 
 ```php
 'mailgun' => [
@@ -108,7 +108,7 @@ Second, add the following configuration array to your array of `mailers`:
 ],
 ```
 
-After configuring your application's default mailer, add the following options to your `config/services.php` configuration file:
+配置好应用程序的默认邮件发送器后，将以下选项添加到您的 `config/services.php` 配置文件中：
 
 ```php
 'mailgun' => [
@@ -119,7 +119,7 @@ After configuring your application's default mailer, add the following options t
 ],
 ```
 
-If you are not using the United States [Mailgun region](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions), you may define your region's endpoint in the `services` configuration file:
+如果您不使用美国 [Mailgun 区域](https://documentation.mailgun.com/docs/mailgun/api-reference/api-overview#mailgun-regions)，可以在 `services` 配置文件中定义您所在区域的端点：
 
 ```php
 'mailgun' => [
@@ -131,15 +131,15 @@ If you are not using the United States [Mailgun region](https://documentation.ma
 ```
 
 <a name="postmark-driver"></a>
-#### Postmark Driver
+#### Postmark 驱动
 
-To use the [Postmark](https://postmarkapp.com/) driver, install Symfony's Postmark Mailer transport via Composer:
+要使用 [Postmark](https://postmarkapp.com/) 驱动，请通过 Composer 安装 Symfony 的 Postmark Mailer 传输：
 
 ```shell
 composer require symfony/postmark-mailer symfony/http-client
 ```
 
-Next, set the `default` option in your application's `config/mail.php` configuration file to `postmark`. After configuring your application's default mailer, ensure that your `config/services.php` configuration file contains the following options:
+接下来，将应用程序的 `config/mail.php` 配置文件中的 `default` 选项设置为 `postmark`。配置好应用程序的默认邮件发送器后，确保您的 `config/services.php` 配置文件包含以下选项：
 
 ```php
 'postmark' => [
@@ -147,7 +147,7 @@ Next, set the `default` option in your application's `config/mail.php` configura
 ],
 ```
 
-If you would like to specify the Postmark message stream that should be used by a given mailer, you may add the `message_stream_id` configuration option to the mailer's configuration array. This configuration array can be found in your application's `config/mail.php` configuration file:
+如果您想指定给定邮件发送器应使用的 Postmark 消息流，可以将 `message_stream_id` 配置选项添加到邮件发送器的配置数组中。此配置数组可在应用程序的 `config/mail.php` 配置文件中找到：
 
 ```php
 'postmark' => [
@@ -159,18 +159,18 @@ If you would like to specify the Postmark message stream that should be used by 
 ],
 ```
 
-This way you are also able to set up multiple Postmark mailers with different message streams.
+这样，您还可以设置多个具有不同消息流的 Postmark 邮件发送器。
 
 <a name="resend-driver"></a>
-#### Resend Driver
+#### Resend 驱动
 
-To use the [Resend](https://resend.com/) driver, install Resend's PHP SDK via Composer:
+要使用 [Resend](https://resend.com/) 驱动，请通过 Composer 安装 Resend 的 PHP SDK：
 
 ```shell
 composer require resend/resend-php
 ```
 
-Next, set the `default` option in your application's `config/mail.php` configuration file to `resend`. After configuring your application's default mailer, ensure that your `config/services.php` configuration file contains the following options:
+接下来，将应用程序的 `config/mail.php` 配置文件中的 `default` 选项设置为 `resend`。配置好应用程序的默认邮件发送器后，确保您的 `config/services.php` 配置文件包含以下选项：
 
 ```php
 'resend' => [
@@ -179,15 +179,15 @@ Next, set the `default` option in your application's `config/mail.php` configura
 ```
 
 <a name="ses-driver"></a>
-#### SES Driver
+#### SES 驱动
 
-To use the Amazon SES driver you must first install the Amazon AWS SDK for PHP. You may install this library via the Composer package manager:
+要使用 Amazon SES 驱动，您必须首先安装适用于 PHP 的 Amazon AWS SDK。您可以通过 Composer 包管理器安装此库：
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-Next, set the `default` option in your `config/mail.php` configuration file to `ses` and verify that your `config/services.php` configuration file contains the following options:
+接下来，将 `config/mail.php` 配置文件中的 `default` 选项设置为 `ses`，并验证您的 `config/services.php` 配置文件包含以下选项：
 
 ```php
 'ses' => [
@@ -197,7 +197,7 @@ Next, set the `default` option in your `config/mail.php` configuration file to `
 ],
 ```
 
-To utilize AWS [temporary credentials](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html) via a session token, you may add a `token` key to your application's SES configuration:
+要通过会话令牌使用 AWS [临时凭证](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_use-resources.html)，您可以将 `token` 键添加到应用程序的 SES 配置中：
 
 ```php
 'ses' => [
@@ -208,7 +208,7 @@ To utilize AWS [temporary credentials](https://docs.aws.amazon.com/IAM/latest/Us
 ],
 ```
 
-To interact with SES's [subscription management features](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html), you may return the `X-Ses-List-Management-Options` header in the array returned by the [headers](#headers) method of a mail message:
+要与 SES 的[订阅管理功能](https://docs.aws.amazon.com/ses/latest/dg/sending-email-subscription-management.html)交互，您可以在邮件消息的 [headers](#headers) 方法返回的数组中返回 `X-Ses-List-Management-Options` 标头：
 
 ```php
 /**
@@ -224,7 +224,7 @@ public function headers(): Headers
 }
 ```
 
-To send an email through an SES [tenant](https://docs.aws.amazon.com/ses/latest/dg/tenants.html), you may return the `X-Ses-Tenant-Name` header from the `headers` method. Laravel will pass the header value as the `TenantName` option to SES when sending the message:
+要通过 SES [租户](https://docs.aws.amazon.com/ses/latest/dg/tenants.html)发送电子邮件，您可以从 `headers` 方法返回 `X-Ses-Tenant-Name` 标头。发送消息时，Laravel 会将该标头值作为 `TenantName` 选项传递给 SES：
 
 ```php
 public function headers(): Headers
@@ -237,7 +237,7 @@ public function headers(): Headers
 }
 ```
 
-If you would like to define [additional options](https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail) that Laravel should pass to the AWS SDK's `SendEmail` method when sending an email, you may define an `options` array within your `ses` configuration:
+如果您想定义在发送电子邮件时 Laravel 应传递给 AWS SDK 的 `SendEmail` 方法的[额外选项](https://docs.aws.amazon.com/aws-sdk-php/v3/api/api-sesv2-2019-09-27.html#sendemail)，可以在 `ses` 配置中定义 `options` 数组：
 
 ```php
 'ses' => [
@@ -254,11 +254,11 @@ If you would like to define [additional options](https://docs.aws.amazon.com/aws
 ```
 
 <a name="failover-configuration"></a>
-### Failover Configuration
+### 故障转移配置
 
-Sometimes, an external service you have configured to send your application's mail may be down. In these cases, it can be useful to define one or more backup mail delivery configurations that will be used in case your primary delivery driver is down.
+有时，您配置用于发送应用程序邮件的外部服务可能会不可用。在这些情况下，定义一到多个备用邮件投递配置会很有用，以便在主投递驱动不可用时使用。
 
-To accomplish this, you should define a mailer within your application's `mail` configuration file that uses the `failover` transport. The configuration array for your application's `failover` mailer should contain an array of `mailers` that reference the order in which configured mailers should be chosen for delivery:
+为此，您应在应用程序的 `mail` 配置文件中定义一个使用 `failover` 传输的邮件发送器。应用程序的 `failover` 邮件发送器的配置数组应包含一个 `mailers` 数组，用于指明投递时应选择已配置邮件发送器的顺序：
 
 ```php
 'mailers' => [
@@ -276,16 +276,16 @@ To accomplish this, you should define a mailer within your application's `mail` 
 ],
 ```
 
-Once you have configured a mailer that uses the `failover` transport, you will need to set the failover mailer as your default mailer in your application's `.env` file to make use of the failover functionality:
+配置好使用 `failover` 传输的邮件发送器后，您需要在应用程序的 `.env` 文件中将该故障转移邮件发送器设置为默认邮件发送器，以使用故障转移功能：
 
 ```ini
 MAIL_MAILER=failover
 ```
 
 <a name="round-robin-configuration"></a>
-### Round Robin Configuration
+### 轮转配置
 
-The `roundrobin` transport allows you to distribute your mailing workload across multiple mailers. To get started, define a mailer within your application's `mail` configuration file that uses the `roundrobin` transport. The configuration array for your application's `roundrobin` mailer should contain an array of `mailers` that reference which configured mailers should be used for delivery:
+`roundrobin` 传输允许您将邮件工作负载分发到多个邮件发送器。要开始使用，请在应用程序的 `mail` 配置文件中定义一个使用 `roundrobin` 传输的邮件发送器。应用程序的 `roundrobin` 邮件发送器的配置数组应包含一个 `mailers` 数组，用于指明投递时应使用哪些已配置的邮件发送器：
 
 ```php
 'mailers' => [
@@ -302,37 +302,37 @@ The `roundrobin` transport allows you to distribute your mailing workload across
 ],
 ```
 
-Once your round robin mailer has been defined, you should set this mailer as the default mailer used by your application by specifying its name as the value of the `default` configuration key within your application's `mail` configuration file:
+定义好轮转邮件发送器后，您应通过将其名称指定为应用程序的 `mail` 配置文件中 `default` 配置键的值，将此邮件发送器设置为应用程序使用的默认邮件发送器：
 
 ```php
 'default' => env('MAIL_MAILER', 'roundrobin'),
 ```
 
-The round robin transport selects a random mailer from the list of configured mailers and then switches to the next available mailer for each subsequent email. In contrast to `failover` transport, which helps to achieve *[high availability](https://en.wikipedia.org/wiki/High_availability)*, the `roundrobin` transport provides *[load balancing](https://en.wikipedia.org/wiki/Load_balancing_(computing))*.
+轮转传输会从已配置的邮件发送器列表中随机选择一个邮件发送器，然后为后续的每封电子邮件切换到下一个可用的邮件发送器。与有助于实现*[高可用性](https://en.wikipedia.org/wiki/High_availability)*的 `failover` 传输相比，`roundrobin` 传输提供的是*[负载均衡](https://en.wikipedia.org/wiki/Load_balancing_(computing))*。
 
 <a name="generating-mailables"></a>
-## Generating Mailables
+## 生成 mailable
 
-When building Laravel applications, each type of email sent by your application is represented as a "mailable" class. These classes are stored in the `app/Mail` directory. Don't worry if you don't see this directory in your application, since it will be generated for you when you create your first mailable class using the `make:mail` Artisan command:
+构建 Laravel 应用程序时，您的应用程序发送的每种类型的电子邮件都由一个“mailable”类表示。这些类存储在 `app/Mail` 目录中。如果您的应用程序中没有看到此目录，不必担心，因为当您使用 `make:mail` Artisan 命令创建第一个 mailable 类时，它会自动生成：
 
 ```shell
 php artisan make:mail OrderShipped
 ```
 
 <a name="writing-mailables"></a>
-## Writing Mailables
+## 编写 mailable
 
-Once you have generated a mailable class, open it up so we can explore its contents. Mailable class configuration is done in several methods, including the `envelope`, `content`, and `attachments` methods.
+生成 mailable 类后，打开它以查看其内容。mailable 类的配置在多个方法中完成，包括 `envelope`、`content` 和 `attachments` 方法。
 
-The `envelope` method returns an `Illuminate\Mail\Mailables\Envelope` object that defines the subject and, sometimes, the recipients of the message. The `content` method returns an `Illuminate\Mail\Mailables\Content` object that defines the [Blade template](/docs/{{version}}/blade) that will be used to generate the message content.
+`envelope` 方法返回一个 `Illuminate\Mail\Mailables\Envelope` 对象，用于定义消息的主题，有时也用于定义消息的收件人。`content` 方法返回一个 `Illuminate\Mail\Mailables\Content` 对象，用于定义将用于生成消息内容的 [Blade 模板](/docs/{{version}}/blade)。
 
 <a name="configuring-the-sender"></a>
-### Configuring the Sender
+### 配置发件人
 
 <a name="using-the-envelope"></a>
-#### Using the Envelope
+#### 使用信封
 
-First, let's explore configuring the sender of the email. Or, in other words, who the email is going to be "from". There are two ways to configure the sender. First, you may specify the "from" address on your message's envelope:
+首先，让我们了解如何配置电子邮件的发件人，也就是这封电子邮件“来自”谁。配置发件人有两种方式。第一种，您可以在消息的信封上指定“from”地址：
 
 ```php
 use Illuminate\Mail\Mailables\Address;
@@ -350,7 +350,7 @@ public function envelope(): Envelope
 }
 ```
 
-If you would like, you may also specify a `replyTo` address:
+如果您愿意，也可以指定一个 `replyTo` 地址：
 
 ```php
 return new Envelope(
@@ -363,9 +363,9 @@ return new Envelope(
 ```
 
 <a name="using-a-global-from-address"></a>
-#### Using a Global `from` Address
+#### 使用全局 `from` 地址
 
-However, if your application uses the same "from" address for all of its emails, it can become cumbersome to add it to each mailable class you generate. Instead, you may specify a global "from" address in your `config/mail.php` configuration file. This address will be used if no other "from" address is specified within the mailable class:
+不过，如果您的应用程序的所有电子邮件都使用相同的“from”地址，为生成的每个 mailable 类都添加该地址可能会变得繁琐。相反，您可以在 `config/mail.php` 配置文件中指定一个全局“from”地址。如果 mailable 类中未指定其他“from”地址，将使用此地址：
 
 ```php
 'from' => [
@@ -374,7 +374,7 @@ However, if your application uses the same "from" address for all of its emails,
 ],
 ```
 
-In addition, you may define a global "reply_to" address within your `config/mail.php` configuration file:
+此外，您还可以在 `config/mail.php` 配置文件中定义一个全局“reply_to”地址：
 
 ```php
 'reply_to' => [
@@ -384,9 +384,9 @@ In addition, you may define a global "reply_to" address within your `config/mail
 ```
 
 <a name="configuring-the-view"></a>
-### Configuring the View
+### 配置视图
 
-Within a mailable class's `content` method, you may define the `view`, or which template should be used when rendering the email's contents. Since each email typically uses a [Blade template](/docs/{{version}}/blade) to render its contents, you have the full power and convenience of the Blade templating engine when building your email's HTML:
+在 mailable 类的 `content` 方法中，您可以定义 `view`，即渲染电子邮件内容时应使用的模板。由于每封电子邮件通常使用 [Blade 模板](/docs/{{version}}/blade)来渲染其内容，因此在构建电子邮件的 HTML 时，您可以充分使用 Blade 模板引擎的强大功能和便利性：
 
 ```php
 /**
@@ -401,12 +401,12 @@ public function content(): Content
 ```
 
 > [!NOTE]
-> You may wish to create a `resources/views/mail` directory to house all of your email templates; however, you are free to place them wherever you wish within your `resources/views` directory.
+> 您可能希望创建一个 `resources/views/mail` 目录来存放所有电子邮件模板；不过，您可以在 `resources/views` 目录内任意放置它们。
 
 <a name="plain-text-emails"></a>
-#### Plain Text Emails
+#### 纯文本电子邮件
 
-If you would like to define a plain-text version of your email, you may specify the plain-text template when creating the message's `Content` definition. Like the `view` parameter, the `text` parameter should be a template name which will be used to render the contents of the email. You are free to define both an HTML and plain-text version of your message:
+如果您想定义电子邮件的纯文本版本，可以在创建消息的 `Content` 定义时指定纯文本模板。与 `view` 参数一样，`text` 参数应该是一个模板名称，用于渲染电子邮件的内容。您可以自由地为消息同时定义 HTML 版本和纯文本版本：
 
 ```php
 /**
@@ -421,7 +421,7 @@ public function content(): Content
 }
 ```
 
-For clarity, the `html` parameter may be used as an alias of the `view` parameter:
+为清晰起见，`html` 参数可以用作 `view` 参数的别名：
 
 ```php
 return new Content(
@@ -431,12 +431,12 @@ return new Content(
 ```
 
 <a name="view-data"></a>
-### View Data
+### 视图数据
 
 <a name="via-public-properties"></a>
-#### Via Public Properties
+#### 通过公共属性
 
-Typically, you will want to pass some data to your view that you can utilize when rendering the email's HTML. There are two ways you may make data available to your view. First, any public property defined on your mailable class will automatically be made available to the view. So, for example, you may pass data into your mailable class's constructor and set that data to public properties defined on the class:
+通常，您会希望向视图传递一些数据，以便在渲染电子邮件的 HTML 时使用。您可以通过两种方式使视图可以使用数据。首先，mailable 类上定义的任何公共属性都会自动提供给视图使用。因此，例如，您可以将数据传入 mailable 类的构造函数，并将该数据设置为类上定义的公共属性：
 
 ```php
 <?php
@@ -472,7 +472,7 @@ class OrderShipped extends Mailable
 }
 ```
 
-Once the data has been set to a public property, it will automatically be available in your view, so you may access it like you would access any other data in your Blade templates:
+一旦数据被设置为公共属性，它就会自动在您的视图中可用，因此您可以像访问 Blade 模板中的任何其他数据一样访问它：
 
 ```blade
 <div>
@@ -481,9 +481,9 @@ Once the data has been set to a public property, it will automatically be availa
 ```
 
 <a name="via-the-with-parameter"></a>
-#### Via the `with` Parameter:
+#### 通过 `with` 参数：
 
-If you would like to customize the format of your email's data before it is sent to the template, you may manually pass your data to the view via the `Content` definition's `with` parameter. Typically, you will still pass data via the mailable class's constructor; however, you should set this data to `protected` or `private` properties so the data is not automatically made available to the template:
+如果您想在电子邮件的数据发送到模板之前自定义其格式，可以通过 `Content` 定义的 `with` 参数手动将数据传递给视图。通常，您仍会通过 mailable 类的构造函数传递数据；不过，您应将这些数据设置为 `protected` 或 `private` 属性，以免数据自动提供给模板：
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class OrderShipped extends Mailable
 }
 ```
 
-Once the data has been passed via the `with` parameter, it will automatically be available in your view, so you may access it like you would access any other data in your Blade templates:
+一旦通过 `with` 参数传递了数据，它就会自动在您的视图中可用，因此您可以像访问 Blade 模板中的任何其他数据一样访问它：
 
 ```blade
 <div>
@@ -532,9 +532,9 @@ Once the data has been passed via the `with` parameter, it will automatically be
 ```
 
 <a name="attachments"></a>
-### Attachments
+### 附件
 
-To add attachments to an email, you will add attachments to the array returned by the message's `attachments` method. First, you may add an attachment by providing a file path to the `fromPath` method provided by the `Attachment` class:
+要为电子邮件添加附件，您需要将附件添加到消息的 `attachments` 方法返回的数组中。首先，您可以通过向 `Attachment` 类提供的 `fromPath` 方法提供文件路径来添加附件：
 
 ```php
 use Illuminate\Mail\Mailables\Attachment;
@@ -552,7 +552,7 @@ public function attachments(): array
 }
 ```
 
-When attaching files to a message, you may also specify the display name and / or MIME type for the attachment using the `as` and `withMime` methods:
+在将文件附加到消息时，您还可以使用 `as` 和 `withMime` 方法指定附件的显示名称和 / 或 MIME 类型：
 
 ```php
 /**
@@ -571,9 +571,9 @@ public function attachments(): array
 ```
 
 <a name="attaching-files-from-disk"></a>
-#### Attaching Files From Disk
+#### 从磁盘附加文件
 
-If you have stored a file on one of your [filesystem disks](/docs/{{version}}/filesystem), you may attach it to the email using the `fromStorage` attachment method:
+如果您已将文件存储在某个[文件系统磁盘](/docs/{{version}}/filesystem)上，可以使用 `fromStorage` 附件方法将其附加到电子邮件：
 
 ```php
 /**
@@ -589,7 +589,7 @@ public function attachments(): array
 }
 ```
 
-Of course, you may also specify the attachment's name and MIME type:
+当然，您也可以指定附件的名称和 MIME 类型：
 
 ```php
 /**
@@ -607,7 +607,7 @@ public function attachments(): array
 }
 ```
 
-The `fromStorageDisk` method may be used if you need to specify a storage disk other than your default disk:
+如果您需要指定默认磁盘之外的存储磁盘，可以使用 `fromStorageDisk` 方法：
 
 ```php
 /**
@@ -626,9 +626,9 @@ public function attachments(): array
 ```
 
 <a name="raw-data-attachments"></a>
-#### Raw Data Attachments
+#### 原始数据附件
 
-The `fromData` attachment method may be used to attach a raw string of bytes as an attachment. For example, you might use this method if you have generated a PDF in memory and want to attach it to the email without writing it to disk. The `fromData` method accepts a closure which resolves the raw data bytes as well as the name that the attachment should be assigned:
+`fromData` 附件方法可用于将原始字节字符串附加为附件。例如，如果您在内存中生成了 PDF，并希望在不将其写入磁盘的情况下将其附加到电子邮件，就可以使用此方法。`fromData` 方法接受一个闭包，该闭包用于解析原始数据字节以及应为附件分配的名称：
 
 ```php
 /**
@@ -646,9 +646,9 @@ public function attachments(): array
 ```
 
 <a name="inline-attachments"></a>
-### Inline Attachments
+### 内联附件
 
-Embedding inline images into your emails is typically cumbersome; however, Laravel provides a convenient way to attach images to your emails. To embed an inline image, use the `embed` method on the `$message` variable within your email template. Laravel automatically makes the `$message` variable available to all of your email templates, so you don't need to worry about passing it in manually:
+将内联图像嵌入电子邮件通常很繁琐；不过，Laravel 提供了一种将图像附加到电子邮件的便捷方式。要嵌入内联图像，请在电子邮件模板中的 `$message` 变量上使用 `embed` 方法。Laravel 会自动使 `$message` 变量可用于所有电子邮件模板，因此您无需担心手动传入它：
 
 ```blade
 <body>
@@ -659,12 +659,12 @@ Embedding inline images into your emails is typically cumbersome; however, Larav
 ```
 
 > [!WARNING]
-> The `$message` variable is not available in plain-text message templates since plain-text messages do not utilize inline attachments.
+> 纯文本消息模板中无法使用 `$message` 变量，因为纯文本消息不使用内联附件。
 
 <a name="embedding-raw-data-attachments"></a>
-#### Embedding Raw Data Attachments
+#### 嵌入原始数据附件
 
-If you already have a raw image data string you wish to embed into an email template, you may call the `embedData` method on the `$message` variable. When calling the `embedData` method, you will need to provide a filename that should be assigned to the embedded image:
+如果您已经有希望嵌入电子邮件模板的原始图像数据字符串，可以在 `$message` 变量上调用 `embedData` 方法。调用 `embedData` 方法时，您需要提供一个应分配给嵌入图像的文件名：
 
 ```blade
 <body>
@@ -675,11 +675,11 @@ If you already have a raw image data string you wish to embed into an email temp
 ```
 
 <a name="attachable-objects"></a>
-### Attachable Objects
+### 可附加对象
 
-While attaching files to messages via simple string paths is often sufficient, in many cases the attachable entities within your application are represented by classes. For example, if your application is attaching a photo to a message, your application may also have a `Photo` model that represents that photo. When that is the case, wouldn't it be convenient to simply pass the `Photo` model to the `attach` method? Attachable objects allow you to do just that.
+虽然通过简单的字符串路径将文件附加到消息通常已经足够，但在许多情况下，应用程序中的可附加实体由类表示。例如，如果您的应用程序正在将照片附加到消息，您的应用程序可能还有一个表示该照片的 `Photo` 模型。在这种情况下，直接将 `Photo` 模型传递给 `attach` 方法岂不是很方便？可附加对象正是让您能够这样做。
 
-To get started, implement the `Illuminate\Contracts\Mail\Attachable` interface on the object that will be attachable to messages. This interface dictates that your class defines a `toMailAttachment` method that returns an `Illuminate\Mail\Attachment` instance:
+要开始使用，请在将可附加到消息的对象上实现 `Illuminate\Contracts\Mail\Attachable` 接口。此接口要求您的类定义一个 `toMailAttachment` 方法，该方法返回一个 `Illuminate\Mail\Attachment` 实例：
 
 ```php
 <?php
@@ -702,7 +702,7 @@ class Photo extends Model implements Attachable
 }
 ```
 
-Once you have defined your attachable object, you may return an instance of that object from the `attachments` method when building an email message:
+定义好可附加对象后，在构建电子邮件消息时，您可以从 `attachments` 方法返回该对象的实例：
 
 ```php
 /**
@@ -716,7 +716,7 @@ public function attachments(): array
 }
 ```
 
-Of course, attachment data may be stored on a remote file storage service such as Amazon S3. So, Laravel also allows you to generate attachment instances from data that is stored on one of your application's [filesystem disks](/docs/{{version}}/filesystem):
+当然，附件数据可能存储在 Amazon S3 等远程文件存储服务上。因此，Laravel 还允许您从存储在应用程序某个[文件系统磁盘](/docs/{{version}}/filesystem)上的数据生成附件实例：
 
 ```php
 // Create an attachment from a file on your default disk...
@@ -726,13 +726,13 @@ return Attachment::fromStorage($this->path);
 return Attachment::fromStorageDisk('backblaze', $this->path);
 ```
 
-In addition, you may create attachment instances via data that you have in memory. To accomplish this, provide a closure to the `fromData` method. The closure should return the raw data that represents the attachment:
+此外，您还可以通过内存中的数据创建附件实例。为此，请向 `fromData` 方法提供一个闭包。该闭包应返回表示附件的原始数据：
 
 ```php
 return Attachment::fromData(fn () => $this->content, 'Photo Name');
 ```
 
-Laravel also provides additional methods that you may use to customize your attachments. For example, you may use the `as` and `withMime` methods to customize the file's name and MIME type:
+Laravel 还提供了其他方法，可用于自定义附件。例如，您可以使用 `as` 和 `withMime` 方法自定义文件的名称和 MIME 类型：
 
 ```php
 return Attachment::fromPath('/path/to/file')
@@ -741,11 +741,11 @@ return Attachment::fromPath('/path/to/file')
 ```
 
 <a name="headers"></a>
-### Headers
+### 标头
 
-Sometimes you may need to attach additional headers to the outgoing message. For instance, you may need to set a custom `Message-Id` or other arbitrary text headers.
+有时，您可能需要为发出的消息附加额外的标头。例如，您可能需要设置自定义的 `Message-Id` 或其他任意文本标头。
 
-To accomplish this, define a `headers` method on your mailable. The `headers` method should return an `Illuminate\Mail\Mailables\Headers` instance. This class accepts `messageId`, `references`, and `text` parameters. Of course, you may provide only the parameters you need for your particular message:
+为此，请在您的 mailable 上定义一个 `headers` 方法。`headers` 方法应返回一个 `Illuminate\Mail\Mailables\Headers` 实例。此类接受 `messageId`、`references` 和 `text` 参数。当然，您可以只提供特定消息所需的参数：
 
 ```php
 use Illuminate\Mail\Mailables\Headers;
@@ -766,9 +766,9 @@ public function headers(): Headers
 ```
 
 <a name="tags-and-metadata"></a>
-### Tags and Metadata
+### 标签与元数据
 
-Some third-party email providers such as Mailgun and Postmark support message "tags" and "metadata", which may be used to group and track emails sent by your application. You may add tags and metadata to an email message via your `Envelope` definition:
+某些第三方电子邮件提供商（例如 Mailgun 和 Postmark）支持消息“标签”和“元数据”，可用于对应用程序发送的电子邮件进行分组和跟踪。您可以通过 `Envelope` 定义向电子邮件消息添加标签和元数据：
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -790,14 +790,14 @@ public function envelope(): Envelope
 }
 ```
 
-If your application is using the Mailgun driver, you may consult Mailgun's documentation for more information on [tags](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags) and [metadata](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages). Likewise, the Postmark documentation may also be consulted for more information on their support for [tags](https://postmarkapp.com/blog/tags-support-for-smtp) and [metadata](https://postmarkapp.com/support/article/1125-custom-metadata-faq).
+如果您的应用程序使用 Mailgun 驱动，可以查阅 Mailgun 的文档，了解有关[标签](https://documentation.mailgun.com/docs/mailgun/user-manual/tracking-messages/#tags)和[元数据](https://documentation.mailgun.com/docs/mailgun/user-manual/sending-messages/#attaching-metadata-to-messages)的更多信息。同样，也可以查阅 Postmark 文档，了解有关其[标签](https://postmarkapp.com/blog/tags-support-for-smtp)和[元数据](https://postmarkapp.com/support/article/1125-custom-metadata-faq)支持的更多信息。
 
-If your application is using Amazon SES to send emails, you should use the `metadata` method to attach [SES "tags"](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html) to the message.
+如果您的应用程序使用 Amazon SES 发送电子邮件，则应使用 `metadata` 方法将 [SES “标签”](https://docs.aws.amazon.com/ses/latest/APIReference/API_MessageTag.html)附加到消息。
 
 <a name="customizing-the-symfony-message"></a>
-### Customizing the Symfony Message
+### 自定义 Symfony 消息
 
-Laravel's mail capabilities are powered by Symfony Mailer. Laravel allows you to register custom callbacks that will be invoked with the Symfony Message instance before sending the message. This gives you an opportunity to deeply customize the message before it is sent. To accomplish this, define a `using` parameter on your `Envelope` definition:
+Laravel 的邮件功能由 Symfony Mailer 提供支持。Laravel 允许您注册自定义回调，这些回调会在发送消息之前使用 Symfony Message 实例调用。这使您有机会在发送消息之前对其进行深度自定义。为此，请在您的 `Envelope` 定义上定义一个 `using` 参数：
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -820,20 +820,20 @@ public function envelope(): Envelope
 ```
 
 <a name="markdown-mailables"></a>
-## Markdown Mailables
+## Markdown mailable
 
-Markdown mailable messages allow you to take advantage of the pre-built templates and components of [mail notifications](/docs/{{version}}/notifications#mail-notifications) in your mailables. Since the messages are written in Markdown, Laravel is able to render beautiful, responsive HTML templates for the messages while also automatically generating a plain-text counterpart.
+Markdown mailable 消息允许您在 mailable 中利用[邮件通知](/docs/{{version}}/notifications#mail-notifications)的预构建模板和组件。由于这些消息使用 Markdown 编写，Laravel 能够为消息渲染美观、响应式的 HTML 模板，同时还会自动生成纯文本版本。
 
 <a name="generating-markdown-mailables"></a>
-### Generating Markdown Mailables
+### 生成 Markdown mailable
 
-To generate a mailable with a corresponding Markdown template, you may use the `--markdown` option of the `make:mail` Artisan command:
+要生成带有相应 Markdown 模板的 mailable，您可以使用 `make:mail` Artisan 命令的 `--markdown` 选项：
 
 ```shell
 php artisan make:mail OrderShipped --markdown=mail.orders.shipped
 ```
 
-Then, when configuring the mailable `Content` definition within its `content` method, use the `markdown` parameter instead of the `view` parameter:
+然后，在其 `content` 方法中配置 mailable 的 `Content` 定义时，使用 `markdown` 参数而不是 `view` 参数：
 
 ```php
 use Illuminate\Mail\Mailables\Content;
@@ -853,9 +853,9 @@ public function content(): Content
 ```
 
 <a name="writing-markdown-messages"></a>
-### Writing Markdown Messages
+### 编写 Markdown 消息
 
-Markdown mailables use a combination of Blade components and Markdown syntax which allow you to easily construct mail messages while leveraging Laravel's pre-built email UI components:
+Markdown mailable 结合使用 Blade 组件和 Markdown 语法，使您能够轻松构建邮件消息，同时利用 Laravel 预构建的电子邮件 UI 组件：
 
 ```blade
 <x-mail::message>
@@ -873,15 +873,15 @@ Thanks,<br>
 ```
 
 > [!NOTE]
-> Do not use excess indentation when writing Markdown emails. Per Markdown standards, Markdown parsers will render indented content as code blocks.
+> 编写 Markdown 电子邮件时，不要使用过多的缩进。根据 Markdown 标准，Markdown 解析器会将缩进的内容渲染为代码块。
 
 > [!WARNING]
-> Blade's `{{ }}` echo statements escape HTML but not Markdown, so Markdown syntax within user-supplied data, such as links and images, will be rendered in the email. To escape link and image syntax, invoke `Illuminate\Mail\Markdown::withSecuredEncoding()` in the `boot` method of your `AppServiceProvider`.
+> Blade 的 `{{ }}` 回显语句会转义 HTML，但不会转义 Markdown，因此用户提供的数据中的 Markdown 语法（例如链接和图像）将在电子邮件中渲染。要转义链接和图像语法，请在 `AppServiceProvider` 的 `boot` 方法中调用 `Illuminate\Mail\Markdown::withSecuredEncoding()`。
 
 <a name="button-component"></a>
-#### Button Component
+#### 按钮组件
 
-The button component renders a centered button link. The component accepts two arguments, a `url` and an optional `color`. Supported colors are `primary`, `success`, and `error`. You may add as many button components to a message as you wish:
+按钮组件渲染一个居中的按钮链接。该组件接受两个参数：`url` 和一个可选的 `color`。支持的颜色为 `primary`、`success` 和 `error`。您可以根据需要向消息中添加任意数量的按钮组件：
 
 ```blade
 <x-mail::button :url="$url" color="success">
@@ -890,9 +890,9 @@ View Order
 ```
 
 <a name="panel-component"></a>
-#### Panel Component
+#### 面板组件
 
-The panel component renders the given block of text in a panel that has a slightly different background color than the rest of the message. This allows you to draw attention to a given block of text:
+面板组件会在面板中渲染给定的文本块，该面板的背景颜色与消息的其余部分略有不同。这使您可以将注意力吸引到给定的文本块上：
 
 ```blade
 <x-mail::panel>
@@ -901,9 +901,9 @@ This is the panel content.
 ```
 
 <a name="table-component"></a>
-#### Table Component
+#### 表格组件
 
-The table component allows you to transform a Markdown table into an HTML table. The component accepts the Markdown table as its content. Table column alignment is supported using the default Markdown table alignment syntax:
+表格组件允许您将 Markdown 表格转换为 HTML 表格。该组件接受 Markdown 表格作为其内容。支持使用默认的 Markdown 表格对齐语法设置表格列的对齐方式：
 
 ```blade
 <x-mail::table>
@@ -915,29 +915,29 @@ The table component allows you to transform a Markdown table into an HTML table.
 ```
 
 <a name="customizing-the-components"></a>
-### Customizing the Components
+### 自定义组件
 
-You may export all of the Markdown mail components to your own application for customization. To export the components, use the `vendor:publish` Artisan command to publish the `laravel-mail` asset tag:
+您可以将所有 Markdown 邮件组件导出到您自己的应用程序中以便自定义。要导出这些组件，请使用 `vendor:publish` Artisan 命令发布 `laravel-mail` 资源标签：
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-This command will publish the Markdown mail components to the `resources/views/vendor/mail` directory. The `mail` directory will contain an `html` and a `text` directory, each containing their respective representations of every available component. You are free to customize these components however you like.
+该命令会将 Markdown 邮件组件发布到 `resources/views/vendor/mail` 目录。`mail` 目录将包含一个 `html` 目录和一个 `text` 目录，每个目录中都包含所有可用组件各自的表示形式。您可以随意以任何方式自定义这些组件。
 
 <a name="customizing-the-css"></a>
-#### Customizing the CSS
+#### 自定义 CSS
 
-After exporting the components, the `resources/views/vendor/mail/html/themes` directory will contain a `default.css` file. You may customize the CSS in this file and your styles will automatically be converted to inline CSS styles within the HTML representations of your Markdown mail messages.
+导出组件后，`resources/views/vendor/mail/html/themes` 目录将包含一个 `default.css` 文件。您可以自定义此文件中的 CSS，您的样式将自动转换为 Markdown 邮件消息的 HTML 表示形式中的内联 CSS 样式。
 
-If you would like to build an entirely new theme for Laravel's Markdown components, you may place a CSS file within the `html/themes` directory. After naming and saving your CSS file, update the `theme` option of your application's `config/mail.php` configuration file to match the name of your new theme.
+如果您想为 Laravel 的 Markdown 组件构建一个全新的主题，可以将一个 CSS 文件放在 `html/themes` 目录中。命名并保存您的 CSS 文件后，更新应用程序的 `config/mail.php` 配置文件中的 `theme` 选项，使其与您的新主题名称匹配。
 
-To customize the theme for an individual mailable, you may set the `$theme` property of the mailable class to the name of the theme that should be used when sending that mailable.
+要为单个 mailable 自定义主题，您可以将 mailable 类的 `$theme` 属性设置为发送该 mailable 时应使用的主题名称。
 
 <a name="sending-mail"></a>
-## Sending Mail
+## 发送邮件
 
-To send a message, use the `to` method on the `Mail` [facade](/docs/{{version}}/facades). The `to` method accepts an email address, a user instance, or a collection of users. If you pass an object or collection of objects, the mailer will automatically use their `email` and `name` properties when determining the email's recipients, so make sure these attributes are available on your objects. Once you have specified your recipients, you may pass an instance of your mailable class to the `send` method:
+要发送消息，请使用 `Mail` [门面](/docs/{{version}}/facades)上的 `to` 方法。`to` 方法接受电子邮件地址、用户实例或用户集合。如果您传递的是对象或对象集合，邮件发送器将自动使用它们的 `email` 和 `name` 属性来确定电子邮件的收件人，因此请确保这些属性在您的对象上可用。指定收件人后，您可以将 mailable 类的实例传递给 `send` 方法：
 
 ```php
 <?php
@@ -968,7 +968,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-You are not limited to just specifying the "to" recipients when sending a message. You are free to set "to", "cc", and "bcc" recipients by chaining their respective methods together:
+发送消息时，您不仅限于指定“to”收件人。您可以通过链式调用相应的方法，自由设置“to”、“cc”和“bcc”收件人：
 
 ```php
 Mail::to($request->user())
@@ -978,9 +978,9 @@ Mail::to($request->user())
 ```
 
 <a name="looping-over-recipients"></a>
-#### Looping Over Recipients
+#### 遍历收件人
 
-Occasionally, you may need to send a mailable to a list of recipients by iterating over an array of recipients / email addresses. However, since the `to` method appends email addresses to the mailable's list of recipients, each iteration through the loop will send another email to every previous recipient. Therefore, you should always re-create the mailable instance for each recipient:
+有时，您可能需要通过遍历收件人 / 电子邮件地址数组来向收件人列表发送 mailable。但是，由于 `to` 方法会将电子邮件地址追加到 mailable 的收件人列表中，因此每次循环迭代都会再向所有先前的收件人发送一封电子邮件。因此，您应始终为每个收件人重新创建 mailable 实例：
 
 ```php
 foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
@@ -989,9 +989,9 @@ foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
 ```
 
 <a name="sending-mail-via-a-specific-mailer"></a>
-#### Sending Mail via a Specific Mailer
+#### 通过特定的邮件发送器发送邮件
 
-By default, Laravel will send email using the mailer configured as the `default` mailer in your application's `mail` configuration file. However, you may use the `mailer` method to send a message using a specific mailer configuration:
+默认情况下，Laravel 将使用应用程序的 `mail` 配置文件中配置为 `default` 邮件发送器的邮件发送器发送电子邮件。不过，您可以使用 `mailer` 方法使用特定的邮件发送器配置发送消息：
 
 ```php
 Mail::mailer('postmark')
@@ -1000,12 +1000,12 @@ Mail::mailer('postmark')
 ```
 
 <a name="queueing-mail"></a>
-### Queueing Mail
+### 将邮件加入队列
 
 <a name="queueing-a-mail-message"></a>
-#### Queueing a Mail Message
+#### 将邮件消息加入队列
 
-Since sending email messages can negatively impact the response time of your application, many developers choose to queue email messages for background sending. Laravel makes this easy using its built-in [unified queue API](/docs/{{version}}/queues). To queue a mail message, use the `queue` method on the `Mail` facade after specifying the message's recipients:
+由于发送电子邮件消息可能会对应用程序的响应时间产生负面影响，许多开发者选择将电子邮件消息加入队列以便在后台发送。Laravel 通过其内置的[统一队列 API](/docs/{{version}}/queues)使这一切变得简单。要将邮件消息加入队列，请在指定消息的收件人后，使用 `Mail` 门面上的 `queue` 方法：
 
 ```php
 Mail::to($request->user())
@@ -1014,12 +1014,12 @@ Mail::to($request->user())
     ->queue(new OrderShipped($order));
 ```
 
-This method will automatically take care of pushing a job onto the queue so the message is sent in the background. You will need to [configure your queues](/docs/{{version}}/queues) before using this feature.
+该方法会自动负责将任务推入队列，以便消息在后台发送。在使用此功能之前，您需要[配置队列](/docs/{{version}}/queues)。
 
 <a name="delayed-message-queueing"></a>
-#### Delayed Message Queueing
+#### 延迟将消息加入队列
 
-If you wish to delay the delivery of a queued email message, you may use the `later` method. As its first argument, the `later` method accepts a `DateTime` instance indicating when the message should be sent:
+如果您希望延迟投递已加入队列的电子邮件消息，可以使用 `later` 方法。作为其第一个参数，`later` 方法接受一个 `DateTime` 实例，指示应发送该消息的时间：
 
 ```php
 Mail::to($request->user())
@@ -1029,12 +1029,12 @@ Mail::to($request->user())
 ```
 
 > [!WARNING]
-> The Amazon SQS queue service has a maximum delay time of 15 minutes.
+> Amazon SQS 队列服务的最大延迟时间为 15 分钟。
 
 <a name="pushing-to-specific-queues"></a>
-#### Pushing to Specific Queues
+#### 推送到特定队列
 
-Since all mailable classes generated using the `make:mail` command make use of the `Illuminate\Bus\Queueable` trait, you may call the `onQueue` and `onConnection` methods on any mailable class instance, allowing you to specify the connection and queue name for the message:
+由于使用 `make:mail` 命令生成的所有 mailable 类都使用了 `Illuminate\Bus\Queueable` trait，您可以在任何 mailable 类实例上调用 `onQueue` 和 `onConnection` 方法，从而为消息指定连接和队列名称：
 
 ```php
 $message = (new OrderShipped($order))
@@ -1047,7 +1047,7 @@ Mail::to($request->user())
     ->queue($message);
 ```
 
-Alternatively, you may specify the connection and queue using the `Connection` and `Queue` attributes on the mailable class:
+或者，您可以使用 mailable 类上的 `Connection` 和 `Queue` 属性来指定连接和队列：
 
 ```php
 use Illuminate\Queue\Attributes\Connection;
@@ -1062,9 +1062,9 @@ class OrderShipped extends Mailable
 ```
 
 <a name="queueing-by-default"></a>
-#### Queueing by Default
+#### 默认加入队列
 
-If you have mailable classes that you want to always be queued, you may implement the `ShouldQueue` contract on the class. Now, even if you call the `send` method when mailing, the mailable will still be queued since it implements the contract:
+如果您有希望始终加入队列的 mailable 类，可以在该类上实现 `ShouldQueue` 契约。现在，即使在发送邮件时调用 `send` 方法，由于该类实现了契约，mailable 仍会被加入队列：
 
 ```php
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -1076,11 +1076,11 @@ class OrderShipped extends Mailable implements ShouldQueue
 ```
 
 <a name="queued-mailables-and-database-transactions"></a>
-#### Queued Mailables and Database Transactions
+#### 已加入队列的 mailable 与数据库事务
 
-When queued mailables are dispatched within database transactions, they may be processed by the queue before the database transaction has committed. When this happens, any updates you have made to models or database records during the database transaction may not yet be reflected in the database. In addition, any models or database records created within the transaction may not exist in the database. If your mailable depends on these models, unexpected errors can occur when the job that sends the queued mailable is processed.
+当已加入队列的 mailable 在数据库事务内分发时，它们可能会在数据库事务提交之前被队列处理。发生这种情况时，您在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映在数据库中。此外，在事务内创建的任何模型或数据库记录可能在数据库中尚不存在。如果您的 mailable 依赖于这些模型，则在处理发送已加入队列的 mailable 的任务时可能会发生意外错误。
 
-If your queue connection's `after_commit` configuration option is set to `false`, you may still indicate that a particular queued mailable should be dispatched after all open database transactions have been committed by calling the `afterCommit` method when sending the mail message:
+如果您的队列连接的 `after_commit` 配置选项设置为 `false`，您仍然可以在发送邮件消息时调用 `afterCommit` 方法，以指示某个已加入队列的 mailable 应在所有打开的数据库事务提交后再分发：
 
 ```php
 Mail::to($request->user())->send(
@@ -1088,7 +1088,7 @@ Mail::to($request->user())->send(
 );
 ```
 
-Alternatively, you may call the `afterCommit` method from your mailable's constructor:
+或者，您可以在 mailable 的构造函数中调用 `afterCommit` 方法：
 
 ```php
 <?php
@@ -1115,12 +1115,12 @@ class OrderShipped extends Mailable implements ShouldQueue
 ```
 
 > [!NOTE]
-> To learn more about working around these issues, please review the documentation regarding [queued jobs and database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
+> 要了解有关解决这些问题的更多信息，请查阅关于[队列任务与数据库事务](/docs/{{version}}/queues#jobs-and-database-transactions)的文档。
 
 <a name="queued-email-failures"></a>
-#### Queued Email Failures
+#### 已加入队列的电子邮件失败
 
-When a queued email fails, the `failed` method on the queued mailable class will be invoked if it has been defined. The `Throwable` instance that caused the queued email to fail will be passed to the `failed` method:
+当已加入队列的电子邮件失败时，如果已加入队列的 mailable 类上定义了 `failed` 方法，则会调用该方法。导致已加入队列的电子邮件失败的 `Throwable` 实例将传递给 `failed` 方法：
 
 ```php
 <?php
@@ -1147,9 +1147,9 @@ class OrderDelayed extends Mailable implements ShouldQueue
 ```
 
 <a name="rendering-mailables"></a>
-## Rendering Mailables
+## 渲染 mailable
 
-Sometimes you may wish to capture the HTML content of a mailable without sending it. To accomplish this, you may call the `render` method of the mailable. This method will return the evaluated HTML content of the mailable as a string:
+有时，您可能希望捕获 mailable 的 HTML 内容而不发送它。为此，您可以调用 mailable 的 `render` 方法。该方法将返回 mailable 求值后的 HTML 内容字符串：
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1161,9 +1161,9 @@ return (new InvoicePaid($invoice))->render();
 ```
 
 <a name="previewing-mailables-in-the-browser"></a>
-### Previewing Mailables in the Browser
+### 在浏览器中预览 mailable
 
-When designing a mailable's template, it is convenient to quickly preview the rendered mailable in your browser like a typical Blade template. For this reason, Laravel allows you to return any mailable directly from a route closure or controller. When a mailable is returned, it will be rendered and displayed in the browser, allowing you to quickly preview its design without needing to send it to an actual email address:
+在设计 mailable 的模板时，像预览普通 Blade 模板一样在浏览器中快速预览渲染后的 mailable 会很方便。因此，Laravel 允许您直接从路由闭包或控制器返回任何 mailable。当返回 mailable 时，它将被渲染并显示在浏览器中，使您无需将其发送到实际的电子邮件地址即可快速预览其设计：
 
 ```php
 Route::get('/mailable', function () {
@@ -1174,11 +1174,11 @@ Route::get('/mailable', function () {
 ```
 
 <a name="localizing-mailables"></a>
-## Localizing Mailables
+## 本地化 mailable
 
-Laravel allows you to send mailables in a locale other than the request's current locale, and will even remember this locale if the mail is queued.
+Laravel 允许您使用请求当前区域设置之外的其他区域设置发送 mailable，并且即使邮件被加入队列，也会记住该区域设置。
 
-To accomplish this, the `Mail` facade offers a `locale` method to set the desired language. The application will change into this locale when the mailable's template is being evaluated and then revert back to the previous locale when evaluation is complete:
+为此，`Mail` 门面提供了 `locale` 方法用于设置所需的语言。当评估 mailable 的模板时，应用程序将切换到该区域设置，并在评估完成后恢复到之前的区域设置：
 
 ```php
 Mail::to($request->user())->locale('es')->send(
@@ -1187,9 +1187,9 @@ Mail::to($request->user())->locale('es')->send(
 ```
 
 <a name="user-preferred-locales"></a>
-#### User Preferred Locales
+#### 用户首选区域设置
 
-Sometimes, applications store each user's preferred locale. By implementing the `HasLocalePreference` contract on one or more of your models, you may instruct Laravel to use this stored locale when sending mail:
+有时，应用程序会存储每个用户的首选区域设置。通过在一个或多个模型上实现 `HasLocalePreference` 契约，您可以指示 Laravel 在发送邮件时使用此存储的区域设置：
 
 ```php
 use Illuminate\Contracts\Translation\HasLocalePreference;
@@ -1206,19 +1206,19 @@ class User extends Model implements HasLocalePreference
 }
 ```
 
-Once you have implemented the interface, Laravel will automatically use the preferred locale when sending mailables and notifications to the model. Therefore, there is no need to call the `locale` method when using this interface:
+实现该接口后，Laravel 在向模型发送 mailable 和通知时将自动使用首选区域设置。因此，使用此接口时无需调用 `locale` 方法：
 
 ```php
 Mail::to($request->user())->send(new OrderShipped($order));
 ```
 
 <a name="testing-mailables"></a>
-## Testing
+## 测试
 
 <a name="testing-mailable-content"></a>
-### Testing Mailable Content
+### 测试 mailable 内容
 
-Laravel provides a variety of methods for inspecting your mailable's structure. In addition, Laravel provides several convenient methods for testing that your mailable contains the content that you expect:
+Laravel 提供了多种用于检查 mailable 结构的方法。此外，Laravel 还提供了多个便捷的方法，用于测试 mailable 是否包含您期望的内容：
 
 ```php tab=Pest
 use App\Mail\InvoicePaid;
@@ -1289,14 +1289,14 @@ public function test_mailable_content(): void
 }
 ```
 
-As you might expect, the "HTML" assertions assert that the HTML version of your mailable contains a given string, while the "text" assertions assert that the plain-text version of your mailable contains a given string.
+正如您所料，“HTML”断言断言 mailable 的 HTML 版本包含给定的字符串，而“text”断言断言 mailable 的纯文本版本包含给定的字符串。
 
 <a name="testing-mailable-sending"></a>
-### Testing Mailable Sending
+### 测试 mailable 发送
 
-We suggest testing the content of your mailables separately from your tests that assert that a given mailable was "sent" to a specific user. Typically, the content of mailables is not relevant to the code you are testing, and it is sufficient to simply assert that Laravel was instructed to send a given mailable.
+我们建议将 mailable 内容的测试与断言某个 mailable 已“发送”给特定用户的测试分开进行。通常，mailable 的内容与您正在测试的代码无关，只需断言 Laravel 已被指示发送某个 mailable 就足够了。
 
-You may use the `Mail` facade's `fake` method to prevent mail from being sent. After calling the `Mail` facade's `fake` method, you may then assert that mailables were instructed to be sent to users and even inspect the data the mailables received:
+您可以使用 `Mail` 门面的 `fake` 方法阻止邮件被实际发送。调用 `Mail` 门面的 `fake` 方法后，您可以断言已指示将 mailable 发送给用户，甚至可以检查这些 mailable 接收到的数据：
 
 ```php tab=Pest
 <?php
@@ -1385,7 +1385,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you are queueing mailables for delivery in the background, you should use the `assertQueued` method instead of `assertSent`:
+如果您正在将 mailable 加入队列以便在后台投递，则应使用 `assertQueued` 方法而不是 `assertSent`：
 
 ```php
 Mail::assertQueued(OrderShipped::class);
@@ -1395,13 +1395,13 @@ Mail::assertNothingQueued();
 Mail::assertQueuedCount(3);
 ```
 
-You can also assert the total number of mailables that have been sent or queued using the `assertOutgoingCount` method:
+您还可以使用 `assertOutgoingCount` 方法断言已发送或已加入队列的 mailable 总数：
 
 ```php
 Mail::assertOutgoingCount(3);
 ```
 
-You may pass a closure to the `assertSent`, `assertNotSent`, `assertQueued`, or `assertNotQueued` methods in order to assert that a mailable was sent that passes a given "truth test". If at least one mailable was sent that passes the given truth test then the assertion will be successful:
+您可以向 `assertSent`、`assertNotSent`、`assertQueued` 或 `assertNotQueued` 方法传递一个闭包，以断言发送了通过给定“真值测试”的 mailable。如果至少发送了一个通过给定真值测试的 mailable，则该断言成功：
 
 ```php
 Mail::assertSent(function (OrderShipped $mail) use ($order) {
@@ -1409,7 +1409,7 @@ Mail::assertSent(function (OrderShipped $mail) use ($order) {
 });
 ```
 
-When calling the `Mail` facade's assertion methods, the mailable instance accepted by the provided closure exposes helpful methods for examining the mailable:
+调用 `Mail` 门面的断言方法时，提供的闭包所接受的 mailable 实例公开了若干用于检查该 mailable 的有用方法：
 
 ```php
 Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) {
@@ -1424,7 +1424,7 @@ Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) 
 });
 ```
 
-The mailable instance also includes several helpful methods for examining the attachments on a mailable:
+mailable 实例还包含若干用于检查 mailable 上附件的有用方法：
 
 ```php
 use Illuminate\Mail\Mailables\Attachment;
@@ -1450,7 +1450,7 @@ Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($pdfDat
 });
 ```
 
-You may have noticed that there are two methods for asserting that mail was not sent: `assertNotSent` and `assertNotQueued`. Sometimes you may wish to assert that no mail was sent **or** queued. To accomplish this, you may use the `assertNothingOutgoing` and `assertNotOutgoing` methods:
+您可能已经注意到，有两个方法用于断言邮件未发送：`assertNotSent` 和 `assertNotQueued`。有时您可能希望断言没有邮件被发送**或**加入队列。为此，您可以使用 `assertNothingOutgoing` 和 `assertNotOutgoing` 方法：
 
 ```php
 Mail::assertNothingOutgoing();
@@ -1461,26 +1461,26 @@ Mail::assertNotOutgoing(function (OrderShipped $mail) use ($order) {
 ```
 
 <a name="mail-and-local-development"></a>
-## Mail and Local Development
+## 邮件与本地开发
 
-When developing an application that sends email, you probably don't want to actually send emails to live email addresses. Laravel provides several ways to "disable" the actual sending of emails during local development.
+开发发送电子邮件的应用程序时，您可能不希望实际向真实的电子邮件地址发送邮件。Laravel 提供了多种在本地开发期间“禁用”实际发送电子邮件的方法。
 
 <a name="log-driver"></a>
-#### Log Driver
+#### 日志驱动
 
-Instead of sending your emails, the `log` mail driver will write all email messages to your log files for inspection. Typically, this driver would only be used during local development. For more information on configuring your application per environment, check out the [configuration documentation](/docs/{{version}}/configuration#environment-configuration).
+`log` 邮件驱动不会发送您的电子邮件，而是将所有电子邮件消息写入日志文件以供检查。通常，此驱动仅在本地开发期间使用。要了解有关按环境配置应用程序的更多信息，请查阅[配置文档](/docs/{{version}}/configuration#environment-configuration)。
 
 <a name="mailtrap"></a>
-#### HELO / Mailtrap Email Sandbox / Mailpit
+#### HELO / Mailtrap 邮件沙箱 / Mailpit
 
-Alternatively, you may use a service like [HELO](https://usehelo.com) or [Mailtrap Email Sandbox](https://mailtrap.io/email-sandbox/) and the `smtp` driver to send your email messages to a "dummy" mailbox where you may view them in a true email client. This approach has the benefit of allowing you to actually inspect the final emails in Mailtrap Email Sandbox's message viewer.
+或者，您可以使用 [HELO](https://usehelo.com) 或 [Mailtrap 邮件沙箱](https://mailtrap.io/email-sandbox/)这样的服务，并使用 `smtp` 驱动将电子邮件消息发送到“虚拟”邮箱，您可以在真实的电子邮件客户端中查看这些消息。这种方法的优点是允许您在 Mailtrap 邮件沙箱的消息查看器中实际检查最终的电子邮件。
 
-If you are using [Laravel Sail](/docs/{{version}}/sail), you may preview your messages using [Mailpit](https://github.com/axllent/mailpit). When Sail is running, you may access the Mailpit interface at: `http://localhost:8025`.
+如果您使用 [Laravel Sail](/docs/{{version}}/sail)，可以使用 [Mailpit](https://github.com/axllent/mailpit) 预览消息。当 Sail 运行时，您可以通过 `http://localhost:8025` 访问 Mailpit 界面。
 
 <a name="using-a-global-to-address"></a>
-#### Using a Global `to` Address
+#### 使用全局 `to` 地址
 
-Finally, you may specify a global "to" address by invoking the `alwaysTo` method offered by the `Mail` facade. Typically, this method should be called from the `boot` method of one of your application's service providers:
+最后，您可以通过调用 `Mail` 门面提供的 `alwaysTo` 方法指定一个全局“to”地址。通常，该方法应从应用程序的某个服务提供者的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Support\Facades\Mail;
@@ -1496,12 +1496,12 @@ public function boot(): void
 }
 ```
 
-When using the `alwaysTo` method, any additional "cc" or "bcc" addresses on mail messages will be removed.
+使用 `alwaysTo` 方法时，邮件消息上的任何额外“cc”或“bcc”地址都将被移除。
 
 <a name="events"></a>
-## Events
+## 事件
 
-Laravel dispatches two events while sending mail messages. The `MessageSending` event is dispatched prior to a message being sent, while the `MessageSent` event is dispatched after a message has been sent. Remember, these events are dispatched when the mail is being *sent*, not when it is queued. You may create [event listeners](/docs/{{version}}/events) for these events within your application:
+Laravel 在发送邮件消息时分发两个事件。`MessageSending` 事件在消息发送之前分发，`MessageSent` 事件在消息发送之后分发。请记住，这些事件是在邮件*发送*时分发，而不是在邮件加入队列时分发。您可以在应用程序中为这些事件创建[事件监听器](/docs/{{version}}/events)：
 
 ```php
 use Illuminate\Mail\Events\MessageSending;
@@ -1520,9 +1520,9 @@ class LogMessage
 ```
 
 <a name="custom-transports"></a>
-## Custom Transports
+## 自定义传输
 
-Laravel includes a variety of mail transports; however, you may wish to write your own transports to deliver email via other services that Laravel does not support out of the box. To get started, define a class that extends the `Symfony\Component\Mailer\Transport\AbstractTransport` class. Then, implement the `doSend` and `__toString` methods on your transport:
+Laravel 包含了多种邮件传输；不过，您可能希望编写自己的传输，以便通过 Laravel 开箱即不支持的其他服务投递电子邮件。要开始使用，请定义一个扩展 `Symfony\Component\Mailer\Transport\AbstractTransport` 类的类。然后，在您的传输上实现 `doSend` 和 `__toString` 方法：
 
 ```php
 <?php
@@ -1573,7 +1573,7 @@ class MailchimpTransport extends AbstractTransport
 }
 ```
 
-Once you've defined your custom transport, you may register it via the `extend` method provided by the `Mail` facade. Typically, this should be done within the `boot` method of your application's `AppServiceProvider`. A `$config` argument will be passed to the closure provided to the `extend` method. This argument will contain the configuration array defined for the mailer in the application's `config/mail.php` configuration file:
+定义好自定义传输后，您可以通过 `Mail` 门面提供的 `extend` 方法将其注册。通常，这应在应用程序的 `AppServiceProvider` 的 `boot` 方法中完成。`$config` 参数将传递给提供给 `extend` 方法的闭包。此参数将包含应用程序的 `config/mail.php` 配置文件中为该邮件发送器定义的配置数组：
 
 ```php
 use App\Mail\MailchimpTransport;
@@ -1595,7 +1595,7 @@ public function boot(): void
 }
 ```
 
-Once your custom transport has been defined and registered, you may create a mailer definition within your application's `config/mail.php` configuration file that utilizes the new transport:
+定义并注册好自定义传输后，您可以在应用程序的 `config/mail.php` 配置文件中创建一个使用新传输的邮件发送器定义：
 
 ```php
 'mailchimp' => [
@@ -1606,15 +1606,15 @@ Once your custom transport has been defined and registered, you may create a mai
 ```
 
 <a name="additional-symfony-transports"></a>
-### Additional Symfony Transports
+### 额外的 Symfony 传输
 
-Laravel includes support for some existing Symfony maintained mail transports like Mailgun and Postmark. However, you may wish to extend Laravel with support for additional Symfony maintained transports. You can do so by requiring the necessary Symfony mailer via Composer and registering the transport with Laravel. For example, you may install and register the "Brevo" (formerly "Sendinblue") Symfony mailer:
+Laravel 包含对某些现有的由 Symfony 维护的邮件传输（例如 Mailgun 和 Postmark）的支持。不过，您可能希望扩展 Laravel，使其支持其他由 Symfony 维护的传输。为此，您可以通过 Composer 引入必要的 Symfony 邮件发送器，并将该传输注册到 Laravel。例如，您可以安装并注册“Brevo”（原“Sendinblue”）Symfony 邮件发送器：
 
 ```shell
 composer require symfony/brevo-mailer symfony/http-client
 ```
 
-Once the Brevo mailer package has been installed, you may add an entry for your Brevo API credentials to your application's `services` configuration file:
+安装 Brevo 邮件发送器包后，您可以将 Brevo API 凭证的条目添加到应用程序的 `services` 配置文件中：
 
 ```php
 'brevo' => [
@@ -1622,7 +1622,7 @@ Once the Brevo mailer package has been installed, you may add an entry for your 
 ],
 ```
 
-Next, you may use the `Mail` facade's `extend` method to register the transport with Laravel. Typically, this should be done within the `boot` method of a service provider:
+接下来，您可以使用 `Mail` 门面的 `extend` 方法将该传输注册到 Laravel。通常，这应在服务提供者的 `boot` 方法中完成：
 
 ```php
 use Illuminate\Support\Facades\Mail;
@@ -1646,7 +1646,7 @@ public function boot(): void
 }
 ```
 
-Once your transport has been registered, you may create a mailer definition within your application's `config/mail.php` configuration file that utilizes the new transport:
+注册好传输后，您可以在应用程序的 `config/mail.php` 配置文件中创建一个使用新传输的邮件发送器定义：
 
 ```php
 'brevo' => [

@@ -1,56 +1,56 @@
-# Database: Migrations
+# 数据库：迁移
 
-- [Introduction](#introduction)
-- [Generating Migrations](#generating-migrations)
-    - [Squashing Migrations](#squashing-migrations)
-- [Migration Structure](#migration-structure)
-- [Running Migrations](#running-migrations)
-    - [Rolling Back Migrations](#rolling-back-migrations)
-- [Tables](#tables)
-    - [Creating Tables](#creating-tables)
-    - [Updating Tables](#updating-tables)
-    - [Renaming / Dropping Tables](#renaming-and-dropping-tables)
-- [Columns](#columns)
-    - [Creating Columns](#creating-columns)
-    - [Available Column Types](#available-column-types)
-    - [Column Modifiers](#column-modifiers)
-    - [Modifying Columns](#modifying-columns)
-    - [Renaming Columns](#renaming-columns)
-    - [Dropping Columns](#dropping-columns)
-- [Indexes](#indexes)
-    - [Creating Indexes](#creating-indexes)
-    - [Renaming Indexes](#renaming-indexes)
-    - [Dropping Indexes](#dropping-indexes)
-    - [Foreign Key Constraints](#foreign-key-constraints)
-- [Events](#events)
+- [简介](#introduction)
+- [生成迁移](#generating-migrations)
+    - [压缩迁移](#squashing-migrations)
+- [迁移结构](#migration-structure)
+- [运行迁移](#running-migrations)
+    - [回滚迁移](#rolling-back-migrations)
+- [表](#tables)
+    - [创建表](#creating-tables)
+    - [更新表](#updating-tables)
+    - [重命名 / 删除表](#renaming-and-dropping-tables)
+- [列](#columns)
+    - [创建列](#creating-columns)
+    - [可用的列类型](#available-column-types)
+    - [列修饰符](#column-modifiers)
+    - [修改列](#modifying-columns)
+    - [重命名列](#renaming-columns)
+    - [删除列](#dropping-columns)
+- [索引](#indexes)
+    - [创建索引](#creating-indexes)
+    - [重命名索引](#renaming-indexes)
+    - [删除索引](#dropping-indexes)
+    - [外键约束](#foreign-key-constraints)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Migrations are like version control for your database, allowing your team to define and share the application's database schema definition. If you have ever had to tell a teammate to manually add a column to their local database schema after pulling in your changes from source control, you've faced the problem that database migrations solve.
+迁移就像是数据库的版本控制，允许您的团队定义和共享应用程序的数据库 schema 定义。如果您曾经在从源代码控制中拉取更改后，不得不让队友手动向其本地数据库 schema 添加列，那么您就遇到了数据库迁移所解决的问题。
 
-The Laravel `Schema` [facade](/docs/{{version}}/facades) provides database agnostic support for creating and manipulating tables across all of Laravel's supported database systems. Typically, migrations will use this facade to create and modify database tables and columns.
+Laravel 的 `Schema` [门面](/docs/{{version}}/facades)提供与数据库无关的支持，用于在 Laravel 支持的所有数据库系统上创建和操作表。通常，迁移会使用此门面来创建和修改数据库表和列。
 
 <a name="generating-migrations"></a>
-## Generating Migrations
+## 生成迁移
 
-You may use the `make:migration` [Artisan command](/docs/{{version}}/artisan) to generate a database migration. The new migration will be placed in your `database/migrations` directory. Each migration filename contains a timestamp that allows Laravel to determine the order of the migrations:
+您可以使用 `make:migration` [Artisan 命令](/docs/{{version}}/artisan)来生成数据库迁移。新的迁移将放置在 `database/migrations` 目录中。每个迁移文件名都包含一个时间戳，使 Laravel 能够确定迁移的顺序：
 
 ```shell
 php artisan make:migration create_flights_table
 ```
 
-Laravel will use the name of the migration to attempt to guess the name of the table and whether or not the migration will be creating a new table. If Laravel is able to determine the table name from the migration name, Laravel will pre-fill the generated migration file with the specified table. Otherwise, you may simply specify the table in the migration file manually.
+Laravel 将使用迁移的名称来尝试推测表名，以及该迁移是否将创建新表。如果 Laravel 能够从迁移名称中确定表名，Laravel 会在生成的迁移文件中预填充指定的表。否则，您只需在迁移文件中手动指定表。
 
-If you would like to specify a custom path for the generated migration, you may use the `--path` option when executing the `make:migration` command. The given path should be relative to your application's base path.
+如果您想为生成的迁移指定自定义路径，可以在执行 `make:migration` 命令时使用 `--path` 选项。给定的路径应相对于应用程序的基础路径。
 
 > [!NOTE]
-> Migration stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> 可以使用[存根发布](/docs/{{version}}/artisan#stub-customization)自定义迁移存根。
 
 <a name="squashing-migrations"></a>
-### Squashing Migrations
+### 压缩迁移
 
-As you build your application, you may accumulate more and more migrations over time. This can lead to your `database/migrations` directory becoming bloated with potentially hundreds of migrations. If you would like, you may "squash" your migrations into a single SQL file. To get started, execute the `schema:dump` command:
+在构建应用程序时，您可能会随着时间的推移积累越来越多的迁移。这可能会导致您的 `database/migrations` 目录变得臃肿，其中可能包含数百个迁移。如果您愿意，可以将迁移“压缩”为一个 SQL 文件。要开始使用，请执行 `schema:dump` 命令：
 
 ```shell
 php artisan schema:dump
@@ -59,26 +59,26 @@ php artisan schema:dump
 php artisan schema:dump --prune
 ```
 
-When you execute this command, Laravel will write a "schema" file to your application's `database/schema` directory. The schema file's name will correspond to the database connection. Now, when you attempt to migrate your database and no other migrations have been executed, Laravel will first execute the SQL statements in the schema file of the database connection you are using. After executing the schema file's SQL statements, Laravel will execute any remaining migrations that were not part of the schema dump.
+当您执行此命令时，Laravel 会在应用程序的 `database/schema` 目录中写入一个“schema”文件。schema 文件的名称将对应于数据库连接。现在，当您尝试迁移数据库且尚未执行其他任何迁移时，Laravel 将首先执行您所使用的数据库连接的 schema 文件中的 SQL 语句。执行 schema 文件的 SQL 语句后，Laravel 将执行不属于 schema 转储的任何剩余迁移。
 
-If your application's tests use a different database connection than the one you typically use during local development, you should ensure you have dumped a schema file using that database connection so that your tests are able to build your database. You may wish to do this after dumping the database connection you typically use during local development:
+如果应用程序的测试使用的数据库连接与您在本地开发期间通常使用的连接不同，则应确保使用该数据库连接转储了 schema 文件，以便测试能够构建数据库。您可能希望在转储您在本地开发期间通常使用的数据库连接之后执行此操作：
 
 ```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-You should commit your database schema file to source control so that other new developers on your team may quickly create your application's initial database structure.
+您应该将数据库 schema 文件提交到源代码控制中，以便团队中的其他新开发者可以快速创建应用程序的初始数据库结构。
 
 > [!WARNING]
-> Migration squashing is only available for the MariaDB, MySQL, PostgreSQL, and SQLite databases and utilizes the database's command-line client.
+> 迁移压缩仅适用于 MariaDB、MySQL、PostgreSQL 和 SQLite 数据库，并使用数据库的命令行客户端。
 
 <a name="migration-structure"></a>
-## Migration Structure
+## 迁移结构
 
-A migration class contains two methods: `up` and `down`. The `up` method is used to add new tables, columns, or indexes to your database, while the `down` method should reverse the operations performed by the `up` method.
+迁移类包含两个方法：`up` 和 `down`。`up` 方法用于向数据库添加新表、列或索引，而 `down` 方法应反转 `up` 方法执行的操作。
 
-Within both of these methods, you may use the Laravel schema builder to expressively create and modify tables. To learn about all of the methods available on the `Schema` builder, [check out its documentation](#creating-tables). For example, the following migration creates a `flights` table:
+在这两个方法中，您都可以使用 Laravel schema 构建器来富有表现力地创建和修改表。要了解 `Schema` 构建器上可用的所有方法，[请查看其文档](#creating-tables)。例如，以下迁移会创建一个 `flights` 表：
 
 ```php
 <?php
@@ -113,9 +113,9 @@ return new class extends Migration
 ```
 
 <a name="setting-the-migration-connection"></a>
-#### Setting the Migration Connection
+#### 设置迁移连接
 
-If your migration will be interacting with a database connection other than your application's default database connection, you should set the `$connection` property of your migration:
+如果您的迁移将与应用程序默认数据库连接之外的数据库连接进行交互，则应设置迁移的 `$connection` 属性：
 
 ```php
 /**
@@ -135,9 +135,9 @@ public function up(): void
 ```
 
 <a name="skipping-migrations"></a>
-#### Skipping Migrations
+#### 跳过迁移
 
-Sometimes a migration might be meant to support a feature that is not yet active and you do not want it to run yet. In this case you may define a `shouldRun` method on the migration. If the `shouldRun` method returns `false`, the migration will be skipped:
+有时，某个迁移可能旨在支持尚未启用的功能，而您希望它暂时不运行。在这种情况下，您可以在迁移上定义 `shouldRun` 方法。如果 `shouldRun` 方法返回 `false`，则会跳过该迁移：
 
 ```php
 use App\Models\Flight;
@@ -153,92 +153,92 @@ public function shouldRun(): bool
 ```
 
 <a name="running-migrations"></a>
-## Running Migrations
+## 运行迁移
 
-To run all of your outstanding migrations, execute the `migrate` Artisan command:
+要运行所有尚未执行的迁移，请执行 `migrate` Artisan 命令：
 
 ```shell
 php artisan migrate
 ```
 
-If you would like to see which migrations have already run and which are still pending, you may use the `migrate:status` Artisan command:
+如果您想查看哪些迁移已经运行、哪些仍处于待定状态，可以使用 `migrate:status` Artisan 命令：
 
 ```shell
 php artisan migrate:status
 ```
 
-If you provide the `--step` option to the `migrate` command, the command will run each migration as its own batch, allowing you to roll back individual migrations later using the `migrate:rollback` command:
+如果您为 `migrate` 命令提供 `--step` 选项，该命令会将每个迁移作为其自己的批次运行，从而允许您稍后使用 `migrate:rollback` 命令回滚单个迁移：
 
 ```shell
 php artisan migrate --step
 ```
 
-If you would like to see the SQL statements that will be executed by the migrations without actually running them, you may provide the `--pretend` flag to the `migrate` command:
+如果您想查看迁移将执行的 SQL 语句而不实际运行它们，可以为 `migrate` 命令提供 `--pretend` 标志：
 
 ```shell
 php artisan migrate --pretend
 ```
 
 <a name="isolating-migration-execution"></a>
-#### Isolating Migration Execution
+#### 隔离迁移执行
 
-If you are deploying your application across multiple servers and running migrations as part of your deployment process, you likely do not want two servers attempting to migrate the database at the same time. To avoid this, you may use the `isolated` option when invoking the `migrate` command.
+如果您将应用程序部署在多台服务器上，并在部署过程中运行迁移，您可能不希望两台服务器同时尝试迁移数据库。为避免这种情况，您可以在调用 `migrate` 命令时使用 `isolated` 选项。
 
-When the `isolated` option is provided, Laravel will acquire an atomic lock using your application's cache driver before attempting to run your migrations. All other attempts to run the `migrate` command while that lock is held will not execute; however, the command will still exit with a successful exit status code:
+提供 `isolated` 选项后，Laravel 会在尝试运行迁移之前使用应用程序的缓存驱动获取原子锁。在该锁被持有时，所有其他运行 `migrate` 命令的尝试都将不会执行；但是，该命令仍将以成功的退出状态码退出：
 
 ```shell
 php artisan migrate --isolated
 ```
 
 > [!WARNING]
-> To utilize this feature, your application must be using the `memcached`, `redis`, `dynamodb`, `database`, `file`, or `array` cache driver as your application's default cache driver. In addition, all servers must be communicating with the same central cache server.
+> 要使用此功能，应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
 
 <a name="forcing-migrations-to-run-in-production"></a>
-#### Forcing Migrations to Run in Production
+#### 强制在生产环境运行迁移
 
-Some migration operations are destructive, which means they may cause you to lose data. In order to protect you from running these commands against your production database, you will be prompted for confirmation before the commands are executed. To force the commands to run without a prompt, use the `--force` flag:
+某些迁移操作具有破坏性，这意味着它们可能会导致您丢失数据。为了保护您不在生产数据库上运行这些命令，会在执行命令之前提示您进行确认。要强制命令在不提示的情况下运行，请使用 `--force` 标志：
 
 ```shell
 php artisan migrate --force
 ```
 
 <a name="rolling-back-migrations"></a>
-### Rolling Back Migrations
+### 回滚迁移
 
-To roll back the latest migration operation, you may use the `rollback` Artisan command. This command rolls back the last "batch" of migrations, which may include multiple migration files:
+要回滚最近一次迁移操作，可以使用 `rollback` Artisan 命令。该命令会回滚最后一个“批次”的迁移，其中可能包含多个迁移文件：
 
 ```shell
 php artisan migrate:rollback
 ```
 
-You may roll back a limited number of migrations by providing the `step` option to the `rollback` command. For example, the following command will roll back the last five migrations:
+您可以通过向 `rollback` 命令提供 `step` 选项来回滚有限数量的迁移。例如，以下命令将回滚最后五个迁移：
 
 ```shell
 php artisan migrate:rollback --step=5
 ```
 
-You may roll back a specific "batch" of migrations by providing the `batch` option to the `rollback` command, where the `batch` option corresponds to a batch value within your application's `migrations` database table. For example, the following command will roll back all migrations in batch three:
+您可以通过向 `rollback` 命令提供 `batch` 选项来回滚特定的“批次”迁移，其中 `batch` 选项对应于应用程序 `migrations` 数据库表中的批次值。例如，以下命令将回滚批次三中的所有迁移：
 
 ```shell
 php artisan migrate:rollback --batch=3
 ```
 
-If you would like to see the SQL statements that will be executed by the migrations without actually running them, you may provide the `--pretend` flag to the `migrate:rollback` command:
+如果您想查看迁移将执行的 SQL 语句而不实际运行它们，可以为 `migrate:rollback` 命令提供 `--pretend` 标志：
 
 ```shell
 php artisan migrate:rollback --pretend
 ```
 
-The `migrate:reset` command will roll back all of your application's migrations:
+`migrate:reset` 命令将回滚应用程序的所有迁移：
 
 ```shell
 php artisan migrate:reset
 ```
 
 <a name="roll-back-migrate-using-a-single-command"></a>
-#### Roll Back and Migrate Using a Single Command
+#### 使用单个命令回滚并迁移
 
-The `migrate:refresh` command will roll back all of your migrations and then execute the `migrate` command. This command effectively re-creates your entire database:
+`migrate:refresh` 命令将回滚所有迁移，然后执行 `migrate` 命令。该命令实际上会重新创建整个数据库：
 
 ```shell
 php artisan migrate:refresh
@@ -247,16 +247,16 @@ php artisan migrate:refresh
 php artisan migrate:refresh --seed
 ```
 
-You may roll back and re-migrate a limited number of migrations by providing the `step` option to the `refresh` command. For example, the following command will roll back and re-migrate the last five migrations:
+您可以通过向 `refresh` 命令提供 `step` 选项来回滚并重新迁移有限数量的迁移。例如，以下命令将回滚并重新迁移最后五个迁移：
 
 ```shell
 php artisan migrate:refresh --step=5
 ```
 
 <a name="drop-all-tables-migrate"></a>
-#### Drop All Tables and Migrate
+#### 删除所有表并迁移
 
-The `migrate:fresh` command will drop all tables from the database and then execute the `migrate` command:
+`migrate:fresh` 命令将从数据库中删除所有表，然后执行 `migrate` 命令：
 
 ```shell
 php artisan migrate:fresh
@@ -264,22 +264,22 @@ php artisan migrate:fresh
 php artisan migrate:fresh --seed
 ```
 
-By default, the `migrate:fresh` command only drops tables from the default database connection. However, you may use the `--database` option to specify the database connection that should be migrated. The database connection name should correspond to a connection defined in your application's `database` [configuration file](/docs/{{version}}/configuration):
+默认情况下，`migrate:fresh` 命令只会删除默认数据库连接中的表。但是，您可以使用 `--database` 选项指定应迁移的数据库连接。数据库连接名称应与应用程序 `database` [配置文件](/docs/{{version}}/configuration)中定义的连接相对应：
 
 ```shell
 php artisan migrate:fresh --database=admin
 ```
 
 > [!WARNING]
-> The `migrate:fresh` command will drop all database tables regardless of their prefix. This command should be used with caution when developing on a database that is shared with other applications.
+> `migrate:fresh` 命令将删除所有数据库表，无论其前缀如何。在与其他应用程序共享的数据库上进行开发时，应谨慎使用此命令。
 
 <a name="tables"></a>
-## Tables
+## 表
 
 <a name="creating-tables"></a>
-### Creating Tables
+### 创建表
 
-To create a new database table, use the `create` method on the `Schema` facade. The `create` method accepts two arguments: the first is the name of the table, while the second is a closure which receives a `Blueprint` object that may be used to define the new table:
+要创建新的数据库表，请使用 `Schema` 门面上的 `create` 方法。`create` 方法接受两个参数：第一个是表名，第二个是接收 `Blueprint` 对象的闭包，该对象可用于定义新表：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -293,12 +293,12 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-When creating the table, you may use any of the schema builder's [column methods](#creating-columns) to define the table's columns.
+创建表时，您可以使用 schema 构建器的任何[列方法](#creating-columns)来定义表的列。
 
 <a name="determining-table-column-existence"></a>
-#### Determining Table / Column Existence
+#### 判断表 / 列是否存在
 
-You may determine the existence of a table, column, or index using the `hasTable`, `hasColumn`, and `hasIndex` methods:
+您可以使用 `hasTable`、`hasColumn` 和 `hasIndex` 方法来判断表、列或索引是否存在：
 
 ```php
 if (Schema::hasTable('users')) {
@@ -315,9 +315,9 @@ if (Schema::hasIndex('users', ['email'], 'unique')) {
 ```
 
 <a name="database-connection-table-options"></a>
-#### Database Connection and Table Options
+#### 数据库连接与表选项
 
-If you want to perform a schema operation on a database connection that is not your application's default connection, use the `connection` method:
+如果您想在不是应用程序默认连接的数据库连接上执行 schema 操作，请使用 `connection` 方法：
 
 ```php
 Schema::connection('sqlite')->create('users', function (Blueprint $table) {
@@ -325,7 +325,7 @@ Schema::connection('sqlite')->create('users', function (Blueprint $table) {
 });
 ```
 
-In addition, a few other properties and methods may be used to define other aspects of the table's creation. The `engine` property may be used to specify the table's storage engine when using MariaDB or MySQL:
+此外，还可以使用其他几个属性和方法来定义表创建的其他方面。`engine` 属性可用于指定表在使用 MariaDB 或 MySQL 时的存储引擎：
 
 ```php
 Schema::create('users', function (Blueprint $table) {
@@ -335,7 +335,7 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-The `charset` and `collation` properties may be used to specify the character set and collation for the created table when using MariaDB or MySQL:
+`charset` 和 `collation` 属性可用于指定表在使用 MariaDB 或 MySQL 时的字符集和排序规则：
 
 ```php
 Schema::create('users', function (Blueprint $table) {
@@ -346,7 +346,7 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-The `temporary` method may be used to indicate that the table should be "temporary". Temporary tables are only visible to the current connection's database session and are dropped automatically when the connection is closed:
+`temporary` 方法可用于指示该表应为“临时”表。临时表仅对当前连接的数据库会话可见，并在连接关闭时自动删除：
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -356,7 +356,7 @@ Schema::create('calculations', function (Blueprint $table) {
 });
 ```
 
-If you would like to add a "comment" to a database table, you may invoke the `comment` method on the table instance. Table comments are currently only supported by MariaDB, MySQL, and PostgreSQL:
+如果您想向数据库表添加“注释”，可以在表实例上调用 `comment` 方法。目前只有 MariaDB、MySQL 和 PostgreSQL 支持表注释：
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -367,9 +367,9 @@ Schema::create('calculations', function (Blueprint $table) {
 ```
 
 <a name="updating-tables"></a>
-### Updating Tables
+### 更新表
 
-The `table` method on the `Schema` facade may be used to update existing tables. Like the `create` method, the `table` method accepts two arguments: the name of the table and a closure that receives a `Blueprint` instance you may use to add columns or indexes to the table:
+`Schema` 门面上的 `table` 方法可用于更新现有的表。与 `create` 方法一样，`table` 方法接受两个参数：表名和接收 `Blueprint` 实例的闭包，您可以使用该实例向表添加列或索引：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -381,9 +381,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="renaming-and-dropping-tables"></a>
-### Renaming / Dropping Tables
+### 重命名 / 删除表
 
-To rename an existing database table, use the `rename` method:
+要重命名现有的数据库表，请使用 `rename` 方法：
 
 ```php
 use Illuminate\Support\Facades\Schema;
@@ -391,7 +391,7 @@ use Illuminate\Support\Facades\Schema;
 Schema::rename($from, $to);
 ```
 
-To drop an existing table, you may use the `drop` or `dropIfExists` methods:
+要删除现有的表，可以使用 `drop` 或 `dropIfExists` 方法：
 
 ```php
 Schema::drop('users');
@@ -400,17 +400,17 @@ Schema::dropIfExists('users');
 ```
 
 <a name="renaming-tables-with-foreign-keys"></a>
-#### Renaming Tables With Foreign Keys
+#### 重命名带有外键的表
 
-Before renaming a table, you should verify that any foreign key constraints on the table have an explicit name in your migration files instead of letting Laravel assign a convention based name. Otherwise, the foreign key constraint name will refer to the old table name.
+在重命名表之前，您应验证表中的任何外键约束在迁移文件中都具有显式名称，而不是让 Laravel 分配基于约定的名称。否则，外键约束名称将引用旧表名。
 
 <a name="columns"></a>
-## Columns
+## 列
 
 <a name="creating-columns"></a>
-### Creating Columns
+### 创建列
 
-The `table` method on the `Schema` facade may be used to update existing tables. Like the `create` method, the `table` method accepts two arguments: the name of the table and a closure that receives an `Illuminate\Database\Schema\Blueprint` instance you may use to add columns to the table:
+`Schema` 门面上的 `table` 方法可用于更新现有的表。与 `create` 方法一样，`table` 方法接受两个参数：表名和接收 `Illuminate\Database\Schema\Blueprint` 实例的闭包，您可以使用该实例向表添加列：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -422,9 +422,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="available-column-types"></a>
-### Available Column Types
+### 可用的列类型
 
-The schema builder blueprint offers a variety of methods that correspond to the different types of columns you can add to your database tables. Each of the available methods are listed in the table below:
+schema 构建器的 Blueprint 提供了多种方法，对应于您可以添加到数据库表中的不同类型的列。所有可用的方法都列在下表中：
 
 <style>
     .collection-method-list > p {
@@ -448,7 +448,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </style>
 
 <a name="booleans-method-list"></a>
-#### Boolean Types
+#### 布尔类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -457,7 +457,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="strings-and-texts-method-list"></a>
-#### String & Text Types
+#### 字符串和文本类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -471,7 +471,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="numbers--method-list"></a>
-#### Numeric Types
+#### 数值类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -498,7 +498,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="dates-and-times-method-list"></a>
-#### Date & Time Types
+#### 日期和时间类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -517,7 +517,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="binaries-method-list"></a>
-#### Binary Types
+#### 二进制类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -526,7 +526,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="object-and-jsons-method-list"></a>
-#### Object & Json Types
+#### 对象和 JSON 类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -536,7 +536,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="uuids-and-ulids-method-list"></a>
-#### UUID & ULID Types
+#### UUID 和 ULID 类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -550,7 +550,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="spatials-method-list"></a>
-#### Spatial Types
+#### 空间类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -560,7 +560,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="relationship-method-list"></a>
-#### Relationship Types
+#### 关系类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -575,7 +575,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 </div>
 
 <a name="specifics-method-list"></a>
-#### Specialty Types
+#### 特殊类型
 
 <div class="collection-method-list" markdown="1">
 
@@ -591,7 +591,7 @@ The schema builder blueprint offers a variety of methods that correspond to the 
 <a name="column-method-bigIncrements"></a>
 #### `bigIncrements()` {.collection-method .first-collection-method}
 
-The `bigIncrements` method creates an auto-incrementing `UNSIGNED BIGINT` (primary key) equivalent column:
+`bigIncrements` 方法创建一个自增的 `UNSIGNED BIGINT`（主键）等效列：
 
 ```php
 $table->bigIncrements('id');
@@ -600,7 +600,7 @@ $table->bigIncrements('id');
 <a name="column-method-bigInteger"></a>
 #### `bigInteger()` {.collection-method}
 
-The `bigInteger` method creates a `BIGINT` equivalent column:
+`bigInteger` 方法创建一个 `BIGINT` 等效列：
 
 ```php
 $table->bigInteger('votes');
@@ -609,13 +609,13 @@ $table->bigInteger('votes');
 <a name="column-method-binary"></a>
 #### `binary()` {.collection-method}
 
-The `binary` method creates a `BLOB` equivalent column:
+`binary` 方法创建一个 `BLOB` 等效列：
 
 ```php
 $table->binary('photo');
 ```
 
-When utilizing MySQL, MariaDB, or SQL Server, you may pass `length` and `fixed` arguments to create `VARBINARY` or `BINARY` equivalent column:
+在使用 MySQL、MariaDB 或 SQL Server 时，您可以传递 `length` 和 `fixed` 参数来创建 `VARBINARY` 或 `BINARY` 等效列：
 
 ```php
 $table->binary('data', length: 16); // VARBINARY(16)
@@ -626,7 +626,7 @@ $table->binary('data', length: 16, fixed: true); // BINARY(16)
 <a name="column-method-boolean"></a>
 #### `boolean()` {.collection-method}
 
-The `boolean` method creates a `BOOLEAN` equivalent column:
+`boolean` 方法创建一个 `BOOLEAN` 等效列：
 
 ```php
 $table->boolean('confirmed');
@@ -635,7 +635,7 @@ $table->boolean('confirmed');
 <a name="column-method-char"></a>
 #### `char()` {.collection-method}
 
-The `char` method creates a `CHAR` equivalent column with of a given length:
+`char` 方法创建一个具有给定长度的 `CHAR` 等效列：
 
 ```php
 $table->char('name', length: 100);
@@ -644,7 +644,7 @@ $table->char('name', length: 100);
 <a name="column-method-dateTimeTz"></a>
 #### `dateTimeTz()` {.collection-method}
 
-The `dateTimeTz` method creates a `DATETIME` (with timezone) equivalent column with an optional fractional seconds precision:
+`dateTimeTz` 方法创建一个带有可选小数秒精度的 `DATETIME`（带时区）等效列：
 
 ```php
 $table->dateTimeTz('created_at', precision: 0);
@@ -653,7 +653,7 @@ $table->dateTimeTz('created_at', precision: 0);
 <a name="column-method-dateTime"></a>
 #### `dateTime()` {.collection-method}
 
-The `dateTime` method creates a `DATETIME` equivalent column with an optional fractional seconds precision:
+`dateTime` 方法创建一个带有可选小数秒精度的 `DATETIME` 等效列：
 
 ```php
 $table->dateTime('created_at', precision: 0);
@@ -662,7 +662,7 @@ $table->dateTime('created_at', precision: 0);
 <a name="column-method-date"></a>
 #### `date()` {.collection-method}
 
-The `date` method creates a `DATE` equivalent column:
+`date` 方法创建一个 `DATE` 等效列：
 
 ```php
 $table->date('created_at');
@@ -671,7 +671,7 @@ $table->date('created_at');
 <a name="column-method-decimal"></a>
 #### `decimal()` {.collection-method}
 
-The `decimal` method creates a `DECIMAL` equivalent column with the given precision (total digits) and scale (decimal digits):
+`decimal` 方法创建一个具有给定精度（总位数）和标度（小数位数）的 `DECIMAL` 等效列：
 
 ```php
 $table->decimal('amount', total: 8, places: 2);
@@ -680,7 +680,7 @@ $table->decimal('amount', total: 8, places: 2);
 <a name="column-method-double"></a>
 #### `double()` {.collection-method}
 
-The `double` method creates a `DOUBLE` equivalent column:
+`double` 方法创建一个 `DOUBLE` 等效列：
 
 ```php
 $table->double('amount');
@@ -689,13 +689,13 @@ $table->double('amount');
 <a name="column-method-enum"></a>
 #### `enum()` {.collection-method}
 
-The `enum` method creates a `ENUM` equivalent column with the given valid values:
+`enum` 方法创建一个具有给定有效值的 `ENUM` 等效列：
 
 ```php
 $table->enum('difficulty', ['easy', 'hard']);
 ```
 
-Of course, you may use the `Enum::cases()` method instead of manually defining an array of allowed values:
+当然，您也可以使用 `Enum::cases()` 方法，而不是手动定义允许值的数组：
 
 ```php
 use App\Enums\Difficulty;
@@ -706,7 +706,7 @@ $table->enum('difficulty', Difficulty::cases());
 <a name="column-method-float"></a>
 #### `float()` {.collection-method}
 
-The `float` method creates a `FLOAT` equivalent column with the given precision:
+`float` 方法创建一个具有给定精度的 `FLOAT` 等效列：
 
 ```php
 $table->float('amount', precision: 53);
@@ -715,7 +715,7 @@ $table->float('amount', precision: 53);
 <a name="column-method-foreignId"></a>
 #### `foreignId()` {.collection-method}
 
-The `foreignId` method creates an `UNSIGNED BIGINT` equivalent column:
+`foreignId` 方法创建一个 `UNSIGNED BIGINT` 等效列：
 
 ```php
 $table->foreignId('user_id');
@@ -724,7 +724,7 @@ $table->foreignId('user_id');
 <a name="column-method-foreignIdFor"></a>
 #### `foreignIdFor()` {.collection-method}
 
-The `foreignIdFor` method adds a `{column}_id` equivalent column for a given model class. The column type will be `UNSIGNED BIGINT`, `CHAR(36)`, or `CHAR(26)` depending on the model key type:
+`foreignIdFor` 方法为给定的模型类添加一个 `{column}_id` 等效列。列类型将是 `UNSIGNED BIGINT`、`CHAR(36)` 或 `CHAR(26)`，具体取决于模型的键类型：
 
 ```php
 $table->foreignIdFor(User::class);
@@ -733,7 +733,7 @@ $table->foreignIdFor(User::class);
 <a name="column-method-foreignUlid"></a>
 #### `foreignUlid()` {.collection-method}
 
-The `foreignUlid` method creates a `ULID` equivalent column:
+`foreignUlid` 方法创建一个 `ULID` 等效列：
 
 ```php
 $table->foreignUlid('user_id');
@@ -742,7 +742,7 @@ $table->foreignUlid('user_id');
 <a name="column-method-foreignUuid"></a>
 #### `foreignUuid()` {.collection-method}
 
-The `foreignUuid` method creates a `UUID` equivalent column:
+`foreignUuid` 方法创建一个 `UUID` 等效列：
 
 ```php
 $table->foreignUuid('user_id');
@@ -751,7 +751,7 @@ $table->foreignUuid('user_id');
 <a name="column-method-foreignUuidFor"></a>
 #### `foreignUuidFor()` {.collection-method}
 
-The `foreignUuidFor` method adds a `{column}_id` UUID equivalent column for a given model class:
+`foreignUuidFor` 方法为给定的模型类添加一个 `{column}_id` UUID 等效列：
 
 ```php
 $table->foreignUuidFor(User::class);
@@ -760,31 +760,31 @@ $table->foreignUuidFor(User::class);
 <a name="column-method-geography"></a>
 #### `geography()` {.collection-method}
 
-The `geography` method creates a `GEOGRAPHY` equivalent column with the given spatial type and SRID (Spatial Reference System Identifier):
+`geography` 方法创建一个具有给定空间类型和 SRID（空间参考系统标识符）的 `GEOGRAPHY` 等效列：
 
 ```php
 $table->geography('coordinates', subtype: 'point', srid: 4326);
 ```
 
 > [!NOTE]
-> Support for spatial types depends on your database driver. Please refer to your database's documentation. If your application is utilizing a PostgreSQL database, you must install the [PostGIS](https://postgis.net) extension before the `geography` method may be used.
+> 空间类型的支持取决于您的数据库驱动。请参阅您的数据库文档。如果您的应用程序使用 PostgreSQL 数据库，则必须先安装 [PostGIS](https://postgis.net) 扩展，才能使用 `geography` 方法。
 
 <a name="column-method-geometry"></a>
 #### `geometry()` {.collection-method}
 
-The `geometry` method creates a `GEOMETRY` equivalent column with the given spatial type and SRID (Spatial Reference System Identifier):
+`geometry` 方法创建一个具有给定空间类型和 SRID（空间参考系统标识符）的 `GEOMETRY` 等效列：
 
 ```php
 $table->geometry('positions', subtype: 'point', srid: 0);
 ```
 
 > [!NOTE]
-> Support for spatial types depends on your database driver. Please refer to your database's documentation. If your application is utilizing a PostgreSQL database, you must install the [PostGIS](https://postgis.net) extension before the `geometry` method may be used.
+> 空间类型的支持取决于您的数据库驱动。请参阅您的数据库文档。如果您的应用程序使用 PostgreSQL 数据库，则必须先安装 [PostGIS](https://postgis.net) 扩展，才能使用 `geometry` 方法。
 
 <a name="column-method-id"></a>
 #### `id()` {.collection-method}
 
-The `id` method is an alias of the `bigIncrements` method. By default, the method will create an `id` column; however, you may pass a column name if you would like to assign a different name to the column:
+`id` 方法是 `bigIncrements` 方法的别名。默认情况下，该方法将创建一个 `id` 列；但是，如果您想为列分配不同的名称，可以传递列名：
 
 ```php
 $table->id();
@@ -793,7 +793,7 @@ $table->id();
 <a name="column-method-increments"></a>
 #### `increments()` {.collection-method}
 
-The `increments` method creates an auto-incrementing `UNSIGNED INTEGER` equivalent column as a primary key:
+`increments` 方法创建一个作为主键的自增 `UNSIGNED INTEGER` 等效列：
 
 ```php
 $table->increments('id');
@@ -802,7 +802,7 @@ $table->increments('id');
 <a name="column-method-integer"></a>
 #### `integer()` {.collection-method}
 
-The `integer` method creates an `INTEGER` equivalent column:
+`integer` 方法创建一个 `INTEGER` 等效列：
 
 ```php
 $table->integer('votes');
@@ -811,46 +811,46 @@ $table->integer('votes');
 <a name="column-method-ipAddress"></a>
 #### `ipAddress()` {.collection-method}
 
-The `ipAddress` method creates a `VARCHAR` equivalent column:
+`ipAddress` 方法创建一个 `VARCHAR` 等效列：
 
 ```php
 $table->ipAddress('visitor');
 ```
 
-When using PostgreSQL, an `INET` column will be created.
+使用 PostgreSQL 时，将创建一个 `INET` 列。
 
 <a name="column-method-json"></a>
 #### `json()` {.collection-method}
 
-The `json` method creates a `JSON` equivalent column:
+`json` 方法创建一个 `JSON` 等效列：
 
 ```php
 $table->json('options');
 ```
 
-When using SQLite, a `TEXT` column will be created.
+使用 SQLite 时，将创建一个 `TEXT` 列。
 
 <a name="column-method-jsonb"></a>
 #### `jsonb()` {.collection-method}
 
-The `jsonb` method creates a `JSONB` equivalent column:
+`jsonb` 方法创建一个 `JSONB` 等效列：
 
 ```php
 $table->jsonb('options');
 ```
 
-When using SQLite, a `TEXT` column will be created.
+使用 SQLite 时，将创建一个 `TEXT` 列。
 
 <a name="column-method-longText"></a>
 #### `longText()` {.collection-method}
 
-The `longText` method creates a `LONGTEXT` equivalent column:
+`longText` 方法创建一个 `LONGTEXT` 等效列：
 
 ```php
 $table->longText('description');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `LONGBLOB` equivalent column:
+在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `LONGBLOB` 等效列：
 
 ```php
 $table->longText('data')->charset('binary'); // LONGBLOB
@@ -859,7 +859,7 @@ $table->longText('data')->charset('binary'); // LONGBLOB
 <a name="column-method-macAddress"></a>
 #### `macAddress()` {.collection-method}
 
-The `macAddress` method creates a column that is intended to hold a MAC address. Some database systems, such as PostgreSQL, have a dedicated column type for this type of data. Other database systems will use a string equivalent column:
+`macAddress` 方法创建一个旨在保存 MAC 地址的列。某些数据库系统（如 PostgreSQL）为这类数据设有专用的列类型。其他数据库系统将使用字符串等效列：
 
 ```php
 $table->macAddress('device');
@@ -868,7 +868,7 @@ $table->macAddress('device');
 <a name="column-method-mediumIncrements"></a>
 #### `mediumIncrements()` {.collection-method}
 
-The `mediumIncrements` method creates an auto-incrementing `UNSIGNED MEDIUMINT` equivalent column as a primary key:
+`mediumIncrements` 方法创建一个作为主键的自增 `UNSIGNED MEDIUMINT` 等效列：
 
 ```php
 $table->mediumIncrements('id');
@@ -877,7 +877,7 @@ $table->mediumIncrements('id');
 <a name="column-method-mediumInteger"></a>
 #### `mediumInteger()` {.collection-method}
 
-The `mediumInteger` method creates a `MEDIUMINT` equivalent column:
+`mediumInteger` 方法创建一个 `MEDIUMINT` 等效列：
 
 ```php
 $table->mediumInteger('votes');
@@ -886,13 +886,13 @@ $table->mediumInteger('votes');
 <a name="column-method-mediumText"></a>
 #### `mediumText()` {.collection-method}
 
-The `mediumText` method creates a `MEDIUMTEXT` equivalent column:
+`mediumText` 方法创建一个 `MEDIUMTEXT` 等效列：
 
 ```php
 $table->mediumText('description');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `MEDIUMBLOB` equivalent column:
+在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `MEDIUMBLOB` 等效列：
 
 ```php
 $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
@@ -901,9 +901,9 @@ $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
 <a name="column-method-morphs"></a>
 #### `morphs()` {.collection-method}
 
-The `morphs` method is a convenience method that adds a `{column}_type` `VARCHAR` equivalent column and a `{column}_id` equivalent column. The column type for the `{column}_id` will be `UNSIGNED BIGINT`, `CHAR(36)`, or `CHAR(26)` depending on the model key type.
+`morphs` 方法是一个便捷方法，它添加一个 `{column}_type` `VARCHAR` 等效列和一个 `{column}_id` 等效列。`{column}_id` 的列类型将是 `UNSIGNED BIGINT`、`CHAR(36)` 或 `CHAR(26)`，具体取决于模型的键类型。
 
-This method is intended to be used when defining the columns necessary for a polymorphic [Eloquent relationship](/docs/{{version}}/eloquent-relationships). In the following example, `taggable_type` and `taggable_id` columns would be created:
+此方法旨在用于定义多态 [Eloquent 关系](/docs/{{version}}/eloquent-relationships)所需的列。在以下示例中，将创建 `taggable_type` 和 `taggable_id` 列：
 
 ```php
 $table->morphs('taggable');
@@ -912,7 +912,7 @@ $table->morphs('taggable');
 <a name="column-method-nullableMorphs"></a>
 #### `nullableMorphs()` {.collection-method}
 
-The method is similar to the [morphs](#column-method-morphs) method; however, the columns that are created will be "nullable":
+该方法类似于 [morphs](#column-method-morphs) 方法；但是，创建的列将是“可为 null 的”：
 
 ```php
 $table->nullableMorphs('taggable');
@@ -921,7 +921,7 @@ $table->nullableMorphs('taggable');
 <a name="column-method-nullableUlidMorphs"></a>
 #### `nullableUlidMorphs()` {.collection-method}
 
-The method is similar to the [ulidMorphs](#column-method-ulidMorphs) method; however, the columns that are created will be "nullable":
+该方法类似于 [ulidMorphs](#column-method-ulidMorphs) 方法；但是，创建的列将是“可为 null 的”：
 
 ```php
 $table->nullableUlidMorphs('taggable');
@@ -930,7 +930,7 @@ $table->nullableUlidMorphs('taggable');
 <a name="column-method-nullableUuidMorphs"></a>
 #### `nullableUuidMorphs()` {.collection-method}
 
-The method is similar to the [uuidMorphs](#column-method-uuidMorphs) method; however, the columns that are created will be "nullable":
+该方法类似于 [uuidMorphs](#column-method-uuidMorphs) 方法；但是，创建的列将是“可为 null 的”：
 
 ```php
 $table->nullableUuidMorphs('taggable');
@@ -939,7 +939,7 @@ $table->nullableUuidMorphs('taggable');
 <a name="column-method-rememberToken"></a>
 #### `rememberToken()` {.collection-method}
 
-The `rememberToken` method creates a nullable, `VARCHAR(100)` equivalent column that is intended to store the current "remember me" [authentication token](/docs/{{version}}/authentication#remembering-users):
+`rememberToken` 方法创建一个可为 null 的 `VARCHAR(100)` 等效列，用于存储当前的“记住我”[认证令牌](/docs/{{version}}/authentication#remembering-users)：
 
 ```php
 $table->rememberToken();
@@ -948,7 +948,7 @@ $table->rememberToken();
 <a name="column-method-set"></a>
 #### `set()` {.collection-method}
 
-The `set` method creates a `SET` equivalent column with the given list of valid values:
+`set` 方法创建一个具有给定有效值列表的 `SET` 等效列：
 
 ```php
 $table->set('flavors', ['strawberry', 'vanilla']);
@@ -957,7 +957,7 @@ $table->set('flavors', ['strawberry', 'vanilla']);
 <a name="column-method-smallIncrements"></a>
 #### `smallIncrements()` {.collection-method}
 
-The `smallIncrements` method creates an auto-incrementing `UNSIGNED SMALLINT` equivalent column as a primary key:
+`smallIncrements` 方法创建一个作为主键的自增 `UNSIGNED SMALLINT` 等效列：
 
 ```php
 $table->smallIncrements('id');
@@ -966,7 +966,7 @@ $table->smallIncrements('id');
 <a name="column-method-smallInteger"></a>
 #### `smallInteger()` {.collection-method}
 
-The `smallInteger` method creates a `SMALLINT` equivalent column:
+`smallInteger` 方法创建一个 `SMALLINT` 等效列：
 
 ```php
 $table->smallInteger('votes');
@@ -975,7 +975,7 @@ $table->smallInteger('votes');
 <a name="column-method-softDeletesTz"></a>
 #### `softDeletesTz()` {.collection-method}
 
-The `softDeletesTz` method adds a nullable `deleted_at` `TIMESTAMP` (with timezone) equivalent column with an optional fractional seconds precision. This column is intended to store the `deleted_at` timestamp needed for Eloquent's "soft delete" functionality:
+`softDeletesTz` 方法添加一个可为 null 的 `deleted_at` `TIMESTAMP`（带时区）等效列，并带有可选的小数秒精度。此列用于存储 Eloquent 的“软删除”功能所需的 `deleted_at` 时间戳：
 
 ```php
 $table->softDeletesTz('deleted_at', precision: 0);
@@ -984,7 +984,7 @@ $table->softDeletesTz('deleted_at', precision: 0);
 <a name="column-method-softDeletes"></a>
 #### `softDeletes()` {.collection-method}
 
-The `softDeletes` method adds a nullable `deleted_at` `TIMESTAMP` equivalent column with an optional fractional seconds precision. This column is intended to store the `deleted_at` timestamp needed for Eloquent's "soft delete" functionality:
+`softDeletes` 方法添加一个可为 null 的 `deleted_at` `TIMESTAMP` 等效列，并带有可选的小数秒精度。此列用于存储 Eloquent 的“软删除”功能所需的 `deleted_at` 时间戳：
 
 ```php
 $table->softDeletes('deleted_at', precision: 0);
@@ -993,7 +993,7 @@ $table->softDeletes('deleted_at', precision: 0);
 <a name="column-method-string"></a>
 #### `string()` {.collection-method}
 
-The `string` method creates a `VARCHAR` equivalent column of the given length:
+`string` 方法创建一个给定长度的 `VARCHAR` 等效列：
 
 ```php
 $table->string('name', length: 100);
@@ -1002,13 +1002,13 @@ $table->string('name', length: 100);
 <a name="column-method-text"></a>
 #### `text()` {.collection-method}
 
-The `text` method creates a `TEXT` equivalent column:
+`text` 方法创建一个 `TEXT` 等效列：
 
 ```php
 $table->text('description');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `BLOB` equivalent column:
+在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `BLOB` 等效列：
 
 ```php
 $table->text('data')->charset('binary'); // BLOB
@@ -1017,7 +1017,7 @@ $table->text('data')->charset('binary'); // BLOB
 <a name="column-method-timeTz"></a>
 #### `timeTz()` {.collection-method}
 
-The `timeTz` method creates a `TIME` (with timezone) equivalent column with an optional fractional seconds precision:
+`timeTz` 方法创建一个带有可选小数秒精度的 `TIME`（带时区）等效列：
 
 ```php
 $table->timeTz('sunrise', precision: 0);
@@ -1026,7 +1026,7 @@ $table->timeTz('sunrise', precision: 0);
 <a name="column-method-time"></a>
 #### `time()` {.collection-method}
 
-The `time` method creates a `TIME` equivalent column with an optional fractional seconds precision:
+`time` 方法创建一个带有可选小数秒精度的 `TIME` 等效列：
 
 ```php
 $table->time('sunrise', precision: 0);
@@ -1035,7 +1035,7 @@ $table->time('sunrise', precision: 0);
 <a name="column-method-timestampTz"></a>
 #### `timestampTz()` {.collection-method}
 
-The `timestampTz` method creates a `TIMESTAMP` (with timezone) equivalent column with an optional fractional seconds precision:
+`timestampTz` 方法创建一个带有可选小数秒精度的 `TIMESTAMP`（带时区）等效列：
 
 ```php
 $table->timestampTz('added_at', precision: 0);
@@ -1044,7 +1044,7 @@ $table->timestampTz('added_at', precision: 0);
 <a name="column-method-timestamp"></a>
 #### `timestamp()` {.collection-method}
 
-The `timestamp` method creates a `TIMESTAMP` equivalent column with an optional fractional seconds precision:
+`timestamp` 方法创建一个带有可选小数秒精度的 `TIMESTAMP` 等效列：
 
 ```php
 $table->timestamp('added_at', precision: 0);
@@ -1053,7 +1053,7 @@ $table->timestamp('added_at', precision: 0);
 <a name="column-method-timestampsTz"></a>
 #### `timestampsTz()` {.collection-method}
 
-The `timestampsTz` method creates `created_at` and `updated_at` `TIMESTAMP` (with timezone) equivalent columns with an optional fractional seconds precision:
+`timestampsTz` 方法创建 `created_at` 和 `updated_at` `TIMESTAMP`（带时区）等效列，并带有可选的小数秒精度：
 
 ```php
 $table->timestampsTz(precision: 0);
@@ -1062,7 +1062,7 @@ $table->timestampsTz(precision: 0);
 <a name="column-method-timestamps"></a>
 #### `timestamps()` {.collection-method}
 
-The `timestamps` method creates `created_at` and `updated_at` `TIMESTAMP` equivalent columns with an optional fractional seconds precision:
+`timestamps` 方法创建 `created_at` 和 `updated_at` `TIMESTAMP` 等效列，并带有可选的小数秒精度：
 
 ```php
 $table->timestamps(precision: 0);
@@ -1071,7 +1071,7 @@ $table->timestamps(precision: 0);
 <a name="column-method-tinyIncrements"></a>
 #### `tinyIncrements()` {.collection-method}
 
-The `tinyIncrements` method creates an auto-incrementing `UNSIGNED TINYINT` equivalent column as a primary key:
+`tinyIncrements` 方法创建一个作为主键的自增 `UNSIGNED TINYINT` 等效列：
 
 ```php
 $table->tinyIncrements('id');
@@ -1080,7 +1080,7 @@ $table->tinyIncrements('id');
 <a name="column-method-tinyInteger"></a>
 #### `tinyInteger()` {.collection-method}
 
-The `tinyInteger` method creates a `TINYINT` equivalent column:
+`tinyInteger` 方法创建一个 `TINYINT` 等效列：
 
 ```php
 $table->tinyInteger('votes');
@@ -1089,13 +1089,13 @@ $table->tinyInteger('votes');
 <a name="column-method-tinyText"></a>
 #### `tinyText()` {.collection-method}
 
-The `tinyText` method creates a `TINYTEXT` equivalent column:
+`tinyText` 方法创建一个 `TINYTEXT` 等效列：
 
 ```php
 $table->tinyText('notes');
 ```
 
-When utilizing MySQL or MariaDB, you may apply a `binary` character set to the column in order to create a `TINYBLOB` equivalent column:
+在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `TINYBLOB` 等效列：
 
 ```php
 $table->tinyText('data')->charset('binary'); // TINYBLOB
@@ -1104,7 +1104,7 @@ $table->tinyText('data')->charset('binary'); // TINYBLOB
 <a name="column-method-unsignedBigInteger"></a>
 #### `unsignedBigInteger()` {.collection-method}
 
-The `unsignedBigInteger` method creates an `UNSIGNED BIGINT` equivalent column:
+`unsignedBigInteger` 方法创建一个 `UNSIGNED BIGINT` 等效列：
 
 ```php
 $table->unsignedBigInteger('votes');
@@ -1113,7 +1113,7 @@ $table->unsignedBigInteger('votes');
 <a name="column-method-unsignedInteger"></a>
 #### `unsignedInteger()` {.collection-method}
 
-The `unsignedInteger` method creates an `UNSIGNED INTEGER` equivalent column:
+`unsignedInteger` 方法创建一个 `UNSIGNED INTEGER` 等效列：
 
 ```php
 $table->unsignedInteger('votes');
@@ -1122,7 +1122,7 @@ $table->unsignedInteger('votes');
 <a name="column-method-unsignedMediumInteger"></a>
 #### `unsignedMediumInteger()` {.collection-method}
 
-The `unsignedMediumInteger` method creates an `UNSIGNED MEDIUMINT` equivalent column:
+`unsignedMediumInteger` 方法创建一个 `UNSIGNED MEDIUMINT` 等效列：
 
 ```php
 $table->unsignedMediumInteger('votes');
@@ -1131,7 +1131,7 @@ $table->unsignedMediumInteger('votes');
 <a name="column-method-unsignedSmallInteger"></a>
 #### `unsignedSmallInteger()` {.collection-method}
 
-The `unsignedSmallInteger` method creates an `UNSIGNED SMALLINT` equivalent column:
+`unsignedSmallInteger` 方法创建一个 `UNSIGNED SMALLINT` 等效列：
 
 ```php
 $table->unsignedSmallInteger('votes');
@@ -1140,7 +1140,7 @@ $table->unsignedSmallInteger('votes');
 <a name="column-method-unsignedTinyInteger"></a>
 #### `unsignedTinyInteger()` {.collection-method}
 
-The `unsignedTinyInteger` method creates an `UNSIGNED TINYINT` equivalent column:
+`unsignedTinyInteger` 方法创建一个 `UNSIGNED TINYINT` 等效列：
 
 ```php
 $table->unsignedTinyInteger('votes');
@@ -1149,9 +1149,9 @@ $table->unsignedTinyInteger('votes');
 <a name="column-method-ulidMorphs"></a>
 #### `ulidMorphs()` {.collection-method}
 
-The `ulidMorphs` method is a convenience method that adds a `{column}_type` `VARCHAR` equivalent column and a `{column}_id` `CHAR(26)` equivalent column.
+`ulidMorphs` 方法是一个便捷方法，它添加一个 `{column}_type` `VARCHAR` 等效列和一个 `{column}_id` `CHAR(26)` 等效列。
 
-This method is intended to be used when defining the columns necessary for a polymorphic [Eloquent relationship](/docs/{{version}}/eloquent-relationships) that use ULID identifiers. In the following example, `taggable_type` and `taggable_id` columns would be created:
+此方法旨在用于定义使用 ULID 标识符的多态 [Eloquent 关系](/docs/{{version}}/eloquent-relationships)所需的列。在以下示例中，将创建 `taggable_type` 和 `taggable_id` 列：
 
 ```php
 $table->ulidMorphs('taggable');
@@ -1160,9 +1160,9 @@ $table->ulidMorphs('taggable');
 <a name="column-method-uuidMorphs"></a>
 #### `uuidMorphs()` {.collection-method}
 
-The `uuidMorphs` method is a convenience method that adds a `{column}_type` `VARCHAR` equivalent column and a `{column}_id` `CHAR(36)` equivalent column.
+`uuidMorphs` 方法是一个便捷方法，它添加一个 `{column}_type` `VARCHAR` 等效列和一个 `{column}_id` `CHAR(36)` 等效列。
 
-This method is intended to be used when defining the columns necessary for a [polymorphic Eloquent relationship](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) that use UUID identifiers. In the following example, `taggable_type` and `taggable_id` columns would be created:
+此方法旨在用于定义使用 UUID 标识符的[多态 Eloquent 关系](/docs/{{version}}/eloquent-relationships#polymorphic-relationships)所需的列。在以下示例中，将创建 `taggable_type` 和 `taggable_id` 列：
 
 ```php
 $table->uuidMorphs('taggable');
@@ -1171,7 +1171,7 @@ $table->uuidMorphs('taggable');
 <a name="column-method-ulid"></a>
 #### `ulid()` {.collection-method}
 
-The `ulid` method creates a `ULID` equivalent column:
+`ulid` 方法创建一个 `ULID` 等效列：
 
 ```php
 $table->ulid('id');
@@ -1180,7 +1180,7 @@ $table->ulid('id');
 <a name="column-method-uuid"></a>
 #### `uuid()` {.collection-method}
 
-The `uuid` method creates a `UUID` equivalent column:
+`uuid` 方法创建一个 `UUID` 等效列：
 
 ```php
 $table->uuid('id');
@@ -1189,19 +1189,19 @@ $table->uuid('id');
 <a name="column-method-vector"></a>
 #### `vector()` {.collection-method}
 
-The `vector` method creates a `vector` equivalent column:
+`vector` 方法创建一个 `vector` 等效列：
 
 ```php
 $table->vector('embedding', dimensions: 1536);
 ```
 
-Vector columns are supported on PostgreSQL connections using the `pgvector` extension and MariaDB 11.7 or later. When utilizing PostgreSQL, `pgvector` must be loaded before `vector` columns can be created:
+PostgreSQL 连接在使用 `pgvector` 扩展时支持向量列，MariaDB 11.7 或更高版本也支持。在使用 PostgreSQL 时，必须先加载 `pgvector`，然后才能创建 `vector` 列：
 
 ```php
 Schema::ensureVectorExtensionExists();
 ```
 
-To speed up [vector similarity queries](/docs/{{version}}/queries#vector-similarity-clauses), you may add a vector index to the column. Calling the `index` method on a `vector` column creates a vector index using cosine distance:
+为了加速[向量相似度查询](/docs/{{version}}/queries#vector-similarity-clauses)，您可以为列添加向量索引。在 `vector` 列上调用 `index` 方法会创建一个使用余弦距离的向量索引：
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
@@ -1210,16 +1210,16 @@ $table->vector('embedding', dimensions: 1536)->index();
 <a name="column-method-year"></a>
 #### `year()` {.collection-method}
 
-The `year` method creates a `YEAR` equivalent column:
+`year` 方法创建一个 `YEAR` 等效列：
 
 ```php
 $table->year('birth_year');
 ```
 
 <a name="column-modifiers"></a>
-### Column Modifiers
+### 列修饰符
 
-In addition to the column types listed above, there are several column "modifiers" you may use when adding a column to a database table. For example, to make the column "nullable", you may use the `nullable` method:
+除了上面列出的列类型之外，在向数据库表添加列时，您还可以使用几个列“修饰符”。例如，要使列“可为 null”，可以使用 `nullable` 方法：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1230,39 +1230,39 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-The following table contains all of the available column modifiers. This list does not include [index modifiers](#creating-indexes):
+下表包含所有可用的列修饰符。此列表不包含[索引修饰符](#creating-indexes)：
 
 <div class="overflow-auto">
 
-| Modifier                            | Description                                                                                    |
+| 修饰符 | 描述 |
 | ----------------------------------- | ---------------------------------------------------------------------------------------------- |
-| `->after('column')`                 | Place the column "after" another column (MariaDB / MySQL).                                     |
-| `->autoIncrement()`                 | Set `INTEGER` columns as auto-incrementing (primary key).                                      |
-| `->charset('utf8mb4')`              | Specify a character set for the column (MariaDB / MySQL).                                      |
-| `->collation('utf8mb4_unicode_ci')` | Specify a collation for the column.                                                            |
-| `->comment('my comment')`           | Add a comment to a column (MariaDB / MySQL / PostgreSQL).                                      |
-| `->default($value)`                 | Specify a "default" value for the column.                                                      |
-| `->first()`                         | Place the column "first" in the table (MariaDB / MySQL).                                       |
-| `->from($integer)`                  | Set the starting value of an auto-incrementing field (MariaDB / MySQL / PostgreSQL).           |
-| `->instant()`                       | Add or modify the column using an instant operation (MySQL).                                   |
-| `->invisible()`                     | Make the column "invisible" to `SELECT *` queries (MariaDB / MySQL).                           |
-| `->lock($mode)`                     | Specify a lock mode for the column operation (MySQL).                                          |
-| `->nullable($value = true)`         | Allow `NULL` values to be inserted into the column.                                            |
-| `->storedAs($expression)`           | Create a stored generated column (MariaDB / MySQL / PostgreSQL / SQLite).                      |
-| `->unsigned()`                      | Set `INTEGER` columns as `UNSIGNED` (MariaDB / MySQL).                                         |
-| `->using($expression)`              | Specify a casting expression when changing the column type (PostgreSQL).                       |
-| `->useCurrent()`                    | Set `TIMESTAMP` columns to use `CURRENT_TIMESTAMP` as default value.                           |
-| `->useCurrentOnUpdate()`            | Set `TIMESTAMP` columns to use `CURRENT_TIMESTAMP` when a record is updated (MariaDB / MySQL). |
-| `->virtualAs($expression)`          | Create a virtual generated column (MariaDB / MySQL / SQLite).                                  |
-| `->generatedAs($expression)`        | Create an identity column with specified sequence options (PostgreSQL).                        |
-| `->always()`                        | Defines the precedence of sequence values over input for an identity column (PostgreSQL).      |
+| `->after('column')`                 | 将列放置在另一个列“之后”（MariaDB / MySQL）。                                     |
+| `->autoIncrement()`                 | 将 `INTEGER` 列设置为自增（主键）。                                      |
+| `->charset('utf8mb4')`              | 指定列的字符集（MariaDB / MySQL）。                                      |
+| `->collation('utf8mb4_unicode_ci')` | 指定列的排序规则。                                                            |
+| `->comment('my comment')`           | 为列添加注释（MariaDB / MySQL / PostgreSQL）。                                      |
+| `->default($value)`                 | 指定列的“默认”值。                                                      |
+| `->first()`                         | 将列放置在表中的“最前面”（MariaDB / MySQL）。                                       |
+| `->from($integer)`                  | 设置自增字段的起始值（MariaDB / MySQL / PostgreSQL）。           |
+| `->instant()`                       | 使用即时操作添加或修改列（MySQL）。                                   |
+| `->invisible()`                     | 使列对 `SELECT *` 查询“不可见”（MariaDB / MySQL）。                           |
+| `->lock($mode)`                     | 指定列操作的锁模式（MySQL）。                                          |
+| `->nullable($value = true)`         | 允许向列中插入 `NULL` 值。                                            |
+| `->storedAs($expression)`           | 创建存储生成列（MariaDB / MySQL / PostgreSQL / SQLite）。                      |
+| `->unsigned()`                      | 将 `INTEGER` 列设置为 `UNSIGNED`（MariaDB / MySQL）。                                         |
+| `->using($expression)`              | 在更改列类型时指定转换表达式（PostgreSQL）。                       |
+| `->useCurrent()`                    | 将 `TIMESTAMP` 列设置为使用 `CURRENT_TIMESTAMP` 作为默认值。                           |
+| `->useCurrentOnUpdate()`            | 当记录更新时，将 `TIMESTAMP` 列设置为使用 `CURRENT_TIMESTAMP`（MariaDB / MySQL）。 |
+| `->virtualAs($expression)`          | 创建虚拟生成列（MariaDB / MySQL / SQLite）。                                  |
+| `->generatedAs($expression)`        | 创建带有指定序列选项的标识列（PostgreSQL）。                        |
+| `->always()`                        | 定义标识列中序列值优先于输入值的规则（PostgreSQL）。      |
 
 </div>
 
 <a name="default-expressions"></a>
-#### Default Expressions
+#### 默认表达式
 
-The `default` modifier accepts a value or an `Illuminate\Database\Query\Expression` instance. Using an `Expression` instance will prevent Laravel from wrapping the value in quotes and allow you to use database specific functions. One situation where this is particularly useful is when you need to assign default values to JSON columns:
+`default` 修饰符接受一个值或 `Illuminate\Database\Query\Expression` 实例。使用 `Expression` 实例将阻止 Laravel 将值包裹在引号中，并允许您使用数据库特定的函数。当您需要为 JSON 列分配默认值时，这特别有用：
 
 ```php
 <?php
@@ -1289,12 +1289,12 @@ return new class extends Migration
 ```
 
 > [!NOTE]
-> Support for default expressions depends on your database driver, database version, and the field type. Please refer to your database's documentation.
+> 默认表达式的支持取决于您的数据库驱动、数据库版本和字段类型。请参阅您的数据库文档。
 
 <a name="column-order"></a>
-#### Column Order
+#### 列顺序
 
-When using the MariaDB or MySQL database, the `after` method may be used to add columns after an existing column in the schema:
+使用 MariaDB 或 MySQL 数据库时，`after` 方法可用于在 schema 中将列添加到现有列之后：
 
 ```php
 $table->after('password', function (Blueprint $table) {
@@ -1305,22 +1305,22 @@ $table->after('password', function (Blueprint $table) {
 ```
 
 <a name="instant-column-operations"></a>
-#### Instant Column Operations
+#### 即时列操作
 
-When using MySQL, you may chain the `instant` modifier onto a column definition to indicate that the column should be added or modified using MySQL's "instant" algorithm. This algorithm allows certain schema changes to be performed without a full table rebuild, making them nearly instantaneous regardless of table size:
+使用 MySQL 时，您可以将 `instant` 修饰符链式调用到列定义上，以指示应使用 MySQL 的“instant”算法添加或修改该列。该算法允许在不完全重建表的情况下执行某些 schema 更改，无论表大小如何，都几乎瞬时完成：
 
 ```php
 $table->string('name')->nullable()->instant();
 ```
 
-Instant column additions can only append columns to the end of the table, so the `instant` modifier cannot be combined with the `after` or `first` modifiers. In addition, the algorithm does not support all column types or operations. If the requested operation is incompatible, MySQL will raise an error.
+即时添加列只能将列追加到表的末尾，因此 `instant` 修饰符不能与 `after` 或 `first` 修饰符组合使用。此外，该算法并不支持所有列类型或操作。如果请求的操作不兼容，MySQL 将引发错误。
 
-Please refer to [MySQL's documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) to determine which operations are compatible with instant column modifications.
+请参阅 [MySQL 的文档](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html)以确定哪些操作与即时列修改兼容。
 
 <a name="ddl-locking"></a>
-#### DDL Locking
+#### DDL 锁定
 
-When using MySQL, you may chain the `lock` modifier onto column, index, or foreign key definitions to control table locking during schema operations. MySQL supports several lock modes: `none` allows concurrent reads and writes, `shared` allows concurrent reads but blocks writes, `exclusive` blocks all concurrent access, and `default` lets MySQL choose the most appropriate mode:
+使用 MySQL 时，您可以将 `lock` 修饰符链式调用到列、索引或外键定义上，以控制在 schema 操作期间的表锁定。MySQL 支持多种锁模式：`none` 允许并发读写，`shared` 允许并发读取但阻止写入，`exclusive` 阻止所有并发访问，而 `default` 让 MySQL 选择最合适的模式：
 
 ```php
 $table->string('name')->lock('none');
@@ -1328,16 +1328,16 @@ $table->string('name')->lock('none');
 $table->index('email')->lock('shared');
 ```
 
-If the requested lock mode is incompatible with the operation, MySQL will raise an error. The `lock` modifier may be combined with the `instant` modifier to further optimize schema changes:
+如果请求的锁模式与操作不兼容，MySQL 将引发错误。`lock` 修饰符可以与 `instant` 修饰符组合使用，以进一步优化 schema 更改：
 
 ```php
 $table->string('name')->instant()->lock('none');
 ```
 
 <a name="modifying-columns"></a>
-### Modifying Columns
+### 修改列
 
-The `change` method allows you to modify the type and attributes of existing columns. For example, you may wish to increase the size of a `string` column. To see the `change` method in action, let's increase the size of the `name` column from 25 to 50. To accomplish this, we simply define the new state of the column and then call the `change` method:
+`change` 方法允许您修改现有列的类型和属性。例如，您可能希望增加 `string` 列的大小。为了看看 `change` 方法的实际效果，让我们将 `name` 列的大小从 25 增加到 50。为此，我们只需定义列的新状态，然后调用 `change` 方法：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1345,7 +1345,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-When modifying a column, you must explicitly include all the modifiers you want to keep on the column definition - any missing attribute will be dropped. For example, to retain the `unsigned`, `default`, and `comment` attributes, you must call each modifier explicitly when changing the column:
+修改列时，必须显式包含您想保留在列定义中的所有修饰符——任何缺失的属性都将被丢弃。例如，要保留 `unsigned`、`default` 和 `comment` 属性，在更改列时必须显式调用每个修饰符：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1353,7 +1353,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-The `change` method does not change the indexes of the column. Therefore, you may use index modifiers to explicitly add or drop an index when modifying the column:
+`change` 方法不会更改列的索引。因此，在修改列时，您可以使用索引修饰符来显式添加或删除索引：
 
 ```php
 // Add an index...
@@ -1364,9 +1364,9 @@ $table->char('postal_code', 10)->unique(false)->change();
 ```
 
 <a name="postgresql-column-modifications"></a>
-#### PostgreSQL Column Modifications
+#### PostgreSQL 列修改
 
-When changing a column's type on PostgreSQL, you may use the `using` modifier to specify the expression used to cast the existing values:
+在 PostgreSQL 上更改列类型时，您可以使用 `using` 修饰符来指定用于转换现有值的表达式：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1375,9 +1375,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="renaming-columns"></a>
-### Renaming Columns
+### 重命名列
 
-To rename a column, you may use the `renameColumn` method provided by the schema builder:
+要重命名列，可以使用 schema 构建器提供的 `renameColumn` 方法：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1386,9 +1386,9 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="dropping-columns"></a>
-### Dropping Columns
+### 删除列
 
-To drop a column, you may use the `dropColumn` method on the schema builder:
+要删除列，可以使用 schema 构建器上的 `dropColumn` 方法：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1396,7 +1396,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-You may drop multiple columns from a table by passing an array of column names to the `dropColumn` method:
+您可以通过向 `dropColumn` 方法传递列名数组来从表中删除多个列：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1405,30 +1405,30 @@ Schema::table('users', function (Blueprint $table) {
 ```
 
 <a name="available-command-aliases"></a>
-#### Available Command Aliases
+#### 可用的命令别名
 
-Laravel provides several convenient methods related to dropping common types of columns. Each of these methods is described in the table below:
+Laravel 提供了几个与删除常见类型列相关的便捷方法。下表描述了其中的每个方法：
 
 <div class="overflow-auto">
 
-| Command                             | Description                                           |
+| 命令 | 描述 |
 | ----------------------------------- | ----------------------------------------------------- |
-| `$table->dropMorphs('morphable');`  | Drop the `morphable_type` and `morphable_id` columns. |
-| `$table->dropRememberToken();`      | Drop the `remember_token` column.                     |
-| `$table->dropSoftDeletes();`        | Drop the `deleted_at` column.                         |
-| `$table->dropSoftDeletesTz();`      | Alias of `dropSoftDeletes()` method.                  |
-| `$table->dropTimestamps();`         | Drop the `created_at` and `updated_at` columns.       |
-| `$table->dropTimestampsTz();`       | Alias of `dropTimestamps()` method.                   |
+| `$table->dropMorphs('morphable');`  | 删除 `morphable_type` 和 `morphable_id` 列。 |
+| `$table->dropRememberToken();`      | 删除 `remember_token` 列。                     |
+| `$table->dropSoftDeletes();`        | 删除 `deleted_at` 列。                         |
+| `$table->dropSoftDeletesTz();`      | `dropSoftDeletes()` 方法的别名。                  |
+| `$table->dropTimestamps();`         | 删除 `created_at` 和 `updated_at` 列。       |
+| `$table->dropTimestampsTz();`       | `dropTimestamps()` 方法的别名。                   |
 
 </div>
 
 <a name="indexes"></a>
-## Indexes
+## 索引
 
 <a name="creating-indexes"></a>
-### Creating Indexes
+### 创建索引
 
-The Laravel schema builder supports several types of indexes. The following example creates a new `email` column and specifies that its values should be unique. To create the index, we can chain the `unique` method onto the column definition:
+Laravel schema 构建器支持几种类型的索引。以下示例创建一个新的 `email` 列，并指定其值应唯一。要创建该索引，我们可以将 `unique` 方法链式调用到列定义上：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1439,56 +1439,56 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-Alternatively, you may create the index after defining the column. To do so, you should call the `unique` method on the schema builder blueprint. This method accepts the name of the column that should receive a unique index:
+或者，您也可以在定义列之后创建索引。为此，应在 schema 构建器的 blueprint 上调用 `unique` 方法。该方法接受应接收唯一索引的列名：
 
 ```php
 $table->unique('email');
 ```
 
-You may even pass an array of columns to an index method to create a compound (or composite) index:
+您甚至可以向索引方法传递列数组来创建复合（或组合）索引：
 
 ```php
 $table->index(['account_id', 'created_at']);
 ```
 
-When creating an index, Laravel will automatically generate an index name based on the table, column names, and the index type, but you may pass a second argument to the method to specify the index name yourself:
+创建索引时，Laravel 会根据表、列名和索引类型自动生成索引名称，但您可以向该方法传递第二个参数来自己指定索引名称：
 
 ```php
 $table->unique('email', 'unique_email');
 ```
 
 <a name="available-index-types"></a>
-#### Available Index Types
+#### 可用的索引类型
 
-Laravel's schema builder blueprint class provides methods for creating each type of index supported by Laravel. Each index method accepts an optional second argument to specify the name of the index. If omitted, the name will be derived from the names of the table and column(s) used for the index, as well as the index type. Each of the available index methods is described in the table below:
+Laravel 的 schema 构建器 Blueprint 类提供了用于创建 Laravel 支持的每种索引类型的方法。每个索引方法都接受一个可选的第二个参数来指定索引名称。如果省略，名称将根据用于索引的表名和列名以及索引类型派生而来。下表描述了每个可用的索引方法：
 
 <div class="overflow-auto">
 
-| Command                                          | Description                                                    |
+| 命令 | 描述 |
 | ------------------------------------------------ | -------------------------------------------------------------- |
-| `$table->primary('id');`                         | Adds a primary key.                                            |
-| `$table->primary(['id', 'parent_id']);`          | Adds composite keys.                                           |
-| `$table->unique('email');`                       | Adds a unique index.                                           |
-| `$table->index('state');`                        | Adds an index.                                                 |
-| `$table->fullText('body');`                      | Adds a full text index (MariaDB / MySQL / PostgreSQL).         |
-| `$table->fullText('body')->language('english');` | Adds a full text index of the specified language (PostgreSQL). |
-| `$table->spatialIndex('location');`              | Adds a spatial index (except SQLite).                          |
-| `$table->vectorIndex('embedding');`              | Adds a vector index (MariaDB / PostgreSQL).                    |
+| `$table->primary('id');`                         | 添加主键。                                            |
+| `$table->primary(['id', 'parent_id']);`          | 添加复合键。                                           |
+| `$table->unique('email');`                       | 添加唯一索引。                                           |
+| `$table->index('state');`                        | 添加索引。                                                 |
+| `$table->fullText('body');`                      | 添加全文索引（MariaDB / MySQL / PostgreSQL）。         |
+| `$table->fullText('body')->language('english');` | 添加指定语言的全文索引（PostgreSQL）。 |
+| `$table->spatialIndex('location');`              | 添加空间索引（SQLite 除外）。                          |
+| `$table->vectorIndex('embedding');`              | 添加向量索引（MariaDB / PostgreSQL）。                    |
 
 </div>
 
 <a name="online-index-creation"></a>
-#### Online Index Creation
+#### 在线创建索引
 
-By default, creating an index on a large table can lock the table and block reads or writes while the index is being built. When using PostgreSQL or SQL Server, you may chain the `online` method onto an index definition to create the index without locking the table, allowing your application to continue reading and writing data during index creation:
+默认情况下，在大型表上创建索引可能会锁定表，并在构建索引期间阻止读写。使用 PostgreSQL 或 SQL Server 时，您可以将 `online` 方法链式调用到索引定义上，以在不锁定表的情况下创建索引，从而允许应用程序在创建索引期间继续读写数据：
 
 ```php
 $table->unique('email')->online();
 ```
 
-When using PostgreSQL, this adds the `CONCURRENTLY` option to the index creation statement. When using SQL Server, this adds the `WITH (online = on)` option.
+使用 PostgreSQL 时，这会在索引创建语句中添加 `CONCURRENTLY` 选项。使用 SQL Server 时，这会添加 `WITH (online = on)` 选项。
 
-When using MySQL, you may chain the `inplace` modifier onto an index or foreign key definition to specify that the operation should use the `INPLACE` algorithm:
+使用 MySQL 时，您可以将 `inplace` 修饰符链式调用到索引或外键定义上，以指定该操作应使用 `INPLACE` 算法：
 
 ```php
 $table->index('email')->inplace();
@@ -1496,44 +1496,44 @@ $table->index('email')->inplace();
 $table->foreign('user_id')->references('id')->on('users')->inplace();
 ```
 
-The `inplace` modifier may be combined with the `lock` modifier to control table locking during the operation:
+`inplace` 修饰符可以与 `lock` 修饰符组合使用，以控制操作期间的表锁定：
 
 ```php
 $table->index('email')->inplace()->lock('none');
 ```
 
-When using the `inplace` modifier for a foreign key operation, foreign key checks must be disabled.
+对外键操作使用 `inplace` 修饰符时，必须禁用外键检查。
 
-Refer to [MySQL's documentation](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html) to determine which operations support the `INPLACE` algorithm and lock modes.
+请参阅 [MySQL 的文档](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html)以确定哪些操作支持 `INPLACE` 算法和锁模式。
 
 <a name="renaming-indexes"></a>
-### Renaming Indexes
+### 重命名索引
 
-To rename an index, you may use the `renameIndex` method provided by the schema builder blueprint. This method accepts the current index name as its first argument and the desired name as its second argument:
+要重命名索引，可以使用 schema 构建器 blueprint 提供的 `renameIndex` 方法。该方法接受当前索引名称作为第一个参数，期望的名称作为第二个参数：
 
 ```php
 $table->renameIndex('from', 'to');
 ```
 
 <a name="dropping-indexes"></a>
-### Dropping Indexes
+### 删除索引
 
-To drop an index, you must specify the index's name. By default, Laravel automatically assigns an index name based on the table name, the name of the indexed column, and the index type. Here are some examples:
+要删除索引，必须指定索引的名称。默认情况下，Laravel 会根据表名、被索引列的名称和索引类型自动分配索引名称。以下是一些示例：
 
 <div class="overflow-auto">
 
-| Command                                                       | Description                                                 |
+| 命令 | 描述 |
 | ------------------------------------------------------------- | ----------------------------------------------------------- |
-| `$table->dropPrimary('users_id_primary');`                    | Drop a primary key from the "users" table.                  |
-| `$table->dropUnique('users_email_unique');`                   | Drop a unique index from the "users" table.                 |
-| `$table->dropIndex('geo_state_index');`                       | Drop a basic index from the "geo" table.                    |
-| `$table->dropFullText('posts_body_fulltext');`                | Drop a full text index from the "posts" table.              |
-| `$table->dropSpatialIndex('geo_location_spatialindex');`      | Drop a spatial index from the "geo" table  (except SQLite). |
-| `$table->dropVectorIndex('documents_embedding_vectorindex');` | Drop a vector index from the "documents" table.             |
+| `$table->dropPrimary('users_id_primary');`                    | 从 “users” 表删除主键。                  |
+| `$table->dropUnique('users_email_unique');`                   | 从 “users” 表删除唯一索引。                 |
+| `$table->dropIndex('geo_state_index');`                       | 从 “geo” 表删除基本索引。                    |
+| `$table->dropFullText('posts_body_fulltext');`                | 从 “posts” 表删除全文索引。              |
+| `$table->dropSpatialIndex('geo_location_spatialindex');`      | 从 “geo” 表删除空间索引（SQLite 除外）。 |
+| `$table->dropVectorIndex('documents_embedding_vectorindex');` | 从 “documents” 表删除向量索引。             |
 
 </div>
 
-If you pass an array of columns into a method that drops indexes, the conventional index name will be generated based on the table name, columns, and index type:
+如果您将列数组传递给删除索引的方法，则将根据表名、列和索引类型生成约定的索引名称：
 
 ```php
 Schema::table('geo', function (Blueprint $table) {
@@ -1542,9 +1542,9 @@ Schema::table('geo', function (Blueprint $table) {
 ```
 
 <a name="foreign-key-constraints"></a>
-### Foreign Key Constraints
+### 外键约束
 
-Laravel also provides support for creating foreign key constraints, which are used to force referential integrity at the database level. For example, let's define a `user_id` column on the `posts` table that references the `id` column on a `users` table:
+Laravel 还提供对创建外键约束的支持，外键约束用于在数据库级别强制实现引用完整性。例如，让我们在 `posts` 表上定义一个引用 `users` 表 `id` 列的 `user_id` 列：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1557,7 +1557,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-Since this syntax is rather verbose, Laravel provides additional, terser methods that use conventions to provide a better developer experience. When using the `foreignId` method to create your column, the example above can be rewritten like so:
+由于此语法相当冗长，Laravel 提供了额外的更简洁的方法，这些方法使用约定来提供更好的开发者体验。当使用 `foreignId` 方法创建列时，上面的示例可以重写如下：
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1565,7 +1565,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-The `foreignId` method creates an `UNSIGNED BIGINT` equivalent column, while the `constrained` method will use conventions to determine the table and column being referenced. If your table name does not match Laravel's conventions, you may manually provide it to the `constrained` method. In addition, the name that should be assigned to the generated index may be specified as well:
+`foreignId` 方法创建一个 `UNSIGNED BIGINT` 等效列，而 `constrained` 方法将使用约定来确定被引用的表和列。如果您的表名不符合 Laravel 的约定，可以手动将其提供给 `constrained` 方法。此外，还可以指定应分配给生成索引的名称：
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1575,7 +1575,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-You may also specify the desired action for the "on delete" and "on update" properties of the constraint:
+您还可以为约束的“on delete”和“on update”属性指定所需的操作：
 
 ```php
 $table->foreignId('user_id')
@@ -1584,24 +1584,24 @@ $table->foreignId('user_id')
     ->onDelete('cascade');
 ```
 
-An alternative, expressive syntax is also provided for these actions:
+还为这些操作提供了另一种更具表现力的语法：
 
 <div class="overflow-auto">
 
-| Method                        | Description                                       |
+| 方法 | 描述 |
 | ----------------------------- | ------------------------------------------------- |
-| `$table->cascadeOnUpdate();`  | Updates should cascade.                           |
-| `$table->restrictOnUpdate();` | Updates should be restricted.                     |
-| `$table->nullOnUpdate();`     | Updates should set the foreign key value to null. |
-| `$table->noActionOnUpdate();` | No action on updates.                             |
-| `$table->cascadeOnDelete();`  | Deletes should cascade.                           |
-| `$table->restrictOnDelete();` | Deletes should be restricted.                     |
-| `$table->nullOnDelete();`     | Deletes should set the foreign key value to null. |
-| `$table->noActionOnDelete();` | Prevents deletes if child records exist.          |
+| `$table->cascadeOnUpdate();`  | 更新应级联。                           |
+| `$table->restrictOnUpdate();` | 更新应受限。                     |
+| `$table->nullOnUpdate();`     | 更新应将外键值设置为 null。 |
+| `$table->noActionOnUpdate();` | 更新时不采取操作。                             |
+| `$table->cascadeOnDelete();`  | 删除应级联。                           |
+| `$table->restrictOnDelete();` | 删除应受限。                     |
+| `$table->nullOnDelete();`     | 删除时应将外键值设置为 null。 |
+| `$table->noActionOnDelete();` | 如果存在子记录，则阻止删除。          |
 
 </div>
 
-Any additional [column modifiers](#column-modifiers) must be called before the `constrained` method:
+任何额外的[列修饰符](#column-modifiers)都必须在 `constrained` 方法之前调用：
 
 ```php
 $table->foreignId('user_id')
@@ -1610,24 +1610,24 @@ $table->foreignId('user_id')
 ```
 
 <a name="dropping-foreign-keys"></a>
-#### Dropping Foreign Keys
+#### 删除外键
 
-To drop a foreign key, you may use the `dropForeign` method, passing the name of the foreign key constraint to be deleted as an argument. Foreign key constraints use the same naming convention as indexes. In other words, the foreign key constraint name is based on the name of the table and the columns in the constraint, followed by a "\_foreign" suffix:
+要删除外键，可以使用 `dropForeign` 方法，并将要删除的外键约束名称作为参数传入。外键约束使用与索引相同的命名约定。换句话说，外键约束名称基于表名和约束中的列名，后跟 "\_foreign" 后缀：
 
 ```php
 $table->dropForeign('posts_user_id_foreign');
 ```
 
-Alternatively, you may pass an array containing the column name that holds the foreign key to the `dropForeign` method. The array will be converted to a foreign key constraint name using Laravel's constraint naming conventions:
+或者，您可以将包含外键列名的数组传递给 `dropForeign` 方法。该数组将使用 Laravel 的约束命名约定转换为外键约束名称：
 
 ```php
 $table->dropForeign(['user_id']);
 ```
 
 <a name="toggling-foreign-key-constraints"></a>
-#### Toggling Foreign Key Constraints
+#### 切换外键约束
 
-You may enable or disable foreign key constraints within your migrations by using the following methods:
+您可以在迁移中使用以下方法启用或禁用外键约束：
 
 ```php
 Schema::enableForeignKeyConstraints();
@@ -1640,25 +1640,25 @@ Schema::withoutForeignKeyConstraints(function () {
 ```
 
 > [!WARNING]
-> SQLite disables foreign key constraints by default. When using SQLite, make sure to [enable foreign key support](/docs/{{version}}/database#configuration) in your database configuration before attempting to create them in your migrations.
+> SQLite 默认禁用外键约束。使用 SQLite 时，请确保在尝试在迁移中创建外键之前，在数据库配置中[启用外键支持](/docs/{{version}}/database#configuration)。
 
 <a name="events"></a>
-## Events
+## 事件
 
-For convenience, each migration operation will dispatch an [event](/docs/{{version}}/events). With the exception of `SchemaDumped` and `SchemaLoaded`, all of the following events implement the `Illuminate\Contracts\Database\Events\MigrationEvent` interface:
+为了方便起见，每个迁移操作都会分发一个[事件](/docs/{{version}}/events)。除 `SchemaDumped` 和 `SchemaLoaded` 之外，以下所有事件都实现了 `Illuminate\Contracts\Database\Events\MigrationEvent` 接口：
 
 <div class="overflow-auto">
 
-| Class                                            | Description                                      |
+| 类 | 描述 |
 | ------------------------------------------------ | ------------------------------------------------ |
-| `Illuminate\Database\Events\DatabaseRefreshed`   | The `migrate:fresh` or `migrate:refresh` command has finished. |
-| `Illuminate\Database\Events\MigrationsStarted`   | A batch of migrations is about to be executed.   |
-| `Illuminate\Database\Events\MigrationsEnded`     | A batch of migrations has finished.              |
-| `Illuminate\Database\Events\MigrationStarted`    | A single migration is about to be executed.      |
-| `Illuminate\Database\Events\MigrationEnded`      | A single migration has finished.                 |
-| `Illuminate\Database\Events\MigrationFailed`     | A single migration has failed.                   |
-| `Illuminate\Database\Events\NoPendingMigrations` | A migration command found no pending migrations. |
-| `Illuminate\Database\Events\SchemaDumped`        | A database schema dump has finished.             |
-| `Illuminate\Database\Events\SchemaLoaded`        | An existing database schema dump has loaded.     |
+| `Illuminate\Database\Events\DatabaseRefreshed`   | `migrate:fresh` 或 `migrate:refresh` 命令已完成。 |
+| `Illuminate\Database\Events\MigrationsStarted`   | 一批迁移即将执行。   |
+| `Illuminate\Database\Events\MigrationsEnded`     | 一批迁移已完成。              |
+| `Illuminate\Database\Events\MigrationStarted`    | 单个迁移即将执行。      |
+| `Illuminate\Database\Events\MigrationEnded`      | 单个迁移已完成。                 |
+| `Illuminate\Database\Events\MigrationFailed`     | 单个迁移已失败。                   |
+| `Illuminate\Database\Events\NoPendingMigrations` | 迁移命令未找到待定迁移。 |
+| `Illuminate\Database\Events\SchemaDumped`        | 数据库 schema 转储已完成。             |
+| `Illuminate\Database\Events\SchemaLoaded`        | 现有数据库 schema 转储已加载。     |
 
 </div>

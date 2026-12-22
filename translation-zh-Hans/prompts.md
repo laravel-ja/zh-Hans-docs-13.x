@@ -1,65 +1,65 @@
-# Prompts
+# Laravel Prompts
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Available Prompts](#available-prompts)
-    - [Text](#text)
-    - [Textarea](#textarea)
-    - [Number](#number)
-    - [Password](#password)
-    - [Confirm](#confirm)
-    - [Select](#select)
-    - [Multi-select](#multiselect)
-    - [Suggest](#suggest)
-    - [Search](#search)
-    - [Multi-search](#multisearch)
-    - [Pause](#pause)
-    - [Autocomplete](#autocomplete)
-- [Transforming Input Before Validation](#transforming-input-before-validation)
-- [Forms](#forms)
-- [Informational Messages](#informational-messages)
-- [Callouts](#callouts)
-- [Tables](#tables)
-- [Spin](#spin)
-- [Progress Bar](#progress)
-- [Task](#task)
-- [Stream](#stream)
-- [Terminal Title](#terminal-title)
-- [Clearing the Terminal](#clear)
-- [Terminal Considerations](#terminal-considerations)
-- [Unsupported Environments and Fallbacks](#fallbacks)
-- [Testing](#testing)
+- [简介](#introduction)
+- [安装](#installation)
+- [可用的提示](#available-prompts)
+    - [文本](#text)
+    - [文本域](#textarea)
+    - [数字](#number)
+    - [密码](#password)
+    - [确认](#confirm)
+    - [选择](#select)
+    - [多选](#multiselect)
+    - [建议](#suggest)
+    - [搜索](#search)
+    - [多选搜索](#multisearch)
+    - [暂停](#pause)
+    - [自动补全](#autocomplete)
+- [在验证前转换输入](#transforming-input-before-validation)
+- [表单](#forms)
+- [信息消息](#informational-messages)
+- [标注框](#callouts)
+- [表格](#tables)
+- [旋转指示器](#spin)
+- [进度条](#progress)
+- [任务](#task)
+- [流式输出](#stream)
+- [终端标题](#terminal-title)
+- [清空终端](#clear)
+- [终端注意事项](#terminal-considerations)
+- [不受支持的环境与回退](#fallbacks)
+- [测试](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Prompts](https://github.com/laravel/prompts) is a PHP package for adding beautiful and user-friendly forms to your command-line applications, with browser-like features including placeholder text and validation.
+[Laravel Prompts](https://github.com/laravel/prompts) 是一个 PHP 包，用于为您的命令行应用程序添加美观且用户友好的表单，并提供类似浏览器的功能，包括占位符文本和验证。
 
 <img src="https://laravel.com/img/docs/prompts-example.png">
 
-Laravel Prompts is perfect for accepting user input in your [Artisan console commands](/docs/{{version}}/artisan#writing-commands), but it may also be used in any command-line PHP project.
+Laravel Prompts 非常适合在您的 [Artisan 控制台命令](/docs/{{version}}/artisan#writing-commands)中接收用户输入，但它也可以用于任何命令行 PHP 项目。
 
 > [!NOTE]
-> Laravel Prompts supports macOS, Linux, and Windows with WSL. For more information, please see our documentation on [unsupported environments & fallbacks](#fallbacks).
+> Laravel Prompts 支持 macOS、Linux 以及带 WSL 的 Windows。有关更多信息，请参阅我们关于[不受支持的环境与回退](#fallbacks)的文档。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-Laravel Prompts is already included with the latest release of Laravel.
+Laravel Prompts 已随 Laravel 的最新版本一同提供。
 
-Laravel Prompts may also be installed in your other PHP projects by using the Composer package manager:
+您也可以使用 Composer 包管理器将 Laravel Prompts 安装到您的其他 PHP 项目中：
 
 ```shell
 composer require laravel/prompts
 ```
 
 <a name="available-prompts"></a>
-## Available Prompts
+## 可用的提示
 
 <a name="text"></a>
-### Text
+### 文本
 
-The `text` function will prompt the user with the given question, accept their input, and then return it:
+`text` 函数会以给定的问题提示用户，接受他们的输入，然后将其返回：
 
 ```php
 use function Laravel\Prompts\text;
@@ -67,7 +67,7 @@ use function Laravel\Prompts\text;
 $name = text('What is your name?');
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+您还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = text(
@@ -79,9 +79,9 @@ $name = text(
 ```
 
 <a name="text-required"></a>
-#### Required Values
+#### 必填值
 
-If you require a value to be entered, you may pass the `required` argument:
+如果您要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $name = text(
@@ -90,7 +90,7 @@ $name = text(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $name = text(
@@ -100,9 +100,9 @@ $name = text(
 ```
 
 <a name="text-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $name = text(
@@ -115,9 +115,9 @@ $name = text(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $name = text(
@@ -127,9 +127,9 @@ $name = text(
 ```
 
 <a name="textarea"></a>
-### Textarea
+### 文本域
 
-The `textarea` function will prompt the user with the given question, accept their input via a multi-line textarea, and then return it:
+`textarea` 函数会以给定的问题提示用户，通过多行文本域接受他们的输入，然后将其返回：
 
 ```php
 use function Laravel\Prompts\textarea;
@@ -137,7 +137,7 @@ use function Laravel\Prompts\textarea;
 $story = textarea('Tell me a story.');
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+您还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $story = textarea(
@@ -148,9 +148,9 @@ $story = textarea(
 ```
 
 <a name="textarea-required"></a>
-#### Required Values
+#### 必填值
 
-If you require a value to be entered, you may pass the `required` argument:
+如果您要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $story = textarea(
@@ -159,7 +159,7 @@ $story = textarea(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $story = textarea(
@@ -169,9 +169,9 @@ $story = textarea(
 ```
 
 <a name="textarea-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $story = textarea(
@@ -184,9 +184,9 @@ $story = textarea(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $story = textarea(
@@ -196,9 +196,9 @@ $story = textarea(
 ```
 
 <a name="number"></a>
-### Number
+### 数字
 
-The `number` function will prompt the user with the given question, accept their numeric input, and then return it. The `number` function allows the user to use the up and down arrow keys to manipulate the number:
+`number` 函数会以给定的问题提示用户，接受他们的数字输入，然后将其返回。`number` 函数允许用户使用上下方向键来调整数字：
 
 ```php
 use function Laravel\Prompts\number;
@@ -206,7 +206,7 @@ use function Laravel\Prompts\number;
 $number = number('How many copies would you like?');
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+您还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = number(
@@ -218,9 +218,9 @@ $name = number(
 ```
 
 <a name="number-required"></a>
-#### Required Values
+#### 必填值
 
-If you require a value to be entered, you may pass the `required` argument:
+如果您要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $copies = number(
@@ -229,7 +229,7 @@ $copies = number(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $copies = number(
@@ -239,9 +239,9 @@ $copies = number(
 ```
 
 <a name="number-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $copies = number(
@@ -254,9 +254,9 @@ $copies = number(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $copies = number(
@@ -266,9 +266,9 @@ $copies = number(
 ```
 
 <a name="password"></a>
-### Password
+### 密码
 
-The `password` function is similar to the `text` function, but the user's input will be masked as they type in the console. This is useful when asking for sensitive information such as passwords:
+`password` 函数与 `text` 函数类似，但用户在控制台中输入时，其输入将被遮蔽。这在询问密码等敏感信息时非常有用：
 
 ```php
 use function Laravel\Prompts\password;
@@ -276,7 +276,7 @@ use function Laravel\Prompts\password;
 $password = password('What is your password?');
 ```
 
-You may also include placeholder text and an informational hint:
+您还可以包含占位符文本和信息提示：
 
 ```php
 $password = password(
@@ -287,9 +287,9 @@ $password = password(
 ```
 
 <a name="password-required"></a>
-#### Required Values
+#### 必填值
 
-If you require a value to be entered, you may pass the `required` argument:
+如果您要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $password = password(
@@ -298,7 +298,7 @@ $password = password(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $password = password(
@@ -308,9 +308,9 @@ $password = password(
 ```
 
 <a name="password-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $password = password(
@@ -322,9 +322,9 @@ $password = password(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $password = password(
@@ -334,9 +334,9 @@ $password = password(
 ```
 
 <a name="confirm"></a>
-### Confirm
+### 确认
 
-If you need to ask the user for a "yes or no" confirmation, you may use the `confirm` function. Users may use the arrow keys or press `y` or `n` to select their response. This function will return either `true` or `false`.
+如果您需要向用户请求“是或否”确认，可以使用 `confirm` 函数。用户可以使用方向键，或按 `y` 或 `n` 来选择其响应。该函数将返回 `true` 或 `false`。
 
 ```php
 use function Laravel\Prompts\confirm;
@@ -344,7 +344,7 @@ use function Laravel\Prompts\confirm;
 $confirmed = confirm('Do you accept the terms?');
 ```
 
-You may also include a default value, customized wording for the "Yes" and "No" labels, and an informational hint:
+您还可以包含默认值、为“是”和“否”标签自定义的措辞，以及信息提示：
 
 ```php
 $confirmed = confirm(
@@ -357,9 +357,9 @@ $confirmed = confirm(
 ```
 
 <a name="confirm-required"></a>
-#### Requiring "Yes"
+#### 要求选择“是”
 
-If necessary, you may require your users to select "Yes" by passing the `required` argument:
+如有必要，您可以通过传递 `required` 参数来要求用户选择“是”：
 
 ```php
 $confirmed = confirm(
@@ -368,7 +368,7 @@ $confirmed = confirm(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $confirmed = confirm(
@@ -378,9 +378,9 @@ $confirmed = confirm(
 ```
 
 <a name="select"></a>
-### Select
+### 选择
 
-If you need the user to select from a predefined set of choices, you may use the `select` function:
+如果您需要用户从预定义的一组选项中进行选择，可以使用 `select` 函数：
 
 ```php
 use function Laravel\Prompts\select;
@@ -391,7 +391,7 @@ $role = select(
 );
 ```
 
-You may also specify the default choice and an informational hint:
+您还可以指定默认选项和信息提示：
 
 ```php
 $role = select(
@@ -402,7 +402,7 @@ $role = select(
 );
 ```
 
-You may also pass an associative array to the `options` argument to have the selected key returned instead of its value:
+您还可以向 `options` 参数传递关联数组，这样返回的将是所选选项的键而不是其值：
 
 ```php
 $role = select(
@@ -416,7 +416,7 @@ $role = select(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by passing the `scroll` argument:
+列表开始滚动之前最多显示五个选项。您可以通过传递 `scroll` 参数来自定义此行为：
 
 ```php
 $role = select(
@@ -427,9 +427,9 @@ $role = select(
 ```
 
 <a name="select-info"></a>
-#### Secondary Information
+#### 辅助信息
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+`info` 参数可用于显示当前高亮选项的额外信息。当提供闭包时，它将接收当前高亮选项的值，并应返回字符串或 `null`：
 
 ```php
 $role = select(
@@ -448,7 +448,7 @@ $role = select(
 );
 ```
 
-You may also pass a static string to the `info` argument if the information does not depend on the highlighted option:
+如果信息不依赖于高亮选项，您也可以向 `info` 参数传递静态字符串：
 
 ```php
 $role = select(
@@ -459,9 +459,9 @@ $role = select(
 ```
 
 <a name="select-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Unlike other prompt functions, the `select` function doesn't accept the `required` argument because it is not possible to select nothing. However, you may pass a closure to the `validate` argument if you need to present an option but prevent it from being selected:
+与其他提示函数不同，`select` 函数不接受 `required` 参数，因为不可能什么都不选。但是，如果您需要显示某个选项但阻止其被选中，可以向 `validate` 参数传递闭包：
 
 ```php
 $role = select(
@@ -478,12 +478,12 @@ $role = select(
 );
 ```
 
-If the `options` argument is an associative array, then the closure will receive the selected key, otherwise it will receive the selected value. The closure may return an error message, or `null` if the validation passes.
+如果 `options` 参数是关联数组，则该闭包将接收所选的键，否则它将接收所选的值。该闭包可以返回错误消息，或者在验证通过时返回 `null`。
 
 <a name="multiselect"></a>
-### Multi-select
+### 多选
 
-If you need the user to be able to select multiple options, you may use the `multiselect` function:
+如果您需要用户能够选择多个选项，可以使用 `multiselect` 函数：
 
 ```php
 use function Laravel\Prompts\multiselect;
@@ -494,7 +494,7 @@ $permissions = multiselect(
 );
 ```
 
-You may also specify default choices and an informational hint:
+您还可以指定默认选项和信息提示：
 
 ```php
 use function Laravel\Prompts\multiselect;
@@ -507,7 +507,7 @@ $permissions = multiselect(
 );
 ```
 
-You may also pass an associative array to the `options` argument to return the selected options' keys instead of their values:
+您还可以向 `options` 参数传递关联数组，以返回所选选项的键而不是它们的值：
 
 ```php
 $permissions = multiselect(
@@ -522,7 +522,7 @@ $permissions = multiselect(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by passing the `scroll` argument:
+列表开始滚动之前最多显示五个选项。您可以通过传递 `scroll` 参数来自定义此行为：
 
 ```php
 $categories = multiselect(
@@ -533,9 +533,9 @@ $categories = multiselect(
 ```
 
 <a name="multiselect-info"></a>
-#### Secondary Information
+#### 辅助信息
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+`info` 参数可用于显示当前高亮选项的额外信息。当提供闭包时，它将接收当前高亮选项的值，并应返回字符串或 `null`：
 
 ```php
 $permissions = multiselect(
@@ -557,9 +557,9 @@ $permissions = multiselect(
 ```
 
 <a name="multiselect-required"></a>
-#### Requiring a Value
+#### 要求提供值
 
-By default, the user may select zero or more options. You may pass the `required` argument to enforce one or more options instead:
+默认情况下，用户可以选择零个或多个选项。您可以传递 `required` 参数来强制要求至少选择一个选项：
 
 ```php
 $categories = multiselect(
@@ -569,7 +569,7 @@ $categories = multiselect(
 );
 ```
 
-If you would like to customize the validation message, you may provide a string to the `required` argument:
+如果您想自定义验证消息，可以向 `required` 参数提供一个字符串：
 
 ```php
 $categories = multiselect(
@@ -580,9 +580,9 @@ $categories = multiselect(
 ```
 
 <a name="multiselect-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-You may pass a closure to the `validate` argument if you need to present an option but prevent it from being selected:
+如果您需要显示某个选项但阻止其被选中，可以向 `validate` 参数传递闭包：
 
 ```php
 $permissions = multiselect(
@@ -599,12 +599,12 @@ $permissions = multiselect(
 );
 ```
 
-If the `options` argument is an associative array then the closure will receive the selected keys, otherwise it will receive the selected values. The closure may return an error message, or `null` if the validation passes.
+如果 `options` 参数是关联数组，则该闭包将接收所选的键，否则它将接收所选的值。该闭包可以返回错误消息，或者在验证通过时返回 `null`。
 
 <a name="suggest"></a>
-### Suggest
+### 建议
 
-The `suggest` function can be used to provide auto-completion for possible choices. The user can still provide any answer, regardless of the auto-completion hints:
+`suggest` 函数可用于为可能的选项提供自动补全。无论自动补全提示如何，用户仍然可以提供任何答案：
 
 ```php
 use function Laravel\Prompts\suggest;
@@ -612,7 +612,7 @@ use function Laravel\Prompts\suggest;
 $name = suggest('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-Alternatively, you may pass a closure as the second argument to the `suggest` function. The closure will be called each time the user types an input character. The closure should accept a string parameter containing the user's input so far and return an array of options for auto-completion:
+或者，您可以将闭包作为第二个参数传递给 `suggest` 函数。每次用户输入字符时都会调用该闭包。该闭包应接受一个包含用户目前输入内容的字符串参数，并返回一个用于自动补全的选项数组：
 
 ```php
 $name = suggest(
@@ -622,7 +622,7 @@ $name = suggest(
 );
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+您还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = suggest(
@@ -635,9 +635,9 @@ $name = suggest(
 ```
 
 <a name="suggest-info"></a>
-#### Secondary Information
+#### 辅助信息
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+`info` 参数可用于显示当前高亮选项的额外信息。当提供闭包时，它将接收当前高亮选项的值，并应返回字符串或 `null`：
 
 ```php
 $name = suggest(
@@ -652,9 +652,9 @@ $name = suggest(
 ```
 
 <a name="suggest-required"></a>
-#### Required Values
+#### 必填值
 
-If you require a value to be entered, you may pass the `required` argument:
+如果您要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $name = suggest(
@@ -664,7 +664,7 @@ $name = suggest(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $name = suggest(
@@ -675,9 +675,9 @@ $name = suggest(
 ```
 
 <a name="suggest-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $name = suggest(
@@ -691,9 +691,9 @@ $name = suggest(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-Alternatively, you may leverage the power of Laravel's [validator](/docs/{{version}}/validation). To do so, provide an array containing the name of the attribute and the desired validation rules to the `validate` argument:
+或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $name = suggest(
@@ -704,9 +704,9 @@ $name = suggest(
 ```
 
 <a name="search"></a>
-### Search
+### 搜索
 
-If you have a lot of options for the user to select from, the `search` function allows the user to type a search query to filter the results before using the arrow keys to select an option:
+如果您有很多选项供用户选择，`search` 函数允许用户输入搜索查询来筛选结果，然后使用方向键选择选项：
 
 ```php
 use function Laravel\Prompts\search;
@@ -719,9 +719,9 @@ $id = search(
 );
 ```
 
-The closure will receive the text that has been typed by the user so far and must return an array of options. If you return an associative array then the selected option's key will be returned, otherwise its value will be returned instead.
+该闭包将接收用户目前输入的文本，并且必须返回一个选项数组。如果您返回关联数组，则会返回所选选项的键，否则将返回其值。
 
-When filtering an array where you intend to return the value, you should use the `array_values` function or the `values` Collection method to ensure the array doesn't become associative:
+当筛选数组并且打算返回值时，您应该使用 `array_values` 函数或 `values` Collection 方法，以确保数组不会变成关联数组：
 
 ```php
 $names = collect(['Taylor', 'Abigail']);
@@ -735,7 +735,7 @@ $selected = search(
 );
 ```
 
-You may also include placeholder text and an informational hint:
+您还可以包含占位符文本和信息提示：
 
 ```php
 $id = search(
@@ -748,7 +748,7 @@ $id = search(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by passing the `scroll` argument:
+列表开始滚动之前最多显示五个选项。您可以通过传递 `scroll` 参数来自定义此行为：
 
 ```php
 $id = search(
@@ -761,9 +761,9 @@ $id = search(
 ```
 
 <a name="search-info"></a>
-#### Secondary Information
+#### 辅助信息
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+`info` 参数可用于显示当前高亮选项的额外信息。当提供闭包时，它将接收当前高亮选项的值，并应返回字符串或 `null`：
 
 ```php
 $id = search(
@@ -776,9 +776,9 @@ $id = search(
 ```
 
 <a name="search-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-If you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+如果您想执行额外的验证逻辑，可以向 `validate` 参数传递闭包：
 
 ```php
 $id = search(
@@ -796,12 +796,12 @@ $id = search(
 );
 ```
 
-If the `options` closure returns an associative array, then the closure will receive the selected key, otherwise, it will receive the selected value. The closure may return an error message, or `null` if the validation passes.
+如果 `options` 闭包返回关联数组，则该闭包将接收所选的键，否则它将接收所选的值。该闭包可以返回错误消息，或者在验证通过时返回 `null`。
 
 <a name="multisearch"></a>
-### Multi-search
+### 多选搜索
 
-If you have a lot of searchable options and need the user to be able to select multiple items, the `multisearch` function allows the user to type a search query to filter the results before using the arrow keys and space-bar to select options:
+如果您有很多可搜索的选项，并且需要用户能够选择多个项目，`multisearch` 函数允许用户输入搜索查询来筛选结果，然后使用方向键和空格键选择选项：
 
 ```php
 use function Laravel\Prompts\multisearch;
@@ -814,9 +814,9 @@ $ids = multisearch(
 );
 ```
 
-The closure will receive the text that has been typed by the user so far and must return an array of options. If you return an associative array then the selected options' keys will be returned; otherwise, their values will be returned instead.
+该闭包将接收用户目前输入的文本，并且必须返回一个选项数组。如果您返回关联数组，则会返回所选选项的键；否则将返回它们的值。
 
-When filtering an array where you intend to return the value, you should use the `array_values` function or the `values` Collection method to ensure the array doesn't become associative:
+当筛选数组并且打算返回值时，您应该使用 `array_values` 函数或 `values` Collection 方法，以确保数组不会变成关联数组：
 
 ```php
 $names = collect(['Taylor', 'Abigail']);
@@ -830,7 +830,7 @@ $selected = multisearch(
 );
 ```
 
-You may also include placeholder text and an informational hint:
+您还可以包含占位符文本和信息提示：
 
 ```php
 $ids = multisearch(
@@ -843,7 +843,7 @@ $ids = multisearch(
 );
 ```
 
-Up to five options will be displayed before the list begins to scroll. You may customize this by providing the `scroll` argument:
+列表开始滚动之前最多显示五个选项。您可以通过提供 `scroll` 参数来自定义此行为：
 
 ```php
 $ids = multisearch(
@@ -856,9 +856,9 @@ $ids = multisearch(
 ```
 
 <a name="multisearch-info"></a>
-#### Secondary Information
+#### 辅助信息
 
-The `info` argument may be used to display additional information about the currently highlighted option. When a closure is provided, it will receive the value of the currently highlighted option and should return a string or `null`:
+`info` 参数可用于显示当前高亮选项的额外信息。当提供闭包时，它将接收当前高亮选项的值，并应返回字符串或 `null`：
 
 ```php
 $ids = multisearch(
@@ -871,9 +871,9 @@ $ids = multisearch(
 ```
 
 <a name="multisearch-required"></a>
-#### Requiring a Value
+#### 要求提供值
 
-By default, the user may select zero or more options. You may pass the `required` argument to enforce one or more options instead:
+默认情况下，用户可以选择零个或多个选项。您可以传递 `required` 参数来强制要求至少选择一个选项：
 
 ```php
 $ids = multisearch(
@@ -885,7 +885,7 @@ $ids = multisearch(
 );
 ```
 
-If you would like to customize the validation message, you may also provide a string to the `required` argument:
+如果您想自定义验证消息，也可以向 `required` 参数提供一个字符串：
 
 ```php
 $ids = multisearch(
@@ -898,9 +898,9 @@ $ids = multisearch(
 ```
 
 <a name="multisearch-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-If you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+如果您想执行额外的验证逻辑，可以向 `validate` 参数传递闭包：
 
 ```php
 $ids = multisearch(
@@ -918,12 +918,12 @@ $ids = multisearch(
 );
 ```
 
-If the `options` closure returns an associative array, then the closure will receive the selected keys; otherwise, it will receive the selected values. The closure may return an error message, or `null` if the validation passes.
+如果 `options` 闭包返回关联数组，则该闭包将接收所选的键；否则，它将接收所选的值。该闭包可以返回错误消息，或者在验证通过时返回 `null`。
 
 <a name="pause"></a>
-### Pause
+### 暂停
 
-The `pause` function may be used to display informational text to the user and wait for them to confirm their desire to proceed by pressing the Enter / Return key:
+`pause` 函数可用于向用户显示信息文本，并等待他们按下 Enter / Return 键确认继续：
 
 ```php
 use function Laravel\Prompts\pause;
@@ -932,9 +932,9 @@ pause('Press ENTER to continue.');
 ```
 
 <a name="autocomplete"></a>
-### Autocomplete
+### 自动补全
 
-The `autocomplete` function can be used to provide inline auto-completion for possible choices. As the user types, suggestions that match their input will appear as ghost text that can be accepted by pressing `Tab` or the right arrow key:
+`autocomplete` 函数可用于为可能的选项提供内联自动补全。当用户输入时，与其输入匹配的建议将作为幽灵文本出现，按下 `Tab` 或右方向键即可接受：
 
 ```php
 use function Laravel\Prompts\autocomplete;
@@ -945,7 +945,7 @@ $name = autocomplete(
 );
 ```
 
-You may also include placeholder text, a default value, and an informational hint:
+您还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = autocomplete(
@@ -958,9 +958,9 @@ $name = autocomplete(
 ```
 
 <a name="autocomplete-closure"></a>
-#### Dynamic Options
+#### 动态选项
 
-You may also pass a closure to dynamically generate options based on the user's input. The closure will be called each time the user types a character and should return an array of options for auto-completion:
+您还可以传递闭包，根据用户的输入动态生成选项。每次用户输入字符时都会调用该闭包，它应返回一个用于自动补全的选项数组：
 
 ```php
 $file = autocomplete(
@@ -973,9 +973,9 @@ $file = autocomplete(
 ```
 
 <a name="autocomplete-required"></a>
-#### Required Values
+#### 必填值
 
-If you require a value to be entered, you may pass the `required` argument:
+如果您要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $name = autocomplete(
@@ -985,7 +985,7 @@ $name = autocomplete(
 );
 ```
 
-If you would like to customize the validation message, you may also pass a string:
+如果您想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $name = autocomplete(
@@ -996,9 +996,9 @@ $name = autocomplete(
 ```
 
 <a name="autocomplete-validation"></a>
-#### Additional Validation
+#### 额外验证
 
-Finally, if you would like to perform additional validation logic, you may pass a closure to the `validate` argument:
+最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $name = autocomplete(
@@ -1012,12 +1012,12 @@ $name = autocomplete(
 );
 ```
 
-The closure will receive the value that has been entered and may return an error message, or `null` if the validation passes.
+该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
 <a name="transforming-input-before-validation"></a>
-## Transforming Input Before Validation
+## 在验证前转换输入
 
-Sometimes you may want to transform the prompt input before validation takes place. For example, you may wish to remove white space from any provided strings. To accomplish this, many of the prompt functions provide a `transform` argument, which accepts a closure:
+有时您可能希望在验证发生之前转换提示输入。例如，您可能希望从提供的字符串中移除空白。为此，许多提示函数都提供了 `transform` 参数，它接受一个闭包：
 
 ```php
 $name = text(
@@ -1032,9 +1032,9 @@ $name = text(
 ```
 
 <a name="forms"></a>
-## Forms
+## 表单
 
-Often, you will have multiple prompts that will be displayed in sequence to collect information before performing additional actions. You may use the `form` function to create a grouped set of prompts for the user to complete:
+通常，您会有多个提示依次显示，以在执行其他操作之前收集信息。您可以使用 `form` 函数创建一组分组的提示供用户填写：
 
 ```php
 use function Laravel\Prompts\form;
@@ -1046,7 +1046,7 @@ $responses = form()
     ->submit();
 ```
 
-The `submit` method will return a numerically indexed array containing all of the responses from the form's prompts. However, you may provide a name for each prompt via the `name` argument. When a name is provided, the named prompt's response may be accessed via that name:
+`submit` 方法将返回一个以数字索引的数组，其中包含表单中所有提示的响应。但是，您可以通过 `name` 参数为每个提示提供一个名称。当提供了名称时，可以通过该名称访问指定提示的响应：
 
 ```php
 use App\Models\User;
@@ -1068,9 +1068,9 @@ User::create([
 ]);
 ```
 
-The primary benefit of using the `form` function is the ability for the user to return to previous prompts in the form using `CTRL + U`. This allows the user to fix mistakes or alter selections without needing to cancel and restart the entire form.
+使用 `form` 函数的主要好处是用户能够使用 `CTRL + U` 返回表单中的上一个提示。这使用户可以修正错误或更改选择，而无需取消并重新开始整个表单。
 
-If you need more granular control over a prompt in a form, you may invoke the `add` method instead of calling one of the prompt functions directly. The `add` method is passed all previous responses provided by the user:
+如果您需要对表单中的提示进行更细粒度的控制，可以调用 `add` 方法，而不是直接调用某个提示函数。`add` 方法会接收用户提供的所有先前响应：
 
 ```php
 use function Laravel\Prompts\form;
@@ -1088,9 +1088,9 @@ outro("Your name is {$responses['name']} and you are {$responses['age']} years o
 ```
 
 <a name="informational-messages"></a>
-## Informational Messages
+## 信息消息
 
-The `note`, `info`, `warning`, `error`, and `alert` functions may be used to display informational messages:
+`note`、`info`、`warning`、`error` 和 `alert` 函数可用于显示信息消息：
 
 ```php
 use function Laravel\Prompts\info;
@@ -1099,9 +1099,9 @@ info('Package installed successfully.');
 ```
 
 <a name="callouts"></a>
-## Callouts
+## 标注框
 
-The `callout` function displays a boxed message with a label and content. Callouts are useful for displaying important information that should stand out, such as deployment summaries, error details, or status updates:
+`callout` 函数显示带有标签和内容的带框消息。标注框非常适合显示需要突出的重要信息，例如部署摘要、错误详情或状态更新：
 
 ```php
 use function Laravel\Prompts\callout;
@@ -1112,7 +1112,7 @@ callout(
 );
 ```
 
-You may pass `warning` or `error` as the `type` argument to change the callout's visual style:
+您可以传递 `warning` 或 `error` 作为 `type` 参数来更改标注框的视觉样式：
 
 ```php
 callout(
@@ -1128,7 +1128,7 @@ callout(
 );
 ```
 
-The `info` argument adds a footer line to the callout, which is useful for displaying metadata like IDs or timestamps:
+`info` 参数会在标注框中添加一行页脚，这对于显示诸如 ID 或时间戳之类的元数据非常有用：
 
 ```php
 callout(
@@ -1139,9 +1139,9 @@ callout(
 ```
 
 <a name="callout-rich-content"></a>
-#### Rich Content
+#### 富内容
 
-Instead of passing a string, you may pass an array of strings and elements to build rich, structured callouts. The `Element` class provides factory methods for creating headings, bulleted lists, numbered lists, key-value lists, and links:
+除了传递字符串，您还可以传递由字符串和元素组成的数组来构建丰富的结构化标注框。`Element` 类提供了用于创建标题、无序列表、有序列表、键值列表和链接的工厂方法：
 
 ```php
 use Laravel\Prompts\Elements\Element;
@@ -1165,7 +1165,7 @@ callout('Deployment Summary', [
 ]);
 ```
 
-You may also use `Element::keyValueList` to display labeled data:
+您也可以使用 `Element::keyValueList` 来显示带标签的数据：
 
 ```php
 callout('Database Connection Failed', [
@@ -1179,7 +1179,7 @@ callout('Database Connection Failed', [
 ], type: 'error');
 ```
 
-The `Element::link` method creates a clickable hyperlink in terminals that support [OSC 8](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda). You may provide a URL alone, or a URL with a custom label:
+`Element::link` 方法会在支持 [OSC 8](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda) 的终端中创建可点击的超链接。您可以只提供 URL，或提供带有自定义标签的 URL：
 
 ```php
 callout('Server Health Check', [
@@ -1190,12 +1190,12 @@ callout('Server Health Check', [
 ]);
 ```
 
-If no label is provided, the URL itself will be displayed as the link text.
+如果未提供标签，URL 本身将作为链接文本显示。
 
 <a name="tables"></a>
-## Tables
+## 表格
 
-The `table` function makes it easy to display multiple rows and columns of data. All you need to do is provide the column names and the data for the table:
+`table` 函数使显示多行多列的数据变得简单。您只需提供表的列名和数据即可：
 
 ```php
 use function Laravel\Prompts\table;
@@ -1207,9 +1207,9 @@ table(
 ```
 
 <a name="spin"></a>
-## Spin
+## 旋转指示器
 
-The `spin` function displays a spinner along with an optional message while executing a specified callback. It serves to indicate ongoing processes and returns the callback's results upon completion:
+`spin` 函数在执行指定的回调时显示一个旋转指示器以及可选的消息。它用于指示正在进行的进程，并在完成时返回回调的结果：
 
 ```php
 use function Laravel\Prompts\spin;
@@ -1221,12 +1221,12 @@ $response = spin(
 ```
 
 > [!WARNING]
-> The `spin` function requires the [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension to animate the spinner. When this extension is not available, a static version of the spinner will appear instead.
+> `spin` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展来为旋转指示器制作动画。当此扩展不可用时，将改为显示静态版本的旋转指示器。
 
 <a name="progress"></a>
-## Progress Bars
+## 进度条
 
-For long running tasks, it can be helpful to show a progress bar that informs users how complete the task is. Using the `progress` function, Laravel will display a progress bar and advance its progress for each iteration over a given iterable value:
+对于长时间运行的任务，显示进度条来告知用户任务的完成进度会很有帮助。使用 `progress` 函数，Laravel 将显示进度条，并在遍历给定可迭代值的每次迭代时推进其进度：
 
 ```php
 use function Laravel\Prompts\progress;
@@ -1238,9 +1238,9 @@ $users = progress(
 );
 ```
 
-The `progress` function acts like a map function and will return an array containing the return value of each iteration of your callback.
+`progress` 函数的作用类似于 map 函数，它将返回一个数组，其中包含回调每次迭代的返回值。
 
-The callback may also accept the `Laravel\Prompts\Progress` instance, allowing you to modify the label and hint on each iteration:
+回调也可以接受 `Laravel\Prompts\Progress` 实例，允许您在每次迭代时修改标签和提示：
 
 ```php
 $users = progress(
@@ -1257,7 +1257,7 @@ $users = progress(
 );
 ```
 
-Sometimes, you may need more manual control over how a progress bar is advanced. First, define the total number of steps the process will iterate through. Then, advance the progress bar via the `advance` method after processing each item:
+有时，您可能需要对进度条的推进方式进行更多手动控制。首先，定义进程将迭代的总步数。然后，在处理每个项目后通过 `advance` 方法推进进度条：
 
 ```php
 $progress = progress(label: 'Updating users', steps: 10);
@@ -1276,9 +1276,9 @@ $progress->finish();
 ```
 
 <a name="task"></a>
-## Task
+## 任务
 
-The `task` function displays a labeled task with a spinner and a scrolling live output area while a given callback is executing. It is ideal for wrapping long-running processes such as dependency installation or deployment scripts, providing real-time visibility into what is happening:
+`task` 函数在执行给定回调时显示一个带标签的任务，其中包含旋转指示器和滚动的实时输出区域。它非常适合封装依赖安装或部署脚本等长时间运行的进程，提供对正在发生的事情的实时可见性：
 
 ```php
 use function Laravel\Prompts\task;
@@ -1291,15 +1291,15 @@ task(
 );
 ```
 
-The callback receives a `Logger` instance that you may use to display log lines, status messages, and streamed text in the task's output area.
+该回调会接收一个 `Logger` 实例，您可以使用它在任务的输出区域中显示日志行、状态消息和流式文本。
 
 > [!WARNING]
-> The `task` function requires the [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension to animate the spinner. When this extension is not available, a static version of the task will appear instead.
+> `task` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展来为旋转指示器制作动画。当此扩展不可用时，将改为显示任务的静态版本。
 
 <a name="task-logging"></a>
-#### Logging Lines
+#### 记录日志行
 
-The `line` method writes a single log line to the task's scrolling output area:
+`line` 方法将单行日志写入任务的滚动输出区域：
 
 ```php
 task(
@@ -1314,9 +1314,9 @@ task(
 ```
 
 <a name="task-status-messages"></a>
-#### Status Messages
+#### 状态消息
 
-You may use the `success`, `warning`, and `error` methods to display status messages. These appear as stable, highlighted messages above the scrolling log area:
+您可以使用 `success`、`warning` 和 `error` 方法来显示状态消息。这些消息会作为稳定的高亮消息显示在滚动日志区域的上方：
 
 ```php
 task(
@@ -1338,9 +1338,9 @@ task(
 ```
 
 <a name="task-label"></a>
-#### Updating the Label
+#### 更新标签
 
-The `label` method allows you to update the task's label while it is running:
+`label` 方法允许您在任务运行时更新其标签：
 
 ```php
 task(
@@ -1357,9 +1357,9 @@ task(
 ```
 
 <a name="task-sub-label"></a>
-#### Displaying a Sub-Label
+#### 显示子标签
 
-The `subLabel` method displays a dim line beneath the task's main label, which is useful for communicating ephemeral status such as the step currently in progress. Pass an empty string to clear the sub-label:
+`subLabel` 方法会在任务主标签下方显示一行浅色文本，这对于传达诸如当前正在执行的步骤之类的临时状态很有用。传递空字符串可清除子标签：
 
 ```php
 task(
@@ -1374,7 +1374,7 @@ task(
 );
 ```
 
-You may also provide an initial sub-label via the `subLabel` argument:
+您也可以通过 `subLabel` 参数提供初始子标签：
 
 ```php
 task(
@@ -1387,9 +1387,9 @@ task(
 ```
 
 <a name="task-streaming"></a>
-#### Streaming Text
+#### 流式文本
 
-For processes that produce output incrementally, such as AI-generated responses, the `partial` method allows you to stream text word-by-word or chunk-by-chunk. Once the stream is complete, call `commitPartial` to finalize the output:
+对于逐步产生输出的进程（例如 AI 生成的响应），`partial` 方法允许您逐词或逐块地流式传输文本。流完成后，调用 `commitPartial` 以完成输出：
 
 ```php
 task(
@@ -1405,9 +1405,9 @@ task(
 ```
 
 <a name="task-limit"></a>
-#### Customizing the Output Limit
+#### 自定义输出限制
 
-By default, the task displays up to 10 lines of scrolling output. You may customize this via the `limit` argument:
+默认情况下，任务最多显示 10 行滚动输出。您可以通过 `limit` 参数自定义此设置：
 
 ```php
 task(
@@ -1420,9 +1420,9 @@ task(
 ```
 
 <a name="task-keep-summary"></a>
-#### Keeping the Summary
+#### 保留摘要
 
-By default, the task's output is erased once the callback finishes. If you would like to keep the status messages on screen after the task has completed, you may pass the `keepSummary` argument:
+默认情况下，回调完成后任务的输出会被擦除。如果您希望在任务完成后仍在屏幕上保留状态消息，可以传递 `keepSummary` 参数：
 
 ```php
 task(
@@ -1437,9 +1437,9 @@ task(
 ```
 
 <a name="stream"></a>
-## Stream
+## 流式输出
 
-The `stream` function displays text that streams into the terminal, ideal for displaying AI-generated content or any text that arrives incrementally:
+`stream` 函数显示流入终端的文本，非常适合显示 AI 生成的内容或任何逐步到达的文本：
 
 ```php
 use function Laravel\Prompts\stream;
@@ -1454,12 +1454,12 @@ foreach ($words as $word) {
 $stream->close();
 ```
 
-The `append` method adds text to the stream, rendering it with a gradual fade-in effect. When all content has been streamed, call the `close` method to finalize the output and restore the cursor.
+`append` 方法将文本添加到流中，并以逐渐淡入的效果渲染它。当所有内容都已流式传输完毕后，调用 `close` 方法以完成输出并恢复光标。
 
 <a name="terminal-title"></a>
-## Terminal Title
+## 终端标题
 
-The `title` function updates the title of the user's terminal window or tab:
+`title` 函数更新用户终端窗口或标签页的标题：
 
 ```php
 use function Laravel\Prompts\title;
@@ -1467,16 +1467,16 @@ use function Laravel\Prompts\title;
 title('Installing Dependencies');
 ```
 
-To reset the terminal title back to its default, pass an empty string:
+要将终端标题重置为默认值，请传递空字符串：
 
 ```php
 title('');
 ```
 
 <a name="clear"></a>
-## Clearing the Terminal
+## 清空终端
 
-The `clear` function may be used to clear the user's terminal:
+`clear` 函数可用于清空用户的终端：
 
 ```php
 use function Laravel\Prompts\clear;
@@ -1485,32 +1485,32 @@ clear();
 ```
 
 <a name="terminal-considerations"></a>
-## Terminal Considerations
+## 终端注意事项
 
 <a name="terminal-width"></a>
-#### Terminal Width
+#### 终端宽度
 
-If the length of any label, option, or validation message exceeds the number of "columns" in the user's terminal, it will be automatically truncated to fit. Consider minimizing the length of these strings if your users may be using narrower terminals. A typically safe maximum length is 74 characters to support an 80-character terminal.
+如果任何标签、选项或验证消息的长度超过用户终端的“列”数，它将被自动截断以适应。如果您的用户可能使用较窄的终端，请考虑尽量减少这些字符串的长度。通常安全的最大长度为 74 个字符，以支持 80 个字符宽的终端。
 
 <a name="terminal-height"></a>
-#### Terminal Height
+#### 终端高度
 
-For any prompts that accept the `scroll` argument, the configured value will automatically be reduced to fit the height of the user's terminal, including space for a validation message.
+对于任何接受 `scroll` 参数的提示，配置的值将自动减小以适应用户终端的高度，其中包括为验证消息预留的空间。
 
 <a name="fallbacks"></a>
-## Unsupported Environments and Fallbacks
+## 不受支持的环境与回退
 
-Laravel Prompts supports macOS, Linux, and Windows with WSL. Due to limitations in the Windows version of PHP, it is not currently possible to use Laravel Prompts on Windows outside of WSL.
+Laravel Prompts 支持 macOS、Linux 以及带 WSL 的 Windows。由于 Windows 版本 PHP 的限制，目前无法在 WSL 之外的 Windows 上使用 Laravel Prompts。
 
-For this reason, Laravel Prompts supports falling back to an alternative implementation such as the [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html).
+因此，Laravel Prompts 支持回退到替代实现，例如 [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html)。
 
 > [!NOTE]
-> When using Laravel Prompts with the Laravel framework, fallbacks for each prompt have been configured for you and will be automatically enabled in unsupported environments.
+> 在 Laravel 框架中使用 Laravel Prompts 时，每个提示的回退都已为您配置好，并将自动在不受支持的环境中启用。
 
 <a name="fallback-conditions"></a>
-#### Fallback Conditions
+#### 回退条件
 
-If you are not using Laravel or need to customize when the fallback behavior is used, you may pass a boolean to the `fallbackWhen` static method on the `Prompt` class:
+如果您没有使用 Laravel，或者需要自定义何时使用回退行为，可以向 `Prompt` 类上的 `fallbackWhen` 静态方法传递一个布尔值：
 
 ```php
 use Laravel\Prompts\Prompt;
@@ -1521,9 +1521,9 @@ Prompt::fallbackWhen(
 ```
 
 <a name="fallback-behavior"></a>
-#### Fallback Behavior
+#### 回退行为
 
-If you are not using Laravel or need to customize the fallback behavior, you may pass a closure to the `fallbackUsing` static method on each prompt class:
+如果您没有使用 Laravel，或者需要自定义回退行为，可以向每个提示类上的 `fallbackUsing` 静态方法传递一个闭包：
 
 ```php
 use Laravel\Prompts\TextPrompt;
@@ -1555,12 +1555,12 @@ TextPrompt::fallbackUsing(function (TextPrompt $prompt) use ($input, $output) {
 });
 ```
 
-Fallbacks must be configured individually for each prompt class. The closure will receive an instance of the prompt class and must return an appropriate type for the prompt.
+必须为每个提示类单独配置回退。该闭包将接收提示类的实例，并且必须返回适合该提示的类型。
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-Laravel provides a variety of methods for testing that your command displays the expected Prompt messages:
+Laravel 提供了多种方法用于测试您的命令是否显示预期的提示消息：
 
 ```php tab=Pest
 test('report generation', function () {
