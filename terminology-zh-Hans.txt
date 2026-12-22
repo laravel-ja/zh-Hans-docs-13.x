@@ -40,3 +40,13 @@
 # feature test = 功能测试 / error bag = 错误包 / flashed = 闪存 / Cookie は英語のまま
 # fluent = 流畅（fluent strings / fluent API。第1波の「流式」は不採用）
 #
+# 翻訳中に確定した用語（第4波・2026-12-22）
+# presence channel = 存在频道 / broadcaster = 广播器 / hub = hub（英語のまま）/ Socket ID は英語のまま
+# dispatch = 分发 / section = section（英語のまま、@section と区別）/ echo = 回显
+# attribute bag = 属性包 / scoped slots = 作用域插槽 / mental model = 心智模型
+# kebab-case・camelCase は英語のまま / mailable = mailable（英語のまま）/ locale = 区域设置
+# channel = 频道 / mailer = 邮件发送器 / client reference = 客户端引用 / modal = 模态框
+# block（Slack）= 区块 / scope（Slack）= 作用域 / call to action = 行动号召
+# seeder = 填充器 / pending attributes = 待定属性 / muting events = 静默事件
+# prunable = 可修剪 / mass pruning = 批量修剪 / upsert = Upsert（英語のまま）/ replicating models = 复制模型 / key = 键
+#
