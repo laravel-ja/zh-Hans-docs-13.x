@@ -78,3 +78,10 @@
 # stray request = 游离请求 / request pooling = 请求池化 / request batching = 请求批处理
 # batch = 批次 / Bearer token = Bearer 令牌 / stub = 存根
 #
+# 翻訳中に確定した用語（第9波・2026-12-22）
+# primitive = 原语 / studly case = 驼峰形式 / content negotiation = 内容协商
+# trusted proxies = 可信代理 / trusted hosts = 可信主机
+# disk = 磁盘 / read-through = 读穿透 / streaming = 流式传输 / visibility = 可见性 / scoped disk = 作用域
+# Gate = 门禁 / policy = 策略 / provider（Vagrant）= 提供者 / bucket = 存储桶
+# bookmarklet = 书签小工具 / legacy = 遗留 / staging = 预发布
+#
