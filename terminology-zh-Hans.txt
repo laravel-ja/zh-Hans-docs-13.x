@@ -31,3 +31,12 @@
 # handler = 处理器 / card = 卡片 / web chat = 网页聊天 / reaction = 表情回应
 # typing indicator = 输入指示器 / webhook = Webhooks（英語のまま） / handle = 用户名
 #
+# 翻訳中に確定した用語（第3波・2026-12-22）
+# eager loading = 预加载 / lazy loading = 延迟加载 / has one of many = 多个中的一个
+# scoped relationships = 作用域关系 / pivot = pivot（英語のまま） / hasOneThrough = 远程一对一
+# hasManyThrough = 远程一对多 / billable model = 可计费模型 / proration = 按比例计费
+# meter = 计量器 / off-session = 会话外 / attribute = 属性 / properties = 成员属性
+# primitive = 原语 / schema = schema（英語のまま） / cache hints = 缓存提示 / blob = blob（英語のまま）
+# feature test = 功能测试 / error bag = 错误包 / flashed = 闪存 / Cookie は英語のまま
+# fluent = 流畅（fluent strings / fluent API。第1波の「流式」は不採用）
+#

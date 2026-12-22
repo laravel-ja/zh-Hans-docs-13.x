@@ -1,81 +1,81 @@
-# Eloquent: Relationships
+# Eloquent：关系
 
-- [Introduction](#introduction)
-- [Defining Relationships](#defining-relationships)
-    - [One to One / Has One](#one-to-one)
-    - [One to Many / Has Many](#one-to-many)
-    - [One to Many (Inverse) / Belongs To](#one-to-many-inverse)
-    - [Has One of Many](#has-one-of-many)
-    - [Has One Through](#has-one-through)
-    - [Has Many Through](#has-many-through)
-- [Scoped Relationships](#scoped-relationships)
-- [Many to Many Relationships](#many-to-many)
-    - [Retrieving Intermediate Table Columns](#retrieving-intermediate-table-columns)
-    - [Filtering Queries via Intermediate Table Columns](#filtering-queries-via-intermediate-table-columns)
-    - [Ordering Queries via Intermediate Table Columns](#ordering-queries-via-intermediate-table-columns)
-    - [Defining Custom Intermediate Table Models](#defining-custom-intermediate-table-models)
-        - [Automatically Hydrating Pivot Relationships](#automatically-hydrating-pivot-relationships)
-- [Polymorphic Relationships](#polymorphic-relationships)
-    - [One to One](#one-to-one-polymorphic-relations)
-    - [One to Many](#one-to-many-polymorphic-relations)
-    - [One of Many](#one-of-many-polymorphic-relations)
-    - [Many to Many](#many-to-many-polymorphic-relations)
-    - [Custom Polymorphic Types](#custom-polymorphic-types)
-- [Dynamic Relationships](#dynamic-relationships)
-- [Querying Relations](#querying-relations)
-    - [Relationship Methods vs. Dynamic Properties](#relationship-methods-vs-dynamic-properties)
-    - [Querying Relationship Existence](#querying-relationship-existence)
-    - [Querying Relationship Absence](#querying-relationship-absence)
-    - [Querying Morph To Relationships](#querying-morph-to-relationships)
-- [Aggregating Related Models](#aggregating-related-models)
-    - [Counting Related Models](#counting-related-models)
-    - [Other Aggregate Functions](#other-aggregate-functions)
-    - [Counting Related Models on Morph To Relationships](#counting-related-models-on-morph-to-relationships)
-- [Eager Loading](#eager-loading)
-    - [Constraining Eager Loads](#constraining-eager-loads)
-    - [Lazy Eager Loading](#lazy-eager-loading)
-    - [Automatic Eager Loading](#automatic-eager-loading)
-    - [Preventing Lazy Loading](#preventing-lazy-loading)
-- [Inserting and Updating Related Models](#inserting-and-updating-related-models)
-    - [The `save` Method](#the-save-method)
-    - [The `create` Method](#the-create-method)
-    - [Belongs To Relationships](#updating-belongs-to-relationships)
-    - [Many to Many Relationships](#updating-many-to-many-relationships)
-- [Touching Parent Timestamps](#touching-parent-timestamps)
+- [简介](#introduction)
+- [定义关系](#defining-relationships)
+    - [一对一 / hasOne](#one-to-one)
+    - [一对多 / hasMany](#one-to-many)
+    - [一对多（反向）/ belongsTo](#one-to-many-inverse)
+    - [多个中的一个](#has-one-of-many)
+    - [远程一对一](#has-one-through)
+    - [远程一对多](#has-many-through)
+- [作用域关系](#scoped-relationships)
+- [多对多关系](#many-to-many)
+    - [获取中间表列](#retrieving-intermediate-table-columns)
+    - [通过中间表列过滤查询](#filtering-queries-via-intermediate-table-columns)
+    - [通过中间表列排序查询](#ordering-queries-via-intermediate-table-columns)
+    - [定义自定义中间表模型](#defining-custom-intermediate-table-models)
+        - [自动填充 pivot 关系](#automatically-hydrating-pivot-relationships)
+- [多态关系](#polymorphic-relationships)
+    - [一对一](#one-to-one-polymorphic-relations)
+    - [一对多](#one-to-many-polymorphic-relations)
+    - [多个中的一个](#one-of-many-polymorphic-relations)
+    - [多对多](#many-to-many-polymorphic-relations)
+    - [自定义多态类型](#custom-polymorphic-types)
+- [动态关系](#dynamic-relationships)
+- [查询关系](#querying-relations)
+    - [关系方法与动态属性](#relationship-methods-vs-dynamic-properties)
+    - [查询关系是否存在](#querying-relationship-existence)
+    - [查询关系是否不存在](#querying-relationship-absence)
+    - [查询 Morph To 关系](#querying-morph-to-relationships)
+- [聚合关联模型](#aggregating-related-models)
+    - [统计关联模型数量](#counting-related-models)
+    - [其他聚合函数](#other-aggregate-functions)
+    - [统计 Morph To 关系上的关联模型数量](#counting-related-models-on-morph-to-relationships)
+- [预加载](#eager-loading)
+    - [约束预加载](#constraining-eager-loads)
+    - [延迟预加载](#lazy-eager-loading)
+    - [自动预加载](#automatic-eager-loading)
+    - [防止延迟加载](#preventing-lazy-loading)
+- [插入和更新关联模型](#inserting-and-updating-related-models)
+    - [`save` 方法](#the-save-method)
+    - [`create` 方法](#the-create-method)
+    - [Belongs To 关系](#updating-belongs-to-relationships)
+    - [多对多关系](#updating-many-to-many-relationships)
+- [更新父模型时间戳](#touching-parent-timestamps)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Database tables are often related to one another. For example, a blog post may have many comments or an order could be related to the user who placed it. Eloquent makes managing and working with these relationships easy, and supports a variety of common relationships:
+数据库表之间通常相互关联。例如，一篇博客文章可能有多条评论，或者一个订单可能与下订单的用户相关联。Eloquent 使得管理和处理这些关系变得简单，并支持多种常见关系：
 
 <div class="content-list" markdown="1">
 
-- [One To One](#one-to-one)
-- [One To Many](#one-to-many)
-- [Many To Many](#many-to-many)
-- [Has One Through](#has-one-through)
-- [Has Many Through](#has-many-through)
-- [One To One (Polymorphic)](#one-to-one-polymorphic-relations)
-- [One To Many (Polymorphic)](#one-to-many-polymorphic-relations)
-- [Many To Many (Polymorphic)](#many-to-many-polymorphic-relations)
+- [一对一](#one-to-one)
+- [一对多](#one-to-many)
+- [多对多](#many-to-many)
+- [远程一对一](#has-one-through)
+- [远程一对多](#has-many-through)
+- [一对一（多态）](#one-to-one-polymorphic-relations)
+- [一对多（多态）](#one-to-many-polymorphic-relations)
+- [多对多（多态）](#many-to-many-polymorphic-relations)
 
 </div>
 
 <a name="defining-relationships"></a>
-## Defining Relationships
+## 定义关系
 
-Eloquent relationships are defined as methods on your Eloquent model classes. Since relationships also serve as powerful [query builders](/docs/{{version}}/queries), defining relationships as methods provides powerful method chaining and querying capabilities. For example, we may chain additional query constraints on this `posts` relationship:
+Eloquent 关系被定义为 Eloquent 模型类上的方法。由于关系同时也可以作为功能强大的[查询构建器](/docs/{{version}}/queries)，将关系定义为方法可以提供强大的方法链式调用和查询能力。例如，我们可以在这个 `posts` 关系上链式添加额外的查询约束：
 
 ```php
 $user->posts()->where('active', 1)->get();
 ```
 
-But, before diving too deep into using relationships, let's learn how to define each type of relationship supported by Eloquent.
+但是，在深入使用关系之前，让我们先学习如何定义 Eloquent 支持的每种关系类型。
 
 <a name="one-to-one"></a>
-### One to One / Has One
+### 一对一 / hasOne
 
-A one-to-one relationship is a very basic type of database relationship. For example, a `User` model might be associated with one `Phone` model. To define this relationship, we will place a `phone` method on the `User` model. The `phone` method should call the `hasOne` method and return its result. The `hasOne` method is available to your model via the model's `Illuminate\Database\Eloquent\Model` base class:
+一对一关系是一种非常基础的数据库关系。例如，一个 `User` 模型可能关联一个 `Phone` 模型。要定义这种关系，我们将在 `User` 模型上放置一个 `phone` 方法。`phone` 方法应调用 `hasOne` 方法并返回其结果。`hasOne` 方法通过模型的 `Illuminate\Database\Eloquent\Model` 基类提供给您的模型使用：
 
 ```php
 <?php
@@ -97,28 +97,28 @@ class User extends Model
 }
 ```
 
-The first argument passed to the `hasOne` method is the name of the related model class. Once the relationship is defined, we may retrieve the related record using Eloquent's dynamic properties. Dynamic properties allow you to access relationship methods as if they were properties defined on the model:
+传递给 `hasOne` 方法的第一个参数是关联模型类的名称。一旦定义了关系，我们就可以使用 Eloquent 的动态属性来获取关联记录。动态属性允许您像访问模型上定义的属性一样访问关系方法：
 
 ```php
 $phone = User::find(1)->phone;
 ```
 
-Eloquent determines the foreign key of the relationship based on the parent model name. In this case, the `Phone` model is automatically assumed to have a `user_id` foreign key. If you wish to override this convention, you may pass a second argument to the `hasOne` method:
+Eloquent 根据父模型的名称确定关系的外键。在本例中，`Phone` 模型会自动假定具有 `user_id` 外键。如果您希望覆盖此约定，可以向 `hasOne` 方法传递第二个参数：
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key');
 ```
 
-Additionally, Eloquent assumes that the foreign key should have a value matching the primary key column of the parent. In other words, Eloquent will look for the value of the user's `id` column in the `user_id` column of the `Phone` record. If you would like the relationship to use a primary key value other than `id` or your model's primary key, you may pass a third argument to the `hasOne` method:
+此外，Eloquent 假定外键的值应与父模型的主键列相匹配。换句话说，Eloquent 会在 `Phone` 记录的 `user_id` 列中查找该用户的 `id` 列的值。如果您希望关系使用 `id` 或模型主键之外的主键值，可以向 `hasOne` 方法传递第三个参数：
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key', 'local_key');
 ```
 
 <a name="one-to-one-defining-the-inverse-of-the-relationship"></a>
-#### Defining the Inverse of the Relationship
+#### 定义关系的反向
 
-So, we can access the `Phone` model from our `User` model. Next, let's define a relationship on the `Phone` model that will let us access the user that owns the phone. We can define the inverse of a `hasOne` relationship using the `belongsTo` method:
+因此，我们可以从 `User` 模型访问 `Phone` 模型。接下来，让我们在 `Phone` 模型上定义一个关系，使我们能够访问拥有该电话的用户。我们可以使用 `belongsTo` 方法定义 `hasOne` 关系的反向：
 
 ```php
 <?php
@@ -140,9 +140,9 @@ class Phone extends Model
 }
 ```
 
-When invoking the `user` method, Eloquent will attempt to find a `User` model that has an `id` which matches the `user_id` column on the `Phone` model.
+调用 `user` 方法时，Eloquent 会尝试查找一个 `User` 模型，其 `id` 与 `Phone` 模型上的 `user_id` 列相匹配。
 
-Eloquent determines the foreign key name by examining the name of the relationship method and suffixing the method name with `_id`. So, in this case, Eloquent assumes that the `Phone` model has a `user_id` column. However, if the foreign key on the `Phone` model is not `user_id`, you may pass a custom key name as the second argument to the `belongsTo` method:
+Eloquent 通过检查关系方法的名称并在方法名后追加 `_id` 来确定外键名称。因此，在本例中，Eloquent 假定 `Phone` 模型具有 `user_id` 列。但是，如果 `Phone` 模型上的外键不是 `user_id`，您可以将自定义键名作为第二个参数传递给 `belongsTo` 方法：
 
 ```php
 /**
@@ -154,7 +154,7 @@ public function user(): BelongsTo
 }
 ```
 
-If the parent model does not use `id` as its primary key, or you wish to find the associated model using a different column, you may pass a third argument to the `belongsTo` method specifying the parent table's custom key:
+如果父模型不使用 `id` 作为主键，或者您希望使用不同的列来查找关联模型，可以向 `belongsTo` 方法传递第三个参数，指定父表的自定义键：
 
 ```php
 /**
@@ -167,9 +167,9 @@ public function user(): BelongsTo
 ```
 
 <a name="one-to-many"></a>
-### One to Many / Has Many
+### 一对多 / hasMany
 
-A one-to-many relationship is used to define relationships where a single model is the parent to one or more child models. For example, a blog post may have an infinite number of comments. Like all other Eloquent relationships, one-to-many relationships are defined by defining a method on your Eloquent model:
+一对多关系用于定义单个模型作为一个或多个子模型的父模型的关系。例如，一篇博客文章可以有无限多条评论。像所有其他 Eloquent 关系一样，一对多关系通过在 Eloquent 模型上定义方法来实现：
 
 ```php
 <?php
@@ -191,9 +191,9 @@ class Post extends Model
 }
 ```
 
-Remember, Eloquent will automatically determine the proper foreign key column for the `Comment` model. By convention, Eloquent will take the "snake case" name of the parent model and suffix it with `_id`. So, in this example, Eloquent will assume the foreign key column on the `Comment` model is `post_id`.
+请记住，Eloquent 会自动确定 `Comment` 模型的适当外键列。按照惯例，Eloquent 会取父模型的“蛇形命名”形式并在其后追加 `_id`。因此，在本例中，Eloquent 假定 `Comment` 模型上的外键列是 `post_id`。
 
-Once the relationship method has been defined, we can access the [collection](/docs/{{version}}/eloquent-collections) of related comments by accessing the `comments` property. Remember, since Eloquent provides "dynamic relationship properties", we can access relationship methods as if they were defined as properties on the model:
+一旦定义了关系方法，我们就可以通过访问 `comments` 属性来访问关联评论的[集合](/docs/{{version}}/eloquent-collections)。请记住，由于 Eloquent 提供了“动态关系属性”，我们可以像访问模型上定义的属性一样访问关系方法：
 
 ```php
 use App\Models\Post;
@@ -205,7 +205,7 @@ foreach ($comments as $comment) {
 }
 ```
 
-Since all relationships also serve as query builders, you may add further constraints to the relationship query by calling the `comments` method and continuing to chain conditions onto the query:
+由于所有关系也可以作为查询构建器使用，您可以通过调用 `comments` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
 
 ```php
 $comment = Post::find(1)->comments()
@@ -213,7 +213,7 @@ $comment = Post::find(1)->comments()
     ->first();
 ```
 
-Like the `hasOne` method, you may also override the foreign and local keys by passing additional arguments to the `hasMany` method:
+与 `hasOne` 方法类似，您也可以通过向 `hasMany` 方法传递额外参数来覆盖外键和本地键：
 
 ```php
 return $this->hasMany(Comment::class, 'foreign_key');
@@ -222,9 +222,9 @@ return $this->hasMany(Comment::class, 'foreign_key', 'local_key');
 ```
 
 <a name="automatically-hydrating-parent-models-on-children"></a>
-#### Automatically Hydrating Parent Models on Children
+#### 自动在子模型上填充父模型
 
-Even when utilizing Eloquent eager loading, "N + 1" query problems can arise if you try to access the parent model from a child model while looping through the child models:
+即使使用 Eloquent 预加载，在遍历子模型的同时尝试从子模型访问父模型时，仍可能出现“N + 1”查询问题：
 
 ```php
 $posts = Post::with('comments')->get();
@@ -236,9 +236,9 @@ foreach ($posts as $post) {
 }
 ```
 
-In the example above, an "N + 1" query problem has been introduced because, even though comments were eager loaded for every `Post` model, Eloquent does not automatically hydrate the parent `Post` on each child `Comment` model.
+在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上填充父 `Post` 模型。
 
-If you would like Eloquent to automatically hydrate parent models onto their children, you may invoke the `chaperone` method when defining a `hasMany` relationship:
+如果您希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `hasMany` 关系时调用 `chaperone` 方法：
 
 ```php
 <?php
@@ -260,7 +260,7 @@ class Post extends Model
 }
 ```
 
-Or, if you would like to opt-in to automatic parent hydration at run time, you may invoke the `chaperone` model when eager loading the relationship:
+或者，如果您希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -271,9 +271,9 @@ $posts = Post::with([
 ```
 
 <a name="one-to-many-inverse"></a>
-### One to Many (Inverse) / Belongs To
+### 一对多（反向）/ belongsTo
 
-Now that we can access all of a post's comments, let's define a relationship to allow a comment to access its parent post. To define the inverse of a `hasMany` relationship, define a relationship method on the child model which calls the `belongsTo` method:
+现在我们可以访问文章的所有评论了，接下来让我们定义一个关系，使评论能够访问其父文章。要定义 `hasMany` 关系的反向，请在子模型上定义一个调用 `belongsTo` 方法的关系方法：
 
 ```php
 <?php
@@ -295,7 +295,7 @@ class Comment extends Model
 }
 ```
 
-Once the relationship has been defined, we can retrieve a comment's parent post by accessing the `post` "dynamic relationship property":
+一旦定义了关系，我们就可以通过访问 `post`“动态关系属性”来获取评论的父文章：
 
 ```php
 use App\Models\Comment;
@@ -305,11 +305,11 @@ $comment = Comment::find(1);
 return $comment->post->title;
 ```
 
-In the example above, Eloquent will attempt to find a `Post` model that has an `id` which matches the `post_id` column on the `Comment` model.
+在上面的示例中，Eloquent 会尝试查找一个 `Post` 模型，其 `id` 与 `Comment` 模型上的 `post_id` 列相匹配。
 
-Eloquent determines the default foreign key name by examining the name of the relationship method and suffixing the method name with a `_` followed by the name of the parent model's primary key column. So, in this example, Eloquent will assume the `Post` model's foreign key on the `comments` table is `post_id`.
+Eloquent 通过检查关系方法的名称并在方法名后追加 `_` 再加上父模型主键列的名称来确定默认外键名称。因此，在本例中，Eloquent 假定 `comments` 表上 `Post` 模型的外键是 `post_id`。
 
-However, if the foreign key for your relationship does not follow these conventions, you may pass a custom foreign key name as the second argument to the `belongsTo` method:
+但是，如果您关系的外键不遵循这些约定，您可以将自定义的外键名作为第二个参数传递给 `belongsTo` 方法：
 
 ```php
 /**
@@ -321,7 +321,7 @@ public function post(): BelongsTo
 }
 ```
 
-If your parent model does not use `id` as its primary key, or you wish to find the associated model using a different column, you may pass a third argument to the `belongsTo` method specifying your parent table's custom key:
+如果您的父模型不使用 `id` 作为主键，或者您希望使用不同的列来查找关联模型，可以向 `belongsTo` 方法传递第三个参数，指定父表的自定义键：
 
 ```php
 /**
@@ -334,9 +334,9 @@ public function post(): BelongsTo
 ```
 
 <a name="default-models"></a>
-#### Default Models
+#### 默认模型
 
-The `belongsTo`, `hasOne`, `hasOneThrough`, and `morphOne` relationships allow you to define a default model that will be returned if the given relationship is `null`. This pattern is often referred to as the [Null Object pattern](https://en.wikipedia.org/wiki/Null_Object_pattern) and can help remove conditional checks in your code. In the following example, the `user` relation will return an empty `App\Models\User` model if no user is attached to the `Post` model:
+`belongsTo`、`hasOne`、`hasOneThrough` 和 `morphOne` 关系允许您定义一个默认模型，当给定关系为 `null` 时将返回该模型。此模式通常称为[空对象模式](https://en.wikipedia.org/wiki/Null_Object_pattern)，可以帮助消除代码中的条件检查。在以下示例中，如果 `Post` 模型没有关联用户，`user` 关系将返回一个空的 `App\Models\User` 模型：
 
 ```php
 /**
@@ -348,7 +348,7 @@ public function user(): BelongsTo
 }
 ```
 
-To populate the default model with attributes, you may pass an array or closure to the `withDefault` method:
+要为默认模型填充属性，您可以将数组或闭包传递给 `withDefault` 方法：
 
 ```php
 /**
@@ -373,9 +373,9 @@ public function user(): BelongsTo
 ```
 
 <a name="querying-belongs-to-relationships"></a>
-#### Querying Belongs To Relationships
+#### 查询 Belongs To 关系
 
-When querying for the children of a "belongs to" relationship, you may manually build the `where` clause to retrieve the corresponding Eloquent models:
+在查询“belongs to”关系的子模型时，您可以手动构建 `where` 子句来获取相应的 Eloquent 模型：
 
 ```php
 use App\Models\Post;
@@ -383,13 +383,13 @@ use App\Models\Post;
 $posts = Post::where('user_id', $user->id)->get();
 ```
 
-However, you may find it more convenient to use the `whereBelongsTo` method, which will automatically determine the proper relationship and foreign key for the given model:
+不过，您可能会发现使用 `whereBelongsTo` 方法更方便，它会自动为给定模型确定适当的关系和外键：
 
 ```php
 $posts = Post::whereBelongsTo($user)->get();
 ```
 
-You may also provide a [collection](/docs/{{version}}/eloquent-collections) instance to the `whereBelongsTo` method. When doing so, Laravel will retrieve models that belong to any of the parent models within the collection:
+您还可以向 `whereBelongsTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索属于该集合中任何父模型的模型：
 
 ```php
 $users = User::where('vip', true)->get();
@@ -397,16 +397,16 @@ $users = User::where('vip', true)->get();
 $posts = Post::whereBelongsTo($users)->get();
 ```
 
-By default, Laravel will determine the relationship associated with the given model based on the class name of the model; however, you may specify the relationship name manually by providing it as the second argument to the `whereBelongsTo` method:
+默认情况下，Laravel 会根据模型的类名确定与给定模型关联的关系；不过，您可以将关系名称作为第二个参数提供给 `whereBelongsTo` 方法，从而手动指定它：
 
 ```php
 $posts = Post::whereBelongsTo($user, 'author')->get();
 ```
 
 <a name="has-one-of-many"></a>
-### Has One of Many
+### 多个中的一个
 
-Sometimes a model may have many related models, yet you want to easily retrieve the "latest" or "oldest" related model of the relationship. For example, a `User` model may be related to many `Order` models, but you want to define a convenient way to interact with the most recent order the user has placed. You may accomplish this using the `hasOne` relationship type combined with the `ofMany` methods:
+有时一个模型可能有许多关联模型，但您希望轻松获取该关系中“最新”或“最旧的”关联模型。例如，一个 `User` 模型可能与许多 `Order` 模型关联，但您想定义一种便捷的方式来操作用户最近下的订单。您可以将 `hasOne` 关系类型与 `ofMany` 方法结合使用来实现这一点：
 
 ```php
 /**
@@ -418,7 +418,7 @@ public function latestOrder(): HasOne
 }
 ```
 
-Likewise, you may define a method to retrieve the "oldest", or first, related model of a relationship:
+同样，您可以定义一个方法来获取关系中“最旧的”或第一个关联模型：
 
 ```php
 /**
@@ -430,9 +430,9 @@ public function oldestOrder(): HasOne
 }
 ```
 
-By default, the `latestOfMany` and `oldestOfMany` methods will retrieve the latest or oldest related model based on the model's primary key, which must be sortable. However, sometimes you may wish to retrieve a single model from a larger relationship using a different sorting criteria.
+默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时您可能希望使用不同的排序条件从较大的关系中获取单个模型。
 
-For example, using the `ofMany` method, you may retrieve the user's most expensive order. The `ofMany` method accepts the sortable column as its first argument and which aggregate function (`min` or `max`) to apply when querying for the related model:
+例如，使用 `ofMany` 方法，您可以获取用户最昂贵的订单。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
 
 ```php
 /**
@@ -445,12 +445,12 @@ public function largestOrder(): HasOne
 ```
 
 > [!WARNING]
-> Because PostgreSQL does not support executing the `MAX` function against UUID columns, it is not currently possible to use one-of-many relationships in combination with PostgreSQL UUID columns.
+> 由于 PostgreSQL 不支持对 UUID 列执行 `MAX` 函数，目前无法将多个中的一个关系与 PostgreSQL UUID 列结合使用。
 
 <a name="converting-many-relationships-to-has-one-relationships"></a>
-#### Converting "Many" Relationships to Has One Relationships
+#### 将“多个”关系转换为 hasOne 关系
 
-Often, when retrieving a single model using the `latestOfMany`, `oldestOfMany`, or `ofMany` methods, you already have a "has many" relationship defined for the same model. For convenience, Laravel allows you to easily convert this relationship into a "has one" relationship by invoking the `one` method on the relationship:
+通常，当使用 `latestOfMany`、`oldestOfMany` 或 `ofMany` 方法获取单个模型时，您已经为同一个模型定义了“一对多”关系。为方便起见，Laravel 允许您在该关系上调用 `one` 方法，轻松地将此关系转换为“一对一”关系：
 
 ```php
 /**
@@ -470,7 +470,7 @@ public function largestOrder(): HasOne
 }
 ```
 
-You may also use the `one` method to convert `HasManyThrough` relationships to `HasOneThrough` relationships:
+您还可以使用 `one` 方法将 `HasManyThrough` 关系转换为 `HasOneThrough` 关系：
 
 ```php
 public function latestDeployment(): HasOneThrough
@@ -480,11 +480,11 @@ public function latestDeployment(): HasOneThrough
 ```
 
 <a name="advanced-has-one-of-many-relationships"></a>
-#### Advanced Has One of Many Relationships
+#### 高级的多个中的一个关系
 
-It is possible to construct more advanced "has one of many" relationships. For example, a `Product` model may have many associated `Price` models that are retained in the system even after new pricing is published. In addition, new pricing data for the product may be able to be published in advance to take effect at a future date via a `published_at` column.
+可以构造更高级的“多个中的一个”关系。例如，一个 `Product` 模型可能有许多关联的 `Price` 模型，即使发布了新定价，这些模型仍保留在系统中。此外，产品的新定价数据可以通过 `published_at` 列提前发布，以便在未来某个日期生效。
 
-So, in summary, we need to retrieve the latest published pricing where the published date is not in the future. In addition, if two prices have the same published date, we will prefer the price with the greatest ID. To accomplish this, we must pass an array to the `ofMany` method that contains the sortable columns which determine the latest price. In addition, a closure will be provided as the second argument to the `ofMany` method. This closure will be responsible for adding additional publish date constraints to the relationship query:
+因此，总而言之，我们需要获取已发布的最新定价，且发布日期不在未来。此外，如果两个价格的发布日期相同，我们将优先选择 ID 最大的价格。为了做到这一点，我们必须向 `ofMany` 方法传递一个数组，其中包含决定最新价格的可排序列。此外，还将向 `ofMany` 方法提供闭包作为第二个参数。该闭包负责向关系查询添加额外的发布日期约束：
 
 ```php
 /**
@@ -502,11 +502,11 @@ public function currentPricing(): HasOne
 ```
 
 <a name="has-one-through"></a>
-### Has One Through
+### 远程一对一
 
-The "has-one-through" relationship defines a one-to-one relationship with another model. However, this relationship indicates that the declaring model can be matched with one instance of another model by proceeding _through_ a third model.
+“远程一对一”关系定义了与另一个模型的一对一关系。但是，该关系表明声明模型可以通过_经由_第三个模型来与另一个模型的一个实例相匹配。
 
-For example, in a vehicle repair shop application, each `Mechanic` model may be associated with one `Car` model, and each `Car` model may be associated with one `Owner` model. While the mechanic and the owner have no direct relationship within the database, the mechanic can access the owner _through_ the `Car` model. Let's look at the tables necessary to define this relationship:
+例如，在一个车辆维修店应用程序中，每个 `Mechanic` 模型可能关联一个 `Car` 模型，每个 `Car` 模型可能关联一个 `Owner` 模型。虽然技工和车主在数据库中没有直接关系，但技工可以_经由_ `Car` 模型访问车主。让我们看一下定义此关系所需的表：
 
 ```text
 mechanics
@@ -524,7 +524,7 @@ owners
     car_id - integer
 ```
 
-Now that we have examined the table structure for the relationship, let's define the relationship on the `Mechanic` model:
+现在我们已经检查了关系的表结构，让我们在 `Mechanic` 模型上定义关系：
 
 ```php
 <?php
@@ -546,9 +546,9 @@ class Mechanic extends Model
 }
 ```
 
-The first argument passed to the `hasOneThrough` method is the name of the final model we wish to access, while the second argument is the name of the intermediate model.
+传递给 `hasOneThrough` 方法的第一个参数是我们希望访问的最终模型名称，而第二个参数是中间模型的名称。
 
-Or, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-one-through" relationship by invoking the `through` method and supplying the names of those relationships. For example, if the `Mechanic` model has a `cars` relationship and the `Car` model has an `owner` relationship, you may define a "has-one-through" relationship connecting the mechanic and the owner like so:
+或者，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。例如，如果 `Mechanic` 模型有一个 `cars` 关系，而 `Car` 模型有一个 `owner` 关系，您可以这样定义连接技工和车主的“远程一对一”关系：
 
 ```php
 // String based syntax...
@@ -559,9 +559,9 @@ return $this->throughCars()->hasOwner();
 ```
 
 <a name="has-one-through-key-conventions"></a>
-#### Key Conventions
+#### 键约定
 
-Typical Eloquent foreign key conventions will be used when performing the relationship's queries. If you would like to customize the keys of the relationship, you may pass them as the third and fourth arguments to the `hasOneThrough` method. The third argument is the name of the foreign key on the intermediate model. The fourth argument is the name of the foreign key on the final model. The fifth argument is the local key, while the sixth argument is the local key of the intermediate model:
+执行关系查询时将使用 Eloquent 的典型外键约定。如果您想自定义关系的键，可以将其作为第三个和第四个参数传递给 `hasOneThrough` 方法。第三个参数是中间模型上的外键名称。第四个参数是最终模型上的外键名称。第五个参数是本地键，而第六个参数是中间模型的本地键：
 
 ```php
 class Mechanic extends Model
@@ -583,7 +583,7 @@ class Mechanic extends Model
 }
 ```
 
-Or, as discussed earlier, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-one-through" relationship by invoking the `through` method and supplying the names of those relationships. This approach offers the advantage of reusing the key conventions already defined on the existing relationships:
+或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
 
 ```php
 // String based syntax...
@@ -594,9 +594,9 @@ return $this->throughCars()->hasOwner();
 ```
 
 <a name="has-many-through"></a>
-### Has Many Through
+### 远程一对多
 
-The "has-many-through" relationship provides a convenient way to access distant relations via an intermediate relation. For example, let's assume we are building a deployment platform like [Laravel Cloud](https://cloud.laravel.com). An `Application` model might access many `Deployment` models through an intermediate `Environment` model. Using this example, you could easily gather all deployments for a given application. Let's look at the tables required to define this relationship:
+“远程一对多”关系提供了一种便捷的方式来通过中间关系访问较远的关系。例如，假设我们正在构建一个类似 [Laravel Cloud](https://cloud.laravel.com) 的部署平台。一个 `Application` 模型可能通过中间 `Environment` 模型访问许多 `Deployment` 模型。使用这个示例，您可以轻松收集给定应用程序的所有部署。让我们看一下定义此关系所需的表：
 
 ```text
 applications
@@ -614,7 +614,7 @@ deployments
     commit_hash - string
 ```
 
-Now that we have examined the table structure for the relationship, let's define the relationship on the `Application` model:
+现在我们已经检查了关系的表结构，让我们在 `Application` 模型上定义关系：
 
 ```php
 <?php
@@ -636,9 +636,9 @@ class Application extends Model
 }
 ```
 
-The first argument passed to the `hasManyThrough` method is the name of the final model we wish to access, while the second argument is the name of the intermediate model.
+传递给 `hasManyThrough` 方法的第一个参数是我们希望访问的最终模型名称，而第二个参数是中间模型的名称。
 
-Or, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-many-through" relationship by invoking the `through` method and supplying the names of those relationships. For example, if the `Application` model has a `environments` relationship and the `Environment` model has a `deployments` relationship, you may define a "has-many-through" relationship connecting the application and the deployments like so:
+或者，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。例如，如果 `Application` 模型有一个 `environments` 关系，而 `Environment` 模型有一个 `deployments` 关系，您可以这样定义连接应用程序和部署的“远程一对多”关系：
 
 ```php
 // String based syntax...
@@ -648,12 +648,12 @@ return $this->through('environments')->has('deployments');
 return $this->throughEnvironments()->hasDeployments();
 ```
 
-Though the `Deployment` model's table does not contain a `application_id` column, the `hasManyThrough` relation provides access to an application's deployments via `$application->deployments`. To retrieve these models, Eloquent inspects the `application_id` column on the intermediate `Environment` model's table. After finding the relevant environment IDs, they are used to query the `Deployment` model's table.
+尽管 `Deployment` 模型的表不包含 `application_id` 列，但 `hasManyThrough` 关系提供了通过 `$application->deployments` 访问应用程序部署的方式。要获取这些模型，Eloquent 会检查中间 `Environment` 模型表上的 `application_id` 列。找到相关的环境 ID 后，它们被用于查询 `Deployment` 模型的表。
 
 <a name="has-many-through-key-conventions"></a>
-#### Key Conventions
+#### 键约定
 
-Typical Eloquent foreign key conventions will be used when performing the relationship's queries. If you would like to customize the keys of the relationship, you may pass them as the third and fourth arguments to the `hasManyThrough` method. The third argument is the name of the foreign key on the intermediate model. The fourth argument is the name of the foreign key on the final model. The fifth argument is the local key, while the sixth argument is the local key of the intermediate model:
+执行关系查询时将使用 Eloquent 的典型外键约定。如果您想自定义关系的键，可以将其作为第三个和第四个参数传递给 `hasManyThrough` 方法。第三个参数是中间模型上的外键名称。第四个参数是最终模型上的外键名称。第五个参数是本地键，而第六个参数是中间模型的本地键：
 
 ```php
 class Application extends Model
@@ -672,7 +672,7 @@ class Application extends Model
 }
 ```
 
-Or, as discussed earlier, if the relevant relationships have already been defined on all of the models involved in the relationship, you may fluently define a "has-many-through" relationship by invoking the `through` method and supplying the names of those relationships. This approach offers the advantage of reusing the key conventions already defined on the existing relationships:
+或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
 
 ```php
 // String based syntax...
@@ -683,9 +683,9 @@ return $this->throughEnvironments()->hasDeployments();
 ```
 
 <a name="scoped-relationships"></a>
-### Scoped Relationships
+### 作用域关系
 
-It's common to add additional methods to models that constrain relationships. For example, you might add a `featuredPosts` method to a `User` model which constrains the broader `posts` relationship with an additional `where` constraint:
+为模型添加约束关系的额外方法很常见。例如，您可能向 `User` 模型添加一个 `featuredPosts` 方法，它使用额外的 `where` 约束来限定更宽泛的 `posts` 关系：
 
 ```php
 <?php
@@ -715,7 +715,7 @@ class User extends Model
 }
 ```
 
-However, if you attempt to create a model via the `featuredPosts` method, its `featured` attribute would not be set to `true`. If you would like to create models via relationship methods and also specify attributes that should be added to all models created via that relationship, you may use the `withAttributes` method when building the relationship query:
+但是，如果您尝试通过 `featuredPosts` 方法创建模型，其 `featured` 属性将不会被设置为 `true`。如果您希望通过关系方法创建模型，并且还指定应添加到通过该关系创建的所有模型的属性，可以在构建关系查询时使用 `withAttributes` 方法：
 
 ```php
 /**
@@ -727,7 +727,7 @@ public function featuredPosts(): HasMany
 }
 ```
 
-The `withAttributes` method will add `where` conditions to the query using the given attributes, and it will also add the given attributes to any models created via the relationship method:
+`withAttributes` 方法将使用给定属性向查询添加 `where` 条件，并且还会将给定属性添加到通过该关系方法创建的任何模型：
 
 ```php
 $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
@@ -735,23 +735,23 @@ $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
 $post->featured; // true
 ```
 
-To instruct the `withAttributes` method to not add `where` conditions to the query, you may set the `asConditions` argument to `false`:
+要指示 `withAttributes` 方法不向查询添加 `where` 条件，您可以将 `asConditions` 参数设置为 `false`：
 
 ```php
 return $this->posts()->withAttributes(['featured' => true], asConditions: false);
 ```
 
 <a name="many-to-many"></a>
-## Many to Many Relationships
+## 多对多关系
 
-Many-to-many relations are slightly more complicated than `hasOne` and `hasMany` relationships. An example of a many-to-many relationship is a user that has many roles and those roles are also shared by other users in the application. For example, a user may be assigned the role of "Author" and "Editor"; however, those roles may also be assigned to other users as well. So, a user has many roles and a role has many users.
+多对多关系比 `hasOne` 和 `hasMany` 关系稍复杂一些。多对多关系的一个例子是用户拥有许多角色，而这些角色也被应用程序中的其他用户共享。例如，一个用户可能被分配“作者”和“编辑”角色；但是，这些角色也可以分配给其他用户。因此，一个用户拥有许多角色，而一个角色也拥有许多用户。
 
 <a name="many-to-many-table-structure"></a>
-#### Table Structure
+#### 表结构
 
-To define this relationship, three database tables are needed: `users`, `roles`, and `role_user`. The `role_user` table is derived from the alphabetical order of the related model names and contains `user_id` and `role_id` columns. This table is used as an intermediate table linking the users and roles.
+要定义此关系，需要三个数据库表：`users`、`roles` 和 `role_user`。`role_user` 表由关联模型名称的字母顺序派生而来，包含 `user_id` 和 `role_id` 列。该表用作链接用户和角色的中间表。
 
-Remember, since a role can belong to many users, we cannot simply place a `user_id` column on the `roles` table. This would mean that a role could only belong to a single user. In order to provide support for roles being assigned to multiple users, the `role_user` table is needed. We can summarize the relationship's table structure like so:
+请记住，由于一个角色可以属于多个用户，我们不能简单地在 `roles` 表上放置 `user_id` 列。否则意味着一个角色只能属于单个用户。为了支持将角色分配给多个用户，需要 `role_user` 表。我们可以这样总结该关系的表结构：
 
 ```text
 users
@@ -768,9 +768,9 @@ role_user
 ```
 
 <a name="many-to-many-model-structure"></a>
-#### Model Structure
+#### 模型结构
 
-Many-to-many relationships are defined by writing a method that returns the result of the `belongsToMany` method. The `belongsToMany` method is provided by the `Illuminate\Database\Eloquent\Model` base class that is used by all of your application's Eloquent models. For example, let's define a `roles` method on our `User` model. The first argument passed to this method is the name of the related model class:
+多对多关系通过编写一个返回 `belongsToMany` 方法结果的方法来定义。`belongsToMany` 方法由应用程序的所有 Eloquent 模型使用的 `Illuminate\Database\Eloquent\Model` 基类提供。例如，让我们在 `User` 模型上定义一个 `roles` 方法。传递给此方法的第一个参数是关联模型类的名称：
 
 ```php
 <?php
@@ -792,7 +792,7 @@ class User extends Model
 }
 ```
 
-Once the relationship is defined, you may access the user's roles using the `roles` dynamic relationship property:
+一旦定义了关系，您就可以使用 `roles` 动态关系属性访问用户的角色：
 
 ```php
 use App\Models\User;
@@ -804,28 +804,28 @@ foreach ($user->roles as $role) {
 }
 ```
 
-Since all relationships also serve as query builders, you may add further constraints to the relationship query by calling the `roles` method and continuing to chain conditions onto the query:
+由于所有关系也可以作为查询构建器使用，您可以通过调用 `roles` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
 
 ```php
 $roles = User::find(1)->roles()->orderBy('name')->get();
 ```
 
-To determine the table name of the relationship's intermediate table, Eloquent will join the two related model names in alphabetical order. However, you are free to override this convention. You may do so by passing a second argument to the `belongsToMany` method:
+为了确定关系中间表的表名，Eloquent 会按字母顺序连接两个关联模型的名称。但是，您可以自由覆盖此约定。您可以通过向 `belongsToMany` 方法传递第二个参数来实现：
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user');
 ```
 
-In addition to customizing the name of the intermediate table, you may also customize the column names of the keys on the table by passing additional arguments to the `belongsToMany` method. The third argument is the foreign key name of the model on which you are defining the relationship, while the fourth argument is the foreign key name of the model that you are joining to:
+除了自定义中间表的名称之外，您还可以通过向 `belongsToMany` 方法传递额外参数来自定义表上键的列名。第三个参数是您定义关系的模型的外键名称，而第四个参数是要连接的模型的外键名称：
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
 ```
 
 <a name="many-to-many-defining-the-inverse-of-the-relationship"></a>
-#### Defining the Inverse of the Relationship
+#### 定义关系的反向
 
-To define the "inverse" of a many-to-many relationship, you should define a method on the related model which also returns the result of the `belongsToMany` method. To complete our user / role example, let's define the `users` method on the `Role` model:
+要定义多对多关系的“反向”，您应该在关联模型上定义一个同样返回 `belongsToMany` 方法结果的方法。为了完成我们的用户 / 角色示例，让我们在 `Role` 模型上定义 `users` 方法：
 
 ```php
 <?php
@@ -847,12 +847,12 @@ class Role extends Model
 }
 ```
 
-As you can see, the relationship is defined exactly the same as its `User` model counterpart with the exception of referencing the `App\Models\User` model. Since we're reusing the `belongsToMany` method, all of the usual table and key customization options are available when defining the "inverse" of many-to-many relationships.
+如您所见，该关系的定义与 `User` 模型中的对应关系完全相同，区别仅在于引用的是 `App\Models\User` 模型。由于我们重用了 `belongsToMany` 方法，因此定义多对多关系的“反向”时，所有常用的表和键自定义选项都可用。
 
 <a name="retrieving-intermediate-table-columns"></a>
-### Retrieving Intermediate Table Columns
+### 获取中间表列
 
-As you have already learned, working with many-to-many relations requires the presence of an intermediate table. Eloquent provides some very helpful ways of interacting with this table. For example, let's assume our `User` model has many `Role` models that it is related to. After accessing this relationship, we may access the intermediate table using the `pivot` attribute on the models:
+正如您已经了解的，处理多对多关系需要存在中间表。Eloquent 提供了一些非常有用的方式来与这个表进行交互。例如，假设我们的 `User` 模型关联了许多 `Role` 模型。访问此关系后，我们可以使用模型上的 `pivot` 属性访问中间表：
 
 ```php
 use App\Models\User;
@@ -864,29 +864,29 @@ foreach ($user->roles as $role) {
 }
 ```
 
-Notice that each `Role` model we retrieve is automatically assigned a `pivot` attribute. This attribute contains a model representing the intermediate table.
+请注意，我们获取的每个 `Role` 模型都会自动分配一个 `pivot` 属性。该属性包含一个表示中间表的模型。
 
-By default, only the model keys will be present on the `pivot` model. If your intermediate table contains extra attributes, you must specify them when defining the relationship:
+默认情况下，`pivot` 模型上只有模型键。如果您的中间表包含额外属性，则必须在定义关系时指定它们：
 
 ```php
 return $this->belongsToMany(Role::class)->withPivot('active', 'created_by');
 ```
 
-If you would like your intermediate table to have `created_at` and `updated_at` timestamps that are automatically maintained by Eloquent, call the `withTimestamps` method when defining the relationship:
+如果您希望中间表具有由 Eloquent 自动维护的 `created_at` 和 `updated_at` 时间戳，请在定义关系时调用 `withTimestamps` 方法：
 
 ```php
 return $this->belongsToMany(Role::class)->withTimestamps();
 ```
 
 > [!WARNING]
-> Intermediate tables that utilize Eloquent's automatically maintained timestamps are required to have both `created_at` and `updated_at` timestamp columns.
+> 利用 Eloquent 自动维护时间戳的中间表必须同时具有 `created_at` 和 `updated_at` 时间戳列。
 
 <a name="customizing-the-pivot-attribute-name"></a>
-#### Customizing the `pivot` Attribute Name
+#### 自定义 `pivot` 属性名称
 
-As noted previously, attributes from the intermediate table may be accessed on models via the `pivot` attribute. However, you are free to customize the name of this attribute to better reflect its purpose within your application.
+如前所述，可以通过 `pivot` 属性在模型上访问中间表的属性。但是，您可以自由自定义此属性的名称，以更好地反映其在应用程序中的用途。
 
-For example, if your application contains users that may subscribe to podcasts, you likely have a many-to-many relationship between users and podcasts. If this is the case, you may wish to rename your intermediate table attribute to `subscription` instead of `pivot`. This can be done using the `as` method when defining the relationship:
+例如，如果您的应用程序包含可以订阅播客的用户，那么用户和播客之间很可能存在多对多关系。如果是这种情况，您可能希望将中间表属性重命名为 `subscription` 而不是 `pivot`。这可以在定义关系时使用 `as` 方法来完成：
 
 ```php
 return $this->belongsToMany(Podcast::class)
@@ -894,7 +894,7 @@ return $this->belongsToMany(Podcast::class)
     ->withTimestamps();
 ```
 
-Once the custom intermediate table attribute has been specified, you may access the intermediate table data using the customized name:
+一旦指定了自定义中间表属性，您就可以使用自定义名称访问中间表数据：
 
 ```php
 $users = User::with('podcasts')->get();
@@ -905,9 +905,9 @@ foreach ($users->flatMap->podcasts as $podcast) {
 ```
 
 <a name="filtering-queries-via-intermediate-table-columns"></a>
-### Filtering Queries via Intermediate Table Columns
+### 通过中间表列过滤查询
 
-You can also filter the results returned by `belongsToMany` relationship queries using the `wherePivot`, `wherePivotIn`, `wherePivotNotIn`, `wherePivotBetween`, `wherePivotNotBetween`, `wherePivotNull`, and `wherePivotNotNull` methods when defining the relationship:
+在定义关系时，您还可以使用 `wherePivot`、`wherePivotIn`、`wherePivotNotIn`、`wherePivotBetween`、`wherePivotNotBetween`、`wherePivotNull` 和 `wherePivotNotNull` 方法过滤 `belongsToMany` 关系查询返回的结果：
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -937,9 +937,9 @@ return $this->belongsToMany(Podcast::class)
 ```
 
 > [!NOTE]
-> When filtering by a pivot value that comes from user input, you should always specify the operator explicitly: `->wherePivot('invite_code', '=', $code)`.
+> 当按来自用户输入的 pivot 值进行过滤时，您应始终显式指定运算符：`->wherePivot('invite_code', '=', $code)`。
 
-The `wherePivot` adds a where clause constraint to the query, but does not add the specified value when creating new models via the defined relationship. If you need to both query and create relationships with a particular pivot value, you may use the `withPivotValue` method:
+`wherePivot` 会向查询添加 where 子句约束，但在通过定义的关系创建新模型时不会添加指定的值。如果您既需要使用特定 pivot 值查询，又需要使用该值创建关系，可以使用 `withPivotValue` 方法：
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -947,9 +947,9 @@ return $this->belongsToMany(Role::class)
 ```
 
 <a name="ordering-queries-via-intermediate-table-columns"></a>
-### Ordering Queries via Intermediate Table Columns
+### 通过中间表列排序查询
 
-You can order the results returned by `belongsToMany` relationship queries using the `orderByPivot` and `orderByPivotDesc` methods. In the following example, we will retrieve all of the latest badges for the user:
+您可以使用 `orderByPivot` 和 `orderByPivotDesc` 方法对 `belongsToMany` 关系查询返回的结果进行排序。在以下示例中，我们将获取该用户的所有最新徽章：
 
 ```php
 return $this->belongsToMany(Badge::class)
@@ -958,11 +958,11 @@ return $this->belongsToMany(Badge::class)
 ```
 
 <a name="defining-custom-intermediate-table-models"></a>
-### Defining Custom Intermediate Table Models
+### 定义自定义中间表模型
 
-If you would like to define a custom model to represent the intermediate table of your many-to-many relationship, you may call the `using` method when defining the relationship. Custom pivot models give you the opportunity to define additional behavior on the pivot model, such as methods and casts.
+如果您希望定义一个自定义模型来表示多对多关系的中间表，可以在定义关系时调用 `using` 方法。自定义 pivot 模型使您能够在 pivot 模型上定义额外的行为，例如方法和类型转换。
 
-Custom many-to-many pivot models should extend the `Illuminate\Database\Eloquent\Relations\Pivot` class while custom polymorphic many-to-many pivot models should extend the `Illuminate\Database\Eloquent\Relations\MorphPivot` class. For example, we may define a `Role` model which uses a custom `RoleUser` pivot model:
+自定义多对多 pivot 模型应扩展 `Illuminate\Database\Eloquent\Relations\Pivot` 类，而自定义多态多对多 pivot 模型应扩展 `Illuminate\Database\Eloquent\Relations\MorphPivot` 类。例如，我们可以定义一个使用自定义 `RoleUser` pivot 模型的 `Role` 模型：
 
 ```php
 <?php
@@ -984,7 +984,7 @@ class Role extends Model
 }
 ```
 
-When defining the `RoleUser` model, you should extend the `Illuminate\Database\Eloquent\Relations\Pivot` class:
+定义 `RoleUser` 模型时，您应扩展 `Illuminate\Database\Eloquent\Relations\Pivot` 类：
 
 ```php
 <?php
@@ -1000,12 +1000,12 @@ class RoleUser extends Pivot
 ```
 
 > [!WARNING]
-> Pivot models may not use the `SoftDeletes` trait. If you need to soft delete pivot records consider converting your pivot model to an actual Eloquent model.
+> Pivot 模型不能使用 `SoftDeletes` trait。如果您需要对 pivot 记录进行软删除，请考虑将 pivot 模型转换为实际的 Eloquent 模型。
 
 <a name="custom-pivot-models-and-incrementing-ids"></a>
-#### Custom Pivot Models and Incrementing IDs
+#### 自定义 Pivot 模型和自增 ID
 
-If you have defined a many-to-many relationship that uses a custom pivot model, and that pivot model has an auto-incrementing primary key, you should ensure your custom pivot model class uses the `Table` attribute with `incrementing` set to `true`:
+如果您定义了一个使用自定义 pivot 模型的多对多关系，并且该 pivot 模型具有自增主键，您应确保自定义 pivot 模型类使用 `Table` 属性并将 `incrementing` 设置为 `true`：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -1019,9 +1019,9 @@ class RoleUser extends Pivot
 ```
 
 <a name="automatically-hydrating-pivot-relationships"></a>
-#### Automatically Hydrating Pivot Relationships
+#### 自动填充 pivot 关系
 
-When a custom pivot model defines `belongsTo` relationships for the declaring and related models, you may invoke `chaperone` to automatically hydrate those relationships on each pivot model. This avoids additional queries when accessing the models through the pivot:
+当自定义 pivot 模型为声明模型和关联模型定义 `belongsTo` 关系时，您可以调用 `chaperone` 来自动在每个 pivot 模型上填充这些关系。这避免了通过 pivot 访问模型时的额外查询：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1053,7 +1053,7 @@ class Role extends Model
 }
 ```
 
-Eloquent will attempt to infer the pivot relationship names. If your pivot model uses non-standard names, pass the declaring and related relationship names to `chaperone`:
+Eloquent 会尝试推断 pivot 关系名称。如果您的 pivot 模型使用非标准名称，请将声明关系和关联关系的名称传递给 `chaperone`：
 
 ```php
 return $this->belongsToMany(User::class)
@@ -1062,17 +1062,17 @@ return $this->belongsToMany(User::class)
 ```
 
 <a name="polymorphic-relationships"></a>
-## Polymorphic Relationships
+## 多态关系
 
-A polymorphic relationship allows the child model to belong to more than one type of model using a single association. For example, imagine you are building an application that allows users to share blog posts and videos. In such an application, a `Comment` model might belong to both the `Post` and `Video` models.
+多态关系允许子模型使用单个关联属于多种类型的模型。例如，假设您正在构建一个允许用户分享博客文章和视频的应用程序。在这样的应用程序中，一个 `Comment` 模型可能同时属于 `Post` 和 `Video` 模型。
 
 <a name="one-to-one-polymorphic-relations"></a>
-### One to One (Polymorphic)
+### 一对一（多态）
 
 <a name="one-to-one-polymorphic-table-structure"></a>
-#### Table Structure
+#### 表结构
 
-A one-to-one polymorphic relation is similar to a typical one-to-one relation; however, the child model can belong to more than one type of model using a single association. For example, a blog `Post` and a `User` may share a polymorphic relation to an `Image` model. Using a one-to-one polymorphic relation allows you to have a single table of unique images that may be associated with posts and users. First, let's examine the table structure:
+一对一多态关系与典型的一对一关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，一篇博客 `Post` 和一个 `User` 可以共享与 `Image` 模型的多态关系。使用一对一多态关系，您可以让一个唯一的图片表同时与文章和用户关联。首先，让我们检查表结构：
 
 ```text
 posts
@@ -1090,12 +1090,12 @@ images
     imageable_id - integer
 ```
 
-Note the `imageable_id` and `imageable_type` columns on the `images` table. The `imageable_id` column will contain the ID value of the post or user, while the `imageable_type` column will contain the class name of the parent model. The `imageable_type` column is used by Eloquent to determine which "type" of parent model to return when accessing the `imageable` relation. In this case, the column would contain either `App\Models\Post` or `App\Models\User`.
+注意 `images` 表上的 `imageable_id` 和 `imageable_type` 列。`imageable_id` 列将包含文章或用户的 ID 值，而 `imageable_type` 列将包含父模型的类名。Eloquent 使用 `imageable_type` 列来确定在访问 `imageable` 关系时返回哪种“类型”的父模型。在本例中，该列将包含 `App\Models\Post` 或 `App\Models\User`。
 
 <a name="one-to-one-polymorphic-model-structure"></a>
-#### Model Structure
+#### 模型结构
 
-Next, let's examine the model definitions needed to build this relationship:
+接下来，让我们检查构建此关系所需的模型定义：
 
 ```php
 <?php
@@ -1146,9 +1146,9 @@ class User extends Model
 ```
 
 <a name="one-to-one-polymorphic-retrieving-the-relationship"></a>
-#### Retrieving the Relationship
+#### 获取关系
 
-Once your database table and models are defined, you may access the relationships via your models. For example, to retrieve the image for a post, we can access the `image` dynamic relationship property:
+定义好数据库表和模型后，您可以通过模型访问关系。例如，要获取文章的图片，我们可以访问 `image` 动态关系属性：
 
 ```php
 use App\Models\Post;
@@ -1158,7 +1158,7 @@ $post = Post::find(1);
 $image = $post->image;
 ```
 
-You may retrieve the parent of the polymorphic model by accessing the name of the method that performs the call to `morphTo`. In this case, that is the `imageable` method on the `Image` model. So, we will access that method as a dynamic relationship property:
+您可以通过访问执行 `morphTo` 调用的方法名称来获取多态模型的父模型。在本例中，就是 `Image` 模型上的 `imageable` 方法。因此，我们将该方法作为动态关系属性来访问：
 
 ```php
 use App\Models\Image;
@@ -1168,12 +1168,12 @@ $image = Image::find(1);
 $imageable = $image->imageable;
 ```
 
-The `imageable` relation on the `Image` model will return either a `Post` or `User` instance, depending on which type of model owns the image.
+`Image` 模型上的 `imageable` 关系将返回 `Post` 或 `User` 实例，具体取决于图像属于哪种类型的模型。
 
 <a name="morph-one-to-one-key-conventions"></a>
-#### Key Conventions
+#### 键约定
 
-If necessary, you may specify the name of the "id" and "type" columns utilized by your polymorphic child model. If you do so, ensure that you always pass the name of the relationship as the first argument to the `morphTo` method. Typically, this value should match the method name, so you may use PHP's `__FUNCTION__` constant:
+如有必要，您可以指定多态子模型使用的 "id" 和 "type" 列的名称。如果这样做，请确保始终将关系的名称作为第一个参数传递给 `morphTo` 方法。通常，此值应与方法名匹配，因此您可以使用 PHP 的 `__FUNCTION__` 常量：
 
 ```php
 /**
@@ -1186,12 +1186,12 @@ public function imageable(): MorphTo
 ```
 
 <a name="one-to-many-polymorphic-relations"></a>
-### One to Many (Polymorphic)
+### 一对多（多态）
 
 <a name="one-to-many-polymorphic-table-structure"></a>
-#### Table Structure
+#### 表结构
 
-A one-to-many polymorphic relation is similar to a typical one-to-many relation; however, the child model can belong to more than one type of model using a single association. For example, imagine users of your application can "comment" on posts and videos. Using polymorphic relationships, you may use a single `comments` table to contain comments for both posts and videos. First, let's examine the table structure required to build this relationship:
+一对多多态关系与典型的一对多关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，假设您应用程序的用户可以在文章和视频上“评论”。使用多态关系，您可以使用单个 `comments` 表来包含文章和视频的评论。首先，让我们检查构建此关系所需的表结构：
 
 ```text
 posts
@@ -1212,9 +1212,9 @@ comments
 ```
 
 <a name="one-to-many-polymorphic-model-structure"></a>
-#### Model Structure
+#### 模型结构
 
-Next, let's examine the model definitions needed to build this relationship:
+接下来，让我们检查构建此关系所需的模型定义：
 
 ```php
 <?php
@@ -1265,9 +1265,9 @@ class Video extends Model
 ```
 
 <a name="one-to-many-polymorphic-retrieving-the-relationship"></a>
-#### Retrieving the Relationship
+#### 获取关系
 
-Once your database table and models are defined, you may access the relationships via your model's dynamic relationship properties. For example, to access all of the comments for a post, we can use the `comments` dynamic property:
+定义好数据库表和模型后，您可以通过模型的动态关系属性访问关系。例如，要访问文章的所有评论，我们可以使用 `comments` 动态属性：
 
 ```php
 use App\Models\Post;
@@ -1279,7 +1279,7 @@ foreach ($post->comments as $comment) {
 }
 ```
 
-You may also retrieve the parent of a polymorphic child model by accessing the name of the method that performs the call to `morphTo`. In this case, that is the `commentable` method on the `Comment` model. So, we will access that method as a dynamic relationship property in order to access the comment's parent model:
+您还可以通过访问执行 `morphTo` 调用的方法名称来获取多态子模型的父模型。在本例中，就是 `Comment` 模型上的 `commentable` 方法。因此，我们将该方法作为动态关系属性来访问，以访问评论的父模型：
 
 ```php
 use App\Models\Comment;
@@ -1289,12 +1289,12 @@ $comment = Comment::find(1);
 $commentable = $comment->commentable;
 ```
 
-The `commentable` relation on the `Comment` model will return either a `Post` or `Video` instance, depending on which type of model is the comment's parent.
+`Comment` 模型上的 `commentable` 关系将返回 `Post` 或 `Video` 实例，具体取决于评论的父模型是哪种类型。
 
 <a name="polymorphic-automatically-hydrating-parent-models-on-children"></a>
-#### Automatically Hydrating Parent Models on Children
+#### 自动在子模型上填充父模型
 
-Even when utilizing Eloquent eager loading, "N + 1" query problems can arise if you try to access the parent model from a child model while looping through the child models:
+即使使用 Eloquent 预加载，在遍历子模型的同时尝试从子模型访问父模型时，仍可能出现“N + 1”查询问题：
 
 ```php
 $posts = Post::with('comments')->get();
@@ -1306,9 +1306,9 @@ foreach ($posts as $post) {
 }
 ```
 
-In the example above, an "N + 1" query problem has been introduced because, even though comments were eager loaded for every `Post` model, Eloquent does not automatically hydrate the parent `Post` on each child `Comment` model.
+在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上填充父 `Post` 模型。
 
-If you would like Eloquent to automatically hydrate parent models onto their children, you may invoke the `chaperone` method when defining a `morphMany` relationship:
+如果您希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `morphMany` 关系时调用 `chaperone` 方法：
 
 ```php
 class Post extends Model
@@ -1323,7 +1323,7 @@ class Post extends Model
 }
 ```
 
-Or, if you would like to opt-in to automatic parent hydration at run time, you may invoke the `chaperone` model when eager loading the relationship:
+或者，如果您希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -1334,9 +1334,9 @@ $posts = Post::with([
 ```
 
 <a name="one-of-many-polymorphic-relations"></a>
-### One of Many (Polymorphic)
+### 多个中的一个（多态）
 
-Sometimes a model may have many related models, yet you want to easily retrieve the "latest" or "oldest" related model of the relationship. For example, a `User` model may be related to many `Image` models, but you want to define a convenient way to interact with the most recent image the user has uploaded. You may accomplish this using the `morphOne` relationship type combined with the `ofMany` methods:
+有时一个模型可能有许多关联模型，但您希望轻松获取该关系中“最新”或“最旧的”关联模型。例如，一个 `User` 模型可能与许多 `Image` 模型关联，但您想定义一种便捷的方式来操作用户最近上传的图片。您可以将 `morphOne` 关系类型与 `ofMany` 方法结合使用来实现这一点：
 
 ```php
 /**
@@ -1348,7 +1348,7 @@ public function latestImage(): MorphOne
 }
 ```
 
-Likewise, you may define a method to retrieve the "oldest", or first, related model of a relationship:
+同样，您可以定义一个方法来获取关系中“最旧的”或第一个关联模型：
 
 ```php
 /**
@@ -1360,9 +1360,9 @@ public function oldestImage(): MorphOne
 }
 ```
 
-By default, the `latestOfMany` and `oldestOfMany` methods will retrieve the latest or oldest related model based on the model's primary key, which must be sortable. However, sometimes you may wish to retrieve a single model from a larger relationship using a different sorting criteria.
+默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时您可能希望使用不同的排序条件从较大的关系中获取单个模型。
 
-For example, using the `ofMany` method, you may retrieve the user's most "liked" image. The `ofMany` method accepts the sortable column as its first argument and which aggregate function (`min` or `max`) to apply when querying for the related model:
+例如，使用 `ofMany` 方法，您可以获取用户“最喜欢”的图片。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
 
 ```php
 /**
@@ -1375,15 +1375,15 @@ public function bestImage(): MorphOne
 ```
 
 > [!NOTE]
-> It is possible to construct more advanced "one of many" relationships. For more information, please consult the [has one of many documentation](#advanced-has-one-of-many-relationships).
+> 可以构造更高级的“多个中的一个”关系。有关更多信息，请参阅[多个中的一个文档](#advanced-has-one-of-many-relationships)。
 
 <a name="many-to-many-polymorphic-relations"></a>
-### Many to Many (Polymorphic)
+### 多对多（多态）
 
 <a name="many-to-many-polymorphic-table-structure"></a>
-#### Table Structure
+#### 表结构
 
-Many-to-many polymorphic relations are slightly more complicated than "morph one" and "morph many" relationships. For example, a `Post` model and `Video` model could share a polymorphic relation to a `Tag` model. Using a many-to-many polymorphic relation in this situation would allow your application to have a single table of unique tags that may be associated with posts or videos. First, let's examine the table structure required to build this relationship:
+多对多多态关系比“morph one”和“morph many”关系稍复杂一些。例如，一个 `Post` 模型和一个 `Video` 模型可以共享与 `Tag` 模型的多态关系。在这种情况下使用多对多多态关系，您的应用程序可以拥有一个唯一的标签表，该表可以与文章或视频关联。首先，让我们检查构建此关系所需的表结构：
 
 ```text
 posts
@@ -1405,14 +1405,14 @@ taggables
 ```
 
 > [!NOTE]
-> Before diving into polymorphic many-to-many relationships, you may benefit from reading the documentation on typical [many-to-many relationships](#many-to-many).
+> 在深入了解多态多对多关系之前，您不妨先阅读典型的[多对多关系](#many-to-many)文档。
 
 <a name="many-to-many-polymorphic-model-structure"></a>
-#### Model Structure
+#### 模型结构
 
-Next, we're ready to define the relationships on the models. The `Post` and `Video` models will both contain a `tags` method that calls the `morphToMany` method provided by the base Eloquent model class.
+接下来，我们准备在模型上定义关系。`Post` 和 `Video` 模型都将包含一个 `tags` 方法，该方法调用 Eloquent 基类提供的 `morphToMany` 方法。
 
-The `morphToMany` method accepts the name of the related model as well as the "relationship name". Based on the name we assigned to our intermediate table name and the keys it contains, we will refer to the relationship as "taggable":
+`morphToMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表名称分配的命名及其包含的键，我们将该关系称为“taggable”：
 
 ```php
 <?php
@@ -1435,11 +1435,11 @@ class Post extends Model
 ```
 
 <a name="many-to-many-polymorphic-defining-the-inverse-of-the-relationship"></a>
-#### Defining the Inverse of the Relationship
+#### 定义关系的反向
 
-Next, on the `Tag` model, you should define a method for each of its possible parent models. So, in this example, we will define a `posts` method and a `videos` method. Both of these methods should return the result of the `morphedByMany` method.
+接下来，在 `Tag` 模型上，您应该为其可能的每个父模型定义一个方法。因此，在本例中，我们将定义一个 `posts` 方法和一个 `videos` 方法。这两个方法都应返回 `morphedByMany` 方法的结果。
 
-The `morphedByMany` method accepts the name of the related model as well as the "relationship name". Based on the name we assigned to our intermediate table name and the keys it contains, we will refer to the relationship as "taggable":
+`morphedByMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表名称分配的命名及其包含的键，我们将该关系称为“taggable”：
 
 ```php
 <?php
@@ -1470,9 +1470,9 @@ class Tag extends Model
 ```
 
 <a name="many-to-many-polymorphic-retrieving-the-relationship"></a>
-#### Retrieving the Relationship
+#### 获取关系
 
-Once your database table and models are defined, you may access the relationships via your models. For example, to access all of the tags for a post, you may use the `tags` dynamic relationship property:
+定义好数据库表和模型后，您可以通过模型访问关系。例如，要访问文章的所有标签，您可以使用 `tags` 动态关系属性：
 
 ```php
 use App\Models\Post;
@@ -1484,7 +1484,7 @@ foreach ($post->tags as $tag) {
 }
 ```
 
-You may retrieve the parent of a polymorphic relation from the polymorphic child model by accessing the name of the method that performs the call to `morphedByMany`. In this case, that is the `posts` or `videos` methods on the `Tag` model:
+您可以通过访问执行 `morphedByMany` 调用的方法名称来从多态子模型获取多态关系的父模型。在本例中，就是 `Tag` 模型上的 `posts` 或 `videos` 方法：
 
 ```php
 use App\Models\Tag;
@@ -1501,11 +1501,11 @@ foreach ($tag->videos as $video) {
 ```
 
 <a name="custom-polymorphic-types"></a>
-### Custom Polymorphic Types
+### 自定义多态类型
 
-By default, Laravel will use the fully qualified class name to store the "type" of the related model. For instance, given the one-to-many relationship example above where a `Comment` model may belong to a `Post` or a `Video` model, the default `commentable_type` would be either `App\Models\Post` or `App\Models\Video`, respectively. However, you may wish to decouple these values from your application's internal structure.
+默认情况下，Laravel 将使用完全限定的类名来存储关联模型的“类型”。例如，对于上面的一对多关系示例，其中 `Comment` 模型可能属于 `Post` 或 `Video` 模型，则默认的 `commentable_type` 将分别是 `App\Models\Post` 或 `App\Models\Video`。但是，您可能希望将这些值与应用程序的内部结构解耦。
 
-For example, instead of using the model names as the "type", we may use simple strings such as `post` and `video`. By doing so, the polymorphic "type" column values in our database will remain valid even if the models are renamed:
+例如，不使用模型名称作为“类型”，我们可以使用简单的字符串，如 `post` 和 `video`。这样，即使模型被重命名，数据库中的多态“类型”列值仍将保持有效：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1516,9 +1516,9 @@ Relation::enforceMorphMap([
 ]);
 ```
 
-You may call the `enforceMorphMap` method in the `boot` method of your `App\Providers\AppServiceProvider` class or create a separate service provider if you wish.
+您可以在 `App\Providers\AppServiceProvider` 类的 `boot` 方法中调用 `enforceMorphMap` 方法，或者根据需要创建一个单独的服务提供者。
 
-You may determine the morph alias of a given model at runtime using the model's `getMorphClass` method. Conversely, you may determine the fully-qualified class name associated with a morph alias using the `Relation::getMorphedModel` method:
+您可以使用模型的 `getMorphClass` 方法在运行时确定给定模型的 morph 别名。反过来，您可以使用 `Relation::getMorphedModel` 方法确定与 morph 别名关联的完全限定类名：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1529,14 +1529,14 @@ $class = Relation::getMorphedModel($alias);
 ```
 
 > [!WARNING]
-> When adding a "morph map" to your existing application, every morphable `*_type` column value in your database that still contains a fully-qualified class will need to be converted to its "map" name.
+> 向现有应用程序添加“morph map”时，数据库中每个仍包含完全限定类的可多态 `*_type` 列值都需要转换为其“map”名称。
 
 <a name="dynamic-relationships"></a>
-### Dynamic Relationships
+### 动态关系
 
-You may use the `resolveRelationUsing` method to define relations between Eloquent models at runtime. While not typically recommended for normal application development, this may occasionally be useful when developing Laravel packages.
+您可以使用 `resolveRelationUsing` 方法在运行时定义 Eloquent 模型之间的关系。虽然通常不建议在常规应用程序开发中使用，但在开发 Laravel 包时偶尔会很有用。
 
-The `resolveRelationUsing` method accepts the desired relationship name as its first argument. The second argument passed to the method should be a closure that accepts the model instance and returns a valid Eloquent relationship definition. Typically, you should configure dynamic relationships within the boot method of a [service provider](/docs/{{version}}/providers):
+`resolveRelationUsing` 方法接受所需的关系名称作为其第一个参数。传递给该方法的第二个参数应该是一个闭包，它接受模型实例并返回有效的 Eloquent 关系定义。通常，您应该在[服务提供者](/docs/{{version}}/providers)的 boot 方法中配置动态关系：
 
 ```php
 use App\Models\Order;
@@ -1548,14 +1548,14 @@ Order::resolveRelationUsing('customer', function (Order $orderModel) {
 ```
 
 > [!WARNING]
-> When defining dynamic relationships, always provide explicit key name arguments to the Eloquent relationship methods.
+> 定义动态关系时，请始终向 Eloquent 关系方法提供显式的键名参数。
 
 <a name="querying-relations"></a>
-## Querying Relations
+## 查询关系
 
-Since all Eloquent relationships are defined via methods, you may call those methods to obtain an instance of the relationship without actually executing a query to load the related models. In addition, all types of Eloquent relationships also serve as [query builders](/docs/{{version}}/queries), allowing you to continue to chain constraints onto the relationship query before finally executing the SQL query against your database.
+由于所有 Eloquent 关系都是通过方法定义的，您可以调用这些方法来获取关系的实例，而无需实际执行查询来加载关联模型。此外，所有类型的 Eloquent 关系也可以作为[查询构建器](/docs/{{version}}/queries)使用，允许您继续将约束链式添加到关系查询上，然后再对数据库执行 SQL 查询。
 
-For example, imagine a blog application in which a `User` model has many associated `Post` models:
+例如，假设有一个博客应用程序，其中 `User` 模型关联了许多 `Post` 模型：
 
 ```php
 <?php
@@ -1577,7 +1577,7 @@ class User extends Model
 }
 ```
 
-You may query the `posts` relationship and add additional constraints to the relationship like so:
+您可以查询 `posts` 关系并向关系添加额外约束，如下所示：
 
 ```php
 use App\Models\User;
@@ -1587,12 +1587,12 @@ $user = User::find(1);
 $user->posts()->where('active', 1)->get();
 ```
 
-You are able to use any of the Laravel [query builder's](/docs/{{version}}/queries) methods on the relationship, so be sure to explore the query builder documentation to learn about all of the methods that are available to you.
+您可以在关系上使用 Laravel [查询构建器](/docs/{{version}}/queries)的任何方法，因此请务必浏览查询构建器文档，了解所有可用的方法。
 
 <a name="chaining-orwhere-clauses-after-relationships"></a>
-#### Chaining `orWhere` Clauses After Relationships
+#### 在关系后链式添加 `orWhere` 子句
 
-As demonstrated in the example above, you are free to add additional constraints to relationships when querying them. However, use caution when chaining `orWhere` clauses onto a relationship, as the `orWhere` clauses will be logically grouped at the same level as the relationship constraint:
+如上面的示例所示，您在查询关系时可以自由地向关系添加额外约束。但是，在向关系链式添加 `orWhere` 子句时要小心，因为 `orWhere` 子句将与关系约束在逻辑上分组在同一层级：
 
 ```php
 $user->posts()
@@ -1601,7 +1601,7 @@ $user->posts()
     ->get();
 ```
 
-The example above will generate the following SQL. As you can see, the `or` clause instructs the query to return _any_ post with greater than 100 votes. The query is no longer constrained to a specific user:
+上面的示例将生成以下 SQL。如您所见，`or` 子句指示查询返回_任何_票数大于 100 的文章。该查询不再仅限于特定用户：
 
 ```sql
 select *
@@ -1609,7 +1609,7 @@ from posts
 where user_id = ? and active = 1 or votes >= 100
 ```
 
-In most situations, you should use [logical groups](/docs/{{version}}/queries#logical-grouping) to group the conditional checks between parentheses:
+在大多数情况下，您应该使用[逻辑分组](/docs/{{version}}/queries#logical-grouping)将条件检查括在括号中：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1622,7 +1622,7 @@ $user->posts()
     ->get();
 ```
 
-The example above will produce the following SQL. Note that the logical grouping has properly grouped the constraints and the query remains constrained to a specific user:
+上面的示例将产生以下 SQL。请注意，逻辑分组已正确地对约束进行了分组，并且查询仍然仅限于特定用户：
 
 ```sql
 select *
@@ -1631,9 +1631,9 @@ where user_id = ? and (active = 1 or votes >= 100)
 ```
 
 <a name="relationship-methods-vs-dynamic-properties"></a>
-### Relationship Methods vs. Dynamic Properties
+### 关系方法与动态属性
 
-If you do not need to add additional constraints to an Eloquent relationship query, you may access the relationship as if it were a property. For example, continuing to use our `User` and `Post` example models, we may access all of a user's posts like so:
+如果您不需要向 Eloquent 关系查询添加额外约束，可以像访问属性一样访问关系。例如，继续使用我们的 `User` 和 `Post` 示例模型，我们可以这样访问用户的所有文章：
 
 ```php
 use App\Models\User;
@@ -1645,12 +1645,12 @@ foreach ($user->posts as $post) {
 }
 ```
 
-Dynamic relationship properties perform "lazy loading", meaning they will only load their relationship data when you actually access them. Because of this, developers often use [eager loading](#eager-loading) to pre-load relationships they know will be accessed after loading the model. Eager loading provides a significant reduction in SQL queries that must be executed to load a model's relations.
+动态关系属性执行“延迟加载”，这意味着它们仅在您实际访问它们时才加载其关系数据。因此，开发者经常使用[预加载](#eager-loading)来预加载他们知道在加载模型后会被访问的关系。预加载可以显著减少为加载模型关系而必须执行的 SQL 查询数量。
 
 <a name="querying-relationship-existence"></a>
-### Querying Relationship Existence
+### 查询关系是否存在
 
-When retrieving model records, you may wish to limit your results based on the existence of a relationship. For example, imagine you want to retrieve all blog posts that have at least one comment. To do so, you may pass the name of the relationship to the `has` and `orHas` methods:
+在获取模型记录时，您可能希望根据关系是否存在来限制结果。例如，假设您想获取所有至少有一条评论的博客文章。为此，您可以将关系名称传递给 `has` 和 `orHas` 方法：
 
 ```php
 use App\Models\Post;
@@ -1659,21 +1659,21 @@ use App\Models\Post;
 $posts = Post::has('comments')->get();
 ```
 
-You may also specify an operator and count value to further customize the query:
+您还可以指定运算符和计数值来进一步自定义查询：
 
 ```php
 // Retrieve all posts that have three or more comments...
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-Nested `has` statements may be constructed using "dot" notation. For example, you may retrieve all posts that have at least one comment that has at least one image:
+可以使用“点”表示法构造嵌套的 `has` 语句。例如，您可以获取所有至少有一条评论且该评论至少有一张图片的文章：
 
 ```php
 // Retrieve posts that have at least one comment with images...
 $posts = Post::has('comments.images')->get();
 ```
 
-If you need even more power, you may use the `whereHas` and `orWhereHas` methods to define additional query constraints on your `has` queries, such as inspecting the content of a comment:
+如果您需要更强大的功能，可以使用 `whereHas` 和 `orWhereHas` 方法为您的 `has` 查询定义额外的查询约束，例如检查评论的内容：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1690,18 +1690,18 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 ```
 
 > [!WARNING]
-> Eloquent does not currently support querying for relationship existence across databases. The relationships must exist within the same database.
+> Eloquent 目前不支持跨数据库查询关系是否存在。关系必须存在于同一个数据库中。
 
 <a name="many-to-many-relationship-existence-queries"></a>
-#### Many to Many Relationship Existence Queries
+#### 多对多关系存在性查询
 
-The `whereAttachedTo` method may be used to query for models that have a many to many attachment to a model or collection of models:
+`whereAttachedTo` 方法可用于查询与某个模型或模型集合存在多对多附加关系的模型：
 
 ```php
 $users = User::whereAttachedTo($role)->get();
 ```
 
-You may also provide a [collection](/docs/{{version}}/eloquent-collections) instance to the `whereAttachedTo` method. When doing so, Laravel will retrieve models that are attached to any of the models within the collection:
+您还可以向 `whereAttachedTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索与集合中任何模型附加的模型：
 
 ```php
 $tags = Tag::whereLike('name', '%laravel%')->get();
@@ -1710,9 +1710,9 @@ $posts = Post::whereAttachedTo($tags)->get();
 ```
 
 <a name="inline-relationship-existence-queries"></a>
-#### Inline Relationship Existence Queries
+#### 内联关系存在性查询
 
-If you would like to query for a relationship's existence with a single, simple where condition attached to the relationship query, you may find it more convenient to use the `whereRelation`, `orWhereRelation`, `whereMorphRelation`, and `orWhereMorphRelation` methods. For example, we may query for all posts that have unapproved comments:
+如果您希望使用附加到关系查询的单个简单 where 条件来查询关系是否存在，您可能会发现使用 `whereRelation`、`orWhereRelation`、`whereMorphRelation` 和 `orWhereMorphRelation` 方法更方便。例如，我们可以查询所有有未批准评论的文章：
 
 ```php
 use App\Models\Post;
@@ -1720,7 +1720,7 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-You may also specify an operator:
+您还可以指定运算符：
 
 ```php
 $posts = Post::whereRelation(
@@ -1728,16 +1728,16 @@ $posts = Post::whereRelation(
 )->get();
 ```
 
-Unlike the query builder's `where` method, when the operator is omitted, the `whereRelation`, `orWhereRelation`, `whereDoesntHaveRelation`, `orWhereDoesntHaveRelation`, `whereMorphRelation`, `orWhereMorphRelation`, `whereMorphDoesntHaveRelation`, and `orWhereMorphDoesntHaveRelation` methods may interpret a value such as `<>` as the operator. When the value comes from user input, you should always specify the operator explicitly:
+与查询构建器的 `where` 方法不同，当省略运算符时，`whereRelation`、`orWhereRelation`、`whereDoesntHaveRelation`、`orWhereDoesntHaveRelation`、`whereMorphRelation`、`orWhereMorphRelation`、`whereMorphDoesntHaveRelation` 和 `orWhereMorphDoesntHaveRelation` 方法可能会将诸如 `<>` 之类的值解释为运算符。当值来自用户输入时，您应始终显式指定运算符：
 
 ```php
 $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
 ```
 
 <a name="querying-relationship-absence"></a>
-### Querying Relationship Absence
+### 查询关系是否不存在
 
-When retrieving model records, you may wish to limit your results based on the absence of a relationship. For example, imagine you want to retrieve all blog posts that **don't** have any comments. To do so, you may pass the name of the relationship to the `doesntHave` and `orDoesntHave` methods:
+在获取模型记录时，您可能希望根据关系不存在来限制结果。例如，假设您想获取所有**没有**任何评论的博客文章。为此，您可以将关系名称传递给 `doesntHave` 和 `orDoesntHave` 方法：
 
 ```php
 use App\Models\Post;
@@ -1745,7 +1745,7 @@ use App\Models\Post;
 $posts = Post::doesntHave('comments')->get();
 ```
 
-If you need even more power, you may use the `whereDoesntHave` and `orWhereDoesntHave` methods to add additional query constraints to your `doesntHave` queries, such as inspecting the content of a comment:
+如果您需要更强大的功能，可以使用 `whereDoesntHave` 和 `orWhereDoesntHave` 方法为您的 `doesntHave` 查询添加额外的查询约束，例如检查评论的内容：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1755,7 +1755,7 @@ $posts = Post::whereDoesntHave('comments', function (Builder $query) {
 })->get();
 ```
 
-You may use "dot" notation to execute a query against a nested relationship. For example, the following query will retrieve all posts that do not have comments as well as posts that have comments where none of the comments are from banned users:
+您可以使用“点”表示法针对嵌套关系执行查询。例如，以下查询将获取所有没有评论的文章，以及有评论但其评论中没有来自被封禁用户的文章：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1766,9 +1766,9 @@ $posts = Post::whereDoesntHave('comments.author', function (Builder $query) {
 ```
 
 <a name="querying-morph-to-relationships"></a>
-### Querying Morph To Relationships
+### 查询 Morph To 关系
 
-To query the existence of "morph to" relationships, you may use the `whereHasMorph` and `whereDoesntHaveMorph` methods. These methods accept the name of the relationship as their first argument. Next, the methods accept the names of the related models that you wish to include in the query. Finally, you may provide a closure which customizes the relationship query:
+要查询“morph to”关系是否存在，您可以使用 `whereHasMorph` 和 `whereDoesntHaveMorph` 方法。这些方法接受关系名称作为其第一个参数。接下来，这些方法接受您希望包含在查询中的关联模型名称。最后，您可以提供一个闭包来自定义关系查询：
 
 ```php
 use App\Models\Comment;
@@ -1795,7 +1795,7 @@ $comments = Comment::whereDoesntHaveMorph(
 )->get();
 ```
 
-You may occasionally need to add query constraints based on the "type" of the related polymorphic model. The closure passed to the `whereHasMorph` method may receive a `$type` value as its second argument. This argument allows you to inspect the "type" of the query that is being built:
+有时您可能需要根据关联多态模型的“类型”添加查询约束。传递给 `whereHasMorph` 方法的闭包可以作为其第二个参数接收 `$type` 值。此参数允许您检查正在构建的查询的“类型”：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1811,7 +1811,7 @@ $comments = Comment::whereHasMorph(
 )->get();
 ```
 
-Sometimes you may want to query for the children of a "morph to" relationship's parent. You may accomplish this using the `whereMorphedTo` and `whereNotMorphedTo` methods, which will automatically determine the proper morph type mapping for the given model. These methods accept the name of the `morphTo` relationship as their first argument and the related parent model as their second argument:
+有时您可能想查询“morph to”关系的父模型的子模型。您可以使用 `whereMorphedTo` 和 `whereNotMorphedTo` 方法来实现这一点，它们会自动为给定模型确定正确的 morph 类型映射。这些方法接受 `morphTo` 关系的名称作为第一个参数，关联的父模型作为第二个参数：
 
 ```php
 $comments = Comment::whereMorphedTo('commentable', $post)
@@ -1820,9 +1820,9 @@ $comments = Comment::whereMorphedTo('commentable', $post)
 ```
 
 <a name="querying-all-morph-to-related-models"></a>
-#### Querying All Related Models
+#### 查询所有关联模型
 
-Instead of passing an array of possible polymorphic models, you may provide `*` as a wildcard value. This will instruct Laravel to retrieve all of the possible polymorphic types from the database. Laravel will execute an additional query in order to perform this operation:
+除了传递可能的多态模型数组之外，您还可以提供 `*` 作为通配符值。这将指示 Laravel 从数据库中检索所有可能的多态类型。Laravel 将执行一个额外的查询来完成此操作：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1833,12 +1833,12 @@ $comments = Comment::whereHasMorph('commentable', '*', function (Builder $query)
 ```
 
 <a name="aggregating-related-models"></a>
-## Aggregating Related Models
+## 聚合关联模型
 
 <a name="counting-related-models"></a>
-### Counting Related Models
+### 统计关联模型数量
 
-Sometimes you may want to count the number of related models for a given relationship without actually loading the models. To accomplish this, you may use the `withCount` method. The `withCount` method will place a `{relation}_count` attribute on the resulting models:
+有时您可能想统计给定关系的关联模型数量，而不实际加载这些模型。为此，您可以使用 `withCount` 方法。`withCount` 方法将在结果模型上放置一个 `{relation}_count` 属性：
 
 ```php
 use App\Models\Post;
@@ -1850,7 +1850,7 @@ foreach ($posts as $post) {
 }
 ```
 
-By passing an array to the `withCount` method, you may add the "counts" for multiple relations as well as add additional constraints to the queries:
+通过向 `withCount` 方法传递数组，您可以添加多个关系的“计数”，并向查询添加额外约束：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1863,7 +1863,7 @@ echo $posts[0]->votes_count;
 echo $posts[0]->comments_count;
 ```
 
-You may also alias the relationship count result, allowing multiple counts on the same relationship:
+您还可以为关系计数结果设置别名，从而允许对同一关系进行多次计数：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1880,9 +1880,9 @@ echo $posts[0]->pending_comments_count;
 ```
 
 <a name="deferred-count-loading"></a>
-#### Deferred Count Loading
+#### 延迟计数加载
 
-Using the `loadCount` method, you may load a relationship count after the parent model has already been retrieved:
+使用 `loadCount` 方法，您可以在父模型已经被获取后加载关系计数：
 
 ```php
 $book = Book::first();
@@ -1890,7 +1890,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-If you need to set additional query constraints on the count query, you may pass an array keyed by the relationships you wish to count. The array values should be closures which receive the query builder instance:
+如果您需要为计数查询设置额外的查询约束，可以传递一个以您希望计数的关系为键的数组。数组值应该是接收查询构建器实例的闭包：
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -1899,9 +1899,9 @@ $book->loadCount(['reviews' => function (Builder $query) {
 ```
 
 <a name="relationship-counting-and-custom-select-statements"></a>
-#### Relationship Counting and Custom Select Statements
+#### 关系计数和自定义 Select 语句
 
-If you're combining `withCount` with a `select` statement, ensure that you call `withCount` after the `select` method:
+如果您将 `withCount` 与 `select` 语句结合使用，请确保在 `select` 方法之后调用 `withCount`：
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1910,9 +1910,9 @@ $posts = Post::select(['title', 'body'])
 ```
 
 <a name="other-aggregate-functions"></a>
-### Other Aggregate Functions
+### 其他聚合函数
 
-In addition to the `withCount` method, Eloquent provides `withMin`, `withMax`, `withAvg`, `withSum`, and `withExists` methods. These methods will place a `{relation}_{function}_{column}` attribute on your resulting models:
+除了 `withCount` 方法之外，Eloquent 还提供了 `withMin`、`withMax`、`withAvg`、`withSum` 和 `withExists` 方法。这些方法将在结果模型上放置一个 `{relation}_{function}_{column}` 属性：
 
 ```php
 use App\Models\Post;
@@ -1924,7 +1924,7 @@ foreach ($posts as $post) {
 }
 ```
 
-If you wish to access the result of the aggregate function using another name, you may specify your own alias:
+如果您希望使用其他名称访问聚合函数的结果，可以指定自己的别名：
 
 ```php
 $posts = Post::withSum('comments as total_comments', 'votes')->get();
@@ -1934,7 +1934,7 @@ foreach ($posts as $post) {
 }
 ```
 
-Like the `loadCount` method, deferred versions of these methods are also available. These additional aggregate operations may be performed on Eloquent models that have already been retrieved:
+与 `loadCount` 方法类似，这些方法的延迟版本也可用。这些额外的聚合操作可以在已经获取的 Eloquent 模型上执行：
 
 ```php
 $post = Post::first();
@@ -1942,7 +1942,7 @@ $post = Post::first();
 $post->loadSum('comments', 'votes');
 ```
 
-If you're combining these aggregate methods with a `select` statement, ensure that you call the aggregate methods after the `select` method:
+如果您将这些聚合方法与 `select` 语句结合使用，请确保在 `select` 方法之后调用聚合方法：
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1951,13 +1951,13 @@ $posts = Post::select(['title', 'body'])
 ```
 
 <a name="counting-related-models-on-morph-to-relationships"></a>
-### Counting Related Models on Morph To Relationships
+### 统计 Morph To 关系上的关联模型数量
 
-If you would like to eager load a "morph to" relationship, as well as related model counts for the various entities that may be returned by that relationship, you may utilize the `with` method in combination with the `morphTo` relationship's `morphWithCount` method.
+如果您希望预加载“morph to”关系，以及该关系可能返回的各种实体的关联模型计数，您可以将 `with` 方法与 `morphTo` 关系的 `morphWithCount` 方法结合使用。
 
-In this example, let's assume that `Photo` and `Post` models may create `ActivityFeed` models. We will assume the `ActivityFeed` model defines a "morph to" relationship named `parentable` that allows us to retrieve the parent `Photo` or `Post` model for a given `ActivityFeed` instance. Additionally, let's assume that `Photo` models "have many" `Tag` models and `Post` models "have many" `Comment` models.
+在本例中，假设 `Photo` 和 `Post` 模型可以创建 `ActivityFeed` 模型。我们将假设 `ActivityFeed` 模型定义了一个名为 `parentable` 的“morph to”关系，使我们能够为给定的 `ActivityFeed` 实例获取父 `Photo` 或 `Post` 模型。此外，假设 `Photo` 模型“拥有许多” `Tag` 模型，而 `Post` 模型“拥有许多” `Comment` 模型。
 
-Now, let's imagine we want to retrieve `ActivityFeed` instances and eager load the `parentable` parent models for each `ActivityFeed` instance. In addition, we want to retrieve the number of tags that are associated with each parent photo and the number of comments that are associated with each parent post:
+现在，假设我们想获取 `ActivityFeed` 实例，并为每个 `ActivityFeed` 实例预加载 `parentable` 父模型。此外，我们还想获取与每个父图片关联的标签数量以及与每个父文章关联的评论数量：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -1972,9 +1972,9 @@ $activities = ActivityFeed::with([
 ```
 
 <a name="morph-to-deferred-count-loading"></a>
-#### Deferred Count Loading
+#### 延迟计数加载
 
-Let's assume we have already retrieved a set of `ActivityFeed` models and now we would like to load the nested relationship counts for the various `parentable` models associated with the activity feeds. You may use the `loadMorphCount` method to accomplish this:
+假设我们已经获取了一组 `ActivityFeed` 模型，现在想为与活动馈送关联的各种 `parentable` 模型加载嵌套关系计数。您可以使用 `loadMorphCount` 方法来实现这一点：
 
 ```php
 $activities = ActivityFeed::with('parentable')->get();
@@ -1986,9 +1986,9 @@ $activities->loadMorphCount('parentable', [
 ```
 
 <a name="eager-loading"></a>
-## Eager Loading
+## 预加载
 
-When accessing Eloquent relationships as properties, the related models are "lazy loaded". This means the relationship data is not actually loaded until you first access the property. However, Eloquent can "eager load" relationships at the time you query the parent model. Eager loading alleviates the "N + 1" query problem. To illustrate the N + 1 query problem, consider a `Book` model that "belongs to" to an `Author` model:
+当将 Eloquent 关系作为属性访问时，关联模型是“延迟加载”的。这意味着关系数据实际上直到您第一次访问该属性时才会加载。但是，Eloquent 可以在您查询父模型时“预加载”关系。预加载缓解了“N + 1”查询问题。为了说明 N + 1 查询问题，考虑一个“属于” `Author` 模型的 `Book` 模型：
 
 ```php
 <?php
@@ -2010,7 +2010,7 @@ class Book extends Model
 }
 ```
 
-Now, let's retrieve all books and their authors:
+现在，让我们获取所有书籍及其作者：
 
 ```php
 use App\Models\Book;
@@ -2022,9 +2022,9 @@ foreach ($books as $book) {
 }
 ```
 
-This loop will execute one query to retrieve all of the books within the database table, then another query for each book in order to retrieve the book's author. So, if we have 25 books, the code above would run 26 queries: one for the original book, and 25 additional queries to retrieve the author of each book.
+此循环将执行一次查询以获取数据库表中的所有书籍，然后为每本书执行另一次查询以获取该书的作者。因此，如果我们有 25 本书，上面的代码将运行 26 次查询：一次用于原始书籍，另外 25 次查询用于获取每本书的作者。
 
-Thankfully, we can use eager loading to reduce this operation to just two queries. When building a query, you may specify which relationships should be eager loaded using the `with` method:
+幸运的是，我们可以使用预加载将此操作减少到仅两次查询。在构建查询时，您可以使用 `with` 方法指定应预加载哪些关系：
 
 ```php
 $books = Book::with('author')->get();
@@ -2034,7 +2034,7 @@ foreach ($books as $book) {
 }
 ```
 
-For this operation, only two queries will be executed - one query to retrieve all of the books and one query to retrieve all of the authors for all of the books:
+对于此操作，将只执行两次查询——一次查询获取所有书籍，一次查询获取所有书籍的所有作者：
 
 ```sql
 select * from books
@@ -2043,24 +2043,24 @@ select * from authors where id in (1, 2, 3, 4, 5, ...)
 ```
 
 <a name="eager-loading-multiple-relationships"></a>
-#### Eager Loading Multiple Relationships
+#### 预加载多个关系
 
-Sometimes you may need to eager load several different relationships. To do so, just pass an array of relationships to the `with` method:
+有时您可能需要预加载几个不同的关系。为此，只需将关系数组传递给 `with` 方法：
 
 ```php
 $books = Book::with(['author', 'publisher'])->get();
 ```
 
 <a name="nested-eager-loading"></a>
-#### Nested Eager Loading
+#### 嵌套预加载
 
-To eager load a relationship's relationships, you may use "dot" syntax. For example, let's eager load all of the book's authors and all of the author's personal contacts:
+要预加载关系的关系，您可以使用“点”语法。例如，让我们预加载所有书籍的作者以及作者的所有个人联系人：
 
 ```php
 $books = Book::with('author.contacts')->get();
 ```
 
-Alternatively, you may specify nested eager loaded relationships by providing a nested array to the `with` method, which can be convenient when eager loading multiple nested relationships:
+或者，您可以通过向 `with` 方法提供嵌套数组来指定嵌套预加载的关系，这在预加载多个嵌套关系时很方便：
 
 ```php
 $books = Book::with([
@@ -2072,9 +2072,9 @@ $books = Book::with([
 ```
 
 <a name="nested-eager-loading-morphto-relationships"></a>
-#### Nested Eager Loading `morphTo` Relationships
+#### 嵌套预加载 `morphTo` 关系
 
-If you would like to eager load a `morphTo` relationship, as well as nested relationships on the various entities that may be returned by that relationship, you may use the `with` method in combination with the `morphTo` relationship's `morphWith` method. To help illustrate this method, let's consider the following model:
+如果您希望预加载一个 `morphTo` 关系，以及该关系可能返回的各种实体上的嵌套关系，您可以将 `with` 方法与 `morphTo` 关系的 `morphWith` 方法结合使用。为了帮助说明此方法，让我们考虑以下模型：
 
 ```php
 <?php
@@ -2094,9 +2094,9 @@ class ActivityFeed extends Model
 }
 ```
 
-In this example, let's assume `Event`, `Photo`, and `Post` models may create `ActivityFeed` models. Additionally, let's assume that `Event` models belong to a `Calendar` model, `Photo` models are associated with `Tag` models, and `Post` models belong to an `Author` model.
+在本例中，假设 `Event`、`Photo` 和 `Post` 模型可以创建 `ActivityFeed` 模型。此外，假设 `Event` 模型属于 `Calendar` 模型，`Photo` 模型与 `Tag` 模型关联，而 `Post` 模型属于 `Author` 模型。
 
-Using these model definitions and relationships, we may retrieve `ActivityFeed` model instances and eager load all `parentable` models and their respective nested relationships:
+使用这些模型定义和关系，我们可以获取 `ActivityFeed` 模型实例，并预加载所有 `parentable` 模型及其各自的嵌套关系：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2112,21 +2112,21 @@ $activities = ActivityFeed::query()
 ```
 
 <a name="eager-loading-specific-columns"></a>
-#### Eager Loading Specific Columns
+#### 预加载特定列
 
-You may not always need every column from the relationships you are retrieving. For this reason, Eloquent allows you to specify which columns of the relationship you would like to retrieve:
+您可能并不总是需要所获取的关系中的每一列。因此，Eloquent 允许您指定希望获取关系的哪些列：
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
 ```
 
 > [!WARNING]
-> When using this feature, you should always include the `id` column and any relevant foreign key columns in the list of columns you wish to retrieve.
+> 使用此功能时，您应始终在希望获取的列列表中包含 `id` 列以及任何相关的外键列。
 
 <a name="eager-loading-by-default"></a>
-#### Eager Loading by Default
+#### 默认预加载
 
-Sometimes you might want to always load some relationships when retrieving a model. To accomplish this, you may define a `$with` property on the model:
+有时您可能希望始终在获取模型时加载某些关系。要做到这一点，您可以在模型中定义一个 `$with` 属性：
 
 ```php
 <?php
@@ -2163,22 +2163,22 @@ class Book extends Model
 }
 ```
 
-If you would like to remove an item from the `$with` property for a single query, you may use the `without` method:
+如果您想为单次查询从 `$with` 属性中移除某一项，可以使用 `without` 方法：
 
 ```php
 $books = Book::without('author')->get();
 ```
 
-If you would like to override all items within the `$with` property for a single query, you may use the `withOnly` method:
+如果您想为单次查询覆盖 `$with` 属性中的所有项，可以使用 `withOnly` 方法：
 
 ```php
 $books = Book::withOnly('genre')->get();
 ```
 
 <a name="constraining-eager-loads"></a>
-### Constraining Eager Loads
+### 约束预加载
 
-Sometimes you may wish to eager load a relationship but also specify additional query conditions for the eager loading query. You can accomplish this by passing an array of relationships to the `with` method where the array key is a relationship name and the array value is a closure that adds additional constraints to the eager loading query:
+有时您可能希望预加载一个关系，但同时为预加载查询指定额外的查询条件。您可以将关系数组传递给 `with` 方法来实现这一点，其中数组键是关系名称，数组值是向预加载查询添加额外约束的闭包：
 
 ```php
 use App\Models\User;
@@ -2188,7 +2188,7 @@ $users = User::with(['posts' => function ($query) {
 }])->get();
 ```
 
-In this example, Eloquent will only eager load posts where the post's `title` column contains the word `code`. You may call other [query builder](/docs/{{version}}/queries) methods to further customize the eager loading operation:
+在本例中，Eloquent 只会预加载 `title` 列包含单词 `code` 的文章。您可以调用其他[查询构建器](/docs/{{version}}/queries)方法进一步自定义预加载操作：
 
 ```php
 $users = User::with(['posts' => function ($query) {
@@ -2197,9 +2197,9 @@ $users = User::with(['posts' => function ($query) {
 ```
 
 <a name="constraining-eager-loading-of-morph-to-relationships"></a>
-#### Constraining Eager Loading of `morphTo` Relationships
+#### 约束 `morphTo` 关系的预加载
 
-If you are eager loading a `morphTo` relationship, Eloquent will run multiple queries to fetch each type of related model. You may add additional constraints to each of these queries using the `MorphTo` relation's `constrain` method:
+如果您正在预加载 `morphTo` 关系，Eloquent 将运行多个查询来获取每种类型的关联模型。您可以使用 `MorphTo` 关系的 `constrain` 方法为每个查询添加额外约束：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2216,12 +2216,12 @@ $comments = Comment::with(['commentable' => function (MorphTo $morphTo) {
 }])->get();
 ```
 
-In this example, Eloquent will only eager load posts that have not been hidden and videos that have a `type` value of "educational".
+在本例中，Eloquent 只会预加载尚未隐藏的文章以及 `type` 值为 "educational" 的视频。
 
 <a name="constraining-eager-loads-with-relationship-existence"></a>
-#### Constraining Eager Loads With Relationship Existence
+#### 结合关系存在性约束预加载
 
-You may sometimes find yourself needing to check for the existence of a relationship while simultaneously loading the relationship based on the same conditions. For example, you may wish to only retrieve `User` models that have child `Post` models matching a given query condition while also eager loading the matching posts. You may accomplish this using the `withWhereHas` method:
+有时您可能会发现自己需要在检查关系是否存在的同时，基于相同条件加载该关系。例如，您可能希望只获取具有匹配给定查询条件的子 `Post` 模型的 `User` 模型，同时预加载匹配的文章。您可以使用 `withWhereHas` 方法来实现这一点：
 
 ```php
 use App\Models\User;
@@ -2232,9 +2232,9 @@ $users = User::withWhereHas('posts', function ($query) {
 ```
 
 <a name="lazy-eager-loading"></a>
-### Lazy Eager Loading
+### 延迟预加载
 
-Sometimes you may need to eager load a relationship after the parent model has already been retrieved. For example, this may be useful if you need to dynamically decide whether to load related models:
+有时您可能需要在父模型已经被获取之后预加载关系。例如，如果您需要动态决定是否加载关联模型，这可能很有用：
 
 ```php
 use App\Models\Book;
@@ -2246,7 +2246,7 @@ if ($condition) {
 }
 ```
 
-If you need to set additional query constraints on the eager loading query, you may pass an array keyed by the relationships you wish to load. The array values should be closure instances which receive the query instance:
+如果您需要为预加载查询设置额外的查询约束，可以传递一个以您希望加载的关系为键的数组。数组值应该是接收查询实例的闭包实例：
 
 ```php
 $author->load(['books' => function ($query) {
@@ -2254,18 +2254,18 @@ $author->load(['books' => function ($query) {
 }]);
 ```
 
-To load a relationship only when it has not already been loaded, use the `loadMissing` method:
+要仅在关系尚未加载时加载关系，请使用 `loadMissing` 方法：
 
 ```php
 $book->loadMissing('author');
 ```
 
 <a name="nested-lazy-eager-loading-morphto"></a>
-#### Nested Lazy Eager Loading and `morphTo`
+#### 嵌套延迟预加载和 `morphTo`
 
-If you would like to eager load a `morphTo` relationship, as well as nested relationships on the various entities that may be returned by that relationship, you may use the `loadMorph` method.
+如果您希望预加载一个 `morphTo` 关系，以及该关系可能返回的各种实体上的嵌套关系，您可以使用 `loadMorph` 方法。
 
-This method accepts the name of the `morphTo` relationship as its first argument, and an array of model / relationship pairs as its second argument. To help illustrate this method, let's consider the following model:
+此方法接受 `morphTo` 关系的名称作为其第一个参数，以及模型 / 关系对的数组作为其第二个参数。为了帮助说明此方法，让我们考虑以下模型：
 
 ```php
 <?php
@@ -2285,9 +2285,9 @@ class ActivityFeed extends Model
 }
 ```
 
-In this example, let's assume `Event`, `Photo`, and `Post` models may create `ActivityFeed` models. Additionally, let's assume that `Event` models belong to a `Calendar` model, `Photo` models are associated with `Tag` models, and `Post` models belong to an `Author` model.
+在本例中，假设 `Event`、`Photo` 和 `Post` 模型可以创建 `ActivityFeed` 模型。此外，假设 `Event` 模型属于 `Calendar` 模型，`Photo` 模型与 `Tag` 模型关联，而 `Post` 模型属于 `Author` 模型。
 
-Using these model definitions and relationships, we may retrieve `ActivityFeed` model instances and eager load all `parentable` models and their respective nested relationships:
+使用这些模型定义和关系，我们可以获取 `ActivityFeed` 模型实例，并预加载所有 `parentable` 模型及其各自的嵌套关系：
 
 ```php
 $activities = ActivityFeed::with('parentable')
@@ -2300,9 +2300,9 @@ $activities = ActivityFeed::with('parentable')
 ```
 
 <a name="automatic-eager-loading"></a>
-### Automatic Eager Loading
+### 自动预加载
 
-In many cases, Laravel can automatically eager load the relationships you access. To enable automatic eager loading, you should invoke the `Model::automaticallyEagerLoadRelationships` method within the `boot` method of your application's `AppServiceProvider`:
+在许多情况下，Laravel 可以自动预加载您访问的关系。要启用自动预加载，您应该在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用 `Model::automaticallyEagerLoadRelationships` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2316,7 +2316,7 @@ public function boot(): void
 }
 ```
 
-When this feature is enabled, Laravel will attempt to automatically load any relationships you access that have not been previously loaded. For example, consider the following scenario:
+启用此功能后，Laravel 将尝试自动加载您访问的任何尚未加载的关系。例如，考虑以下场景：
 
 ```php
 use App\Models\User;
@@ -2332,9 +2332,9 @@ foreach ($users as $user) {
 }
 ```
 
-Typically, the code above would execute a query for each user in order to retrieve their posts, as well as a query for each post to retrieve its comments. However, when the `automaticallyEagerLoadRelationships` feature has been enabled, Laravel will automatically [lazy eager load](#lazy-eager-loading) the posts for all users in the user collection when you attempt to access the posts on any of the retrieved users. Likewise, when you attempt to access the comments for any retrieved post, all comments will be lazy eager loaded for all posts that were originally retrieved.
+通常，上面的代码将为每个用户执行一次查询以获取其文章，并为每篇文章执行一次查询以获取其评论。但是，当启用了 `automaticallyEagerLoadRelationships` 功能时，当您尝试访问任何已获取用户的文章时，Laravel 将自动[延迟预加载](#lazy-eager-loading)用户集合中所有用户的文章。同样，当您尝试访问任何已获取文章的评论时，所有最初获取的文章的评论都将被延迟预加载。
 
-If you do not want to globally enable automatic eager loading, you can still enable this feature for a single Eloquent collection instance by invoking the `withRelationshipAutoloading` method on the collection:
+如果您不想全局启用自动预加载，您仍然可以通过在集合上调用 `withRelationshipAutoloading` 方法来为单个 Eloquent 集合实例启用此功能：
 
 ```php
 $users = User::where('vip', true)->get();
@@ -2343,11 +2343,11 @@ return $users->withRelationshipAutoloading();
 ```
 
 <a name="preventing-lazy-loading"></a>
-### Preventing Lazy Loading
+### 防止延迟加载
 
-As previously discussed, eager loading relationships can often provide significant performance benefits to your application. Therefore, if you would like, you may instruct Laravel to always prevent the lazy loading of relationships. To accomplish this, you may invoke the `preventLazyLoading` method offered by the base Eloquent model class. Typically, you should call this method within the `boot` method of your application's `AppServiceProvider` class.
+如前所述，预加载关系通常可以为您的应用程序带来显著的性能优势。因此，如果您愿意，可以指示 Laravel 始终阻止关系的延迟加载。要实现这一点，您可以调用 Eloquent 模型基类提供的 `preventLazyLoading` 方法。通常，您应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用此方法。
 
-The `preventLazyLoading` method accepts an optional boolean argument that indicates if lazy loading should be prevented. For example, you may wish to only disable lazy loading in non-production environments so that your production environment will continue to function normally even if a lazy loaded relationship is accidentally present in production code:
+`preventLazyLoading` 方法接受一个可选的布尔参数，指示是否应阻止延迟加载。例如，您可能希望仅在非生产环境中禁用延迟加载，以便即使生产代码中意外存在延迟加载的关系，生产环境也能继续正常运行：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2361,9 +2361,9 @@ public function boot(): void
 }
 ```
 
-After preventing lazy loading, Eloquent will throw a `Illuminate\Database\LazyLoadingViolationException` exception when your application attempts to lazy load any Eloquent relationship.
+阻止延迟加载后，当您的应用程序尝试延迟加载任何 Eloquent 关系时，Eloquent 将抛出 `Illuminate\Database\LazyLoadingViolationException` 异常。
 
-You may customize the behavior of lazy loading violations using the `handleLazyLoadingViolationUsing` method. For example, using this method, you may instruct lazy loading violations to only be logged instead of interrupting the application's execution with exceptions:
+您可以使用 `handleLazyLoadingViolationUsing` 方法自定义延迟加载违规的行为。例如，使用此方法，您可以指示延迟加载违规仅记录日志，而不是通过异常中断应用程序的执行：
 
 ```php
 Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
@@ -2374,12 +2374,12 @@ Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation)
 ```
 
 <a name="inserting-and-updating-related-models"></a>
-## Inserting and Updating Related Models
+## 插入和更新关联模型
 
 <a name="the-save-method"></a>
-### The `save` Method
+### `save` 方法
 
-Eloquent provides convenient methods for adding new models to relationships. For example, perhaps you need to add a new comment to a post. Instead of manually setting the `post_id` attribute on the `Comment` model you may insert the comment using the relationship's `save` method:
+Eloquent 提供了便捷的方法来向关系添加新模型。例如，您可能需要向文章添加一条新评论。您不必在 `Comment` 模型上手动设置 `post_id` 属性，而是可以使用关系的 `save` 方法插入评论：
 
 ```php
 use App\Models\Comment;
@@ -2392,9 +2392,9 @@ $post = Post::find(1);
 $post->comments()->save($comment);
 ```
 
-Note that we did not access the `comments` relationship as a dynamic property. Instead, we called the `comments` method to obtain an instance of the relationship. The `save` method will automatically add the appropriate `post_id` value to the new `Comment` model.
+请注意，我们没有将 `comments` 关系作为动态属性访问。相反，我们调用了 `comments` 方法来获取关系的实例。`save` 方法将自动向新的 `Comment` 模型添加适当的 `post_id` 值。
 
-If you need to save multiple related models, you may use the `saveMany` method:
+如果您需要保存多个关联模型，可以使用 `saveMany` 方法：
 
 ```php
 $post = Post::find(1);
@@ -2405,7 +2405,7 @@ $post->comments()->saveMany([
 ]);
 ```
 
-The `save` and `saveMany` methods will persist the given model instances, but will not add the newly persisted models to any in-memory relationships that are already loaded onto the parent model. If you plan on accessing the relationship after using the `save` or `saveMany` methods, you may wish to use the `refresh` method to reload the model and its relationships:
+`save` 和 `saveMany` 方法将持久化给定的模型实例，但不会将新持久化的模型添加到父模型上已加载的任何内存关系。如果您计划在使用 `save` 或 `saveMany` 方法后访问关系，您可能希望使用 `refresh` 方法重新加载模型及其关系：
 
 ```php
 $post->comments()->save($comment);
@@ -2417,9 +2417,9 @@ $post->comments;
 ```
 
 <a name="the-push-method"></a>
-#### Recursively Saving Models and Relationships
+#### 递归保存模型和关系
 
-If you would like to `save` your model and all of its associated relationships, you may use the `push` method. In this example, the `Post` model will be saved as well as its comments and the comment's authors:
+如果您希望 `save` 模型及其所有关联关系，可以使用 `push` 方法。在此示例中，`Post` 模型将被保存，其评论和评论的作者也将被保存：
 
 ```php
 $post = Post::find(1);
@@ -2430,16 +2430,16 @@ $post->comments[0]->author->name = 'Author Name';
 $post->push();
 ```
 
-The `pushQuietly` method may be used to save a model and its associated relationships without raising any events:
+`pushQuietly` 方法可用于在不触发任何事件的情况下保存模型及其关联关系：
 
 ```php
 $post->pushQuietly();
 ```
 
 <a name="the-create-method"></a>
-### The `create` Method
+### `create` 方法
 
-In addition to the `save` and `saveMany` methods, you may also use the `create` method, which accepts an array of attributes, creates a model, and inserts it into the database. The difference between `save` and `create` is that `save` accepts a full Eloquent model instance while `create` accepts a plain PHP `array`. The newly created model will be returned by the `create` method:
+除了 `save` 和 `saveMany` 方法之外，您还可以使用 `create` 方法，它接受属性数组、创建模型并将其插入数据库。`save` 和 `create` 的区别在于 `save` 接受完整的 Eloquent 模型实例，而 `create` 接受纯 PHP `array`。新创建的模型将由 `create` 方法返回：
 
 ```php
 use App\Models\Post;
@@ -2451,7 +2451,7 @@ $comment = $post->comments()->create([
 ]);
 ```
 
-You may use the `createMany` method to create multiple related models:
+您可以使用 `createMany` 方法创建多个关联模型：
 
 ```php
 $post = Post::find(1);
@@ -2462,7 +2462,7 @@ $post->comments()->createMany([
 ]);
 ```
 
-The `createQuietly` and `createManyQuietly` methods may be used to create a model(s) without dispatching any events:
+`createQuietly` 和 `createManyQuietly` 方法可用于在不调度任何事件的情况下创建一个或多个模型：
 
 ```php
 $user = User::find(1);
@@ -2477,15 +2477,15 @@ $user->posts()->createManyQuietly([
 ]);
 ```
 
-You may also use the `findOrNew`, `firstOrNew`, `firstOrCreate`, and `updateOrCreate` methods to [create and update models on relationships](/docs/{{version}}/eloquent#upserts).
+您还可以使用 `findOrNew`、`firstOrNew`、`firstOrCreate` 和 `updateOrCreate` 方法来[在关系上创建和更新模型](/docs/{{version}}/eloquent#upserts)。
 
 > [!NOTE]
-> Before using the `create` method, be sure to review the [mass assignment](/docs/{{version}}/eloquent#mass-assignment) documentation.
+> 在使用 `create` 方法之前，请务必查看[批量赋值](/docs/{{version}}/eloquent#mass-assignment)文档。
 
 <a name="updating-belongs-to-relationships"></a>
-### Belongs To Relationships
+### Belongs To 关系
 
-If you would like to assign a child model to a new parent model, you may use the `associate` method. In this example, the `User` model defines a `belongsTo` relationship to the `Account` model. This `associate` method will set the foreign key on the child model:
+如果您希望将子模型分配给新的父模型，可以使用 `associate` 方法。在此示例中，`User` 模型定义了一个指向 `Account` 模型的 `belongsTo` 关系。`associate` 方法将在子模型上设置外键：
 
 ```php
 use App\Models\Account;
@@ -2497,7 +2497,7 @@ $user->account()->associate($account);
 $user->save();
 ```
 
-To remove a parent model from a child model, you may use the `dissociate` method. This method will set the relationship's foreign key to `null`:
+要从子模型中移除父模型，可以使用 `dissociate` 方法。此方法将把关系的外键设置为 `null`：
 
 ```php
 $user->account()->dissociate();
@@ -2506,12 +2506,12 @@ $user->save();
 ```
 
 <a name="updating-many-to-many-relationships"></a>
-### Many to Many Relationships
+### 多对多关系
 
 <a name="attaching-detaching"></a>
-#### Attaching / Detaching
+#### 附加 / 分离
 
-Eloquent also provides methods to make working with many-to-many relationships more convenient. For example, let's imagine a user can have many roles and a role can have many users. You may use the `attach` method to attach a role to a user by inserting a record in the relationship's intermediate table:
+Eloquent 还提供了使处理多对多关系更加便捷的方法。例如，假设一个用户可以拥有许多角色，而一个角色也可以拥有许多用户。您可以使用 `attach` 方法通过在关系的中间表中插入一条记录来将角色附加到用户：
 
 ```php
 use App\Models\User;
@@ -2521,13 +2521,13 @@ $user = User::find(1);
 $user->roles()->attach($roleId);
 ```
 
-When attaching a relationship to a model, you may also pass an array of additional data to be inserted into the intermediate table:
+将关系附加到模型时，您还可以传递要插入中间表的额外数据数组：
 
 ```php
 $user->roles()->attach($roleId, ['expires' => $expires]);
 ```
 
-Sometimes it may be necessary to remove a role from a user. To remove a many-to-many relationship record, use the `detach` method. The `detach` method will delete the appropriate record out of the intermediate table; however, both models will remain in the database:
+有时可能需要从用户移除某个角色。要移除多对多关系记录，请使用 `detach` 方法。`detach` 方法将从中间表中删除相应的记录；但是，两个模型都将保留在数据库中：
 
 ```php
 // Detach a single role from the user...
@@ -2537,7 +2537,7 @@ $user->roles()->detach($roleId);
 $user->roles()->detach();
 ```
 
-For convenience, `attach` and `detach` also accept arrays of IDs as input:
+为方便起见，`attach` 和 `detach` 也接受 ID 数组作为输入：
 
 ```php
 $user = User::find(1);
@@ -2551,42 +2551,42 @@ $user->roles()->attach([
 ```
 
 <a name="syncing-associations"></a>
-#### Syncing Associations
+#### 同步关联
 
-You may also use the `sync` method to construct many-to-many associations. The `sync` method accepts an array of IDs to place on the intermediate table. Any IDs that are not in the given array will be removed from the intermediate table. So, after this operation is complete, only the IDs in the given array will exist in the intermediate table:
+您还可以使用 `sync` 方法构建多对多关联。`sync` 方法接受要放置在中间表中的 ID 数组。不在给定数组中的任何 ID 都将从中间表中移除。因此，此操作完成后，中间表中将只存在给定数组中的 ID：
 
 ```php
 $user->roles()->sync([1, 2, 3]);
 ```
 
-You may also pass additional intermediate table values with the IDs:
+您还可以随 ID 一起传递额外的中间表值：
 
 ```php
 $user->roles()->sync([1 => ['expires' => true], 2, 3]);
 ```
 
-If you would like to insert the same intermediate table values with each of the synced model IDs, you may use the `syncWithPivotValues` method:
+如果您希望为每个同步的模型 ID 插入相同的中间表值，可以使用 `syncWithPivotValues` 方法：
 
 ```php
 $user->roles()->syncWithPivotValues([1, 2, 3], ['active' => true]);
 ```
 
-If you do not want to detach existing IDs that are missing from the given array, you may use the `syncWithoutDetaching` method:
+如果您不想分离给定数组中缺失的现有 ID，可以使用 `syncWithoutDetaching` 方法：
 
 ```php
 $user->roles()->syncWithoutDetaching([1, 2, 3]);
 ```
 
 <a name="toggling-associations"></a>
-#### Toggling Associations
+#### 切换关联
 
-The many-to-many relationship also provides a `toggle` method which "toggles" the attachment status of the given related model IDs. If the given ID is currently attached, it will be detached. Likewise, if it is currently detached, it will be attached:
+多对多关系还提供了一个 `toggle` 方法，它“切换”给定关联模型 ID 的附加状态。如果给定 ID 当前已附加，它将被分离。同样，如果它当前已分离，它将被附加：
 
 ```php
 $user->roles()->toggle([1, 2, 3]);
 ```
 
-You may also pass additional intermediate table values with the IDs:
+您还可以随 ID 一起传递额外的中间表值：
 
 ```php
 $user->roles()->toggle([
@@ -2596,9 +2596,9 @@ $user->roles()->toggle([
 ```
 
 <a name="transactional-pivot-operations"></a>
-#### Transactional Pivot Operations
+#### 事务性 Pivot 操作
 
-Each of the pivot operations discussed above also has an `OrFail` variant (`attachOrFail`, `detachOrFail`, `syncOrFail`, `syncWithoutDetachingOrFail`, and `toggleOrFail`) that wraps the operation within a database transaction, so that all changes are automatically rolled back if an exception is thrown:
+上面讨论的每个 pivot 操作都有 `OrFail` 变体（`attachOrFail`、`detachOrFail`、`syncOrFail`、`syncWithoutDetachingOrFail` 和 `toggleOrFail`），它将操作包装在数据库事务中，因此如果抛出异常，所有更改都会自动回滚：
 
 ```php
 $user->roles()->attachOrFail([1, 2, 3]);
@@ -2607,9 +2607,9 @@ $user->roles()->syncOrFail([1, 2, 3]);
 ```
 
 <a name="updating-a-record-on-the-intermediate-table"></a>
-#### Updating a Record on the Intermediate Table
+#### 更新中间表上的记录
 
-If you need to update an existing row in your relationship's intermediate table, you may use the `updateExistingPivot` method. This method accepts the intermediate record foreign key and an array of attributes to update:
+如果您需要更新关系的中间表中的现有行，可以使用 `updateExistingPivot` 方法。此方法接受中间记录外键和要更新的属性数组：
 
 ```php
 $user = User::find(1);
@@ -2620,11 +2620,11 @@ $user->roles()->updateExistingPivot($roleId, [
 ```
 
 <a name="touching-parent-timestamps"></a>
-## Touching Parent Timestamps
+## 更新父模型时间戳
 
-When a model defines a `belongsTo` or `belongsToMany` relationship to another model, such as a `Comment` which belongs to a `Post`, it is sometimes helpful to update the parent's timestamp when the child model is updated.
+当模型定义了到另一个模型的 `belongsTo` 或 `belongsToMany` 关系（例如属于 `Post` 的 `Comment`）时，有时在子模型更新时更新父模型的时间戳会很有帮助。
 
-For example, when a `Comment` model is updated, you may want to automatically "touch" the `updated_at` timestamp of the owning `Post` so that it is set to the current date and time. To accomplish this, you may use the `Touches` attribute on your child model containing the names of the relationships that should have their `updated_at` timestamps updated when the child model is updated:
+例如，当 `Comment` 模型更新时，您可能希望自动“触碰”所属 `Post` 的 `updated_at` 时间戳，使其设置为当前日期和时间。要实现这一点，您可以在子模型上使用 `Touches` 属性，其中包含在子模型更新时应更新其 `updated_at` 时间戳的关系名称：
 
 ```php
 <?php
@@ -2649,4 +2649,4 @@ class Comment extends Model
 ```
 
 > [!WARNING]
-> Parent model timestamps will only be updated if the child model is updated using Eloquent's `save` method.
+> 仅当使用 Eloquent 的 `save` 方法更新子模型时，才会更新父模型时间戳。

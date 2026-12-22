@@ -1,130 +1,130 @@
 # Laravel Cashier (Stripe)
 
-- [Introduction](#introduction)
-- [Upgrading Cashier](#upgrading-cashier)
-- [Installation](#installation)
-- [Configuration](#configuration)
-    - [Billable Model](#billable-model)
-    - [API Keys](#api-keys)
-    - [Currency Configuration](#currency-configuration)
-    - [Tax Configuration](#tax-configuration)
-    - [Logging](#logging)
-    - [Using Custom Models](#using-custom-models)
-- [Quickstart](#quickstart)
-    - [Selling Products](#quickstart-selling-products)
-    - [Selling Subscriptions](#quickstart-selling-subscriptions)
-- [Customers](#customers)
-    - [Retrieving Customers](#retrieving-customers)
-    - [Creating Customers](#creating-customers)
-    - [Updating Customers](#updating-customers)
-    - [Balances](#balances)
-    - [Tax IDs](#tax-ids)
-    - [Syncing Customer Data With Stripe](#syncing-customer-data-with-stripe)
-    - [Billing Portal](#billing-portal)
-- [Payment Methods](#payment-methods)
-    - [Storing Payment Methods](#storing-payment-methods)
-    - [Retrieving Payment Methods](#retrieving-payment-methods)
-    - [Payment Method Presence](#payment-method-presence)
-    - [Updating the Default Payment Method](#updating-the-default-payment-method)
-    - [Adding Payment Methods](#adding-payment-methods)
-    - [Deleting Payment Methods](#deleting-payment-methods)
-- [Subscriptions](#subscriptions)
-    - [Creating Subscriptions](#creating-subscriptions)
-    - [Checking Subscription Status](#checking-subscription-status)
-    - [Changing Prices](#changing-prices)
-    - [Subscription Quantity](#subscription-quantity)
-    - [Subscriptions With Multiple Products](#subscriptions-with-multiple-products)
-    - [Multiple Subscriptions](#multiple-subscriptions)
-    - [Usage Based Billing](#usage-based-billing)
-    - [Subscription Taxes](#subscription-taxes)
-    - [Subscription Anchor Date](#subscription-anchor-date)
-    - [Canceling Subscriptions](#cancelling-subscriptions)
-    - [Resuming Subscriptions](#resuming-subscriptions)
-- [Subscription Trials](#subscription-trials)
-    - [With Payment Method Up Front](#with-payment-method-up-front)
-    - [Without Payment Method Up Front](#without-payment-method-up-front)
-    - [Extending Trials](#extending-trials)
-- [Handling Stripe Webhooks](#handling-stripe-webhooks)
-    - [Defining Webhook Event Handlers](#defining-webhook-event-handlers)
-    - [Verifying Webhook Signatures](#verifying-webhook-signatures)
-- [Single Charges](#single-charges)
-    - [Simple Charge](#simple-charge)
-    - [Charge With Invoice](#charge-with-invoice)
-    - [Creating Payment Intents](#creating-payment-intents)
-    - [Refunding Charges](#refunding-charges)
-- [Invoices](#invoices)
-    - [Retrieving Invoices](#retrieving-invoices)
-    - [Upcoming Invoices](#upcoming-invoices)
-    - [Previewing Subscription Invoices](#previewing-subscription-invoices)
-    - [Generating Invoice PDFs](#generating-invoice-pdfs)
+- [简介](#introduction)
+- [升级 Cashier](#upgrading-cashier)
+- [安装](#installation)
+- [配置](#configuration)
+    - [可计费模型](#billable-model)
+    - [API 密钥](#api-keys)
+    - [货币配置](#currency-configuration)
+    - [税费配置](#tax-configuration)
+    - [日志记录](#logging)
+    - [使用自定义模型](#using-custom-models)
+- [快速开始](#quickstart)
+    - [销售产品](#quickstart-selling-products)
+    - [销售订阅](#quickstart-selling-subscriptions)
+- [客户](#customers)
+    - [检索客户](#retrieving-customers)
+    - [创建客户](#creating-customers)
+    - [更新客户](#updating-customers)
+    - [余额](#balances)
+    - [税号](#tax-ids)
+    - [将客户数据与 Stripe 同步](#syncing-customer-data-with-stripe)
+    - [账单门户](#billing-portal)
+- [支付方式](#payment-methods)
+    - [存储支付方式](#storing-payment-methods)
+    - [检索支付方式](#retrieving-payment-methods)
+    - [支付方式是否存在](#payment-method-presence)
+    - [更新默认支付方式](#updating-the-default-payment-method)
+    - [添加支付方式](#adding-payment-methods)
+    - [删除支付方式](#deleting-payment-methods)
+- [订阅](#subscriptions)
+    - [创建订阅](#creating-subscriptions)
+    - [检查订阅状态](#checking-subscription-status)
+    - [更改价格](#changing-prices)
+    - [订阅数量](#subscription-quantity)
+    - [包含多个产品的订阅](#subscriptions-with-multiple-products)
+    - [多个订阅](#multiple-subscriptions)
+    - [基于用量的计费](#usage-based-billing)
+    - [订阅税费](#subscription-taxes)
+    - [订阅锚定日期](#subscription-anchor-date)
+    - [取消订阅](#cancelling-subscriptions)
+    - [恢复订阅](#resuming-subscriptions)
+- [订阅试用](#subscription-trials)
+    - [预先提供支付方式](#with-payment-method-up-front)
+    - [无需预先提供支付方式](#without-payment-method-up-front)
+    - [延长试用](#extending-trials)
+- [处理 Stripe Webhook](#handling-stripe-webhooks)
+    - [定义 Webhook 事件处理器](#defining-webhook-event-handlers)
+    - [验证 Webhook 签名](#verifying-webhook-signatures)
+- [单次收费](#single-charges)
+    - [简单收费](#simple-charge)
+    - [通过发票收费](#charge-with-invoice)
+    - [创建 Payment Intent](#creating-payment-intents)
+    - [退款](#refunding-charges)
+- [发票](#invoices)
+    - [检索发票](#retrieving-invoices)
+    - [即将到来的发票](#upcoming-invoices)
+    - [预览订阅发票](#previewing-subscription-invoices)
+    - [生成发票 PDF](#generating-invoice-pdfs)
 - [Checkout](#checkout)
-    - [Product Checkouts](#product-checkouts)
-    - [Single Charge Checkouts](#single-charge-checkouts)
-    - [Subscription Checkouts](#subscription-checkouts)
-    - [Collecting Tax IDs](#collecting-tax-ids)
-    - [Guest Checkouts](#guest-checkouts)
-- [Handling Failed Payments](#handling-failed-payments)
-    - [Confirming Payments](#confirming-payments)
-- [Strong Customer Authentication (SCA)](#strong-customer-authentication)
-    - [Payments Requiring Additional Confirmation](#payments-requiring-additional-confirmation)
-    - [Off-session Payment Notifications](#off-session-payment-notifications)
+    - [产品 Checkout](#product-checkouts)
+    - [单次收费 Checkout](#single-charge-checkouts)
+    - [订阅 Checkout](#subscription-checkouts)
+    - [收集税号](#collecting-tax-ids)
+    - [访客 Checkout](#guest-checkouts)
+- [处理失败的支付](#handling-failed-payments)
+    - [确认支付](#confirming-payments)
+- [强客户认证 (SCA)](#strong-customer-authentication)
+    - [需要额外确认的支付](#payments-requiring-additional-confirmation)
+    - [会话外支付通知](#off-session-payment-notifications)
 - [Stripe SDK](#stripe-sdk)
-- [Testing](#testing)
+- [测试](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Cashier Stripe](https://github.com/laravel/cashier-stripe) provides an expressive, fluent interface to [Stripe's](https://stripe.com) subscription billing services. It handles almost all of the boilerplate subscription billing code you are dreading writing. In addition to basic subscription management, Cashier can handle coupons, swapping subscription, subscription "quantities", cancellation grace periods, and even generate invoice PDFs.
+[Laravel Cashier Stripe](https://github.com/laravel/cashier-stripe) 为 [Stripe](https://stripe.com) 的订阅计费服务提供了富有表现力、流畅的接口。它几乎处理了您一直害怕编写的所有订阅计费样板代码。除了基本的订阅管理之外，Cashier 还可以处理优惠券、切换订阅、订阅“数量”、取消宽限期，甚至可以生成发票 PDF。
 
 <a name="upgrading-cashier"></a>
-## Upgrading Cashier
+## 升级 Cashier
 
-When upgrading to a new version of Cashier, it's important that you carefully review [the upgrade guide](https://github.com/laravel/cashier-stripe/blob/16.x/UPGRADE.md).
+将 Cashier 升级到新版本时，务必仔细查阅[升级指南](https://github.com/laravel/cashier-stripe/blob/16.x/UPGRADE.md)。
 
 > [!WARNING]
-> Cashier uses the Stripe API version pinned by your installed version of the `stripe/stripe-php` SDK. For example, `stripe/stripe-php` 21.x uses Stripe API version `2026-08-26.dahlia`. Since a new major version of the Stripe SDK typically targets a new Stripe API version, you should review [Stripe's API changelog](https://docs.stripe.com/changelog) before upgrading `stripe/stripe-php` to a new major version.
+> Cashier 使用的 Stripe API 版本由您安装的 `stripe/stripe-php` SDK 版本固定。例如，`stripe/stripe-php` 21.x 使用 Stripe API 版本 `2026-08-26.dahlia`。由于 Stripe SDK 的新主版本通常会针对新的 Stripe API 版本，因此在将 `stripe/stripe-php` 升级到新的主版本之前，您应查阅 [Stripe 的 API 变更日志](https://docs.stripe.com/changelog)。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-First, install the Cashier package for Stripe using the Composer package manager:
+首先，使用 Composer 包管理器安装用于 Stripe 的 Cashier 包：
 
 ```shell
 composer require laravel/cashier
 ```
 
-After installing the package, publish Cashier's migrations using the `vendor:publish` Artisan command:
+安装包后，使用 `vendor:publish` Artisan 命令发布 Cashier 的迁移：
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
 ```
 
-Then, migrate your database:
+然后，迁移您的数据库：
 
 ```shell
 php artisan migrate
 ```
 
-Cashier's migrations will add several columns to your `users` table. They will also create a new `subscriptions` table to hold all of your customer's subscriptions and a `subscription_items` table for subscriptions with multiple prices.
+Cashier 的迁移会向您的 `users` 表添加若干列。它们还会创建一个新的 `subscriptions` 表来保存所有客户的订阅，以及一个 `subscription_items` 表用于包含多个价格的订阅。
 
-If you wish, you can also publish Cashier's configuration file using the `vendor:publish` Artisan command:
+如果愿意，您也可以使用 `vendor:publish` Artisan 命令发布 Cashier 的配置文件：
 
 ```shell
 php artisan vendor:publish --tag="cashier-config"
 ```
 
-Lastly, to ensure Cashier properly handles all Stripe events, remember to [configure Cashier's webhook handling](#handling-stripe-webhooks).
+最后，为确保 Cashier 正确处理所有 Stripe 事件，请记得[配置 Cashier 的 webhook 处理](#handling-stripe-webhooks)。
 
 > [!WARNING]
-> Stripe recommends that any column used for storing Stripe identifiers should be case-sensitive. Therefore, you should ensure the column collation for the `stripe_id` column is set to `utf8_bin` when using MySQL. More information regarding this can be found in the [Stripe documentation](https://stripe.com/docs/upgrades#what-changes-does-stripe-consider-to-be-backwards-compatible).
+> Stripe 建议用于存储 Stripe 标识符的任何列都应区分大小写。因此，使用 MySQL 时，您应确保 `stripe_id` 列的列排序规则（collation）设置为 `utf8_bin`。有关更多信息，请参阅 [Stripe 文档](https://stripe.com/docs/upgrades#what-changes-does-stripe-consider-to-be-backwards-compatible)。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
 <a name="billable-model"></a>
-### Billable Model
+### 可计费模型
 
-Before using Cashier, add the `Billable` trait to your billable model definition. Typically, this will be the `App\Models\User` model. This trait provides various methods to allow you to perform common billing tasks, such as creating subscriptions, applying coupons, and updating payment method information:
+在使用 Cashier 之前，请将 `Billable` trait 添加到您的可计费模型定义中。通常，这将是 `App\Models\User` 模型。该 trait 提供了各种方法，让您可以执行常见的计费任务，例如创建订阅、应用优惠券以及更新支付方式信息：
 
 ```php
 use Laravel\Cashier\Billable;
@@ -135,7 +135,7 @@ class User extends Authenticatable
 }
 ```
 
-Cashier assumes your billable model will be the `App\Models\User` class that ships with Laravel. If you wish to change this you may specify a different model via the `useCustomerModel` method. This method should typically be called in the `boot` method of your `AppServiceProvider` class:
+Cashier 假定您的可计费模型是 Laravel 随附的 `App\Models\User` 类。如果您希望更改，可以通过 `useCustomerModel` 方法指定不同的模型。该方法通常应在您的 `AppServiceProvider` 类的 `boot` 方法中调用：
 
 ```php
 use App\Models\Cashier\User;
@@ -151,12 +151,12 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> If you're using a model other than Laravel's supplied `App\Models\User` model, you'll need to publish and alter the [Cashier migrations](#installation) provided to match your alternative model's table name.
+> 如果您使用的模型不是 Laravel 提供的 `App\Models\User` 模型，则需要发布并修改提供的 [Cashier 迁移](#installation)，以匹配您的替代模型的表名。
 
 <a name="api-keys"></a>
-### API Keys
+### API 密钥
 
-Next, you should configure your Stripe API keys in your application's `.env` file. You can retrieve your Stripe API keys from the Stripe control panel:
+接下来，您应在应用程序的 `.env` 文件中配置 Stripe API 密钥。您可以从 Stripe 控制面板获取 Stripe API 密钥：
 
 ```ini
 STRIPE_KEY=your-stripe-key
@@ -165,30 +165,30 @@ STRIPE_WEBHOOK_SECRET=your-stripe-webhook-secret
 ```
 
 > [!WARNING]
-> You should ensure that the `STRIPE_WEBHOOK_SECRET` environment variable is defined in your application's `.env` file, as this variable is used to ensure that incoming webhooks are actually from Stripe.
+> 您应确保在应用程序的 `.env` 文件中定义了 `STRIPE_WEBHOOK_SECRET` 环境变量，因为该变量用于确保传入的 webhook 确实来自 Stripe。
 
 <a name="currency-configuration"></a>
-### Currency Configuration
+### 货币配置
 
-The default Cashier currency is United States Dollars (USD). You can change the default currency by setting the `CASHIER_CURRENCY` environment variable within your application's `.env` file:
+Cashier 的默认货币是美元 (USD)。您可以通过在应用程序的 `.env` 文件中设置 `CASHIER_CURRENCY` 环境变量来更改默认货币：
 
 ```ini
 CASHIER_CURRENCY=eur
 ```
 
-In addition to configuring Cashier's currency, you may also specify a locale to be used when formatting money values for display on invoices. Internally, Cashier utilizes [PHP's `NumberFormatter` class](https://www.php.net/manual/en/class.numberformatter.php) to set the currency locale:
+除了配置 Cashier 的货币之外，您还可以指定一个区域设置（locale），用于在发票上格式化货币值以供显示。在内部，Cashier 使用 [PHP 的 `NumberFormatter` 类](https://www.php.net/manual/en/class.numberformatter.php)来设置货币区域设置：
 
 ```ini
 CASHIER_CURRENCY_LOCALE=nl_BE
 ```
 
 > [!WARNING]
-> In order to use locales other than `en`, ensure the `ext-intl` PHP extension is installed and configured on your server.
+> 要使用 `en` 以外的区域设置，请确保您的服务器已安装并配置了 `ext-intl` PHP 扩展。
 
 <a name="tax-configuration"></a>
-### Tax Configuration
+### 税费配置
 
-Thanks to [Stripe Tax](https://stripe.com/tax), it's possible to automatically calculate taxes for all invoices generated by Stripe. You can enable automatic tax calculation by invoking the `calculateTaxes` method in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+得益于 [Stripe Tax](https://stripe.com/tax)，可以为 Stripe 生成的所有发票自动计算税费。您可以在应用程序的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中调用 `calculateTaxes` 方法来启用自动计算税费：
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -202,25 +202,25 @@ public function boot(): void
 }
 ```
 
-Once tax calculation has been enabled, any new subscriptions and any one-off invoices that are generated will receive automatic tax calculation.
+一旦启用了税费计算，任何新订阅以及生成的任何一次性发票都将自动计算税费。
 
-For this feature to work properly, your customer's billing details, such as the customer's name, address, and tax ID, need to be synced to Stripe. You may use the [customer data synchronization](#syncing-customer-data-with-stripe) and [Tax ID](#tax-ids) methods offered by Cashier to accomplish this.
+要使此功能正常工作，您客户的账单详细信息（例如客户的姓名、地址和税号）需要同步到 Stripe。您可以利用 Cashier 提供的[客户数据同步](#syncing-customer-data-with-stripe)和[税号](#tax-ids)方法来完成此操作。
 
 <a name="logging"></a>
-### Logging
+### 日志记录
 
-Cashier allows you to specify the log channel to be used when logging fatal Stripe errors. You may specify the log channel by defining the `CASHIER_LOGGER` environment variable within your application's `.env` file:
+Cashier 允许您指定在记录致命的 Stripe 错误时使用的日志通道。您可以通过在应用程序的 `.env` 文件中定义 `CASHIER_LOGGER` 环境变量来指定日志通道：
 
 ```ini
 CASHIER_LOGGER=stack
 ```
 
-Exceptions that are generated by API calls to Stripe will be logged through your application's default log channel.
+对 Stripe 的 API 调用产生的异常将通过应用程序的默认日志通道记录。
 
 <a name="using-custom-models"></a>
-### Using Custom Models
+### 使用自定义模型
 
-You are free to extend the models used internally by Cashier by defining your own model and extending the corresponding Cashier model:
+您可以自由地扩展 Cashier 内部使用的模型，方法是定义您自己的模型并继承相应的 Cashier 模型：
 
 ```php
 use Laravel\Cashier\Subscription as CashierSubscription;
@@ -231,7 +231,7 @@ class Subscription extends CashierSubscription
 }
 ```
 
-After defining your model, you may instruct Cashier to use your custom model via the `Laravel\Cashier\Cashier` class. Typically, you should inform Cashier about your custom models in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+定义模型后，您可以通过 `Laravel\Cashier\Cashier` 类指示 Cashier 使用您的自定义模型。通常，您应在应用程序的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中告知 Cashier 您的自定义模型：
 
 ```php
 use App\Models\Cashier\Subscription;
@@ -248,17 +248,17 @@ public function boot(): void
 ```
 
 <a name="quickstart"></a>
-## Quickstart
+## 快速开始
 
 <a name="quickstart-selling-products"></a>
-### Selling Products
+### 销售产品
 
 > [!NOTE]
-> Before utilizing Stripe Checkout, you should define Products with fixed prices in your Stripe dashboard. In addition, you should [configure Cashier's webhook handling](#handling-stripe-webhooks).
+> 在使用 Stripe Checkout 之前，您应该在 Stripe 仪表盘中定义具有固定价格的产品。此外，您还应[配置 Cashier 的 webhook 处理](#handling-stripe-webhooks)。
 
-Offering product and subscription billing via your application can be intimidating. However, thanks to Cashier and [Stripe Checkout](https://stripe.com/payments/checkout), you can easily build modern, robust payment integrations.
+通过应用程序提供产品和订阅计费可能会令人望而生畏。但是，多亏了 Cashier 和 [Stripe Checkout](https://stripe.com/payments/checkout)，您可以轻松构建现代、稳健的支付集成。
 
-To charge customers for non-recurring, single-charge products, we'll utilize Cashier to direct customers to Stripe Checkout, where they will provide their payment details and confirm their purchase. Once the payment has been made via Checkout, the customer will be redirected to a success URL of your choosing within your application:
+要向客户收取非经常性的单次费用，我们将使用 Cashier 将客户引导至 Stripe Checkout，客户将在那里提供支付详细信息并确认购买。一旦通过 Checkout 完成支付，客户将被重定向到您在应用程序中选择的成功 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -278,16 +278,16 @@ Route::view('/checkout/success', 'checkout.success')->name('checkout-success');
 Route::view('/checkout/cancel', 'checkout.cancel')->name('checkout-cancel');
 ```
 
-As you can see in the example above, we will utilize Cashier's provided `checkout` method to redirect the customer to Stripe Checkout for a given "price identifier". When using Stripe, "prices" refer to [defined prices for specific products](https://stripe.com/docs/products-prices/how-products-and-prices-work).
+如您在上例中所见，我们将使用 Cashier 提供的 `checkout` 方法，针对给定的“价格标识符”将客户重定向到 Stripe Checkout。使用 Stripe 时，“价格”指的是[为特定产品定义的价格](https://stripe.com/docs/products-prices/how-products-and-prices-work)。
 
-If necessary, the `checkout` method will automatically create a customer in Stripe and connect that Stripe customer record to the corresponding user in your application's database. After completing the checkout session, the customer will be redirected to a dedicated success or cancellation page where you can display an informational message to the customer.
+如有必要，`checkout` 方法会自动在 Stripe 中创建客户，并将该 Stripe 客户记录连接到应用程序数据库中对应的用户。完成 checkout 会话后，客户将被重定向到一个专用的成功或取消页面，您可以在那里向客户显示一条信息消息。
 
 <a name="providing-meta-data-to-stripe-checkout"></a>
-#### Providing Meta Data to Stripe Checkout
+#### 向 Stripe Checkout 提供元数据
 
-When selling products, it's common to keep track of completed orders and purchased products via `Cart` and `Order` models defined by your own application. When redirecting customers to Stripe Checkout to complete a purchase, you may need to provide an existing order identifier so that you can associate the completed purchase with the corresponding order when the customer is redirected back to your application.
+销售产品时，通常通过您自己应用程序定义的 `Cart` 和 `Order` 模型来跟踪已完成的订单和已购买的产品。将客户重定向到 Stripe Checkout 以完成购买时，您可能需要提供现有的订单标识符，以便在客户被重定向回您的应用程序时，将已完成的购买与相应的订单关联起来。
 
-To accomplish this, you may provide an array of `metadata` to the `checkout` method. Let's imagine that a pending `Order` is created within our application when a user begins the checkout process. Remember, the `Cart` and `Order` models in this example are illustrative and not provided by Cashier. You are free to implement these concepts based on the needs of your own application:
+为此，您可以向 `checkout` 方法提供一个 `metadata` 数组。假设当用户开始 checkout 流程时，我们的应用程序中会创建一个待处理的 `Order`。请记住，本示例中的 `Cart` 和 `Order` 模型仅用于说明，并非由 Cashier 提供。您可以根据自己应用程序的需求自由实现这些概念：
 
 ```php
 use App\Models\Cart;
@@ -309,9 +309,9 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 })->name('checkout');
 ```
 
-As you can see in the example above, when a user begins the checkout process, we will provide all of the cart / order's associated Stripe price identifiers to the `checkout` method. Of course, your application is responsible for associating these items with the "shopping cart" or order as a customer adds them. We also provide the order's ID to the Stripe Checkout session via the `metadata` array. Finally, we have added the `CHECKOUT_SESSION_ID` template variable to the Checkout success route. When Stripe redirects customers back to your application, this template variable will automatically be populated with the Checkout session ID.
+如您在上例中所见，当用户开始 checkout 流程时，我们会将购物车 / 订单关联的所有 Stripe 价格标识符提供给 `checkout` 方法。当然，您的应用程序负责在客户添加商品时将这些项目与“购物车”或订单关联起来。我们还通过 `metadata` 数组将订单的 ID 提供给 Stripe Checkout 会话。最后，我们已将 `CHECKOUT_SESSION_ID` 模板变量添加到 Checkout 成功路由中。当 Stripe 将客户重定向回您的应用程序时，该模板变量将自动填充为 Checkout 会话 ID。
 
-Next, let's build the Checkout success route. This is the route that users will be redirected to after their purchase has been completed via Stripe Checkout. Within this route, we can retrieve the Stripe Checkout session ID and the associated Stripe Checkout instance in order to access our provided meta data and update our customer's order accordingly:
+接下来，让我们构建 Checkout 成功路由。这是用户通过 Stripe Checkout 完成购买后将被重定向到的路由。在此路由中，我们可以检索 Stripe Checkout 会话 ID 和关联的 Stripe Checkout 实例，以便访问我们提供的元数据并相应地更新客户的订单：
 
 ```php
 use App\Models\Order;
@@ -341,19 +341,19 @@ Route::get('/checkout/success', function (Request $request) {
 })->name('checkout-success');
 ```
 
-Please refer to Stripe's documentation for more information on the [data contained by the Checkout session object](https://stripe.com/docs/api/checkout/sessions/object).
+请参阅 Stripe 的文档，了解有关 [Checkout 会话对象所包含的数据](https://stripe.com/docs/api/checkout/sessions/object)的更多信息。
 
 <a name="quickstart-selling-subscriptions"></a>
-### Selling Subscriptions
+### 销售订阅
 
 > [!NOTE]
-> Before utilizing Stripe Checkout, you should define Products with fixed prices in your Stripe dashboard. In addition, you should [configure Cashier's webhook handling](#handling-stripe-webhooks).
+> 在使用 Stripe Checkout 之前，您应该在 Stripe 仪表盘中定义具有固定价格的产品。此外，您还应[配置 Cashier 的 webhook 处理](#handling-stripe-webhooks)。
 
-Offering product and subscription billing via your application can be intimidating. However, thanks to Cashier and [Stripe Checkout](https://stripe.com/payments/checkout), you can easily build modern, robust payment integrations.
+通过应用程序提供产品和订阅计费可能会令人望而生畏。但是，多亏了 Cashier 和 [Stripe Checkout](https://stripe.com/payments/checkout)，您可以轻松构建现代、稳健的支付集成。
 
-To learn how to sell subscriptions using Cashier and Stripe Checkout, let's consider the simple scenario of a subscription service with a basic monthly (`price_basic_monthly`) and yearly (`price_basic_yearly`) plan. These two prices could be grouped under a "Basic" product (`pro_basic`) in our Stripe dashboard. In addition, our subscription service might offer an Expert plan as `pro_expert`.
+要了解如何使用 Cashier 和 Stripe Checkout 销售订阅，我们来看一个简单的场景：一个订阅服务提供基本的月度（`price_basic_monthly`）和年度（`price_basic_yearly`）计划。这两个价格可以在我们的 Stripe 仪表盘中归入一个“Basic”产品（`pro_basic`）。此外，我们的订阅服务可能还提供一个 Expert 计划，标识为 `pro_expert`。
 
-First, let's discover how a customer can subscribe to our services. Of course, you can imagine the customer might click a "subscribe" button for the Basic plan on our application's pricing page. This button or link should direct the user to a Laravel route which creates the Stripe Checkout session for their chosen plan:
+首先，让我们了解客户如何订阅我们的服务。可以想象，客户可能会点击我们应用程序定价页面上 Basic 计划的“订阅”按钮。该按钮或链接应将用户引导到一个 Laravel 路由，该路由为所选计划创建 Stripe Checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -370,9 +370,9 @@ Route::get('/subscription-checkout', function (Request $request) {
 });
 ```
 
-As you can see in the example above, we will redirect the customer to a Stripe Checkout session which will allow them to subscribe to our Basic plan. After a successful checkout or cancellation, the customer will be redirected back to the URL we provided to the `checkout` method. To know when their subscription has actually started (since some payment methods require a few seconds to process), we'll also need to [configure Cashier's webhook handling](#handling-stripe-webhooks).
+如您在上例中所见，我们将把客户重定向到一个 Stripe Checkout 会话，使他们能够订阅我们的 Basic 计划。在成功结账或取消后，客户将被重定向回我们提供给 `checkout` 方法的 URL。为了了解他们的订阅何时真正开始（因为某些支付方式需要几秒钟来处理），我们还需要[配置 Cashier 的 webhook 处理](#handling-stripe-webhooks)。
 
-Now that customers can start subscriptions, we need to restrict certain portions of our application so that only subscribed users can access them. Of course, we can always determine a user's current subscription status via the `subscribed` method provided by Cashier's `Billable` trait:
+现在客户可以开始订阅了，我们需要限制应用程序的某些部分，以便只有已订阅的用户才能访问它们。当然，我们始终可以通过 Cashier 的 `Billable` trait 提供的 `subscribed` 方法来确定用户当前的订阅状态：
 
 ```blade
 @if ($user->subscribed())
@@ -380,7 +380,7 @@ Now that customers can start subscriptions, we need to restrict certain portions
 @endif
 ```
 
-We can even easily determine if a user is subscribed to specific product or price:
+我们甚至可以轻松地确定用户是否订阅了特定的产品或价格：
 
 ```blade
 @if ($user->subscribedToProduct('pro_basic'))
@@ -393,9 +393,9 @@ We can even easily determine if a user is subscribed to specific product or pric
 ```
 
 <a name="quickstart-building-a-subscribed-middleware"></a>
-#### Building a Subscribed Middleware
+#### 构建已订阅中间件
 
-For convenience, you may wish to create a [middleware](/docs/{{version}}/middleware) which determines if the incoming request is from a subscribed user. Once this middleware has been defined, you may easily assign it to a route to prevent users that are not subscribed from accessing the route:
+为了方便，您可能希望创建一个[中间件](/docs/{{version}}/middleware)来判断传入请求是否来自已订阅的用户。定义此中间件后，您可以轻松地将其分配给路由，以阻止未订阅的用户访问该路由：
 
 ```php
 <?php
@@ -423,7 +423,7 @@ class Subscribed
 }
 ```
 
-Once the middleware has been defined, you may assign it to a route:
+定义中间件后，您可以将其分配给路由：
 
 ```php
 use App\Http\Middleware\Subscribed;
@@ -434,11 +434,11 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="quickstart-allowing-customers-to-manage-their-billing-plan"></a>
-#### Allowing Customers to Manage Their Billing Plan
+#### 允许客户管理其计费计划
 
-Of course, customers may want to change their subscription plan to another product or "tier". The easiest way to allow this is by directing customers to Stripe's [Customer Billing Portal](https://stripe.com/docs/no-code/customer-portal), which provides a hosted user interface that allows customers to download invoices, update their payment method, and change subscription plans.
+当然，客户可能希望将其订阅计划更改为其他产品或“层级”。允许这一点的最简单方式是将客户引导至 Stripe 的[客户账单门户](https://stripe.com/docs/no-code/customer-portal)，它提供了一个托管的用户界面，允许客户下载发票、更新支付方式并更改订阅计划。
 
-First, define a link or button within your application that directs users to a Laravel route which we will utilize to initiate a Billing Portal session:
+首先，在您的应用程序中定义一个链接或按钮，将用户引导到一个 Laravel 路由，我们将利用该路由来启动账单门户会话：
 
 ```blade
 <a href="{{ route('billing') }}">
@@ -446,7 +446,7 @@ First, define a link or button within your application that directs users to a L
 </a>
 ```
 
-Next, let's define the route that initiates a Stripe Customer Billing Portal session and redirects the user to the Portal. The `redirectToBillingPortal` method accepts the URL that users should be returned to when exiting the Portal:
+接下来，让我们定义启动 Stripe 客户账单门户会话并将用户重定向到门户的路由。`redirectToBillingPortal` 方法接受用户在退出门户时应返回的 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -457,15 +457,15 @@ Route::get('/billing', function (Request $request) {
 ```
 
 > [!NOTE]
-> As long as you have configured Cashier's webhook handling, Cashier will automatically keep your application's Cashier-related database tables in sync by inspecting the incoming webhooks from Stripe. So, for example, when a user cancels their subscription via Stripe's Customer Billing Portal, Cashier will receive the corresponding webhook and mark the subscription as "canceled" in your application's database.
+> 只要您已配置 Cashier 的 webhook 处理，Cashier 就会通过检查来自 Stripe 的传入 webhook，自动保持应用程序中与 Cashier 相关的数据库表同步。因此，例如，当用户通过 Stripe 的客户账单门户取消其订阅时，Cashier 将收到相应的 webhook，并在应用程序的数据库中将该订阅标记为“canceled”。
 
 <a name="customers"></a>
-## Customers
+## 客户
 
 <a name="retrieving-customers"></a>
-### Retrieving Customers
+### 检索客户
 
-You can retrieve a customer by their Stripe ID using the `Cashier::findBillable` method. This method will return an instance of the billable model:
+您可以使用 `Cashier::findBillable` 方法通过客户的 Stripe ID 检索客户。该方法将返回可计费模型的一个实例：
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -474,63 +474,63 @@ $user = Cashier::findBillable($stripeId);
 ```
 
 <a name="creating-customers"></a>
-### Creating Customers
+### 创建客户
 
-Occasionally, you may wish to create a Stripe customer without beginning a subscription. You may accomplish this using the `createAsStripeCustomer` method:
+有时，您可能希望创建一个 Stripe 客户而不开始订阅。您可以使用 `createAsStripeCustomer` 方法来完成：
 
 ```php
 $stripeCustomer = $user->createAsStripeCustomer();
 ```
 
-Once the customer has been created in Stripe, you may begin a subscription at a later date. You may provide an optional `$options` array to pass in any additional [customer creation parameters that are supported by the Stripe API](https://stripe.com/docs/api/customers/create):
+在 Stripe 中创建客户后，您可以在以后开始订阅。您可以提供一个可选的 `$options` 数组，以传入 [Stripe API 支持的任何其他客户创建参数](https://stripe.com/docs/api/customers/create)：
 
 ```php
 $stripeCustomer = $user->createAsStripeCustomer($options);
 ```
 
-You may use the `asStripeCustomer` method if you want to return the Stripe customer object for a billable model:
+如果您想返回可计费模型的 Stripe 客户对象，可以使用 `asStripeCustomer` 方法：
 
 ```php
 $stripeCustomer = $user->asStripeCustomer();
 ```
 
-The `createOrGetStripeCustomer` method may be used if you would like to retrieve the Stripe customer object for a given billable model but are not sure whether the billable model is already a customer within Stripe. This method will create a new customer in Stripe if one does not already exist:
+如果您想检索给定可计费模型的 Stripe 客户对象，但不确定该可计费模型是否已经是 Stripe 中的客户，可以使用 `createOrGetStripeCustomer` 方法。如果尚不存在，该方法将在 Stripe 中创建一个新客户：
 
 ```php
 $stripeCustomer = $user->createOrGetStripeCustomer();
 ```
 
 <a name="updating-customers"></a>
-### Updating Customers
+### 更新客户
 
-Occasionally, you may wish to update the Stripe customer directly with additional information. You may accomplish this using the `updateStripeCustomer` method. This method accepts an array of [customer update options supported by the Stripe API](https://stripe.com/docs/api/customers/update):
+有时，您可能希望直接用其他信息更新 Stripe 客户。您可以使用 `updateStripeCustomer` 方法完成此操作。该方法接受一个 [Stripe API 支持的客户更新选项](https://stripe.com/docs/api/customers/update)数组：
 
 ```php
 $stripeCustomer = $user->updateStripeCustomer($options);
 ```
 
 <a name="balances"></a>
-### Balances
+### 余额
 
-Stripe allows you to credit or debit a customer's "balance". Later, this balance will be credited or debited on new invoices. To check the customer's total balance you may use the `balance` method that is available on your billable model. The `balance` method will return a formatted string representation of the balance in the customer's currency:
+Stripe 允许您为客户的“余额”存入贷方或借记。之后，该余额将在新发票中作为贷方或借记。要检查客户的总余额，您可以使用可计费模型上可用的 `balance` 方法。`balance` 方法将返回以客户货币表示的余额的格式化字符串：
 
 ```php
 $balance = $user->balance();
 ```
 
-To credit a customer's balance, you may provide a value to the `creditBalance` method. If you wish, you may also provide a description:
+要为客户的余额存入贷方，您可以向 `creditBalance` 方法提供一个值。如有需要，您还可以提供一个描述：
 
 ```php
 $user->creditBalance(500, 'Premium customer top-up.');
 ```
 
-Providing a value to the `debitBalance` method will debit the customer's balance:
+向 `debitBalance` 方法提供一个值将对客户的余额进行借记：
 
 ```php
 $user->debitBalance(300, 'Bad usage penalty.');
 ```
 
-The `applyBalance` method will create new customer balance transactions for the customer. You may retrieve these transaction records using the `balanceTransactions` method, which may be useful in order to provide a log of credits and debits for the customer to review:
+`applyBalance` 方法将为客户创建新的客户余额交易。您可以使用 `balanceTransactions` 方法检索这些交易记录，这在为客户提供贷方和借记记录以供查看时可能很有用：
 
 ```php
 // Retrieve all transactions...
@@ -546,40 +546,40 @@ foreach ($transactions as $transaction) {
 ```
 
 <a name="tax-ids"></a>
-### Tax IDs
+### 税号
 
-Cashier offers an easy way to manage a customer's tax IDs. For example, the `taxIds` method may be used to retrieve all of the [tax IDs](https://stripe.com/docs/api/customer_tax_ids/object) that are assigned to a customer as a collection:
+Cashier 提供了一种简单的方法来管理客户的税号。例如，`taxIds` 方法可用于以集合形式检索分配给客户的所有[税号](https://stripe.com/docs/api/customer_tax_ids/object)：
 
 ```php
 $taxIds = $user->taxIds();
 ```
 
-You can also retrieve a specific tax ID for a customer by its identifier:
+您还可以通过标识符检索客户的特定税号：
 
 ```php
 $taxId = $user->findTaxId('txi_belgium');
 ```
 
-You may create a new Tax ID by providing a valid [type](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-type) and value to the `createTaxId` method:
+您可以通过向 `createTaxId` 方法提供有效的[类型](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-type)和值来创建新的税号：
 
 ```php
 $taxId = $user->createTaxId('eu_vat', 'BE0123456789');
 ```
 
-The `createTaxId` method will immediately add the VAT ID to the customer's account. [Verification of VAT IDs is also done by Stripe](https://stripe.com/docs/invoicing/customer/tax-ids#validation); however, this is an asynchronous process. You can be notified of verification updates by subscribing to the `customer.tax_id.updated` webhook event and inspecting [the VAT IDs `verification` parameter](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-verification). For more information on handling webhooks, please consult the [documentation on defining webhook handlers](#handling-stripe-webhooks).
+`createTaxId` 方法会立即将 VAT ID 添加到客户的账户。[VAT ID 的验证也由 Stripe 完成](https://stripe.com/docs/invoicing/customer/tax-ids#validation)；但这是一个异步过程。您可以通过订阅 `customer.tax_id.updated` webhook 事件并检查 [VAT ID 的 `verification` 参数](https://stripe.com/docs/api/customer_tax_ids/object#tax_id_object-verification)来获得验证更新通知。有关处理 webhook 的更多信息，请查阅[定义 webhook 处理器的文档](#handling-stripe-webhooks)。
 
-You may delete a tax ID using the `deleteTaxId` method:
+您可以使用 `deleteTaxId` 方法删除税号：
 
 ```php
 $user->deleteTaxId('txi_belgium');
 ```
 
 <a name="syncing-customer-data-with-stripe"></a>
-### Syncing Customer Data With Stripe
+### 将客户数据与 Stripe 同步
 
-Typically, when your application's users update their name, email address, or other information that is also stored by Stripe, you should inform Stripe of the updates. By doing so, Stripe's copy of the information will be in sync with your application's.
+通常，当您应用程序的用户更新其姓名、电子邮件地址或 Stripe 也存储的其他信息时，您应该将这些更新告知 Stripe。这样做后，Stripe 存储的信息副本将与您的应用程序保持同步。
 
-To automate this, you may define an event listener on your billable model that reacts to the model's `updated` event. Then, within your event listener, you may invoke the `syncStripeCustomerDetails` method on the model:
+为了实现自动化，您可以在可计费模型上定义一个事件监听器，以响应模型的 `updated` 事件。然后，在事件监听器中，您可以调用模型上的 `syncStripeCustomerDetails` 方法：
 
 ```php
 use App\Models\User;
@@ -598,9 +598,9 @@ protected static function booted(): void
 }
 ```
 
-Now, every time your customer model is updated, its information will be synced with Stripe. For convenience, Cashier will automatically sync your customer's information with Stripe on the initial creation of the customer.
+现在，每当您的客户模型更新时，其信息都会与 Stripe 同步。为了方便，Cashier 会在最初创建客户时自动将客户信息与 Stripe 同步。
 
-You may customize the columns used for syncing customer information to Stripe by overriding a variety of methods provided by Cashier. For example, you may override the `stripeName` method to customize the attribute that should be considered the customer's "name" when Cashier syncs customer information to Stripe:
+您可以通过覆盖 Cashier 提供的各种方法来自定义用于将客户信息同步到 Stripe 的列。例如，您可以覆盖 `stripeName` 方法，以自定义在 Cashier 将客户信息同步到 Stripe 时应被视为客户“姓名”的属性：
 
 ```php
 /**
@@ -612,12 +612,12 @@ public function stripeName(): string|null
 }
 ```
 
-Similarly, you may override the `stripeEmail`, `stripePhone` (20 character maximum), `stripeAddress`, and `stripePreferredLocales` methods. These methods will sync information to their corresponding customer parameters when [updating the Stripe customer object](https://stripe.com/docs/api/customers/update). If you wish to take total control over the customer information sync process, you may override the `syncStripeCustomerDetails` method.
+同样，您可以覆盖 `stripeEmail`、`stripePhone`（最多 20 个字符）、`stripeAddress` 和 `stripePreferredLocales` 方法。在[更新 Stripe 客户对象](https://stripe.com/docs/api/customers/update)时，这些方法会将信息同步到相应的客户参数。如果您希望对客户信息同步过程拥有完全控制权，可以覆盖 `syncStripeCustomerDetails` 方法。
 
 <a name="billing-portal"></a>
-### Billing Portal
+### 账单门户
 
-Stripe offers [an easy way to set up a billing portal](https://stripe.com/docs/billing/subscriptions/customer-portal) so that your customer can manage their subscription, payment methods, and view their billing history. You can redirect your users to the billing portal by invoking the `redirectToBillingPortal` method on the billable model from a controller or route:
+Stripe 提供了[一种设置账单门户的简便方法](https://stripe.com/docs/billing/subscriptions/customer-portal)，以便您的客户可以管理其订阅、支付方式并查看其账单历史记录。您可以从控制器或路由调用可计费模型上的 `redirectToBillingPortal` 方法，将用户重定向到账单门户：
 
 ```php
 use Illuminate\Http\Request;
@@ -627,7 +627,7 @@ Route::get('/billing-portal', function (Request $request) {
 });
 ```
 
-By default, when the user is finished managing their subscription, they will be able to return to the `home` route of your application via a link within the Stripe billing portal. You may provide a custom URL that the user should return to by passing the URL as an argument to the `redirectToBillingPortal` method:
+默认情况下，当用户完成订阅管理后，他们可以通过 Stripe 账单门户中的链接返回到您应用程序的 `home` 路由。您可以将 URL 作为参数传递给 `redirectToBillingPortal` 方法，以提供用户应返回的自定义 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -637,26 +637,26 @@ Route::get('/billing-portal', function (Request $request) {
 });
 ```
 
-If you would like to generate the URL to the billing portal without generating an HTTP redirect response, you may invoke the `billingPortalUrl` method:
+如果您希望生成账单门户的 URL 而不生成 HTTP 重定向响应，可以调用 `billingPortalUrl` 方法：
 
 ```php
 $url = $request->user()->billingPortalUrl(route('billing'));
 ```
 
 <a name="payment-methods"></a>
-## Payment Methods
+## 支付方式
 
 <a name="storing-payment-methods"></a>
-### Storing Payment Methods
+### 存储支付方式
 
-In order to create subscriptions or perform "one-off" charges with Stripe, your application will need to securely collect payment details from the customer. The approach used to accomplish this differs based on whether you plan to store the payment method for future subscriptions or immediately process a single charge, so we will examine both below.
+为了使用 Stripe 创建订阅或执行“一次性”收费，您的应用程序需要安全地从客户那里收集支付详细信息。完成此操作的方法取决于您是计划存储支付方式以供将来订阅还是立即处理单次收费，因此我们将在下面分别介绍这两种情况。
 
-Stripe's [Payment Element](https://stripe.com/docs/payments/payment-element) may be used to support multiple payment methods, such as cards, Apple Pay, Google Pay, and iDEAL.
+Stripe 的 [Payment Element](https://stripe.com/docs/payments/payment-element) 可用于支持多种支付方式，例如银行卡、Apple Pay、Google Pay 和 iDEAL。
 
 <a name="payment-element-for-subscriptions"></a>
-#### Payment Element for Subscriptions
+#### 用于订阅的 Payment Element
 
-First, create a Setup Intent and pass it to your view:
+首先，创建一个 Setup Intent 并将其传递到您的视图：
 
 ```php
 return view('subscribe', [
@@ -664,7 +664,7 @@ return view('subscribe', [
 ]);
 ```
 
-Mount the Payment Element using the Setup Intent's `client_secret`:
+使用 Setup Intent 的 `client_secret` 挂载 Payment Element：
 
 ```html
 <div id="payment-element"></div>
@@ -697,7 +697,7 @@ Mount the Payment Element using the Setup Intent's `client_secret`:
 </script>
 ```
 
-After Stripe redirects to your `return_url`, the `setup_intent` ID will be available as a query string parameter. You may use this value to retrieve the payment method and create the subscription:
+在 Stripe 重定向到您的 `return_url` 后，`setup_intent` ID 将作为查询字符串参数可用。您可以使用此值来检索支付方式并创建订阅：
 
 ```php
 use Illuminate\Http\Request;
@@ -717,12 +717,12 @@ Route::get('/subscription/complete', function (Request $request) {
 })->name('subscription.complete');
 ```
 
-If you are using the Payment Element to update a customer's default payment method instead of creating a subscription, you may pass the payment method identifier to the [`updateDefaultPaymentMethod`](#updating-the-default-payment-method) method.
+如果您使用 Payment Element 来更新客户的默认支付方式而不是创建订阅，可以将支付方式标识符传递给 [`updateDefaultPaymentMethod`](#updating-the-default-payment-method) 方法。
 
 <a name="payment-element-for-single-charges"></a>
-#### Payment Element for Single Charges
+#### 用于单次收费的 Payment Element
 
-For one-off payments, create a Payment Intent using Cashier's `pay` method. Typically, you should store the Payment Intent ID on your application's corresponding order so that the order can be retrieved after Stripe redirects the customer back to your application. The following example assumes your application has an `Order` model with `user_id`, `amount`, `status`, and `stripe_payment_intent_id` columns:
+对于一次性支付，使用 Cashier 的 `pay` 方法创建一个 Payment Intent。通常，您应将 Payment Intent ID 存储在应用程序对应的订单上，以便在 Stripe 将客户重定向回您的应用程序后可以检索该订单。以下示例假设您的应用程序有一个 `Order` 模型，包含 `user_id`、`amount`、`status` 和 `stripe_payment_intent_id` 列：
 
 ```php
 use App\Models\Order;
@@ -747,7 +747,7 @@ Route::post('/pay', function (Request $request) {
 });
 ```
 
-Then, mount the Payment Element and confirm the payment:
+然后，挂载 Payment Element 并确认支付：
 
 ```html
 <div id="payment-element"></div>
@@ -780,7 +780,7 @@ Then, mount the Payment Element and confirm the payment:
 </script>
 ```
 
-After the redirect, you may use the `payment_intent` query string parameter to retrieve the corresponding order and Payment Intent. Before fulfilling the order, you should verify that the order belongs to the authenticated customer and that the Payment Intent belongs to the authenticated customer and has succeeded:
+重定向后，您可以使用 `payment_intent` 查询字符串参数来检索相应的订单和 Payment Intent。在履行订单之前，您应验证该订单属于已认证的客户，并且 Payment Intent 属于已认证的客户且已成功：
 
 ```php
 use App\Models\Order;
@@ -808,36 +808,36 @@ Route::get('/payment/complete', function (Request $request) {
 ```
 
 <a name="retrieving-payment-methods"></a>
-### Retrieving Payment Methods
+### 检索支付方式
 
-The `paymentMethods` method on the billable model instance returns a collection of `Laravel\Cashier\PaymentMethod` instances:
+可计费模型实例上的 `paymentMethods` 方法返回 `Laravel\Cashier\PaymentMethod` 实例的集合：
 
 ```php
 $paymentMethods = $user->paymentMethods();
 ```
 
-By default, this method will return payment methods of every type. To retrieve payment methods of a specific type, you may pass the `type` as an argument to the method:
+默认情况下，该方法将返回所有类型的支付方式。要检索特定类型的支付方式，您可以将 `type` 作为参数传递给该方法：
 
 ```php
 $paymentMethods = $user->paymentMethods('sepa_debit');
 ```
 
-To retrieve the customer's default payment method, the `defaultPaymentMethod` method may be used:
+要检索客户的默认支付方式，可以使用 `defaultPaymentMethod` 方法：
 
 ```php
 $paymentMethod = $user->defaultPaymentMethod();
 ```
 
-You can retrieve a specific payment method that is attached to the billable model using the `findPaymentMethod` method:
+您可以使用 `findPaymentMethod` 方法检索附加到可计费模型的特定支付方式：
 
 ```php
 $paymentMethod = $user->findPaymentMethod($paymentMethodId);
 ```
 
 <a name="payment-method-presence"></a>
-### Payment Method Presence
+### 支付方式是否存在
 
-To determine if a billable model has a default payment method attached to their account, invoke the `hasDefaultPaymentMethod` method:
+要判断可计费模型的账户上是否附加了默认支付方式，请调用 `hasDefaultPaymentMethod` 方法：
 
 ```php
 if ($user->hasDefaultPaymentMethod()) {
@@ -845,7 +845,7 @@ if ($user->hasDefaultPaymentMethod()) {
 }
 ```
 
-You may use the `hasPaymentMethod` method to determine if a billable model has at least one payment method attached to their account:
+您可以使用 `hasPaymentMethod` 方法判断可计费模型的账户上是否至少附加了一种支付方式：
 
 ```php
 if ($user->hasPaymentMethod()) {
@@ -853,7 +853,7 @@ if ($user->hasPaymentMethod()) {
 }
 ```
 
-This method will determine if the billable model has any payment method at all. To determine if a payment method of a specific type exists for the model, you may pass the `type` as an argument to the method:
+该方法将判断可计费模型是否存在任何支付方式。要判断该模型是否存在特定类型的支付方式，您可以将 `type` 作为参数传递给该方法：
 
 ```php
 if ($user->hasPaymentMethod('sepa_debit')) {
@@ -862,74 +862,74 @@ if ($user->hasPaymentMethod('sepa_debit')) {
 ```
 
 <a name="updating-the-default-payment-method"></a>
-### Updating the Default Payment Method
+### 更新默认支付方式
 
-The `updateDefaultPaymentMethod` method may be used to update a customer's default payment method information. This method accepts a Stripe payment method identifier and will assign the new payment method as the default billing payment method:
+`updateDefaultPaymentMethod` 方法可用于更新客户的默认支付方式信息。该方法接受 Stripe 支付方式标识符，并将新的支付方式指定为默认的计费支付方式：
 
 ```php
 $user->updateDefaultPaymentMethod($paymentMethod);
 ```
 
-To sync your default payment method information with the customer's default payment method information in Stripe, you may use the `updateDefaultPaymentMethodFromStripe` method:
+要将您的默认支付方式信息与 Stripe 中客户的默认支付方式信息同步，您可以使用 `updateDefaultPaymentMethodFromStripe` 方法：
 
 ```php
 $user->updateDefaultPaymentMethodFromStripe();
 ```
 
 > [!WARNING]
-> The default payment method on a customer can only be used for invoicing and creating new subscriptions. Due to limitations imposed by Stripe, it may not be used for single charges.
+> 客户的默认支付方式只能用于开具发票和创建新订阅。由于 Stripe 的限制，它不能用于单次收费。
 
 <a name="adding-payment-methods"></a>
-### Adding Payment Methods
+### 添加支付方式
 
-To add a new payment method, you may call the `addPaymentMethod` method on the billable model, passing the payment method identifier:
+要添加新的支付方式，您可以调用可计费模型上的 `addPaymentMethod` 方法，并传入支付方式标识符：
 
 ```php
 $user->addPaymentMethod($paymentMethod);
 ```
 
 > [!NOTE]
-> To learn how to retrieve payment method identifiers please review the [payment method storage documentation](#storing-payment-methods).
+> 要了解如何检索支付方式标识符，请查阅[支付方式存储文档](#storing-payment-methods)。
 
 <a name="deleting-payment-methods"></a>
-### Deleting Payment Methods
+### 删除支付方式
 
-To delete a payment method, you may call the `delete` method on the `Laravel\Cashier\PaymentMethod` instance you wish to delete:
+要删除支付方式，您可以调用要删除的 `Laravel\Cashier\PaymentMethod` 实例上的 `delete` 方法：
 
 ```php
 $paymentMethod->delete();
 ```
 
-The `deletePaymentMethod` method will delete a specific payment method from the billable model:
+`deletePaymentMethod` 方法将从可计费模型中删除特定的支付方式：
 
 ```php
 $user->deletePaymentMethod('pm_visa');
 ```
 
-The `deletePaymentMethods` method will delete all of the payment method information for the billable model:
+`deletePaymentMethods` 方法将删除可计费模型的所有支付方式信息：
 
 ```php
 $user->deletePaymentMethods();
 ```
 
-By default, this method will delete payment methods of every type. To delete payment methods of a specific type you can pass the `type` as an argument to the method:
+默认情况下，该方法将删除所有类型的支付方式。要删除特定类型的支付方式，您可以将 `type` 作为参数传递给该方法：
 
 ```php
 $user->deletePaymentMethods('sepa_debit');
 ```
 
 > [!WARNING]
-> If a user has an active subscription, your application should not allow them to delete their default payment method.
+> 如果用户有活跃的订阅，您的应用程序不应允许他们删除其默认支付方式。
 
 <a name="subscriptions"></a>
-## Subscriptions
+## 订阅
 
-Subscriptions provide a way to set up recurring payments for your customers. Stripe subscriptions managed by Cashier provide support for multiple subscription prices, subscription quantities, trials, and more.
+订阅提供了一种为客户设置定期付款的方式。由 Cashier 管理的 Stripe 订阅支持多个订阅价格、订阅数量、试用等。
 
 <a name="creating-subscriptions"></a>
-### Creating Subscriptions
+### 创建订阅
 
-To create a subscription, first retrieve an instance of your billable model, which typically will be an instance of `App\Models\User`. Once you have retrieved the model instance, you may use the `newSubscription` method to create the model's subscription:
+要创建订阅，首先检索可计费模型的一个实例，通常将是 `App\Models\User` 的实例。检索到模型实例后，您可以使用 `newSubscription` 方法创建模型的订阅：
 
 ```php
 use Illuminate\Http\Request;
@@ -943,23 +943,23 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-The first argument passed to the `newSubscription` method should be the internal type of the subscription. If your application only offers a single subscription, you might call this `default` or `primary`. This subscription type is only for internal application usage and is not meant to be shown to users. In addition, it should not contain spaces and it should never be changed after creating the subscription. The second argument is the specific price the user is subscribing to. This value should correspond to the price's identifier in Stripe.
+传递给 `newSubscription` 方法的第一个参数应为订阅的内部类型。如果您的应用程序仅提供单个订阅，您可能将其称为 `default` 或 `primary`。此订阅类型仅供应用程序内部使用，不应向用户显示。此外，它不应包含空格，并且在创建订阅后绝不应更改。第二个参数是用户要订阅的特定价格。该值应与 Stripe 中价格的标识符相对应。
 
-The `create` method, which accepts [a Stripe payment method identifier](#storing-payment-methods) or Stripe `PaymentMethod` object, will begin the subscription as well as update your database with the billable model's Stripe customer ID and other relevant billing information.
+`create` 方法接受 [Stripe 支付方式标识符](#storing-payment-methods) 或 Stripe `PaymentMethod` 对象，它将开始订阅，并使用可计费模型的 Stripe 客户 ID 和其他相关账单信息更新您的数据库。
 
 > [!WARNING]
-> Passing a payment method identifier directly to the `create` subscription method will also automatically add it to the user's stored payment methods.
+> 将支付方式标识符直接传递给 `create` 订阅方法也会自动将其添加到用户存储的支付方式中。
 
 <a name="collecting-recurring-payments-via-invoice-emails"></a>
-#### Collecting Recurring Payments via Invoice Emails
+#### 通过发票电子邮件收取定期付款
 
-Instead of collecting a customer's recurring payments automatically, you may instruct Stripe to email an invoice to the customer each time their recurring payment is due. Then, the customer may manually pay the invoice once they receive it. The customer does not need to provide a payment method up front when collecting recurring payments via invoices:
+您可以指示 Stripe 在每次客户的定期付款到期时向客户发送发票电子邮件，而不是自动收取客户的定期付款。然后，客户在收到发票后可以手动支付。通过发票收取定期付款时，客户无需预先提供支付方式：
 
 ```php
 $user->newSubscription('default', 'price_monthly')->createAndSendInvoice();
 ```
 
-The amount of time a customer has to pay their invoice before their subscription is canceled is determined by the `days_until_due` option. By default, this is 30 days; however, you may provide a specific value for this option if you wish:
+客户在订阅被取消之前支付发票的时间长度由 `days_until_due` 选项决定。默认情况下为 30 天；但是，如果您愿意，可以为该选项提供特定值：
 
 ```php
 $user->newSubscription('default', 'price_monthly')->createAndSendInvoice([], [
@@ -968,9 +968,9 @@ $user->newSubscription('default', 'price_monthly')->createAndSendInvoice([], [
 ```
 
 <a name="subscription-quantities"></a>
-#### Quantities
+#### 数量
 
-If you would like to set a specific [quantity](https://stripe.com/docs/billing/subscriptions/quantities) for the price when creating the subscription, you should invoke the `quantity` method on the subscription builder before creating the subscription:
+如果您希望在创建订阅时为价格设置特定的[数量](https://stripe.com/docs/billing/subscriptions/quantities)，应在创建订阅之前在订阅构建器上调用 `quantity` 方法：
 
 ```php
 $user->newSubscription('default', 'price_monthly')
@@ -979,9 +979,9 @@ $user->newSubscription('default', 'price_monthly')
 ```
 
 <a name="additional-details"></a>
-#### Additional Details
+#### 附加详细信息
 
-If you would like to specify additional [customer](https://stripe.com/docs/api/customers/create) or [subscription](https://stripe.com/docs/api/subscriptions/create) options supported by Stripe, you may do so by passing them as the second and third arguments to the `create` method:
+如果您想指定 Stripe 支持的额外[客户](https://stripe.com/docs/api/customers/create)或[订阅](https://stripe.com/docs/api/subscriptions/create)选项，可以将它们作为第二个和第三个参数传递给 `create` 方法：
 
 ```php
 $user->newSubscription('default', 'price_monthly')->create($paymentMethod, [
@@ -992,9 +992,9 @@ $user->newSubscription('default', 'price_monthly')->create($paymentMethod, [
 ```
 
 <a name="coupons"></a>
-#### Coupons
+#### 优惠券
 
-If you would like to apply a coupon when creating the subscription, you may use the `withCoupon` method:
+如果您希望在创建订阅时应用优惠券，可以使用 `withCoupon` 方法：
 
 ```php
 $user->newSubscription('default', 'price_monthly')
@@ -1002,7 +1002,7 @@ $user->newSubscription('default', 'price_monthly')
     ->create($paymentMethod);
 ```
 
-Or, if you would like to apply a [Stripe promotion code](https://stripe.com/docs/billing/subscriptions/discounts/codes), you may use the `withPromotionCode` method:
+或者，如果您想应用 [Stripe 促销代码](https://stripe.com/docs/billing/subscriptions/discounts/codes)，可以使用 `withPromotionCode` 方法：
 
 ```php
 $user->newSubscription('default', 'price_monthly')
@@ -1010,7 +1010,7 @@ $user->newSubscription('default', 'price_monthly')
     ->create($paymentMethod);
 ```
 
-The given promotion code ID should be the Stripe API ID assigned to the promotion code and not the customer facing promotion code. If you need to find a promotion code ID based on a given customer facing promotion code, you may use the `findPromotionCode` method:
+给定的促销代码 ID 应是分配给该促销代码的 Stripe API ID，而不是面向客户的促销代码。如果您需要根据给定的面向客户的促销代码查找促销代码 ID，可以使用 `findPromotionCode` 方法：
 
 ```php
 // Find a promotion code ID by its customer facing code...
@@ -1020,13 +1020,13 @@ $promotionCode = $user->findPromotionCode('SUMMERSALE');
 $promotionCode = $user->findActivePromotionCode('SUMMERSALE');
 ```
 
-In the example above, the returned `$promotionCode` object is an instance of `Laravel\Cashier\PromotionCode`. This class decorates an underlying `Stripe\PromotionCode` object. You can retrieve the coupon related to the promotion code by invoking the `coupon` method:
+在上例中，返回的 `$promotionCode` 对象是 `Laravel\Cashier\PromotionCode` 的实例。此类装饰一个底层的 `Stripe\PromotionCode` 对象。您可以通过调用 `coupon` 方法检索与促销代码相关的优惠券：
 
 ```php
 $coupon = $user->findPromotionCode('SUMMERSALE')->coupon();
 ```
 
-The coupon instance allows you to determine the discount amount and whether the coupon represents a fixed discount or percentage based discount:
+优惠券实例允许您确定折扣金额，以及优惠券表示固定折扣还是百分比折扣：
 
 ```php
 if ($coupon->isPercentage()) {
@@ -1036,7 +1036,7 @@ if ($coupon->isPercentage()) {
 }
 ```
 
-You can also retrieve the discounts that are currently applied to a customer or subscription:
+您还可以检索当前应用于客户或订阅的折扣：
 
 ```php
 $discount = $billable->discount();
@@ -1044,13 +1044,13 @@ $discount = $billable->discount();
 $discount = $subscription->discount();
 ```
 
-The returned `Laravel\Cashier\Discount` instances decorate an underlying `Stripe\Discount` object instance. You may retrieve the coupon related to this discount by invoking the `coupon` method:
+返回的 `Laravel\Cashier\Discount` 实例装饰一个底层的 `Stripe\Discount` 对象实例。您可以通过调用 `coupon` 方法检索与此折扣相关的优惠券：
 
 ```php
 $coupon = $subscription->discount()->coupon();
 ```
 
-If you would like to apply a new coupon or promotion code to a customer or subscription, you may do so via the `applyCoupon` or `applyPromotionCode` methods:
+如果您想为应用新的优惠券或促销代码到客户或订阅，可以通过 `applyCoupon` 或 `applyPromotionCode` 方法来实现：
 
 ```php
 $billable->applyCoupon('coupon_id');
@@ -1060,14 +1060,14 @@ $subscription->applyCoupon('coupon_id');
 $subscription->applyPromotionCode('promotion_code_id');
 ```
 
-Remember, you should use the Stripe API ID assigned to the promotion code and not the customer facing promotion code. Only one coupon or promotion code can be applied to a customer or subscription at a given time.
+请记住，您应使用分配给促销代码的 Stripe API ID，而不是面向客户的促销代码。在任意给定时间，只能向客户或订阅应用一个优惠券或促销代码。
 
-For more info on this subject, please consult the Stripe documentation regarding [coupons](https://stripe.com/docs/billing/subscriptions/coupons) and [promotion codes](https://stripe.com/docs/billing/subscriptions/coupons/codes).
+有关此主题的更多信息，请查阅 Stripe 关于[优惠券](https://stripe.com/docs/billing/subscriptions/coupons)和[促销代码](https://stripe.com/docs/billing/subscriptions/coupons/codes)的文档。
 
 <a name="adding-subscriptions"></a>
-#### Adding Subscriptions
+#### 添加订阅
 
-If you would like to add a subscription to a customer who already has a default payment method you may invoke the `add` method on the subscription builder:
+如果您想为已有默认支付方式的客户添加订阅，可以在订阅构建器上调用 `add` 方法：
 
 ```php
 use App\Models\User;
@@ -1078,18 +1078,18 @@ $user->newSubscription('default', 'price_monthly')->add();
 ```
 
 <a name="creating-subscriptions-from-the-stripe-dashboard"></a>
-#### Creating Subscriptions From the Stripe Dashboard
+#### 从 Stripe 仪表盘创建订阅
 
-You may also create subscriptions from the Stripe dashboard itself. When doing so, Cashier will sync newly added subscriptions and assign them a type of `default`. To customize the subscription type that is assigned to dashboard created subscriptions, [define webhook event handlers](#defining-webhook-event-handlers).
+您也可以直接从 Stripe 仪表盘创建订阅。这样做时，Cashier 将同步新添加的订阅并为其分配 `default` 类型。要自定义分配给从仪表盘创建的订阅的订阅类型，请[定义 webhook 事件处理器](#defining-webhook-event-handlers)。
 
-In addition, you may only create one type of subscription via the Stripe dashboard. If your application offers multiple subscriptions that use different types, only one type of subscription may be added through the Stripe dashboard.
+此外，您只能通过 Stripe 仪表盘创建一种类型的订阅。如果您的应用程序提供使用不同类型的多个订阅，则只能通过 Stripe 仪表盘添加一种类型的订阅。
 
-Finally, you should always make sure to only add one active subscription per type of subscription offered by your application. If a customer has two `default` subscriptions, only the most recently added subscription will be used by Cashier even though both would be synced with your application's database.
+最后，您应始终确保为应用程序提供的每种订阅类型只添加一个活跃的订阅。如果客户有两个 `default` 订阅，即使两者都会同步到您的应用程序数据库，Cashier 也只会使用最近添加的订阅。
 
 <a name="checking-subscription-status"></a>
-### Checking Subscription Status
+### 检查订阅状态
 
-Once a customer is subscribed to your application, you may easily check their subscription status using a variety of convenient methods. First, the `subscribed` method returns `true` if the customer has an active subscription, even if the subscription is currently within its trial period. The `subscribed` method accepts the type of the subscription as its first argument:
+一旦客户订阅了您的应用程序，您就可以使用各种便捷方法轻松检查他们的订阅状态。首先，如果客户有活跃的订阅，`subscribed` 方法返回 `true`，即使该订阅当前处于试用期内。`subscribed` 方法接受订阅类型作为第一个参数：
 
 ```php
 if ($user->subscribed('default')) {
@@ -1097,7 +1097,7 @@ if ($user->subscribed('default')) {
 }
 ```
 
-The `subscribed` method also makes a great candidate for a [route middleware](/docs/{{version}}/middleware), allowing you to filter access to routes and controllers based on the user's subscription status:
+`subscribed` 方法也非常适合用作[路由中间件](/docs/{{version}}/middleware)，让您可以根据用户的订阅状态过滤对路由和控制器的访问：
 
 ```php
 <?php
@@ -1127,7 +1127,7 @@ class EnsureUserIsSubscribed
 }
 ```
 
-If you would like to determine if a user is still within their trial period, you may use the `onTrial` method. This method can be useful for determining if you should display a warning to the user that they are still on their trial period:
+如果您想判断用户是否仍处于试用期内，可以使用 `onTrial` 方法。该方法可用于判断是否应向用户显示其仍在试用期内的警告：
 
 ```php
 if ($user->subscription('default')->onTrial()) {
@@ -1135,7 +1135,7 @@ if ($user->subscription('default')->onTrial()) {
 }
 ```
 
-The `subscribedToProduct` method may be used to determine if the user is subscribed to a given product based on a given Stripe product's identifier. In Stripe, products are collections of prices. In this example, we will determine if the user's `default` subscription is actively subscribed to the application's "premium" product. The given Stripe product identifier should correspond to one of your product's identifiers in the Stripe dashboard:
+`subscribedToProduct` 方法可用于根据给定的 Stripe 产品标识符判断用户是否订阅了给定的产品。在 Stripe 中，产品是价格的集合。在本例中，我们将判断用户的 `default` 订阅是否正在订阅应用程序的“premium”产品。给定的 Stripe 产品标识符应与您在 Stripe 仪表盘中产品的标识符之一相对应：
 
 ```php
 if ($user->subscribedToProduct('prod_premium', 'default')) {
@@ -1143,7 +1143,7 @@ if ($user->subscribedToProduct('prod_premium', 'default')) {
 }
 ```
 
-By passing an array to the `subscribedToProduct` method, you may determine if the user's `default` subscription is actively subscribed to the application's "basic" or "premium" product:
+通过向 `subscribedToProduct` 方法传递数组，您可以判断用户的 `default` 订阅是否正在订阅应用程序的“basic”或“premium”产品：
 
 ```php
 if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
@@ -1151,7 +1151,7 @@ if ($user->subscribedToProduct(['prod_basic', 'prod_premium'], 'default')) {
 }
 ```
 
-The `subscribedToPrice` method may be used to determine if a customer's subscription corresponds to a given price ID:
+`subscribedToPrice` 方法可用于判断客户的订阅是否与给定的价格 ID 相对应：
 
 ```php
 if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
@@ -1159,7 +1159,7 @@ if ($user->subscribedToPrice('price_basic_monthly', 'default')) {
 }
 ```
 
-The `recurring` method may be used to determine if the user is currently subscribed and is no longer within their trial period:
+`recurring` 方法可用于判断用户当前是否已订阅且不再处于试用期内：
 
 ```php
 if ($user->subscription('default')->recurring()) {
@@ -1168,12 +1168,12 @@ if ($user->subscription('default')->recurring()) {
 ```
 
 > [!WARNING]
-> If a user has two subscriptions with the same type, the most recent subscription will always be returned by the `subscription` method. For example, a user might have two subscription records with the type of `default`; however, one of the subscriptions may be an old, expired subscription, while the other is the current, active subscription. The most recent subscription will always be returned while older subscriptions are kept in the database for historical review.
+> 如果用户有两个相同类型的订阅，`subscription` 方法将始终返回最近的订阅。例如，用户可能有两条类型为 `default` 的订阅记录；但是，其中一个订阅可能是旧的、已过期的订阅，而另一个是当前活跃的订阅。最近订阅将始终被返回，而较早的订阅则保留在数据库中以供历史审查。
 
 <a name="cancelled-subscription-status"></a>
-#### Canceled Subscription Status
+#### 已取消订阅状态
 
-To determine if the user was once an active subscriber but has canceled their subscription, you may use the `canceled` method:
+要判断用户曾经是活跃订阅者但已经取消了订阅，可以使用 `canceled` 方法：
 
 ```php
 if ($user->subscription('default')->canceled()) {
@@ -1181,7 +1181,7 @@ if ($user->subscription('default')->canceled()) {
 }
 ```
 
-You may also determine if a user has canceled their subscription but are still on their "grace period" until the subscription fully expires. For example, if a user cancels a subscription on March 5th that was originally scheduled to expire on March 10th, the user is on their "grace period" until March 10th. Note that the `subscribed` method still returns `true` during this time:
+您还可以判断用户是否已取消订阅，但在订阅完全过期之前仍处于“宽限期”。例如，如果用户在 3 月 5 日取消了一个原定于 3 月 10 日到期的订阅，则该用户在 3 月 10 日之前都处于“宽限期”。请注意，在此时间内 `subscribed` 方法仍返回 `true`：
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
@@ -1189,7 +1189,7 @@ if ($user->subscription('default')->onGracePeriod()) {
 }
 ```
 
-To determine if the user has canceled their subscription and is no longer within their "grace period", you may use the `ended` method:
+要判断用户是否已取消订阅且不再处于“宽限期”，可以使用 `ended` 方法：
 
 ```php
 if ($user->subscription('default')->ended()) {
@@ -1198,11 +1198,11 @@ if ($user->subscription('default')->ended()) {
 ```
 
 <a name="incomplete-and-past-due-status"></a>
-#### Incomplete and Past Due Status
+#### 未完成和逾期状态
 
-If a subscription requires a secondary payment action after creation the subscription will be marked as `incomplete`. Subscription statuses are stored in the `stripe_status` column of Cashier's `subscriptions` database table.
+如果订阅在创建后需要二次支付操作，该订阅将被标记为 `incomplete`。订阅状态存储在 Cashier 的 `subscriptions` 数据库表的 `stripe_status` 列中。
 
-Similarly, if a secondary payment action is required when swapping prices the subscription will be marked as `past_due`. When your subscription is in either of these states it will not be active until the customer has confirmed their payment. Determining if a subscription has an incomplete payment may be accomplished using the `hasIncompletePayment` method on the billable model or a subscription instance:
+同样，如果在切换价格时需要二次支付操作，订阅将被标记为 `past_due`。当您的订阅处于这两种状态之一时，在客户确认支付之前，它不会处于活跃状态。可以使用可计费模型或订阅实例上的 `hasIncompletePayment` 方法来判断订阅是否有未完成的支付：
 
 ```php
 if ($user->hasIncompletePayment('default')) {
@@ -1214,7 +1214,7 @@ if ($user->subscription('default')->hasIncompletePayment()) {
 }
 ```
 
-When a subscription has an incomplete payment, you should direct the user to Cashier's payment confirmation page, passing the `latestPayment` identifier. You may use the `latestPayment` method available on subscription instance to retrieve this identifier:
+当订阅有未完成的支付时，您应将用户引导到 Cashier 的支付确认页面，并传入 `latestPayment` 标识符。您可以使用订阅实例上可用的 `latestPayment` 方法检索该标识符：
 
 ```html
 <a href="{{ route('cashier.payment', $subscription->latestPayment()->id) }}">
@@ -1222,7 +1222,7 @@ When a subscription has an incomplete payment, you should direct the user to Cas
 </a>
 ```
 
-If you would like the subscription to still be considered active when it's in a `past_due` or `incomplete` state, you may use the `keepPastDueSubscriptionsActive` and `keepIncompleteSubscriptionsActive` methods provided by Cashier. Typically, these methods should be called in the `register` method of your `App\Providers\AppServiceProvider`:
+如果您希望订阅在处于 `past_due` 或 `incomplete` 状态时仍被视为活跃，可以使用 Cashier 提供的 `keepPastDueSubscriptionsActive` 和 `keepIncompleteSubscriptionsActive` 方法。通常，这些方法应在您的 `App\Providers\AppServiceProvider` 的 `register` 方法中调用：
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -1238,12 +1238,12 @@ public function register(): void
 ```
 
 > [!WARNING]
-> When a subscription is in an `incomplete` state it cannot be changed until the payment is confirmed. Therefore, the `swap` and `updateQuantity` methods will throw an exception when the subscription is in an `incomplete` state.
+> 当订阅处于 `incomplete` 状态时，在支付被确认之前无法更改。因此，当订阅处于 `incomplete` 状态时，`swap` 和 `updateQuantity` 方法将抛出异常。
 
 <a name="subscription-scopes"></a>
-#### Subscription Scopes
+#### 订阅作用域
 
-Most subscription states are also available as query scopes so that you may easily query your database for subscriptions that are in a given state:
+大多数订阅状态也可以作为查询作用域使用，以便您可以轻松地在数据库中查询处于给定状态的订阅：
 
 ```php
 // Get all active subscriptions...
@@ -1253,7 +1253,7 @@ $subscriptions = Subscription::query()->active()->get();
 $subscriptions = $user->subscriptions()->canceled()->get();
 ```
 
-A complete list of available scopes is available below:
+下面提供了可用作用域的完整列表：
 
 ```php
 Subscription::query()->active();
@@ -1270,9 +1270,9 @@ Subscription::query()->recurring();
 ```
 
 <a name="changing-prices"></a>
-### Changing Prices
+### 更改价格
 
-After a customer is subscribed to your application, they may occasionally want to change to a new subscription price. To swap a customer to a new price, pass the Stripe price's identifier to the `swap` method. When swapping prices, it is assumed that the user would like to re-activate their subscription if it was previously canceled. The given price identifier should correspond to a Stripe price identifier available in the Stripe dashboard:
+客户订阅您的应用程序后，他们有时可能希望更改为新的订阅价格。要将客户切换到新价格，请将 Stripe 价格的标识符传递给 `swap` 方法。切换价格时，假定用户希望在之前已取消的情况下重新激活其订阅。给定的价格标识符应与 Stripe 仪表盘中可用的 Stripe 价格标识符相对应：
 
 ```php
 use App\Models\User;
@@ -1282,9 +1282,9 @@ $user = App\Models\User::find(1);
 $user->subscription('default')->swap('price_yearly');
 ```
 
-If the customer is on trial, the trial period will be maintained. Additionally, if a "quantity" exists for the subscription, that quantity will also be maintained.
+如果客户正在试用，试用期将保持不变。此外，如果订阅存在“数量”，该数量也将保持不变。
 
-If you would like to swap prices and cancel any trial period the customer is currently on, you may invoke the `skipTrial` method:
+如果您想切换价格并取消客户当前所处的任何试用期，可以调用 `skipTrial` 方法：
 
 ```php
 $user->subscription('default')
@@ -1292,7 +1292,7 @@ $user->subscription('default')
     ->swap('price_yearly');
 ```
 
-If you would like to swap prices and immediately invoice the customer instead of waiting for their next billing cycle, you may use the `swapAndInvoice` method:
+如果您想切换价格并立即向客户开具发票，而不是等待下一个计费周期，可以使用 `swapAndInvoice` 方法：
 
 ```php
 $user = User::find(1);
@@ -1301,23 +1301,23 @@ $user->subscription('default')->swapAndInvoice('price_yearly');
 ```
 
 <a name="prorations"></a>
-#### Prorations
+#### 按比例计费
 
-By default, Stripe prorates charges when swapping between prices. The `noProrate` method may be used to update the subscription's price without prorating the charges:
+默认情况下，Stripe 在价格之间切换时按比例计费。`noProrate` 方法可用于更新订阅的价格而不按比例计费：
 
 ```php
 $user->subscription('default')->noProrate()->swap('price_yearly');
 ```
 
-For more information on subscription proration, consult the [Stripe documentation](https://stripe.com/docs/billing/subscriptions/prorations).
+有关订阅按比例计费的更多信息，请查阅 [Stripe 文档](https://stripe.com/docs/billing/subscriptions/prorations)。
 
 > [!WARNING]
-> Executing the `noProrate` method before the `swapAndInvoice` method will have no effect on proration. An invoice will always be issued.
+> 在 `swapAndInvoice` 方法之前执行 `noProrate` 方法不会对按比例计费产生任何影响。始终会开具发票。
 
 <a name="subscription-quantity"></a>
-### Subscription Quantity
+### 订阅数量
 
-Sometimes subscriptions are affected by "quantity". For example, a project management application might charge $10 per month per project. You may use the `incrementQuantity` and `decrementQuantity` methods to easily increment or decrement your subscription quantity:
+有时订阅会受到“数量”的影响。例如，一个项目管理应用程序可能每月每个项目收费 $10。您可以使用 `incrementQuantity` 和 `decrementQuantity` 方法轻松增加或减少您的订阅数量：
 
 ```php
 use App\Models\User;
@@ -1335,35 +1335,35 @@ $user->subscription('default')->decrementQuantity();
 $user->subscription('default')->decrementQuantity(5);
 ```
 
-Alternatively, you may set a specific quantity using the `updateQuantity` method:
+或者，您可以使用 `updateQuantity` 方法设置特定数量：
 
 ```php
 $user->subscription('default')->updateQuantity(10);
 ```
 
-The `noProrate` method may be used to update the subscription's quantity without prorating the charges:
+`noProrate` 方法可用于更新订阅的数量而不按比例计费：
 
 ```php
 $user->subscription('default')->noProrate()->updateQuantity(10);
 ```
 
-For more information on subscription quantities, consult the [Stripe documentation](https://stripe.com/docs/subscriptions/quantities).
+有关订阅数量的更多信息，请查阅 [Stripe 文档](https://stripe.com/docs/subscriptions/quantities)。
 
 <a name="quantities-for-subscription-with-multiple-products"></a>
-#### Quantities for Subscriptions With Multiple Products
+#### 包含多个产品的订阅的数量
 
-If your subscription is a [subscription with multiple products](#subscriptions-with-multiple-products), you should pass the ID of the price whose quantity you wish to increment or decrement as the second argument to the increment / decrement methods:
+如果您的订阅是[包含多个产品的订阅](#subscriptions-with-multiple-products)，应将您希望增加或减少数量的价格的 ID 作为第二个参数传递给增加 / 减少方法：
 
 ```php
 $user->subscription('default')->incrementQuantity(1, 'price_chat');
 ```
 
 <a name="subscriptions-with-multiple-products"></a>
-### Subscriptions With Multiple Products
+### 包含多个产品的订阅
 
-[Subscription with multiple products](https://stripe.com/docs/billing/subscriptions/multiple-products) allow you to assign multiple billing products to a single subscription. For example, imagine you are building a customer service "helpdesk" application that has a base subscription price of $10 per month but offers a live chat add-on product for an additional $15 per month. Information for subscriptions with multiple products is stored in Cashier's `subscription_items` database table.
+[包含多个产品的订阅](https://stripe.com/docs/billing/subscriptions/multiple-products)允许您将多个计费产品分配给单个订阅。例如，假设您正在构建一个客户服务“帮助台”应用程序，其基础订阅价格为每月 $10，但提供每月额外 $15 的实时聊天附加产品。包含多个产品的订阅的信息存储在 Cashier 的 `subscription_items` 数据库表中。
 
-You may specify multiple products for a given subscription by passing an array of prices as the second argument to the `newSubscription` method:
+您可以通过将价格数组作为第二个参数传递给 `newSubscription` 方法，为给定订阅指定多个产品：
 
 ```php
 use Illuminate\Http\Request;
@@ -1378,7 +1378,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-In the example above, the customer will have two prices attached to their `default` subscription. Both prices will be charged on their respective billing intervals. If necessary, you may use the `quantity` method to indicate a specific quantity for each price:
+在上例中，客户将有两个价格附加到其 `default` 订阅。这两个价格将分别在各自的计费间隔计费。如有必要，您可以使用 `quantity` 方法为每个价格指定特定数量：
 
 ```php
 $user = User::find(1);
@@ -1388,7 +1388,7 @@ $user->newSubscription('default', ['price_monthly', 'price_chat'])
     ->create($paymentMethod);
 ```
 
-If you would like to add another price to an existing subscription, you may invoke the subscription's `addPrice` method:
+如果您想向现有订阅添加另一个价格，可以调用订阅的 `addPrice` 方法：
 
 ```php
 $user = User::find(1);
@@ -1396,13 +1396,13 @@ $user = User::find(1);
 $user->subscription('default')->addPrice('price_chat');
 ```
 
-The example above will add the new price and the customer will be billed for it on their next billing cycle. If you would like to bill the customer immediately you may use the `addPriceAndInvoice` method:
+上例将添加新价格，客户将在下一个计费周期为其计费。如果您想立即向客户收费，可以使用 `addPriceAndInvoice` 方法：
 
 ```php
 $user->subscription('default')->addPriceAndInvoice('price_chat');
 ```
 
-If you would like to add a price with a specific quantity, you can pass the quantity as the second argument of the `addPrice` or `addPriceAndInvoice` methods:
+如果您想添加具有特定数量的价格，可以将数量作为 `addPrice` 或 `addPriceAndInvoice` 方法的第二个参数传递：
 
 ```php
 $user = User::find(1);
@@ -1410,19 +1410,19 @@ $user = User::find(1);
 $user->subscription('default')->addPrice('price_chat', 5);
 ```
 
-You may remove prices from subscriptions using the `removePrice` method:
+您可以使用 `removePrice` 方法从订阅中移除价格：
 
 ```php
 $user->subscription('default')->removePrice('price_chat');
 ```
 
 > [!WARNING]
-> You may not remove the last price on a subscription. Instead, you should simply cancel the subscription.
+> 您不能移除订阅上的最后一个价格。相反，您应直接取消该订阅。
 
 <a name="swapping-prices"></a>
-#### Swapping Prices
+#### 切换价格
 
-You may also change the prices attached to a subscription with multiple products. For example, imagine a customer has a `price_basic` subscription with a `price_chat` add-on product and you want to upgrade the customer from the `price_basic` to the `price_pro` price:
+您也可以更改附加到包含多个产品的订阅的价格。例如，假设客户有一个 `price_basic` 订阅和一个 `price_chat` 附加产品，您想将客户从 `price_basic` 升级到 `price_pro` 价格：
 
 ```php
 use App\Models\User;
@@ -1432,9 +1432,9 @@ $user = User::find(1);
 $user->subscription('default')->swap(['price_pro', 'price_chat']);
 ```
 
-When executing the example above, the underlying subscription item with the `price_basic` is deleted and the one with the `price_chat` is preserved. Additionally, a new subscription item for the `price_pro` is created.
+执行上例时，底层带有 `price_basic` 的订阅项将被删除，而带有 `price_chat` 的订阅项将被保留。此外，将为 `price_pro` 创建一个新的订阅项。
 
-You can also specify subscription item options by passing an array of key / value pairs to the `swap` method. For example, you may need to specify the subscription price quantities:
+您还可以通过向 `swap` 方法传递键 / 值对数组来指定订阅项选项。例如，您可能需要指定订阅价格数量：
 
 ```php
 $user = User::find(1);
@@ -1445,7 +1445,7 @@ $user->subscription('default')->swap([
 ]);
 ```
 
-If you want to swap a single price on a subscription, you may do so using the `swap` method on the subscription item itself. This approach is particularly useful if you would like to preserve all of the existing metadata on the subscription's other prices:
+如果您想切换订阅上的单个价格，可以使用订阅项本身的 `swap` 方法。如果您希望保留订阅其他价格上所有现有的元数据，此方法特别有用：
 
 ```php
 $user = User::find(1);
@@ -1456,18 +1456,18 @@ $user->subscription('default')
 ```
 
 <a name="proration"></a>
-#### Proration
+#### 按比例计费
 
-By default, Stripe will prorate charges when adding or removing prices from a subscription with multiple products. If you would like to make a price adjustment without proration, you should chain the `noProrate` method onto your price operation:
+默认情况下，Stripe 在向包含多个产品的订阅添加或移除价格时将按比例计费。如果您想在不按比例计费的情况下进行价格调整，应将 `noProrate` 方法链式调用到您的价格操作上：
 
 ```php
 $user->subscription('default')->noProrate()->removePrice('price_chat');
 ```
 
 <a name="swapping-quantities"></a>
-#### Quantities
+#### 数量
 
-If you would like to update quantities on individual subscription prices, you may do so using the [existing quantity methods](#subscription-quantity) by passing the ID of the price as an additional argument to the method:
+如果您想更新各个订阅价格的数量，可以通过将价格的 ID 作为额外参数传递给方法来使用[现有的数量方法](#subscription-quantity)：
 
 ```php
 $user = User::find(1);
@@ -1480,12 +1480,12 @@ $user->subscription('default')->updateQuantity(10, 'price_chat');
 ```
 
 > [!WARNING]
-> When a subscription has multiple prices the `stripe_price` and `quantity` attributes on the `Subscription` model will be `null`. To access the individual price attributes, you should use the `items` relationship available on the `Subscription` model.
+> 当订阅有多个价格时，`Subscription` 模型上的 `stripe_price` 和 `quantity` 属性将为 `null`。要访问各个价格属性，您应使用 `Subscription` 模型上可用的 `items` 关系。
 
 <a name="subscription-items"></a>
-#### Subscription Items
+#### 订阅项
 
-When a subscription has multiple prices, it will have multiple subscription "items" stored in your database's `subscription_items` table. You may access these via the `items` relationship on the subscription:
+当订阅有多个价格时，它会有多个订阅“项”存储在您数据库的 `subscription_items` 表中。您可以通过订阅上的 `items` 关系访问这些项：
 
 ```php
 use App\Models\User;
@@ -1499,7 +1499,7 @@ $stripePrice = $subscriptionItem->stripe_price;
 $quantity = $subscriptionItem->quantity;
 ```
 
-You can also retrieve a specific price using the `findItemOrFail` method:
+您也可以使用 `findItemOrFail` 方法检索特定价格：
 
 ```php
 $user = User::find(1);
@@ -1508,11 +1508,11 @@ $subscriptionItem = $user->subscription('default')->findItemOrFail('price_chat')
 ```
 
 <a name="multiple-subscriptions"></a>
-### Multiple Subscriptions
+### 多个订阅
 
-Stripe allows your customers to have multiple subscriptions simultaneously. For example, you may run a gym that offers a swimming subscription and a weight-lifting subscription, and each subscription may have different pricing. Of course, customers should be able to subscribe to either or both plans.
+Stripe 允许您的客户同时拥有多个订阅。例如，您可能经营一家健身房，提供游泳订阅和举重订阅，每个订阅可能有不同的定价。当然，客户应该能够订阅其中一个或两个计划。
 
-When your application creates subscriptions, you may provide the type of the subscription to the `newSubscription` method. The type may be any string that represents the type of subscription the user is initiating:
+当您的应用程序创建订阅时，您可以向 `newSubscription` 方法提供订阅的类型。该类型可以是任何表示用户正在发起的订阅类型的字符串：
 
 ```php
 use Illuminate\Http\Request;
@@ -1526,24 +1526,24 @@ Route::post('/swimming/subscribe', function (Request $request) {
 });
 ```
 
-In this example, we initiated a monthly swimming subscription for the customer. However, they may want to swap to a yearly subscription at a later time. When adjusting the customer's subscription, we can simply swap the price on the `swimming` subscription:
+在此示例中，我们为客户发起了一个月度游泳订阅。但是，他们可能希望在以后切换到年度订阅。在调整客户的订阅时，我们可以简单地切换 `swimming` 订阅上的价格：
 
 ```php
 $user->subscription('swimming')->swap('price_swimming_yearly');
 ```
 
-Of course, you may also cancel the subscription entirely:
+当然，您也可以完全取消该订阅：
 
 ```php
 $user->subscription('swimming')->cancel();
 ```
 
 <a name="usage-based-billing"></a>
-### Usage Based Billing
+### 基于用量的计费
 
-[Usage based billing](https://stripe.com/docs/billing/subscriptions/metered-billing) allows you to charge customers based on their product usage during a billing cycle. For example, you may charge customers based on the number of text messages or emails they send per month.
+[基于用量的计费](https://stripe.com/docs/billing/subscriptions/metered-billing)允许您根据客户在计费周期内的产品用量，向客户收费。例如，您可以根据客户每月发送的短信或电子邮件数量向客户收费。
 
-To start using usage billing, you will first need to create a new product in your Stripe dashboard with a [usage based billing model](https://docs.stripe.com/billing/subscriptions/usage-based/implementation-guide) and a [meter](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#configure-meter). After creating the meter, store the associated event name and meter ID, which you will need to report and retrieve usage. Then, use the `meteredPrice` method to add the metered price ID to a customer subscription:
+要开始使用基于用量的计费，您首先需要在 Stripe 仪表盘中创建一个具有[基于用量的计费模型](https://docs.stripe.com/billing/subscriptions/usage-based/implementation-guide)和[计量器](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#configure-meter)的新产品。创建计量器后，存储关联的事件名称和计量器 ID，您将需要这些信息来报告和检索用量。然后，使用 `meteredPrice` 方法将计量价格 ID 添加到客户订阅：
 
 ```php
 use Illuminate\Http\Request;
@@ -1557,7 +1557,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-You may also start a metered subscription via [Stripe Checkout](#checkout):
+您也可以通过 [Stripe Checkout](#checkout) 开始计量订阅：
 
 ```php
 $checkout = Auth::user()
@@ -1571,9 +1571,9 @@ return view('your-checkout-view', [
 ```
 
 <a name="reporting-usage"></a>
-#### Reporting Usage
+#### 报告用量
 
-As your customer uses your application, you will report their usage to Stripe so that they can be billed accurately. To report the usage of a metered event, you may use the `reportMeterEvent` method on your `Billable` model:
+当您的客户使用您的应用程序时，您将向 Stripe 报告他们的用量，以便准确计费。要报告计量事件的用量，您可以使用 `Billable` 模型上的 `reportMeterEvent` 方法：
 
 ```php
 $user = User::find(1);
@@ -1581,7 +1581,7 @@ $user = User::find(1);
 $user->reportMeterEvent('emails-sent');
 ```
 
-By default, a "usage quantity" of 1 is added to the billing period. Alternatively, you may pass a specific amount of "usage" to add to the customer's usage for the billing period:
+默认情况下，会向计费周期添加一个值为 1 的“用量数量”。或者，您可以传递特定的“用量”数量，以添加到客户在该计费周期的用量中：
 
 ```php
 $user = User::find(1);
@@ -1589,7 +1589,7 @@ $user = User::find(1);
 $user->reportMeterEvent('emails-sent', quantity: 15);
 ```
 
-To retrieve a customer's event summary for a meter, you may use a `Billable` instance's `meterEventSummaries` method:
+要检索客户针对某个计量器的事件摘要，可以使用 `Billable` 实例的 `meterEventSummaries` 方法：
 
 ```php
 $user = User::find(1);
@@ -1599,9 +1599,9 @@ $meterUsage = $user->meterEventSummaries($meterId);
 $meterUsage->first()->aggregated_value; // 10
 ```
 
-Please refer to Stripe's [Meter Event Summary object documentation](https://docs.stripe.com/api/billing/meter-event_summary/object) for more information on meter event summaries.
+有关计量事件摘要的更多信息，请参阅 Stripe 的[计量事件摘要对象文档](https://docs.stripe.com/api/billing/meter-event_summary/object)。
 
-To [list all meters](https://docs.stripe.com/api/billing/meter/list), you may use a `Billable` instance's `meters` method:
+要[列出所有计量器](https://docs.stripe.com/api/billing/meter/list)，可以使用 `Billable` 实例的 `meters` 方法：
 
 ```php
 $user = User::find(1);
@@ -1610,12 +1610,12 @@ $user->meters();
 ```
 
 <a name="subscription-taxes"></a>
-### Subscription Taxes
+### 订阅税费
 
 > [!NOTE]
-> Instead of calculating Tax Rates manually, you can [automatically calculate taxes using Stripe Tax](#tax-configuration)
+> 无需手动计算税率，您可以[使用 Stripe Tax 自动计算税费](#tax-configuration)
 
-To specify the tax rates a user pays on a subscription, you should implement the `taxRates` method on your billable model and return an array containing the Stripe tax rate IDs. You can define these tax rates in [your Stripe dashboard](https://dashboard.stripe.com/test/tax-rates):
+要指定用户在订阅上支付的税率，您应在可计费模型上实现 `taxRates` 方法，并返回一个包含 Stripe 税率 ID 的数组。您可以在[您的 Stripe 仪表盘](https://dashboard.stripe.com/test/tax-rates)中定义这些税率：
 
 ```php
 /**
@@ -1629,9 +1629,9 @@ public function taxRates(): array
 }
 ```
 
-The `taxRates` method enables you to apply a tax rate on a customer-by-customer basis, which may be helpful for a user base that spans multiple countries and tax rates.
+`taxRates` 方法使您能够根据每个客户应用税率，这对于跨越多个国家和税率的用户群可能很有帮助。
 
-If you're offering subscriptions with multiple products, you may define different tax rates for each price by implementing a `priceTaxRates` method on your billable model:
+如果您提供包含多个产品的订阅，可以通过在可计费模型上实现 `priceTaxRates` 方法为每个价格定义不同的税率：
 
 ```php
 /**
@@ -1648,23 +1648,23 @@ public function priceTaxRates(): array
 ```
 
 > [!WARNING]
-> The `taxRates` method only applies to subscription charges. If you use Cashier to make "one-off" charges, you will need to manually specify the tax rate at that time.
+> `taxRates` 方法仅适用于订阅收费。如果您使用 Cashier 进行“一次性”收费，则需要在那时手动指定税率。
 
 <a name="syncing-tax-rates"></a>
-#### Syncing Tax Rates
+#### 同步税率
 
-When changing the hard-coded tax rate IDs returned by the `taxRates` method, the tax settings on any existing subscriptions for the user will remain the same. If you wish to update the tax value for existing subscriptions with the new `taxRates` values, you should call the `syncTaxRates` method on the user's subscription instance:
+当更改 `taxRates` 方法返回的硬编码税率 ID 时，用户任何现有订阅的税费设置将保持不变。如果您希望使用新的 `taxRates` 值更新现有订阅的税费值，应在用户的订阅实例上调用 `syncTaxRates` 方法：
 
 ```php
 $user->subscription('default')->syncTaxRates();
 ```
 
-This will also sync any item tax rates for a subscription with multiple products. If your application is offering subscriptions with multiple products, you should ensure that your billable model implements the `priceTaxRates` method [discussed above](#subscription-taxes).
+这也会同步包含多个产品的订阅的任何订阅项税率。如果您的应用程序提供包含多个产品的订阅，您应确保您的可计费模型实现了[上文讨论的](#subscription-taxes) `priceTaxRates` 方法。
 
 <a name="tax-exemption"></a>
-#### Tax Exemption
+#### 免税
 
-Cashier also offers the `isNotTaxExempt`, `isTaxExempt`, and `reverseChargeApplies` methods to determine if the customer is tax exempt. These methods will call the Stripe API to determine a customer's tax exemption status:
+Cashier 还提供了 `isNotTaxExempt`、`isTaxExempt` 和 `reverseChargeApplies` 方法，用于判断客户是否免税。这些方法将调用 Stripe API 来确定客户的免税状态：
 
 ```php
 use App\Models\User;
@@ -1677,12 +1677,12 @@ $user->reverseChargeApplies();
 ```
 
 > [!WARNING]
-> These methods are also available on any `Laravel\Cashier\Invoice` object. However, when invoked on an `Invoice` object, the methods will determine the exemption status at the time the invoice was created.
+> 这些方法也可用于任何 `Laravel\Cashier\Invoice` 对象。但是，当在 `Invoice` 对象上调用时，这些方法将确定发票创建时的免税状态。
 
 <a name="subscription-anchor-date"></a>
-### Subscription Anchor Date
+### 订阅锚定日期
 
-By default, the billing cycle anchor is the date the subscription was created or, if a trial period is used, the date that the trial ends. If you would like to modify the billing anchor date, you may use the `anchorBillingCycleOn` method:
+默认情况下，计费周期锚定日期是订阅创建的日期，或者如果使用了试用期，则是试用结束的日期。如果您想修改计费锚定日期，可以使用 `anchorBillingCycleOn` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -1698,22 +1698,22 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-For more information on managing subscription billing cycles, consult the [Stripe billing cycle documentation](https://stripe.com/docs/billing/subscriptions/billing-cycle)
+有关管理订阅计费周期的更多信息，请查阅 [Stripe 计费周期文档](https://stripe.com/docs/billing/subscriptions/billing-cycle)
 
 <a name="cancelling-subscriptions"></a>
-### Cancelling Subscriptions
+### 取消订阅
 
-To cancel a subscription, call the `cancel` method on the user's subscription:
+要取消订阅，请调用用户订阅上的 `cancel` 方法：
 
 ```php
 $user->subscription('default')->cancel();
 ```
 
-When a subscription is canceled, Cashier will automatically set the `ends_at` column in your `subscriptions` database table. This column is used to know when the `subscribed` method should begin returning `false`.
+当订阅被取消时，Cashier 会自动设置 `subscriptions` 数据库表中的 `ends_at` 列。该列用于确定 `subscribed` 方法何时应开始返回 `false`。
 
-For example, if a customer cancels a subscription on March 1st, but the subscription was not scheduled to end until March 5th, the `subscribed` method will continue to return `true` until March 5th. This is done because a user is typically allowed to continue using an application until the end of their billing cycle.
+例如，如果客户在 3 月 1 日取消订阅，但该订阅原定于 3 月 5 日结束，则 `subscribed` 方法将继续返回 `true` 直到 3 月 5 日。这样做是因为通常允许用户在其计费周期结束之前继续使用应用程序。
 
-You may determine if a user has canceled their subscription but are still on their "grace period" using the `onGracePeriod` method:
+您可以使用 `onGracePeriod` 方法判断用户是否已取消订阅但仍处于“宽限期”：
 
 ```php
 if ($user->subscription('default')->onGracePeriod()) {
@@ -1721,19 +1721,19 @@ if ($user->subscription('default')->onGracePeriod()) {
 }
 ```
 
-If you wish to cancel a subscription immediately, call the `cancelNow` method on the user's subscription:
+如果您希望立即取消订阅，请调用用户订阅上的 `cancelNow` 方法：
 
 ```php
 $user->subscription('default')->cancelNow();
 ```
 
-If you wish to cancel a subscription immediately and invoice any remaining un-invoiced metered usage or new / pending proration invoice items, call the `cancelNowAndInvoice` method on the user's subscription:
+如果您希望立即取消订阅，并对任何剩余未开票的计量用量或新的 / 待处理的按比例计费发票项开具发票，请调用用户订阅上的 `cancelNowAndInvoice` 方法：
 
 ```php
 $user->subscription('default')->cancelNowAndInvoice();
 ```
 
-You may also choose to cancel the subscription at a specific moment in time:
+您也可以选择在特定时间点取消订阅：
 
 ```php
 $user->subscription('default')->cancelAt(
@@ -1741,7 +1741,7 @@ $user->subscription('default')->cancelAt(
 );
 ```
 
-Finally, you should always cancel user subscriptions before deleting the associated user model:
+最后，您应始终在删除关联的用户模型之前取消用户订阅：
 
 ```php
 $user->subscription('default')->cancelNow();
@@ -1750,23 +1750,23 @@ $user->delete();
 ```
 
 <a name="resuming-subscriptions"></a>
-### Resuming Subscriptions
+### 恢复订阅
 
-If a customer has canceled their subscription and you wish to resume it, you may invoke the `resume` method on the subscription. The customer must still be within their "grace period" in order to resume a subscription:
+如果客户已取消订阅而您希望恢复它，可以在订阅上调用 `resume` 方法。客户必须仍处于其“宽限期”内才能恢复订阅：
 
 ```php
 $user->subscription('default')->resume();
 ```
 
-If the customer cancels a subscription and then resumes that subscription before the subscription has fully expired the customer will not be billed immediately. Instead, their subscription will be re-activated and they will be billed on the original billing cycle.
+如果客户取消订阅，然后在订阅完全过期之前恢复该订阅，则不会立即向客户收费。相反，他们的订阅将被重新激活，并将按照原始计费周期收费。
 
 <a name="subscription-trials"></a>
-## Subscription Trials
+## 订阅试用
 
 <a name="with-payment-method-up-front"></a>
-### With Payment Method Up Front
+### 预先提供支付方式
 
-If you would like to offer trial periods to your customers while still collecting payment method information up front, you should use the `trialDays` method when creating your subscriptions:
+如果您想向客户提供试用期，同时预先收集支付方式信息，则应在创建订阅时使用 `trialDays` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -1780,12 +1780,12 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-This method will set the trial period ending date on the subscription record within the database and instruct Stripe to not begin billing the customer until after this date. When using the `trialDays` method, Cashier will overwrite any default trial period configured for the price in Stripe.
+该方法将在数据库中的订阅记录上设置试用期结束日期，并指示 Stripe 在该日期之后才开始向客户收费。使用 `trialDays` 方法时，Cashier 将覆盖在 Stripe 中为价格配置的任何默认试用期。
 
 > [!WARNING]
-> If the customer's subscription is not canceled before the trial ending date they will be charged as soon as the trial expires, so you should be sure to notify your users of their trial ending date.
+> 如果客户的订阅在试用期结束日期之前未被取消，他们将在试用期到期时立即被收费，因此您应确保通知用户其试用期结束日期。
 
-The `trialUntil` method allows you to provide a `DateTime` instance that specifies when the trial period should end:
+`trialUntil` 方法允许您提供一个 `DateTime` 实例，用于指定试用期应在何时结束：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1795,7 +1795,7 @@ $user->newSubscription('default', 'price_monthly')
     ->create($paymentMethod);
 ```
 
-You may determine if a user is within their trial period using either the `onTrial` method of the user instance or the `onTrial` method of the subscription instance. The two examples below are equivalent:
+您可以使用用户实例的 `onTrial` 方法或订阅实例的 `onTrial` 方法来判断用户是否处于试用期内。下面两个示例是等效的：
 
 ```php
 if ($user->onTrial('default')) {
@@ -1807,13 +1807,13 @@ if ($user->subscription('default')->onTrial()) {
 }
 ```
 
-You may use the `endTrial` method to immediately end a subscription trial:
+您可以使用 `endTrial` 方法立即结束订阅试用：
 
 ```php
 $user->subscription('default')->endTrial();
 ```
 
-To determine if an existing trial has expired, you may use the `hasExpiredTrial` methods:
+要判断现有试用是否已过期，可以使用 `hasExpiredTrial` 方法：
 
 ```php
 if ($user->hasExpiredTrial('default')) {
@@ -1826,14 +1826,14 @@ if ($user->subscription('default')->hasExpiredTrial()) {
 ```
 
 <a name="defining-trial-days-in-stripe-cashier"></a>
-#### Defining Trial Days in Stripe / Cashier
+#### 在 Stripe / Cashier 中定义试用天数
 
-You may choose to define how many trial days your price's receive in the Stripe dashboard or always pass them explicitly using Cashier. If you choose to define your price's trial days in Stripe you should be aware that new subscriptions, including new subscriptions for a customer that had a subscription in the past, will always receive a trial period unless you explicitly call the `skipTrial()` method.
+您可以选择在 Stripe 仪表盘中定义您的价格获得多少试用天数，或者始终使用 Cashier 显式传递它们。如果您选择在 Stripe 中定义价格的试用天数，您应知道，新订阅（包括过去曾订阅过的客户的新订阅）将始终获得试用期，除非您显式调用 `skipTrial()` 方法。
 
 <a name="without-payment-method-up-front"></a>
-### Without Payment Method Up Front
+### 无需预先提供支付方式
 
-If you would like to offer trial periods without collecting the user's payment method information up front, you may set the `trial_ends_at` column on the user record to your desired trial ending date. This is typically done during user registration:
+如果您想在不预先收集用户支付方式信息的情况下提供试用期，可以将用户记录上的 `trial_ends_at` 列设置为您期望的试用结束日期。这通常在用户注册期间完成：
 
 ```php
 use App\Models\User;
@@ -1845,9 +1845,9 @@ $user = User::create([
 ```
 
 > [!WARNING]
-> Be sure to add a [date cast](/docs/{{version}}/eloquent-mutators#date-casting) for the `trial_ends_at` attribute within your billable model's class definition.
+> 请确保在您的可计费模型的类定义中为 `trial_ends_at` 属性添加[日期转换](/docs/{{version}}/eloquent-mutators#date-casting)。
 
-Cashier refers to this type of trial as a "generic trial", since it is not attached to any existing subscription. The `onTrial` method on the billable model instance will return `true` if the current date is not past the value of `trial_ends_at`:
+Cashier 将此类试用称为“通用试用”（generic trial），因为它不附加到任何现有订阅。如果当前日期未超过 `trial_ends_at` 的值，可计费模型实例上的 `onTrial` 方法将返回 `true`：
 
 ```php
 if ($user->onTrial()) {
@@ -1855,7 +1855,7 @@ if ($user->onTrial()) {
 }
 ```
 
-Once you are ready to create an actual subscription for the user, you may use the `newSubscription` method as usual:
+一旦您准备好为用户创建实际订阅，可以像往常一样使用 `newSubscription` 方法：
 
 ```php
 $user = User::find(1);
@@ -1863,7 +1863,7 @@ $user = User::find(1);
 $user->newSubscription('default', 'price_monthly')->create($paymentMethod);
 ```
 
-To retrieve the user's trial ending date, you may use the `trialEndsAt` method. This method will return a Carbon date instance if a user is on a trial or `null` if they aren't. You may also pass an optional subscription type parameter if you would like to get the trial ending date for a specific subscription other than the default one:
+要检索用户的试用结束日期，可以使用 `trialEndsAt` 方法。如果用户正在试用，该方法将返回一个 Carbon 日期实例；如果不在试用，则返回 `null`。如果您想获取默认订阅以外特定订阅的试用结束日期，还可以传递一个可选的订阅类型参数：
 
 ```php
 if ($user->onTrial()) {
@@ -1871,7 +1871,7 @@ if ($user->onTrial()) {
 }
 ```
 
-You may also use the `onGenericTrial` method if you wish to know specifically that the user is within their "generic" trial period and has not yet created an actual subscription:
+如果您想明确知道用户处于其“通用”试用期内且尚未创建实际订阅，还可以使用 `onGenericTrial` 方法：
 
 ```php
 if ($user->onGenericTrial()) {
@@ -1880,9 +1880,9 @@ if ($user->onGenericTrial()) {
 ```
 
 <a name="extending-trials"></a>
-### Extending Trials
+### 延长试用
 
-The `extendTrial` method allows you to extend the trial period of a subscription after the subscription has been created. If the trial has already expired and the customer is already being billed for the subscription, you can still offer them an extended trial. The time spent within the trial period will be deducted from the customer's next invoice:
+`extendTrial` 方法允许您在订阅创建后延长订阅的试用期。如果试用已经过期且客户已经在为订阅付费，您仍然可以为他们提供延长的试用。试用期内花费的时间将从客户的下一个发票中扣除：
 
 ```php
 use App\Models\User;
@@ -1901,16 +1901,16 @@ $subscription->extendTrial(
 ```
 
 <a name="handling-stripe-webhooks"></a>
-## Handling Stripe Webhooks
+## 处理 Stripe Webhook
 
 > [!NOTE]
-> You may use [the Stripe CLI](https://stripe.com/docs/stripe-cli) to help test webhooks during local development.
+> 您可以在本地开发期间使用 [Stripe CLI](https://stripe.com/docs/stripe-cli) 来帮助测试 webhook。
 
-Stripe can notify your application of a variety of events via webhooks. By default, a route that points to Cashier's webhook controller is automatically registered by the Cashier service provider. This controller will handle all incoming webhook requests.
+Stripe 可以通过 webhook 向您的应用程序通知各种事件。默认情况下，Cashier 服务提供者会自动注册一个指向 Cashier 的 webhook 控制器的路由。该控制器将处理所有传入的 webhook 请求。
 
-By default, the Cashier webhook controller will automatically handle cancelling subscriptions that have too many failed charges (as defined by your Stripe settings), customer updates, customer deletions, subscription updates, and payment method changes; however, as we'll soon discover, you can extend this controller to handle any Stripe webhook event you like.
+默认情况下，Cashier webhook 控制器将自动处理因过多收费失败（由您的 Stripe 设置定义）而取消订阅、客户更新、客户删除、订阅更新以及支付方式更改；但是，正如我们即将看到的，您可以扩展此控制器来处理您喜欢的任何 Stripe webhook 事件。
 
-To ensure your application can handle Stripe webhooks, be sure to configure the webhook URL in the Stripe control panel. By default, Cashier's webhook controller responds to the `/stripe/webhook` URL path. The full list of all webhooks you should enable in the Stripe control panel are:
+为确保您的应用程序能够处理 Stripe webhook，请务必在 Stripe 控制面板中配置 webhook URL。默认情况下，Cashier 的 webhook 控制器响应 `/stripe/webhook` URL 路径。您应在 Stripe 控制面板中启用的所有 webhook 的完整列表如下：
 
 - `customer.subscription.created`
 - `customer.subscription.updated`
@@ -1921,37 +1921,37 @@ To ensure your application can handle Stripe webhooks, be sure to configure the 
 - `invoice.payment_action_required`
 - `invoice.payment_succeeded`
 
-For convenience, Cashier includes a `cashier:webhook` Artisan command. This command will create a webhook in Stripe that listens to all of the events required by Cashier:
+为了方便，Cashier 包含一个 `cashier:webhook` Artisan 命令。该命令将在 Stripe 中创建一个 webhook，监听 Cashier 所需的所有事件：
 
 ```shell
 php artisan cashier:webhook
 ```
 
-By default, the created webhook will point to the URL defined by the `APP_URL` environment variable and the `cashier.webhook` route that is included with Cashier. You may provide the `--url` option when invoking the command if you would like to use a different URL:
+默认情况下，创建的 webhook 将指向由 `APP_URL` 环境变量定义的 URL 以及 Cashier 包含的 `cashier.webhook` 路由。如果您想使用不同的 URL，可以在调用命令时提供 `--url` 选项：
 
 ```shell
 php artisan cashier:webhook --url "https://example.com/stripe/webhook"
 ```
 
-The webhook that is created will use the same Stripe API version as Cashier, which is determined by your installed version of `stripe/stripe-php`. If you would like to use a different Stripe version, you may provide the `--api-version` option:
+创建的 webhook 将使用与 Cashier 相同的 Stripe API 版本，该版本由您安装的 `stripe/stripe-php` 版本决定。如果您想使用不同的 Stripe 版本，可以提供 `--api-version` 选项：
 
 ```shell
 php artisan cashier:webhook --api-version="2019-12-03"
 ```
 
-After creation, the webhook will be immediately active. If you wish to create the webhook but have it disabled until you're ready, you may provide the `--disabled` option when invoking the command:
+创建后，webhook 将立即处于活跃状态。如果您希望创建 webhook 但在准备就绪之前将其禁用，可以在调用命令时提供 `--disabled` 选项：
 
 ```shell
 php artisan cashier:webhook --disabled
 ```
 
 > [!WARNING]
-> Make sure you protect incoming Stripe webhook requests with Cashier's included [webhook signature verification](#verifying-webhook-signatures) middleware.
+> 请确保使用 Cashier 包含的 [webhook 签名验证](#verifying-webhook-signatures)中间件来保护传入的 Stripe webhook 请求。
 
 <a name="webhooks-csrf-protection"></a>
-#### Webhooks and CSRF Protection
+#### Webhook 和 CSRF 保护
 
-Since Stripe webhooks need to bypass Laravel's [CSRF protection](/docs/{{version}}/csrf), you should ensure that Laravel does not attempt to validate the CSRF token for incoming Stripe webhooks. To accomplish this, you should exclude `stripe/*` from CSRF protection in your application's `bootstrap/app.php` file:
+由于 Stripe webhook 需要绕过 Laravel 的 [CSRF 保护](/docs/{{version}}/csrf)，您应确保 Laravel 不会尝试为传入的 Stripe webhook 验证 CSRF 令牌。为此，您应在应用程序的 `bootstrap/app.php` 文件中将 `stripe/*` 排除在 CSRF 保护之外：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -1962,14 +1962,14 @@ Since Stripe webhooks need to bypass Laravel's [CSRF protection](/docs/{{version
 ```
 
 <a name="defining-webhook-event-handlers"></a>
-### Defining Webhook Event Handlers
+### 定义 Webhook 事件处理器
 
-Cashier automatically handles subscription cancellations for failed charges and other common Stripe webhook events. However, if you have additional webhook events you would like to handle, you may do so by listening to the following events that are dispatched by Cashier:
+Cashier 自动处理因收费失败导致的订阅取消以及其他常见的 Stripe webhook 事件。但是，如果您有想要处理的其他 webhook 事件，可以通过监听 Cashier 分派的以下事件来实现：
 
 - `Laravel\Cashier\Events\WebhookReceived`
 - `Laravel\Cashier\Events\WebhookHandled`
 
-Both events contain the full payload of the Stripe webhook. For example, if you wish to handle the `invoice.payment_succeeded` webhook, you may register a [listener](/docs/{{version}}/events#defining-listeners) that will handle the event:
+这两个事件都包含 Stripe webhook 的完整载荷。例如，如果您想处理 `invoice.payment_succeeded` webhook，可以注册一个将处理该事件的[监听器](/docs/{{version}}/events#defining-listeners)：
 
 ```php
 <?php
@@ -1993,19 +1993,19 @@ class StripeEventListener
 ```
 
 <a name="verifying-webhook-signatures"></a>
-### Verifying Webhook Signatures
+### 验证 Webhook 签名
 
-To secure your webhooks, you may use [Stripe's webhook signatures](https://stripe.com/docs/webhooks/signatures). For convenience, Cashier automatically includes a middleware which validates that the incoming Stripe webhook request is valid.
+为了保护您的 webhook，您可以使用 [Stripe 的 webhook 签名](https://stripe.com/docs/webhooks/signatures)。为了方便，Cashier 自动包含一个中间件，用于验证传入的 Stripe webhook 请求是否有效。
 
-To enable webhook verification, ensure that the `STRIPE_WEBHOOK_SECRET` environment variable is set in your application's `.env` file. The webhook `secret` may be retrieved from your Stripe account dashboard.
+要启用 webhook 验证，请确保在应用程序的 `.env` 文件中设置了 `STRIPE_WEBHOOK_SECRET` 环境变量。webhook `secret` 可以从您的 Stripe 账户仪表盘中获取。
 
 <a name="single-charges"></a>
-## Single Charges
+## 单次收费
 
 <a name="simple-charge"></a>
-### Simple Charge
+### 简单收费
 
-If you would like to make a one-time charge against a customer using a payment method identifier, you may use the `charge` method on a billable model instance. If you need to collect payment details from a customer before processing a one-time charge, see the [Payment Element for Single Charges](#payment-element-for-single-charges) documentation:
+如果您想使用支付方式标识符向客户进行一次性收费，可以使用可计费模型实例上的 `charge` 方法。如果您需要在处理一次性收费之前从客户那里收集支付详细信息，请参阅[用于单次收费的 Payment Element](#payment-element-for-single-charges)文档：
 
 ```php
 use Illuminate\Http\Request;
@@ -2019,7 +2019,7 @@ Route::post('/purchase', function (Request $request) {
 });
 ```
 
-The `charge` method accepts an array as its third argument, allowing you to pass any options you wish to the underlying Stripe Payment Intent creation. More information regarding the options available to you when creating Payment Intents may be found in the [Stripe documentation](https://stripe.com/docs/api/payment_intents/create):
+`charge` 方法接受数组作为第三个参数，允许您将任何选项传递给底层的 Stripe Payment Intent 创建。有关创建 Payment Intent 时可用选项的更多信息，可以在 [Stripe 文档](https://stripe.com/docs/api/payment_intents/create)中找到：
 
 ```php
 $user->charge(100, $paymentMethod, [
@@ -2027,7 +2027,7 @@ $user->charge(100, $paymentMethod, [
 ]);
 ```
 
-You may also use the `charge` method without an underlying customer or user. To accomplish this, invoke the `charge` method on a new instance of your application's billable model:
+您也可以在不需要底层客户或用户的情况下使用 `charge` 方法。为此，请在应用程序可计费模型的新实例上调用 `charge` 方法：
 
 ```php
 use App\Models\User;
@@ -2035,7 +2035,7 @@ use App\Models\User;
 $payment = (new User)->charge(100, $paymentMethod);
 ```
 
-The `charge` method will throw an exception if the charge fails. If the charge is successful, an instance of `Laravel\Cashier\Payment` will be returned from the method:
+如果收费失败，`charge` 方法将抛出异常。如果收费成功，该方法将返回 `Laravel\Cashier\Payment` 的实例：
 
 ```php
 try {
@@ -2046,18 +2046,18 @@ try {
 ```
 
 > [!WARNING]
-> The `charge` method accepts the payment amount in the lowest denominator of the currency used by your application. For example, if customers are paying in United States Dollars, amounts should be specified in pennies.
+> `charge` 方法接受的支付金额以您的应用程序所用货币的最小单位表示。例如，如果客户使用美元支付，金额应以美分表示。
 
 <a name="charge-with-invoice"></a>
-### Charge With Invoice
+### 通过发票收费
 
-Sometimes you may need to make a one-time charge and offer a PDF invoice to your customer. The `invoicePrice` method lets you do just that. For example, let's invoice a customer for five new shirts:
+有时您可能需要进行一次性收费并向客户提供 PDF 发票。`invoicePrice` 方法正好可以做到这一点。例如，让我们为客户开具五件新衬衫的发票：
 
 ```php
 $user->invoicePrice('price_tshirt', 5);
 ```
 
-The invoice will be immediately charged against the user's default payment method. The `invoicePrice` method also accepts an array as its third argument. This array contains the billing options for the invoice item. The fourth argument accepted by the method is also an array which should contain the billing options for the invoice itself:
+该发票将立即对用户的默认支付方式收费。`invoicePrice` 方法也接受数组作为其第三个参数。该数组包含发票项的计费选项。该方法接受的第四个参数也是一个数组，应包含发票本身的计费选项：
 
 ```php
 $user->invoicePrice('price_tshirt', 5, [
@@ -2069,7 +2069,7 @@ $user->invoicePrice('price_tshirt', 5, [
 ]);
 ```
 
-Similarly to `invoicePrice`, you may use the `tabPrice` method to create a one-time charge for multiple items (up to 250 items per invoice) by adding them to the customer's "tab" and then invoicing the customer. For example, we may invoice a customer for five shirts and two mugs:
+与 `invoicePrice` 类似，您可以使用 `tabPrice` 方法，通过将多个项目（每张发票最多 250 个项目）添加到客户的“账单”（tab）中，然后向客户开具发票，来为多个项目创建一次性收费。例如，我们可以为客户开具五件衬衫和两个马克杯的发票：
 
 ```php
 $user->tabPrice('price_tshirt', 5);
@@ -2077,21 +2077,21 @@ $user->tabPrice('price_mug', 2);
 $user->invoice();
 ```
 
-Alternatively, you may use the `invoiceFor` method to make a "one-off" charge against the customer's default payment method:
+或者，您可以使用 `invoiceFor` 方法对客户的默认支付方式进行“一次性”收费：
 
 ```php
 $user->invoiceFor('One Time Fee', 500);
 ```
 
-Although the `invoiceFor` method is available for you to use, it is recommended that you use the `invoicePrice` and `tabPrice` methods with pre-defined prices. By doing so, you will have access to better analytics and data within your Stripe dashboard regarding your sales on a per-product basis.
+尽管 `invoiceFor` 方法可供您使用，但建议您使用带有预定义价格的 `invoicePrice` 和 `tabPrice` 方法。这样，您就可以在 Stripe 仪表盘中获得有关按产品分类销售的更好的分析和数据。
 
 > [!WARNING]
-> The `invoice`, `invoicePrice`, and `invoiceFor` methods will create a Stripe invoice which will retry failed billing attempts. If you do not want invoices to retry failed charges, you will need to close them using the Stripe API after the first failed charge.
+> `invoice`、`invoicePrice` 和 `invoiceFor` 方法将创建 Stripe 发票，该发票将重试失败的计费尝试。如果您不希望发票重试失败的收费，则需要在第一次收费失败后使用 Stripe API 关闭它们。
 
 <a name="creating-payment-intents"></a>
-### Creating Payment Intents
+### 创建 Payment Intent
 
-You can create a new Stripe payment intent by invoking the `pay` method on a billable model instance. Calling this method will create a payment intent that is wrapped in a `Laravel\Cashier\Payment` instance:
+您可以通过在可计费模型实例上调用 `pay` 方法创建新的 Stripe payment intent。调用该方法将创建一个包装在 `Laravel\Cashier\Payment` 实例中的 payment intent：
 
 ```php
 use Illuminate\Http\Request;
@@ -2105,9 +2105,9 @@ Route::post('/pay', function (Request $request) {
 });
 ```
 
-After creating the payment intent, you can return the client secret to your application's frontend so that the user can complete the payment in their browser. To read more about building entire payment flows using Stripe payment intents, please consult the [Stripe documentation](https://stripe.com/docs/payments/accept-a-payment?platform=web).
+创建 payment intent 后，您可以将 client secret 返回给应用程序的前端，以便用户可以在浏览器中完成支付。要阅读有关使用 Stripe payment intents 构建完整支付流程的更多信息，请查阅 [Stripe 文档](https://stripe.com/docs/payments/accept-a-payment?platform=web)。
 
-When using the `pay` method, the default payment methods that are enabled within your Stripe dashboard will be available to the customer. Alternatively, if you only want to allow for some specific payment methods to be used, you may use the `payWith` method:
+使用 `pay` 方法时，在您的 Stripe 仪表盘中启用的默认支付方式将可供客户使用。或者，如果您只想允许使用某些特定的支付方式，可以使用 `payWith` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -2122,12 +2122,12 @@ Route::post('/pay', function (Request $request) {
 ```
 
 > [!WARNING]
-> The `pay` and `payWith` methods accept the payment amount in the lowest denominator of the currency used by your application. For example, if customers are paying in United States Dollars, amounts should be specified in pennies.
+> `pay` 和 `payWith` 方法接受的支付金额以您的应用程序所用货币的最小单位表示。例如，如果客户使用美元支付，金额应以美分表示。
 
 <a name="refunding-charges"></a>
-### Refunding Charges
+### 退款
 
-If you need to refund a Stripe payment, you may use the `refund` method. This method accepts the Stripe Payment Intent ID as its first argument:
+如果您需要退还 Stripe 支付，可以使用 `refund` 方法。该方法接受 Stripe Payment Intent ID 作为其第一个参数：
 
 ```php
 $payment = $user->charge(100, $paymentMethodId);
@@ -2136,33 +2136,33 @@ $user->refund($payment->id);
 ```
 
 <a name="invoices"></a>
-## Invoices
+## 发票
 
 <a name="retrieving-invoices"></a>
-### Retrieving Invoices
+### 检索发票
 
-You may easily retrieve an array of a billable model's invoices using the `invoices` method. The `invoices` method returns a collection of `Laravel\Cashier\Invoice` instances:
+您可以使用 `invoices` 方法轻松检索可计费模型的发票数组。`invoices` 方法返回 `Laravel\Cashier\Invoice` 实例的集合：
 
 ```php
 $invoices = $user->invoices();
 ```
 
-If you would like to include pending invoices in the results, you may use the `invoicesIncludingPending` method:
+如果您想在结果中包含待处理的发票，可以使用 `invoicesIncludingPending` 方法：
 
 ```php
 $invoices = $user->invoicesIncludingPending();
 ```
 
-You may use the `findInvoice` method to retrieve a specific invoice by its ID:
+您可以使用 `findInvoice` 方法按其 ID 检索特定发票：
 
 ```php
 $invoice = $user->findInvoice($invoiceId);
 ```
 
 <a name="displaying-invoice-information"></a>
-#### Displaying Invoice Information
+#### 显示发票信息
 
-When listing the invoices for the customer, you may use the invoice's methods to display the relevant invoice information. For example, you may wish to list every invoice in a table, allowing the user to easily download any of them:
+在为客户列出发票时，您可以使用发票的方法来显示相关的发票信息。例如，您可能希望在表格中列出每张发票，让用户可以轻松下载其中的任何一张：
 
 ```blade
 <table>
@@ -2177,45 +2177,45 @@ When listing the invoices for the customer, you may use the invoice's methods to
 ```
 
 <a name="upcoming-invoices"></a>
-### Upcoming Invoices
+### 即将到来的发票
 
-To retrieve the upcoming invoice for a customer, you may use the `upcomingInvoice` method:
+要检索客户的即将到来的发票，可以使用 `upcomingInvoice` 方法：
 
 ```php
 $invoice = $user->upcomingInvoice();
 ```
 
-Similarly, if the customer has multiple subscriptions, you can also retrieve the upcoming invoice for a specific subscription:
+同样，如果客户有多个订阅，您也可以检索特定订阅的即将到来的发票：
 
 ```php
 $invoice = $user->subscription('default')->upcomingInvoice();
 ```
 
 <a name="previewing-subscription-invoices"></a>
-### Previewing Subscription Invoices
+### 预览订阅发票
 
-Using the `previewInvoice` method, you can preview an invoice before making price changes. This will allow you to determine what your customer's invoice will look like when a given price change is made:
+使用 `previewInvoice` 方法，您可以在进行价格更改之前预览发票。这使您可以确定进行给定价格更改时客户的发票会是什么样子：
 
 ```php
 $invoice = $user->subscription('default')->previewInvoice('price_yearly');
 ```
 
-You may pass an array of prices to the `previewInvoice` method in order to preview invoices with multiple new prices:
+您可以向 `previewInvoice` 方法传递价格数组，以预览包含多个新价格的发票：
 
 ```php
 $invoice = $user->subscription('default')->previewInvoice(['price_yearly', 'price_metered']);
 ```
 
 <a name="generating-invoice-pdfs"></a>
-### Generating Invoice PDFs
+### 生成发票 PDF
 
-Before generating invoice PDFs, you should use Composer to install the Dompdf library, which is the default invoice renderer for Cashier:
+在生成发票 PDF 之前，您应使用 Composer 安装 Dompdf 库，它是 Cashier 的默认发票渲染器：
 
 ```shell
 composer require dompdf/dompdf
 ```
 
-From within a route or controller, you may use the `downloadInvoice` method to generate a PDF download of a given invoice. This method will automatically generate the proper HTTP response needed to download the invoice:
+在路由或控制器中，您可以使用 `downloadInvoice` 方法生成给定发票的 PDF 下载。该方法将自动生成下载发票所需的正确 HTTP 响应：
 
 ```php
 use Illuminate\Http\Request;
@@ -2225,7 +2225,7 @@ Route::get('/user/invoice/{invoice}', function (Request $request, string $invoic
 });
 ```
 
-By default, all data on the invoice is derived from the customer and invoice data stored in Stripe. The filename is based on your `app.name` config value. However, you can customize some of this data by providing an array as the second argument to the `downloadInvoice` method. This array allows you to customize information such as your company and product details:
+默认情况下，发票上的所有数据都来自存储在 Stripe 中的客户和发票数据。文件名基于您的 `app.name` 配置值。但是，您可以通过向 `downloadInvoice` 方法提供数组作为第二个参数来自定义其中的一些数据。该数组允许您自定义公司和产品详细信息等信息：
 
 ```php
 return $request->user()->downloadInvoice($invoiceId, [
@@ -2240,16 +2240,16 @@ return $request->user()->downloadInvoice($invoiceId, [
 ]);
 ```
 
-The `downloadInvoice` method also allows for a custom filename via its third argument. This filename will automatically be suffixed with `.pdf`:
+`downloadInvoice` 方法还允许通过其第三个参数自定义文件名。该文件名将自动添加 `.pdf` 后缀：
 
 ```php
 return $request->user()->downloadInvoice($invoiceId, [], 'my-invoice');
 ```
 
 <a name="custom-invoice-render"></a>
-#### Custom Invoice Renderer
+#### 自定义发票渲染器
 
-Cashier also makes it possible to use a custom invoice renderer. By default, Cashier uses the `DompdfInvoiceRenderer` implementation, which utilizes the [dompdf](https://github.com/dompdf/dompdf) PHP library to generate Cashier's invoices. However, you may use any renderer you wish by implementing the `Laravel\Cashier\Contracts\InvoiceRenderer` interface. For example, you may wish to render an invoice PDF using an API call to a third-party PDF rendering service:
+Cashier 还可以使用自定义发票渲染器。默认情况下，Cashier 使用 `DompdfInvoiceRenderer` 实现，它利用 [dompdf](https://github.com/dompdf/dompdf) PHP 库来生成 Cashier 的发票。但是，您可以通过实现 `Laravel\Cashier\Contracts\InvoiceRenderer` 接口来使用任何您喜欢的渲染器。例如，您可能希望使用对第三方 PDF 渲染服务的 API 调用来渲染发票 PDF：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -2270,19 +2270,19 @@ class ApiInvoiceRenderer implements InvoiceRenderer
 }
 ```
 
-Once you have implemented the invoice renderer contract, you should update the `cashier.invoices.renderer` configuration value in your application's `config/cashier.php` configuration file. This configuration value should be set to the class name of your custom renderer implementation.
+实现发票渲染器契约后，您应更新应用程序的 `config/cashier.php` 配置文件中的 `cashier.invoices.renderer` 配置值。该配置值应设置为自定义渲染器实现的类名。
 
 <a name="checkout"></a>
 ## Checkout
 
-Cashier Stripe also provides support for [Stripe Checkout](https://stripe.com/payments/checkout). Stripe Checkout takes the pain out of implementing custom pages to accept payments by providing a pre-built, hosted payment page.
+Cashier Stripe 还提供对 [Stripe Checkout](https://stripe.com/payments/checkout) 的支持。Stripe Checkout 通过提供预先构建的托管支付页面，消除了实现自定义页面以接受支付的麻烦。
 
-The following documentation contains information on how to get started using Stripe Checkout with Cashier. To learn more about Stripe Checkout, you should also consider reviewing [Stripe's own documentation on Checkout](https://stripe.com/docs/payments/checkout).
+以下文档包含有关如何开始将 Stripe Checkout 与 Cashier 一起使用的信息。要了解有关 Stripe Checkout 的更多信息，您还应考虑查看 [Stripe 自己的 Checkout 文档](https://stripe.com/docs/payments/checkout)。
 
 <a name="product-checkouts"></a>
-### Product Checkouts
+### 产品 Checkout
 
-You may perform a checkout for an existing product that has been created within your Stripe dashboard using the `checkout` method on a billable model. The `checkout` method will initiate a new Stripe Checkout session. By default, you're required to pass a Stripe Price ID:
+您可以对已在 Stripe 仪表盘中创建的现有产品执行 checkout，方法是使用可计费模型上的 `checkout` 方法。`checkout` 方法将启动一个新的 Stripe Checkout 会话。默认情况下，您必须传递 Stripe Price ID：
 
 ```php
 use Illuminate\Http\Request;
@@ -2292,7 +2292,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-If needed, you may also specify a product quantity:
+如有需要，您还可以指定产品数量：
 
 ```php
 use Illuminate\Http\Request;
@@ -2302,7 +2302,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-When a customer visits this route they will be redirected to Stripe's Checkout page. By default, when a user successfully completes or cancels a purchase they will be redirected to your `home` route location, but you may specify custom callback URLs using the `success_url` and `cancel_url` options:
+当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面。默认情况下，当用户成功完成或取消购买时，他们将被重定向到您应用程序的 `home` 路由位置，但您可以使用 `success_url` 和 `cancel_url` 选项指定自定义回调 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -2315,7 +2315,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-When defining your `success_url` checkout option, you may instruct Stripe to add the checkout session ID as a query string parameter when invoking your URL. To do so, add the literal string `{CHECKOUT_SESSION_ID}` to your `success_url` query string. Stripe will replace this placeholder with the actual checkout session ID:
+在定义 `success_url` checkout 选项时，您可以指示 Stripe 在调用您的 URL 时将 checkout 会话 ID 添加为查询字符串参数。为此，请将字面字符串 `{CHECKOUT_SESSION_ID}` 添加到您的 `success_url` 查询字符串中。Stripe 将用实际的 checkout 会话 ID 替换此占位符：
 
 ```php
 use Illuminate\Http\Request;
@@ -2337,9 +2337,9 @@ Route::get('/checkout-success', function (Request $request) {
 ```
 
 <a name="checkout-promotion-codes"></a>
-#### Promotion Codes
+#### 促销代码
 
-By default, Stripe Checkout does not allow [user redeemable promotion codes](https://stripe.com/docs/billing/subscriptions/discounts/codes). Luckily, there's an easy way to enable these for your Checkout page. To do so, you may invoke the `allowPromotionCodes` method:
+默认情况下，Stripe Checkout 不允许[用户可兑换的促销代码](https://stripe.com/docs/billing/subscriptions/discounts/codes)。幸运的是，有一种简单的方法可以为您的 Checkout 页面启用这些功能。为此，您可以调用 `allowPromotionCodes` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -2352,9 +2352,9 @@ Route::get('/product-checkout', function (Request $request) {
 ```
 
 <a name="single-charge-checkouts"></a>
-### Single Charge Checkouts
+### 单次收费 Checkout
 
-You can also perform a simple charge for an ad-hoc product that has not been created in your Stripe dashboard. To do so you may use the `checkoutCharge` method on a billable model and pass it a chargeable amount, a product name, and an optional quantity. When a customer visits this route they will be redirected to Stripe's Checkout page:
+您也可以为尚未在 Stripe 仪表盘中创建的自定义产品执行简单收费。为此，您可以使用可计费模型上的 `checkoutCharge` 方法，并向其传递可收费金额、产品名称和可选的数量。当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面：
 
 ```php
 use Illuminate\Http\Request;
@@ -2365,15 +2365,15 @@ Route::get('/charge-checkout', function (Request $request) {
 ```
 
 > [!WARNING]
-> When using the `checkoutCharge` method, Stripe will always create a new product and price in your Stripe dashboard. Therefore, we recommend that you create the products up front in your Stripe dashboard and use the `checkout` method instead.
+> 使用 `checkoutCharge` 方法时，Stripe 将始终在您的 Stripe 仪表盘中创建新的产品和价格。因此，我们建议您预先在 Stripe 仪表盘中创建产品，并改用 `checkout` 方法。
 
 <a name="subscription-checkouts"></a>
-### Subscription Checkouts
+### 订阅 Checkout
 
 > [!WARNING]
-> Using Stripe Checkout for subscriptions requires you to enable the `customer.subscription.created` webhook in your Stripe dashboard. This webhook will create the subscription record in your database and store all of the relevant subscription items.
+> 将 Stripe Checkout 用于订阅需要您在 Stripe 仪表盘中启用 `customer.subscription.created` webhook。此 webhook 将在您的数据库中创建订阅记录并存储所有相关的订阅项。
 
-You may also use Stripe Checkout to initiate subscriptions. After defining your subscription with Cashier's subscription builder methods, you may call the `checkout `method. When a customer visits this route they will be redirected to Stripe's Checkout page:
+您也可以使用 Stripe Checkout 来发起订阅。使用 Cashier 的订阅构建器方法定义订阅后，您可以调用 `checkout `方法。当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面：
 
 ```php
 use Illuminate\Http\Request;
@@ -2385,7 +2385,7 @@ Route::get('/subscription-checkout', function (Request $request) {
 });
 ```
 
-Just as with product checkouts, you may customize the success and cancellation URLs:
+与产品 checkout 一样，您可以自定义成功和取消 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -2400,7 +2400,7 @@ Route::get('/subscription-checkout', function (Request $request) {
 });
 ```
 
-Of course, you can also enable promotion codes for subscription checkouts:
+当然，您也可以为订阅 checkout 启用促销代码：
 
 ```php
 use Illuminate\Http\Request;
@@ -2414,12 +2414,12 @@ Route::get('/subscription-checkout', function (Request $request) {
 ```
 
 > [!WARNING]
-> Unfortunately Stripe Checkout does not support all subscription billing options when starting subscriptions. Using the `anchorBillingCycleOn` method on the subscription builder, setting proration behavior, or setting payment behavior will not have any effect during Stripe Checkout sessions. Please consult [the Stripe Checkout Session API documentation](https://stripe.com/docs/api/checkout/sessions/create) to review which parameters are available.
+> 遗憾的是，在启动订阅时，Stripe Checkout 并不支持所有订阅计费选项。在订阅构建器上使用 `anchorBillingCycleOn` 方法、设置按比例计费行为或设置支付行为，在 Stripe Checkout 会话期间都不会产生任何效果。请查阅 [Stripe Checkout 会话 API 文档](https://stripe.com/docs/api/checkout/sessions/create)以了解哪些参数可用。
 
 <a name="stripe-checkout-trial-periods"></a>
-#### Stripe Checkout and Trial Periods
+#### Stripe Checkout 与试用期
 
-Of course, you can define a trial period when building a subscription that will be completed using Stripe Checkout:
+当然，您可以在构建将通过 Stripe Checkout 完成的订阅时定义试用期：
 
 ```php
 $checkout = Auth::user()->newSubscription('default', 'price_monthly')
@@ -2427,31 +2427,31 @@ $checkout = Auth::user()->newSubscription('default', 'price_monthly')
     ->checkout();
 ```
 
-However, the trial period must be at least 48 hours, which is the minimum amount of trial time supported by Stripe Checkout.
+但是，试用期必须至少为 48 小时，这是 Stripe Checkout 支持的最短试用时间。
 
 <a name="stripe-checkout-subscriptions-and-webhooks"></a>
-#### Subscriptions and Webhooks
+#### 订阅与 Webhook
 
-Remember, Stripe and Cashier update subscription statuses via webhooks, so there's a possibility a subscription might not yet be active when the customer returns to the application after entering their payment information. To handle this scenario, you may wish to display a message informing the user that their payment or subscription is pending.
+请记住，Stripe 和 Cashier 通过 webhook 更新订阅状态，因此在客户输入支付信息后返回应用程序时，订阅可能尚未处于活跃状态。要处理这种情况，您可能希望显示一条消息，告知用户其支付或订阅正在等待处理。
 
 <a name="collecting-tax-ids"></a>
-### Collecting Tax IDs
+### 收集税号
 
-Checkout also supports collecting a customer's Tax ID. To enable this on a checkout session, invoke the `collectTaxIds` method when creating the session:
+Checkout 还支持收集客户的税号。要在 checkout 会话上启用此功能，请在创建会话时调用 `collectTaxIds` 方法：
 
 ```php
 $checkout = $user->collectTaxIds()->checkout('price_tshirt');
 ```
 
-When this method is invoked, a new checkbox will be available to the customer that allows them to indicate if they're purchasing as a company. If so, they will have the opportunity to provide their Tax ID number.
+调用此方法时，客户将看到一个可用的新复选框，允许他们表明是否以公司名义购买。如果是，他们将有机会提供其税号。
 
 > [!NOTE]
-> If you have already configured [automatic tax collection](#tax-configuration) in your application's service provider then this feature will be enabled automatically and there is no need to invoke the `collectTaxIds` method.
+> 如果您已经在应用程序的服务提供者中配置了[自动税费收集](#tax-configuration)，则此功能将自动启用，无需调用 `collectTaxIds` 方法。
 
 <a name="guest-checkouts"></a>
-### Guest Checkouts
+### 访客 Checkout
 
-Using the `Checkout::guest` method, you may initiate checkout sessions for guests of your application that do not have an "account":
+使用 `Checkout::guest` 方法，您可以为没有“账户”的应用程序访客启动 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -2465,7 +2465,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-Similarly to when creating checkout sessions for existing users, you may utilize additional methods available on the `Laravel\Cashier\CheckoutBuilder` instance to customize the guest checkout session:
+与为现有用户创建 checkout 会话时类似，您可以利用 `Laravel\Cashier\CheckoutBuilder` 实例上的其他方法来定制访客 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -2481,14 +2481,14 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-After a guest checkout has been completed, Stripe can dispatch a `checkout.session.completed` webhook event, so make sure to [configure your Stripe webhook](https://dashboard.stripe.com/webhooks) to actually send this event to your application. Once the webhook has been enabled within the Stripe dashboard, you may [handle the webhook with Cashier](#handling-stripe-webhooks). The object contained in the webhook payload will be a [checkout object](https://stripe.com/docs/api/checkout/sessions/object) that you may inspect in order to fulfill your customer's order.
+访客 checkout 完成后，Stripe 可以分派 `checkout.session.completed` webhook 事件，因此请务必[配置您的 Stripe webhook](https://dashboard.stripe.com/webhooks)以实际将此事件发送到您的应用程序。一旦在 Stripe 仪表盘中启用了该 webhook，您可以[使用 Cashier 处理该 webhook](#handling-stripe-webhooks)。webhook 载荷中包含的对象是一个 [checkout 对象](https://stripe.com/docs/api/checkout/sessions/object)，您可以检查它以履行客户的订单。
 
 <a name="handling-failed-payments"></a>
-## Handling Failed Payments
+## 处理失败的支付
 
-Sometimes, payments for subscriptions or single charges can fail. When this happens, Cashier will throw an `Laravel\Cashier\Exceptions\IncompletePayment` exception that informs you that this happened. After catching this exception, you have two options on how to proceed.
+有时，订阅或单次收费的支付可能会失败。发生这种情况时，Cashier 将抛出一个 `Laravel\Cashier\Exceptions\IncompletePayment` 异常，通知您发生了这种情况。捕获此异常后，您可以有两种处理方式。
 
-First, you could redirect your customer to the dedicated payment confirmation page which is included with Cashier. This page already has an associated named route that is registered via Cashier's service provider. So, you may catch the `IncompletePayment` exception and redirect the user to the payment confirmation page:
+首先，您可以将客户重定向到 Cashier 随附的专用支付确认页面。此页面已经有一个通过 Cashier 服务提供者注册的关联命名路由。因此，您可以捕获 `IncompletePayment` 异常并将用户重定向到支付确认页面：
 
 ```php
 use Laravel\Cashier\Exceptions\IncompletePayment;
@@ -2504,12 +2504,12 @@ try {
 }
 ```
 
-On the payment confirmation page, the customer will be prompted to enter their credit card information again and perform any additional actions required by Stripe, such as "3D Secure" confirmation. After confirming their payment, the user will be redirected to the URL provided by the `redirect` parameter specified above. Upon redirection, `message` (string) and `success` (integer) query string variables will be added to the URL. The payment page currently supports the following payment method types:
+在支付确认页面上，客户将被提示再次输入其信用卡信息，并执行 Stripe 要求的任何其他操作，例如“3D Secure”确认。确认支付后，用户将被重定向到上述 `redirect` 参数提供的 URL。重定向时，`message`（字符串）和 `success`（整数）查询字符串变量将被添加到 URL 中。支付页面目前支持以下支付方式类型：
 
 <div class="content-list" markdown="1">
 
-- Credit Cards
-- Alipay
+- 信用卡
+- 支付宝
 - Bancontact
 - BECS Direct Debit
 - EPS
@@ -2519,11 +2519,11 @@ On the payment confirmation page, the customer will be prompted to enter their c
 
 </div>
 
-Alternatively, you could allow Stripe to handle the payment confirmation for you. In this case, instead of redirecting to the payment confirmation page, you may [set up Stripe's automatic billing emails](https://dashboard.stripe.com/account/billing/automatic) in your Stripe dashboard. However, if an `IncompletePayment` exception is caught, you should still inform the user they will receive an email with further payment confirmation instructions.
+或者，您可以允许 Stripe 为您处理支付确认。在这种情况下，您无需重定向到支付确认页面，而是可以在 Stripe 仪表盘中[设置 Stripe 的自动账单电子邮件](https://dashboard.stripe.com/account/billing/automatic)。但是，如果捕获到 `IncompletePayment` 异常，您仍应告知用户他们将收到一封包含进一步支付确认说明的电子邮件。
 
-Payment exceptions may be thrown for the following methods: `charge`, `invoiceFor`, and `invoice` on models using the `Billable` trait. When interacting with subscriptions, the `create` method on the `SubscriptionBuilder`, and the `incrementAndInvoice` and `swapAndInvoice` methods on the `Subscription` and `SubscriptionItem` models may throw incomplete payment exceptions.
+以下方法可能抛出支付异常：使用 `Billable` trait 的模型上的 `charge`、`invoiceFor` 和 `invoice`。在与订阅交互时，`SubscriptionBuilder` 上的 `create` 方法，以及 `Subscription` 和 `SubscriptionItem` 模型上的 `incrementAndInvoice` 和 `swapAndInvoice` 方法可能抛出未完成支付异常。
 
-Determining if an existing subscription has an incomplete payment may be accomplished using the `hasIncompletePayment` method on the billable model or a subscription instance:
+判断现有订阅是否有未完成的支付，可以通过使用可计费模型或订阅实例上的 `hasIncompletePayment` 方法来完成：
 
 ```php
 if ($user->hasIncompletePayment('default')) {
@@ -2535,7 +2535,7 @@ if ($user->subscription('default')->hasIncompletePayment()) {
 }
 ```
 
-You can derive the specific status of an incomplete payment by inspecting the `payment` property on the exception instance:
+您可以通过检查异常实例上的 `payment` 属性来推导未完成支付的具体状态：
 
 ```php
 use Laravel\Cashier\Exceptions\IncompletePayment;
@@ -2556,9 +2556,9 @@ try {
 ```
 
 <a name="confirming-payments"></a>
-### Confirming Payments
+### 确认支付
 
-Some payment methods require additional data in order to confirm payments. For example, SEPA payment methods require additional "mandate" data during the payment process. You may provide this data to Cashier using the `withPaymentConfirmationOptions` method:
+某些支付方式需要额外的数据才能确认支付。例如，SEPA 支付方式在支付过程中需要额外的“授权”（mandate）数据。您可以使用 `withPaymentConfirmationOptions` 方法将此数据提供给 Cashier：
 
 ```php
 $subscription->withPaymentConfirmationOptions([
@@ -2566,48 +2566,48 @@ $subscription->withPaymentConfirmationOptions([
 ])->swap('price_xxx');
 ```
 
-You may consult the [Stripe API documentation](https://stripe.com/docs/api/payment_intents/confirm) to review all of the options accepted when confirming payments.
+您可以查阅 [Stripe API 文档](https://stripe.com/docs/api/payment_intents/confirm)以了解确认支付时接受的所有选项。
 
 <a name="strong-customer-authentication"></a>
-## Strong Customer Authentication
+## 强客户认证
 
-If your business or one of your customers is based in Europe you will need to abide by the EU's Strong Customer Authentication (SCA) regulations. These regulations were imposed in September 2019 by the European Union to prevent payment fraud. Luckily, Stripe and Cashier are prepared for building SCA compliant applications.
+如果您的企业或您的某个客户位于欧洲，您将需要遵守欧盟的强客户认证 (SCA) 法规。这些法规由欧盟于 2019 年 9 月实施，旨在防止支付欺诈。幸运的是，Stripe 和 Cashier 已为构建符合 SCA 的应用程序做好了准备。
 
 > [!NOTE]
-> Before getting started, review [Stripe's guide on PSD2 and SCA](https://stripe.com/guides/strong-customer-authentication) as well as their [documentation on the new SCA APIs](https://stripe.com/docs/strong-customer-authentication).
+> 在开始之前，请查阅 [Stripe 关于 PSD2 和 SCA 的指南](https://stripe.com/guides/strong-customer-authentication)以及他们[关于新 SCA API 的文档](https://stripe.com/docs/strong-customer-authentication)。
 
 <a name="payments-requiring-additional-confirmation"></a>
-### Payments Requiring Additional Confirmation
+### 需要额外确认的支付
 
-SCA regulations often require extra verification in order to confirm and process a payment. When this happens, Cashier will throw a `Laravel\Cashier\Exceptions\IncompletePayment` exception that informs you that extra verification is needed. More information on how to handle these exceptions can be found in the documentation on [handling failed payments](#handling-failed-payments).
+SCA 法规通常要求额外的验证才能确认和处理支付。发生这种情况时，Cashier 将抛出一个 `Laravel\Cashier\Exceptions\IncompletePayment` 异常，告知您需要额外验证。有关如何处理这些异常的更多信息，请参阅[处理失败的支付](#handling-failed-payments)文档。
 
-Payment confirmation screens presented by Stripe or Cashier may be tailored to a specific bank or card issuer's payment flow and can include additional card confirmation, a temporary small charge, separate device authentication, or other forms of verification.
+Stripe 或 Cashier 呈现的支付确认界面可能会针对特定银行或发卡机构的支付流程进行定制，可能包括额外的卡片确认、临时的小额收费、单独的设备认证或其他形式的验证。
 
 <a name="incomplete-and-past-due-state"></a>
-#### Incomplete and Past Due State
+#### 未完成和逾期状态
 
-When a payment needs additional confirmation, the subscription will remain in an `incomplete` or `past_due` state as indicated by its `stripe_status` database column. Cashier will automatically activate the customer's subscription as soon as payment confirmation is complete and your application is notified by Stripe via webhook of its completion.
+当支付需要额外确认时，订阅将保持 `incomplete` 或 `past_due` 状态，如其 `stripe_status` 数据库列所示。一旦支付确认完成并且 Stripe 通过 webhook 通知您的应用程序其已完成，Cashier 将自动激活客户的订阅。
 
-For more information on `incomplete` and `past_due` states, please refer to [our additional documentation on these states](#incomplete-and-past-due-status).
+有关 `incomplete` 和 `past_due` 状态的更多信息，请参阅[我们关于这些状态的补充文档](#incomplete-and-past-due-status)。
 
 <a name="off-session-payment-notifications"></a>
-### Off-Session Payment Notifications
+### 会话外支付通知
 
-Since SCA regulations require customers to occasionally verify their payment details even while their subscription is active, Cashier can send a notification to the customer when off-session payment confirmation is required. For example, this may occur when a subscription is renewing. Cashier's payment notification can be enabled by setting the `CASHIER_PAYMENT_NOTIFICATION` environment variable to a notification class. By default, this notification is disabled. Of course, Cashier includes a notification class you may use for this purpose, but you are free to provide your own notification class if desired:
+由于 SCA 法规要求客户即使在订阅活跃期间也偶尔验证其支付详细信息，Cashier 可以在需要会话外支付确认时向客户发送通知。例如，这可能发生在订阅续订时。可以通过将 `CASHIER_PAYMENT_NOTIFICATION` 环境变量设置为通知类来启用 Cashier 的支付通知。默认情况下，此通知处于禁用状态。当然，Cashier 包含一个可用于此目的的通知类，但如果需要，您也可以自由提供自己的通知类：
 
 ```ini
 CASHIER_PAYMENT_NOTIFICATION=Laravel\Cashier\Notifications\ConfirmPayment
 ```
 
-To ensure that off-session payment confirmation notifications are delivered, verify that [Stripe webhooks are configured](#handling-stripe-webhooks) for your application and the `invoice.payment_action_required` webhook is enabled in your Stripe dashboard. In addition, your `Billable` model should also use Laravel's `Illuminate\Notifications\Notifiable` trait.
+为确保会话外支付确认通知能够送达，请验证您的应用程序已[配置 Stripe webhook](#handling-stripe-webhooks)且在 Stripe 仪表盘中启用了 `invoice.payment_action_required` webhook。此外，您的 `Billable` 模型还应使用 Laravel 的 `Illuminate\Notifications\Notifiable` trait。
 
 > [!WARNING]
-> Notifications will be sent even when customers are manually making a payment that requires additional confirmation. Unfortunately, there is no way for Stripe to know that the payment was done manually or "off-session". But, a customer will simply see a "Payment Successful" message if they visit the payment page after already confirming their payment. The customer will not be allowed to accidentally confirm the same payment twice and incur an accidental second charge.
+> 即使客户是手动进行需要额外确认的支付，也会发送通知。遗憾的是，Stripe 无法知道支付是手动完成的还是“会话外”完成的。但是，如果客户在已经确认支付后访问支付页面，他们只会看到一个“Payment Successful”消息。客户将不会被允许意外确认同一笔支付两次并产生意外的第二次收费。
 
 <a name="stripe-sdk"></a>
 ## Stripe SDK
 
-Many of Cashier's objects are wrappers around Stripe SDK objects. If you would like to interact with the Stripe objects directly, you may conveniently retrieve them using the `asStripe` method:
+Cashier 的许多对象是 Stripe SDK 对象的包装器。如果您想直接与 Stripe 对象交互，可以使用 `asStripe` 方法方便地检索它们：
 
 ```php
 $stripeSubscription = $subscription->asStripeSubscription();
@@ -2617,13 +2617,13 @@ $stripeSubscription->application_fee_percent = 5;
 $stripeSubscription->save();
 ```
 
-You may also use the `updateStripeSubscription` method to update a Stripe subscription directly:
+您也可以使用 `updateStripeSubscription` 方法直接更新 Stripe 订阅：
 
 ```php
 $subscription->updateStripeSubscription(['application_fee_percent' => 5]);
 ```
 
-You may invoke the `stripe` method on the `Cashier` class if you would like to use the `Stripe\StripeClient` client directly. For example, you could use this method to access the `StripeClient` instance and retrieve a list of prices from your Stripe account:
+如果您想直接使用 `Stripe\StripeClient` 客户端，可以调用 `Cashier` 类上的 `stripe` 方法。例如，您可以使用此方法访问 `StripeClient` 实例并从您的 Stripe 账户中检索价格列表：
 
 ```php
 use Laravel\Cashier\Cashier;
@@ -2632,19 +2632,19 @@ $prices = Cashier::stripe()->prices->all();
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-When testing an application that uses Cashier, you may mock the actual HTTP requests to the Stripe API; however, this requires you to partially re-implement Cashier's own behavior. Therefore, we recommend allowing your tests to hit the actual Stripe API. While this is slower, it provides more confidence that your application is working as expected and any slow tests may be placed within their own Pest / PHPUnit testing group.
+在测试使用 Cashier 的应用程序时，您可以模拟对 Stripe API 的实际 HTTP 请求；但是，这需要您部分重新实现 Cashier 自身的行为。因此，我们建议允许您的测试请求实际的 Stripe API。虽然这较慢，但它能提供更强的信心，确保您的应用程序按预期工作，任何较慢的测试可以放入它们自己的 Pest / PHPUnit 测试组中。
 
-When testing, remember that Cashier itself already has a great test suite, so you should only focus on testing the subscription and payment flow of your own application and not every underlying Cashier behavior.
+在测试时，请记住 Cashier 本身已经拥有一个出色的测试套件，因此您应只关注测试您自己应用程序的订阅和支付流程，而不是每一个底层的 Cashier 行为。
 
-To get started, add the **testing** version of your Stripe secret to your `phpunit.xml` file:
+要开始使用，请将 Stripe 密钥的 **testing** 版本添加到您的 `phpunit.xml` 文件中：
 
 ```xml
 <env name="STRIPE_SECRET" value="sk_test_<your-key>"/>
 ```
 
-Now, whenever you interact with Cashier while testing, it will send actual API requests to your Stripe testing environment. For convenience, you should pre-fill your Stripe testing account with subscriptions / prices that you may use during testing.
+现在，每当您在测试时与 Cashier 交互，它都会向您的 Stripe 测试环境发送实际的 API 请求。为了方便，您应预先在 Stripe 测试账户中填充可在测试期间使用的订阅 / 价格。
 
 > [!NOTE]
-> In order to test a variety of billing scenarios, such as credit card denials and failures, you may use the vast range of [testing card numbers and tokens](https://stripe.com/docs/testing) provided by Stripe.
+> 为了测试各种计费场景，例如信用卡拒绝和失败，您可以使用 Stripe 提供的众多[测试卡号和令牌](https://stripe.com/docs/testing)。

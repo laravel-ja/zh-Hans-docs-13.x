@@ -1,27 +1,27 @@
-# HTTP Tests
+# HTTP 测试
 
-- [Introduction](#introduction)
-- [Making Requests](#making-requests)
-    - [Customizing Request Headers](#customizing-request-headers)
-    - [Cookies](#cookies)
-    - [Session / Authentication](#session-and-authentication)
-    - [Debugging Responses](#debugging-responses)
-    - [Exception Handling](#exception-handling)
-- [Testing JSON APIs](#testing-json-apis)
-    - [Fluent JSON Testing](#fluent-json-testing)
-- [Testing File Uploads](#testing-file-uploads)
-- [Testing Views](#testing-views)
-    - [Rendering Blade and Components](#rendering-blade-and-components)
-- [Caching Routes](#caching-routes)
-- [Available Assertions](#available-assertions)
-    - [Response Assertions](#response-assertions)
-    - [Authentication Assertions](#authentication-assertions)
-    - [Validation Assertions](#validation-assertions)
+- [简介](#introduction)
+- [发起请求](#making-requests)
+    - [自定义请求头](#customizing-request-headers)
+    - [Cookie](#cookies)
+    - [会话 / 认证](#session-and-authentication)
+    - [调试响应](#debugging-responses)
+    - [异常处理](#exception-handling)
+- [测试 JSON API](#testing-json-apis)
+    - [流畅的 JSON 测试](#fluent-json-testing)
+- [测试文件上传](#testing-file-uploads)
+- [测试视图](#testing-views)
+    - [渲染 Blade 与组件](#rendering-blade-and-components)
+- [缓存路由](#caching-routes)
+- [可用的断言](#available-assertions)
+    - [响应断言](#response-assertions)
+    - [认证断言](#authentication-assertions)
+    - [验证断言](#validation-assertions)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Laravel provides a very fluent API for making HTTP requests to your application and examining the responses. For example, take a look at the feature test defined below:
+Laravel 提供了一个非常流畅的 API，用于向您的应用程序发出 HTTP 请求并检查响应。例如，请看下面定义的功能测试：
 
 ```php tab=Pest
 <?php
@@ -54,14 +54,14 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `get` method makes a `GET` request into the application, while the `assertStatus` method asserts that the returned response should have the given HTTP status code. In addition to this simple assertion, Laravel also contains a variety of assertions for inspecting the response headers, content, JSON structure, and more.
+`get` 方法向应用程序发出 `GET` 请求，而 `assertStatus` 方法断言返回的响应应具有给定的 HTTP 状态码。除了这个简单的断言，Laravel 还包含各种各样的断言，用于检查响应头、内容、JSON 结构等。
 
 <a name="making-requests"></a>
-## Making Requests
+## 发起请求
 
-To make a request to your application, you may invoke the `get`, `post`, `put`, `patch`, or `delete` methods within your test. These methods do not actually issue a "real" HTTP request to your application. Instead, the entire network request is simulated internally.
+要在测试中向您的应用程序发出请求，可以调用 `get`、`post`、`put`、`patch` 或 `delete` 方法。这些方法实际上并不会向您的应用程序发出“真正”的 HTTP 请求。相反，整个网络请求都是在内部模拟的。
 
-Instead of returning an `Illuminate\Http\Response` instance, test request methods return an instance of `Illuminate\Testing\TestResponse`, which provides a [variety of helpful assertions](#available-assertions) that allow you to inspect your application's responses:
+测试请求方法返回的不是 `Illuminate\Http\Response` 实例，而是 `Illuminate\Testing\TestResponse` 实例，它提供了[各种有用的断言](#available-assertions)，让您可以检查应用程序的响应：
 
 ```php tab=Pest
 <?php
@@ -94,15 +94,15 @@ class ExampleTest extends TestCase
 }
 ```
 
-In general, each of your tests should only make one request to your application. Unexpected behavior may occur if multiple requests are executed within a single test method.
+一般来说，您的每个测试只应向应用程序发出一个请求。如果在单个测试方法中执行多个请求，可能会出现意外行为。
 
 > [!NOTE]
-> For convenience, the CSRF middleware is automatically disabled when running tests.
+> 为方便起见，运行测试时会自动禁用 CSRF 中间件。
 
 <a name="customizing-request-headers"></a>
-### Customizing Request Headers
+### 自定义请求头
 
-You may use the `withHeaders` method to customize the request's headers before it is sent to the application. This method allows you to add any custom headers you would like to the request:
+您可以使用 `withHeaders` 方法在请求发送到应用程序之前自定义请求头。该方法允许您向请求添加任何自定义头：
 
 ```php tab=Pest
 <?php
@@ -140,9 +140,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="cookies"></a>
-### Cookies
+### Cookie
 
-You may use the `withCookie` or `withCookies` methods to set cookie values before making a request. The `withCookie` method accepts a cookie name and value as its two arguments, while the `withCookies` method accepts an array of name / value pairs:
+您可以使用 `withCookie` 或 `withCookies` 方法在发出请求之前设置 Cookie 值。`withCookie` 方法接受 Cookie 名称和值作为两个参数，而 `withCookies` 方法接受名称 / 值对数组：
 
 ```php tab=Pest
 <?php
@@ -183,9 +183,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="session-and-authentication"></a>
-### Session / Authentication
+### 会话 / 认证
 
-Laravel provides several helpers for interacting with the session during HTTP testing. First, you may set the session data to a given array using the `withSession` method. This is useful for loading the session with data before issuing a request to your application:
+Laravel 提供了几个在 HTTP 测试期间与会话交互的辅助方法。首先，您可以使用 `withSession` 方法将会话数据设置为给定数组。这对于在向您的应用程序发出请求之前用数据加载会话很有用：
 
 ```php tab=Pest
 <?php
@@ -215,7 +215,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Laravel's session is typically used to maintain state for the currently authenticated user. Therefore, the `actingAs` helper method provides a simple way to authenticate a given user as the current user. For example, we may use a [model factory](/docs/{{version}}/eloquent-factories) to generate and authenticate a user:
+Laravel 的会话通常用于保持当前已认证用户的状态。因此，`actingAs` 辅助方法提供了一种简单的方式，将给定用户认证为当前用户。例如，我们可以使用[模型工厂](/docs/{{version}}/eloquent-factories)来生成并认证一个用户：
 
 ```php tab=Pest
 <?php
@@ -256,22 +256,22 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may also specify which guard should be used to authenticate the given user by passing the guard name as the second argument to the `actingAs` method. The guard that is provided to the `actingAs` method will also become the default guard for the duration of the test:
+您还可以将守卫名称作为第二个参数传递给 `actingAs` 方法，以指定应使用哪个守卫来认证给定用户。传递给 `actingAs` 方法的守卫在测试期间也会成为默认守卫：
 
 ```php
 $this->actingAs($user, 'web');
 ```
 
-If you would like to ensure the request is unauthenticated, you may use the `actingAsGuest` method:
+如果您想确保请求未经认证，可以使用 `actingAsGuest` 方法：
 
 ```php
 $this->actingAsGuest();
 ```
 
 <a name="debugging-responses"></a>
-### Debugging Responses
+### 调试响应
 
-After making a test request to your application, the `dump`, `dumpHeaders`, and `dumpSession` methods may be used to examine and debug the response contents:
+向应用程序发出测试请求后，可以使用 `dump`、`dumpHeaders` 和 `dumpSession` 方法来检查和调试响应内容：
 
 ```php tab=Pest
 <?php
@@ -308,7 +308,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-Alternatively, you may use the `dd`, `ddHeaders`, `ddBody`, `ddJson`, and `ddSession` methods to dump information about the response and then stop execution:
+或者，您可以使用 `dd`、`ddHeaders`、`ddBody`、`ddJson` 和 `ddSession` 方法转储响应信息，然后停止执行：
 
 ```php tab=Pest
 <?php
@@ -350,9 +350,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="exception-handling"></a>
-### Exception Handling
+### 异常处理
 
-Sometimes you may need to test that your application is throwing a specific exception. To accomplish this, you may "fake" the exception handler via the `Exceptions` facade. Once the exception handler has been faked, you may utilize the `assertReported` and `assertNotReported` methods to make assertions against exceptions that were thrown during the request:
+有时您可能需要测试您的应用程序是否抛出了特定的异常。为此，您可以通过 `Exceptions` 门面来“伪造”异常处理器。一旦异常处理器被伪造，您就可以使用 `assertReported` 和 `assertNotReported` 方法对请求期间抛出的异常进行断言：
 
 ```php tab=Pest
 <?php
@@ -406,7 +406,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `assertNotReported` and `assertNothingReported` methods may be used to assert that a given exception was not thrown during the request or that no exceptions were thrown:
+`assertNotReported` 和 `assertNothingReported` 方法可用于断言请求期间未抛出给定异常，或未抛出任何异常：
 
 ```php
 Exceptions::assertNotReported(InvalidOrderException::class);
@@ -414,19 +414,19 @@ Exceptions::assertNotReported(InvalidOrderException::class);
 Exceptions::assertNothingReported();
 ```
 
-You may totally disable exception handling for a given request by invoking the `withoutExceptionHandling` method before making your request:
+您可以在发出请求之前调用 `withoutExceptionHandling` 方法，从而完全禁用给定请求的异常处理：
 
 ```php
 $response = $this->withoutExceptionHandling()->get('/');
 ```
 
-In addition, if you would like to ensure that your application is not utilizing features that have been deprecated by the PHP language or the libraries your application is using, you may invoke the `withoutDeprecationHandling` method before making your request. When deprecation handling is disabled, deprecation warnings will be converted to exceptions, thus causing your test to fail:
+此外，如果您想确保应用程序没有使用已被 PHP 语言或应用程序所用库弃用的功能，可以在发出请求之前调用 `withoutDeprecationHandling` 方法。禁用弃用处理后，弃用警告将被转换为异常，从而导致测试失败：
 
 ```php
 $response = $this->withoutDeprecationHandling()->get('/');
 ```
 
-The `assertThrows` method may be used to assert that code within a given closure throws an exception of the specified type:
+可以使用 `assertThrows` 方法断言给定闭包内的代码抛出了指定类型的异常：
 
 ```php
 $this->assertThrows(
@@ -435,7 +435,7 @@ $this->assertThrows(
 );
 ```
 
-If you would like to inspect and make assertions against the exception that is thrown, you may provide a closure as the second argument to the `assertThrows` method:
+如果您想检查并对抛出的异常进行断言，可以将闭包作为第二个参数传递给 `assertThrows` 方法：
 
 ```php
 $this->assertThrows(
@@ -444,16 +444,16 @@ $this->assertThrows(
 );
 ```
 
-The `assertDoesntThrow` method may be used to assert that the code within a given closure does not throw any exceptions:
+可以使用 `assertDoesntThrow` 方法断言给定闭包内的代码不会抛出任何异常：
 
 ```php
 $this->assertDoesntThrow(fn () => (new ProcessOrder)->execute());
 ```
 
 <a name="testing-json-apis"></a>
-## Testing JSON APIs
+## 测试 JSON API
 
-Laravel also provides several helpers for testing JSON APIs and their responses. For example, the `json`, `getJson`, `postJson`, `putJson`, `patchJson`, `deleteJson`, and `optionsJson` methods may be used to issue JSON requests with various HTTP verbs. You may also easily pass data and headers to these methods. To get started, let's write a test to make a `POST` request to `/api/user` and assert that the expected JSON data was returned:
+Laravel 还提供了几个用于测试 JSON API 及其响应的辅助方法。例如，`json`、`getJson`、`postJson`、`putJson`、`patchJson`、`deleteJson` 和 `optionsJson` 方法可用于以各种 HTTP 动词发出 JSON 请求。您还可以轻松地向这些方法传递数据和头。首先，让我们编写一个测试，向 `/api/user` 发出 `POST` 请求，并断言返回了预期的 JSON 数据：
 
 ```php tab=Pest
 <?php
@@ -494,7 +494,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-In addition, JSON response data may be accessed as array variables on the response, making it convenient for you to inspect the individual values returned within a JSON response:
+此外，JSON 响应数据可以作为数组变量在响应上访问，这让您可以方便地检查 JSON 响应中返回的各个值：
 
 ```php tab=Pest
 expect($response['created'])->toBeTrue();
@@ -505,12 +505,12 @@ $this->assertTrue($response['created']);
 ```
 
 > [!NOTE]
-> The `assertJson` method converts the response to an array to verify that the given array exists within the JSON response returned by the application. So, if there are other properties in the JSON response, this test will still pass as long as the given fragment is present.
+> `assertJson` 方法将响应转换为数组，以验证给定数组存在于应用程序返回的 JSON 响应中。因此，如果 JSON 响应中还有其他属性，只要给定的片段存在，此测试仍会通过。
 
 <a name="verifying-exact-match"></a>
-#### Asserting Exact JSON Matches
+#### 断言精确的 JSON 匹配
 
-As previously mentioned, the `assertJson` method may be used to assert that a fragment of JSON exists within the JSON response. If you would like to verify that a given array **exactly matches** the JSON returned by your application, you should use the `assertExactJson` method:
+如前所述，`assertJson` 方法可用于断言 JSON 响应中存在某个 JSON 片段。如果您想验证给定数组与应用程序返回的 JSON **完全匹配**，则应使用 `assertExactJson` 方法：
 
 ```php tab=Pest
 <?php
@@ -552,9 +552,9 @@ class ExampleTest extends TestCase
 ```
 
 <a name="verifying-json-paths"></a>
-#### Asserting on JSON Paths
+#### 对 JSON 路径进行断言
 
-If you would like to verify that the JSON response contains the given data at a specified path, you should use the `assertJsonPath` method:
+如果您想验证 JSON 响应在指定路径包含给定数据，应使用 `assertJsonPath` 方法：
 
 ```php tab=Pest
 <?php
@@ -591,13 +591,13 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `assertJsonPath` method also accepts a closure, which may be used to dynamically determine if the assertion should pass:
+`assertJsonPath` 方法也接受闭包，可用于动态确定断言是否应通过：
 
 ```php
 $response->assertJsonPath('team.owner.name', fn (string $name) => strlen($name) >= 3);
 ```
 
-If you need to assert multiple JSON paths at once, you may use the `assertJsonPaths` method. The expected value for each path may also be a closure:
+如果您需要一次断言多个 JSON 路径，可以使用 `assertJsonPaths` 方法。每个路径的期望值也可以是一个闭包：
 
 ```php
 $response->assertJsonPaths([
@@ -607,7 +607,7 @@ $response->assertJsonPaths([
 ]);
 ```
 
-You may use the `assertJsonMissingPaths` method to assert that multiple JSON paths are missing from the response:
+您可以使用 `assertJsonMissingPaths` 方法断言响应中缺少多个 JSON 路径：
 
 ```php
 $response->assertJsonMissingPaths([
@@ -617,9 +617,9 @@ $response->assertJsonMissingPaths([
 ```
 
 <a name="fluent-json-testing"></a>
-### Fluent JSON Testing
+### 流畅的 JSON 测试
 
-Laravel also offers a beautiful way to fluently test your application's JSON responses. To get started, pass a closure to the `assertJson` method. This closure will be invoked with an instance of `Illuminate\Testing\Fluent\AssertableJson` which can be used to make assertions against the JSON that was returned by your application. The `where` method may be used to make assertions against a particular attribute of the JSON, while the `missing` method may be used to assert that a particular attribute is missing from the JSON:
+Laravel 还提供了一种优雅的方式来流畅地测试应用程序的 JSON 响应。首先，将闭包传递给 `assertJson` 方法。该闭包将接收一个 `Illuminate\Testing\Fluent\AssertableJson` 实例，可用于对应用程序返回的 JSON 进行断言。`where` 方法可用于对 JSON 的特定属性进行断言，而 `missing` 方法可用于断言 JSON 中缺少某个特定属性：
 
 ```php tab=Pest
 use Illuminate\Testing\Fluent\AssertableJson;
@@ -661,18 +661,18 @@ public function test_fluent_json(): void
 }
 ```
 
-#### Understanding the `etc` Method
+#### 理解 `etc` 方法
 
-In the example above, you may have noticed we invoked the `etc` method at the end of our assertion chain. This method informs Laravel that there may be other attributes present on the JSON object. If the `etc` method is not used, the test will fail if other attributes that you did not make assertions against exist on the JSON object.
+在上面的示例中，您可能注意到我们在断言链的末尾调用了 `etc` 方法。该方法告知 Laravel JSON 对象上可能存在其他属性。如果不使用 `etc` 方法，当 JSON 对象上存在您未进行断言的属性时，测试就会失败。
 
-The intention behind this behavior is to protect you from unintentionally exposing sensitive information in your JSON responses by forcing you to either explicitly make an assertion against the attribute or explicitly allow additional attributes via the `etc` method.
+这种行为背后的意图是保护您免于在 JSON 响应中无意间暴露敏感信息，它迫使您要么显式地对属性进行断言，要么通过 `etc` 方法显式允许额外的属性。
 
-However, you should be aware that not including the `etc` method in your assertion chain does not ensure that additional attributes are not being added to arrays that are nested within your JSON object. The `etc` method only ensures that no additional attributes exist at the nesting level in which the `etc` method is invoked.
+但是，您应该注意，在断言链中不包含 `etc` 方法并不能确保没有向嵌套在 JSON 对象内部的数组添加额外属性。`etc` 方法只确保在调用 `etc` 方法的嵌套层级上不存在额外属性。
 
 <a name="asserting-json-attribute-presence-and-absence"></a>
-#### Asserting Attribute Presence / Absence
+#### 断言属性的存在 / 缺失
 
-To assert that an attribute is present or absent, you may use the `has` and `missing` methods:
+要断言某个属性存在或不存在，可以使用 `has` 和 `missing` 方法：
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -681,7 +681,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-In addition, the `hasAll` and `missingAll` methods allow asserting the presence or absence of multiple attributes simultaneously:
+此外，`hasAll` 和 `missingAll` 方法允许同时断言多个属性的存在或缺失：
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -690,7 +690,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-You may use the `hasAny` method to determine if at least one of a given list of attributes is present:
+您可以使用 `hasAny` 方法确定给定属性列表中是否至少存在一个属性：
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -700,9 +700,9 @@ $response->assertJson(fn (AssertableJson $json) =>
 ```
 
 <a name="asserting-against-json-collections"></a>
-#### Asserting Against JSON Collections
+#### 对 JSON 集合进行断言
 
-Often, your route will return a JSON response that contains multiple items, such as multiple users:
+通常，您的路由会返回包含多个项目的 JSON 响应，例如多个用户：
 
 ```php
 Route::get('/users', function () {
@@ -710,7 +710,7 @@ Route::get('/users', function () {
 });
 ```
 
-In these situations, we may use the fluent JSON object's `has` method to make assertions against the users included in the response. For example, let's assert that the JSON response contains three users. Next, we'll make some assertions about the first user in the collection using the `first` method. The `first` method accepts a closure which receives another assertable JSON string that we can use to make assertions about the first object in the JSON collection:
+在这些情况下，我们可以使用流畅 JSON 对象的 `has` 方法对响应中包含的用户进行断言。例如，让我们断言 JSON 响应包含三个用户。接下来，我们将使用 `first` 方法对集合中的第一个用户进行一些断言。`first` 方法接受一个闭包，该闭包接收另一个可断言的 JSON 字符串，我们可以用它来对 JSON 集合中的第一个对象进行断言：
 
 ```php
 $response
@@ -726,7 +726,7 @@ $response
     );
 ```
 
-If you would like to make the same assertions against every item in a JSON collection, you may use the `each` method:
+如果您想对 JSON 集合中的每个项目进行相同的断言，可以使用 `each` 方法：
 
 ```php
 $response
@@ -743,9 +743,9 @@ $response
 ```
 
 <a name="scoping-json-collection-assertions"></a>
-#### Scoping JSON Collection Assertions
+#### 限定 JSON 集合断言的作用域
 
-Sometimes, your application's routes will return JSON collections that are assigned named keys:
+有时，应用程序的路由会返回分配了命名键的 JSON 集合：
 
 ```php
 Route::get('/users', function () {
@@ -756,7 +756,7 @@ Route::get('/users', function () {
 });
 ```
 
-When testing these routes, you may use the `has` method to assert against the number of items in the collection. In addition, you may use the `has` method to scope a chain of assertions:
+在测试这些路由时，您可以使用 `has` 方法对集合中的项目数量进行断言。此外，您还可以使用 `has` 方法限定一串断言的作用域：
 
 ```php
 $response
@@ -773,7 +773,7 @@ $response
     );
 ```
 
-However, instead of making two separate calls to the `has` method to assert against the `users` collection, you may make a single call which provides a closure as its third parameter. When doing so, the closure will automatically be invoked and scoped to the first item in the collection:
+不过，您不必为了对 `users` 集合进行断言而分别调用两次 `has` 方法，而是可以进行一次调用，并将其第三个参数设为闭包。这样做时，闭包将自动被调用并限定在集合中的第一个项目上：
 
 ```php
 $response
@@ -790,9 +790,9 @@ $response
 ```
 
 <a name="asserting-json-types"></a>
-#### Asserting JSON Types
+#### 断言 JSON 类型
 
-You may only want to assert that the properties in the JSON response are of a certain type. The `Illuminate\Testing\Fluent\AssertableJson` class provides the `whereType` and `whereAllType` methods for doing just that:
+您可能只想断言 JSON 响应中的属性属于某种类型。`Illuminate\Testing\Fluent\AssertableJson` 类提供了 `whereType` 和 `whereAllType` 方法来实现这一点：
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -804,7 +804,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-You may specify multiple types using the `|` character, or passing an array of types as the second parameter to the `whereType` method. The assertion will be successful if the response value is any of the listed types:
+您可以使用 `|` 字符指定多个类型，也可以将类型数组作为第二个参数传递给 `whereType` 方法。如果响应值是所列类型中的任意一种，断言就会成功：
 
 ```php
 $response->assertJson(fn (AssertableJson $json) =>
@@ -813,12 +813,12 @@ $response->assertJson(fn (AssertableJson $json) =>
 );
 ```
 
-The `whereType` and `whereAllType` methods recognize the following types: `string`, `integer`, `double`, `boolean`, `array`, and `null`.
+`whereType` 和 `whereAllType` 方法识别以下类型：`string`、`integer`、`double`、`boolean`、`array` 和 `null`。
 
 <a name="testing-file-uploads"></a>
-## Testing File Uploads
+## 测试文件上传
 
-The `Illuminate\Http\UploadedFile` class provides a `fake` method which may be used to generate dummy files or images for testing. This, combined with the `Storage` facade's `fake` method, greatly simplifies the testing of file uploads. For example, you may combine these two features to easily test an avatar upload form:
+`Illuminate\Http\UploadedFile` 类提供了一个 `fake` 方法，可用于生成测试用的虚拟文件或图像。将其与 `Storage` 门面的 `fake` 方法结合使用，可以大大简化文件上传的测试。例如，您可以结合这两个功能来轻松测试头像上传表单：
 
 ```php tab=Pest
 <?php
@@ -865,7 +865,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-If you would like to assert that a given file does not exist, you may use the `assertMissing` method provided by the `Storage` facade:
+如果您想断言某个给定文件不存在，可以使用 `Storage` 门面提供的 `assertMissing` 方法：
 
 ```php
 Storage::fake('avatars');
@@ -876,21 +876,21 @@ Storage::disk('avatars')->assertMissing('missing.jpg');
 ```
 
 <a name="fake-file-customization"></a>
-#### Fake File Customization
+#### 自定义虚拟文件
 
-When creating files using the `fake` method provided by the `UploadedFile` class, you may specify the width, height, and size of the image (in kilobytes) in order to better test your application's validation rules:
+使用 `UploadedFile` 类提供的 `fake` 方法创建文件时，您可以指定图像的宽度、高度和大小（以千字节为单位），以便更好地测试应用程序的验证规则：
 
 ```php
 UploadedFile::fake()->image('avatar.jpg', $width, $height)->size(100);
 ```
 
-In addition to creating images, you may create files of any other type using the `create` method:
+除了创建图像之外，您还可以使用 `create` 方法创建任何其他类型的文件：
 
 ```php
 UploadedFile::fake()->create('document.pdf', $sizeInKilobytes);
 ```
 
-If needed, you may pass a `$mimeType` argument to the method to explicitly define the MIME type that should be returned by the file:
+如有需要，您可以向该方法传递 `$mimeType` 参数，以显式定义文件应返回的 MIME 类型：
 
 ```php
 UploadedFile::fake()->create(
@@ -899,9 +899,9 @@ UploadedFile::fake()->create(
 ```
 
 <a name="testing-views"></a>
-## Testing Views
+## 测试视图
 
-Laravel also allows you to render a view without making a simulated HTTP request to the application. To accomplish this, you may call the `view` method within your test. The `view` method accepts the view name and an optional array of data. The method returns an instance of `Illuminate\Testing\TestView`, which offers several methods to conveniently make assertions about the view's contents:
+Laravel 还允许您在不向应用程序发出模拟 HTTP 请求的情况下渲染视图。为此，您可以在测试中调用 `view` 方法。`view` 方法接受视图名称和可选的数据数组。该方法返回 `Illuminate\Testing\TestView` 的实例，它提供了几个方法，可以方便地对视图内容进行断言：
 
 ```php tab=Pest
 <?php
@@ -931,18 +931,18 @@ class ExampleTest extends TestCase
 }
 ```
 
-The `TestView` class provides the following assertion methods: `assertSee`, `assertSeeHtml`, `assertSeeHtmlInOrder`, `assertSeeInOrder`, `assertSeeText`, `assertSeeTextInOrder`, `assertDontSee`, `assertDontSeeHtml`, and `assertDontSeeText`.
+`TestView` 类提供以下断言方法：`assertSee`、`assertSeeHtml`、`assertSeeHtmlInOrder`、`assertSeeInOrder`、`assertSeeText`、`assertSeeTextInOrder`、`assertDontSee`、`assertDontSeeHtml` 和 `assertDontSeeText`。
 
-If needed, you may get the raw, rendered view contents by casting the `TestView` instance to a string:
+如有需要，您可以将 `TestView` 实例转换为字符串，以获取原始的渲染视图内容：
 
 ```php
 $contents = (string) $this->view('welcome');
 ```
 
 <a name="sharing-errors"></a>
-#### Sharing Errors
+#### 共享错误
 
-Some views may depend on errors shared in the [global error bag provided by Laravel](/docs/{{version}}/validation#quick-displaying-the-validation-errors). To hydrate the error bag with error messages, you may use the `withViewErrors` method:
+某些视图可能依赖于 [Laravel 提供的全局错误包](/docs/{{version}}/validation#quick-displaying-the-validation-errors)中共享的错误。为了用错误消息填充错误包，您可以使用 `withViewErrors` 方法：
 
 ```php
 $view = $this->withViewErrors([
@@ -953,9 +953,9 @@ $view->assertSee('Please provide a valid name.');
 ```
 
 <a name="rendering-blade-and-components"></a>
-### Rendering Blade and Components
+### 渲染 Blade 与组件
 
-If necessary, you may use the `blade` method to evaluate and render a raw [Blade](/docs/{{version}}/blade) string. Like the `view` method, the `blade` method returns an instance of `Illuminate\Testing\TestView`:
+如有必要，您可以使用 `blade` 方法求值并渲染原始的 [Blade](/docs/{{version}}/blade) 字符串。与 `view` 方法一样，`blade` 方法返回 `Illuminate\Testing\TestView` 的实例：
 
 ```php
 $view = $this->blade(
@@ -966,7 +966,7 @@ $view = $this->blade(
 $view->assertSee('Taylor');
 ```
 
-You may use the `component` method to evaluate and render a [Blade component](/docs/{{version}}/blade#components). The `component` method returns an instance of `Illuminate\Testing\TestComponent`:
+您可以使用 `component` 方法求值并渲染 [Blade 组件](/docs/{{version}}/blade#components)。`component` 方法返回 `Illuminate\Testing\TestComponent` 的实例：
 
 ```php
 $view = $this->component(Profile::class, ['name' => 'Taylor']);
@@ -975,9 +975,9 @@ $view->assertSee('Taylor');
 ```
 
 <a name="caching-routes"></a>
-## Caching Routes
+## 缓存路由
 
-Before a test runs, Laravel boots a fresh instance of the application, including collecting all defined routes. If your applications have many route files, you may wish to add the `Illuminate\Foundation\Testing\WithCachedRoutes` trait to your test cases. On tests which use this trait, routes are built once and stored in memory, meaning the route collection process is only run once for all tests in your suite:
+在测试运行之前，Laravel 会启动一个新的应用程序实例，其中包括收集所有已定义的路由。如果您的应用程序有很多路由文件，您可能希望将 `Illuminate\Foundation\Testing\WithCachedRoutes` trait 添加到测试用例中。在使用该 trait 的测试中，路由只构建一次并存储在内存中，这意味着整个测试套件中的所有测试只运行一次路由收集过程：
 
 ```php tab=Pest
 <?php
@@ -1020,12 +1020,12 @@ class BasicTest extends TestCase
 ```
 
 <a name="available-assertions"></a>
-## Available Assertions
+## 可用的断言
 
 <a name="response-assertions"></a>
-### Response Assertions
+### 响应断言
 
-Laravel's `Illuminate\Testing\TestResponse` class provides a variety of custom assertion methods that you may utilize when testing your application. These assertions may be accessed on the response that is returned by the `json`, `get`, `post`, `put`, and `delete` test methods:
+Laravel 的 `Illuminate\Testing\TestResponse` 类提供了各种自定义断言方法，您可以在测试应用程序时使用。这些断言可以在 `json`、`get`、`post`、`put` 和 `delete` 测试方法返回的响应上访问：
 
 <style>
     .collection-method-list > p {
@@ -1137,7 +1137,7 @@ Laravel's `Illuminate\Testing\TestResponse` class provides a variety of custom a
 <a name="assert-accepted"></a>
 #### assertAccepted
 
-Assert that the response has an accepted (202) HTTP status code:
+断言响应的 HTTP 状态码为 202（已接受）：
 
 ```php
 $response->assertAccepted();
@@ -1146,7 +1146,7 @@ $response->assertAccepted();
 <a name="assert-bad-request"></a>
 #### assertBadRequest
 
-Assert that the response has a bad request (400) HTTP status code:
+断言响应的 HTTP 状态码为 400（错误请求）：
 
 ```php
 $response->assertBadRequest();
@@ -1155,7 +1155,7 @@ $response->assertBadRequest();
 <a name="assert-client-error"></a>
 #### assertClientError
 
-Assert that the response has a client error (>= 400, < 500) HTTP status code:
+断言响应的 HTTP 状态码为客户端错误（>= 400，< 500）：
 
 ```php
 $response->assertClientError();
@@ -1164,7 +1164,7 @@ $response->assertClientError();
 <a name="assert-conflict"></a>
 #### assertConflict
 
-Assert that the response has a conflict (409) HTTP status code:
+断言响应的 HTTP 状态码为 409（冲突）：
 
 ```php
 $response->assertConflict();
@@ -1173,7 +1173,7 @@ $response->assertConflict();
 <a name="assert-cookie"></a>
 #### assertCookie
 
-Assert that the response contains the given cookie:
+断言响应包含给定 Cookie：
 
 ```php
 $response->assertCookie($cookieName, $value = null);
@@ -1182,7 +1182,7 @@ $response->assertCookie($cookieName, $value = null);
 <a name="assert-cookie-expired"></a>
 #### assertCookieExpired
 
-Assert that the response contains the given cookie and it is expired:
+断言响应包含给定 Cookie 且该 Cookie 已过期：
 
 ```php
 $response->assertCookieExpired($cookieName);
@@ -1191,7 +1191,7 @@ $response->assertCookieExpired($cookieName);
 <a name="assert-cookie-not-expired"></a>
 #### assertCookieNotExpired
 
-Assert that the response contains the given cookie and it is not expired:
+断言响应包含给定 Cookie 且该 Cookie 尚未过期：
 
 ```php
 $response->assertCookieNotExpired($cookieName);
@@ -1200,7 +1200,7 @@ $response->assertCookieNotExpired($cookieName);
 <a name="assert-cookie-missing"></a>
 #### assertCookieMissing
 
-Assert that the response does not contain the given cookie:
+断言响应不包含给定 Cookie：
 
 ```php
 $response->assertCookieMissing($cookieName);
@@ -1209,7 +1209,7 @@ $response->assertCookieMissing($cookieName);
 <a name="assert-created"></a>
 #### assertCreated
 
-Assert that the response has a 201 HTTP status code:
+断言响应的 HTTP 状态码为 201：
 
 ```php
 $response->assertCreated();
@@ -1218,7 +1218,7 @@ $response->assertCreated();
 <a name="assert-dont-see"></a>
 #### assertDontSee
 
-Assert that the given string is not contained within the response returned by the application. This assertion will automatically escape the given string unless you pass a second argument of `false`:
+断言给定字符串不包含在应用程序返回的响应中。除非您将第二个参数传递为 `false`，否则此断言会自动转义给定字符串：
 
 ```php
 $response->assertDontSee($value, $escape = true);
@@ -1227,7 +1227,7 @@ $response->assertDontSee($value, $escape = true);
 <a name="assert-dont-see-html"></a>
 #### assertDontSeeHtml
 
-Assert that the given HTML string is not contained within the response returned by the application. This assertion is an alias to `assertDontSee` with its escape argument set to `false`:
+断言给定 HTML 字符串不包含在应用程序返回的响应中。此断言是 `assertDontSee` 的别名，其转义参数设置为 `false`：
 
 ```php
 $response->assertDontSeeHtml($value);
@@ -1236,7 +1236,7 @@ $response->assertDontSeeHtml($value);
 <a name="assert-dont-see-text"></a>
 #### assertDontSeeText
 
-Assert that the given string is not contained within the response text. This assertion will automatically escape the given string unless you pass a second argument of `false`. This method will pass the response content to the `strip_tags` PHP function before making the assertion:
+断言给定字符串不包含在响应文本中。除非您将第二个参数传递为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，此方法会将响应内容传递给 `strip_tags` PHP 函数：
 
 ```php
 $response->assertDontSeeText($value, $escape = true);
@@ -1245,13 +1245,13 @@ $response->assertDontSeeText($value, $escape = true);
 <a name="assert-download"></a>
 #### assertDownload
 
-Assert that the response is a "download". Typically, this means the invoked route that returned the response returned a `Response::download` response, `BinaryFileResponse`, or `Storage::download` response:
+断言响应是一个“下载”。通常，这意味着返回该响应的被调用路由返回了 `Response::download` 响应、`BinaryFileResponse` 或 `Storage::download` 响应：
 
 ```php
 $response->assertDownload();
 ```
 
-If you wish, you may assert that the downloadable file was assigned a given file name:
+如果您愿意，可以断言可下载文件被分配了给定的文件名：
 
 ```php
 $response->assertDownload('image.jpg');
@@ -1260,7 +1260,7 @@ $response->assertDownload('image.jpg');
 <a name="assert-exact-json"></a>
 #### assertExactJson
 
-Assert that the response contains an exact match of the given JSON data:
+断言响应包含与给定 JSON 数据完全匹配的内容：
 
 ```php
 $response->assertExactJson(array $data);
@@ -1269,18 +1269,18 @@ $response->assertExactJson(array $data);
 <a name="assert-exact-json-structure"></a>
 #### assertExactJsonStructure
 
-Assert that the response contains an exact match of the given JSON structure:
+断言响应包含与给定 JSON 结构完全匹配的内容：
 
 ```php
 $response->assertExactJsonStructure(array $data);
 ```
 
-This method is a more strict variant of [assertJsonStructure](#assert-json-structure). In contrast with `assertJsonStructure`, this method will fail if the response contains any keys that aren't explicitly included in the expected JSON structure.
+此方法是 [assertJsonStructure](#assert-json-structure) 的更严格变体。与 `assertJsonStructure` 不同，如果响应包含任何未明确包含在预期 JSON 结构中的键，此方法就会失败。
 
 <a name="assert-failed-dependency"></a>
 #### assertFailedDependency
 
-Assert that the response has a failed dependency (424) HTTP status code:
+断言响应的 HTTP 状态码为 424（依赖失败）：
 
 ```php
 $response->assertFailedDependency();
@@ -1289,7 +1289,7 @@ $response->assertFailedDependency();
 <a name="assert-forbidden"></a>
 #### assertForbidden
 
-Assert that the response has a forbidden (403) HTTP status code:
+断言响应的 HTTP 状态码为 403（禁止）：
 
 ```php
 $response->assertForbidden();
@@ -1298,7 +1298,7 @@ $response->assertForbidden();
 <a name="assert-found"></a>
 #### assertFound
 
-Assert that the response has a found (302) HTTP status code:
+断言响应的 HTTP 状态码为 302（已找到）：
 
 ```php
 $response->assertFound();
@@ -1307,7 +1307,7 @@ $response->assertFound();
 <a name="assert-gone"></a>
 #### assertGone
 
-Assert that the response has a gone (410) HTTP status code:
+断言响应的 HTTP 状态码为 410（已消失）：
 
 ```php
 $response->assertGone();
@@ -1316,7 +1316,7 @@ $response->assertGone();
 <a name="assert-header"></a>
 #### assertHeader
 
-Assert that the given header and value is present on the response:
+断言响应上存在给定头及其值：
 
 ```php
 $response->assertHeader($headerName, $value = null);
@@ -1325,7 +1325,7 @@ $response->assertHeader($headerName, $value = null);
 <a name="assert-header-contains"></a>
 #### assertHeaderContains
 
-Assert that the given header contains a given substring value:
+断言给定头包含给定子字符串值：
 
 ```php
 $response->assertHeaderContains($headerName, $value);
@@ -1334,7 +1334,7 @@ $response->assertHeaderContains($headerName, $value);
 <a name="assert-header-missing"></a>
 #### assertHeaderMissing
 
-Assert that the given header is not present on the response:
+断言响应上不存在给定头：
 
 ```php
 $response->assertHeaderMissing($headerName);
@@ -1343,7 +1343,7 @@ $response->assertHeaderMissing($headerName);
 <a name="assert-internal-server-error"></a>
 #### assertInternalServerError
 
-Assert that the response has an "Internal Server Error" (500) HTTP status code:
+断言响应的 HTTP 状态码为“内部服务器错误”（500）：
 
 ```php
 $response->assertInternalServerError();
@@ -1352,18 +1352,18 @@ $response->assertInternalServerError();
 <a name="assert-json"></a>
 #### assertJson
 
-Assert that the response contains the given JSON data:
+断言响应包含给定 JSON 数据：
 
 ```php
 $response->assertJson(array $data, $strict = false);
 ```
 
-The `assertJson` method converts the response to an array to verify that the given array exists within the JSON response returned by the application. So, if there are other properties in the JSON response, this test will still pass as long as the given fragment is present.
+`assertJson` 方法将响应转换为数组，以验证给定数组存在于应用程序返回的 JSON 响应中。因此，如果 JSON 响应中还有其他属性，只要给定的片段存在，此测试仍会通过。
 
 <a name="assert-json-count"></a>
 #### assertJsonCount
 
-Assert that the response JSON has an array with the expected number of items at the given key:
+断言响应 JSON 在给定键处具有包含预期数量项目的数组：
 
 ```php
 $response->assertJsonCount($count, $key = null);
@@ -1372,7 +1372,7 @@ $response->assertJsonCount($count, $key = null);
 <a name="assert-json-fragment"></a>
 #### assertJsonFragment
 
-Assert that the response contains the given JSON data anywhere in the response:
+断言响应中的任意位置包含给定 JSON 数据：
 
 ```php
 Route::get('/users', function () {
@@ -1391,7 +1391,7 @@ $response->assertJsonFragment(['name' => 'Taylor Otwell']);
 <a name="assert-json-is-array"></a>
 #### assertJsonIsArray
 
-Assert that the response JSON is an array:
+断言响应 JSON 是一个数组：
 
 ```php
 $response->assertJsonIsArray();
@@ -1400,7 +1400,7 @@ $response->assertJsonIsArray();
 <a name="assert-json-is-object"></a>
 #### assertJsonIsObject
 
-Assert that the response JSON is an object:
+断言响应 JSON 是一个对象：
 
 ```php
 $response->assertJsonIsObject();
@@ -1409,7 +1409,7 @@ $response->assertJsonIsObject();
 <a name="assert-json-missing"></a>
 #### assertJsonMissing
 
-Assert that the response does not contain the given JSON data:
+断言响应不包含给定 JSON 数据：
 
 ```php
 $response->assertJsonMissing(array $data);
@@ -1418,7 +1418,7 @@ $response->assertJsonMissing(array $data);
 <a name="assert-json-missing-exact"></a>
 #### assertJsonMissingExact
 
-Assert that the response does not contain the exact JSON data:
+断言响应不包含完全匹配的 JSON 数据：
 
 ```php
 $response->assertJsonMissingExact(array $data);
@@ -1427,25 +1427,25 @@ $response->assertJsonMissingExact(array $data);
 <a name="assert-json-missing-validation-errors"></a>
 #### assertJsonMissingValidationErrors
 
-Assert that the response has no JSON validation errors for the given keys:
+断言响应不存在给定键的 JSON 验证错误：
 
 ```php
 $response->assertJsonMissingValidationErrors($keys);
 ```
 
 > [!NOTE]
-> The more generic [assertValid](#assert-valid) method may be used to assert that a response does not have validation errors that were returned as JSON **and** that no errors were flashed to session storage.
+> 更通用的 [assertValid](#assert-valid) 方法可用于断言响应不具有以 JSON 返回的验证错误，**并且**没有任何错误被闪存到会话存储。
 
 <a name="assert-json-path"></a>
 #### assertJsonPath
 
-Assert that the response contains the given data at the specified path:
+断言响应在指定路径包含给定数据：
 
 ```php
 $response->assertJsonPath($path, $expectedValue);
 ```
 
-For example, if the following JSON response is returned by your application:
+例如，如果您的应用程序返回以下 JSON 响应：
 
 ```json
 {
@@ -1455,7 +1455,7 @@ For example, if the following JSON response is returned by your application:
 }
 ```
 
-You may assert that the `name` property of the `user` object matches a given value like so:
+您可以如下断言 `user` 对象的 `name` 属性与给定值匹配：
 
 ```php
 $response->assertJsonPath('user.name', 'Steve Schoger');
@@ -1464,13 +1464,13 @@ $response->assertJsonPath('user.name', 'Steve Schoger');
 <a name="assert-json-paths"></a>
 #### assertJsonPaths
 
-Assert that the response contains the given data at the specified paths:
+断言响应在指定的多个路径包含给定数据：
 
 ```php
 $response->assertJsonPaths(array $paths);
 ```
 
-For example, you may assert multiple values within the response at once:
+例如，您可以一次断言响应中的多个值：
 
 ```php
 $response->assertJsonPaths([
@@ -1482,13 +1482,13 @@ $response->assertJsonPaths([
 <a name="assert-json-missing-path"></a>
 #### assertJsonMissingPath
 
-Assert that the response does not contain the given path:
+断言响应不包含给定路径：
 
 ```php
 $response->assertJsonMissingPath($path);
 ```
 
-For example, if the following JSON response is returned by your application:
+例如，如果您的应用程序返回以下 JSON 响应：
 
 ```json
 {
@@ -1498,7 +1498,7 @@ For example, if the following JSON response is returned by your application:
 }
 ```
 
-You may assert that it does not contain the `email` property of the `user` object:
+您可以断言它不包含 `user` 对象的 `email` 属性：
 
 ```php
 $response->assertJsonMissingPath('user.email');
@@ -1507,13 +1507,13 @@ $response->assertJsonMissingPath('user.email');
 <a name="assert-json-missing-paths"></a>
 #### assertJsonMissingPaths
 
-Assert that the response does not contain the given paths:
+断言响应不包含给定的多个路径：
 
 ```php
 $response->assertJsonMissingPaths($paths);
 ```
 
-For example, you may assert that multiple paths are missing from the response:
+例如，您可以断言响应中缺少多个路径：
 
 ```php
 $response->assertJsonMissingPaths([
@@ -1525,13 +1525,13 @@ $response->assertJsonMissingPaths([
 <a name="assert-json-structure"></a>
 #### assertJsonStructure
 
-Assert that the response has a given JSON structure:
+断言响应具有给定 JSON 结构：
 
 ```php
 $response->assertJsonStructure(array $structure);
 ```
 
-For example, if the JSON response returned by your application contains the following data:
+例如，如果您的应用程序返回的 JSON 响应包含以下数据：
 
 ```json
 {
@@ -1541,7 +1541,7 @@ For example, if the JSON response returned by your application contains the foll
 }
 ```
 
-You may assert that the JSON structure matches your expectations like so:
+您可以如下断言 JSON 结构与您的预期匹配：
 
 ```php
 $response->assertJsonStructure([
@@ -1551,7 +1551,7 @@ $response->assertJsonStructure([
 ]);
 ```
 
-Sometimes, JSON responses returned by your application may contain arrays of objects:
+有时，您的应用程序返回的 JSON 响应可能包含对象数组：
 
 ```json
 {
@@ -1570,7 +1570,7 @@ Sometimes, JSON responses returned by your application may contain arrays of obj
 }
 ```
 
-In this situation, you may use the `*` character to assert against the structure of all of the objects in the array:
+在这种情况下，您可以使用 `*` 字符对数组中所有对象的结构进行断言：
 
 ```php
 $response->assertJsonStructure([
@@ -1587,19 +1587,19 @@ $response->assertJsonStructure([
 <a name="assert-json-validation-errors"></a>
 #### assertJsonValidationErrors
 
-Assert that the response has the given JSON validation errors for the given keys. This method should be used when asserting against responses where the validation errors are returned as a JSON structure instead of being flashed to the session:
+断言响应具有给定键的 JSON 验证错误。当对验证错误以 JSON 结构返回而不是闪存到会话的响应进行断言时，应使用此方法：
 
 ```php
 $response->assertJsonValidationErrors(array $data, $responseKey = 'errors');
 ```
 
 > [!NOTE]
-> The more generic [assertInvalid](#assert-invalid) method may be used to assert that a response has validation errors returned as JSON **or** that errors were flashed to session storage.
+> 更通用的 [assertInvalid](#assert-invalid) 方法可用于断言响应具有以 JSON 返回的验证错误，**或者**错误被闪存到会话存储。
 
 <a name="assert-json-validation-error-for"></a>
 #### assertJsonValidationErrorFor
 
-Assert the response has any JSON validation errors for the given key:
+断言响应具有给定键的任何 JSON 验证错误：
 
 ```php
 $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
@@ -1608,7 +1608,7 @@ $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
 <a name="assert-method-not-allowed"></a>
 #### assertMethodNotAllowed
 
-Assert that the response has a method not allowed (405) HTTP status code:
+断言响应的 HTTP 状态码为 405（方法不允许）：
 
 ```php
 $response->assertMethodNotAllowed();
@@ -1617,7 +1617,7 @@ $response->assertMethodNotAllowed();
 <a name="assert-moved-permanently"></a>
 #### assertMovedPermanently
 
-Assert that the response has a moved permanently (301) HTTP status code:
+断言响应的 HTTP 状态码为 301（永久移动）：
 
 ```php
 $response->assertMovedPermanently();
@@ -1626,7 +1626,7 @@ $response->assertMovedPermanently();
 <a name="assert-location"></a>
 #### assertLocation
 
-Assert that the response has the given URI value in the `Location` header:
+断言响应在 `Location` 头中具有给定 URI 值：
 
 ```php
 $response->assertLocation($uri);
@@ -1635,7 +1635,7 @@ $response->assertLocation($uri);
 <a name="assert-content"></a>
 #### assertContent
 
-Assert that the given string matches the response content:
+断言给定字符串与响应内容匹配：
 
 ```php
 $response->assertContent($value);
@@ -1644,7 +1644,7 @@ $response->assertContent($value);
 <a name="assert-no-content"></a>
 #### assertNoContent
 
-Assert that the response has the given HTTP status code and no content:
+断言响应具有给定 HTTP 状态码且没有内容：
 
 ```php
 $response->assertNoContent($status = 204);
@@ -1653,7 +1653,7 @@ $response->assertNoContent($status = 204);
 <a name="assert-streamed"></a>
 #### assertStreamed
 
-Assert that the response was a streamed response:
+断言响应是流式响应：
 
 ```php
 $response->assertStreamed();
@@ -1662,7 +1662,7 @@ $response->assertStreamed();
 <a name="assert-not-streamed"></a>
 #### assertNotStreamed
 
-Assert that the response was not a streamed response:
+断言响应不是流式响应：
 
 ```php
 $response->assertNotStreamed();
@@ -1671,7 +1671,7 @@ $response->assertNotStreamed();
 <a name="assert-streamed-content"></a>
 #### assertStreamedContent
 
-Assert that the given string matches the streamed response content:
+断言给定字符串与流式响应内容匹配：
 
 ```php
 $response->assertStreamedContent($value);
@@ -1680,7 +1680,7 @@ $response->assertStreamedContent($value);
 <a name="assert-streamed-json-content"></a>
 #### assertStreamedJsonContent
 
-Assert that the given data matches the streamed JSON response content:
+断言给定数据与流式 JSON 响应内容匹配：
 
 ```php
 $response->assertStreamedJsonContent($value);
@@ -1689,7 +1689,7 @@ $response->assertStreamedJsonContent($value);
 <a name="assert-not-found"></a>
 #### assertNotFound
 
-Assert that the response has a not found (404) HTTP status code:
+断言响应的 HTTP 状态码为 404（未找到）：
 
 ```php
 $response->assertNotFound();
@@ -1698,7 +1698,7 @@ $response->assertNotFound();
 <a name="assert-ok"></a>
 #### assertOk
 
-Assert that the response has a 200 HTTP status code:
+断言响应的 HTTP 状态码为 200：
 
 ```php
 $response->assertOk();
@@ -1707,7 +1707,7 @@ $response->assertOk();
 <a name="assert-payment-required"></a>
 #### assertPaymentRequired
 
-Assert that the response has a payment required (402) HTTP status code:
+断言响应的 HTTP 状态码为 402（需要付款）：
 
 ```php
 $response->assertPaymentRequired();
@@ -1716,7 +1716,7 @@ $response->assertPaymentRequired();
 <a name="assert-plain-cookie"></a>
 #### assertPlainCookie
 
-Assert that the response contains the given unencrypted cookie:
+断言响应包含给定未加密 Cookie：
 
 ```php
 $response->assertPlainCookie($cookieName, $value = null);
@@ -1725,7 +1725,7 @@ $response->assertPlainCookie($cookieName, $value = null);
 <a name="assert-redirect"></a>
 #### assertRedirect
 
-Assert that the response is a redirect to the given URI:
+断言响应重定向到给定 URI：
 
 ```php
 $response->assertRedirect($uri = null);
@@ -1734,7 +1734,7 @@ $response->assertRedirect($uri = null);
 <a name="assert-redirect-back"></a>
 #### assertRedirectBack
 
-Assert whether the response is redirecting back to the previous page:
+断言响应是否重定向回上一页面：
 
 ```php
 $response->assertRedirectBack();
@@ -1743,7 +1743,7 @@ $response->assertRedirectBack();
 <a name="assert-redirect-back-with-errors"></a>
 #### assertRedirectBackWithErrors
 
-Assert whether the response is redirecting back to the previous page and the [session has the given errors](#assert-session-has-errors):
+断言响应是否重定向回上一页面，并且[会话包含给定错误](#assert-session-has-errors)：
 
 ```php
 $response->assertRedirectBackWithErrors(
@@ -1754,7 +1754,7 @@ $response->assertRedirectBackWithErrors(
 <a name="assert-redirect-back-without-errors"></a>
 #### assertRedirectBackWithoutErrors
 
-Assert whether the response is redirecting back to the previous page and the session does not contain any error messages:
+断言响应是否重定向回上一页面，并且会话不包含任何错误消息：
 
 ```php
 $response->assertRedirectBackWithoutErrors();
@@ -1763,7 +1763,7 @@ $response->assertRedirectBackWithoutErrors();
 <a name="assert-redirect-contains"></a>
 #### assertRedirectContains
 
-Assert whether the response is redirecting to a URI that contains the given string:
+断言响应是否重定向到包含给定字符串的 URI：
 
 ```php
 $response->assertRedirectContains($string);
@@ -1772,7 +1772,7 @@ $response->assertRedirectContains($string);
 <a name="assert-redirect-to-action"></a>
 #### assertRedirectToAction
 
-Assert that the response is a redirect to the given [controller action](/docs/{{version}}/controllers):
+断言响应重定向到给定[控制器动作](/docs/{{version}}/controllers)：
 
 ```php
 $response->assertRedirectToAction($name, parameters: []);
@@ -1781,7 +1781,7 @@ $response->assertRedirectToAction($name, parameters: []);
 <a name="assert-redirect-to-route"></a>
 #### assertRedirectToRoute
 
-Assert that the response is a redirect to the given [named route](/docs/{{version}}/routing#named-routes):
+断言响应重定向到给定[命名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 $response->assertRedirectToRoute($name, $parameters = []);
@@ -1790,7 +1790,7 @@ $response->assertRedirectToRoute($name, $parameters = []);
 <a name="assert-redirect-to-signed-route"></a>
 #### assertRedirectToSignedRoute
 
-Assert that the response is a redirect to the given [signed route](/docs/{{version}}/urls#signed-urls):
+断言响应重定向到给定[签名路由](/docs/{{version}}/urls#signed-urls)：
 
 ```php
 $response->assertRedirectToSignedRoute($name = null, $parameters = []);
@@ -1799,7 +1799,7 @@ $response->assertRedirectToSignedRoute($name = null, $parameters = []);
 <a name="assert-request-timeout"></a>
 #### assertRequestTimeout
 
-Assert that the response has a request timeout (408) HTTP status code:
+断言响应的 HTTP 状态码为 408（请求超时）：
 
 ```php
 $response->assertRequestTimeout();
@@ -1808,7 +1808,7 @@ $response->assertRequestTimeout();
 <a name="assert-see"></a>
 #### assertSee
 
-Assert that the given string is contained within the response. This assertion will automatically escape the given string unless you pass a second argument of `false`:
+断言响应中包含给定字符串。除非您将第二个参数传递为 `false`，否则此断言会自动转义给定字符串：
 
 ```php
 $response->assertSee($value, $escape = true);
@@ -1817,7 +1817,7 @@ $response->assertSee($value, $escape = true);
 <a name="assert-see-html"></a>
 #### assertSeeHtml
 
-Assert that the given HTML string or array of HTML strings are contained within the response. This assertion is an alias to `assertSee` with its escape argument set to `false`:
+断言响应中包含给定 HTML 字符串或 HTML 字符串数组。此断言是 `assertSee` 的别名，其转义参数设置为 `false`：
 
 ```php
 $response->assertSeeHtml($value);
@@ -1826,7 +1826,7 @@ $response->assertSeeHtml($value);
 <a name="assert-see-html-in-order"></a>
 #### assertSeeHtmlInOrder
 
-Assert that the given HTML strings are contained in order within the response. This assertion is an alias to `assertSeeInOrder` with its escape argument set to `false`:
+断言响应中按顺序包含给定 HTML 字符串。此断言是 `assertSeeInOrder` 的别名，其转义参数设置为 `false`：
 
 ```php
 $response->assertSeeHtmlInOrder(array $values);
@@ -1835,7 +1835,7 @@ $response->assertSeeHtmlInOrder(array $values);
 <a name="assert-see-in-order"></a>
 #### assertSeeInOrder
 
-Assert that the given strings are contained in order within the response. This assertion will automatically escape the given strings unless you pass a second argument of `false`:
+断言响应中按顺序包含给定字符串。除非您将第二个参数传递为 `false`，否则此断言会自动转义给定字符串：
 
 ```php
 $response->assertSeeInOrder(array $values, $escape = true);
@@ -1844,7 +1844,7 @@ $response->assertSeeInOrder(array $values, $escape = true);
 <a name="assert-see-text"></a>
 #### assertSeeText
 
-Assert that the given string is contained within the response text. This assertion will automatically escape the given string unless you pass a second argument of `false`. The response content will be passed to the `strip_tags` PHP function before the assertion is made:
+断言响应文本中包含给定字符串。除非您将第二个参数传递为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，响应内容会被传递给 `strip_tags` PHP 函数：
 
 ```php
 $response->assertSeeText($value, $escape = true);
@@ -1853,7 +1853,7 @@ $response->assertSeeText($value, $escape = true);
 <a name="assert-see-text-in-order"></a>
 #### assertSeeTextInOrder
 
-Assert that the given strings are contained in order within the response text. This assertion will automatically escape the given strings unless you pass a second argument of `false`. The response content will be passed to the `strip_tags` PHP function before the assertion is made:
+断言响应文本中按顺序包含给定字符串。除非您将第二个参数传递为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，响应内容会被传递给 `strip_tags` PHP 函数：
 
 ```php
 $response->assertSeeTextInOrder(array $values, $escape = true);
@@ -1862,7 +1862,7 @@ $response->assertSeeTextInOrder(array $values, $escape = true);
 <a name="assert-server-error"></a>
 #### assertServerError
 
-Assert that the response has a server error (>= 500 , < 600) HTTP status code:
+断言响应的 HTTP 状态码为服务器错误（>= 500，< 600）：
 
 ```php
 $response->assertServerError();
@@ -1871,7 +1871,7 @@ $response->assertServerError();
 <a name="assert-service-unavailable"></a>
 #### assertServiceUnavailable
 
-Assert that the response has a "Service Unavailable" (503) HTTP status code:
+断言响应的 HTTP 状态码为“服务不可用”（503）：
 
 ```php
 $response->assertServiceUnavailable();
@@ -1880,13 +1880,13 @@ $response->assertServiceUnavailable();
 <a name="assert-session-has"></a>
 #### assertSessionHas
 
-Assert that the session contains the given piece of data:
+断言会话包含给定数据：
 
 ```php
 $response->assertSessionHas($key, $value = null);
 ```
 
-If needed, a closure can be provided as the second argument to the `assertSessionHas` method. The assertion will pass if the closure returns `true`:
+如有需要，可以向 `assertSessionHas` 方法提供闭包作为第二个参数。如果闭包返回 `true`，断言就会通过：
 
 ```php
 $response->assertSessionHas($key, function (User $value) {
@@ -1897,13 +1897,13 @@ $response->assertSessionHas($key, function (User $value) {
 <a name="assert-session-has-input"></a>
 #### assertSessionHasInput
 
-Assert that the session has a given value in the [flashed input array](/docs/{{version}}/responses#redirecting-with-flashed-session-data):
+断言会话在[闪存的输入数组](/docs/{{version}}/responses#redirecting-with-flashed-session-data)中具有给定值：
 
 ```php
 $response->assertSessionHasInput($key, $value = null);
 ```
 
-If needed, a closure can be provided as the second argument to the `assertSessionHasInput` method. The assertion will pass if the closure returns `true`:
+如有需要，可以向 `assertSessionHasInput` 方法提供闭包作为第二个参数。如果闭包返回 `true`，断言就会通过：
 
 ```php
 use Illuminate\Support\Facades\Crypt;
@@ -1916,13 +1916,13 @@ $response->assertSessionHasInput($key, function (string $value) {
 <a name="assert-session-has-all"></a>
 #### assertSessionHasAll
 
-Assert that the session contains a given array of key / value pairs:
+断言会话包含给定键 / 值对数组：
 
 ```php
 $response->assertSessionHasAll(array $data);
 ```
 
-For example, if your application's session contains `name` and `status` keys, you may assert that both exist and have the specified values like so:
+例如，如果您的应用程序的会话包含 `name` 和 `status` 键，您可以如下断言两者都存在并具有指定值：
 
 ```php
 $response->assertSessionHasAll([
@@ -1934,7 +1934,7 @@ $response->assertSessionHasAll([
 <a name="assert-session-has-errors"></a>
 #### assertSessionHasErrors
 
-Assert that the session contains an error for the given `$keys`. If `$keys` is an associative array, assert that the session contains a specific error message (value) for each field (key). This method should be used when testing routes that flash validation errors to the session instead of returning them as a JSON structure:
+断言会话包含给定 `$keys` 的错误。如果 `$keys` 是关联数组，则断言会话针对每个字段（键）包含特定的错误消息（值）。当测试将验证错误闪存到会话而不是以 JSON 结构返回它们的路由时，应使用此方法：
 
 ```php
 $response->assertSessionHasErrors(
@@ -1942,13 +1942,13 @@ $response->assertSessionHasErrors(
 );
 ```
 
-For example, to assert that the `name` and `email` fields have validation error messages that were flashed to the session, you may invoke the `assertSessionHasErrors` method like so:
+例如，要断言 `name` 和 `email` 字段具有已闪存到会话的验证错误消息，您可以如下调用 `assertSessionHasErrors` 方法：
 
 ```php
 $response->assertSessionHasErrors(['name', 'email']);
 ```
 
-Or, you may assert that a given field has a particular validation error message:
+或者，您可以断言给定字段具有特定的验证错误消息：
 
 ```php
 $response->assertSessionHasErrors([
@@ -1957,12 +1957,12 @@ $response->assertSessionHasErrors([
 ```
 
 > [!NOTE]
-> The more generic [assertInvalid](#assert-invalid) method may be used to assert that a response has validation errors returned as JSON **or** that errors were flashed to session storage.
+> 更通用的 [assertInvalid](#assert-invalid) 方法可用于断言响应具有以 JSON 返回的验证错误，**或者**错误被闪存到会话存储。
 
 <a name="assert-session-has-errors-in"></a>
 #### assertSessionHasErrorsIn
 
-Assert that the session contains an error for the given `$keys` within a specific [error bag](/docs/{{version}}/validation#named-error-bags). If `$keys` is an associative array, assert that the session contains a specific error message (value) for each field (key), within the error bag:
+断言会话在特定[错误包](/docs/{{version}}/validation#named-error-bags)中具有给定 `$keys` 的错误。如果 `$keys` 是关联数组，则断言会话在该错误包中针对每个字段（键）包含特定的错误消息（值）：
 
 ```php
 $response->assertSessionHasErrorsIn($errorBag, $keys = [], $format = null);
@@ -1971,7 +1971,7 @@ $response->assertSessionHasErrorsIn($errorBag, $keys = [], $format = null);
 <a name="assert-session-has-no-errors"></a>
 #### assertSessionHasNoErrors
 
-Assert that the session has no validation errors:
+断言会话没有验证错误：
 
 ```php
 $response->assertSessionHasNoErrors();
@@ -1980,19 +1980,19 @@ $response->assertSessionHasNoErrors();
 <a name="assert-session-doesnt-have-errors"></a>
 #### assertSessionDoesntHaveErrors
 
-Assert that the session has no validation errors for the given keys:
+断言会话没有给定键的验证错误：
 
 ```php
 $response->assertSessionDoesntHaveErrors($keys = [], $format = null, $errorBag = 'default');
 ```
 
 > [!NOTE]
-> The more generic [assertValid](#assert-valid) method may be used to assert that a response does not have validation errors that were returned as JSON **and** that no errors were flashed to session storage.
+> 更通用的 [assertValid](#assert-valid) 方法可用于断言响应不具有以 JSON 返回的验证错误，**并且**没有任何错误被闪存到会话存储。
 
 <a name="assert-session-missing"></a>
 #### assertSessionMissing
 
-Assert that the session does not contain the given key:
+断言会话不包含给定键：
 
 ```php
 $response->assertSessionMissing($key);
@@ -2001,7 +2001,7 @@ $response->assertSessionMissing($key);
 <a name="assert-session-missing-input"></a>
 #### assertSessionMissingInput
 
-Assert that the session is missing the given input key in the flashed input array:
+断言会话在闪存的输入数组中缺少给定输入键：
 
 ```php
 $response->assertSessionMissingInput($key);
@@ -2010,7 +2010,7 @@ $response->assertSessionMissingInput($key);
 <a name="assert-status"></a>
 #### assertStatus
 
-Assert that the response has a given HTTP status code:
+断言响应具有给定 HTTP 状态码：
 
 ```php
 $response->assertStatus($code);
@@ -2019,7 +2019,7 @@ $response->assertStatus($code);
 <a name="assert-successful"></a>
 #### assertSuccessful
 
-Assert that the response has a successful (>= 200 and < 300) HTTP status code:
+断言响应的 HTTP 状态码为成功（>= 200 且 < 300）：
 
 ```php
 $response->assertSuccessful();
@@ -2028,7 +2028,7 @@ $response->assertSuccessful();
 <a name="assert-too-many-requests"></a>
 #### assertTooManyRequests
 
-Assert that the response has a too many requests (429) HTTP status code:
+断言响应的 HTTP 状态码为 429（请求过多）：
 
 ```php
 $response->assertTooManyRequests();
@@ -2037,7 +2037,7 @@ $response->assertTooManyRequests();
 <a name="assert-unauthorized"></a>
 #### assertUnauthorized
 
-Assert that the response has an unauthorized (401) HTTP status code:
+断言响应的 HTTP 状态码为 401（未授权）：
 
 ```php
 $response->assertUnauthorized();
@@ -2046,7 +2046,7 @@ $response->assertUnauthorized();
 <a name="assert-unprocessable"></a>
 #### assertUnprocessable
 
-Assert that the response has an unprocessable entity (422) HTTP status code:
+断言响应的 HTTP 状态码为 422（无法处理的实体）：
 
 ```php
 $response->assertUnprocessable();
@@ -2055,7 +2055,7 @@ $response->assertUnprocessable();
 <a name="assert-unsupported-media-type"></a>
 #### assertUnsupportedMediaType
 
-Assert that the response has an unsupported media type (415) HTTP status code:
+断言响应的 HTTP 状态码为 415（不支持的媒体类型）：
 
 ```php
 $response->assertUnsupportedMediaType();
@@ -2064,7 +2064,7 @@ $response->assertUnsupportedMediaType();
 <a name="assert-valid"></a>
 #### assertValid
 
-Assert that the response has no validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+断言响应没有给定键的验证错误。此方法可用于对验证错误以 JSON 结构返回或验证错误已闪存到会话的响应进行断言：
 
 ```php
 // Assert that no validation errors are present...
@@ -2077,13 +2077,13 @@ $response->assertValid(['name', 'email']);
 <a name="assert-invalid"></a>
 #### assertInvalid
 
-Assert that the response has validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+断言响应具有给定键的验证错误。此方法可用于对验证错误以 JSON 结构返回或验证错误已闪存到会话的响应进行断言：
 
 ```php
 $response->assertInvalid(['name', 'email']);
 ```
 
-You may also assert that a given key has a particular validation error message. When doing so, you may provide the entire message or only a small portion of the message:
+您还可以断言给定键具有特定的验证错误消息。这样做时，您可以提供整个消息或仅消息的一小部分：
 
 ```php
 $response->assertInvalid([
@@ -2092,7 +2092,7 @@ $response->assertInvalid([
 ]);
 ```
 
-If you would like to assert that the given fields are the only fields with validation errors, you may use the `assertOnlyInvalid` method:
+如果您想断言给定字段是唯一存在验证错误的字段，可以使用 `assertOnlyInvalid` 方法：
 
 ```php
 $response->assertOnlyInvalid(['name', 'email']);
@@ -2101,13 +2101,13 @@ $response->assertOnlyInvalid(['name', 'email']);
 <a name="assert-view-has"></a>
 #### assertViewHas
 
-Assert that the response view contains a given piece of data:
+断言响应视图包含给定数据：
 
 ```php
 $response->assertViewHas($key, $value = null);
 ```
 
-Passing a closure as the second argument to the `assertViewHas` method will allow you to inspect and make assertions against a particular piece of view data:
+将闭包作为第二个参数传递给 `assertViewHas` 方法，可以让您检查并对特定视图数据进行断言：
 
 ```php
 $response->assertViewHas('user', function (User $user) {
@@ -2115,7 +2115,7 @@ $response->assertViewHas('user', function (User $user) {
 });
 ```
 
-In addition, view data may be accessed as array variables on the response, allowing you to conveniently inspect it:
+此外，视图数据可以作为数组变量在响应上访问，让您可以方便地检查它：
 
 ```php tab=Pest
 expect($response['name'])->toBe('Taylor');
@@ -2128,13 +2128,13 @@ $this->assertEquals('Taylor', $response['name']);
 <a name="assert-view-has-all"></a>
 #### assertViewHasAll
 
-Assert that the response view has a given list of data:
+断言响应视图具有给定数据列表：
 
 ```php
 $response->assertViewHasAll(array $data);
 ```
 
-This method may be used to assert that the view simply contains data matching the given keys:
+此方法可用于断言视图仅包含与给定键匹配的数据：
 
 ```php
 $response->assertViewHasAll([
@@ -2143,7 +2143,7 @@ $response->assertViewHasAll([
 ]);
 ```
 
-Or, you may assert that the view data is present and has specific values:
+或者，您可以断言视图数据存在并具有特定值：
 
 ```php
 $response->assertViewHasAll([
@@ -2155,7 +2155,7 @@ $response->assertViewHasAll([
 <a name="assert-view-is"></a>
 #### assertViewIs
 
-Assert that the given view was returned by the route:
+断言路由返回了给定视图：
 
 ```php
 $response->assertViewIs($value);
@@ -2164,21 +2164,21 @@ $response->assertViewIs($value);
 <a name="assert-view-missing"></a>
 #### assertViewMissing
 
-Assert that the given data key was not made available to the view returned in the application's response:
+断言给定数据键未提供给应用程序响应中返回的视图：
 
 ```php
 $response->assertViewMissing($key);
 ```
 
 <a name="authentication-assertions"></a>
-### Authentication Assertions
+### 认证断言
 
-Laravel also provides a variety of authentication related assertions that you may utilize within your application's feature tests. Note that these methods are invoked on the test class itself and not the `Illuminate\Testing\TestResponse` instance returned by methods such as `get` and `post`.
+Laravel 还提供了各种与认证相关的断言，您可以在应用程序的功能测试中使用它们。请注意，这些方法是在测试类本身上调用的，而不是在 `get` 和 `post` 等方法返回的 `Illuminate\Testing\TestResponse` 实例上调用。
 
 <a name="assert-authenticated"></a>
 #### assertAuthenticated
 
-Assert that a user is authenticated:
+断言用户已通过认证：
 
 ```php
 $this->assertAuthenticated($guard = null);
@@ -2187,7 +2187,7 @@ $this->assertAuthenticated($guard = null);
 <a name="assert-guest"></a>
 #### assertGuest
 
-Assert that a user is not authenticated:
+断言用户未通过认证：
 
 ```php
 $this->assertGuest($guard = null);
@@ -2196,21 +2196,21 @@ $this->assertGuest($guard = null);
 <a name="assert-authenticated-as"></a>
 #### assertAuthenticatedAs
 
-Assert that a specific user is authenticated:
+断言指定用户已通过认证：
 
 ```php
 $this->assertAuthenticatedAs($user, $guard = null);
 ```
 
 <a name="validation-assertions"></a>
-## Validation Assertions
+## 验证断言
 
-Laravel provides two primary validation related assertions that you may use to ensure the data provided in your request was either valid or invalid.
+Laravel 提供了两个主要的与验证相关的断言，可用于确保请求中提供的数据是有效的或无效的。
 
 <a name="validation-assert-valid"></a>
 #### assertValid
 
-Assert that the response has no validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+断言响应没有给定键的验证错误。此方法可用于对验证错误以 JSON 结构返回或验证错误已闪存到会话的响应进行断言：
 
 ```php
 // Assert that no validation errors are present...
@@ -2223,13 +2223,13 @@ $response->assertValid(['name', 'email']);
 <a name="validation-assert-invalid"></a>
 #### assertInvalid
 
-Assert that the response has validation errors for the given keys. This method may be used for asserting against responses where the validation errors are returned as a JSON structure or where the validation errors have been flashed to the session:
+断言响应具有给定键的验证错误。此方法可用于对验证错误以 JSON 结构返回或验证错误已闪存到会话的响应进行断言：
 
 ```php
 $response->assertInvalid(['name', 'email']);
 ```
 
-You may also assert that a given key has a particular validation error message. When doing so, you may provide the entire message or only a small portion of the message:
+您还可以断言给定键具有特定的验证错误消息。这样做时，您可以提供整个消息或仅消息的一小部分：
 
 ```php
 $response->assertInvalid([
