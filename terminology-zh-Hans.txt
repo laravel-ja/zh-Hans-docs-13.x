@@ -57,3 +57,11 @@
 # callout = 标注框 / spinner = 旋转指示器 / ghost text = 幽灵文本 / Textarea = 文本域
 # Stream 見出し = 流式输出 / 見出し「Prompts」は Laravel Prompts のまま英語
 #
+# 翻訳中に確定した用語（第6波・2026-12-22）
+# Overlay Checkout = 覆盖层 Checkout / Inline Checkout = 内嵌 Checkout / Guest Checkouts = 访客 Checkout
+# Paddle Sandbox = Paddle 沙盒 / credit = 贷记 / receipt = 收据 / widget = 小部件 / generic trial = 通用试用
+# dashboard = 仪表板 / past due = 逾期 / trigram = 三元组 / embedder = 嵌入器 / faceted filtering = 分面过滤
+# user provider = 用户提供者 / Device Authorization Grant = 设备授权许可 / purge = 清除
+# queued event listener = 队列化的事件监听器 / contract = 契约 / interface = 接口 / subscriber = 订阅者
+# scoped event fakes = 作用域事件伪造
+#

@@ -1,114 +1,114 @@
 # Laravel Cashier (Paddle)
 
-- [Introduction](#introduction)
-- [Upgrading Cashier](#upgrading-cashier)
-- [Installation](#installation)
-    - [Paddle Sandbox](#paddle-sandbox)
-- [Configuration](#configuration)
-    - [Billable Model](#billable-model)
-    - [API Keys](#api-keys)
+- [简介](#introduction)
+- [升级 Cashier](#upgrading-cashier)
+- [安装](#installation)
+    - [Paddle 沙盒](#paddle-sandbox)
+- [配置](#configuration)
+    - [可计费模型](#billable-model)
+    - [API 密钥](#api-keys)
     - [Paddle JS](#paddle-js)
-    - [Currency Configuration](#currency-configuration)
-    - [Overriding Default Models](#overriding-default-models)
-- [Quickstart](#quickstart)
-    - [Selling Products](#quickstart-selling-products)
-    - [Selling Subscriptions](#quickstart-selling-subscriptions)
-- [Checkout Sessions](#checkout-sessions)
-    - [Overlay Checkout](#overlay-checkout)
-    - [Inline Checkout](#inline-checkout)
-    - [Guest Checkouts](#guest-checkouts)
-- [Price Previews](#price-previews)
-    - [Customer Price Previews](#customer-price-previews)
-    - [Discounts](#price-discounts)
-- [Customers](#customers)
-    - [Customer Defaults](#customer-defaults)
-    - [Retrieving Customers](#retrieving-customers)
-    - [Creating Customers](#creating-customers)
-- [Subscriptions](#subscriptions)
-    - [Creating Subscriptions](#creating-subscriptions)
-    - [Checking Subscription Status](#checking-subscription-status)
-    - [Subscription Single Charges](#subscription-single-charges)
-    - [Updating Payment Information](#updating-payment-information)
-    - [Changing Plans](#changing-plans)
-    - [Subscription Quantity](#subscription-quantity)
-    - [Subscriptions With Multiple Products](#subscriptions-with-multiple-products)
-    - [Multiple Subscriptions](#multiple-subscriptions)
-    - [Pausing Subscriptions](#pausing-subscriptions)
-    - [Canceling Subscriptions](#canceling-subscriptions)
-- [Subscription Trials](#subscription-trials)
-    - [With Payment Method Up Front](#with-payment-method-up-front)
-    - [Without Payment Method Up Front](#without-payment-method-up-front)
-    - [Extend or Activate a Trial](#extend-or-activate-a-trial)
-- [Handling Paddle Webhooks](#handling-paddle-webhooks)
-    - [Defining Webhook Event Handlers](#defining-webhook-event-handlers)
-    - [Verifying Webhook Signatures](#verifying-webhook-signatures)
-- [Single Charges](#single-charges)
-    - [Charging for Products](#charging-for-products)
-    - [Refunding Transactions](#refunding-transactions)
-    - [Crediting Transactions](#crediting-transactions)
-- [Transactions](#transactions)
-    - [Past and Upcoming Payments](#past-and-upcoming-payments)
-- [Testing](#testing)
+    - [货币配置](#currency-configuration)
+    - [覆盖默认模型](#overriding-default-models)
+- [快速开始](#quickstart)
+    - [销售产品](#quickstart-selling-products)
+    - [销售订阅](#quickstart-selling-subscriptions)
+- [Checkout 会话](#checkout-sessions)
+    - [覆盖层 Checkout](#overlay-checkout)
+    - [内嵌 Checkout](#inline-checkout)
+    - [访客 Checkout](#guest-checkouts)
+- [价格预览](#price-previews)
+    - [客户价格预览](#customer-price-previews)
+    - [折扣](#price-discounts)
+- [客户](#customers)
+    - [客户默认值](#customer-defaults)
+    - [检索客户](#retrieving-customers)
+    - [创建客户](#creating-customers)
+- [订阅](#subscriptions)
+    - [创建订阅](#creating-subscriptions)
+    - [检查订阅状态](#checking-subscription-status)
+    - [订阅单次收费](#subscription-single-charges)
+    - [更新支付信息](#updating-payment-information)
+    - [更改计划](#changing-plans)
+    - [订阅数量](#subscription-quantity)
+    - [包含多个产品的订阅](#subscriptions-with-multiple-products)
+    - [多个订阅](#multiple-subscriptions)
+    - [暂停订阅](#pausing-subscriptions)
+    - [取消订阅](#canceling-subscriptions)
+- [订阅试用](#subscription-trials)
+    - [预先提供支付方式](#with-payment-method-up-front)
+    - [无需预先提供支付方式](#without-payment-method-up-front)
+    - [延长或激活试用](#extend-or-activate-a-trial)
+- [处理 Paddle Webhook](#handling-paddle-webhooks)
+    - [定义 Webhook 事件处理器](#defining-webhook-event-handlers)
+    - [验证 Webhook 签名](#verifying-webhook-signatures)
+- [单次收费](#single-charges)
+    - [为产品收费](#charging-for-products)
+    - [退款交易](#refunding-transactions)
+    - [贷记交易](#crediting-transactions)
+- [交易](#transactions)
+    - [过去和未来的付款](#past-and-upcoming-payments)
+- [测试](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
 > [!WARNING]
-> This documentation is for Cashier Paddle 2.x's integration with Paddle Billing. If you're still using Paddle Classic, you should use [Cashier Paddle 1.x](https://github.com/laravel/cashier-paddle/tree/1.x).
+> 本文档适用于 Cashier Paddle 2.x 与 Paddle Billing 的集成。如果您仍在使用 Paddle Classic，则应该使用 [Cashier Paddle 1.x](https://github.com/laravel/cashier-paddle/tree/1.x)。
 
-[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) provides an expressive, fluent interface to [Paddle's](https://paddle.com) subscription billing services. It handles almost all of the boilerplate subscription billing code you are dreading. In addition to basic subscription management, Cashier can handle: swapping subscriptions, subscription "quantities", subscription pausing, cancelation grace periods, and more.
+[Laravel Cashier Paddle](https://github.com/laravel/cashier-paddle) 为 [Paddle](https://paddle.com) 的订阅计费服务提供了富有表现力、流畅的接口。它几乎处理了您一直害怕编写的所有订阅计费样板代码。除了基本的订阅管理之外，Cashier 还可以处理：切换订阅、订阅“数量”、暂停订阅、取消宽限期等。
 
-Before digging into Cashier Paddle, we recommend you also review Paddle's [concept guides](https://developer.paddle.com/concepts/overview) and [API documentation](https://developer.paddle.com/api-reference/overview).
+在深入了解 Cashier Paddle 之前，我们建议您还阅读 Paddle 的[概念指南](https://developer.paddle.com/concepts/overview)和 [API 文档](https://developer.paddle.com/api-reference/overview)。
 
 <a name="upgrading-cashier"></a>
-## Upgrading Cashier
+## 升级 Cashier
 
-When upgrading to a new version of Cashier, it's important that you carefully review [the upgrade guide](https://github.com/laravel/cashier-paddle/blob/master/UPGRADE.md).
+升级到新版本的 Cashier 时，仔细阅读[升级指南](https://github.com/laravel/cashier-paddle/blob/master/UPGRADE.md)非常重要。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-First, install the Cashier package for Paddle using the Composer package manager:
+首先，使用 Composer 包管理器安装 Paddle 的 Cashier 包：
 
 ```shell
 composer require laravel/cashier-paddle
 ```
 
-Next, you should publish the Cashier migration files using the `vendor:publish` Artisan command:
+接下来，您应该使用 `vendor:publish` Artisan 命令发布 Cashier 迁移文件：
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
 ```
 
-Then, you should run your application's database migrations. The Cashier migrations will create a new `customers` table. In addition, new `subscriptions` and `subscription_items` tables will be created to store all of your customer's subscriptions. Lastly, a new `transactions` table will be created to store all of the Paddle transactions associated with your customers:
+然后，您应该运行应用程序的数据库迁移。Cashier 迁移将创建一个新的 `customers` 表。此外，将创建新的 `subscriptions` 和 `subscription_items` 表来存储客户的所有订阅。最后，将创建一个新的 `transactions` 表来存储与客户关联的所有 Paddle 交易：
 
 ```shell
 php artisan migrate
 ```
 
 > [!WARNING]
-> To ensure Cashier properly handles all Paddle events, remember to [set up Cashier's webhook handling](#handling-paddle-webhooks).
+> 为确保 Cashier 正确处理所有 Paddle 事件，请记得[设置 Cashier 的 webhook 处理](#handling-paddle-webhooks)。
 
 <a name="paddle-sandbox"></a>
-### Paddle Sandbox
+### Paddle 沙盒
 
-During local and staging development, you should [register a Paddle Sandbox account](https://sandbox-login.paddle.com/signup). This account will give you a sandboxed environment to test and develop your applications without making actual payments. You may use Paddle's [test card numbers](https://developer.paddle.com/concepts/payment-methods/credit-debit-card#test-payment-method) to simulate various payment scenarios.
+在本地和预发布环境开发期间，您应该[注册一个 Paddle Sandbox 账户](https://sandbox-login.paddle.com/signup)。该账户将为您提供一个沙盒环境，以便在不进行实际支付的情况下测试和开发应用程序。您可以使用 Paddle 的[测试卡号](https://developer.paddle.com/concepts/payment-methods/credit-debit-card#test-payment-method)来模拟各种支付场景。
 
-When using the Paddle Sandbox environment, you should set the `PADDLE_SANDBOX` environment variable to `true` within your application's `.env` file:
+使用 Paddle Sandbox 环境时，您应该在应用程序的 `.env` 文件中将 `PADDLE_SANDBOX` 环境变量设置为 `true`：
 
 ```ini
 PADDLE_SANDBOX=true
 ```
 
-After you have finished developing your application you may [apply for a Paddle vendor account](https://paddle.com). Before your application is placed into production, Paddle will need to approve your application's domain.
+完成应用程序开发后，您可以[申请 Paddle 供应商账户](https://paddle.com)。在应用程序投入生产之前，Paddle 需要批准您应用程序的域名。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
 <a name="billable-model"></a>
-### Billable Model
+### 可计费模型
 
-Before using Cashier, you must add the `Billable` trait to your user model definition. This trait provides various methods to allow you to perform common billing tasks, such as creating subscriptions and updating payment method information:
+在使用 Cashier 之前，您必须将 `Billable` trait 添加到您的用户模型定义中。该 trait 提供了各种方法，让您可以执行常见的计费任务，例如创建订阅和更新支付方式信息：
 
 ```php
 use Laravel\Paddle\Billable;
@@ -119,7 +119,7 @@ class User extends Authenticatable
 }
 ```
 
-If you have billable entities that are not users, you may also add the trait to those classes:
+如果您拥有不是用户的可计费实体，您也可以将该 trait 添加到这些类：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -132,9 +132,9 @@ class Team extends Model
 ```
 
 <a name="api-keys"></a>
-### API Keys
+### API 密钥
 
-Next, you should configure your Paddle keys in your application's `.env` file. You can retrieve your Paddle API keys from the Paddle control panel:
+接下来，您应该在应用程序的 `.env` 文件中配置 Paddle 密钥。您可以从 Paddle 控制面板中获取 Paddle API 密钥：
 
 ```ini
 PADDLE_CLIENT_SIDE_TOKEN=your-paddle-client-side-token
@@ -144,14 +144,14 @@ PADDLE_WEBHOOK_SECRET="your-paddle-webhook-secret"
 PADDLE_SANDBOX=true
 ```
 
-The `PADDLE_SANDBOX` environment variable should be set to `true` when you are using [Paddle's Sandbox environment](#paddle-sandbox). The `PADDLE_SANDBOX` variable should be set to `false` if you are deploying your application to production and are using Paddle's live vendor environment.
+当您使用 [Paddle 的 Sandbox 环境](#paddle-sandbox)时，应将 `PADDLE_SANDBOX` 环境变量设置为 `true`。如果您将应用程序部署到生产环境并使用 Paddle 的实时供应商环境，则应将 `PADDLE_SANDBOX` 变量设置为 `false`。
 
-The `PADDLE_RETAIN_KEY` is optional and should only be set if you're using Paddle with [Retain](https://developer.paddle.com/concepts/retain/overview).
+`PADDLE_RETAIN_KEY` 是可选的，只有当您将 Paddle 与 [Retain](https://developer.paddle.com/concepts/retain/overview) 一起使用时才需要设置。
 
 <a name="paddle-js"></a>
 ### Paddle JS
 
-Paddle relies on its own JavaScript library to initiate the Paddle checkout widget. You can load the JavaScript library by placing the `@paddleJS` Blade directive right before your application layout's closing `</head>` tag:
+Paddle 依赖其自身的 JavaScript 库来初始化 Paddle checkout 小部件。您可以将 `@paddleJS` Blade 指令放在应用程序布局的结束 `</head>` 标签之前来加载该 JavaScript 库：
 
 ```blade
 <head>
@@ -162,21 +162,21 @@ Paddle relies on its own JavaScript library to initiate the Paddle checkout widg
 ```
 
 <a name="currency-configuration"></a>
-### Currency Configuration
+### 货币配置
 
-You can specify a locale to be used when formatting money values for display on invoices. Internally, Cashier utilizes [PHP's `NumberFormatter` class](https://www.php.net/manual/en/class.numberformatter.php) to set the currency locale:
+您可以指定一个区域设置，用于格式化发票上显示的金额值。在内部，Cashier 使用 [PHP 的 `NumberFormatter` 类](https://www.php.net/manual/en/class.numberformatter.php)来设置货币的区域设置：
 
 ```ini
 CASHIER_CURRENCY_LOCALE=nl_BE
 ```
 
 > [!WARNING]
-> In order to use locales other than `en`, ensure the `ext-intl` PHP extension is installed and configured on your server.
+> 要使用除 `en` 以外的区域设置，请确保服务器上已安装并配置了 `ext-intl` PHP 扩展。
 
 <a name="overriding-default-models"></a>
-### Overriding Default Models
+### 覆盖默认模型
 
-You are free to extend the models used internally by Cashier by defining your own model and extending the corresponding Cashier model:
+您可以自由地扩展 Cashier 内部使用的模型，只需定义您自己的模型并继承相应的 Cashier 模型：
 
 ```php
 use Laravel\Paddle\Subscription as CashierSubscription;
@@ -187,7 +187,7 @@ class Subscription extends CashierSubscription
 }
 ```
 
-After defining your model, you may instruct Cashier to use your custom model via the `Laravel\Paddle\Cashier` class. Typically, you should inform Cashier about your custom models in the `boot` method of your application's `App\Providers\AppServiceProvider` class:
+定义模型后，您可以通过 `Laravel\Paddle\Cashier` 类指示 Cashier 使用您的自定义模型。通常，您应该在应用程序的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中告知 Cashier 您的自定义模型：
 
 ```php
 use App\Models\Cashier\Subscription;
@@ -204,17 +204,17 @@ public function boot(): void
 ```
 
 <a name="quickstart"></a>
-## Quickstart
+## 快速开始
 
 <a name="quickstart-selling-products"></a>
-### Selling Products
+### 销售产品
 
 > [!NOTE]
-> Before utilizing Paddle Checkout, you should define Products with fixed prices in your Paddle dashboard. In addition, you should [configure Paddle's webhook handling](#handling-paddle-webhooks).
+> 在使用 Paddle Checkout 之前，您应该在 Paddle 仪表板中定义具有固定价格的产品。此外，您还应[配置 Paddle 的 webhook 处理](#handling-paddle-webhooks)。
 
-Offering product and subscription billing via your application can be intimidating. However, thanks to Cashier and [Paddle's Checkout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout), you can easily build modern, robust payment integrations.
+通过应用程序提供产品和订阅计费可能会令人生畏。但是，多亏了 Cashier 和 [Paddle 的 Checkout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout)，您可以轻松构建现代、稳健的支付集成。
 
-To charge customers for non-recurring, single-charge products, we'll utilize Cashier to charge customers with Paddle's Checkout Overlay, where they will provide their payment details and confirm their purchase. Once the payment has been made via the Checkout Overlay, the customer will be redirected to a success URL of your choosing within your application:
+要向客户收取非经常性的单次收费产品费用，我们将使用 Cashier 通过 Paddle 的 Checkout Overlay 向客户收费，客户将在其中提供支付详细信息并确认购买。一旦通过 Checkout Overlay 完成支付，客户将被重定向到您在应用程序中选择的成功 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -227,11 +227,11 @@ Route::get('/buy', function (Request $request) {
 })->name('checkout');
 ```
 
-As you can see in the example above, we will utilize Cashier's provided `checkout` method to create a checkout object to present the customer the Paddle Checkout Overlay for a given "price identifier". When using Paddle, "prices" refer to [defined prices for specific products](https://developer.paddle.com/build/products/create-products-prices).
+如您在上例中所见，我们将使用 Cashier 提供的 `checkout` 方法创建一个 checkout 对象，以便针对给定的“价格标识符”向客户展示 Paddle Checkout Overlay。使用 Paddle 时，“价格”指的是[为特定产品定义的价格](https://developer.paddle.com/build/products/create-products-prices)。
 
-If necessary, the `checkout` method will automatically create a customer in Paddle and connect that Paddle customer record to the corresponding user in your application's database. After completing the checkout session, the customer will be redirected to a dedicated success page where you can display an informational message to the customer.
+如有必要，`checkout` 方法会自动在 Paddle 中创建客户，并将该 Paddle 客户记录关联到您应用程序数据库中相应的用户。完成 checkout 会话后，客户将被重定向到一个专用的成功页面，您可以在该页面中向客户显示信息性消息。
 
-In the `buy` view, we will include a button to display the Checkout Overlay. The `paddle-button` Blade component is included with Cashier Paddle; however, you may also [manually render an overlay checkout](#manually-rendering-an-overlay-checkout):
+在 `buy` 视图中，我们将包含一个用于显示 Checkout Overlay 的按钮。Cashier Paddle 附带了 `paddle-button` Blade 组件；不过，您也可以[手动渲染覆盖层 checkout](#manually-rendering-an-overlay-checkout)：
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -240,11 +240,11 @@ In the `buy` view, we will include a button to display the Checkout Overlay. The
 ```
 
 <a name="providing-meta-data-to-paddle-checkout"></a>
-#### Providing Meta Data to Paddle Checkout
+#### 向 Paddle Checkout 提供元数据
 
-When selling products, it's common to keep track of completed orders and purchased products via `Cart` and `Order` models defined by your own application. When redirecting customers to Paddle's Checkout Overlay to complete a purchase, you may need to provide an existing order identifier so that you can associate the completed purchase with the corresponding order when the customer is redirected back to your application.
+销售产品时，通常通过您自己应用程序定义的 `Cart` 和 `Order` 模型来跟踪已完成的订单和已购买的产品。当将客户重定向到 Paddle 的 Checkout Overlay 以完成购买时，您可能需要提供现有的订单标识符，以便在客户被重定向回您的应用程序时，将已完成的购买与相应的订单关联起来。
 
-To accomplish this, you may provide an array of custom data to the `checkout` method. Let's imagine that a pending `Order` is created within our application when a user begins the checkout process. Remember, the `Cart` and `Order` models in this example are illustrative and not provided by Cashier. You are free to implement these concepts based on the needs of your own application:
+为此，您可以向 `checkout` 方法提供一个自定义数据数组。假设当用户开始 checkout 流程时，我们的应用程序中会创建一个待处理的 `Order`。请记住，本示例中的 `Cart` 和 `Order` 模型仅用于说明，并非由 Cashier 提供。您可以自由地根据自己应用程序的需求来实现这些概念：
 
 ```php
 use App\Models\Cart;
@@ -265,11 +265,11 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 })->name('checkout');
 ```
 
-As you can see in the example above, when a user begins the checkout process, we will provide all of the cart / order's associated Paddle price identifiers to the `checkout` method. Of course, your application is responsible for associating these items with the "shopping cart" or order as a customer adds them. We also provide the order's ID to the Paddle Checkout Overlay via the `customData` method.
+如您在上例中所见，当用户开始 checkout 流程时，我们会将购物车 / 订单关联的所有 Paddle 价格标识符提供给 `checkout` 方法。当然，您的应用程序负责在客户添加商品时将这些项目与“购物车”或订单关联起来。我们还通过 `customData` 方法将订单的 ID 提供给 Paddle Checkout Overlay。
 
-Of course, you will likely want to mark the order as "complete" once the customer has finished the checkout process. To accomplish this, you may listen to the webhooks dispatched by Paddle and raised via events by Cashier to store order information in your database.
+当然，当客户完成 checkout 流程后，您可能希望将该订单标记为“完成”。为此，您可以监听由 Paddle 分发并由 Cashier 以事件形式触发的 webhook，以便将订单信息存储到数据库中。
 
-To get started, listen for the `TransactionCompleted` event dispatched by Cashier. Typically, you should register the event listener in the `boot` method of your application's `AppServiceProvider`:
+首先，请监听 Cashier 分发的 `TransactionCompleted` 事件。通常，您应该在应用程序的 `AppServiceProvider` 的 `boot` 方法中注册该事件监听器：
 
 ```php
 use App\Listeners\CompleteOrder;
@@ -285,7 +285,7 @@ public function boot(): void
 }
 ```
 
-In this example, the `CompleteOrder` listener might look like the following:
+在本例中，`CompleteOrder` 监听器可能如下所示：
 
 ```php
 namespace App\Listeners;
@@ -310,19 +310,19 @@ class CompleteOrder
 }
 ```
 
-Please refer to Paddle's documentation for more information on the [data contained by the `transaction.completed` event](https://developer.paddle.com/webhooks/transactions/transaction-completed).
+有关 [`transaction.completed` 事件所包含的数据](https://developer.paddle.com/webhooks/transactions/transaction-completed)的更多信息，请参阅 Paddle 的文档。
 
 <a name="quickstart-selling-subscriptions"></a>
-### Selling Subscriptions
+### 销售订阅
 
 > [!NOTE]
-> Before utilizing Paddle Checkout, you should define Products with fixed prices in your Paddle dashboard. In addition, you should [configure Paddle's webhook handling](#handling-paddle-webhooks).
+> 在使用 Paddle Checkout 之前，您应该在 Paddle 仪表板中定义具有固定价格的产品。此外，您还应[配置 Paddle 的 webhook 处理](#handling-paddle-webhooks)。
 
-Offering product and subscription billing via your application can be intimidating. However, thanks to Cashier and [Paddle's Checkout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout), you can easily build modern, robust payment integrations.
+通过应用程序提供产品和订阅计费可能会令人生畏。但是，多亏了 Cashier 和 [Paddle 的 Checkout Overlay](https://developer.paddle.com/concepts/sell/overlay-checkout)，您可以轻松构建现代、稳健的支付集成。
 
-To learn how to sell subscriptions using Cashier and Paddle's Checkout Overlay, let's consider the simple scenario of a subscription service with a basic monthly (`price_basic_monthly`) and yearly (`price_basic_yearly`) plan. These two prices could be grouped under a "Basic" product (`pro_basic`) in our Paddle dashboard. In addition, our subscription service might offer an "Expert" plan as `pro_expert`.
+为了了解如何使用 Cashier 和 Paddle 的 Checkout Overlay 销售订阅，我们来看一个简单的场景：一个订阅服务具有基本的月度（`price_basic_monthly`）和年度（`price_basic_yearly`）计划。这两个价格可以在我们的 Paddle 仪表板中归入一个“Basic”产品（`pro_basic`）。此外，我们的订阅服务可能还提供一个“Expert”计划，标识为 `pro_expert`。
 
-First, let's discover how a customer can subscribe to our services. Of course, you can imagine the customer might click a "subscribe" button for the Basic plan on our application's pricing page. This button will invoke a Paddle Checkout Overlay for their chosen plan. To get started, let's initiate a checkout session via the `checkout` method:
+首先，让我们了解客户如何订阅我们的服务。可以想象，客户可能会点击我们应用程序定价页面上 Basic 计划的“订阅”按钮。该按钮将为所选计划调用 Paddle Checkout Overlay。首先，让我们通过 `checkout` 方法初始化一个 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -335,7 +335,7 @@ Route::get('/subscribe', function (Request $request) {
 })->name('subscribe');
 ```
 
-In the `subscribe` view, we will include a button to display the Checkout Overlay. The `paddle-button` Blade component is included with Cashier Paddle; however, you may also [manually render an overlay checkout](#manually-rendering-an-overlay-checkout):
+在 `subscribe` 视图中，我们将包含一个用于显示 Checkout Overlay 的按钮。Cashier Paddle 附带了 `paddle-button` Blade 组件；不过，您也可以[手动渲染覆盖层 checkout](#manually-rendering-an-overlay-checkout)：
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -343,9 +343,9 @@ In the `subscribe` view, we will include a button to display the Checkout Overla
 </x-paddle-button>
 ```
 
-Now, when the Subscribe button is clicked, the customer will be able to enter their payment details and initiate their subscription. To know when their subscription has actually started (since some payment methods require a few seconds to process), you should also [configure Cashier's webhook handling](#handling-paddle-webhooks).
+现在，当点击“订阅”按钮时，客户将能够输入其支付详细信息并开始订阅。为了了解他们的订阅何时真正开始（因为某些支付方式需要几秒钟来处理），您还应[配置 Cashier 的 webhook 处理](#handling-paddle-webhooks)。
 
-Now that customers can start subscriptions, we need to restrict certain portions of our application so that only subscribed users can access them. Of course, we can always determine a user's current subscription status via the `subscribed` method provided by Cashier's `Billable` trait:
+现在客户可以开始订阅了，我们需要限制应用程序的某些部分，以便只有已订阅的用户才能访问它们。当然，我们始终可以通过 Cashier 的 `Billable` trait 提供的 `subscribed` 方法来确定用户当前的订阅状态：
 
 ```blade
 @if ($user->subscribed())
@@ -353,7 +353,7 @@ Now that customers can start subscriptions, we need to restrict certain portions
 @endif
 ```
 
-We can even easily determine if a user is subscribed to specific product or price:
+我们甚至可以轻松地确定用户是否订阅了特定的产品或价格：
 
 ```blade
 @if ($user->subscribedToProduct('pro_basic'))
@@ -366,9 +366,9 @@ We can even easily determine if a user is subscribed to specific product or pric
 ```
 
 <a name="quickstart-building-a-subscribed-middleware"></a>
-#### Building a Subscribed Middleware
+#### 构建已订阅中间件
 
-For convenience, you may wish to create a [middleware](/docs/{{version}}/middleware) which determines if the incoming request is from a subscribed user. Once this middleware has been defined, you may easily assign it to a route to prevent users that are not subscribed from accessing the route:
+为了方便，您可能希望创建一个[中间件](/docs/{{version}}/middleware)来判断传入请求是否来自已订阅的用户。定义此中间件后，您可以轻松地将其分配给路由，以阻止未订阅的用户访问该路由：
 
 ```php
 <?php
@@ -396,7 +396,7 @@ class Subscribed
 }
 ```
 
-Once the middleware has been defined, you may assign it to a route:
+定义中间件后，您可以将其分配给路由：
 
 ```php
 use App\Http\Middleware\Subscribed;
@@ -407,9 +407,9 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="quickstart-allowing-customers-to-manage-their-billing-plan"></a>
-#### Allowing Customers to Manage Their Billing Plan
+#### 允许客户管理其计费计划
 
-Of course, customers may want to change their subscription plan to another product or "tier". In our example from above, we'd want to allow the customer to change their plan from a monthly subscription to a yearly subscription. For this you'll need to implement something like a button that leads to the below route:
+当然，客户可能希望将其订阅计划更改为其他产品或“层级”。在上面的示例中，我们希望允许客户将其计划从月度订阅更改为年度订阅。为此，您需要实现一个类似按钮的东西，点击后跳转到下面的路由：
 
 ```php
 use Illuminate\Http\Request;
@@ -421,7 +421,7 @@ Route::put('/subscription/{price}/swap', function (Request $request, $price) {
 })->name('subscription.swap');
 ```
 
-Besides swapping plans you'll also need to allow your customers to cancel their subscription. Like swapping plans, provide a button that leads to the following route:
+除了切换计划之外，您还需要允许客户取消其订阅。与切换计划类似，提供一个指向以下路由的按钮：
 
 ```php
 use Illuminate\Http\Request;
@@ -433,22 +433,22 @@ Route::put('/subscription/cancel', function (Request $request, $price) {
 })->name('subscription.cancel');
 ```
 
-And now your subscription will get canceled at the end of its billing period.
+现在，您的订阅将在其计费周期结束时被取消。
 
 > [!NOTE]
-> As long as you have configured Cashier's webhook handling, Cashier will automatically keep your application's Cashier-related database tables in sync by inspecting the incoming webhooks from Paddle. So, for example, when you cancel a customer's subscription via Paddle's dashboard, Cashier will receive the corresponding webhook and mark the subscription as "canceled" in your application's database.
+> 只要您已配置 Cashier 的 webhook 处理，Cashier 就会通过检查来自 Paddle 的传入 webhook，自动保持应用程序中与 Cashier 相关的数据库表同步。因此，例如，当您通过 Paddle 仪表板取消客户的订阅时，Cashier 将收到相应的 webhook，并在应用程序的数据库中将该订阅标记为“canceled”。
 
 <a name="checkout-sessions"></a>
-## Checkout Sessions
+## Checkout 会话
 
-Most operations to bill customers are performed using "checkouts" via Paddle's [Checkout Overlay widget](https://developer.paddle.com/build/checkout/build-overlay-checkout) or by utilizing [inline checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout).
+向客户收费的大多数操作都是通过 Paddle 的 [Checkout Overlay 小部件](https://developer.paddle.com/build/checkout/build-overlay-checkout)执行“checkout”，或者利用[内嵌 checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout)来完成的。
 
-Before processing checkout payments using Paddle, you should define your application's [default payment link](https://developer.paddle.com/build/transactions/default-payment-link#set-default-link) in your Paddle checkout settings dashboard.
+在使用 Paddle 处理 checkout 支付之前，您应该在 Paddle checkout 设置仪表板中定义应用程序的[默认支付链接](https://developer.paddle.com/build/transactions/default-payment-link#set-default-link)。
 
 <a name="overlay-checkout"></a>
-### Overlay Checkout
+### 覆盖层 Checkout
 
-Before displaying the Checkout Overlay widget, you must generate a checkout session using Cashier. A checkout session will inform the checkout widget of the billing operation that should be performed:
+在显示 Checkout Overlay 小部件之前，您必须使用 Cashier 生成一个 checkout 会话。checkout 会话会告知 checkout 小部件应执行的计费操作：
 
 ```php
 use Illuminate\Http\Request;
@@ -461,7 +461,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Cashier includes a `paddle-button` [Blade component](/docs/{{version}}/blade#components). You may pass the checkout session to this component as a "prop". Then, when this button is clicked, Paddle's checkout widget will be displayed:
+Cashier 包含一个 `paddle-button` [Blade 组件](/docs/{{version}}/blade#components)。您可以将 checkout 会话作为“prop”传递给该组件。然后，当点击该按钮时，将显示 Paddle 的 checkout 小部件：
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -469,7 +469,7 @@ Cashier includes a `paddle-button` [Blade component](/docs/{{version}}/blade#com
 </x-paddle-button>
 ```
 
-By default, this will display the widget using Paddle's default styling. You can customize the widget by adding [Paddle supported attributes](https://developer.paddle.com/paddlejs/html-data-attributes) like the `data-theme='light'` attribute to the component:
+默认情况下，这将使用 Paddle 的默认样式显示小部件。您可以通过向组件添加 [Paddle 支持的属性](https://developer.paddle.com/paddlejs/html-data-attributes)（例如 `data-theme='light'` 属性）来自定义小部件：
 
 ```html
 <x-paddle-button :checkout="$checkout" class="px-8 py-4" data-theme="light">
@@ -477,15 +477,15 @@ By default, this will display the widget using Paddle's default styling. You can
 </x-paddle-button>
 ```
 
-The Paddle checkout widget is asynchronous. Once the user creates a subscription within the widget, Paddle will send your application a webhook so that you may properly update the subscription state in your application's database. Therefore, it's important that you properly [set up webhooks](#handling-paddle-webhooks) to accommodate for state changes from Paddle.
+Paddle checkout 小部件是异步的。一旦用户在小部件中创建订阅，Paddle 将向您的应用程序发送一个 webhook，以便您正确地更新应用程序数据库中的订阅状态。因此，正确[设置 webhook](#handling-paddle-webhooks)以应对来自 Paddle 的状态变更非常重要。
 
 > [!WARNING]
-> After a subscription state change, the delay for receiving the corresponding webhook is typically minimal but you should account for this in your application by considering that your user's subscription might not be immediately available after completing the checkout.
+> 订阅状态变更后，接收相应 webhook 的延迟通常很小，但您应该在应用程序中考虑到这一点，因为用户完成 checkout 后其订阅可能不会立即可用。
 
 <a name="manually-rendering-an-overlay-checkout"></a>
-#### Manually Rendering an Overlay Checkout
+#### 手动渲染覆盖层 Checkout
 
-You may also manually render an overlay checkout without using Laravel's built-in Blade components. To get started, generate the checkout session [as demonstrated in previous examples](#overlay-checkout):
+您也可以在不使用 Laravel 内置 Blade 组件的情况下手动渲染覆盖层 checkout。首先，[如前面的示例所示](#overlay-checkout)生成 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -498,7 +498,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Next, you may use Paddle.js to initialize the checkout. In this example, we will create a link that is assigned the `paddle_button` class. Paddle.js will detect this class and display the overlay checkout when the link is clicked:
+接下来，您可以使用 Paddle.js 初始化 checkout。在本例中，我们将创建一个被赋予 `paddle_button` 类的链接。Paddle.js 将检测该类，并在点击链接时显示覆盖层 checkout：
 
 ```blade
 <?php
@@ -520,11 +520,11 @@ $custom = $checkout->getCustomData();
 ```
 
 <a name="inline-checkout"></a>
-### Inline Checkout
+### 内嵌 Checkout
 
-If you don't want to make use of Paddle's "overlay" style checkout widget, Paddle also provides the option to display the widget inline. While this approach does not allow you to adjust any of the checkout's HTML fields, it allows you to embed the widget within your application.
+如果您不想使用 Paddle 的“覆盖层”样式 checkout 小部件，Paddle 还提供了内嵌显示该小部件的选项。虽然此方法不允许您调整 checkout 的任何 HTML 字段，但它允许您将小部件嵌入到应用程序中。
 
-To make it easy for you to get started with inline checkout, Cashier includes a `paddle-checkout` Blade component. To get started, you should [generate a checkout session](#overlay-checkout):
+为了让您轻松开始使用内嵌 checkout，Cashier 包含一个 `paddle-checkout` Blade 组件。首先，您应该[生成一个 checkout 会话](#overlay-checkout)：
 
 ```php
 use Illuminate\Http\Request;
@@ -537,24 +537,24 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Then, you may pass the checkout session to the component's `checkout` attribute:
+然后，您可以将 checkout 会话传递给组件的 `checkout` 属性：
 
 ```blade
 <x-paddle-checkout :checkout="$checkout" class="w-full" />
 ```
 
-To adjust the height of the inline checkout component, you may pass the `height` attribute to the Blade component:
+要调整内嵌 checkout 组件的高度，您可以将 `height` 属性传递给 Blade 组件：
 
 ```blade
 <x-paddle-checkout :checkout="$checkout" class="w-full" height="500" />
 ```
 
-Please consult Paddle's [guide on Inline Checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout) and [available checkout settings](https://developer.paddle.com/build/checkout/set-up-checkout-default-settings) for further details on the inline checkout's customization options.
+有关内嵌 checkout 自定义选项的更多详细信息，请查阅 Paddle 的[内嵌 Checkout 指南](https://developer.paddle.com/build/checkout/build-branded-inline-checkout)和[可用的 checkout 设置](https://developer.paddle.com/build/checkout/set-up-checkout-default-settings)。
 
 <a name="manually-rendering-an-inline-checkout"></a>
-#### Manually Rendering an Inline Checkout
+#### 手动渲染内嵌 Checkout
 
-You may also manually render an inline checkout without using Laravel's built-in Blade components. To get started, generate the checkout session [as demonstrated in previous examples](#inline-checkout):
+您也可以在不使用 Laravel 内置 Blade 组件的情况下手动渲染内嵌 checkout。首先，[如前面的示例所示](#inline-checkout)生成 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -567,7 +567,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Next, you may use Paddle.js to initialize the checkout. In this example, we will demonstrate this using [Alpine.js](https://github.com/alpinejs/alpine); however, you are free to modify this example for your own frontend stack:
+接下来，您可以使用 Paddle.js 初始化 checkout。在本例中，我们将使用 [Alpine.js](https://github.com/alpinejs/alpine) 进行演示；不过，您可以自由地修改此示例以适应自己的前端技术栈：
 
 ```blade
 <?php
@@ -584,9 +584,9 @@ $options['settings']['frameInitialHeight'] = 366;
 ```
 
 <a name="guest-checkouts"></a>
-### Guest Checkouts
+### 访客 Checkout
 
-Sometimes, you may need to create a checkout session for users that do not need an account with your application. To do so, you may use the `guest` method:
+有时，您可能需要为不需要在您的应用程序中拥有账户的用户创建 checkout 会话。为此，您可以使用 `guest` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -600,12 +600,12 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-Then, you may provide the checkout session to the [Paddle button](#overlay-checkout) or [inline checkout](#inline-checkout) Blade components.
+然后，您可以将 checkout 会话提供给 [Paddle 按钮](#overlay-checkout)或[内嵌 checkout](#inline-checkout) Blade 组件。
 
 <a name="price-previews"></a>
-## Price Previews
+## 价格预览
 
-Paddle allows you to customize prices per currency, essentially allowing you to configure different prices for different countries. Cashier Paddle allows you to retrieve all of these prices using the `previewPrices` method. This method accepts the price IDs you wish to retrieve prices for:
+Paddle 允许您按货币自定义价格，实质上允许您为不同国家/地区配置不同的价格。Cashier Paddle 允许您使用 `previewPrices` 方法检索所有这些价格。该方法接受您希望检索价格的价格 ID：
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -613,7 +613,7 @@ use Laravel\Paddle\Cashier;
 $prices = Cashier::previewPrices(['pri_123', 'pri_456']);
 ```
 
-The currency will be determined based on the IP address of the request; however, you may optionally provide a specific country to retrieve prices for:
+货币将根据请求的 IP 地址确定；不过，您也可以选择提供特定的国家/地区来检索价格：
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -624,7 +624,7 @@ $prices = Cashier::previewPrices(['pri_123', 'pri_456'], ['address' => [
 ]]);
 ```
 
-After retrieving the prices you may display them however you wish:
+检索价格后，您可以根据需要显示它们：
 
 ```blade
 <ul>
@@ -634,7 +634,7 @@ After retrieving the prices you may display them however you wish:
 </ul>
 ```
 
-You may also display the subtotal price and tax amount separately:
+您还可以分别显示小计金额和税额：
 
 ```blade
 <ul>
@@ -644,12 +644,12 @@ You may also display the subtotal price and tax amount separately:
 </ul>
 ```
 
-For more information, [checkout Paddle's API documentation regarding price previews](https://developer.paddle.com/api-reference/pricing-preview/preview-prices).
+有关更多信息，请查阅 [Paddle 关于价格预览的 API 文档](https://developer.paddle.com/api-reference/pricing-preview/preview-prices)。
 
 <a name="customer-price-previews"></a>
-### Customer Price Previews
+### 客户价格预览
 
-If a user is already a customer and you would like to display the prices that apply to that customer, you may do so by retrieving the prices directly from the customer instance:
+如果用户已经是客户，并且您希望显示适用于该客户的价格，您可以直接从客户实例中检索价格：
 
 ```php
 use App\Models\User;
@@ -657,12 +657,12 @@ use App\Models\User;
 $prices = User::find(1)->previewPrices(['pri_123', 'pri_456']);
 ```
 
-Internally, Cashier will use the user's customer ID to retrieve the prices in their currency. So, for example, a user living in the United States will see prices in US dollars while a user in Belgium will see prices in Euros. If no matching currency can be found, the default currency of the product will be used. You can customize all prices of a product or subscription plan in the Paddle control panel.
+在内部，Cashier 将使用用户的客户 ID 来检索以其货币计价的价格。因此，例如，居住在美国的用户将看到以美元计价的价格，而比利时用户将看到以欧元计价的价格。如果找不到匹配的货币，则将使用产品的默认货币。您可以在 Paddle 控制面板中自定义产品或订阅计划的所有价格。
 
 <a name="price-discounts"></a>
-### Discounts
+### 折扣
 
-You may also choose to display prices after a discount. When calling the `previewPrices` method, you provide the discount ID via the `discount_id` option:
+您也可以选择显示折扣后的价格。调用 `previewPrices` 方法时，通过 `discount_id` 选项提供折扣 ID：
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -672,7 +672,7 @@ $prices = Cashier::previewPrices(['pri_123', 'pri_456'], [
 ]);
 ```
 
-Then, display the calculated prices:
+然后，显示计算出的价格：
 
 ```blade
 <ul>
@@ -683,12 +683,12 @@ Then, display the calculated prices:
 ```
 
 <a name="customers"></a>
-## Customers
+## 客户
 
 <a name="customer-defaults"></a>
-### Customer Defaults
+### 客户默认值
 
-Cashier allows you to define some useful defaults for your customers when creating checkout sessions. Setting these defaults allow you to pre-fill a customer's email address and name so that they can immediately move on to the payment portion of the checkout widget. You can set these defaults by overriding the following methods on your billable model:
+Cashier 允许您在创建 checkout 会话时为客户定义一些有用的默认值。设置这些默认值可以让您预填客户的电子邮件地址和姓名，以便他们可以立即进入 checkout 小部件的支付部分。您可以通过覆盖可计费模型上的以下方法来设置这些默认值：
 
 ```php
 /**
@@ -708,12 +708,12 @@ public function paddleEmail(): string|null
 }
 ```
 
-These defaults will be used for every action in Cashier that generates a [checkout session](#checkout-sessions).
+这些默认值将用于 Cashier 中生成 [checkout 会话](#checkout-sessions)的每个操作。
 
 <a name="retrieving-customers"></a>
-### Retrieving Customers
+### 检索客户
 
-You can retrieve a customer by their Paddle Customer ID using the `Cashier::findBillable` method. This method will return an instance of the billable model:
+您可以使用 `Cashier::findBillable` 方法按 Paddle 客户 ID 检索客户。该方法将返回一个可计费模型实例：
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -722,27 +722,27 @@ $user = Cashier::findBillable($customerId);
 ```
 
 <a name="creating-customers"></a>
-### Creating Customers
+### 创建客户
 
-Occasionally, you may wish to create a Paddle customer without beginning a subscription. You may accomplish this using the `createAsCustomer` method:
+有时，您可能希望创建一个 Paddle 客户而不开始订阅。您可以使用 `createAsCustomer` 方法来完成：
 
 ```php
 $customer = $user->createAsCustomer();
 ```
 
-An instance of `Laravel\Paddle\Customer` is returned. Once the customer has been created in Paddle, you may begin a subscription at a later date. You may provide an optional `$options` array to pass in any additional [customer creation parameters that are supported by the Paddle API](https://developer.paddle.com/api-reference/customers/create-customer):
+将返回一个 `Laravel\Paddle\Customer` 实例。在 Paddle 中创建客户后，您可以在以后的日期开始订阅。您可以提供一个可选的 `$options` 数组，以传入 [Paddle API 支持的任何其他客户创建参数](https://developer.paddle.com/api-reference/customers/create-customer)：
 
 ```php
 $customer = $user->createAsCustomer($options);
 ```
 
 <a name="subscriptions"></a>
-## Subscriptions
+## 订阅
 
 <a name="creating-subscriptions"></a>
-### Creating Subscriptions
+### 创建订阅
 
-To create a subscription, first retrieve an instance of your billable model from your database, which will typically be an instance of `App\Models\User`. Once you have retrieved the model instance, you may use the `subscribe` method to create the model's checkout session:
+要创建订阅，首先从数据库中检索可计费模型的实例，通常为 `App\Models\User` 实例。检索到模型实例后，您可以使用 `subscribe` 方法创建该模型的 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -755,9 +755,9 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-The first argument given to the `subscribe` method is the specific price the user is subscribing to. This value should correspond to the price's identifier in Paddle. The `returnTo` method accepts a URL that your user will be redirected to after they successfully complete the checkout. The second argument passed to the `subscribe` method should be the internal "type" of the subscription. If your application only offers a single subscription, you might call this `default` or `primary`. This subscription type is only for internal application usage and is not meant to be displayed to users. In addition, it should not contain spaces and it should never be changed after creating the subscription.
+传递给 `subscribe` 方法的第一个参数是用户要订阅的特定价格。该值应对应于该价格在 Paddle 中的标识符。`returnTo` 方法接受一个 URL，用户成功完成 checkout 后将重定向到该 URL。传递给 `subscribe` 方法的第二个参数应是订阅的内部“类型”。如果您的应用程序只提供单个订阅，您可以将其称为 `default` 或 `primary`。此订阅类型仅供应用程序内部使用，不用于向用户显示。此外，它不应包含空格，并且在创建订阅后永远不应更改。
 
-You may also provide an array of custom metadata regarding the subscription using the `customData` method:
+您还可以使用 `customData` 方法提供有关订阅的自定义元数据数组：
 
 ```php
 $checkout = $request->user()->subscribe($premium = 'pri_123', 'default')
@@ -765,7 +765,7 @@ $checkout = $request->user()->subscribe($premium = 'pri_123', 'default')
     ->returnTo(route('home'));
 ```
 
-Once a subscription checkout session has been created, the checkout session may be provided to the `paddle-button` [Blade component](#overlay-checkout) that is included with Cashier Paddle:
+创建订阅 checkout 会话后，可以将该 checkout 会话提供给 Cashier Paddle 附带的 `paddle-button` [Blade 组件](#overlay-checkout)：
 
 ```blade
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -773,12 +773,12 @@ Once a subscription checkout session has been created, the checkout session may 
 </x-paddle-button>
 ```
 
-After the user has finished their checkout, a `subscription_created` webhook will be dispatched from Paddle. Cashier will receive this webhook and set up the subscription for your customer. In order to make sure all webhooks are properly received and handled by your application, ensure you have properly [set up webhook handling](#handling-paddle-webhooks).
+用户完成 checkout 后，Paddle 将分发一个 `subscription_created` webhook。Cashier 将收到此 webhook 并为您的客户设置订阅。为了确保所有 webhook 都能被您的应用程序正确接收和处理，请确保您已正确[设置 webhook 处理](#handling-paddle-webhooks)。
 
 <a name="checking-subscription-status"></a>
-### Checking Subscription Status
+### 检查订阅状态
 
-Once a user is subscribed to your application, you may check their subscription status using a variety of convenient methods. First, the `subscribed` method returns `true` if the user has a valid subscription, even if the subscription is currently within its trial period:
+用户订阅您的应用程序后，您可以使用各种便捷方法检查其订阅状态。首先，如果用户拥有有效的订阅，即使该订阅当前处于试用期内，`subscribed` 方法也会返回 `true`：
 
 ```php
 if ($user->subscribed()) {
@@ -786,7 +786,7 @@ if ($user->subscribed()) {
 }
 ```
 
-If your application offers multiple subscriptions, you may specify the subscription when invoking the `subscribed` method:
+如果您的应用程序提供多个订阅，您可以在调用 `subscribed` 方法时指定订阅：
 
 ```php
 if ($user->subscribed('default')) {
@@ -794,7 +794,7 @@ if ($user->subscribed('default')) {
 }
 ```
 
-The `subscribed` method also makes a great candidate for a [route middleware](/docs/{{version}}/middleware), allowing you to filter access to routes and controllers based on the user's subscription status:
+`subscribed` 方法也非常适合用作[路由中间件](/docs/{{version}}/middleware)，允许您根据用户的订阅状态过滤对路由和控制器的访问：
 
 ```php
 <?php
@@ -824,7 +824,7 @@ class EnsureUserIsSubscribed
 }
 ```
 
-If you would like to determine if a user is still within their trial period, you may use the `onTrial` method. This method can be useful for determining if you should display a warning to the user that they are still on their trial period:
+如果您想判断用户是否仍处于试用期内，可以使用 `onTrial` 方法。该方法可用于判断是否应向用户显示其仍处于试用期的警告：
 
 ```php
 if ($user->subscription()->onTrial()) {
@@ -832,7 +832,7 @@ if ($user->subscription()->onTrial()) {
 }
 ```
 
-The `subscribedToPrice` method may be used to determine if the user is subscribed to a given plan based on a given Paddle price ID. In this example, we will determine if the user's `default` subscription is actively subscribed to the monthly price:
+`subscribedToPrice` 方法可用于根据给定的 Paddle 价格 ID 判断用户是否订阅了给定的计划。在本例中，我们将判断用户的 `default` 订阅是否主动订阅了该月度价格：
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
@@ -840,7 +840,7 @@ if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
 }
 ```
 
-The `recurring` method may be used to determine if the user is currently on an active subscription and is no longer within their trial period or on a grace period:
+`recurring` 方法可用于判断用户当前是否处于有效订阅中，并且不再处于试用期或宽限期内：
 
 ```php
 if ($user->subscription()->recurring()) {
@@ -849,9 +849,9 @@ if ($user->subscription()->recurring()) {
 ```
 
 <a name="canceled-subscription-status"></a>
-#### Canceled Subscription Status
+#### 已取消订阅状态
 
-To determine if the user was once an active subscriber but has canceled their subscription, you may use the `canceled` method:
+要判断用户曾经是有效订阅者但已取消其订阅，可以使用 `canceled` 方法：
 
 ```php
 if ($user->subscription()->canceled()) {
@@ -859,7 +859,7 @@ if ($user->subscription()->canceled()) {
 }
 ```
 
-You may also determine if a user has canceled their subscription, but are still on their "grace period" until the subscription fully expires. For example, if a user cancels a subscription on March 5th that was originally scheduled to expire on March 10th, the user is on their "grace period" until March 10th. In addition, the `subscribed` method will still return `true` during this time:
+您还可以判断用户是否已取消其订阅，但在订阅完全过期之前仍处于“宽限期”。例如，如果用户在 3 月 5 日取消了一个原定于 3 月 10 日到期的订阅，则该用户在 3 月 10 日之前都处于“宽限期”。此外，在此期间 `subscribed` 方法仍将返回 `true`：
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
@@ -868,9 +868,9 @@ if ($user->subscription()->onGracePeriod()) {
 ```
 
 <a name="past-due-status"></a>
-#### Past Due Status
+#### 逾期状态
 
-If a payment fails for a subscription, it will be marked as `past_due`. When your subscription is in this state it will not be active until the customer has updated their payment information. You may determine if a subscription is past due using the `pastDue` method on the subscription instance:
+如果订阅的支付失败，它将被标记为 `past_due`。当您的订阅处于此状态时，在客户更新其支付信息之前，它将不会处于活动状态。您可以使用订阅实例上的 `pastDue` 方法判断订阅是否逾期：
 
 ```php
 if ($user->subscription()->pastDue()) {
@@ -878,9 +878,9 @@ if ($user->subscription()->pastDue()) {
 }
 ```
 
-When a subscription is past due, you should instruct the user to [update their payment information](#updating-payment-information).
+当订阅逾期时，您应该指示用户[更新其支付信息](#updating-payment-information)。
 
-If you would like subscriptions to still be considered valid when they are `past_due`, you may use the `keepPastDueSubscriptionsActive` method provided by Cashier. Typically, this method should be called in the `register` method of your `AppServiceProvider`:
+如果您希望在订阅处于 `past_due` 时仍被视为有效，可以使用 Cashier 提供的 `keepPastDueSubscriptionsActive` 方法。通常，该方法应在 `AppServiceProvider` 的 `register` 方法中调用：
 
 ```php
 use Laravel\Paddle\Cashier;
@@ -895,12 +895,12 @@ public function register(): void
 ```
 
 > [!WARNING]
-> When a subscription is in a `past_due` state it cannot be changed until payment information has been updated. Therefore, the `swap` and `updateQuantity` methods will throw an exception when the subscription is in a `past_due` state.
+> 当订阅处于 `past_due` 状态时，在支付信息更新之前无法对其进行更改。因此，当订阅处于 `past_due` 状态时，`swap` 和 `updateQuantity` 方法将抛出异常。
 
 <a name="subscription-scopes"></a>
-#### Subscription Scopes
+#### 订阅作用域
 
-Most subscription states are also available as query scopes so that you may easily query your database for subscriptions that are in a given state:
+大多数订阅状态也以查询作用域的形式提供，以便您可以轻松地从数据库中查询处于给定状态的订阅：
 
 ```php
 // Get all valid subscriptions...
@@ -910,7 +910,7 @@ $subscriptions = Subscription::query()->valid()->get();
 $subscriptions = $user->subscriptions()->canceled()->get();
 ```
 
-A complete list of available scopes is available below:
+可用作用域的完整列表如下：
 
 ```php
 Subscription::query()->valid();
@@ -931,9 +931,9 @@ Subscription::query()->notOnGracePeriod();
 ```
 
 <a name="subscription-single-charges"></a>
-### Subscription Single Charges
+### 订阅单次收费
 
-Subscription single charges allow you to charge subscribers with a one-time charge on top of their subscriptions. You must provide one or multiple price ID's when invoking the `charge` method:
+订阅单次收费允许您在订阅的基础上向订阅者收取一次性费用。在调用 `charge` 方法时，您必须提供一个或多个价格 ID：
 
 ```php
 // Charge a single price...
@@ -943,16 +943,16 @@ $response = $user->subscription()->charge('pri_123');
 $response = $user->subscription()->charge(['pri_123', 'pri_456']);
 ```
 
-The `charge` method will not actually charge the customer until the next billing interval of their subscription. If you would like to bill the customer immediately, you may use the `chargeAndInvoice` method instead:
+`charge` 方法直到订阅的下一个计费间隔才会实际向客户收费。如果您希望立即向客户收费，可以改用 `chargeAndInvoice` 方法：
 
 ```php
 $response = $user->subscription()->chargeAndInvoice('pri_123');
 ```
 
 <a name="updating-payment-information"></a>
-### Updating Payment Information
+### 更新支付信息
 
-Paddle always saves a payment method per subscription. If you want to update the default payment method for a subscription, you should redirect your customer to Paddle's hosted payment method update page using the `redirectToUpdatePaymentMethod` method on the subscription model:
+Paddle 始终为每个订阅保存一个支付方式。如果您想更新订阅的默认支付方式，应该使用订阅模型上的 `redirectToUpdatePaymentMethod` 方法将客户重定向到 Paddle 托管的支付方式更新页面：
 
 ```php
 use Illuminate\Http\Request;
@@ -964,12 +964,12 @@ Route::get('/update-payment-method', function (Request $request) {
 });
 ```
 
-When a user has finished updating their information, a `subscription_updated` webhook will be dispatched by Paddle and the subscription details will be updated in your application's database.
+当用户完成信息更新后，Paddle 将分发一个 `subscription_updated` webhook，并且订阅详细信息将在您的应用程序数据库中更新。
 
 <a name="changing-plans"></a>
-### Changing Plans
+### 更改计划
 
-After a user has subscribed to your application, they may occasionally want to change to a new subscription plan. To update the subscription plan for a user, you should pass the Paddle price's identifier to the subscription's `swap` method:
+用户订阅您的应用程序后，他们有时可能希望更改为新的订阅计划。要更新用户的订阅计划，您应该将 Paddle 价格的标识符传递给订阅的 `swap` 方法：
 
 ```php
 use App\Models\User;
@@ -979,7 +979,7 @@ $user = User::find(1);
 $user->subscription()->swap($premium = 'pri_456');
 ```
 
-If you would like to swap plans and immediately invoice the user instead of waiting for their next billing cycle, you may use the `swapAndInvoice` method:
+如果您希望切换计划并立即向用户开具发票，而不是等待其下一个计费周期，可以使用 `swapAndInvoice` 方法：
 
 ```php
 $user = User::find(1);
@@ -988,32 +988,32 @@ $user->subscription()->swapAndInvoice($premium = 'pri_456');
 ```
 
 <a name="prorations"></a>
-#### Prorations
+#### 按比例计费
 
-By default, Paddle prorates charges when swapping between plans. The `noProrate` method may be used to update the subscriptions without prorating the charges:
+默认情况下，Paddle 在计划之间切换时会按比例计费。`noProrate` 方法可用于在不按比例计费的情况下更新订阅：
 
 ```php
 $user->subscription('default')->noProrate()->swap($premium = 'pri_456');
 ```
 
-If you would like to disable proration and invoice customers immediately, you may use the `swapAndInvoice` method in combination with `noProrate`:
+如果您希望禁用按比例计费并立即向客户开具发票，可以将 `swapAndInvoice` 方法与 `noProrate` 结合使用：
 
 ```php
 $user->subscription('default')->noProrate()->swapAndInvoice($premium = 'pri_456');
 ```
 
-Or, to not bill your customer for a subscription change, you may utilize the `doNotBill` method:
+或者，为了不因订阅变更向客户收费，您可以使用 `doNotBill` 方法：
 
 ```php
 $user->subscription('default')->doNotBill()->swap($premium = 'pri_456');
 ```
 
-For more information on Paddle's proration policies, please consult Paddle's [proration documentation](https://developer.paddle.com/concepts/subscriptions/proration).
+有关 Paddle 按比例计费政策的更多信息，请查阅 Paddle 的[按比例计费文档](https://developer.paddle.com/concepts/subscriptions/proration)。
 
 <a name="subscription-quantity"></a>
-### Subscription Quantity
+### 订阅数量
 
-Sometimes subscriptions are affected by "quantity". For example, a project management application might charge $10 per month per project. To easily increment or decrement your subscription's quantity, use the `incrementQuantity` and `decrementQuantity` methods:
+有时订阅会受到“数量”的影响。例如，一个项目管理应用程序可能每月每个项目收费 $10。要轻松增加或减少订阅的数量，请使用 `incrementQuantity` 和 `decrementQuantity` 方法：
 
 ```php
 $user = User::find(1);
@@ -1029,33 +1029,33 @@ $user->subscription()->decrementQuantity();
 $user->subscription()->decrementQuantity(5);
 ```
 
-Alternatively, you may set a specific quantity using the `updateQuantity` method:
+或者，您可以使用 `updateQuantity` 方法设置特定数量：
 
 ```php
 $user->subscription()->updateQuantity(10);
 ```
 
-The `noProrate` method may be used to update the subscription's quantity without prorating the charges:
+`noProrate` 方法可用于更新订阅的数量而不按比例计费：
 
 ```php
 $user->subscription()->noProrate()->updateQuantity(10);
 ```
 
 <a name="quantities-for-subscription-with-multiple-products"></a>
-#### Quantities for Subscriptions With Multiple Products
+#### 包含多个产品的订阅的数量
 
-If your subscription is a [subscription with multiple products](#subscriptions-with-multiple-products), you should pass the ID of the price whose quantity you wish to increment or decrement as the second argument to the increment / decrement methods:
+如果您的订阅是[包含多个产品的订阅](#subscriptions-with-multiple-products)，应将您希望增加或减少数量的价格的 ID 作为第二个参数传递给增加 / 减少方法：
 
 ```php
 $user->subscription()->incrementQuantity(1, 'price_chat');
 ```
 
 <a name="subscriptions-with-multiple-products"></a>
-### Subscriptions With Multiple Products
+### 包含多个产品的订阅
 
-[Subscription with multiple products](https://developer.paddle.com/build/subscriptions/add-remove-products-prices-addons) allow you to assign multiple billing products to a single subscription. For example, imagine you are building a customer service "helpdesk" application that has a base subscription price of $10 per month but offers a live chat add-on product for an additional $15 per month.
+[包含多个产品的订阅](https://developer.paddle.com/build/subscriptions/add-remove-products-prices-addons)允许您将多个计费产品分配给单个订阅。例如，假设您正在构建一个客户服务“帮助台”应用程序，其基础订阅价格为每月 $10，但提供一个实时聊天附加产品，每月额外收费 $15。
 
-When creating subscription checkout sessions, you may specify multiple products for a given subscription by passing an array of prices as the first argument to the `subscribe` method:
+创建订阅 checkout 会话时，您可以通过将价格数组作为第一个参数传递给 `subscribe` 方法，为给定订阅指定多个产品：
 
 ```php
 use Illuminate\Http\Request;
@@ -1070,7 +1070,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-In the example above, the customer will have two prices attached to their `default` subscription. Both prices will be charged on their respective billing intervals. If necessary, you may pass an associative array of key / value pairs to indicate a specific quantity for each price:
+在上例中，客户的两个价格将附加到其 `default` 订阅上。这两个价格将分别在各自的计费间隔计费。如有必要，您可以传递一个键 / 值对的关联数组来为每个价格指定特定数量：
 
 ```php
 $user = User::find(1);
@@ -1078,7 +1078,7 @@ $user = User::find(1);
 $checkout = $user->subscribe(['price_monthly', 'price_chat' => 5]);
 ```
 
-If you would like to add another price to an existing subscription, you must use the subscription's `swap` method. When invoking the `swap` method, you should also include the subscription's current prices and quantities as well:
+如果您想向现有订阅添加另一个价格，必须使用订阅的 `swap` 方法。调用 `swap` 方法时，您还应包含订阅当前的价格和数量：
 
 ```php
 $user = User::find(1);
@@ -1086,27 +1086,27 @@ $user = User::find(1);
 $user->subscription()->swap(['price_chat', 'price_original' => 2]);
 ```
 
-The example above will add the new price, but the customer will not be billed for it until their next billing cycle. If you would like to bill the customer immediately you may use the `swapAndInvoice` method:
+上面的示例将添加新价格，但在下一个计费周期之前不会向客户收费。如果您希望立即向客户收费，可以使用 `swapAndInvoice` 方法：
 
 ```php
 $user->subscription()->swapAndInvoice(['price_chat', 'price_original' => 2]);
 ```
 
-You may remove prices from subscriptions using the `swap` method and omitting the price you want to remove:
+您可以使用 `swap` 方法并省略要移除的价格，从订阅中移除价格：
 
 ```php
 $user->subscription()->swap(['price_original' => 2]);
 ```
 
 > [!WARNING]
-> You may not remove the last price on a subscription. Instead, you should simply cancel the subscription.
+> 您不能移除订阅上的最后一个价格。相反，您应该直接取消该订阅。
 
 <a name="multiple-subscriptions"></a>
-### Multiple Subscriptions
+### 多个订阅
 
-Paddle allows your customers to have multiple subscriptions simultaneously. For example, you may run a gym that offers a swimming subscription and a weight-lifting subscription, and each subscription may have different pricing. Of course, customers should be able to subscribe to either or both plans.
+Paddle 允许您的客户同时拥有多个订阅。例如，您可能经营一家健身房，提供游泳订阅和举重订阅，每个订阅可能有不同的价格。当然，客户应该能够订阅其中任一计划或两个计划。
 
-When your application creates subscriptions, you may provide the type of the subscription to the `subscribe` method as the second argument. The type may be any string that represents the type of subscription the user is initiating:
+当您的应用程序创建订阅时，您可以将订阅的类型作为第二个参数提供给 `subscribe` 方法。该类型可以是表示用户正在启动的订阅类型的任何字符串：
 
 ```php
 use Illuminate\Http\Request;
@@ -1118,48 +1118,48 @@ Route::post('/swimming/subscribe', function (Request $request) {
 });
 ```
 
-In this example, we initiated a monthly swimming subscription for the customer. However, they may want to swap to a yearly subscription at a later time. When adjusting the customer's subscription, we can simply swap the price on the `swimming` subscription:
+在本例中，我们为客户启动了一个游泳月度订阅。但是，他们可能希望在以后切换到年度订阅。在调整客户的订阅时，我们可以简单地切换 `swimming` 订阅上的价格：
 
 ```php
 $user->subscription('swimming')->swap($swimmingYearly = 'pri_456');
 ```
 
-Of course, you may also cancel the subscription entirely:
+当然，您也可以完全取消该订阅：
 
 ```php
 $user->subscription('swimming')->cancel();
 ```
 
 <a name="pausing-subscriptions"></a>
-### Pausing Subscriptions
+### 暂停订阅
 
-To pause a subscription, call the `pause` method on the user's subscription:
+要暂停订阅，请调用用户订阅上的 `pause` 方法：
 
 ```php
 $user->subscription()->pause();
 ```
 
-When a subscription is paused, Cashier will automatically set the `paused_at` column in your database. This column is used to determine when the `paused` method should begin returning `true`. For example, if a customer pauses a subscription on March 1st, but the subscription was not scheduled to recur until March 5th, the `paused` method will continue to return `false` until March 5th. This is because a user is typically allowed to continue using an application until the end of their billing cycle.
+当订阅被暂停时，Cashier 将自动设置数据库中的 `paused_at` 列。该列用于确定 `paused` 方法何时开始返回 `true`。例如，如果客户在 3 月 1 日暂停了一个订阅，但该订阅原定于 3 月 5 日才续订，则 `paused` 方法将一直返回 `false`，直到 3 月 5 日。这是因为用户通常被允许继续使用应用程序直到其计费周期结束。
 
-By default, pausing happens at the next billing interval so the customer can use the remainder of the period they paid for. If you want to pause a subscription immediately, you may use the `pauseNow` method:
+默认情况下，暂停发生在下一个计费间隔，以便客户可以使用其已支付期间的剩余部分。如果您想立即暂停订阅，可以使用 `pauseNow` 方法：
 
 ```php
 $user->subscription()->pauseNow();
 ```
 
-Using the `pauseUntil` method, you can pause the subscription until a specific moment in time:
+使用 `pauseUntil` 方法，您可以将订阅暂停到特定时间点：
 
 ```php
 $user->subscription()->pauseUntil(now()->plus(months: 1));
 ```
 
-Or, you may use the `pauseNowUntil` method to immediately pause the subscription until a given point in time:
+或者，您可以使用 `pauseNowUntil` 方法立即将订阅暂停到给定时间点：
 
 ```php
 $user->subscription()->pauseNowUntil(now()->plus(months: 1));
 ```
 
-You may determine if a user has paused their subscription but are still on their "grace period" using the `onPausedGracePeriod` method:
+您可以使用 `onPausedGracePeriod` 方法判断用户是否已暂停其订阅但仍处于“宽限期”：
 
 ```php
 if ($user->subscription()->onPausedGracePeriod()) {
@@ -1167,27 +1167,27 @@ if ($user->subscription()->onPausedGracePeriod()) {
 }
 ```
 
-To resume a paused subscription, you may invoke the `resume` method on the subscription:
+要恢复已暂停的订阅，您可以调用订阅上的 `resume` 方法：
 
 ```php
 $user->subscription()->resume();
 ```
 
 > [!WARNING]
-> A subscription cannot be modified while it is paused. If you want to swap to a different plan or update quantities you must resume the subscription first.
+> 订阅在暂停期间无法修改。如果您想切换到其他计划或更新数量，必须先恢复订阅。
 
 <a name="canceling-subscriptions"></a>
-### Canceling Subscriptions
+### 取消订阅
 
-To cancel a subscription, call the `cancel` method on the user's subscription:
+要取消订阅，请调用用户订阅上的 `cancel` 方法：
 
 ```php
 $user->subscription()->cancel();
 ```
 
-When a subscription is canceled, Cashier will automatically set the `ends_at` column in your database. This column is used to determine when the `subscribed` method should begin returning `false`. For example, if a customer cancels a subscription on March 1st, but the subscription was not scheduled to end until March 5th, the `subscribed` method will continue to return `true` until March 5th. This is done because a user is typically allowed to continue using an application until the end of their billing cycle.
+当订阅被取消时，Cashier 将自动设置数据库中的 `ends_at` 列。该列用于确定 `subscribed` 方法何时开始返回 `false`。例如，如果客户在 3 月 1 日取消了一个订阅，但该订阅原定于 3 月 5 日才结束，则 `subscribed` 方法将一直返回 `true`，直到 3 月 5 日。这样做是因为用户通常被允许继续使用应用程序直到其计费周期结束。
 
-You may determine if a user has canceled their subscription but are still on their "grace period" using the `onGracePeriod` method:
+您可以使用 `onGracePeriod` 方法判断用户是否已取消其订阅但仍处于“宽限期”：
 
 ```php
 if ($user->subscription()->onGracePeriod()) {
@@ -1195,28 +1195,28 @@ if ($user->subscription()->onGracePeriod()) {
 }
 ```
 
-If you wish to cancel a subscription immediately, you may call the `cancelNow` method on the subscription:
+如果您希望立即取消订阅，可以调用订阅上的 `cancelNow` 方法：
 
 ```php
 $user->subscription()->cancelNow();
 ```
 
-To stop a subscription on its grace period from canceling, you may invoke the `stopCancelation` method:
+要阻止处于宽限期的订阅被取消，您可以调用 `stopCancelation` 方法：
 
 ```php
 $user->subscription()->stopCancelation();
 ```
 
 > [!WARNING]
-> Paddle's subscriptions cannot be resumed after cancelation. If your customer wishes to resume their subscription, they will have to create a new subscription.
+> Paddle 的订阅在取消后无法恢复。如果您的客户希望恢复其订阅，他们将必须创建一个新订阅。
 
 <a name="subscription-trials"></a>
-## Subscription Trials
+## 订阅试用
 
 <a name="with-payment-method-up-front"></a>
-### With Payment Method Up Front
+### 预先提供支付方式
 
-If you would like to offer trial periods to your customers while still collecting payment method information up front, you should use set a trial time in the Paddle dashboard on the price your customer is subscribing to. Then, initiate the checkout session as normal:
+如果您希望向客户提供试用期，同时预先收集支付方式信息，您应该在 Paddle 仪表板中为客户所订阅的价格设置试用时间。然后，照常初始化 checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -1230,12 +1230,12 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-When your application receives the `subscription_created` event, Cashier will set the trial period ending date on the subscription record within your application's database as well as instruct Paddle to not begin billing the customer until after this date.
+当您的应用程序收到 `subscription_created` 事件时，Cashier 将在应用程序数据库中的订阅记录上设置试用期结束日期，并指示 Paddle 在此日期之后才开始向客户收费。
 
 > [!WARNING]
-> If the customer's subscription is not canceled before the trial ending date they will be charged as soon as the trial expires, so you should be sure to notify your users of their trial ending date.
+> 如果客户的订阅在试用结束日期之前未被取消，他们将在试用期到期时立即被收费，因此您应确保通知用户其试用结束日期。
 
-You may determine if the user is within their trial period using either the `onTrial` method of the user instance:
+您可以使用用户实例的 `onTrial` 方法判断用户是否处于试用期内：
 
 ```php
 if ($user->onTrial()) {
@@ -1243,7 +1243,7 @@ if ($user->onTrial()) {
 }
 ```
 
-To determine if an existing trial has expired, you may use the `hasExpiredTrial` methods:
+要判断现有试用是否已过期，可以使用 `hasExpiredTrial` 方法：
 
 ```php
 if ($user->hasExpiredTrial()) {
@@ -1251,7 +1251,7 @@ if ($user->hasExpiredTrial()) {
 }
 ```
 
-To determine if a user is on trial for a specific subscription type, you may provide the type to the `onTrial` or `hasExpiredTrial` methods:
+要判断用户是否针对特定订阅类型处于试用中，可以将类型提供给 `onTrial` 或 `hasExpiredTrial` 方法：
 
 ```php
 if ($user->onTrial('default')) {
@@ -1264,9 +1264,9 @@ if ($user->hasExpiredTrial('default')) {
 ```
 
 <a name="without-payment-method-up-front"></a>
-### Without Payment Method Up Front
+### 无需预先提供支付方式
 
-If you would like to offer trial periods without collecting the user's payment method information up front, you may set the `trial_ends_at` column on the customer record attached to your user to your desired trial ending date. This is typically done during user registration:
+如果您希望在不预先收集用户支付方式信息的情况下提供试用期，可以将附加到用户的客户记录上的 `trial_ends_at` 列设置为您期望的试用结束日期。这通常在用户注册期间完成：
 
 ```php
 use App\Models\User;
@@ -1280,7 +1280,7 @@ $user->createAsCustomer([
 ]);
 ```
 
-Cashier refers to this type of trial as a "generic trial", since it is not attached to any existing subscription. The `onTrial` method on the `User` instance will return `true` if the current date is not past the value of `trial_ends_at`:
+Cashier 将此类试用称为“通用试用”，因为它不附加到任何现有订阅。如果当前日期未超过 `trial_ends_at` 的值，`User` 实例上的 `onTrial` 方法将返回 `true`：
 
 ```php
 if ($user->onTrial()) {
@@ -1288,7 +1288,7 @@ if ($user->onTrial()) {
 }
 ```
 
-Once you are ready to create an actual subscription for the user, you may use the `subscribe` method as usual:
+一旦您准备好为用户创建实际订阅，可以像往常一样使用 `subscribe` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -1302,7 +1302,7 @@ Route::get('/user/subscribe', function (Request $request) {
 });
 ```
 
-To retrieve the user's trial ending date, you may use the `trialEndsAt` method. This method will return a Carbon date instance if a user is on a trial or `null` if they aren't. You may also pass an optional subscription type parameter if you would like to get the trial ending date for a specific subscription other than the default one:
+要检索用户的试用结束日期，可以使用 `trialEndsAt` 方法。如果用户正在试用，该方法将返回一个 Carbon 日期实例；否则返回 `null`。如果您想获取除默认订阅之外特定订阅的试用结束日期，还可以传递一个可选的订阅类型参数：
 
 ```php
 if ($user->onTrial('default')) {
@@ -1310,7 +1310,7 @@ if ($user->onTrial('default')) {
 }
 ```
 
-You may use the `onGenericTrial` method if you wish to know specifically that the user is within their "generic" trial period and has not created an actual subscription yet:
+如果您想专门了解用户处于“通用”试用期内且尚未创建实际订阅，可以使用 `onGenericTrial` 方法：
 
 ```php
 if ($user->onGenericTrial()) {
@@ -1319,44 +1319,44 @@ if ($user->onGenericTrial()) {
 ```
 
 <a name="extend-or-activate-a-trial"></a>
-### Extend or Activate a Trial
+### 延长或激活试用
 
-You can extend an existing trial period on a subscription by invoking the `extendTrial` method and specifying the moment in time that the trial should end:
+您可以通过调用 `extendTrial` 方法并指定试用应结束的时刻，来延长订阅上的现有试用期：
 
 ```php
 $user->subscription()->extendTrial(now()->plus(days: 5));
 ```
 
-Or, you may immediately activate a subscription by ending its trial by calling the `activate` method on the subscription:
+或者，您可以通过在订阅上调用 `activate` 方法结束其试用来立即激活订阅：
 
 ```php
 $user->subscription()->activate();
 ```
 
 <a name="handling-paddle-webhooks"></a>
-## Handling Paddle Webhooks
+## 处理 Paddle Webhook
 
-Paddle can notify your application of a variety of events via webhooks. By default, a route that points to Cashier's webhook controller is registered by the Cashier service provider. This controller will handle all incoming webhook requests.
+Paddle 可以通过 webhook 向您的应用程序通知各种事件。默认情况下，Cashier 服务提供者会注册一条指向 Cashier webhook 控制器的路由。该控制器将处理所有传入的 webhook 请求。
 
-By default, this controller will automatically handle canceling subscriptions that have too many failed charges, subscription updates, and payment method changes; however, as we'll soon discover, you can extend this controller to handle any Paddle webhook event you like.
+默认情况下，该控制器会自动处理失败收费次数过多的订阅的取消、订阅更新以及支付方式变更；不过，正如我们马上将看到的，您可以扩展该控制器以处理您想要的任何 Paddle webhook 事件。
 
-To ensure your application can handle Paddle webhooks, be sure to [configure the webhook URL in the Paddle control panel](https://vendors.paddle.com/notifications-v2). By default, Cashier's webhook controller responds to the `/paddle/webhook` URL path. The full list of all webhooks you should enable in the Paddle control panel are:
+为确保您的应用程序能够处理 Paddle webhook，请务必[在 Paddle 控制面板中配置 webhook URL](https://vendors.paddle.com/notifications-v2)。默认情况下，Cashier 的 webhook 控制器响应 `/paddle/webhook` URL 路径。您应该在 Paddle 控制面板中启用的所有 webhook 的完整列表如下：
 
-- Customer Updated
-- Transaction Completed
-- Transaction Updated
-- Subscription Created
-- Subscription Updated
-- Subscription Paused
-- Subscription Canceled
+- 客户已更新
+- 交易已完成
+- 交易已更新
+- 订阅已创建
+- 订阅已更新
+- 订阅已暂停
+- 订阅已取消
 
 > [!WARNING]
-> Make sure you protect incoming requests with Cashier's included [webhook signature verification](/docs/{{version}}/cashier-paddle#verifying-webhook-signatures) middleware.
+> 请确保使用 Cashier 附带的 [webhook 签名验证](/docs/{{version}}/cashier-paddle#verifying-webhook-signatures)中间件保护传入请求。
 
 <a name="webhooks-csrf-protection"></a>
-#### Webhooks and CSRF Protection
+#### Webhook 与 CSRF 保护
 
-Since Paddle webhooks need to bypass Laravel's [CSRF protection](/docs/{{version}}/csrf), you should ensure that Laravel does not attempt to verify the CSRF token for incoming Paddle webhooks. To accomplish this, you should exclude `paddle/*` from CSRF protection in your application's `bootstrap/app.php` file:
+由于 Paddle webhook 需要绕过 Laravel 的 [CSRF 保护](/docs/{{version}}/csrf)，您应确保 Laravel 不会尝试为传入的 Paddle webhook 验证 CSRF 令牌。为此，您应该在应用程序的 `bootstrap/app.php` 文件中将 `paddle/*` 从 CSRF 保护中排除：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -1367,19 +1367,19 @@ Since Paddle webhooks need to bypass Laravel's [CSRF protection](/docs/{{version
 ```
 
 <a name="webhooks-local-development"></a>
-#### Webhooks and Local Development
+#### Webhook 与本地开发
 
-For Paddle to be able to send your application webhooks during local development, you will need to expose your application via a site sharing service such as [Ngrok](https://ngrok.com/) or [Expose](https://expose.dev/docs/introduction). If you are developing your application locally using [Laravel Sail](/docs/{{version}}/sail), you may use Sail's [site sharing command](/docs/{{version}}/sail#sharing-your-site).
+为了让 Paddle 在本地开发期间能够向您的应用程序发送 webhook，您需要通过站点共享服务（例如 [Ngrok](https://ngrok.com/) 或 [Expose](https://expose.dev/docs/introduction)）公开您的应用程序。如果您使用 [Laravel Sail](/docs/{{version}}/sail) 在本地开发应用程序，可以使用 Sail 的[站点共享命令](/docs/{{version}}/sail#sharing-your-site)。
 
 <a name="defining-webhook-event-handlers"></a>
-### Defining Webhook Event Handlers
+### 定义 Webhook 事件处理器
 
-Cashier automatically handles subscription cancelation on failed charges and other common Paddle webhooks. However, if you have additional webhook events you would like to handle, you may do so by listening to the following events that are dispatched by Cashier:
+Cashier 会自动处理因收费失败导致的订阅取消以及其他常见的 Paddle webhook。但是，如果您有想要处理的其他 webhook 事件，可以通过监听 Cashier 分发的以下事件来实现：
 
 - `Laravel\Paddle\Events\WebhookReceived`
 - `Laravel\Paddle\Events\WebhookHandled`
 
-Both events contain the full payload of the Paddle webhook. For example, if you wish to handle the `transaction.billed` webhook, you may register a [listener](/docs/{{version}}/events#defining-listeners) that will handle the event:
+这两个事件都包含 Paddle webhook 的完整载荷。例如，如果您希望处理 `transaction.billed` webhook，可以注册一个将处理该事件的[监听器](/docs/{{version}}/events#defining-listeners)：
 
 ```php
 <?php
@@ -1402,7 +1402,7 @@ class PaddleEventListener
 }
 ```
 
-Cashier also emit events dedicated to the type of the received webhook. In addition to the full payload from Paddle, they also contain the relevant models that were used to process the webhook such as the billable model, the subscription, or the receipt:
+Cashier 还会发出专用于所接收 webhook 类型的事件。除了来自 Paddle 的完整载荷之外，它们还包含用于处理该 webhook 的相关模型，例如可计费模型、订阅或收据：
 
 <div class="content-list" markdown="1">
 
@@ -1416,26 +1416,26 @@ Cashier also emit events dedicated to the type of the received webhook. In addit
 
 </div>
 
-You can also override the default, built-in webhook route by defining the `CASHIER_WEBHOOK` environment variable in your application's `.env` file. This value should be the full URL to your webhook route and needs to match the URL set in your Paddle control panel:
+您还可以通过在应用程序的 `.env` 文件中定义 `CASHIER_WEBHOOK` 环境变量来覆盖默认的内置 webhook 路由。该值应为您的 webhook 路由的完整 URL，并且需要与您在 Paddle 控制面板中设置的 URL 匹配：
 
 ```ini
 CASHIER_WEBHOOK=https://example.com/my-paddle-webhook-url
 ```
 
 <a name="verifying-webhook-signatures"></a>
-### Verifying Webhook Signatures
+### 验证 Webhook 签名
 
-To secure your webhooks, you may use [Paddle's webhook signatures](https://developer.paddle.com/webhooks/signature-verification). For convenience, Cashier automatically includes a middleware which validates that the incoming Paddle webhook request is valid.
+为了保护您的 webhook，您可以使用 [Paddle 的 webhook 签名](https://developer.paddle.com/webhooks/signature-verification)。为方便起见，Cashier 自动包含一个中间件，用于验证传入的 Paddle webhook 请求是否有效。
 
-To enable webhook verification, ensure that the `PADDLE_WEBHOOK_SECRET` environment variable is defined in your application's `.env` file. The webhook secret may be retrieved from your Paddle account dashboard.
+要启用 webhook 验证，请确保在应用程序的 `.env` 文件中定义了 `PADDLE_WEBHOOK_SECRET` 环境变量。webhook 密钥可以从您的 Paddle 账户仪表板中获取。
 
 <a name="single-charges"></a>
-## Single Charges
+## 单次收费
 
 <a name="charging-for-products"></a>
-### Charging for Products
+### 为产品收费
 
-If you would like to initiate a product purchase for a customer, you may use the `checkout` method on a billable model instance to generate a checkout session for the purchase. The `checkout` method accepts one or multiple price ID's. If necessary, an associative array may be used to provide the quantity of the product that is being purchased:
+如果您想为客户发起产品购买，可以使用可计费模型实例上的 `checkout` 方法为购买生成 checkout 会话。`checkout` 方法接受一个或多个价格 ID。如有必要，可以使用关联数组来提供所购买产品的数量：
 
 ```php
 use Illuminate\Http\Request;
@@ -1447,7 +1447,7 @@ Route::get('/buy', function (Request $request) {
 });
 ```
 
-After generating the checkout session, you may use Cashier's provided `paddle-button` [Blade component](#overlay-checkout) to allow the user to view the Paddle checkout widget and complete the purchase:
+生成 checkout 会话后，您可以使用 Cashier 提供的 `paddle-button` [Blade 组件](#overlay-checkout)，让用户查看 Paddle checkout 小部件并完成购买：
 
 ```blade
 <x-paddle-button :checkout="$checkout" class="px-8 py-4">
@@ -1455,7 +1455,7 @@ After generating the checkout session, you may use Cashier's provided `paddle-bu
 </x-paddle-button>
 ```
 
-A checkout session has a `customData` method, allowing you to pass any custom data you wish to the underlying transaction creation. Please consult [the Paddle documentation](https://developer.paddle.com/build/transactions/custom-data) to learn more about the options available to you when passing custom data:
+checkout 会话具有 `customData` 方法，允许您将任何自定义数据传递给底层交易的创建。请查阅 [Paddle 文档](https://developer.paddle.com/build/transactions/custom-data)，以了解更多关于传递自定义数据时可用的选项：
 
 ```php
 $checkout = $user->checkout('pri_tshirt')
@@ -1465,11 +1465,11 @@ $checkout = $user->checkout('pri_tshirt')
 ```
 
 <a name="refunding-transactions"></a>
-### Refunding Transactions
+### 退款交易
 
-Refunding transactions will return the refunded amount to your customer's payment method that was used at the time of purchase. If you need to refund a Paddle purchase, you may use the `refund` method on a `Cashier\Paddle\Transaction` model. This method accepts a reason as the first argument, one or more price ID's to refund with optional amounts as an associative array. You may retrieve the transactions for a given billable model using the `transactions` method.
+退款交易会将退款金额返回到客户购买时使用的支付方式。如果您需要退还一笔 Paddle 购买，可以使用 `Cashier\Paddle\Transaction` 模型上的 `refund` 方法。该方法接受原因作为第一个参数，以及一个或多个要退款的价格 ID 和可选金额（作为关联数组）。您可以使用 `transactions` 方法检索给定可计费模型的交易。
 
-For example, imagine we want to refund a specific transaction for prices `pri_123` and `pri_456`. We want to fully refund `pri_123`, but only refund two dollars for `pri_456`:
+例如，假设我们想为一笔特定交易中的价格 `pri_123` 和 `pri_456` 退款。我们希望全额退还 `pri_123`，但只为 `pri_456` 退还两美元：
 
 ```php
 use App\Models\User;
@@ -1484,21 +1484,21 @@ $response = $transaction->refund('Accidental charge', [
 ]);
 ```
 
-The example above refunds specific line items in a transaction. If you want to refund the entire transaction, simply provide a reason:
+上面的示例退还了交易中的特定行项目。如果您想退还整个交易，只需提供原因：
 
 ```php
 $response = $transaction->refund('Accidental charge');
 ```
 
-For more information on refunds, please consult [Paddle's refund documentation](https://developer.paddle.com/build/transactions/create-transaction-adjustments).
+有关退款的更多信息，请查阅 [Paddle 的退款文档](https://developer.paddle.com/build/transactions/create-transaction-adjustments)。
 
 > [!WARNING]
-> Refunds must always be approved by Paddle before fully processing.
+> 退款在完全处理之前必须始终得到 Paddle 的批准。
 
 <a name="crediting-transactions"></a>
-### Crediting Transactions
+### 贷记交易
 
-Just like refunding, you can also credit transactions. Crediting transactions will add the funds to the customer's balance so it may be used for future purchases. Crediting transactions can only be done for manually-collected transactions and not for automatically-collected transactions (like subscriptions) since Paddle handles subscription credits automatically:
+与退款类似，您也可以为交易贷记。贷记交易会将资金添加到客户的余额中，以便用于未来的购买。贷记交易只能对人工收款的交易进行，而不能对自动收款的交易（如订阅）进行，因为 Paddle 会自动处理订阅的贷记：
 
 ```php
 $transaction = $user->transactions()->first();
@@ -1507,15 +1507,15 @@ $transaction = $user->transactions()->first();
 $response = $transaction->credit('Compensation', 'pri_123');
 ```
 
-For more info, [see Paddle's documentation on crediting](https://developer.paddle.com/build/transactions/create-transaction-adjustments).
+有关更多信息，请[参阅 Paddle 关于贷记的文档](https://developer.paddle.com/build/transactions/create-transaction-adjustments)。
 
 > [!WARNING]
-> Credits can only be applied for manually-collected transactions. Automatically-collected transactions are credited by Paddle themselves.
+> 贷记只能应用于人工收款的交易。自动收款的交易由 Paddle 自行贷记。
 
 <a name="transactions"></a>
-## Transactions
+## 交易
 
-You may easily retrieve an array of a billable model's transactions via the `transactions` property:
+您可以通过 `transactions` 属性轻松检索可计费模型的交易数组：
 
 ```php
 use App\Models\User;
@@ -1525,9 +1525,9 @@ $user = User::find(1);
 $transactions = $user->transactions;
 ```
 
-Transactions represent payments for your products and purchases and are accompanied by invoices. Only completed transactions are stored in your application's database.
+交易代表您产品和购买的付款，并附有发票。只有已完成的交易才会存储在您的应用程序数据库中。
 
-When listing the transactions for a customer, you may use the transaction instance's methods to display the relevant payment information. For example, you may wish to list every transaction in a table, allowing the user to easily download any of the invoices:
+在为客户列出交易时，您可以使用交易实例的方法显示相关的支付信息。例如，您可能希望将每笔交易列在表格中，使用户可以轻松下载任何发票：
 
 ```html
 <table>
@@ -1542,7 +1542,7 @@ When listing the transactions for a customer, you may use the transaction instan
 </table>
 ```
 
-The `download-invoice` route may look like the following:
+`download-invoice` 路由可能如下所示：
 
 ```php
 use Illuminate\Http\Request;
@@ -1554,9 +1554,9 @@ Route::get('/download-invoice/{transaction}', function (Request $request, Transa
 ```
 
 <a name="past-and-upcoming-payments"></a>
-### Past and Upcoming Payments
+### 过去和未来的付款
 
-You may use the `lastPayment` and `nextPayment` methods to retrieve and display a customer's past or upcoming payments for recurring subscriptions:
+您可以使用 `lastPayment` 和 `nextPayment` 方法检索并显示客户定期订阅的过去或未来付款：
 
 ```php
 use App\Models\User;
@@ -1569,15 +1569,15 @@ $lastPayment = $subscription->lastPayment();
 $nextPayment = $subscription->nextPayment();
 ```
 
-Both of these methods will return an instance of `Laravel\Paddle\Payment`; however, `lastPayment` will return `null` when transactions have not been synced by webhooks yet, while `nextPayment` will return `null` when the billing cycle has ended (such as when a subscription has been canceled):
+这两个方法都将返回一个 `Laravel\Paddle\Payment` 实例；不过，当交易尚未通过 webhook 同步时，`lastPayment` 将返回 `null`，而当计费周期结束时（例如订阅已被取消），`nextPayment` 将返回 `null`：
 
 ```blade
 Next payment: {{ $nextPayment->amount() }} due on {{ $nextPayment->date()->format('d/m/Y') }}
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-While testing, you should manually test your billing flow to make sure your integration works as expected.
+在测试时，您应该手动测试您的计费流程，以确保您的集成按预期工作。
 
-For automated tests, including those executed within a CI environment, you may use [Laravel's HTTP Client](/docs/{{version}}/http-client#testing) to fake HTTP calls made to Paddle. Although this does not test the actual responses from Paddle, it does provide a way to test your application without actually calling Paddle's API.
+对于自动化测试（包括在 CI 环境中执行的测试），您可以使用 [Laravel 的 HTTP 客户端](/docs/{{version}}/http-client#testing)来伪造对 Paddle 的 HTTP 调用。虽然这不会测试来自 Paddle 的实际响应，但它确实提供了一种在不实际调用 Paddle API 的情况下测试您的应用程序的方法。

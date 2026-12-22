@@ -1,44 +1,44 @@
-# Events
+# 事件
 
-- [Introduction](#introduction)
-- [Generating Events and Listeners](#generating-events-and-listeners)
-- [Registering Events and Listeners](#registering-events-and-listeners)
-    - [Event Discovery](#event-discovery)
-    - [Manually Registering Events](#manually-registering-events)
-    - [Closure Listeners](#closure-listeners)
-- [Defining Events](#defining-events)
-- [Defining Listeners](#defining-listeners)
-- [Queued Event Listeners](#queued-event-listeners)
-    - [Manually Interacting With the Queue](#manually-interacting-with-the-queue)
-    - [Queued Event Listeners and Database Transactions](#queued-event-listeners-and-database-transactions)
-    - [Queued Listener Middleware](#queued-listener-middleware)
-    - [Encrypted Queued Listeners](#encrypted-queued-listeners)
-    - [Unique Event Listeners](#unique-event-listeners)
-        - [Keeping Listeners Unique Until Processing Begins](#keeping-listeners-unique-until-processing-begins)
-        - [Unique Listener Locks](#unique-listener-locks)
-    - [Debounced Event Listeners](#debounced-event-listeners)
-    - [Handling Failed Jobs](#handling-failed-jobs)
-- [Dispatching Events](#dispatching-events)
-    - [Dispatching Events After Database Transactions](#dispatching-events-after-database-transactions)
-    - [Deferring Events](#deferring-events)
-- [Event Subscribers](#event-subscribers)
-    - [Writing Event Subscribers](#writing-event-subscribers)
-    - [Registering Event Subscribers](#registering-event-subscribers)
-- [Testing](#testing)
-    - [Faking a Subset of Events](#faking-a-subset-of-events)
-    - [Scoped Event Fakes](#scoped-event-fakes)
+- [简介](#introduction)
+- [生成事件和监听器](#generating-events-and-listeners)
+- [注册事件和监听器](#registering-events-and-listeners)
+    - [事件发现](#event-discovery)
+    - [手动注册事件](#manually-registering-events)
+    - [闭包监听器](#closure-listeners)
+- [定义事件](#defining-events)
+- [定义监听器](#defining-listeners)
+- [队列化的事件监听器](#queued-event-listeners)
+    - [手动与队列交互](#manually-interacting-with-the-queue)
+    - [队列化的事件监听器与数据库事务](#queued-event-listeners-and-database-transactions)
+    - [队列化监听器中间件](#queued-listener-middleware)
+    - [加密的队列化监听器](#encrypted-queued-listeners)
+    - [唯一事件监听器](#unique-event-listeners)
+        - [保持监听器唯一直到开始处理](#keeping-listeners-unique-until-processing-begins)
+        - [唯一监听器锁](#unique-listener-locks)
+    - [防抖事件监听器](#debounced-event-listeners)
+    - [处理失败任务](#handling-failed-jobs)
+- [分发事件](#dispatching-events)
+    - [在数据库事务之后分发事件](#dispatching-events-after-database-transactions)
+    - [延迟事件](#deferring-events)
+- [事件订阅者](#event-subscribers)
+    - [编写事件订阅者](#writing-event-subscribers)
+    - [注册事件订阅者](#registering-event-subscribers)
+- [测试](#testing)
+    - [伪造部分事件](#faking-a-subset-of-events)
+    - [作用域事件伪造](#scoped-event-fakes)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Laravel's events provide a simple observer pattern implementation, allowing you to subscribe and listen for various events that occur within your application. Event classes are typically stored in the `app/Events` directory, while their listeners are stored in `app/Listeners`. Don't worry if you don't see these directories in your application as they will be created for you as you generate events and listeners using Artisan console commands.
+Laravel 的事件提供了一个简单的观察者模式实现，允许您订阅并监听应用程序中发生的各种事件。事件类通常存储在 `app/Events` 目录中，而它们的监听器存储在 `app/Listeners` 中。如果您的应用程序中没有看到这些目录，也不用担心，因为当您使用 Artisan 控制台命令生成事件和监听器时，它们会为您自动创建。
 
-Events serve as a great way to decouple various aspects of your application, since a single event can have multiple listeners that do not depend on each other. For example, you may wish to send a Slack notification to your user each time an order has shipped. Instead of coupling your order processing code to your Slack notification code, you can raise an `App\Events\OrderShipped` event which a listener can receive and use to dispatch a Slack notification.
+事件是解耦应用程序各个方面的一种极佳方式，因为单个事件可以有多个互不依赖的监听器。例如，您可能希望在每次订单发货时向用户发送 Slack 通知。您不必将订单处理代码与 Slack 通知代码耦合在一起，而是可以触发一个 `App\Events\OrderShipped` 事件，监听器可以接收该事件并用它来发送 Slack 通知。
 
 <a name="generating-events-and-listeners"></a>
-## Generating Events and Listeners
+## 生成事件和监听器
 
-To quickly generate events and listeners, you may use the `make:event` and `make:listener` Artisan commands:
+要快速生成事件和监听器，您可以使用 `make:event` 和 `make:listener` Artisan 命令：
 
 ```shell
 php artisan make:event PodcastProcessed
@@ -46,7 +46,7 @@ php artisan make:event PodcastProcessed
 php artisan make:listener SendPodcastNotification --event=PodcastProcessed
 ```
 
-For convenience, you may also invoke the `make:event` and `make:listener` Artisan commands without additional arguments. When you do so, Laravel will automatically prompt you for the class name and, when creating a listener, the event it should listen to:
+为方便起见，您也可以不带任何额外参数调用 `make:event` 和 `make:listener` Artisan 命令。这样做时，Laravel 会自动提示您输入类名，并在创建监听器时提示该监听器应监听的事件：
 
 ```shell
 php artisan make:event
@@ -55,12 +55,12 @@ php artisan make:listener
 ```
 
 <a name="registering-events-and-listeners"></a>
-## Registering Events and Listeners
+## 注册事件和监听器
 
 <a name="event-discovery"></a>
-### Event Discovery
+### 事件发现
 
-By default, Laravel will automatically find and register your event listeners by scanning your application's `Listeners` directory. When Laravel finds any listener class method that begins with `handle` or `__invoke`, Laravel will register those methods as event listeners for the event that is type-hinted in the method's signature:
+默认情况下，Laravel 会通过扫描应用程序的 `Listeners` 目录来自动查找并注册您的事件监听器。当 Laravel 找到任何以 `handle` 或 `__invoke` 开头的监听器类方法时，Laravel 会将这些方法注册为事件监听器，用于方法签名中类型提示所声明的事件：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -77,7 +77,7 @@ class SendPodcastNotification
 }
 ```
 
-You may listen to multiple events using PHP's union types:
+您可以使用 PHP 的联合类型监听多个事件：
 
 ```php
 /**
@@ -89,7 +89,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 }
 ```
 
-If you plan to store your listeners in a different directory or within multiple directories, you may instruct Laravel to scan those directories using the `withEvents` method in your application's `bootstrap/app.php` file:
+如果您计划将监听器存储在其他目录或多个目录中，您可以使用应用程序的 `bootstrap/app.php` 文件中的 `withEvents` 方法指示 Laravel 扫描这些目录：
 
 ```php
 ->withEvents(discover: [
@@ -97,7 +97,7 @@ If you plan to store your listeners in a different directory or within multiple 
 ])
 ```
 
-You may scan for listeners in multiple similar directories using the `*` character as a wildcard:
+您可以使用 `*` 字符作为通配符来扫描多个相似目录中的监听器：
 
 ```php
 ->withEvents(discover: [
@@ -105,21 +105,21 @@ You may scan for listeners in multiple similar directories using the `*` charact
 ])
 ```
 
-The `event:list` command may be used to list all of the listeners registered within your application:
+`event:list` 命令可用于列出应用程序中注册的所有监听器：
 
 ```shell
 php artisan event:list
 ```
 
 <a name="event-discovery-in-production"></a>
-#### Event Discovery in Production
+#### 生产环境中的事件发现
 
-To give your application a speed boost, you should cache a manifest of all of your application's listeners using the `optimize` or `event:cache` Artisan commands. Typically, this command should be run as part of your application's [deployment process](/docs/{{version}}/deployment#optimization). This manifest will be used by the framework to speed up the event registration process. The `event:clear` command may be used to destroy the event cache.
+为了给应用程序提速，您应该使用 `optimize` 或 `event:cache` Artisan 命令缓存应用程序所有监听器的清单。通常，此命令应作为应用程序[部署流程](/docs/{{version}}/deployment#optimization)的一部分运行。框架将使用此清单来加速事件注册过程。`event:clear` 命令可用于清除事件缓存。
 
 <a name="dynamic-event-discovery"></a>
-#### Dynamic Event Discovery
+#### 动态事件发现
 
-To dynamically control whether a given listener is discovered, you may implement the `ShouldBeDiscovered` interface on the listener class and define a `shouldBeDiscovered` method that returns a boolean value. If the method returns `false`, the listener will not be registered during event discovery:
+要动态控制是否发现某个监听器，您可以在监听器类上实现 `ShouldBeDiscovered` 接口，并定义一个返回布尔值的 `shouldBeDiscovered` 方法。如果该方法返回 `false`，则该监听器在事件发现期间不会被注册：
 
 ```php
 use Illuminate\Contracts\Events\ShouldBeDiscovered;
@@ -145,9 +145,9 @@ class SendPodcastNotification implements ShouldBeDiscovered
 ```
 
 <a name="manually-registering-events"></a>
-### Manually Registering Events
+### 手动注册事件
 
-Using the `Event` facade, you may manually register events and their corresponding listeners within the `boot` method of your application's `AppServiceProvider`:
+使用 `Event` 门面，您可以在应用程序的 `AppServiceProvider` 的 `boot` 方法中手动注册事件及其对应的监听器：
 
 ```php
 use App\Domain\Orders\Events\PodcastProcessed;
@@ -166,16 +166,16 @@ public function boot(): void
 }
 ```
 
-The `event:list` command may be used to list all of the listeners registered within your application:
+`event:list` 命令可用于列出应用程序中注册的所有监听器：
 
 ```shell
 php artisan event:list
 ```
 
 <a name="closure-listeners"></a>
-### Closure Listeners
+### 闭包监听器
 
-Typically, listeners are defined as classes; however, you may also manually register closure-based event listeners in the `boot` method of your application's `AppServiceProvider`:
+通常，监听器定义为类；不过，您也可以在应用程序的 `AppServiceProvider` 的 `boot` 方法中手动注册基于闭包的事件监听器：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -193,9 +193,9 @@ public function boot(): void
 ```
 
 <a name="queueable-anonymous-event-listeners"></a>
-#### Queueable Anonymous Event Listeners
+#### 可队列化的匿名事件监听器
 
-When registering closure-based event listeners, you may wrap the listener closure within the `Illuminate\Events\queueable` function to instruct Laravel to execute the listener using the [queue](/docs/{{version}}/queues):
+在注册基于闭包的事件监听器时，您可以将监听器闭包包装在 `Illuminate\Events\queueable` 函数中，以指示 Laravel 使用[队列](/docs/{{version}}/queues)执行该监听器：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -213,7 +213,7 @@ public function boot(): void
 }
 ```
 
-Like queued jobs, you may use the `onConnection`, `onQueue`, and `delay` methods to customize the execution of the queued listener:
+与队列任务类似，您可以使用 `onConnection`、`onQueue` 和 `delay` 方法来定制队列化监听器的执行：
 
 ```php
 Event::listen(queueable(function (PodcastProcessed $event) {
@@ -221,7 +221,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 })->onConnection('redis')->onQueue('podcasts')->delay(now()->plus(seconds: 10)));
 ```
 
-If you would like to handle anonymous queued listener failures, you may provide a closure to the `catch` method while defining the `queueable` listener. This closure will receive the event instance and the `Throwable` instance that caused the listener's failure:
+如果您想处理匿名队列化监听器的失败，可以在定义 `queueable` 监听器时向 `catch` 方法提供一个闭包。该闭包将接收事件实例以及导致监听器失败的 `Throwable` 实例：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -237,9 +237,9 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 ```
 
 <a name="wildcard-event-listeners"></a>
-#### Wildcard Event Listeners
+#### 通配符事件监听器
 
-You may also register listeners using the `*` character as a wildcard parameter, allowing you to catch multiple events on the same listener. Wildcard listeners receive the event name as their first argument and the entire event data array as their second argument:
+您还可以使用 `*` 字符作为通配符参数来注册监听器，从而在同一个监听器上捕获多个事件。通配符监听器将事件名称作为第一个参数，将整个事件数据数组作为第二个参数：
 
 ```php
 Event::listen('event.*', function (string $eventName, array $data) {
@@ -248,9 +248,9 @@ Event::listen('event.*', function (string $eventName, array $data) {
 ```
 
 <a name="defining-events"></a>
-## Defining Events
+## 定义事件
 
-An event class is essentially a data container which holds the information related to the event. For example, let's assume an `App\Events\OrderShipped` event receives an [Eloquent ORM](/docs/{{version}}/eloquent) object:
+事件类本质上是一个数据容器，保存与事件相关的信息。例如，假设 `App\Events\OrderShipped` 事件接收一个 [Eloquent ORM](/docs/{{version}}/eloquent) 对象：
 
 ```php
 <?php
@@ -275,12 +275,12 @@ class OrderShipped
 }
 ```
 
-As you can see, this event class contains no logic. It is a container for the `App\Models\Order` instance that was purchased. The `SerializesModels` trait used by the event will gracefully serialize any Eloquent models if the event object is serialized using PHP's `serialize` function, such as when utilizing [queued listeners](#queued-event-listeners).
+如您所见，这个事件类不包含任何逻辑。它是所购买 `App\Models\Order` 实例的容器。当事件对象使用 PHP 的 `serialize` 函数进行序列化时（例如在使用[队列化监听器](#queued-event-listeners)时），该事件使用的 `SerializesModels` trait 会优雅地序列化任何 Eloquent 模型。
 
 <a name="defining-listeners"></a>
-## Defining Listeners
+## 定义监听器
 
-Next, let's take a look at the listener for our example event. Event listeners receive event instances in their `handle` method. The `make:listener` Artisan command, when invoked with the `--event` option, will automatically import the proper event class and type-hint the event in the `handle` method. Within the `handle` method, you may perform any actions necessary to respond to the event:
+接下来，让我们看一下示例事件的监听器。事件监听器在其 `handle` 方法中接收事件实例。当带 `--event` 选项调用 `make:listener` Artisan 命令时，它会自动导入正确的事件类，并在 `handle` 方法中对事件进行类型提示。在 `handle` 方法内，您可以执行响应事件所需的任何操作：
 
 ```php
 <?php
@@ -307,19 +307,19 @@ class SendShipmentNotification
 ```
 
 > [!NOTE]
-> Your event listeners may also type-hint any dependencies they need on their constructors. All event listeners are resolved via the Laravel [service container](/docs/{{version}}/container), so dependencies will be injected automatically.
+> 您的事件监听器还可以在其构造函数中对所需的任何依赖进行类型提示。所有事件监听器都通过 Laravel [服务容器](/docs/{{version}}/container)解析，因此依赖项会被自动注入。
 
 <a name="stopping-the-propagation-of-an-event"></a>
-#### Stopping The Propagation Of An Event
+#### 停止事件的传播
 
-Sometimes, you may wish to stop the propagation of an event to other listeners. You may do so by returning `false` from your listener's `handle` method.
+有时，您可能希望停止将事件传播给其他监听器。您可以通过从监听器的 `handle` 方法返回 `false` 来实现这一点。
 
 <a name="queued-event-listeners"></a>
-## Queued Event Listeners
+## 队列化的事件监听器
 
-Queueing listeners can be beneficial if your listener is going to perform a slow task such as sending an email or making an HTTP request. Before using queued listeners, make sure to [configure your queue](/docs/{{version}}/queues) and start a queue worker on your server or local development environment.
+如果您的监听器要执行缓慢的任务（例如发送电子邮件或发起 HTTP 请求），那么将监听器加入队列可能会很有好处。在使用队列化监听器之前，请确保[配置好您的队列](/docs/{{version}}/queues)，并在您的服务器或本地开发环境中启动队列 worker。
 
-To specify that a listener should be queued, add the `ShouldQueue` interface to the listener class. Listeners generated by the `make:listener` Artisan commands already have this interface imported into the current namespace so you can use it immediately:
+要指定某个监听器应被加入队列，请在监听器类中添加 `ShouldQueue` 接口。由 `make:listener` Artisan 命令生成的监听器已经将此接口导入当前命名空间，因此您可以立即使用它：
 
 ```php
 <?php
@@ -335,12 +335,12 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-That's it! Now, when an event handled by this listener is dispatched, the listener will automatically be queued by the event dispatcher using Laravel's [queue system](/docs/{{version}}/queues). If no exceptions are thrown when the listener is executed by the queue, the queued job will automatically be deleted after it has finished processing.
+就是这样！现在，当此监听器所处理的事件被分发时，事件分发器会使用 Laravel 的[队列系统](/docs/{{version}}/queues)自动将该监听器加入队列。如果队列执行该监听器时没有抛出异常，则该队列任务会在处理完成后被自动删除。
 
 <a name="customizing-the-queue-connection-queue-name"></a>
-#### Customizing The Queue Connection, Name, & Delay
+#### 自定义队列连接、名称和延迟
 
-If you would like to customize the queue connection, queue name, or queue delay time of an event listener, you may use the `Connection`, `Queue`, and `Delay` attributes on your listener class:
+如果您想自定义事件监听器的队列连接、队列名称或队列延迟时间，可以在监听器类上使用 `Connection`、`Queue` 和 `Delay` 属性：
 
 ```php
 <?php
@@ -361,7 +361,7 @@ class SendShipmentNotification implements ShouldQueue
     // ...
 }
 ```
-If you would like to define the listener's queue connection, queue name, or delay at runtime, you may define `viaConnection`, `viaQueue`, or `withDelay` methods on the listener:
+如果您想在运行时定义监听器的队列连接、队列名称或延迟，可以在监听器上定义 `viaConnection`、`viaQueue` 或 `withDelay` 方法：
 
 ```php
 /**
@@ -389,12 +389,12 @@ public function withDelay(OrderShipped $event): int
 }
 ```
 
-If you would like all of your queued listeners to use the same queue without customizing each listener class, you may [route the `ShouldQueue` contract to a queue](/docs/{{version}}/queues#queue-routing) instead.
+如果您希望所有队列化监听器都使用同一个队列，而不必逐一自定义每个监听器类，您可以改为[将 `ShouldQueue` 契约路由到某个队列](/docs/{{version}}/queues#queue-routing)。
 
 <a name="conditionally-queueing-listeners"></a>
-#### Conditionally Queueing Listeners
+#### 有条件地将监听器加入队列
 
-Sometimes, you may need to determine whether a listener should be queued based on some data that are only available at runtime. To accomplish this, a `shouldQueue` method may be added to a listener to determine whether the listener should be queued. If the `shouldQueue` method returns `false`, the listener will not be queued:
+有时，您可能需要根据仅在运行时才可获得的数据来确定是否应将监听器加入队列。为此，可以在监听器中添加 `shouldQueue` 方法来确定是否应将监听器加入队列。如果 `shouldQueue` 方法返回 `false`，则该监听器不会被加入队列：
 
 ```php
 <?php
@@ -425,9 +425,9 @@ class RewardGiftCard implements ShouldQueue
 ```
 
 <a name="manually-interacting-with-the-queue"></a>
-### Manually Interacting With the Queue
+### 手动与队列交互
 
-If you need to manually access the listener's underlying queue job's `delete` and `release` methods, you may do so using the `Illuminate\Queue\InteractsWithQueue` trait. This trait is imported by default on generated listeners and provides access to these methods:
+如果您需要手动访问监听器底层队列任务的 `delete` 和 `release` 方法，可以使用 `Illuminate\Queue\InteractsWithQueue` trait 来实现。生成的监听器默认已导入此 trait，它提供了对这些方法的访问：
 
 ```php
 <?php
@@ -455,11 +455,11 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="queued-event-listeners-and-database-transactions"></a>
-### Queued Event Listeners and Database Transactions
+### 队列化的事件监听器与数据库事务
 
-When queued listeners are dispatched within database transactions, they may be processed by the queue before the database transaction has committed. When this happens, any updates you have made to models or database records during the database transaction may not yet be reflected in the database. In addition, any models or database records created within the transaction may not exist in the database. If your listener depends on these models, unexpected errors can occur when the job that dispatches the queued listener is processed.
+当在数据库事务中分发队列化监听器时，它们可能会在数据库事务提交之前就被队列处理。发生这种情况时，您在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务中创建的任何模型或数据库记录在数据库中可能并不存在。如果您的监听器依赖于这些模型，那么在处理分发该队列化监听器的任务时可能会发生意外错误。
 
-If your queue connection's `after_commit` configuration option is set to `false`, you may still indicate that a particular queued listener should be dispatched after all open database transactions have been committed by implementing the `ShouldQueueAfterCommit` interface on the listener class:
+如果您的队列连接的 `after_commit` 配置选项设置为 `false`，您仍然可以通过在监听器类上实现 `ShouldQueueAfterCommit` 接口来表明某个特定的队列化监听器应在所有打开的数据库事务提交后才被分发：
 
 ```php
 <?php
@@ -476,12 +476,12 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 ```
 
 > [!NOTE]
-> To learn more about working around these issues, please review the documentation regarding [queued jobs and database transactions](/docs/{{version}}/queues#jobs-and-database-transactions).
+> 要了解更多关于如何规避这些问题的信息，请查阅有关[队列任务与数据库事务](/docs/{{version}}/queues#jobs-and-database-transactions)的文档。
 
 <a name="queued-listener-middleware"></a>
-### Queued Listener Middleware
+### 队列化监听器中间件
 
-Queued listeners can also utilize [job middleware](/docs/{{version}}/queues#job-middleware). Job middleware allow you to wrap custom logic around the execution of queued listeners, reducing boilerplate in the listeners themselves. After creating job middleware, they may be attached to a listener by returning them from the listener's `middleware` method:
+队列化监听器还可以利用[任务中间件](/docs/{{version}}/queues#job-middleware)。任务中间件允许您在队列化监听器的执行周围包装自定义逻辑，从而减少监听器本身的样板代码。创建任务中间件后，可以通过从监听器的 `middleware` 方法返回它们来将其附加到监听器：
 
 ```php
 <?php
@@ -515,9 +515,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="encrypted-queued-listeners"></a>
-#### Encrypted Queued Listeners
+#### 加密的队列化监听器
 
-Laravel allows you to ensure the privacy and integrity of a queued listener's data via [encryption](/docs/{{version}}/encryption). To get started, simply add the `ShouldBeEncrypted` interface to the listener class. Once this interface has been added to the class, Laravel will automatically encrypt your listener before pushing it onto a queue:
+Laravel 允许您通过[加密](/docs/{{version}}/encryption)来确保队列化监听器数据的隐私性和完整性。要开始使用，只需将 `ShouldBeEncrypted` 接口添加到监听器类。一旦将该接口添加到类中，Laravel 会在将监听器推送到队列之前自动对其进行加密：
 
 ```php
 <?php
@@ -535,12 +535,12 @@ class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 ```
 
 <a name="unique-event-listeners"></a>
-### Unique Event Listeners
+### 唯一事件监听器
 
 > [!WARNING]
-> Unique listeners require a cache driver that supports [locks](/docs/{{version}}/cache#atomic-locks). Currently, the `memcached`, `redis`, `dynamodb`, `database`, `file`, and `array` cache drivers support atomic locks.
+> 唯一监听器需要支持[锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动。目前，`memcached`、`redis`、`dynamodb`、`database`、`file` 和 `array` 缓存驱动支持原子锁。
 
-Sometimes, you may want to ensure that only one instance of a specific listener is on the queue at any point in time. You may do so by implementing the `ShouldBeUnique` interface on your listener class:
+有时，您可能希望确保在任意时刻队列中只有一个特定监听器的实例。您可以通过在监听器类上实现 `ShouldBeUnique` 接口来做到这一点：
 
 ```php
 <?php
@@ -560,9 +560,9 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-In the example above, the `AcquireProductKey` listener is unique. So, the listener will not be queued if another instance of the listener is already on the queue and has not finished processing. This ensures that only one product key is acquired for each license, even if the license is saved multiple times in quick succession.
+在上面的示例中，`AcquireProductKey` 监听器是唯一的。因此，如果队列中已有该监听器的另一个实例且尚未完成处理，则该监听器不会被加入队列。这确保了每个许可证只会获取一个产品密钥，即使在短时间内多次保存该许可证也是如此。
 
-In certain cases, you may want to define a specific "key" that makes the listener unique or you may want to specify a timeout beyond which the listener no longer stays unique. To accomplish this, you may define `uniqueId` and `uniqueFor` properties or methods on your listener class. The methods receive the event instance, allowing you to use event data to construct the return value:
+在某些情况下，您可能想定义一个特定的“键”来使监听器唯一，或者想指定一个超时时间，超过该时间后监听器不再保持唯一。为此，可以在监听器类上定义 `uniqueId` 和 `uniqueFor` 属性或方法。这些方法会接收事件实例，允许您使用事件数据来构造返回值：
 
 ```php
 <?php
@@ -597,15 +597,15 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-In the example above, the `AcquireProductKey` listener is unique by license ID. So, any new dispatches of the listener for the same license will be ignored until the existing listener has completed processing. This prevents duplicate product keys from being acquired for the same license. In addition, if the existing listener is not processed within one hour, the unique lock will be released and another listener with the same unique key can be queued.
+在上面的示例中，`AcquireProductKey` 监听器按许可证 ID 保持唯一。因此，针对同一个许可证对该监听器的任何新分发都将被忽略，直到现有监听器完成处理。这可以防止为同一个许可证获取重复的产品密钥。此外，如果现有监听器在一小时内未被处理，唯一锁将被释放，另一个具有相同唯一键的监听器就可以被加入队列。
 
 > [!WARNING]
-> If your application dispatches events from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server so that Laravel can accurately determine if a listener is unique.
+> 如果您的应用程序从多个 Web 服务器或容器分发事件，您应确保所有服务器都与同一个中央缓存服务器通信，以便 Laravel 能够准确判断监听器是否唯一。
 
 <a name="keeping-listeners-unique-until-processing-begins"></a>
-#### Keeping Listeners Unique Until Processing Begins
+#### 保持监听器唯一直到开始处理
 
-By default, unique listeners are "unlocked" after a listener completes processing or fails all of its retry attempts. However, there may be situations where you would like your listener to unlock immediately before it is processed. To accomplish this, your listener should implement the `ShouldBeUniqueUntilProcessing` contract instead of the `ShouldBeUnique` contract:
+默认情况下，唯一监听器在监听器完成处理或失败所有重试尝试后才会“解锁”。不过，有些情况下您可能希望监听器在处理之前立即解锁。为此，您的监听器应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
 
 ```php
 <?php
@@ -623,9 +623,9 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 ```
 
 <a name="unique-listener-locks"></a>
-#### Unique Listener Locks
+#### 唯一监听器锁
 
-Behind the scenes, when a `ShouldBeUnique` listener is dispatched, Laravel attempts to acquire a [lock](/docs/{{version}}/cache#atomic-locks) with the `uniqueId` key. If the lock is already held, the listener is not dispatched. This lock is released when the listener completes processing or fails all of its retry attempts. By default, Laravel will use the default cache driver to obtain this lock. However, if you wish to use another driver for acquiring the lock, you may define a `uniqueVia` method that returns the cache driver that should be used:
+在幕后，当分发一个 `ShouldBeUnique` 监听器时，Laravel 会尝试使用 `uniqueId` 键获取一个[锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则监听器不会被分发。该锁在监听器完成处理或失败所有重试尝试时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果您希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
 
 ```php
 <?php
@@ -651,12 +651,12 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> If you only need to limit the concurrent processing of a listener, use the [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) job middleware instead.
+> 如果您只需要限制监听器的并发处理，请改用 [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) 任务中间件。
 
 <a name="debounced-event-listeners"></a>
-### Debounced Event Listeners
+### 防抖事件监听器
 
-Sometimes, you may want to handle only the latest instance of an event dispatched repeatedly within a short period. You may do so by adding the `DebounceFor` attribute to a queued listener:
+有时，您可能只想处理在短时间内被重复分发的某个事件的最新实例。您可以通过向队列化监听器添加 `DebounceFor` 属性来实现：
 
 ```php
 <?php
@@ -688,9 +688,9 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-In the example above, repeatedly dispatching `ProductUpdated` events for the same product within `30` seconds will debounce the listener so that only the latest event is handled. Different debounce IDs are handled independently.
+在上面的示例中，在 `30` 秒内为同一产品重复分发 `ProductUpdated` 事件会对该监听器进行防抖，从而只处理最新的事件。不同的防抖 ID 会被独立处理。
 
-If you would like to cap how long a frequently dispatched event can defer a listener, you may provide the `maxWait` argument to the `DebounceFor` attribute:
+如果您想限制频繁分发的事件可以将监听器推迟多久，可以向 `DebounceFor` 属性提供 `maxWait` 参数：
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -700,7 +700,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-You may customize the cache store used for debounce tracking by defining a `debounceVia` method on your listener. The method receives the event instance and should return a cache repository:
+您可以通过在监听器上定义 `debounceVia` 方法来自定义用于防抖跟踪的缓存存储。该方法接收事件实例，并应返回一个缓存仓库：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -712,15 +712,15 @@ public function debounceVia(ProductUpdated $event): Repository
 }
 ```
 
-Debounced listeners and unique listeners are mutually exclusive. A listener using the `DebounceFor` attribute should not implement `ShouldBeUnique`.
+防抖监听器和唯一监听器是互斥的。使用 `DebounceFor` 属性的监听器不应实现 `ShouldBeUnique`。
 
 > [!WARNING]
-> If your application dispatches events from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server.
+> 如果您的应用程序从多个 Web 服务器或容器分发事件，您应确保所有服务器都与同一个中央缓存服务器通信。
 
 <a name="handling-failed-jobs"></a>
-### Handling Failed Jobs
+### 处理失败任务
 
-Sometimes your queued event listeners may fail. If the queued listener exceeds the maximum number of attempts as defined by your queue worker, the `failed` method will be called on your listener. The `failed` method receives the event instance and the `Throwable` that caused the failure:
+有时，您队列化的事件监听器可能会失败。如果队列化监听器超过了队列 worker 定义的最大尝试次数，则会在您的监听器上调用 `failed` 方法。`failed` 方法接收事件实例以及导致失败的 `Throwable`：
 
 ```php
 <?php
@@ -755,11 +755,11 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="specifying-queued-listener-maximum-attempts"></a>
-#### Specifying Queued Listener Maximum Attempts
+#### 指定队列化监听器的最大尝试次数
 
-If one of your queued listeners is encountering an error, you likely do not want it to keep retrying indefinitely. Therefore, Laravel provides various ways to specify how many times or for how long a listener may be attempted.
+如果您的某个队列化监听器遇到错误，您可能不希望它无限期地重试。因此，Laravel 提供了多种方式来指定监听器可以被尝试多少次或多长时间。
 
-You may use the `Tries` attribute on your listener class to specify how many times the listener may be attempted before it is considered to have failed:
+您可以使用监听器类上的 `Tries` 属性来指定监听器在被视为失败之前可以被尝试多少次：
 
 ```php
 <?php
@@ -780,7 +780,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-As an alternative to defining how many times a listener may be attempted before it fails, you may define a time at which the listener should no longer be attempted. This allows a listener to be attempted any number of times within a given time frame. To define the time at which a listener should no longer be attempted, add a `retryUntil` method to your listener class. This method should return a `DateTimeInterface` instance:
+除了定义监听器在失败前可以被尝试多少次之外，您还可以定义一个时间，超过该时间后监听器不再被尝试。这允许监听器在给定的时间范围内被尝试任意次数。要定义监听器不再被尝试的时间，请在监听器类中添加 `retryUntil` 方法。该方法应返回 `DateTimeInterface` 实例：
 
 ```php
 use DateTimeInterface;
@@ -794,9 +794,9 @@ public function retryUntil(): DateTimeInterface
 }
 ```
 
-If both `retryUntil` and `tries` are defined, Laravel gives precedence to the `retryUntil` method.
+如果同时定义了 `retryUntil` 和 `tries`，Laravel 会优先使用 `retryUntil` 方法。
 
-Alternatively, you may define a relative retry window using the `RetryFor` attribute on your listener class:
+或者，您可以使用监听器类上的 `RetryFor` 属性来定义一个相对的重试窗口：
 
 ```php
 use Illuminate\Queue\Attributes\RetryFor;
@@ -809,9 +809,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="specifying-queued-listener-backoff"></a>
-#### Specifying Queued Listener Backoff
+#### 指定队列化监听器的退避
 
-If you would like to configure how many seconds Laravel should wait before retrying a listener that has encountered an exception, you may use the `Backoff` attribute on your listener class:
+如果您想配置 Laravel 在重试遇到异常的监听器之前应等待多少秒，可以使用监听器类上的 `Backoff` 属性：
 
 ```php
 <?php
@@ -828,7 +828,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-If you require more complex logic for determining the listeners's backoff time, you may define a `backoff` method on your listener class:
+如果您需要更复杂的逻辑来确定监听器的退避时间，可以在监听器类上定义 `backoff` 方法：
 
 ```php
 /**
@@ -840,7 +840,7 @@ public function backoff(OrderShipped $event): int
 }
 ```
 
-You may easily configure "exponential" backoffs by returning an array of backoff values from the `backoff` method. In this example, the retry delay will be 1 second for the first retry, 5 seconds for the second retry, 10 seconds for the third retry, and 10 seconds for every subsequent retry if there are more attempts remaining:
+通过从 `backoff` 方法返回一个退避值数组，您可以轻松配置“指数”退避。在这个示例中，第一次重试的重试延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，如果还有剩余的尝试次数，之后每次重试都为 10 秒：
 
 ```php
 /**
@@ -855,9 +855,9 @@ public function backoff(OrderShipped $event): array
 ```
 
 <a name="specifying-queued-listener-max-exceptions"></a>
-#### Specifying Queued Listener Max Exceptions
+#### 指定队列化监听器的最大异常数
 
-Sometimes you may wish to specify that a queued listener may be attempted many times, but should fail if the retries are triggered by a given number of unhandled exceptions (as opposed to being released by the `release` method directly). To accomplish this, you may use the `Tries` and `MaxExceptions` attributes on your listener class:
+有时您可能希望指定某个队列化监听器可以被尝试多次，但如果重试是由给定数量的未处理异常触发的（而不是直接通过 `release` 方法释放的），则应失败。为此，您可以使用监听器类上的 `Tries` 和 `MaxExceptions` 属性：
 
 ```php
 <?php
@@ -886,12 +886,12 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-In this example, the listener will be retried up to 25 times. However, the listener will fail if three unhandled exceptions are thrown by the listener.
+在这个示例中，监听器最多会被重试 25 次。不过，如果监听器抛出了三个未处理的异常，则该监听器会失败。
 
 <a name="specifying-queued-listener-timeout"></a>
-#### Specifying Queued Listener Timeout
+#### 指定队列化监听器的超时时间
 
-Often, you know roughly how long you expect your queued listeners to take. For this reason, Laravel allows you to specify a "timeout" value. If a listener is processing for longer than the number of seconds specified by the timeout value, the worker processing the listener will exit with an error. You may define the maximum number of seconds a listener should be allowed to run by using the `Timeout` attribute on your listener class:
+通常，您大致知道自己期望队列化监听器花费多长时间。因此，Laravel 允许您指定一个“超时”值。如果监听器处理的时间超过超时值所指定的秒数，则处理该监听器的 worker 会以错误退出。您可以使用监听器类上的 `Timeout` 属性来定义监听器允许运行的最大秒数：
 
 ```php
 <?php
@@ -909,7 +909,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-If you would like to indicate that a listener should be marked as failed on timeout, you may use the `FailOnTimeout` attribute on the listener class:
+如果您想表明监听器在超时时应被标记为失败，可以使用监听器类上的 `FailOnTimeout` 属性：
 
 ```php
 <?php
@@ -928,9 +928,9 @@ class SendShipmentNotification implements ShouldQueue
 ```
 
 <a name="dispatching-events"></a>
-## Dispatching Events
+## 分发事件
 
-To dispatch an event, you may call the static `dispatch` method on the event. This method is made available on the event by the `Illuminate\Foundation\Events\Dispatchable` trait. Any arguments passed to the `dispatch` method will be passed to the event's constructor:
+要分发事件，您可以调用事件上的静态 `dispatch` 方法。该方法由 `Illuminate\Foundation\Events\Dispatchable` trait 提供。传递给 `dispatch` 方法的任何参数都将传递给事件的构造函数：
 
 ```php
 <?php
@@ -960,7 +960,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-If you would like to conditionally dispatch an event, you may use the `dispatchIf` and `dispatchUnless` methods:
+如果您想有条件地分发事件，可以使用 `dispatchIf` 和 `dispatchUnless` 方法：
 
 ```php
 OrderShipped::dispatchIf($condition, $order);
@@ -969,14 +969,14 @@ OrderShipped::dispatchUnless($condition, $order);
 ```
 
 > [!NOTE]
-> When testing, it can be helpful to assert that certain events were dispatched without actually triggering their listeners. Laravel's [built-in testing helpers](#testing) make it a cinch.
+> 在测试时，断言某些事件已被分发而无需实际触发其监听器可能会很有帮助。Laravel 的[内置测试辅助工具](#testing)让这变得轻而易举。
 
 <a name="dispatching-events-after-database-transactions"></a>
-### Dispatching Events After Database Transactions
+### 在数据库事务之后分发事件
 
-Sometimes, you may want to instruct Laravel to only dispatch an event after the active database transaction has committed. To do so, you may implement the `ShouldDispatchAfterCommit` interface on the event class.
+有时，您可能想指示 Laravel 只在当前活动的数据库事务提交后才分发事件。为此，您可以在事件类上实现 `ShouldDispatchAfterCommit` 接口。
 
-This interface instructs Laravel to not dispatch the event until the current database transaction is committed. If the transaction fails, the event will be discarded. If no database transaction is in progress when the event is dispatched, the event will be dispatched immediately:
+该接口指示 Laravel 在当前数据库事务提交之前不分发事件。如果事务失败，该事件将被丢弃。如果在分发事件时没有正在进行的数据库事务，则事件会立即被分发：
 
 ```php
 <?php
@@ -1003,11 +1003,11 @@ class OrderShipped implements ShouldDispatchAfterCommit
 ```
 
 <a name="deferring-events"></a>
-### Deferring Events
+### 延迟事件
 
-Deferred events allow you to delay the dispatching of model events and execution of event listeners until after a specific block of code has completed. This is particularly useful when you need to ensure that all related records are created before event listeners are triggered.
+延迟事件允许您将模型事件的分发和事件监听器的执行推迟到特定代码块完成之后。当您需要确保所有相关记录都已创建后再触发事件监听器时，这尤其有用。
 
-To defer events, provide a closure to the `Event::defer()` method:
+要延迟事件，请向 `Event::defer()` 方法提供一个闭包：
 
 ```php
 use App\Models\User;
@@ -1020,9 +1020,9 @@ Event::defer(function () {
 });
 ```
 
-All events triggered within the closure will be dispatched after the closure is executed. This ensures that event listeners have access to all related records that were created during the deferred execution. If an exception occurs within the closure, the deferred events will not be dispatched.
+在闭包内触发的所有事件都将在闭包执行后分发。这确保了事件监听器可以访问在延迟执行期间创建的所有相关记录。如果闭包内发生异常，则延迟的事件不会被分发。
 
-To defer only specific events, pass an array of events as the second argument to the `defer` method:
+要只延迟特定事件，请将一个事件数组作为第二个参数传递给 `defer` 方法：
 
 ```php
 use App\Models\User;
@@ -1036,12 +1036,12 @@ Event::defer(function () {
 ```
 
 <a name="event-subscribers"></a>
-## Event Subscribers
+## 事件订阅者
 
 <a name="writing-event-subscribers"></a>
-### Writing Event Subscribers
+### 编写事件订阅者
 
-Event subscribers are classes that may subscribe to multiple events from within the subscriber class itself, allowing you to define several event handlers within a single class. Subscribers should define a `subscribe` method, which receives an event dispatcher instance. You may call the `listen` method on the given dispatcher to register event listeners:
+事件订阅者是可以从订阅者类自身内部订阅多个事件的类，允许您在单个类中定义多个事件处理器。订阅者应定义一个 `subscribe` 方法，该方法接收一个事件分发器实例。您可以在给定的分发器上调用 `listen` 方法来注册事件监听器：
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class UserEventSubscriber
 }
 ```
 
-If your event listener methods are defined within the subscriber itself, you may find it more convenient to return an array of events and method names from the subscriber's `subscribe` method. Laravel will automatically determine the subscriber's class name when registering the event listeners:
+如果您的事件监听器方法就定义在订阅者本身内部，那么从订阅者的 `subscribe` 方法返回一个事件与方法名称的数组可能会更方便。在注册事件监听器时，Laravel 会自动确定订阅者的类名：
 
 ```php
 <?php
@@ -1121,9 +1121,9 @@ class UserEventSubscriber
 ```
 
 <a name="registering-event-subscribers"></a>
-### Registering Event Subscribers
+### 注册事件订阅者
 
-After writing the subscriber, Laravel will automatically register handler methods within the subscriber if they follow Laravel's [event discovery conventions](#event-discovery). Otherwise, you may manually register your subscriber using the `subscribe` method of the `Event` facade. Typically, this should be done within the `boot` method of your application's `AppServiceProvider`:
+编写订阅者之后，如果订阅者内的处理器方法遵循 Laravel 的[事件发现约定](#event-discovery)，Laravel 会自动注册它们。否则，您可以使用 `Event` 门面的 `subscribe` 方法手动注册您的订阅者。通常，这应在应用程序的 `AppServiceProvider` 的 `boot` 方法中完成：
 
 ```php
 <?php
@@ -1147,11 +1147,11 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-When testing code that dispatches events, you may wish to instruct Laravel to not actually execute the event's listeners, since the listener's code can be tested directly and separately of the code that dispatches the corresponding event. Of course, to test the listener itself, you may instantiate a listener instance and invoke the `handle` method directly in your test.
+在测试分发事件的代码时，您可能希望指示 Laravel 不要实际执行该事件的监听器，因为监听器的代码可以独立于分发相应事件的代码直接进行测试。当然，要测试监听器本身，您可以在测试中实例化一个监听器实例并直接调用 `handle` 方法。
 
-Using the `Event` facade's `fake` method, you may prevent listeners from executing, execute the code under test, and then assert which events were dispatched by your application using the `assertDispatched`, `assertNotDispatched`, and `assertNothingDispatched` methods:
+使用 `Event` 门面的 `fake` 方法，您可以阻止监听器执行，执行被测代码，然后使用 `assertDispatched`、`assertNotDispatched` 和 `assertNothingDispatched` 方法断言您的应用程序分发了哪些事件：
 
 ```php tab=Pest
 <?php
@@ -1221,7 +1221,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may pass a closure to the `assertDispatched` or `assertNotDispatched` methods in order to assert that an event was dispatched that passes a given "truth test". If at least one event was dispatched that passes the given truth test then the assertion will be successful:
+您可以向 `assertDispatched` 或 `assertNotDispatched` 方法传递一个闭包，以断言某个已分发的事件通过了给定的“真值测试”。如果至少有一个已分发的事件通过了给定的真值测试，则该断言就会成功：
 
 ```php
 Event::assertDispatched(function (OrderShipped $event) use ($order) {
@@ -1229,15 +1229,15 @@ Event::assertDispatched(function (OrderShipped $event) use ($order) {
 });
 ```
 
-Alternatively, you may pass an array of expected property values as the second argument to `assertDispatched` or `assertNotDispatched`:
+或者，您可以将一个期望的属性值数组作为第二个参数传递给 `assertDispatched` 或 `assertNotDispatched`：
 
 ```php
 Event::assertDispatched(OrderShipped::class, ['order' => $order]);
 ```
 
-All specified properties must match. Values are compared using strict equality, while Eloquent models are compared using their `is` method.
+所有指定的属性都必须匹配。值使用严格相等进行比较，而 Eloquent 模型则使用其 `is` 方法进行比较。
 
-If you would simply like to assert that an event listener is listening to a given event, you may use the `assertListening` method:
+如果您只想断言某个事件监听器正在监听给定的事件，可以使用 `assertListening` 方法：
 
 ```php
 Event::assertListening(
@@ -1247,12 +1247,12 @@ Event::assertListening(
 ```
 
 > [!WARNING]
-> After calling `Event::fake()`, no event listeners will be executed. So, if your tests use model factories that rely on events, such as creating a UUID during a model's `creating` event, you should call `Event::fake()` **after** using your factories.
+> 调用 `Event::fake()` 之后，不会执行任何事件监听器。因此，如果您的测试使用了依赖事件的模型工厂（例如在模型的 `creating` 事件期间创建 UUID），则应在使用工厂**之后**再调用 `Event::fake()`。
 
 <a name="faking-a-subset-of-events"></a>
-### Faking a Subset of Events
+### 伪造部分事件
 
-If you only want to fake event listeners for a specific set of events, you may pass them to the `fake` or `fakeFor` method:
+如果您只想为特定的一组事件伪造事件监听器，可以将它们传递给 `fake` 或 `fakeFor` 方法：
 
 ```php tab=Pest
 test('orders can be processed', function () {
@@ -1292,7 +1292,7 @@ public function test_orders_can_be_processed(): void
 }
 ```
 
-You may fake all events except for a set of specified events using the `except` method:
+您可以使用 `except` 方法伪造除指定事件之外的所有事件：
 
 ```php
 Event::fake()->except([
@@ -1301,9 +1301,9 @@ Event::fake()->except([
 ```
 
 <a name="scoped-event-fakes"></a>
-### Scoped Event Fakes
+### 作用域事件伪造
 
-If you only want to fake event listeners for a portion of your test, you may use the `fakeFor` method:
+如果您只想为测试的一部分伪造事件监听器，可以使用 `fakeFor` 方法：
 
 ```php tab=Pest
 <?php
