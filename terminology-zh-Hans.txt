@@ -24,3 +24,10 @@
 # excerpt = 摘录 / fluent = 流式 / deferred functions = 延迟函数 / lottery = 抽奖 / interval = 间隔
 # slug は英語のまま（slug）。Timebox・Sleep はクラス名なので英語のまま。
 #
+# 翻訳中に確定した用語（第2波・2026-12-22）
+# worker = worker（英語のまま） / trait = trait（英語のまま） / stub = 存根
+# debounce = 防抖 / throttle = 节流 / prune = 修剪 / backoff = 退避 / payload = 载荷
+# backed Enum = backed Enum（带后备值的枚举） / turn = 轮次 / thread = 线程
+# handler = 处理器 / card = 卡片 / web chat = 网页聊天 / reaction = 表情回应
+# typing indicator = 输入指示器 / webhook = Webhooks（英語のまま） / handle = 用户名
+#

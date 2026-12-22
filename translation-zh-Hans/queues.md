@@ -1,86 +1,86 @@
-# Queues
+# 队列
 
-- [Introduction](#introduction)
-    - [Connections vs. Queues](#connections-vs-queues)
-    - [Driver Notes and Prerequisites](#driver-prerequisites)
-- [Creating Jobs](#creating-jobs)
-    - [Generating Job Classes](#generating-job-classes)
-    - [Class Structure](#class-structure)
-    - [Unique Jobs](#unique-jobs)
-    - [Debounced Jobs](#debounced-jobs)
-    - [Encrypted Jobs](#encrypted-jobs)
-- [Job Middleware](#job-middleware)
-    - [Rate Limiting](#rate-limiting)
-    - [Preventing Job Overlaps](#preventing-job-overlaps)
-    - [Throttling Exceptions](#throttling-exceptions)
-    - [Releasing Jobs](#releasing-jobs)
-    - [Skipping Jobs](#skipping-jobs)
-- [Dispatching Jobs](#dispatching-jobs)
-    - [Delayed Dispatching](#delayed-dispatching)
-    - [Synchronous Dispatching](#synchronous-dispatching)
-    - [Bulk Dispatching](#bulk-dispatching)
-    - [Preparing Jobs Before Dispatch](#preparing-jobs-before-dispatch)
-    - [Jobs & Database Transactions](#jobs-and-database-transactions)
-    - [Job Chaining](#job-chaining)
-    - [Customizing The Queue and Connection](#customizing-the-queue-and-connection)
-    - [Specifying Max Job Attempts / Timeout Values](#max-job-attempts-and-timeout)
-    - [SQS FIFO and Fair Queues](#sqs-fifo-and-fair-queues)
-    - [Queue Failover](#queue-failover)
-    - [Error Handling](#error-handling)
-- [Job Batching](#job-batching)
-    - [Defining Batchable Jobs](#defining-batchable-jobs)
-    - [Dispatching Batches](#dispatching-batches)
-    - [Chains and Batches](#chains-and-batches)
-    - [Adding Jobs to Batches](#adding-jobs-to-batches)
-    - [Inspecting Batches](#inspecting-batches)
-    - [Cancelling Batches](#cancelling-batches)
-    - [Batch Failures](#batch-failures)
-    - [Pruning Batches](#pruning-batches)
-    - [Storing Batches in DynamoDB](#storing-batches-in-dynamodb)
-- [Queueing Closures](#queueing-closures)
-- [Running the Queue Worker](#running-the-queue-worker)
-    - [The `queue:work` Command](#the-queue-work-command)
-    - [Queue Priorities](#queue-priorities)
-    - [Queue Workers and Deployment](#queue-workers-and-deployment)
-    - [Reacting to Worker Signals](#reacting-to-worker-signals)
-    - [Job Expirations and Timeouts](#job-expirations-and-timeouts)
-    - [Pausing and Resuming Queue Workers](#pausing-and-resuming-queue-workers)
-- [Supervisor Configuration](#supervisor-configuration)
-- [Dealing With Failed Jobs](#dealing-with-failed-jobs)
-    - [Cleaning Up After Failed Jobs](#cleaning-up-after-failed-jobs)
-    - [Retrying Failed Jobs](#retrying-failed-jobs)
-    - [Ignoring Missing Models](#ignoring-missing-models)
-    - [Pruning Failed Jobs](#pruning-failed-jobs)
-    - [Storing Failed Jobs in DynamoDB](#storing-failed-jobs-in-dynamodb)
-    - [Disabling Failed Job Storage](#disabling-failed-job-storage)
-    - [Failed Job Events](#failed-job-events)
-- [Clearing Jobs From Queues](#clearing-jobs-from-queues)
-- [Monitoring Your Queues](#monitoring-your-queues)
-- [Testing](#testing)
-    - [Faking a Subset of Jobs](#faking-a-subset-of-jobs)
-    - [Testing Job Chains](#testing-job-chains)
-    - [Testing Job Batches](#testing-job-batches)
-    - [Testing Job / Queue Interactions](#testing-job-queue-interactions)
-- [Job Events](#job-events)
+- [简介](#introduction)
+    - [连接与队列的区别](#connections-vs-queues)
+    - [驱动说明与先决条件](#driver-prerequisites)
+- [创建任务](#creating-jobs)
+    - [生成任务类](#generating-job-classes)
+    - [类结构](#class-structure)
+    - [唯一任务](#unique-jobs)
+    - [防抖任务](#debounced-jobs)
+    - [加密任务](#encrypted-jobs)
+- [任务中间件](#job-middleware)
+    - [速率限制](#rate-limiting)
+    - [防止任务重叠](#preventing-job-overlaps)
+    - [节流异常](#throttling-exceptions)
+    - [释放任务](#releasing-jobs)
+    - [跳过任务](#skipping-jobs)
+- [分发任务](#dispatching-jobs)
+    - [延迟分发](#delayed-dispatching)
+    - [同步分发](#synchronous-dispatching)
+    - [批量分发](#bulk-dispatching)
+    - [分发前准备任务](#preparing-jobs-before-dispatch)
+    - [任务与数据库事务](#jobs-and-database-transactions)
+    - [任务链](#job-chaining)
+    - [自定义队列与连接](#customizing-the-queue-and-connection)
+    - [指定最大任务尝试次数/超时值](#max-job-attempts-and-timeout)
+    - [SQS FIFO 与公平队列](#sqs-fifo-and-fair-queues)
+    - [队列故障转移](#queue-failover)
+    - [错误处理](#error-handling)
+- [任务批处理](#job-batching)
+    - [定义可批处理任务](#defining-batchable-jobs)
+    - [分发批次](#dispatching-batches)
+    - [链与批次](#chains-and-batches)
+    - [向批次添加任务](#adding-jobs-to-batches)
+    - [检查批次](#inspecting-batches)
+    - [取消批次](#cancelling-batches)
+    - [批次失败](#batch-failures)
+    - [修剪批次](#pruning-batches)
+    - [将批次存储在 DynamoDB 中](#storing-batches-in-dynamodb)
+- [将闭包加入队列](#queueing-closures)
+- [运行队列 worker](#running-the-queue-worker)
+    - [`queue:work` 命令](#the-queue-work-command)
+    - [队列优先级](#queue-priorities)
+    - [队列 worker 与部署](#queue-workers-and-deployment)
+    - [响应 worker 信号](#reacting-to-worker-signals)
+    - [任务过期与超时](#job-expirations-and-timeouts)
+    - [暂停与恢复队列 worker](#pausing-and-resuming-queue-workers)
+- [Supervisor 配置](#supervisor-configuration)
+- [处理失败任务](#dealing-with-failed-jobs)
+    - [失败任务后的清理](#cleaning-up-after-failed-jobs)
+    - [重试失败任务](#retrying-failed-jobs)
+    - [忽略缺失的模型](#ignoring-missing-models)
+    - [修剪失败任务](#pruning-failed-jobs)
+    - [将失败任务存储在 DynamoDB 中](#storing-failed-jobs-in-dynamodb)
+    - [禁用失败任务存储](#disabling-failed-job-storage)
+    - [失败任务事件](#failed-job-events)
+- [清空队列中的任务](#clearing-jobs-from-queues)
+- [监控队列](#monitoring-your-queues)
+- [测试](#testing)
+    - [伪造部分任务](#faking-a-subset-of-jobs)
+    - [测试任务链](#testing-job-chains)
+    - [测试任务批次](#testing-job-batches)
+    - [测试任务/队列交互](#testing-job-queue-interactions)
+- [任务事件](#job-events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-While building your web application, you may have some tasks, such as parsing and storing an uploaded CSV file, that take too long to perform during a typical web request. Thankfully, Laravel allows you to easily create queued jobs that may be processed in the background. By moving time intensive tasks to a queue, your application can respond to web requests with blazing speed and provide a better user experience to your customers.
+在构建 Web 应用程序时，您可能会有一些耗时过长的任务（例如解析并存储上传的 CSV 文件），无法在典型的 Web 请求期间完成。好在 Laravel 允许您轻松创建可在后台处理的队列任务。通过将耗时的任务移至队列，您的应用程序可以极快地响应 Web 请求，并为您的客户提供更好的用户体验。
 
-Laravel queues provide a unified queueing API across a variety of different queue backends, such as [Amazon SQS](https://aws.amazon.com/sqs/), [Redis](https://redis.io), or even a relational database.
+Laravel 队列为多种不同的队列后端提供了统一的队列 API，例如 [Amazon SQS](https://aws.amazon.com/sqs/)、[Redis](https://redis.io) 甚至关系型数据库。
 
-Laravel's queue configuration options are stored in your application's `config/queue.php` configuration file. In this file, you will find connection configurations for each of the queue drivers that are included with the framework, including the database, [Amazon SQS](https://aws.amazon.com/sqs/), [Redis](https://redis.io), and [Beanstalkd](https://beanstalkd.github.io/) drivers, as well as a synchronous driver that will execute jobs immediately (for use during development or testing). A `null` queue driver is also included which discards queued jobs.
+Laravel 的队列配置选项存储在应用程序的 `config/queue.php` 配置文件中。在该文件里，您可以找到框架内置的每个队列驱动的连接配置，包括 database、[Amazon SQS](https://aws.amazon.com/sqs/)、[Redis](https://redis.io) 和 [Beanstalkd](https://beanstalkd.github.io/) 驱动，以及一个会立即执行任务的同步驱动（用于开发或测试期间）。此外还包括一个会丢弃队列任务的 `null` 队列驱动。
 
 > [!NOTE]
-> Laravel Horizon is a beautiful dashboard and configuration system for your Redis powered queues. Check out the full [Horizon documentation](/docs/{{version}}/horizon) for more information.
+> Laravel Horizon 是为基于 Redis 的队列提供的一个精美仪表板和配置系统。请查阅完整的 [Horizon 文档](/docs/{{version}}/horizon) 了解更多信息。
 
 <a name="connections-vs-queues"></a>
-### Connections vs. Queues
+### 连接与队列的区别
 
-Before getting started with Laravel queues, it is important to understand the distinction between "connections" and "queues". In your `config/queue.php` configuration file, there is a `connections` configuration array. This option defines the connections to backend queue services such as Amazon SQS, Beanstalk, or Redis. However, any given queue connection may have multiple "queues" which may be thought of as different stacks or piles of queued jobs.
+在开始使用 Laravel 队列之前，理解“连接”与“队列”之间的区别非常重要。在 `config/queue.php` 配置文件中，有一个 `connections` 配置数组。该选项定义了到后端队列服务（如 Amazon SQS、Beanstalk 或 Redis）的连接。不过，任意给定的队列连接都可以拥有多个“队列”，这些“队列”可以看作是排队任务的不同堆栈或堆。
 
-Note that each connection configuration example in the `queue` configuration file contains a `queue` attribute. This is the default queue that jobs will be dispatched to when they are sent to a given connection. In other words, if you dispatch a job without explicitly defining which queue it should be dispatched to, the job will be placed on the queue that is defined in the `queue` attribute of the connection configuration:
+请注意，`queue` 配置文件中的每个连接配置示例都包含一个 `queue` 属性。这是当任务被发送到某个连接时默认分发到的队列。换言之，如果您分发任务时没有显式指定应将其分发到哪个队列，该任务将被放入连接配置的 `queue` 属性所定义的队列中：
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -92,19 +92,19 @@ ProcessPodcast::dispatch();
 ProcessPodcast::dispatch()->onQueue('emails');
 ```
 
-Some applications may not need to ever push jobs onto multiple queues, instead preferring to have one simple queue. However, pushing jobs to multiple queues can be especially useful for applications that wish to prioritize or segment how jobs are processed, since the Laravel queue worker allows you to specify which queues it should process by priority. For example, if you push jobs to a `high` queue, you may run a worker that gives them higher processing priority:
+某些应用程序可能永远不需要将任务推入多个队列，而是更倾向于使用一个简单的队列。然而，对于希望按优先级划分或分段处理任务的应用程序，将任务推入多个队列尤其有用，因为 Laravel 队列 worker 允许您按优先级指定它应处理哪些队列。例如，如果您将任务推入 `high` 队列，就可以运行一个为这些任务赋予更高处理优先级的 worker：
 
 ```shell
 php artisan queue:work --queue=high,default
 ```
 
 <a name="driver-prerequisites"></a>
-### Driver Notes and Prerequisites
+### 驱动说明与先决条件
 
 <a name="database"></a>
-#### Database
+#### 数据库
 
-In order to use the `database` queue driver, you will need a database table to hold the jobs. Typically, this is included in Laravel's default `0001_01_01_000002_create_jobs_table.php` [database migration](/docs/{{version}}/migrations); however, if your application does not contain this migration, you may use the `make:queue-table` Artisan command to create it:
+要使用 `database` 队列驱动，您需要一个用于存放任务的数据库表。通常，这已包含在 Laravel 默认的 `0001_01_01_000002_create_jobs_table.php` [数据库迁移](/docs/{{version}}/migrations) 中；不过，如果您的应用程序不包含此迁移，可以使用 `make:queue-table` Artisan 命令来创建它：
 
 ```shell
 php artisan make:queue-table
@@ -115,17 +115,17 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-In order to use the `redis` queue driver, you should configure a Redis database connection in your `config/database.php` configuration file.
+要使用 `redis` 队列驱动，您应在 `config/database.php` 配置文件中配置一个 Redis 数据库连接。
 
-If multiple instances of your application share a Redis server, each instance should use its own [key prefix](/docs/{{version}}/redis#key-prefixes) or Redis database. Otherwise, the queue worker of one instance may process jobs dispatched by another instance.
+如果您的应用程序的多个实例共享一个 Redis 服务器，每个实例都应使用各自独立的 [键前缀](/docs/{{version}}/redis#key-prefixes) 或 Redis 数据库。否则，一个实例的队列 worker 可能会处理另一个实例分发的任务。
 
 > [!WARNING]
-> The `serializer` and `compression` Redis options are not supported by the `redis` queue driver.
+> `redis` 队列驱动不支持 `serializer` 和 `compression` Redis 选项。
 
 <a name="redis-cluster"></a>
-##### Redis Cluster
+##### Redis 集群
 
-If your Redis queue connection uses a [Redis Cluster](https://redis.io/docs/latest/operate/rs/databases/durability-ha/clustering), your queue names must contain a [key hash tag](https://redis.io/docs/latest/develop/using-commands/keyspace/#hashtags). This is required in order to ensure all of the Redis keys for a given queue are placed into the same hash slot:
+如果您的 Redis 队列连接使用 [Redis 集群](https://redis.io/docs/latest/operate/rs/databases/durability-ha/clustering)，则队列名称必须包含 [键哈希标签](https://redis.io/docs/latest/develop/using-commands/keyspace/#hashtags)。这是确保给定队列的所有 Redis 键都放入同一个哈希槽所必需的：
 
 ```php
 'redis' => [
@@ -139,11 +139,11 @@ If your Redis queue connection uses a [Redis Cluster](https://redis.io/docs/late
 ```
 
 <a name="blocking"></a>
-##### Blocking
+##### 阻塞
 
-When using the Redis queue, you may use the `block_for` configuration option to specify how long the driver should wait for a job to become available before iterating through the worker loop and re-polling the Redis database.
+使用 Redis 队列时，您可以使用 `block_for` 配置选项来指定驱动在遍历 worker 循环并重新轮询 Redis 数据库之前应等待任务变为可用的时长。
 
-Adjusting this value based on your queue load can be more efficient than continually polling the Redis database for new jobs. For instance, you may set the value to `5` to indicate that the driver should block for five seconds while waiting for a job to become available:
+根据队列负载调整此值可能比持续轮询 Redis 数据库以获取新任务更高效。例如，您可以将值设为 `5`，表示驱动应阻塞五秒并等待任务可用：
 
 ```php
 'redis' => [
@@ -157,12 +157,12 @@ Adjusting this value based on your queue load can be more efficient than continu
 ```
 
 > [!WARNING]
-> Setting `block_for` to `0` will cause queue workers to block indefinitely until a job is available. This will also prevent signals such as `SIGTERM` from being handled until the next job has been processed.
+> 将 `block_for` 设置为 `0` 会导致队列 worker 无限期阻塞，直到有任务可用。这还会导致 `SIGTERM` 等信号直到下一个任务处理完毕后才被处理。
 
 <a name="sqs-overflow-storage"></a>
-#### SQS Overflow Storage
+#### SQS 溢出存储
 
-Amazon SQS limits the maximum size of a queued message payload. If you need to dispatch jobs with payloads that may exceed this limit, you may configure Laravel to store oversized SQS payloads in a cache store and send a pointer through SQS instead. To enable this feature, add an `overflow` array to your SQS queue connection configuration:
+Amazon SQS 限制了队列消息载荷的最大大小。如果您需要分发载荷可能超过此限制的任务，可以配置 Laravel 将超大的 SQS 载荷存储在缓存存储中，并改为通过 SQS 发送一个指针。要启用此功能，请将 `overflow` 数组添加到 SQS 队列连接配置中：
 
 ```php
 'sqs' => [
@@ -184,45 +184,45 @@ Amazon SQS limits the maximum size of a queued message payload. If you need to d
 ],
 ```
 
-When overflow storage is enabled, Laravel will store payloads that are at least 1 MB in the configured cache store. If the `always` option is `true`, every SQS payload will be stored in the cache store regardless of its size. Since queued jobs will need to retrieve their payloads from the cache store when they are processed, you should choose a store that can retain the payloads until your workers process them. By default, stored payloads are deleted after their jobs have been successfully processed and deleted from SQS.
+启用溢出存储后，Laravel 会将至少 1 MB 的载荷存储到已配置的缓存存储中。如果 `always` 选项为 `true`，则无论大小如何，每个 SQS 载荷都会存储到缓存存储中。由于队列任务在处理时需要从缓存存储中检索其载荷，您应选择一个能够在 worker 处理完之前保留这些载荷的存储。默认情况下，已存储的载荷在对应任务成功处理并从 SQS 中删除后会被删除。
 
-If the `flush_on_clear` option is `true`, the configured overflow cache store will be flushed when the `queue:clear` command clears the SQS queue. Since flushing a cache store may remove all items from that store, you should configure SQS overflow storage to use a dedicated cache store when enabling this option.
+如果 `flush_on_clear` 选项为 `true`，则当 `queue:clear` 命令清空 SQS 队列时，已配置的溢出缓存存储会被清空。由于清空缓存存储可能会移除该存储中的所有项，因此在启用此选项时，您应配置 SQS 溢出存储使用专用的缓存存储。
 
 <a name="other-driver-prerequisites"></a>
-#### Other Driver Prerequisites
+#### 其他驱动先决条件
 
-The following dependencies are needed for the listed queue drivers. These dependencies may be installed via the Composer package manager:
+以下列出的队列驱动需要以下依赖项。这些依赖项可以通过 Composer 包管理器安装：
 
 <div class="content-list" markdown="1">
 
 - Amazon SQS: `aws/aws-sdk-php ~3.0`
 - Beanstalkd: `pda/pheanstalk ^7.0|^8.0`
-- Redis: `predis/predis ~3.0` or phpredis PHP extension
+- Redis: `predis/predis ~3.0` 或 phpredis PHP 扩展
 - [MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/): `mongodb/laravel-mongodb`
 
 </div>
 
 <a name="creating-jobs"></a>
-## Creating Jobs
+## 创建任务
 
 <a name="generating-job-classes"></a>
-### Generating Job Classes
+### 生成任务类
 
-By default, all of the queueable jobs for your application are stored in the `app/Jobs` directory. If the `app/Jobs` directory doesn't exist, it will be created when you run the `make:job` Artisan command:
+默认情况下，应用程序中所有可队列化的任务都存储在 `app/Jobs` 目录中。如果 `app/Jobs` 目录不存在，运行 `make:job` Artisan 命令时会自动创建它：
 
 ```shell
 php artisan make:job ProcessPodcast
 ```
 
-The generated class will implement the `Illuminate\Contracts\Queue\ShouldQueue` interface, indicating to Laravel that the job should be pushed onto the queue to run asynchronously.
+生成的类将实现 `Illuminate\Contracts\Queue\ShouldQueue` 接口，向 Laravel 表明该任务应被推入队列以异步运行。
 
 > [!NOTE]
-> Job stubs may be customized using [stub publishing](/docs/{{version}}/artisan#stub-customization).
+> 任务存根可以通过 [存根发布](/docs/{{version}}/artisan#stub-customization) 进行自定义。
 
 <a name="class-structure"></a>
-### Class Structure
+### 类结构
 
-Job classes are very simple, normally containing only a `handle` method that is invoked when the job is processed by the queue. To get started, let's take a look at an example job class. In this example, we'll pretend we manage a podcast publishing service and need to process the uploaded podcast files before they are published:
+任务类非常简单，通常只包含一个 `handle` 方法，当队列处理该任务时调用。首先，让我们看一个示例任务类。在这个例子中，假设我们管理一个播客发布服务，需要在播客文件发布之前先处理上传的播客文件：
 
 ```php
 <?php
@@ -255,16 +255,16 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-In this example, note that we were able to pass an [Eloquent model](/docs/{{version}}/eloquent) directly into the queued job's constructor. Because of the `Queueable` trait that the job is using, Eloquent models and their loaded relationships will be gracefully serialized and unserialized when the job is processing.
+在这个例子中，请注意我们可以将 [Eloquent 模型](/docs/{{version}}/eloquent) 直接传入队列任务的构造函数。由于该任务使用了 `Queueable` trait，Eloquent 模型及其已加载的关联在任务处理时会优雅地被序列化和反序列化。
 
-If your queued job accepts an Eloquent model in its constructor, only the identifier for the model will be serialized onto the queue. When the job is actually handled, the queue system will automatically re-retrieve the full model instance and its loaded relationships from the database. This approach to model serialization allows for much smaller job payloads to be sent to your queue driver.
+如果您的队列任务在其构造函数中接受一个 Eloquent 模型，则只有该模型的标识符会被序列化到队列中。当任务实际被处理时，队列系统会自动从数据库中重新检索完整的模型实例及其已加载的关联。这种模型序列化方式允许向队列驱动发送更小的任务载荷。
 
 <a name="handle-method-dependency-injection"></a>
-#### `handle` Method Dependency Injection
+#### `handle` 方法依赖注入
 
-The `handle` method is invoked when the job is processed by the queue. Note that we are able to type-hint dependencies on the `handle` method of the job. The Laravel [service container](/docs/{{version}}/container) automatically injects these dependencies.
+`handle` 方法在队列处理任务时被调用。请注意，我们可以在任务的 `handle` 方法上对依赖项进行类型提示。Laravel [服务容器](/docs/{{version}}/container) 会自动注入这些依赖项。
 
-If you would like to take total control over how the container injects dependencies into the `handle` method, you may use the container's `bindMethod` method. The `bindMethod` method accepts a callback which receives the job and the container. Within the callback, you are free to invoke the `handle` method however you wish. Typically, you should call this method from the `boot` method of your `App\Providers\AppServiceProvider` [service provider](/docs/{{version}}/providers):
+如果您想完全控制容器如何将依赖项注入 `handle` 方法，可以使用容器的 `bindMethod` 方法。`bindMethod` 方法接受一个回调，该回调接收任务和容器。在回调中，您可以随意调用 `handle` 方法。通常，您应该在 `App\Providers\AppServiceProvider` [服务提供者](/docs/{{version}}/providers) 的 `boot` 方法中调用此方法：
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -277,14 +277,14 @@ $this->app->bindMethod([ProcessPodcast::class, 'handle'], function (ProcessPodca
 ```
 
 > [!WARNING]
-> Binary data, such as raw image contents, should be passed through the `base64_encode` function before being passed to a queued job. Otherwise, the job may not properly serialize to JSON when being placed on the queue.
+> 二进制数据（例如原始图像内容）在传递给队列任务之前，应通过 `base64_encode` 函数处理。否则，当任务被放入队列时，可能无法正确地序列化为 JSON。
 
 <a name="handling-relationships"></a>
-#### Queued Relationships
+#### 队列化关联
 
-Because all loaded Eloquent model relationships also get serialized when a job is queued, the serialized job string can sometimes become quite large. Furthermore, when a job is deserialized and model relationships are re-retrieved from the database, they will be retrieved in their entirety. Any previous relationship constraints that were applied before the model was serialized during the job queueing process will not be applied when the job is deserialized. Therefore, if you wish to work with a subset of a given relationship, you should re-constrain that relationship within your queued job.
+由于所有已加载的 Eloquent 模型关联在任务入队时也会被序列化，因此序列化后的任务字符串有时会变得相当大。此外，当任务被反序列化并从数据库重新检索模型关联时，它们会被完整检索。任务入队过程中模型序列化之前应用的任何关联约束都不会在任务反序列化时应用。因此，如果您希望处理给定关联的子集，应在队列任务内重新对该关联施加约束。
 
-Or, to prevent relations from being serialized, you can call the `withoutRelations` method on the model when setting a property value. This method will return an instance of the model without its loaded relationships:
+或者，为防止关联被序列化，您可以在设置属性值时调用模型上的 `withoutRelations` 方法。此方法将返回不带已加载关联的模型实例：
 
 ```php
 /**
@@ -297,13 +297,13 @@ public function __construct(
 }
 ```
 
-If you only need to remove specific relations while keeping the rest, you may use the `withoutRelation` method:
+如果您只想移除特定关联而保留其余关联，可以使用 `withoutRelation` 方法：
 
 ```php
 $this->podcast = $podcast->withoutRelation('comments');
 ```
 
-If you are using [PHP constructor property promotion](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion) and would like to indicate that an Eloquent model should not have its relations serialized, you may use the `WithoutRelations` attribute:
+如果您使用 [PHP 构造函数属性提升](https://www.php.net/manual/en/language.oop5.decon.php#language.oop5.decon.constructor.promotion)，并希望指明某个 Eloquent 模型不应序列化其关联，可以使用 `WithoutRelations` 属性：
 
 ```php
 use Illuminate\Queue\Attributes\WithoutRelations;
@@ -317,7 +317,7 @@ public function __construct(
 ) {}
 ```
 
-For convenience, if you wish to serialize all models without relationships, you may apply the `WithoutRelations` attribute to the entire class instead of applying the attribute to each model:
+为方便起见，如果您希望序列化所有模型时不带关联，可以将 `WithoutRelations` 属性应用于整个类，而不是逐个模型应用该属性：
 
 ```php
 <?php
@@ -345,18 +345,18 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-If a job receives a collection or array of Eloquent models instead of a single model, the models within that collection will not have their relationships restored when the job is deserialized and executed. This is to prevent excessive resource usage on jobs that deal with large numbers of models.
+如果任务接收的是 Eloquent 模型的集合或数组，而不是单个模型，则当任务被反序列化并执行时，该集合中的模型不会恢复其关联。这是为了防止在处理大量模型的任务时过度使用资源。
 
 <a name="unique-jobs"></a>
-### Unique Jobs
+### 唯一任务
 
 > [!WARNING]
-> Unique jobs require a cache driver that supports [locks](/docs/{{version}}/cache#atomic-locks). Currently, the `memcached`, `redis`, `dynamodb`, `database`, `file`, and `array` cache drivers support atomic locks.
+> 唯一任务需要支持 [锁](/docs/{{version}}/cache#atomic-locks) 的缓存驱动。目前，`memcached`、`redis`、`dynamodb`、`database`、`file` 和 `array` 缓存驱动支持原子锁。
 
 > [!WARNING]
-> Unique job constraints do not apply to jobs within batches.
+> 唯一任务约束不适用于批次中的任务。
 
-Sometimes, you may want to ensure that only one instance of a specific job is on the queue at any point in time. You may do so by implementing the `ShouldBeUnique` interface on your job class. This interface does not require you to define any additional methods on your class:
+有时，您可能希望确保在任意时刻队列中只有一个特定任务的实例。可以通过在任务类上实现 `ShouldBeUnique` 接口来做到这一点。此接口不需要您在类上定义任何额外的方法：
 
 ```php
 <?php
@@ -370,9 +370,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 }
 ```
 
-In the example above, the `UpdateSearchIndex` job is unique. So, the job will not be dispatched if another instance of the job is already on the queue and has not finished processing.
+在上面的例子中，`UpdateSearchIndex` 任务是唯一的。因此，如果该任务的另一个实例已在队列中且尚未完成处理，则该任务不会被分发。
 
-In certain cases, you may want to define a specific "key" that makes the job unique or you may want to specify a timeout beyond which the job no longer stays unique. To accomplish this, you may use the `UniqueFor` attribute and define a `uniqueId` method on your job class:
+在某些情况下，您可能希望定义一个特定的“键”来使任务唯一，或者希望指定一个超时时间，超过该时间后该任务不再保持唯一。为此，您可以使用 `UniqueFor` 属性，并在任务类上定义一个 `uniqueId` 方法：
 
 ```php
 <?php
@@ -402,15 +402,15 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
     }
 }
 ```
-In the example above, the `UpdateSearchIndex` job is unique by a product ID. So, any new dispatches of the job with the same product ID will be ignored until the existing job has completed processing. In addition, if the existing job is not processed within one hour, the unique lock will be released and another job with the same unique key can be dispatched to the queue.
+在上面的例子中，`UpdateSearchIndex` 任务按产品 ID 保持唯一。因此，在现有任务完成处理之前，任何使用相同产品 ID 的新任务分发都会被忽略。此外，如果现有任务在一小时内未被处理，唯一锁将被释放，另一个具有相同唯一键的任务可以分发到队列中。
 
 > [!WARNING]
-> If your application dispatches jobs from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server so that Laravel can accurately determine if a job is unique.
+> 如果您的应用程序从多个 Web 服务器或容器分发任务，您应确保所有服务器都与同一个中央缓存服务器通信，以便 Laravel 能够准确判断任务是否唯一。
 
 <a name="keeping-jobs-unique-until-processing-begins"></a>
-#### Keeping Jobs Unique Until Processing Begins
+#### 保持任务唯一直到开始处理
 
-By default, unique jobs are "unlocked" after a job completes processing or fails all of its retry attempts. However, there may be situations where you would like your job to unlock immediately before it is processed. To accomplish this, your job should implement the `ShouldBeUniqueUntilProcessing` contract instead of the `ShouldBeUnique` contract:
+默认情况下，唯一任务在任务完成处理或失败所有重试尝试后才会“解锁”。然而，有时您可能希望任务在处理之前立即解锁。为此，您的任务应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
 
 ```php
 <?php
@@ -425,9 +425,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 ```
 
 <a name="unique-job-locks"></a>
-#### Unique Job Locks
+#### 唯一任务锁
 
-Behind the scenes, when a `ShouldBeUnique` job is dispatched, Laravel attempts to acquire a [lock](/docs/{{version}}/cache#atomic-locks) with the `uniqueId` key. If the lock is already held, the job is not dispatched. This lock is released when the job completes processing or fails all of its retry attempts. By default, Laravel will use the default cache driver to obtain this lock. However, if you wish to use another driver for acquiring the lock, you may define a `uniqueVia` method that returns the cache driver that should be used:
+在幕后，当分发一个 `ShouldBeUnique` 任务时，Laravel 会尝试使用 `uniqueId` 键获取一个 [锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则任务不会被分发。该锁在任务完成处理或失败所有重试尝试时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果您希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -448,12 +448,12 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> If you only need to limit the concurrent processing of a job, use the [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) job middleware instead.
+> 如果您只需要限制任务的并发处理，请改用 [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) 任务中间件。
 
 <a name="debounced-jobs"></a>
-### Debounced Jobs
+### 防抖任务
 
-Sometimes, you may want to ensure that when the same job is dispatched many times in a short window, only the latest dispatch actually executes. You may do so by adding the `DebounceFor` attribute to your job:
+有时，您可能希望确保当同一个任务在短时间窗口内被分发多次时，只有最新的一次分发实际执行。您可以通过向任务添加 `DebounceFor` 属性来实现这一点：
 
 ```php
 <?php
@@ -486,9 +486,9 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-In the example above, repeatedly dispatching `UpdateSearchIndex` for the same product within `30` seconds will debounce the job so that only the latest dispatch runs.
+在上面的例子中，在 `30` 秒内为同一产品重复分发 `UpdateSearchIndex` 会对任务进行防抖，从而只运行最新的一次分发。
 
-If you would like to cap how long a frequently re-dispatched job can be deferred, you may provide the `maxWait` argument to the `DebounceFor` attribute:
+如果您希望限制频繁重新分发的任务可以被延迟的最长时间，可以为 `DebounceFor` 属性提供 `maxWait` 参数：
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -500,7 +500,7 @@ class UpdateSearchIndex implements ShouldQueue
 }
 ```
 
-You may customize the cache store used for debounce tracking by defining a `debounceVia` method on your job:
+您可以通过在任务上定义 `debounceVia` 方法来自定义用于防抖跟踪的缓存存储：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -512,18 +512,18 @@ public function debounceVia(): Repository
 }
 ```
 
-If a debounced job is superseded by a newer dispatch, Laravel will dispatch the `Illuminate\Queue\Events\JobDebounced` event and remove the superseded job from the queue.
+如果防抖任务被较新的分发取代，Laravel 会分发 `Illuminate\Queue\Events\JobDebounced` 事件，并将被取代的任务从队列中移除。
 
 > [!WARNING]
-> Debounced jobs and unique jobs are mutually exclusive. A job using the `DebounceFor` attribute should not implement `ShouldBeUnique`.
+> 防抖任务与唯一任务互斥。使用 `DebounceFor` 属性的任务不应实现 `ShouldBeUnique`。
 
 > [!WARNING]
-> If your application dispatches debounced jobs from multiple web servers or containers, you should ensure that all of your servers are communicating with the same central cache server.
+> 如果您的应用程序从多个 Web 服务器或容器分发防抖任务，您应确保所有服务器都与同一个中央缓存服务器通信。
 
 <a name="encrypted-jobs"></a>
-### Encrypted Jobs
+### 加密任务
 
-Laravel allows you to ensure the privacy and integrity of a job's data via [encryption](/docs/{{version}}/encryption). To get started, simply add the `ShouldBeEncrypted` interface to the job class. Once this interface has been added to the class, Laravel will automatically encrypt your job before pushing it onto a queue:
+Laravel 允许您通过 [加密](/docs/{{version}}/encryption) 确保任务数据的隐私性和完整性。要开始使用，只需将 `ShouldBeEncrypted` 接口添加到任务类。一旦该接口被添加到类中，Laravel 会在将任务推入队列之前自动对其进行加密：
 
 ```php
 <?php
@@ -538,9 +538,9 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 ```
 
 <a name="job-middleware"></a>
-## Job Middleware
+## 任务中间件
 
-Job middleware allow you to wrap custom logic around the execution of queued jobs, reducing boilerplate in the jobs themselves. For example, consider the following `handle` method which leverages Laravel's Redis rate limiting features to allow only one job to process every five seconds:
+任务中间件允许您在队列任务的执行周围包装自定义逻辑，减少任务本身的样板代码。例如，考虑以下 `handle` 方法，它利用 Laravel 的 Redis 速率限制功能，每五秒只允许处理一个任务：
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -562,7 +562,7 @@ public function handle(): void
 }
 ```
 
-While this code is valid, the implementation of the `handle` method becomes noisy since it is cluttered with Redis rate limiting logic. In addition, this rate limiting logic must be duplicated for any other jobs that we want to rate limit. Instead of rate limiting in the handle method, we could define a job middleware that handles rate limiting:
+虽然这段代码是有效的，但 `handle` 方法的实现会变得杂乱，因为它塞满了 Redis 速率限制逻辑。此外，对于我们想要限速的任何其他任务，都必须重复这段速率限制逻辑。与其在 handle 方法中进行速率限制，不如定义一个处理速率限制的任务中间件：
 
 ```php
 <?php
@@ -596,9 +596,9 @@ class RateLimited
 }
 ```
 
-As you can see, like [route middleware](/docs/{{version}}/middleware), job middleware receive the job being processed and a callback that should be invoked to continue processing the job.
+如您所见，与 [路由中间件](/docs/{{version}}/middleware) 类似，任务中间件接收正在处理的任务以及一个应该被调用以继续处理该任务的回调。
 
-You can generate a new job middleware class using the `make:job-middleware` Artisan command. After creating job middleware, they may be attached to a job by returning them from the job's `middleware` method. This method does not exist on jobs scaffolded by the `make:job` Artisan command, so you will need to manually add it to your job class:
+您可以使用 `make:job-middleware` Artisan 命令生成新的任务中间件类。创建任务中间件后，可以通过从任务的 `middleware` 方法返回它们来将其附加到任务。由 `make:job` Artisan 命令生成的任务并不包含此方法，因此您需要手动将其添加到任务类中：
 
 ```php
 use App\Jobs\Middleware\RateLimited;
@@ -615,14 +615,14 @@ public function middleware(): array
 ```
 
 > [!NOTE]
-> Job middleware can also be assigned to [queueable event listeners](/docs/{{version}}/events#queued-event-listeners), [mailables](/docs/{{version}}/mail#queueing-mail), and [notifications](/docs/{{version}}/notifications#queueing-notifications).
+> 任务中间件也可以分配给 [可队列化的事件监听器](/docs/{{version}}/events#queued-event-listeners)、[邮件](/docs/{{version}}/mail#queueing-mail) 和 [通知](/docs/{{version}}/notifications#queueing-notifications)。
 
 <a name="rate-limiting"></a>
-### Rate Limiting
+### 速率限制
 
-Although we just demonstrated how to write your own rate limiting job middleware, Laravel actually includes a rate limiting middleware that you may utilize to rate limit jobs. Like [route rate limiters](/docs/{{version}}/routing#defining-rate-limiters), job rate limiters are defined using the `RateLimiter` facade's `for` method.
+虽然我们刚刚演示了如何编写自己的速率限制任务中间件，但 Laravel 实际上包含了一个可用于限制任务速率的速率限制中间件。与 [路由速率限制器](/docs/{{version}}/routing#defining-rate-limiters) 类似，任务速率限制器是使用 `RateLimiter` 门面的 `for` 方法定义的。
 
-For example, you may wish to allow users to backup their data once per hour while imposing no such limit on premium customers. To accomplish this, you may define a `RateLimiter` in the `boot` method of your `AppServiceProvider`:
+例如，您可能希望允许用户每小时备份一次数据，而对高级客户不施加此类限制。为此，您可以在 `AppServiceProvider` 的 `boot` 方法中定义一个 `RateLimiter`：
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -641,13 +641,13 @@ public function boot(): void
 }
 ```
 
-In the example above, we defined an hourly rate limit; however, you may easily define a rate limit based on minutes using the `perMinute` method. In addition, you may pass any value you wish to the `by` method of the rate limit; however, this value is most often used to segment rate limits by customer:
+在上面的例子中，我们定义了一个每小时限速；不过，您可以很容易地使用 `perMinute` 方法基于分钟定义速率限制。此外，您可以将任意值传递给速率限制的 `by` 方法；不过，该值最常用于按客户对速率限制进行分段：
 
 ```php
 return Limit::perMinute(50)->by($job->user->id);
 ```
 
-Once you have defined your rate limit, you may attach the rate limiter to your job using the `Illuminate\Queue\Middleware\RateLimited` middleware. Each time the job exceeds the rate limit, this middleware will release the job back to the queue with an appropriate delay based on the rate limit duration:
+定义速率限制后，您可以使用 `Illuminate\Queue\Middleware\RateLimited` 中间件将速率限制器附加到任务。每次任务超过速率限制时，该中间件都会将任务以基于速率限制时长的适当延迟释放回队列：
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -663,9 +663,9 @@ public function middleware(): array
 }
 ```
 
-Releasing a rate limited job back onto the queue will still increment the job's total number of `attempts`. You may wish to tune your `Tries` and `MaxExceptions` attributes on your job class accordingly. Or, you may wish to use the [retryUntil method](#time-based-attempts) to define the amount of time until the job should no longer be attempted.
+将受限速的任务释放回队列仍会增加任务的 `attempts` 总数。您可能希望相应地调整任务类上的 `Tries` 和 `MaxExceptions` 属性。或者，您可能希望使用 [retryUntil 方法](#time-based-attempts) 来定义任务不应再被尝试的时间长度。
 
-Using the `releaseAfter` method, you may also specify the number of seconds that must elapse before the released job will be attempted again:
+使用 `releaseAfter` 方法，您还可以指定释放的任务再次被尝试之前必须经过的秒数：
 
 ```php
 /**
@@ -679,7 +679,7 @@ public function middleware(): array
 }
 ```
 
-If you do not want a job to be retried when it is rate limited, you may use the `dontRelease` method:
+如果您不希望在任务被限速时重试该任务，可以使用 `dontRelease` 方法：
 
 ```php
 /**
@@ -694,9 +694,9 @@ public function middleware(): array
 ```
 
 <a name="rate-limiting-with-redis"></a>
-#### Rate Limiting With Redis
+#### 使用 Redis 进行速率限制
 
-If you are using Redis, you may use the `Illuminate\Queue\Middleware\RateLimitedWithRedis` middleware, which is fine-tuned for Redis and more efficient than the basic rate limiting middleware:
+如果您使用 Redis，可以使用 `Illuminate\Queue\Middleware\RateLimitedWithRedis` 中间件，它是针对 Redis 进行微调的，比基本的速率限制中间件更高效：
 
 ```php
 use Illuminate\Queue\Middleware\RateLimitedWithRedis;
@@ -707,18 +707,18 @@ public function middleware(): array
 }
 ```
 
-The `connection` method may be used to specify which Redis connection the middleware should use:
+`connection` 方法可用于指定中间件应使用的 Redis 连接：
 
 ```php
 return [(new RateLimitedWithRedis('backups'))->connection('limiter')];
 ```
 
 <a name="preventing-job-overlaps"></a>
-### Preventing Job Overlaps
+### 防止任务重叠
 
-Laravel includes an `Illuminate\Queue\Middleware\WithoutOverlapping` middleware that allows you to prevent job overlaps based on an arbitrary key. This can be helpful when a queued job is modifying a resource that should only be modified by one job at a time.
+Laravel 包含一个 `Illuminate\Queue\Middleware\WithoutOverlapping` 中间件，允许您根据任意键防止任务重叠。当队列任务正在修改同一时间只应由一个任务修改的资源时，这会很有帮助。
 
-For example, let's imagine you have a queued job that updates a user's credit score and you want to prevent credit score update job overlaps for the same user ID. To accomplish this, you can return the `WithoutOverlapping` middleware from your job's `middleware` method:
+例如，假设您有一个更新用户信用评分的队列任务，并且希望防止针对同一用户 ID 的信用评分更新任务重叠。为此，您可以从任务的 `middleware` 方法返回 `WithoutOverlapping` 中间件：
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -734,9 +734,9 @@ public function middleware(): array
 }
 ```
 
-Releasing an overlapping job back onto the queue will still increment the job's total number of attempts. You may wish to tune your `Tries` and `MaxExceptions` attributes on your job class accordingly. For example, leaving `Tries` to 1 as it is by default would prevent any overlapping job from being retried later.
+将重叠的任务释放回队列仍会增加任务的总尝试次数。您可能希望相应地调整任务类上的 `Tries` 和 `MaxExceptions` 属性。例如，将 `Tries` 保持为默认的 1 会阻止任何重叠任务稍后被重试。
 
-Any overlapping jobs of the same type will be released back to the queue. You may also specify the number of seconds that must elapse before the released job will be attempted again:
+任何同类型的重叠任务都会被释放回队列。您还可以指定释放的任务再次被尝试之前必须经过的秒数：
 
 ```php
 /**
@@ -750,7 +750,7 @@ public function middleware(): array
 }
 ```
 
-If you wish to immediately delete any overlapping jobs so that they will not be retried, you may use the `dontRelease` method:
+如果您希望立即删除任何重叠的任务以便它们不被重试，可以使用 `dontRelease` 方法：
 
 ```php
 /**
@@ -764,7 +764,7 @@ public function middleware(): array
 }
 ```
 
-The `WithoutOverlapping` middleware is powered by Laravel's atomic lock feature. Sometimes, your job may unexpectedly fail or timeout in such a way that the lock is not released. Therefore, you may explicitly define a lock expiration time using the `expireAfter` method. For example, the example below will instruct Laravel to release the `WithoutOverlapping` lock three minutes after the job has started processing:
+`WithoutOverlapping` 中间件由 Laravel 的原子锁功能提供支持。有时，您的任务可能会以锁未被释放的方式意外失败或超时。因此，您可以使用 `expireAfter` 方法显式定义锁的过期时间。例如，下面的示例将指示 Laravel 在任务开始处理三分钟后释放 `WithoutOverlapping` 锁：
 
 ```php
 /**
@@ -779,12 +779,12 @@ public function middleware(): array
 ```
 
 > [!WARNING]
-> The `WithoutOverlapping` middleware requires a cache driver that supports [locks](/docs/{{version}}/cache#atomic-locks). Currently, the `memcached`, `redis`, `dynamodb`, `database`, `file`, and `array` cache drivers support atomic locks.
+> `WithoutOverlapping` 中间件需要支持 [锁](/docs/{{version}}/cache#atomic-locks) 的缓存驱动。目前，`memcached`、`redis`、`dynamodb`、`database`、`file` 和 `array` 缓存驱动支持原子锁。
 
 <a name="sharing-lock-keys"></a>
-#### Sharing Lock Keys Across Job Classes
+#### 跨任务类共享锁键
 
-By default, the `WithoutOverlapping` middleware will only prevent overlapping jobs of the same class. So, although two different job classes may use the same lock key, they will not be prevented from overlapping. However, you can instruct Laravel to apply the key across job classes using the `shared` method:
+默认情况下，`WithoutOverlapping` 中间件只会防止同一类的任务重叠。因此，尽管两个不同的任务类可能使用相同的锁键，它们也不会被阻止重叠。不过，您可以使用 `shared` 方法指示 Laravel 跨任务类应用该键：
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -815,11 +815,11 @@ class ProviderIsUp
 ```
 
 <a name="throttling-exceptions"></a>
-### Throttling Exceptions
+### 节流异常
 
-Laravel includes a `Illuminate\Queue\Middleware\ThrottlesExceptions` middleware that allows you to throttle exceptions. Once the job throws a given number of exceptions, all further attempts to execute the job are delayed until a specified time interval lapses. This middleware is particularly useful for jobs that interact with third-party services that are unstable.
+Laravel 包含一个 `Illuminate\Queue\Middleware\ThrottlesExceptions` 中间件，允许您对异常进行节流。一旦任务抛出给定数量的异常，所有对该任务的进一步尝试执行都会被延迟，直到经过指定的时间间隔。此中间件对于与不稳定的第三方服务交互的任务特别有用。
 
-For example, let's imagine a queued job that interacts with a third-party API that begins throwing exceptions. To throttle exceptions, you can return the `ThrottlesExceptions` middleware from your job's `middleware` method. Typically, this middleware should be paired with a job that implements [time based attempts](#time-based-attempts):
+例如，假设有一个与第三方 API 交互的队列任务开始抛出异常。要对异常进行节流，您可以从任务的 `middleware` 方法返回 `ThrottlesExceptions` 中间件。通常，此中间件应与实现 [基于时间的尝试](#time-based-attempts) 的任务配合使用：
 
 ```php
 use DateTime;
@@ -844,9 +844,9 @@ public function retryUntil(): DateTime
 }
 ```
 
-The first constructor argument accepted by the middleware is the number of exceptions the job can throw before being throttled, while the second constructor argument is the number of seconds that should elapse before the job is attempted again once it has been throttled. In the code example above, if the job throws 10 consecutive exceptions, we will wait 5 minutes before attempting the job again, constrained by the 30-minute time limit.
+该中间件接受的第一个构造函数参数是任务在被节流之前可以抛出的异常数量，而第二个构造函数参数是任务被节流后再次被尝试之前应经过的秒数。在上面的代码示例中，如果任务连续抛出 10 个异常，我们将在再次尝试该任务之前等待 5 分钟，并受 30 分钟时间限制的约束。
 
-When a job throws an exception but the exception threshold has not yet been reached, the job will typically be retried immediately. However, you may specify the number of minutes such a job should be delayed by calling the `backoff` method when attaching the middleware to the job:
+当任务抛出异常但尚未达到异常阈值时，任务通常会被立即重试。不过，您可以在将中间件附加到任务时调用 `backoff` 方法，指定此类任务应延迟的分钟数：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -862,7 +862,7 @@ public function middleware(): array
 }
 ```
 
-The `backoff` method also accepts a closure that receives the thrown exception, allowing the delay to be determined dynamically:
+`backoff` 方法还接受一个闭包，该闭包接收抛出的异常，从而允许动态确定延迟：
 
 ```php
 use App\Exceptions\RateLimitedException;
@@ -884,7 +884,7 @@ public function middleware(): array
 }
 ```
 
-Internally, this middleware uses Laravel's cache system to implement rate limiting, and the job's class name is utilized as the cache "key". You may override this key by calling the `by` method when attaching the middleware to your job. This may be useful if you have multiple jobs interacting with the same third-party service and you would like them to share a common throttling "bucket" ensuring they respect a single shared limit:
+在内部，此中间件使用 Laravel 的缓存系统来实现速率限制，而任务的类名被用作缓存“键”。您可以在将中间件附加到任务时调用 `by` 方法来覆盖此键。如果您有多个任务与同一个第三方服务交互，并且希望它们共享一个公共的节流“桶”以确保遵守单一的共享限制，这会很有用：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptions;
@@ -900,7 +900,7 @@ public function middleware(): array
 }
 ```
 
-By default, this middleware will throttle every exception. You can modify this behavior by invoking the `when` method when attaching the middleware to your job. The exception will then only be throttled if the closure provided to the `when` method returns `true`:
+默认情况下，此中间件会对每个异常进行节流。您可以在将中间件附加到任务时调用 `when` 方法来修改此行为。此时，只有当提供给 `when` 方法的闭包返回 `true` 时，异常才会被节流：
 
 ```php
 use Illuminate\Http\Client\HttpClientException;
@@ -919,7 +919,7 @@ public function middleware(): array
 }
 ```
 
-Unlike the `when` method, which releases the job back onto the queue or throws an exception, the `deleteWhen` method allows you to delete the job entirely when a given exception occurs:
+与 `when` 方法（它会将任务释放回队列或抛出异常）不同，`deleteWhen` 方法允许您在发生给定异常时完全删除任务：
 
 ```php
 use App\Exceptions\CustomerDeletedException;
@@ -936,7 +936,7 @@ public function middleware(): array
 }
 ```
 
-If you would like to have the throttled exceptions reported to your application's exception handler, you can do so by invoking the `report` method when attaching the middleware to your job. Optionally, you may provide a closure to the `report` method and the exception will only be reported if the given closure returns `true`:
+如果您希望将节流的异常报告给应用程序的异常处理程序，可以在将中间件附加到任务时调用 `report` 方法。您还可以选择向 `report` 方法提供一个闭包，只有当给定闭包返回 `true` 时，异常才会被报告：
 
 ```php
 use Illuminate\Http\Client\HttpClientException;
@@ -956,9 +956,9 @@ public function middleware(): array
 ```
 
 <a name="throttling-exceptions-with-redis"></a>
-#### Throttling Exceptions With Redis
+#### 使用 Redis 进行异常节流
 
-If you are using Redis, you may use the `Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis` middleware, which is fine-tuned for Redis and more efficient than the basic exception throttling middleware:
+如果您使用 Redis，可以使用 `Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis` 中间件，它是针对 Redis 进行微调的，比基本的异常节流中间件更高效：
 
 ```php
 use Illuminate\Queue\Middleware\ThrottlesExceptionsWithRedis;
@@ -969,16 +969,16 @@ public function middleware(): array
 }
 ```
 
-The `connection` method may be used to specify which Redis connection the middleware should use:
+`connection` 方法可用于指定中间件应使用的 Redis 连接：
 
 ```php
 return [(new ThrottlesExceptionsWithRedis(10, 10 * 60))->connection('limiter')];
 ```
 
 <a name="releasing-jobs"></a>
-### Releasing Jobs
+### 释放任务
 
-The `Release` middleware allows you to release a job back onto the queue without executing it. The `Release::when` method will release the job if the given condition evaluates to `true`, while the `Release::unless` method will release the job if the condition evaluates to `false`:
+`Release` 中间件允许您将任务释放回队列而不执行它。`Release::when` 方法将在给定条件求值为 `true` 时释放任务，而 `Release::unless` 方法将在条件求值为 `false` 时释放任务：
 
 ```php
 use Illuminate\Queue\Middleware\Release;
@@ -994,9 +994,9 @@ public function middleware(): array
 }
 ```
 
-Releasing a job back onto the queue will still increment the job's total number of attempts. You may wish to tune your `Tries` and `MaxExceptions` attributes on your job class accordingly.
+将任务释放回队列仍会增加任务的总尝试次数。您可能希望相应地调整任务类上的 `Tries` 和 `MaxExceptions` 属性。
 
-You can also pass a `Closure` to the `when` and `unless` methods for more complex conditional evaluation:
+您还可以向 `when` 和 `unless` 方法传递一个 `Closure`，以实现更复杂的条件求值：
 
 ```php
 use Illuminate\Queue\Middleware\Release;
@@ -1015,9 +1015,9 @@ public function middleware(): array
 ```
 
 <a name="skipping-jobs"></a>
-### Skipping Jobs
+### 跳过任务
 
-The `Skip` middleware allows you to specify that a job should be skipped / deleted without needing to modify the job's logic. The `Skip::when` method will delete the job if the given condition evaluates to `true`, while the `Skip::unless` method will delete the job if the condition evaluates to `false`:
+`Skip` 中间件允许您指定某个任务应被跳过/删除，而无需修改任务的逻辑。`Skip::when` 方法将在给定条件求值为 `true` 时删除任务，而 `Skip::unless` 方法将在条件求值为 `false` 时删除任务：
 
 ```php
 use Illuminate\Queue\Middleware\Skip;
@@ -1033,7 +1033,7 @@ public function middleware(): array
 }
 ```
 
-You can also pass a `Closure` to the `when` and `unless` methods for more complex conditional evaluation:
+您还可以向 `when` 和 `unless` 方法传递一个 `Closure`，以实现更复杂的条件求值：
 
 ```php
 use Illuminate\Queue\Middleware\Skip;
@@ -1052,9 +1052,9 @@ public function middleware(): array
 ```
 
 <a name="dispatching-jobs"></a>
-## Dispatching Jobs
+## 分发任务
 
-Once you have written your job class, you may dispatch it using the `dispatch` method on the job itself. The arguments passed to the `dispatch` method will be given to the job's constructor:
+编写完任务类后，您可以使用任务本身的 `dispatch` 方法来分发它。传递给 `dispatch` 方法的参数将交给任务的构造函数：
 
 ```php
 <?php
@@ -1084,7 +1084,7 @@ class PodcastController extends Controller
 }
 ```
 
-If you would like to conditionally dispatch a job, you may use the `dispatchIf` and `dispatchUnless` methods:
+如果您希望有条件地分发任务，可以使用 `dispatchIf` 和 `dispatchUnless` 方法：
 
 ```php
 ProcessPodcast::dispatchIf($accountActive, $podcast);
@@ -1092,12 +1092,12 @@ ProcessPodcast::dispatchIf($accountActive, $podcast);
 ProcessPodcast::dispatchUnless($accountSuspended, $podcast);
 ```
 
-In new Laravel applications, the `database` connection is defined as the default queue. You may specify a different default queue connection by changing the `QUEUE_CONNECTION` environment variable in your application's `.env` file.
+在新的 Laravel 应用程序中，`database` 连接被定义为默认队列。您可以通过更改应用程序 `.env` 文件中的 `QUEUE_CONNECTION` 环境变量来指定不同的默认队列连接。
 
 <a name="delayed-dispatching"></a>
-### Delayed Dispatching
+### 延迟分发
 
-If you would like to specify that a job should not be immediately available for processing by a queue worker, you may use the `delay` method when dispatching the job. For example, let's specify that a job should not be available for processing until 10 minutes after it has been dispatched:
+如果您希望指定某个任务不应立即可供队列 worker 处理，可以在分发任务时使用 `delay` 方法。例如，假设我们指定某个任务在分发后 10 分钟内不可供处理：
 
 ```php
 <?php
@@ -1128,19 +1128,19 @@ class PodcastController extends Controller
 }
 ```
 
-In some cases, jobs may have a default delay configured. If you need to bypass this delay and dispatch a job for immediate processing, you may use the `withoutDelay` method:
+在某些情况下，任务可能配置了默认延迟。如果您需要绕过此延迟并分发任务以立即处理，可以使用 `withoutDelay` 方法：
 
 ```php
 ProcessPodcast::dispatch($podcast)->withoutDelay();
 ```
 
 > [!WARNING]
-> The Amazon SQS queue service has a maximum delay time of 15 minutes.
+> Amazon SQS 队列服务的最大延迟时间为 15 分钟。
 
 <a name="synchronous-dispatching"></a>
-### Synchronous Dispatching
+### 同步分发
 
-If you would like to dispatch a job immediately (synchronously), you may use the `dispatchSync` method. When using this method, the job will not be queued and will be executed immediately within the current process:
+如果您希望立即（同步）分发任务，可以使用 `dispatchSync` 方法。使用此方法时，任务不会入队，而会在当前进程内立即执行：
 
 ```php
 <?php
@@ -1171,26 +1171,26 @@ class PodcastController extends Controller
 ```
 
 <a name="deferred-dispatching"></a>
-#### Deferred Dispatching
+#### 延后分发
 
-Using deferred synchronous dispatching, you can dispatch a job to be processed during the current process, but after the HTTP response has been sent to the user. This allows you to process "queued" jobs synchronously without slowing down your user's application experience. To defer the execution of a synchronous job, dispatch the job to the `deferred` connection:
+使用延后同步分发，您可以分发一个在当前进程内处理、但在 HTTP 响应已发送给用户之后才执行的任务。这使您能够同步处理“已入队”的任务，而不会拖慢用户的应用程序体验。要延后同步任务的执行，请将任务分发到 `deferred` 连接：
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('deferred');
 ```
 
-The `deferred` connection also serves as the default [failover queue](#queue-failover).
+`deferred` 连接同时充当默认的 [故障转移队列](#queue-failover)。
 
-Similarly, the `background` connection processes jobs after the HTTP response has been sent to the user; however, the job is processed in a separately spawned PHP process, allowing the PHP-FPM / application worker to be available to handle another incoming HTTP request:
+类似地，`background` 连接会在 HTTP 响应已发送给用户之后处理任务；不过，任务是在单独启动的 PHP 进程中处理的，这使 PHP-FPM 或应用程序 worker 可以腾出来处理另一个传入的 HTTP 请求：
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('background');
 ```
 
 <a name="bulk-dispatching"></a>
-### Bulk Dispatching
+### 批量分发
 
-If you need to dispatch many independent jobs at once and do not need [batch](#job-batching) tracking or callbacks, you may use the `bulk` method of the `Bus` facade. Laravel will group the jobs by their configured queue connection and queue name and push each group to the appropriate queue in bulk:
+如果您需要一次分发许多独立的任务，并且不需要 [批次](#job-batching) 跟踪或回调，可以使用 `Bus` 门面的 `bulk` 方法。Laravel 会按配置的队列连接和队列名称对任务进行分组，并将每组批量推送到相应的队列：
 
 ```php
 use App\Jobs\ProcessUser;
@@ -1202,9 +1202,9 @@ Bus::bulk(
 ```
 
 <a name="preparing-jobs-before-dispatch"></a>
-### Preparing Jobs Before Dispatch
+### 分发前准备任务
 
-If a job needs to prepare or inspect its state before it is pushed onto the queue, the job may implement the `Illuminate\Contracts\Queue\PreparesForDispatch` interface. Laravel will invoke the job's `prepareForDispatch` method before dispatching the job. If this method returns `false`, the job will not be dispatched:
+如果任务在推入队列之前需要准备或检查其状态，该任务可以实现 `Illuminate\Contracts\Queue\PreparesForDispatch` 接口。Laravel 会在分发任务之前调用任务的 `prepareForDispatch` 方法。如果该方法返回 `false`，则该任务不会被分发：
 
 ```php
 <?php
@@ -1240,11 +1240,11 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 ```
 
 <a name="jobs-and-database-transactions"></a>
-### Jobs & Database Transactions
+### 任务与数据库事务
 
-While it is perfectly fine to dispatch jobs within database transactions, you should take special care to ensure that your job will actually be able to execute successfully. When dispatching a job within a transaction, it is possible that the job will be processed by a worker before the parent transaction has committed. When this happens, any updates you have made to models or database records during the database transaction(s) may not yet be reflected in the database. In addition, any models or database records created within the transaction(s) may not exist in the database.
+虽然在数据库事务内分发任务完全没有问题，但您应特别注意确保任务实际上能够成功执行。在事务内分发任务时，任务可能会在父事务提交之前就被 worker 处理。发生这种情况时，您在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务内创建的任何模型或数据库记录可能在数据库中尚不存在。
 
-Thankfully, Laravel provides several methods of working around this problem. First, you may set the `after_commit` connection option in your queue connection's configuration array:
+好在 Laravel 提供了几种解决此问题的方法。首先，您可以在队列连接的配置数组中设置 `after_commit` 连接选项：
 
 ```php
 'redis' => [
@@ -1254,17 +1254,17 @@ Thankfully, Laravel provides several methods of working around this problem. Fir
 ],
 ```
 
-When the `after_commit` option is `true`, you may dispatch jobs within database transactions; however, Laravel will wait until the open parent database transactions have been committed before actually dispatching the job. Of course, if no database transactions are currently open, the job will be dispatched immediately.
+当 `after_commit` 选项为 `true` 时，您可以在数据库事务内分发任务；不过，Laravel 会等到已打开的父数据库事务提交后才会实际分发该任务。当然，如果当前没有打开的数据库事务，任务会立即被分发。
 
-If a transaction is rolled back due to an exception that occurs during the transaction, the jobs that were dispatched during that transaction will be discarded.
+如果由于事务期间发生的异常导致事务回滚，那么在该事务期间分发的任务将被丢弃。
 
 > [!NOTE]
-> Setting the `after_commit` configuration option to `true` will also cause any queued event listeners, mailables, notifications, and broadcast events to be dispatched after all open database transactions have been committed.
+> 将 `after_commit` 配置选项设置为 `true` 还会导致任何队列化的事件监听器、邮件、通知和广播事件在所有已打开的数据库事务提交后才被分发。
 
 <a name="specifying-commit-dispatch-behavior-inline"></a>
-#### Specifying Commit Dispatch Behavior Inline
+#### 内联指定提交分发行为
 
-If you do not set the `after_commit` queue connection configuration option to `true`, you may still indicate that a specific job should be dispatched after all open database transactions have been committed. To accomplish this, you may chain the `afterCommit` method onto your dispatch operation:
+如果您没有将 `after_commit` 队列连接配置选项设置为 `true`，您仍然可以指明某个特定任务应在所有已打开的数据库事务提交后才分发。为此，您可以在分发操作上链式调用 `afterCommit` 方法：
 
 ```php
 use App\Jobs\ProcessPodcast;
@@ -1272,16 +1272,16 @@ use App\Jobs\ProcessPodcast;
 ProcessPodcast::dispatch($podcast)->afterCommit();
 ```
 
-Likewise, if the `after_commit` configuration option is set to `true`, you may indicate that a specific job should be dispatched immediately without waiting for any open database transactions to commit:
+同样，如果 `after_commit` 配置选项设置为 `true`，您可以指明某个特定任务应立即分发，而无需等待任何已打开的数据库事务提交：
 
 ```php
 ProcessPodcast::dispatch($podcast)->beforeCommit();
 ```
 
 <a name="job-chaining"></a>
-### Job Chaining
+### 任务链
 
-Job chaining allows you to specify a list of queued jobs that should be run in sequence after the primary job has executed successfully. If one job in the sequence fails, the rest of the jobs will not be run. To execute a queued job chain, you may use the `chain` method provided by the `Bus` facade. Laravel's command bus is a lower-level component that queued job dispatching is built on top of:
+任务链允许您指定一组队列任务，这些任务应在主任务成功执行后按顺序运行。如果链中的某个任务失败，其余任务将不会运行。要执行队列任务链，您可以使用 `Bus` 门面提供的 `chain` 方法。Laravel 的命令总线是队列任务分发所构建其上的更底层的组件：
 
 ```php
 use App\Jobs\OptimizePodcast;
@@ -1296,7 +1296,7 @@ Bus::chain([
 ])->dispatch();
 ```
 
-In addition to chaining job class instances, you may also chain closures:
+除了链式调用任务类实例外，您还可以链式调用闭包：
 
 ```php
 Bus::chain([
@@ -1309,12 +1309,12 @@ Bus::chain([
 ```
 
 > [!WARNING]
-> Deleting jobs using the `$this->delete()` method within the job will not prevent chained jobs from being processed. The chain will only stop executing if a job in the chain fails.
+> 在任务内使用 `$this->delete()` 方法删除任务不会阻止链式任务继续处理。只有链中的某个任务失败时，链才会停止执行。
 
 <a name="chain-connection-queue"></a>
-#### Chain Connection and Queue
+#### 链的连接与队列
 
-If you would like to specify the connection and queue that should be used for the chained jobs, you may use the `onConnection` and `onQueue` methods. These methods specify the queue connection and queue name that should be used unless the queued job is explicitly assigned a different connection / queue:
+如果您希望为链式任务指定应使用的连接和队列，可以使用 `onConnection` 和 `onQueue` 方法。这些方法指定应使用的队列连接和队列名称，除非队列任务被显式分配了不同的连接 / 队列：
 
 ```php
 Bus::chain([
@@ -1325,9 +1325,9 @@ Bus::chain([
 ```
 
 <a name="adding-jobs-to-the-chain"></a>
-#### Adding Jobs to the Chain
+#### 向链中添加任务
 
-Occasionally, you may need to prepend or append a job to an existing job chain from within another job in that chain. You may accomplish this using the `prependToChain` and `appendToChain` methods:
+有时，您可能需要从链中的另一个任务内部向现有任务链的前端或末尾添加一个任务。您可以使用 `prependToChain` 和 `appendToChain` 方法来实现这一点：
 
 ```php
 /**
@@ -1346,9 +1346,9 @@ public function handle(): void
 ```
 
 <a name="chain-failures"></a>
-#### Chain Failures
+#### 链失败
 
-When chaining jobs, you may use the `catch` method to specify a closure that should be invoked if a job within the chain fails. The given callback will receive the `Throwable` instance that caused the job failure:
+在链式调用任务时，您可以使用 `catch` 方法指定一个闭包，当链中的某个任务失败时应调用该闭包。给定的回调将接收导致任务失败的 `Throwable` 实例：
 
 ```php
 use Illuminate\Support\Facades\Bus;
@@ -1364,15 +1364,15 @@ Bus::chain([
 ```
 
 > [!WARNING]
-> Since chain callbacks are serialized and executed at a later time by the Laravel queue, you should not use the `$this` variable within chain callbacks.
+> 由于链回调会被序列化并由 Laravel 队列在稍后执行，因此您不应在链回调中使用 `$this` 变量。
 
 <a name="customizing-the-queue-and-connection"></a>
-### Customizing the Queue and Connection
+### 自定义队列与连接
 
 <a name="dispatching-to-a-particular-queue"></a>
-#### Dispatching to a Particular Queue
+#### 分发到特定队列
 
-By pushing jobs to different queues, you may "categorize" your queued jobs and even prioritize how many workers you assign to various queues. Keep in mind, this does not push jobs to different queue "connections" as defined by your queue configuration file, but only to specific queues within a single connection. To specify the queue, use the `onQueue` method when dispatching the job:
+通过将任务推入不同的队列，您可以对队列任务进行“分类”，甚至可以为各个队列分配不同的 worker 数量以设定优先级。请记住，这并不会将任务推入队列配置文件所定义的不同队列“连接”，而只是推入单个连接内的特定队列。要指定队列，请在分发任务时使用 `onQueue` 方法：
 
 ```php
 <?php
@@ -1402,7 +1402,7 @@ class PodcastController extends Controller
 }
 ```
 
-Alternatively, you may specify the job's queue by calling the `onQueue` method within the job's constructor:
+或者，您可以在任务的构造函数中调用 `onQueue` 方法来指定任务的队列：
 
 ```php
 <?php
@@ -1427,9 +1427,9 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="dispatching-to-a-particular-connection"></a>
-#### Dispatching to a Particular Connection
+#### 分发到特定连接
 
-If your application interacts with multiple queue connections, you may specify which connection to push a job to using the `onConnection` method:
+如果您的应用程序与多个队列连接交互，您可以使用 `onConnection` 方法指定要将任务推入哪个连接：
 
 ```php
 <?php
@@ -1459,7 +1459,7 @@ class PodcastController extends Controller
 }
 ```
 
-You may chain the `onConnection` and `onQueue` methods together to specify the connection and the queue for a job:
+您可以将 `onConnection` 和 `onQueue` 方法链式调用，以指定任务的连接和队列：
 
 ```php
 ProcessPodcast::dispatch($podcast)
@@ -1467,7 +1467,7 @@ ProcessPodcast::dispatch($podcast)
     ->onQueue('processing');
 ```
 
-Alternatively, you may specify the job's connection by calling the `onConnection` method within the job's constructor:
+或者，您可以在任务的构造函数中调用 `onConnection` 方法来指定任务的连接：
 
 ```php
 <?php
@@ -1492,13 +1492,13 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="queue-routing"></a>
-#### Queue Routing
+#### 队列路由
 
-You may use the `Queue` facade's `route` method to define a default connection and queue for specific job classes. This is useful when you want to ensure certain jobs always use specific queues without needing to specify the connection or queue on the job.
+您可以使用 `Queue` 门面的 `route` 方法为特定任务类定义默认连接和队列。当您希望确保某些任务始终使用特定队列，而不需要在任务上指定连接或队列时，这会很有用。
 
-In addition to routing specific job classes, you may also pass an interface, trait, or parent class to the `route` method. When you do this, any job that implements the interface, uses the trait, or extends the parent class will automatically use the configured connection and queue.
+除了为特定任务类路由外，您还可以向 `route` 方法传递接口、trait 或父类。这样做时，任何实现该接口、使用该 trait 或继承该父类的任务都会自动使用已配置的连接和队列。
 
-Typically, you should call the `route` method from the `boot` method of a service provider:
+通常，您应该从服务提供者的 `boot` 方法中调用 `route` 方法：
 
 ```php
 use App\Concerns\RequiresVideo;
@@ -1518,13 +1518,13 @@ public function boot(): void
 }
 ```
 
-When a connection is specified without a queue, the job will be sent to the default queue:
+当指定了连接但没有指定队列时，任务将被发送到默认队列：
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis');
 ```
 
-You may also route multiple job classes at once by passing an array to the `route` method:
+您还可以通过向 `route` 方法传递数组来一次路由多个任务类：
 
 ```php
 Queue::route([
@@ -1534,9 +1534,9 @@ Queue::route([
 ```
 
 > [!NOTE]
-> Queue routing can still be overridden by the job on a per-job basis.
+> 队列路由仍然可以被任务按单个任务进行覆盖。
 
-You may use the `forward` method to forward jobs from one queue to another queue and / or connection. This is useful when you need to change queue infrastructure without modifying individual jobs or dispatch locations:
+您可以使用 `forward` 方法将任务从一个队列转发到另一个队列和/或连接。当您需要更改队列基础设施而不修改单个任务或分发位置时，这会很有用：
 
 ```php
 Queue::forward('reports', 'reports.fifo', 'sqs');
@@ -1544,7 +1544,7 @@ Queue::forward('payments', connection: 'sqs');
 Queue::forward('updates', 'notifications');
 ```
 
-You may also forward multiple queues at once by passing an array:
+您还可以通过传递数组一次转发多个队列：
 
 ```php
 Queue::forward([
@@ -1553,44 +1553,44 @@ Queue::forward([
 ], connection: 'sqs');
 ```
 
-An explicit connection configured on a job takes precedence over a forwarded connection.
+在任务上显式配置的连接优先于转发的连接。
 
 <a name="max-job-attempts-and-timeout"></a>
-### Specifying Max Job Attempts / Timeout Values
+### 指定最大任务尝试次数/超时值
 
 <a name="max-attempts"></a>
-#### Max Attempts
+#### 最大尝试次数
 
-Job attempts are a core concept of Laravel's queue system and power many advanced features. While they may seem confusing at first, it's important to understand how they work before modifying the default configuration.
+任务尝试是 Laravel 队列系统的核心概念，并为许多高级功能提供支持。虽然它们乍看之下可能令人困惑，但在修改默认配置之前理解它们的工作方式很重要。
 
-When a job is dispatched, it is pushed onto the queue. A worker then picks it up and attempts to execute it. This is a job attempt.
+当任务被分发时，它会被推入队列。随后 worker 会取走它并尝试执行它。这就是一次任务尝试。
 
-However, an attempt does not necessarily mean the job's `handle` method was executed. Attempts can also be "consumed" in several ways:
+然而，一次尝试并不一定意味着任务的 `handle` 方法已被执行。尝试还可以通过以下几种方式被“消耗”：
 
 <div class="content-list" markdown="1">
 
-- The job encounters an unhandled exception during execution.
-- The job is manually released back to the queue using `$this->release()`.
-- Middleware such as `WithoutOverlapping` or `RateLimited` fails to acquire a lock and releases the job.
-- The job timed out.
-- The job's `handle` method runs and completes without throwing an exception.
+- 任务在执行期间遇到未处理的异常。
+- 任务使用 `$this->release()` 被手动释放回队列。
+- `WithoutOverlapping` 或 `RateLimited` 等中间件无法获取锁并释放任务。
+- 任务超时。
+- 任务的 `handle` 方法运行并完成且未抛出异常。
 
 </div>
 
-You likely do not want to keep attempting a job indefinitely. Therefore, Laravel provides various ways to specify how many times or for how long a job may be attempted.
+您可能不希望无限期地不断尝试某个任务。因此，Laravel 提供了多种方式来指定任务可以被尝试多少次或多长时间。
 
 > [!NOTE]
-> By default, Laravel will only attempt a job once. If your job uses middleware like `WithoutOverlapping` or `RateLimited`, or if you're manually releasing jobs, you will likely need to increase the number of allowed attempts via the `tries` option.
+> 默认情况下，Laravel 只会尝试任务一次。如果您的任务使用了 `WithoutOverlapping` 或 `RateLimited` 之类的中间件，或者您手动释放任务，则很可能需要通过 `tries` 选项增加允许的尝试次数。
 
-One approach to specifying the maximum number of times a job may be attempted is via the `--tries` switch on the Artisan command line. This will apply to all jobs processed by the worker unless the job being processed specifies the number of times it may be attempted:
+指定任务可被尝试的最大次数的一种方法是通过 Artisan 命令行上的 `--tries` 开关。这将应用于 worker 处理的所有任务，除非正在处理的任务指定了其可被尝试的次数：
 
 ```shell
 php artisan queue:work --tries=3
 ```
 
-If a job exceeds its maximum number of attempts, it will be considered a "failed" job. For more information on handling failed jobs, consult the [failed job documentation](#dealing-with-failed-jobs). If `--tries=0` is provided to the `queue:work` command, the job will be retried indefinitely.
+如果任务超过其最大尝试次数，它将被视为“失败”任务。有关处理失败任务的更多信息，请参阅 [失败任务文档](#dealing-with-failed-jobs)。如果向 `queue:work` 命令提供 `--tries=0`，任务将被无限期重试。
 
-You may take a more granular approach by defining the maximum number of times a job may be attempted on the job class itself using the `Tries` attribute. If the maximum number of attempts is specified on the job, it will take precedence over the `--tries` value provided on the command line:
+您可以采取更细粒度的方式，使用 `Tries` 属性在任务类本身上定义任务可被尝试的最大次数。如果在任务上指定了最大尝试次数，它将优先于命令行上提供的 `--tries` 值：
 
 ```php
 <?php
@@ -1606,7 +1606,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-If you need dynamic control over a particular job's maximum attempts, you may define a `tries` method on the job:
+如果您需要对特定任务的最大尝试次数进行动态控制，可以在任务上定义一个 `tries` 方法：
 
 ```php
 /**
@@ -1619,9 +1619,9 @@ public function tries(): int
 ```
 
 <a name="time-based-attempts"></a>
-#### Time Based Attempts
+#### 基于时间的尝试
 
-As an alternative to defining how many times a job may be attempted before it fails, you may define a time at which the job should no longer be attempted. This allows a job to be attempted any number of times within a given time frame. To define the time at which a job should no longer be attempted, add a `retryUntil` method to your job class. This method should return a `DateTime` instance:
+作为定义任务在失败前可被尝试多少次的一种替代方案，您可以定义任务不应再被尝试的时间。这允许任务在给定时间范围内被尝试任意次数。要定义任务不应再被尝试的时间，请在任务类中添加 `retryUntil` 方法。该方法应返回一个 `DateTime` 实例：
 
 ```php
 use DateTime;
@@ -1635,9 +1635,9 @@ public function retryUntil(): DateTime
 }
 ```
 
-If both `retryUntil` and `tries` are defined, Laravel gives precedence to the `retryUntil` method.
+如果同时定义了 `retryUntil` 和 `tries`，Laravel 会优先使用 `retryUntil` 方法。
 
-Alternatively, you may define a relative retry window using the `RetryFor` attribute on your job class:
+或者，您可以使用任务类上的 `RetryFor` 属性定义一个相对的重试窗口：
 
 ```php
 <?php
@@ -1655,7 +1655,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-The first argument specifies the duration in seconds, or you may pass named `minutes` and `hours` arguments:
+第一个参数指定以秒为单位的时长，或者您可以传递命名的 `minutes` 和 `hours` 参数：
 
 ```php
 #[RetryFor(90)]
@@ -1664,15 +1664,15 @@ The first argument specifies the duration in seconds, or you may pass named `min
 #[RetryFor(hours: 1, minutes: 30)]
 ```
 
-If a `retryUntil` method or property is defined on the job class, it takes precedence over the `RetryFor` attribute.
+如果任务类上定义了 `retryUntil` 方法或属性，它将优先于 `RetryFor` 属性。
 
 > [!NOTE]
-> You may also define a `Tries` or `RetryFor` attribute or `retryUntil` method on your [queued event listeners](/docs/{{version}}/events#queued-event-listeners) and [queued notifications](/docs/{{version}}/notifications#queueing-notifications).
+> 您还可以在 [队列事件监听器](/docs/{{version}}/events#queued-event-listeners) 和 [队列通知](/docs/{{version}}/notifications#queueing-notifications) 上定义 `Tries` 或 `RetryFor` 属性或 `retryUntil` 方法。
 
 <a name="max-exceptions"></a>
-#### Max Exceptions
+#### 最大异常数
 
-Sometimes you may wish to specify that a job may be attempted many times, but should fail if the retries are triggered by a given number of unhandled exceptions (as opposed to being released by the `release` method directly). To accomplish this, you may use the `Tries` and `MaxExceptions` attributes on your job class:
+有时，您可能希望指定某个任务可以被尝试多次，但如果重试是由给定数量的未处理异常触发的（而不是直接通过 `release` 方法释放的），则该任务应失败。为此，您可以在任务类上使用 `Tries` 和 `MaxExceptions` 属性：
 
 ```php
 <?php
@@ -1706,9 +1706,9 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-In this example, the job is released for ten seconds if the application is unable to obtain a Redis lock and will continue to be retried up to 25 times. However, the job will fail if three unhandled exceptions are thrown by the job.
+在这个例子中，如果应用程序无法获取 Redis 锁，任务会被释放十秒，并将继续重试最多 25 次。然而，如果任务抛出三个未处理的异常，该任务将失败。
 
-By default, an attempt that ends because the worker process crashed or was killed, such as when it runs out of memory, does not count towards the job's maximum number of exceptions. If you would like these attempts to count as an exception, you may add the `CountCrashesAsExceptions` attribute to your job class:
+默认情况下，因 worker 进程崩溃或被终止（例如内存耗尽）而结束的尝试不计入任务的最大异常数。如果您希望这些尝试计为异常，可以在任务类上添加 `CountCrashesAsExceptions` 属性：
 
 ```php
 use Illuminate\Queue\Attributes\CountCrashesAsExceptions;
@@ -1724,12 +1724,12 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-When this attribute is present, the worker stores a marker in your application's cache while the job is processing. If the marker still exists when the job is next attempted, the previous attempt is counted as an exception.
+当存在此属性时，worker 会在任务处理期间在应用程序的缓存中存储一个标记。如果下次尝试该任务时该标记仍然存在，则上一次尝试将被计为一次异常。
 
 <a name="stopping-retries-by-exception"></a>
-#### Stopping Retries by Exception
+#### 按异常停止重试
 
-Sometimes an exception indicates that a queued job should fail immediately instead of being released for another attempt. You may configure exception types that should stop job retries using the `dontRetry` exception method in your application's `bootstrap/app.php` file:
+有时，某个异常表明队列任务应立即失败，而不是被释放以进行另一次尝试。您可以使用应用程序 `bootstrap/app.php` 文件中的 `dontRetry` 异常方法配置应停止任务重试的异常类型：
 
 ```php
 use App\Exceptions\InvalidPodcastSourceException;
@@ -1742,7 +1742,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 })
 ```
 
-If you need more control over when retries should stop, you may provide a closure to the `dontRetryWhen` method. When the closure returns `true`, the job will be marked as failed and will not be retried:
+如果您需要更精细地控制何时停止重试，可以向 `dontRetryWhen` 方法提供一个闭包。当闭包返回 `true` 时，任务将被标记为失败且不会被重试：
 
 ```php
 use App\Exceptions\PodcastProcessingException;
@@ -1756,19 +1756,19 @@ use Illuminate\Foundation\Configuration\Exceptions;
 ```
 
 <a name="timeout"></a>
-#### Timeout
+#### 超时
 
-Often, you know roughly how long you expect your queued jobs to take. For this reason, Laravel allows you to specify a "timeout" value. By default, the timeout value is 60 seconds. If a job is processing for longer than the number of seconds specified by the timeout value, the worker processing the job will exit with an error. Typically, the worker will be restarted automatically by a [process manager configured on your server](#supervisor-configuration).
+通常，您大致知道队列任务需要多长时间。因此，Laravel 允许您指定一个“超时”值。默认情况下，超时值为 60 秒。如果任务处理时间超过超时值指定的秒数，处理该任务的 worker 将以错误退出。通常，worker 会由 [服务器上配置的进程管理器](#supervisor-configuration) 自动重启。
 
-The maximum number of seconds that jobs can run may be specified using the `--timeout` switch on the Artisan command line:
+任务可以运行的最大秒数可以使用 Artisan 命令行上的 `--timeout` 开关指定：
 
 ```shell
 php artisan queue:work --timeout=30
 ```
 
-If the job exceeds its maximum attempts by continually timing out, it will be marked as failed.
+如果任务因持续超时而超过其最大尝试次数，它将被标记为失败。
 
-You may also define the maximum number of seconds a job should be allowed to run using the `Timeout` attribute on the job class. If the timeout is specified on the job, it will take precedence over any timeout specified on the command line:
+您还可以使用任务类上的 `Timeout` 属性定义任务应被允许运行的最大秒数。如果在任务上指定了超时，它将优先于命令行上指定的任何超时：
 
 ```php
 <?php
@@ -1784,15 +1784,15 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-Sometimes, IO blocking processes such as sockets or outgoing HTTP connections may not respect your specified timeout. Therefore, when using these features, you should always attempt to specify a timeout using their APIs as well. For example, when using [Guzzle](https://docs.guzzlephp.org), you should always specify a connection and request timeout value.
+有时，诸如套接字或传出的 HTTP 连接之类的 IO 阻塞进程可能不遵守您指定的超时。因此，在使用这些功能时，您应始终尝试同时使用它们的 API 指定超时。例如，在使用 [Guzzle](https://docs.guzzlephp.org) 时，您应始终指定连接超时和请求超时值。
 
 > [!WARNING]
-> The [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension must be installed in order to specify job timeouts. In addition, a job's "timeout" value should always be less than its ["retry after"](#job-expiration) value. Otherwise, the job may be re-attempted before it has actually finished executing or timed out. The `--timeout` option has no effect when the `queue:work` command is invoked with the `--once` option.
+> 必须安装 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展才能指定任务超时。此外，任务的“超时”值应始终小于其 [“重试延迟”](#job-expiration) 值。否则，任务可能会在实际完成执行或超时之前被重新尝试。当使用 `--once` 选项调用 `queue:work` 命令时，`--timeout` 选项无效。
 
 <a name="failing-on-timeout"></a>
-#### Failing on Timeout
+#### 超时失败
 
-If you would like to indicate that a job should be marked as [failed](#dealing-with-failed-jobs) on timeout, you may use the `FailOnTimeout` attribute on the job class:
+如果您希望指明任务在超时时应被标记为 [失败](#dealing-with-failed-jobs)，可以在任务类上使用 `FailOnTimeout` 属性：
 
 ```php
 <?php
@@ -1809,25 +1809,25 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!NOTE]
-> By default, when a job times out, it consumes one attempt and is released back to the queue (if retries are allowed). However, if you configure the job to fail on timeout, it will not be retried, regardless of the value set for tries.
+> 默认情况下，当任务超时时，它会消耗一次尝试并被释放回队列（如果允许重试）。然而，如果您配置任务在超时时失败，则无论 tries 设置的值如何，它都不会被重试。
 
 <a name="sqs-fifo-and-fair-queues"></a>
-### SQS FIFO and Fair Queues
+### SQS FIFO 与公平队列
 
-Laravel supports [Amazon SQS FIFO (First-In-First-Out)](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) and [fair](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) queues. FIFO queues allow you to process jobs in the exact order they were sent while ensuring exactly-once processing through message deduplication.
+Laravel 支持 [Amazon SQS FIFO（先进先出）](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fifo-queues.html) 和 [公平](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-fair-queues.html) 队列。FIFO 队列允许您按照任务发送的确切顺序处理任务，同时通过消息去重确保恰好一次处理。
 
-FIFO queues require a message group ID to determine which jobs can be processed in parallel. Jobs with the same group ID are processed sequentially, while messages with different group IDs can be processed concurrently.
+FIFO 队列需要消息组 ID 来确定哪些任务可以并行处理。具有相同组 ID 的任务按顺序处理，而具有不同组 ID 的消息可以并发处理。
 
-Laravel provides a fluent `onGroup` method to specify the message group ID when dispatching jobs:
+Laravel 提供了一个流畅的 `onGroup` 方法，用于在分发任务时指定消息组 ID：
 
 ```php
 ProcessOrder::dispatch($order)
     ->onGroup("customer-{$order->customer_id}");
 ```
 
-If you dispatch a job to an SQS FIFO queue without specifying a message group, Laravel will use the queue name as the message group ID.
+如果您将任务分发到 SQS FIFO 队列而没有指定消息组，Laravel 将使用队列名称作为消息组 ID。
 
-SQS FIFO queues support message deduplication to ensure exactly-once processing. Implement a `deduplicationId` method in your job class to provide a custom deduplication ID:
+SQS FIFO 队列支持消息去重以确保恰好一次处理。在任务类中实现 `deduplicationId` 方法以提供自定义去重 ID：
 
 ```php
 <?php
@@ -1854,11 +1854,11 @@ class ProcessSubscriptionRenewal implements ShouldQueue
 ```
 
 <a name="fair-queues"></a>
-#### Fair Queues
+#### 公平队列
 
-If you are using an SQS standard queue, setting a message group enables fair queueing. In other words, once you assign groups, SQS will use them to maintain fair delivery across tenants / workloads. No additional Laravel configuration is required.
+如果您使用的是 SQS 标准队列，设置消息组即可启用公平队列。换言之，一旦分配了组，SQS 将使用这些组在租户 / 工作负载之间保持公平的投递。无需额外的 Laravel 配置。
 
-Instead of calling `onGroup` at dispatch time, you may also define a `messageGroup` method directly on the job:
+除了在分发时调用 `onGroup` 外，您还可以直接在任务上定义 `messageGroup` 方法：
 
 ```php
 <?php
@@ -1885,11 +1885,11 @@ class ProcessOrder implements ShouldQueue
 ```
 
 <a name="fifo-listeners-mail-and-notifications"></a>
-#### FIFO Listeners, Mail, and Notifications
+#### FIFO 监听器、邮件和通知
 
-When utilizing FIFO queues, you will also need to define message groups on listeners, mail, and notifications. Alternatively, you can dispatch queued instances of these objects to a non-FIFO queue.
+使用 FIFO 队列时，您还需要在监听器、邮件和通知上定义消息组。或者，您可以将这些对象的队列化实例分发到非 FIFO 队列。
 
-To define the message group for a [queued event listener](/docs/{{version}}/events#queued-event-listeners), define a `messageGroup` method on the listener. You may also optionally define a `deduplicator` method, which receives the event and should return a closure that generates the deduplication ID:
+要为 [队列事件监听器](/docs/{{version}}/events#queued-event-listeners) 定义消息组，请在监听器上定义 `messageGroup` 方法。您还可以选择定义一个 `deduplicator` 方法，该方法接收事件并应返回一个生成去重 ID 的闭包：
 
 ```php
 <?php
@@ -1921,7 +1921,7 @@ class SendShipmentNotification
 }
 ```
 
-When sending a [mail message](/docs/{{version}}/mail) that is going to be queued on a FIFO queue, you should invoke the `onGroup` method and optionally the `withDeduplicator` method when sending the notification:
+当发送将在 FIFO 队列上入队的 [邮件消息](/docs/{{version}}/mail) 时，您应在发送通知时调用 `onGroup` 方法，并可选择调用 `withDeduplicator` 方法：
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1934,7 +1934,7 @@ $invoicePaid = (new InvoicePaid($invoice))
 Mail::to($request->user())->send($invoicePaid);
 ```
 
-When sending a [notification](/docs/{{version}}/notifications) that is going to be queued on a FIFO queue, you should invoke the `onGroup` method and optionally the `withDeduplicator` method when sending the notification:
+当发送将在 FIFO 队列上入队的 [通知](/docs/{{version}}/notifications) 时，您应在发送通知时调用 `onGroup` 方法，并可选择调用 `withDeduplicator` 方法：
 
 ```php
 use App\Notifications\InvoicePaid;
@@ -1947,11 +1947,11 @@ $user->notify($invoicePaid);
 ```
 
 <a name="queue-failover"></a>
-### Queue Failover
+### 队列故障转移
 
-The `failover` queue driver provides automatic failover functionality when pushing jobs to the queue. If the primary queue connection of the `failover` configuration fails for any reason, Laravel will automatically attempt to push the job to the next configured connection in the list. This is particularly useful for ensuring high availability in production environments where queue reliability is critical.
+`failover` 队列驱动在将任务推入队列时提供自动故障转移功能。如果 `failover` 配置的主队列连接因任何原因失败，Laravel 会自动尝试将任务推入列表中的下一个已配置连接。这对于在队列可靠性至关重要的生产环境中确保高可用性特别有用。
 
-To configure a failover queue connection, specify the `failover` driver and provide an array of connection names to attempt in order. By default, Laravel includes an example failover configuration in your application's `config/queue.php` configuration file:
+要配置故障转移队列连接，请指定 `failover` 驱动并提供要按顺序尝试的连接名称数组。默认情况下，Laravel 会在应用程序的 `config/queue.php` 配置文件中包含一个示例故障转移配置：
 
 ```php
 'failover' => [
@@ -1964,13 +1964,13 @@ To configure a failover queue connection, specify the `failover` driver and prov
 ],
 ```
 
-Once you have configured a connection that uses the `failover` driver, you will need to set the failover connection as your default queue connection in your application's `.env` file to make use of the failover functionality:
+一旦您配置了使用 `failover` 驱动的连接，您需要在应用程序的 `.env` 文件中将故障转移连接设置为默认队列连接，以使用故障转移功能：
 
 ```ini
 QUEUE_CONNECTION=failover
 ```
 
-Next, start at least one worker for each connection in your failover connection list:
+接下来，为故障转移连接列表中的每个连接启动至少一个 worker：
 
 ```shell
 php artisan queue:work redis
@@ -1978,22 +1978,22 @@ php artisan queue:work database
 ```
 
 > [!NOTE]
-> You do not need to run a worker for connections using the `sync`, `background`, or `deferred` queue drivers since those drivers process jobs within the current PHP process.
+> 使用 `sync`、`background` 或 `deferred` 队列驱动的连接不需要运行 worker，因为这些驱动在当前 PHP 进程内处理任务。
 
-When a queue connection operation fails and failover is activated, Laravel will dispatch the `Illuminate\Queue\Events\QueueFailedOver` event, allowing you to report or log that a queue connection has failed.
+当队列连接操作失败并激活故障转移时，Laravel 会分发 `Illuminate\Queue\Events\QueueFailedOver` 事件，让您可以报告或记录某个队列连接已失败。
 
 > [!NOTE]
-> If you use Laravel Horizon, remember that Horizon manages Redis queues only. If your failover list includes `database`, you should run a regular `php artisan queue:work database` process alongside Horizon.
+> 如果您使用 Laravel Horizon，请记住 Horizon 仅管理 Redis 队列。如果您的故障转移列表包含 `database`，您应在 Horizon 之外同时运行常规的 `php artisan queue:work database` 进程。
 
 <a name="error-handling"></a>
-### Error Handling
+### 错误处理
 
-If an exception is thrown while the job is being processed, the job will automatically be released back onto the queue so it may be attempted again. The job will continue to be released until it has been attempted the maximum number of times allowed by your application. The maximum number of attempts is defined by the `--tries` switch used on the `queue:work` Artisan command. Alternatively, the maximum number of attempts may be defined on the job class itself. More information on running the queue worker [can be found below](#running-the-queue-worker).
+如果任务处理期间抛出异常，任务会自动被释放回队列，以便可以再次尝试。任务会继续被释放，直到被尝试了应用程序允许的最大次数。最大尝试次数由在 `queue:work` Artisan 命令上使用的 `--tries` 开关定义。或者，也可以在任务类本身上定义最大尝试次数。有关运行队列 worker 的更多信息 [可以在下面找到](#running-the-queue-worker)。
 
 <a name="manually-releasing-a-job"></a>
-#### Manually Releasing a Job
+#### 手动释放任务
 
-Sometimes you may wish to manually release a job back onto the queue so that it can be attempted again at a later time. You may accomplish this by calling the `release` method:
+有时，您可能希望手动将任务释放回队列，以便它可以在稍后再次被尝试。您可以通过调用 `release` 方法来实现这一点：
 
 ```php
 /**
@@ -2007,7 +2007,7 @@ public function handle(): void
 }
 ```
 
-By default, the `release` method will release the job back onto the queue for immediate processing. However, you may instruct the queue to not make the job available for processing until a given number of seconds has elapsed by passing an integer or date instance to the `release` method:
+默认情况下，`release` 方法会将任务释放回队列以立即处理。不过，您可以通过向 `release` 方法传递整数或日期实例，指示队列在经过给定秒数之前不要让该任务可供处理：
 
 ```php
 $this->release(10);
@@ -2015,7 +2015,7 @@ $this->release(10);
 $this->release(now()->plus(seconds: 10));
 ```
 
-If your job defines a [backoff](#dealing-with-failed-jobs), you may use the `releaseUsingBackoff` method to release the job using the delay that its backoff specifies for the current attempt. When the backoff is an array and the job has been attempted more times than the array has values, the last value is used. If the job does not define a backoff, it is released for immediate processing:
+如果您的任务定义了 [退避](#dealing-with-failed-jobs)，您可以使用 `releaseUsingBackoff` 方法，按退避为当前尝试指定的延迟来释放任务。当退避是一个数组且任务被尝试的次数超过数组中的值的数量时，将使用最后一个值。如果任务未定义退避，则会被释放以立即处理：
 
 ```php
 use Illuminate\Queue\Attributes\Backoff;
@@ -2040,9 +2040,9 @@ class CheckPaymentStatus implements ShouldQueue
 ```
 
 <a name="manually-failing-a-job"></a>
-#### Manually Failing a Job
+#### 手动使任务失败
 
-Occasionally you may need to manually mark a job as "failed". To do so, you may call the `fail` method:
+有时，您可能需要手动将任务标记为“失败”。为此，可以调用 `fail` 方法：
 
 ```php
 /**
@@ -2056,7 +2056,7 @@ public function handle(): void
 }
 ```
 
-If you would like to mark your job as failed because of an exception that you have caught, you may pass the exception to the `fail` method. Or, for convenience, you may pass a string error message which will be converted to an exception for you:
+如果您希望因捕获的异常而将任务标记为失败，可以将该异常传递给 `fail` 方法。或者，为方便起见，您可以传递一个字符串错误消息，它会被自动转换为异常：
 
 ```php
 $this->fail($exception);
@@ -2065,12 +2065,12 @@ $this->fail('Something went wrong.');
 ```
 
 > [!NOTE]
-> For more information on failed jobs, check out the [documentation on dealing with job failures](#dealing-with-failed-jobs).
+> 有关失败任务的更多信息，请查看 [处理任务失败的文档](#dealing-with-failed-jobs)。
 
 <a name="fail-jobs-on-exceptions"></a>
-#### Failing Jobs on Specific Exceptions
+#### 遇到特定异常时使任务失败
 
-The `FailOnException` [job middleware](#job-middleware) allows you to short-circuit retries when specific exceptions are thrown. This allows retrying on transient exceptions such as external API errors, but failing the job permanently on persistent exceptions, such as a user's permissions being revoked:
+`FailOnException` [任务中间件](#job-middleware) 允许您在抛出特定异常时短路重试。这允许对暂时性异常（例如外部 API 错误）进行重试，但对持久性异常（例如用户权限被撤销）使任务永久失败：
 
 ```php
 <?php
@@ -2124,11 +2124,11 @@ class SyncChatHistory implements ShouldQueue
 ```
 
 <a name="job-batching"></a>
-## Job Batching
+## 任务批处理
 
-Laravel's job batching feature allows you to easily execute a group of jobs in parallel and then perform some action when the batch of jobs has completed executing.
+Laravel 的任务批处理功能允许您轻松地并行执行一组任务，然后在这批任务执行完毕后执行某些操作。
 
-Before getting started, you should create a database migration to build a table which will contain meta information about your job batches, such as their completion percentage. This migration may be generated using the `make:queue-batches-table` Artisan command:
+在开始之前，您应创建一个数据库迁移来构建一个表，用于存放有关任务批次的元信息，例如其完成百分比。该迁移可以使用 `make:queue-batches-table` Artisan 命令生成：
 
 ```shell
 php artisan make:queue-batches-table
@@ -2137,9 +2137,9 @@ php artisan migrate
 ```
 
 <a name="defining-batchable-jobs"></a>
-### Defining Batchable Jobs
+### 定义可批处理任务
 
-To define a batchable job, you should [create a queueable job](#creating-jobs) as normal; however, you should add the `Illuminate\Bus\Batchable` trait to the job class. This trait provides access to a `batch` method which may be used to retrieve the current batch that the job is executing within:
+要定义可批处理的任务，您应像平常一样 [创建一个可队列化的任务](#creating-jobs)；不过，您还应将 `Illuminate\Bus\Batchable` trait 添加到任务类。此 trait 提供了对 `batch` 方法的访问，该方法可用于检索任务当前正在其中执行的批次：
 
 ```php
 <?php
@@ -2171,13 +2171,13 @@ class ImportCsv implements ShouldQueue
 ```
 
 <a name="dispatching-batches"></a>
-### Dispatching Batches
+### 分发批次
 
-To dispatch a batch of jobs, you should use the `batch` method of the `Bus` facade. Of course, batching is primarily useful when combined with completion callbacks. So, you may use the `then`, `catch`, and `finally` methods to define completion callbacks for the batch. Each of these callbacks will receive an `Illuminate\Bus\Batch` instance when they are invoked.
+要分发一批任务，您应使用 `Bus` 门面的 `batch` 方法。当然，批处理主要在与完成回调结合使用时才有用。因此，您可以使用 `then`、`catch` 和 `finally` 方法为批次定义完成回调。当这些回调被调用时，每个回调都会接收一个 `Illuminate\Bus\Batch` 实例。
 
-When running multiple queue workers, the jobs in the batch will be processed in parallel. Therefore, the order in which the jobs complete may not be the same as the order in which they were added to the batch. Consult our documentation on [job chains and batches](#chains-and-batches) for information on how to run a series of jobs in sequence.
+当运行多个队列 worker 时，批次中的任务将并行处理。因此，任务完成的顺序可能与它们被添加到批次的顺序不同。有关如何按顺序运行一系列任务的信息，请参阅我们关于 [任务链与批次](#chains-and-batches) 的文档。
 
-In this example, we will imagine we are queueing a batch of jobs that each process a given number of rows from a CSV file:
+在这个例子中，假设我们正在将一个批次的队列任务入队，每个任务处理 CSV 文件中的一定数量的行：
 
 ```php
 use App\Jobs\ImportCsv;
@@ -2206,15 +2206,15 @@ $batch = Bus::batch([
 return $batch->id;
 ```
 
-The batch's ID, which may be accessed via the `$batch->id` property, may be used to [query the Laravel command bus](#inspecting-batches) for information about the batch after it has been dispatched.
+批次的 ID 可以通过 `$batch->id` 属性访问，用于在批次分发后 [查询 Laravel 命令总线](#inspecting-batches) 以获取有关该批次的信息。
 
 > [!WARNING]
-> Since batch callbacks are serialized and executed at a later time by the Laravel queue, you should not use the `$this` variable within the callbacks. In addition, since batched jobs are wrapped within database transactions, database statements that trigger implicit commits should not be executed within the jobs.
+> 由于批次回调会被序列化并由 Laravel 队列在稍后执行，因此您不应在回调中使用 `$this` 变量。此外，由于批处理任务被包装在数据库事务中，因此不应在任务内执行会触发隐式提交的数据库语句。
 
 <a name="naming-batches"></a>
-#### Naming Batches
+#### 命名批次
 
-Some tools such as [Laravel Horizon](/docs/{{version}}/horizon) and [Laravel Telescope](/docs/{{version}}/telescope) may provide more user-friendly debug information for batches if batches are named. To assign an arbitrary name to a batch, you may call the `name` method while defining the batch:
+如果批次被命名，[Laravel Horizon](/docs/{{version}}/horizon) 和 [Laravel Telescope](/docs/{{version}}/telescope) 等工具可能会为批次提供更友好的调试信息。要为批次分配任意名称，您可以在定义批次时调用 `name` 方法：
 
 ```php
 $batch = Bus::batch([
@@ -2225,9 +2225,9 @@ $batch = Bus::batch([
 ```
 
 <a name="batch-connection-queue"></a>
-#### Batch Connection and Queue
+#### 批次的连接与队列
 
-If you would like to specify the connection and queue that should be used for the batched jobs, you may use the `onConnection` and `onQueue` methods. All batched jobs must execute within the same connection and queue:
+如果您希望为批处理任务指定应使用的连接和队列，可以使用 `onConnection` 和 `onQueue` 方法。所有批处理任务都必须在同一个连接和队列内执行：
 
 ```php
 $batch = Bus::batch([
@@ -2238,9 +2238,9 @@ $batch = Bus::batch([
 ```
 
 <a name="chains-and-batches"></a>
-### Chains and Batches
+### 链与批次
 
-You may define a set of [chained jobs](#job-chaining) within a batch by placing the chained jobs within an array. For example, we may execute two job chains in parallel and execute a callback when both job chains have finished processing:
+您可以通过将链式任务放入数组，在批次中定义一组 [链式任务](#job-chaining)。例如，我们可以并行执行两个任务链，并在两个任务链都处理完毕后执行一个回调：
 
 ```php
 use App\Jobs\ReleasePodcast;
@@ -2262,7 +2262,7 @@ Bus::batch([
 })->dispatch();
 ```
 
-Conversely, you may run batches of jobs within a [chain](#job-chaining) by defining batches within the chain. For example, you could first run a batch of jobs to release multiple podcasts then a batch of jobs to send the release notifications:
+反过来，您可以通过在 [链](#job-chaining) 中定义批次来在链内运行任务批次。例如，您可以先运行一批任务来发布多个播客，然后运行一批任务来发送发布通知：
 
 ```php
 use App\Jobs\FlushPodcastCache;
@@ -2284,9 +2284,9 @@ Bus::chain([
 ```
 
 <a name="adding-jobs-to-batches"></a>
-### Adding Jobs to Batches
+### 向批次添加任务
 
-Sometimes it may be useful to add additional jobs to a batch from within a batched job. This pattern can be useful when you need to batch thousands of jobs which may take too long to dispatch during a web request. So, instead, you may wish to dispatch an initial batch of "loader" jobs that hydrate the batch with even more jobs:
+有时，从批处理任务内部向批次添加额外任务可能很有用。当您需要批处理数千个任务而这些任务在 Web 请求期间分发可能耗时过长时，这种模式会很有用。因此，您可能希望分发初始的一批“加载器”任务，这些任务会向批次中填充更多任务：
 
 ```php
 $batch = Bus::batch([
@@ -2298,7 +2298,7 @@ $batch = Bus::batch([
 })->name('Import Contacts')->dispatch();
 ```
 
-In this example, we will use the `LoadImportBatch` job to hydrate the batch with additional jobs. To accomplish this, we may use the `add` method on the batch instance that may be accessed via the job's `batch` method:
+在这个例子中，我们将使用 `LoadImportBatch` 任务向批次中填充额外的任务。为此，我们可以在批次实例上使用 `add` 方法，该实例可以通过任务的 `batch` 方法访问：
 
 ```php
 use App\Jobs\ImportContacts;
@@ -2320,12 +2320,12 @@ public function handle(): void
 ```
 
 > [!WARNING]
-> You may only add jobs to a batch from within a job that belongs to the same batch.
+> 您只能从属于同一批次的任务内部向该批次添加任务。
 
 <a name="inspecting-batches"></a>
-### Inspecting Batches
+### 检查批次
 
-The `Illuminate\Bus\Batch` instance that is provided to batch completion callbacks has a variety of properties and methods to assist you in interacting with and inspecting a given batch of jobs:
+提供给批次完成回调的 `Illuminate\Bus\Batch` 实例具有多种属性和方法，可帮助您与给定任务批次进行交互并检查它：
 
 ```php
 // The UUID of the batch...
@@ -2360,11 +2360,11 @@ $batch->cancelled();
 ```
 
 <a name="returning-batches-from-routes"></a>
-#### Returning Batches From Routes
+#### 从路由返回批次
 
-All `Illuminate\Bus\Batch` instances are JSON serializable, meaning you can return them directly from one of your application's routes to retrieve a JSON payload containing information about the batch, including its completion progress. This makes it convenient to display information about the batch's completion progress in your application's UI.
+所有 `Illuminate\Bus\Batch` 实例都是可 JSON 序列化的，这意味着您可以直接从应用程序的某个路由返回它们，以获取包含批次信息（包括其完成进度）的 JSON 载荷。这使得在应用程序的 UI 中显示批次的完成进度信息变得很方便。
 
-To retrieve a batch by its ID, you may use the `Bus` facade's `findBatch` method:
+要通过 ID 检索批次，可以使用 `Bus` 门面的 `findBatch` 方法：
 
 ```php
 use Illuminate\Support\Facades\Bus;
@@ -2376,9 +2376,9 @@ Route::get('/batch/{batchId}', function (string $batchId) {
 ```
 
 <a name="cancelling-batches"></a>
-### Cancelling Batches
+### 取消批次
 
-Sometimes you may need to cancel a given batch's execution. This can be accomplished by calling the `cancel` method on the `Illuminate\Bus\Batch` instance:
+有时，您可能需要取消给定批次的执行。这可以通过在 `Illuminate\Bus\Batch` 实例上调用 `cancel` 方法来实现：
 
 ```php
 /**
@@ -2398,7 +2398,7 @@ public function handle(): void
 }
 ```
 
-As you may have noticed in the previous examples, batched jobs should typically determine if their corresponding batch has been cancelled before continuing execution. However, for convenience, you may assign the `SkipIfBatchCancelled` [middleware](#job-middleware) to the job instead. As its name indicates, this middleware will instruct Laravel to not process the job if its corresponding batch has been cancelled:
+正如您在前面的示例中可能注意到的，批处理任务通常应在继续执行之前确定其对应的批次是否已被取消。不过，为方便起见，您可以为任务分配 `SkipIfBatchCancelled` [中间件](#job-middleware) 代替。如其名称所示，此中间件将指示 Laravel 在任务对应的批次已被取消时不处理该任务：
 
 ```php
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
@@ -2413,14 +2413,14 @@ public function middleware(): array
 ```
 
 <a name="batch-failures"></a>
-### Batch Failures
+### 批次失败
 
-When a batched job fails, the `catch` callback (if assigned) will be invoked. This callback is only invoked for the first job that fails within the batch.
+当批处理任务失败时，`catch` 回调（如果已分配）将被调用。此回调仅针对批次中第一个失败的任务被调用。
 
 <a name="allowing-failures"></a>
-#### Allowing Failures
+#### 允许失败
 
-When a job within a batch fails, Laravel will automatically mark the batch as "cancelled". If you wish, you may disable this behavior so that a job failure does not automatically mark the batch as cancelled. This may be accomplished by calling the `allowFailures` method while dispatching the batch:
+当批次中的某个任务失败时，Laravel 会自动将批次标记为“已取消”。如果您愿意，可以禁用此行为，使任务失败不会自动将批次标记为已取消。这可以通过在分发批次时调用 `allowFailures` 方法来实现：
 
 ```php
 $batch = Bus::batch([
@@ -2430,7 +2430,7 @@ $batch = Bus::batch([
 })->allowFailures()->dispatch();
 ```
 
-You may optionally provide a closure to the `allowFailures` method, which will be executed on each job failure:
+您还可以选择向 `allowFailures` 方法提供一个闭包，该闭包将在每次任务失败时执行：
 
 ```php
 $batch = Bus::batch([
@@ -2441,18 +2441,18 @@ $batch = Bus::batch([
 ```
 
 <a name="retrying-failed-batch-jobs"></a>
-#### Retrying Failed Batch Jobs
+#### 重试失败批处理任务
 
-For convenience, Laravel provides a `queue:retry-batch` Artisan command that allows you to easily retry all of the failed jobs for a given batch. This command accepts the UUID of the batch whose failed jobs should be retried:
+为方便起见，Laravel 提供了一个 `queue:retry-batch` Artisan 命令，允许您轻松重试给定批次中所有失败的任务。此命令接受应重试其失败任务的批次的 UUID：
 
 ```shell
 php artisan queue:retry-batch 32dbc76c-4f82-4749-b610-a639fe0099b5
 ```
 
 <a name="pruning-batches"></a>
-### Pruning Batches
+### 修剪批次
 
-Without pruning, the `job_batches` table can accumulate records very quickly. To mitigate this, you should [schedule](/docs/{{version}}/scheduling) the `queue:prune-batches` Artisan command to run daily:
+如果不进行修剪，`job_batches` 表可能会很快积累大量记录。为缓解此问题，您应 [调度](/docs/{{version}}/scheduling) `queue:prune-batches` Artisan 命令每天运行：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2460,7 +2460,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches')->daily();
 ```
 
-By default, all finished batches that are more than 24 hours old will be pruned. You may use the `hours` option when calling the command to determine how long to retain batch data. For example, the following command will delete all batches that finished over 48 hours ago:
+默认情况下，所有完成超过 24 小时的批次都会被修剪。您可以在调用命令时使用 `hours` 选项来决定保留批次数据多长时间。例如，以下命令将删除所有完成超过 48 小时的批次：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2468,7 +2468,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48')->daily();
 ```
 
-Sometimes, your `job_batches` table may accumulate batch records for batches that never completed successfully, such as batches where a job failed and that job was never retried successfully. You may instruct the `queue:prune-batches` command to prune these unfinished batch records using the `unfinished` option:
+有时，您的 `job_batches` 表可能会积累从未成功完成的批次的批次记录，例如某个任务失败且该任务从未成功重试的批次。您可以使用 `unfinished` 选项指示 `queue:prune-batches` 命令修剪这些未完成的批次记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2476,7 +2476,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48 --unfinished=72')->daily();
 ```
 
-Likewise, your `job_batches` table may also accumulate batch records for cancelled batches. You may instruct the `queue:prune-batches` command to prune these cancelled batch records using the `cancelled` option:
+同样，您的 `job_batches` 表也可能积累已取消批次的批次记录。您可以使用 `cancelled` 选项指示 `queue:prune-batches` 命令修剪这些已取消的批次记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2485,29 +2485,29 @@ Schedule::command('queue:prune-batches --hours=48 --cancelled=72')->daily();
 ```
 
 <a name="storing-batches-in-dynamodb"></a>
-### Storing Batches in DynamoDB
+### 将批次存储在 DynamoDB 中
 
-Laravel also provides support for storing batch meta information in [DynamoDB](https://aws.amazon.com/dynamodb) instead of a relational database. However, you will need to manually create a DynamoDB table to store all of the batch records.
+Laravel 还支持将批次元信息存储在 [DynamoDB](https://aws.amazon.com/dynamodb) 中，而不是关系型数据库中。不过，您需要手动创建一个 DynamoDB 表来存储所有批次记录。
 
-Typically, this table should be named `job_batches`, but you should name the table based on the value of the `queue.batching.table` configuration value within your application's `queue` configuration file.
+通常，该表应命名为 `job_batches`，但您应根据应用程序的 `queue` 配置文件中 `queue.batching.table` 配置项的值来命名该表。
 
 <a name="dynamodb-batch-table-configuration"></a>
-#### DynamoDB Batch Table Configuration
+#### DynamoDB 批次表配置
 
-The `job_batches` table should have a string primary partition key named `application` and a string primary sort key named `id`. The `application` portion of the key will contain your application's name as defined by the `name` configuration value within your application's `app` configuration file. Since the application name is part of the DynamoDB table's key, you can use the same table to store job batches for multiple Laravel applications.
+`job_batches` 表应具有一个名为 `application` 的字符串主分区键和一个名为 `id` 的字符串主排序键。键的 `application` 部分将包含应用程序的名称，该名称由应用程序的 `app` 配置文件中的 `name` 配置值定义。由于应用程序名称是 DynamoDB 表键的一部分，您可以使用同一个表为多个 Laravel 应用程序存储任务批次。
 
-In addition, you may define `ttl` attribute for your table if you would like to take advantage of [automatic batch pruning](#pruning-batches-in-dynamodb).
+此外，如果您希望利用 [自动批次修剪](#pruning-batches-in-dynamodb)，可以为表定义 `ttl` 属性。
 
 <a name="dynamodb-configuration"></a>
-#### DynamoDB Configuration
+#### DynamoDB 配置
 
-Next, install the AWS SDK so that your Laravel application can communicate with Amazon DynamoDB:
+接下来，安装 AWS SDK，以便您的 Laravel 应用程序能够与 Amazon DynamoDB 通信：
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-Then, set the `queue.batching.driver` configuration option's value to `dynamodb`. In addition, you should define `key`, `secret`, and `region` configuration options within the `batching` configuration array. These options will be used to authenticate with AWS. When using the `dynamodb` driver, the `queue.batching.database` configuration option is unnecessary:
+然后，将 `queue.batching.driver` 配置选项的值设置为 `dynamodb`。此外，您应在 `batching` 配置数组中定义 `key`、`secret` 和 `region` 配置选项。这些选项将用于向 AWS 进行认证。使用 `dynamodb` 驱动时，不需要 `queue.batching.database` 配置选项：
 
 ```php
 'batching' => [
@@ -2520,11 +2520,11 @@ Then, set the `queue.batching.driver` configuration option's value to `dynamodb`
 ```
 
 <a name="pruning-batches-in-dynamodb"></a>
-#### Pruning Batches in DynamoDB
+#### 在 DynamoDB 中修剪批次
 
-When utilizing [DynamoDB](https://aws.amazon.com/dynamodb) to store job batch information, the typical pruning commands used to prune batches stored in a relational database will not work. Instead, you may utilize [DynamoDB's native TTL functionality](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) to automatically remove records for old batches.
+当使用 [DynamoDB](https://aws.amazon.com/dynamodb) 存储任务批次信息时，用于修剪存储在关系型数据库中的批次的常规修剪命令将不起作用。取而代之，您可以使用 [DynamoDB 的原生 TTL 功能](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html) 来自动删除旧批次的记录。
 
-If you defined your DynamoDB table with a `ttl` attribute, you may define configuration parameters to instruct Laravel how to prune batch records. The `queue.batching.ttl_attribute` configuration value defines the name of the attribute holding the TTL, while the `queue.batching.ttl` configuration value defines the number of seconds after which a batch record can be removed from the DynamoDB table, relative to the last time the record was updated:
+如果您为 DynamoDB 表定义了 `ttl` 属性，可以定义配置参数来指示 Laravel 如何修剪批次记录。`queue.batching.ttl_attribute` 配置值定义保存 TTL 的属性的名称，而 `queue.batching.ttl` 配置值定义从 DynamoDB 表中移除批次记录之前经过的秒数（相对于该记录最后一次更新的时间）：
 
 ```php
 'batching' => [
@@ -2539,9 +2539,9 @@ If you defined your DynamoDB table with a `ttl` attribute, you may define config
 ```
 
 <a name="queueing-closures"></a>
-## Queueing Closures
+## 将闭包加入队列
 
-Instead of dispatching a job class to the queue, you may also dispatch a closure. This is great for quick, simple tasks that need to be executed outside of the current request cycle. When dispatching closures to the queue, the closure's code content is cryptographically signed so that it cannot be modified in transit:
+除了将任务类分发到队列外，您还可以分发闭包。这对于需要在当前请求周期之外执行的快速、简单的任务非常合适。当将闭包分发到队列时，闭包的代码内容会被以加密方式签名，以防其在传输过程中被修改：
 
 ```php
 use App\Models\Podcast;
@@ -2553,7 +2553,7 @@ dispatch(function () use ($podcast) {
 });
 ```
 
-To assign a name to the queued closure which may be used by queue reporting dashboards, as well as be displayed by the `queue:work` command, you may use the `name` method:
+要为队列化闭包指定名称（可供队列报告仪表板使用，也可由 `queue:work` 命令显示），您可以使用 `name` 方法：
 
 ```php
 dispatch(function () {
@@ -2561,7 +2561,7 @@ dispatch(function () {
 })->name('Publish Podcast');
 ```
 
-Using the `catch` method, you may provide a closure that should be executed if the queued closure fails to complete successfully after exhausting all of your queue's [configured retry attempts](#max-job-attempts-and-timeout):
+使用 `catch` 方法，您可以提供一个闭包，当队列化闭包在耗尽队列的 [已配置重试尝试次数](#max-job-attempts-and-timeout) 后仍未成功完成时应执行该闭包：
 
 ```php
 use Throwable;
@@ -2574,85 +2574,85 @@ dispatch(function () use ($podcast) {
 ```
 
 > [!WARNING]
-> Since `catch` callbacks are serialized and executed at a later time by the Laravel queue, you should not use the `$this` variable within `catch` callbacks.
+> 由于 `catch` 回调会被序列化并由 Laravel 队列在稍后执行，因此您不应在 `catch` 回调中使用 `$this` 变量。
 
 <a name="running-the-queue-worker"></a>
-## Running the Queue Worker
+## 运行队列 worker
 
 <a name="the-queue-work-command"></a>
-### The `queue:work` Command
+### `queue:work` 命令
 
-Laravel includes an Artisan command that will start a queue worker and process new jobs as they are pushed onto the queue. You may run the worker using the `queue:work` Artisan command. Note that once the `queue:work` command has started, it will continue to run until it is manually stopped or you close your terminal:
+Laravel 包含一个 Artisan 命令，它会启动队列 worker 并在新任务被推入队列时处理这些任务。您可以使用 `queue:work` Artisan 命令运行 worker。请注意，一旦 `queue:work` 命令启动，它将持续运行，直到您手动停止它或关闭终端：
 
 ```shell
 php artisan queue:work
 ```
 
 > [!NOTE]
-> To keep the `queue:work` process running permanently in the background, you should use a process monitor such as [Supervisor](#supervisor-configuration) to ensure that the queue worker does not stop running.
+> 要让 `queue:work` 进程永久在后台运行，您应使用 [Supervisor](#supervisor-configuration) 之类的进程监视器来确保队列 worker 不会停止运行。
 
-You may include the `-v` flag when invoking the `queue:work` command if you would like the processed job IDs, connection names, and queue names to be included in the command's output:
+如果您希望命令的输出中包含已处理任务的 ID、连接名称和队列名称，可以在调用 `queue:work` 命令时加上 `-v` 标志：
 
 ```shell
 php artisan queue:work -v
 ```
 
-Remember, queue workers are long-lived processes and store the booted application state in memory. As a result, they will not notice changes in your code base after they have been started. So, during your deployment process, be sure to [restart your queue workers](#queue-workers-and-deployment). In addition, remember that any static state created or modified by your application will not be automatically reset between jobs.
+请记住，队列 worker 是长生命周期的进程，会将启动后的应用程序状态存储在内存中。因此，它们在启动后不会察觉到代码库中的更改。所以，在部署过程中，请务必 [重启队列 worker](#queue-workers-and-deployment)。此外，请记住，您的应用程序创建或修改的任何静态状态在任务之间都不会自动重置。
 
-Alternatively, you may run the `queue:listen` command. When using the `queue:listen` command, you don't have to manually restart the worker when you want to reload your updated code or reset the application state; however, this command is significantly less efficient than the `queue:work` command:
+或者，您可以运行 `queue:listen` 命令。使用 `queue:listen` 命令时，当您想重新加载更新后的代码或重置应用程序状态时，不必手动重启 worker；不过，此命令的效率明显低于 `queue:work` 命令：
 
 ```shell
 php artisan queue:listen
 ```
 
 <a name="running-multiple-queue-workers"></a>
-#### Running Multiple Queue Workers
+#### 运行多个队列 worker
 
-To assign multiple workers to a queue and process jobs concurrently, you should simply start multiple `queue:work` processes. This can either be done locally via multiple tabs in your terminal or in production using your process manager's configuration settings. [When using Supervisor](#supervisor-configuration), you may use the `numprocs` configuration value.
+要为队列分配多个 worker 并并发处理任务，只需启动多个 `queue:work` 进程即可。这既可以在本地通过终端的多个标签页来完成，也可以在生产环境中使用进程管理器的配置设置来完成。[使用 Supervisor 时](#supervisor-configuration)，您可以使用 `numprocs` 配置值。
 
 <a name="specifying-the-connection-queue"></a>
-#### Specifying the Connection and Queue
+#### 指定连接和队列
 
-You may also specify which queue connection the worker should utilize. The connection name passed to the `work` command should correspond to one of the connections defined in your `config/queue.php` configuration file:
+您还可以指定 worker 应使用哪个队列连接。传递给 `work` 命令的连接名称应对应于 `config/queue.php` 配置文件中定义的其中一个连接：
 
 ```shell
 php artisan queue:work redis
 ```
 
-By default, the `queue:work` command only processes jobs for the default queue on a given connection. However, you may customize your queue worker even further by only processing particular queues for a given connection. For example, if all of your emails are processed in an `emails` queue on your `redis` queue connection, you may issue the following command to start a worker that only processes that queue:
+默认情况下，`queue:work` 命令仅处理给定连接上的默认队列中的任务。不过，您可以通过仅处理给定连接的特定队列来进一步自定义队列 worker。例如，如果您的所有电子邮件都在 `redis` 队列连接上的 `emails` 队列中处理，您可以发出以下命令来启动仅处理该队列的 worker：
 
 ```shell
 php artisan queue:work redis --queue=emails
 ```
 
 <a name="processing-a-specified-number-of-jobs"></a>
-#### Processing a Specified Number of Jobs
+#### 处理指定数量的任务
 
-The `--once` option may be used to instruct the worker to only process a single job from the queue:
+`--once` 选项可用于指示 worker 仅处理队列中的单个任务：
 
 ```shell
 php artisan queue:work --once
 ```
 
-The `--max-jobs` option may be used to instruct the worker to process the given number of jobs and then exit. This option may be useful when combined with [Supervisor](#supervisor-configuration) so that your workers are automatically restarted after processing a given number of jobs, releasing any memory they may have accumulated:
+`--max-jobs` 选项可用于指示 worker 处理给定数量的任务然后退出。当与 [Supervisor](#supervisor-configuration) 结合使用时，此选项可能很有用，这样您的 worker 在处理给定数量的任务后会自动重启，从而释放它们可能积累的内存：
 
 ```shell
 php artisan queue:work --max-jobs=1000
 ```
 
 <a name="processing-all-queued-jobs-then-exiting"></a>
-#### Processing All Queued Jobs and Then Exiting
+#### 处理所有队列任务然后退出
 
-The `--stop-when-empty` option may be used to instruct the worker to process all jobs and then exit gracefully. This option can be useful when processing Laravel queues within a Docker container if you wish to shutdown the container after the queue is empty:
+`--stop-when-empty` 选项可用于指示 worker 处理所有任务然后优雅退出。如果您希望在队列为空后关闭 Docker 容器，则在 Docker 容器内处理 Laravel 队列时此选项可能很有用：
 
 ```shell
 php artisan queue:work --stop-when-empty
 ```
 
 <a name="processing-jobs-for-a-given-number-of-seconds"></a>
-#### Processing Jobs for a Given Number of Seconds
+#### 处理任务给定秒数
 
-The `--max-time` option may be used to instruct the worker to process jobs for the given number of seconds and then exit. This option may be useful when combined with [Supervisor](#supervisor-configuration) so that your workers are automatically restarted after processing jobs for a given amount of time, releasing any memory they may have accumulated:
+`--max-time` 选项可用于指示 worker 处理任务给定的秒数然后退出。当与 [Supervisor](#supervisor-configuration) 结合使用时，此选项可能很有用，这样您的 worker 在处理任务给定时间后会自动重启，从而释放它们可能积累的内存：
 
 ```shell
 # Process jobs for one hour and then exit...
@@ -2660,73 +2660,73 @@ php artisan queue:work --max-time=3600
 ```
 
 <a name="worker-sleep-duration"></a>
-#### Worker Sleep Duration
+#### Worker 休眠时长
 
-When jobs are available on the queue, the worker will keep processing jobs with no delay in between jobs. However, the `sleep` option determines how many seconds the worker will "sleep" if there are no jobs available. Of course, while sleeping, the worker will not process any new jobs:
+当队列中有可用任务时，worker 会持续处理任务，任务之间没有延迟。不过，`sleep` 选项决定在没有可用任务时 worker 将“休眠”多少秒。当然，在休眠期间，worker 不会处理任何新任务：
 
 ```shell
 php artisan queue:work --sleep=3
 ```
 
 <a name="maintenance-mode-queues"></a>
-#### Maintenance Mode and Queues
+#### 维护模式与队列
 
-While your application is in [maintenance mode](/docs/{{version}}/configuration#maintenance-mode), no queued jobs will be handled. The jobs will continue to be handled as normal once the application is out of maintenance mode.
+当您的应用程序处于 [维护模式](/docs/{{version}}/configuration#maintenance-mode) 时，不会处理任何队列任务。一旦应用程序退出维护模式，任务将照常继续处理。
 
-To force your queue workers to process jobs even if maintenance mode is enabled, you may use `--force` option:
+要强制队列 worker 即使在启用维护模式时也处理任务，可以使用 `--force` 选项：
 
 ```shell
 php artisan queue:work --force
 ```
 
 <a name="resource-considerations"></a>
-#### Resource Considerations
+#### 资源注意事项
 
-The `--memory` option specifies the memory limit in megabytes at which the worker should exit. By default, this limit is 128 megabytes. You may also specify a percentage of PHP's configured `memory_limit`:
+`--memory` 选项指定 worker 应退出时的内存限制（以兆字节为单位）。默认情况下，此限制为 128 兆字节。您也可以指定 PHP 已配置的 `memory_limit` 的百分比：
 
 ```shell
 php artisan queue:work --memory=60%
 ```
 
-Percentage-based limits require a finite PHP `memory_limit`. If PHP's memory limit is unlimited (`-1`), use a limit in megabytes instead. A process monitor such as [Supervisor](#supervisor-configuration) can automatically restart the worker after it exits.
+基于百分比的限制需要 PHP `memory_limit` 为有限值。如果 PHP 的内存限制为无限制（`-1`），请改用兆字节为单位的限制。[Supervisor](#supervisor-configuration) 之类的进程监视器可以在 worker 退出后自动重启它。
 
-Daemon queue workers do not "reboot" the framework before processing each job. Therefore, you should release any heavy resources after each job completes. For example, if you are doing [image manipulation](/docs/{{version}}/images) with the [GD library](https://www.php.net/manual/en/book.image.php), you should free the memory with `imagedestroy` when you are done processing the image.
+守护进程式的队列 worker 在每次处理任务之前不会“重新启动”框架。因此，您应在每个任务完成后释放任何重型资源。例如，如果您正在使用 [图像操作](/docs/{{version}}/images) 的 [GD 库](https://www.php.net/manual/en/book.image.php)，则应在处理完图像后使用 `imagedestroy` 释放内存。
 
 <a name="queue-priorities"></a>
-### Queue Priorities
+### 队列优先级
 
-Sometimes you may wish to prioritize how your queues are processed. For example, in your `config/queue.php` configuration file, you may set the default `queue` for your `redis` connection to `low`. However, occasionally you may wish to push a job to a `high` priority queue like so:
+有时，您可能希望对队列的处理方式进行优先级排序。例如，在 `config/queue.php` 配置文件中，您可以将 `redis` 连接的默认 `queue` 设置为 `low`。不过，有时您可能希望像这样将任务推入 `high` 优先级队列：
 
 ```php
 dispatch((new Job)->onQueue('high'));
 ```
 
-To start a worker that verifies that all of the `high` queue jobs are processed before continuing to any jobs on the `low` queue, pass a comma-delimited list of queue names to the `work` command:
+要启动一个 worker，使其在处理 `low` 队列上的任何任务之前先确认所有 `high` 队列任务都已处理，请向 `work` 命令传递以逗号分隔的队列名称列表：
 
 ```shell
 php artisan queue:work --queue=high,low
 ```
 
 <a name="queue-workers-and-deployment"></a>
-### Queue Workers and Deployment
+### 队列 worker 与部署
 
-Since queue workers are long-lived processes, they will not notice changes to your code without being restarted. So, the simplest way to deploy an application using queue workers is to restart the workers during your deployment process. You may gracefully restart all of the workers by issuing the `queue:restart` command:
+由于队列 worker 是长生命周期的进程，如果不重启，它们不会察觉到代码的更改。因此，部署使用队列 worker 的应用程序最简单的方法是在部署过程中重启 worker。您可以通过发出 `queue:restart` 命令来优雅地重启所有 worker：
 
 ```shell
 php artisan queue:restart
 ```
 
-This command will instruct all queue workers to gracefully exit after they finish processing their current job so that no existing jobs are lost. Since the queue workers will exit when the `queue:restart` command is executed, you should be running a process manager such as [Supervisor](#supervisor-configuration) to automatically restart the queue workers.
+此命令将指示所有队列 worker 在完成当前任务处理后优雅退出，从而不会丢失任何现有任务。由于执行 `queue:restart` 命令时队列 worker 会退出，因此您应运行 [Supervisor](#supervisor-configuration) 之类的进程管理器来自动重启队列 worker。
 
 > [!NOTE]
-> The queue uses the [cache](/docs/{{version}}/cache) to store restart signals, so you should verify that a cache driver is properly configured for your application before using this feature.
+> 队列使用 [缓存](/docs/{{version}}/cache) 来存储重启信号，因此在使用此功能之前，您应确认已为应用程序正确配置缓存驱动。
 
 <a name="reacting-to-worker-signals"></a>
-### Reacting to Worker Signals
+### 响应 worker 信号
 
-When a queue worker receives a termination signal such as `SIGQUIT`, `SIGTERM`, or `SIGINT` while processing a job, the worker will finish its current job before exiting. However, your job may need to react to the signal before the process is stopped by your server or container orchestrator. For example, a long-running import job may need to stop pulling new records and save its current progress.
+当队列 worker 在处理任务时收到诸如 `SIGQUIT`、`SIGTERM` 或 `SIGINT` 之类的终止信号时，worker 会在退出之前完成其当前任务。不过，您的任务可能需要在进程被服务器或容器编排器停止之前对该信号作出响应。例如，长时间运行的导入任务可能需要停止拉取新记录并保存当前进度。
 
-To react to worker signals from within a job, implement the `Illuminate\Contracts\Queue\Interruptible` interface and define an `interrupted` method on your job. The signal number received by the worker will be passed to the `interrupted` method:
+要从任务内部响应 worker 信号，请实现 `Illuminate\Contracts\Queue\Interruptible` 接口，并在任务上定义一个 `interrupted` 方法。worker 收到的信号编号将传递给 `interrupted` 方法：
 
 ```php
 <?php
@@ -2777,72 +2777,72 @@ class ImportProducts implements ShouldQueue, Interruptible
 }
 ```
 
-The `interrupted` method is only invoked when the worker receives a process signal while the job is currently running. It is not a replacement for [timeouts](#worker-timeouts) or the job's [`failed` method](#cleaning-up-after-failed-jobs).
+`interrupted` 方法仅在任务当前正在运行时 worker 收到进程信号时才会被调用。它不能替代 [超时](#worker-timeouts) 或任务的 [`failed` 方法](#cleaning-up-after-failed-jobs)。
 
 <a name="job-expirations-and-timeouts"></a>
-### Job Expirations and Timeouts
+### 任务过期与超时
 
 <a name="job-expiration"></a>
-#### Job Expiration
+#### 任务过期
 
-In your `config/queue.php` configuration file, each queue connection defines a `retry_after` option. This option specifies how many seconds the queue connection should wait before retrying a job that is being processed. For example, if the value of `retry_after` is set to `90`, the job will be released back onto the queue if it has been processing for 90 seconds without being released or deleted. Typically, you should set the `retry_after` value to the maximum number of seconds your jobs should reasonably take to complete processing.
+在 `config/queue.php` 配置文件中，每个队列连接都定义了一个 `retry_after` 选项。此选项指定队列连接在重试正在处理的任务之前应等待多少秒。例如，如果 `retry_after` 的值设置为 `90`，则任务在已处理 90 秒且未被释放或删除时将被释放回队列。通常，您应将 `retry_after` 值设置为您的任务合理完成处理所需的最大秒数。
 
 > [!WARNING]
-> The only queue connection which does not contain a `retry_after` value is Amazon SQS. SQS will retry the job based on the [Default Visibility Timeout](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) which is managed within the AWS console.
+> 唯一不包含 `retry_after` 值的队列连接是 Amazon SQS。SQS 将根据在 AWS 控制台中管理的 [默认可见性超时](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/AboutVT.html) 来重试任务。
 
 <a name="worker-timeouts"></a>
-#### Worker Timeouts
+#### Worker 超时
 
-The `queue:work` Artisan command exposes a `--timeout` option. By default, the `--timeout` value is 60 seconds. If a job is processing for longer than the number of seconds specified by the timeout value, the worker processing the job will exit with an error. Typically, the worker will be restarted automatically by a [process manager configured on your server](#supervisor-configuration):
+`queue:work` Artisan 命令提供了一个 `--timeout` 选项。默认情况下，`--timeout` 值为 60 秒。如果任务处理时间超过超时值指定的秒数，处理该任务的 worker 将以错误退出。通常，worker 会由 [服务器上配置的进程管理器](#supervisor-configuration) 自动重启：
 
 ```shell
 php artisan queue:work --timeout=60
 ```
 
-The `retry_after` configuration option and the `--timeout` CLI option are different, but work together to ensure that jobs are not lost and that jobs are only successfully processed once.
+`retry_after` 配置选项和 `--timeout` CLI 选项是不同的，但它们协同工作以确保任务不会丢失，并且任务只会被成功处理一次。
 
 > [!WARNING]
-> The `--timeout` value should always be at least several seconds shorter than your `retry_after` configuration value. This will ensure that a worker processing a frozen job is always terminated before the job is retried. If your `--timeout` option is longer than your `retry_after` configuration value, your jobs may be processed twice.
+> `--timeout` 值应始终比您的 `retry_after` 配置值至少短几秒。这将确保处理卡死任务的 worker 始终在该任务被重试之前终止。如果您的 `--timeout` 选项长于 `retry_after` 配置值，您的任务可能会被处理两次。
 
 <a name="pausing-and-resuming-queue-workers"></a>
-### Pausing and Resuming Queue Workers
+### 暂停与恢复队列 worker
 
-Sometimes you may need to temporarily prevent a queue worker from processing new jobs without stopping the worker entirely. For example, you may want to pause job processing during system maintenance. Laravel provides the `queue:pause` and `queue:continue` Artisan commands to pause and resume queue workers.
+有时，您可能需要在不完全停止 worker 的情况下临时阻止队列 worker 处理新任务。例如，您可能希望在系统维护期间暂停任务处理。Laravel 提供了 `queue:pause` 和 `queue:continue` Artisan 命令来暂停和恢复队列 worker。
 
-To pause a specific queue, provide the queue connection name and the queue name:
+要暂停特定队列，请提供队列连接名称和队列名称：
 
 ```shell
 php artisan queue:pause database:default
 ```
 
-In this example, `database` is the queue connection name and `default` is the queue name. Once a queue is paused, any workers processing jobs from that queue will continue to finish their current job, but will not pick up any new jobs until the queue is resumed.
+在这个例子中，`database` 是队列连接名称，`default` 是队列名称。一旦队列被暂停，任何处理该队列任务的 worker 都会继续完成其当前任务，但在队列恢复之前不会获取任何新任务。
 
-To pause job processing for every queue on every connection, use the `--all` option:
+要暂停每个连接上每个队列的任务处理，请使用 `--all` 选项：
 
 ```shell
 php artisan queue:pause --all
 ```
 
-To resume processing jobs on a paused queue, use the `queue:continue` command:
+要恢复已暂停队列的任务处理，请使用 `queue:continue` 命令：
 
 ```shell
 php artisan queue:continue database:default
 ```
 
-To resume job processing for every queue on every connection, use the `--all` option with the `queue:resume` command:
+要恢复每个连接上每个队列的任务处理，请使用 `queue:resume` 命令并加上 `--all` 选项：
 
 ```shell
 php artisan queue:resume --all
 ```
 
-After resuming a queue, workers will begin processing new jobs from that queue immediately. Resuming all queues does not resume queues that were paused individually. Note that pausing a queue does not stop the worker process itself - it only prevents the worker from processing new jobs from the specified queue.
+恢复队列后，worker 会立即开始处理该队列中的新任务。恢复所有队列不会恢复那些被单独暂停的队列。请注意，暂停队列并不会停止 worker 进程本身——它只是阻止 worker 处理指定队列中的新任务。
 
 <a name="worker-restart-and-pause-signals"></a>
-#### Worker Restart and Pause Signals
+#### Worker 重启与暂停信号
 
-By default, queue workers poll the cache driver for restart and pause signals on each job iteration. While this polling is essential for responding to `queue:restart` and `queue:pause` commands, it does introduce a small performance overhead.
+默认情况下，队列 worker 在每次任务迭代时都会轮询缓存驱动以获取重启和暂停信号。虽然这种轮询对于响应 `queue:restart` 和 `queue:pause` 命令至关重要，但它确实会带来少量性能开销。
 
-If you need to optimize performance and don't require these interruption features, you may disable this polling globally by calling the `withoutInterruptionPolling` method on the `Queue` facade. This should typically be done in the `boot` method of your `AppServiceProvider`:
+如果您需要优化性能并且不需要这些中断功能，可以通过调用 `Queue` 门面上的 `withoutInterruptionPolling` 方法全局禁用此轮询。通常，这应在 `AppServiceProvider` 的 `boot` 方法中完成：
 
 ```php
 use Illuminate\Support\Facades\Queue;
@@ -2856,7 +2856,7 @@ public function boot(): void
 }
 ```
 
-Alternatively, you may disable restart or pause polling individually by setting the static `$restartable` or `$pausable` properties on the `Illuminate\Queue\Worker` class:
+或者，您可以通过在 `Illuminate\Queue\Worker` 类上设置静态的 `$restartable` 或 `$pausable` 属性来分别禁用重启轮询或暂停轮询：
 
 ```php
 use Illuminate\Queue\Worker;
@@ -2872,31 +2872,31 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> When interruption polling is disabled, workers will not respond to `queue:restart` or `queue:pause` commands (depending on which features are disabled).
+> 当禁用中断轮询时，worker 将不会响应 `queue:restart` 或 `queue:pause` 命令（取决于禁用了哪些功能）。
 
 <a name="supervisor-configuration"></a>
-## Supervisor Configuration
+## Supervisor 配置
 
-In production, you need a way to keep your `queue:work` processes running. A `queue:work` process may stop running for a variety of reasons, such as an exceeded worker timeout or the execution of the `queue:restart` command.
+在生产环境中，您需要一种方法来保持 `queue:work` 进程持续运行。`queue:work` 进程可能因各种原因停止运行，例如超出 worker 超时时间或执行了 `queue:restart` 命令。
 
-For this reason, you need to configure a process monitor that can detect when your `queue:work` processes exit and automatically restart them. In addition, process monitors can allow you to specify how many `queue:work` processes you would like to run concurrently. Supervisor is a process monitor commonly used in Linux environments and we will discuss how to configure it in the following documentation.
+因此，您需要配置一个进程监视器，能够检测 `queue:work` 进程何时退出并自动重启它们。此外，进程监视器还允许您指定希望同时运行多少个 `queue:work` 进程。Supervisor 是 Linux 环境中常用的进程监视器，我们将在以下文档中讨论如何配置它。
 
 <a name="installing-supervisor"></a>
-#### Installing Supervisor
+#### 安装 Supervisor
 
-Supervisor is a process monitor for the Linux operating system, and will automatically restart your `queue:work` processes if they fail. To install Supervisor on Ubuntu, you may use the following command:
+Supervisor 是面向 Linux 操作系统的进程监视器，会在您的 `queue:work` 进程失败时自动重启它们。要在 Ubuntu 上安装 Supervisor，可以使用以下命令：
 
 ```shell
 sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> If configuring and managing Supervisor yourself sounds overwhelming, consider using [Laravel Cloud](https://cloud.laravel.com), which provides a fully-managed platform for running Laravel queue workers.
+> 如果您觉得自行配置和管理 Supervisor 太过繁琐，可以考虑使用 [Laravel Cloud](https://cloud.laravel.com)，它提供了一个用于运行 Laravel 队列 worker 的全托管平台。
 
 <a name="configuring-supervisor"></a>
-#### Configuring Supervisor
+#### 配置 Supervisor
 
-Supervisor configuration files are typically stored in the `/etc/supervisor/conf.d` directory. Within this directory, you may create any number of configuration files that instruct supervisor how your processes should be monitored. For example, let's create a `laravel-worker.conf` file that starts and monitors `queue:work` processes:
+Supervisor 配置文件通常存储在 `/etc/supervisor/conf.d` 目录中。在此目录中，您可以创建任意数量的配置文件，用于指示 supervisor 应如何监视您的进程。例如，让我们创建一个 `laravel-worker.conf` 文件，用于启动并监视 `queue:work` 进程：
 
 ```ini
 [program:laravel-worker]
@@ -2913,15 +2913,15 @@ stdout_logfile=/home/forge/app.com/worker.log
 stopwaitsecs=3600
 ```
 
-In this example, the `numprocs` directive will instruct Supervisor to run eight `queue:work` processes and monitor all of them, automatically restarting them if they fail. You should change the `command` directive of the configuration to reflect your desired queue connection and worker options.
+在这个例子中，`numprocs` 指令将指示 Supervisor 运行八个 `queue:work` 进程并监视全部进程，在它们失败时自动重启。您应更改配置中的 `command` 指令，以反映您所需的队列连接和 worker 选项。
 
 > [!WARNING]
-> You should ensure that the value of `stopwaitsecs` is greater than the number of seconds consumed by your longest running job. Otherwise, Supervisor may kill the job before it is finished processing.
+> 您应确保 `stopwaitsecs` 的值大于最长运行任务所消耗的秒数。否则，Supervisor 可能会在任务完成处理之前将其终止。
 
 <a name="starting-supervisor"></a>
-#### Starting Supervisor
+#### 启动 Supervisor
 
-Once the configuration file has been created, you may update the Supervisor configuration and start the processes using the following commands:
+创建配置文件后，您可以使用以下命令更新 Supervisor 配置并启动进程：
 
 ```shell
 sudo supervisorctl reread
@@ -2931,14 +2931,14 @@ sudo supervisorctl update
 sudo supervisorctl start "laravel-worker:*"
 ```
 
-For more information on Supervisor, consult the [Supervisor documentation](http://supervisord.org/index.html).
+有关 Supervisor 的更多信息，请查阅 [Supervisor 文档](http://supervisord.org/index.html)。
 
 <a name="dealing-with-failed-jobs"></a>
-## Dealing With Failed Jobs
+## 处理失败任务
 
-Sometimes your queued jobs will fail. Don't worry, things don't always go as planned! Laravel includes a convenient way to [specify the maximum number of times a job should be attempted](#max-job-attempts-and-timeout). After an asynchronous job has exceeded this number of attempts, it will be inserted into the `failed_jobs` database table. [Synchronously dispatched jobs](/docs/{{version}}/queues#synchronous-dispatching) that fail are not stored in this table and their exceptions are immediately handled by the application.
+有时，您的队列任务会失败。别担心，事情并不总是按计划进行！Laravel 包含一种便捷的方式来 [指定任务应被尝试的最大次数](#max-job-attempts-and-timeout)。异步任务超过此尝试次数后，将被插入 `failed_jobs` 数据库表。[同步分发的任务](/docs/{{version}}/queues#synchronous-dispatching) 如果失败，不会存储在此表中，其异常会立即由应用程序处理。
 
-A migration to create the `failed_jobs` table is typically already present in new Laravel applications. However, if your application does not contain a migration for this table, you may use the `make:queue-failed-table` command to create the migration:
+用于创建 `failed_jobs` 表的迁移通常已经存在于新的 Laravel 应用程序中。不过，如果您的应用程序不包含此表的迁移，您可以使用 `make:queue-failed-table` 命令来创建迁移：
 
 ```shell
 php artisan make:queue-failed-table
@@ -2946,19 +2946,19 @@ php artisan make:queue-failed-table
 php artisan migrate
 ```
 
-When running a [queue worker](#running-the-queue-worker) process, you may specify the maximum number of times a job should be attempted using the `--tries` switch on the `queue:work` command. If you do not specify a value for the `--tries` option, jobs will only be attempted once or as many times as specified by the job class' `Tries` attribute:
+在运行 [队列 worker](#running-the-queue-worker) 进程时，您可以使用 `queue:work` 命令上的 `--tries` 开关指定任务应被尝试的最大次数。如果您没有为 `--tries` 选项指定值，任务将只被尝试一次，或按任务类的 `Tries` 属性指定的次数尝试：
 
 ```shell
 php artisan queue:work redis --tries=3
 ```
 
-Using the `--backoff` option, you may specify how many seconds Laravel should wait before retrying a job that has encountered an exception. By default, a job is immediately released back onto the queue so that it may be attempted again:
+使用 `--backoff` 选项，您可以指定 Laravel 在重试遇到异常的任务之前应等待多少秒。默认情况下，任务会被立即释放回队列，以便可以再次尝试：
 
 ```shell
 php artisan queue:work redis --tries=3 --backoff=3
 ```
 
-If you would like to configure how many seconds Laravel should wait before retrying a job that has encountered an exception on a per-job basis, you may use the `Backoff` attribute on your job class:
+如果您希望按任务配置 Laravel 在重试遇到异常的任务之前应等待多少秒，可以在任务类上使用 `Backoff` 属性：
 
 ```php
 <?php
@@ -2974,7 +2974,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-If you require more complex logic for determining the job's backoff time, you may define a `backoff` method on your job class:
+如果您需要更复杂的逻辑来确定任务的退避时间，可以在任务类上定义一个 `backoff` 方法：
 
 ```php
 /**
@@ -2986,7 +2986,7 @@ public function backoff(): int
 }
 ```
 
-You may easily configure "exponential" backoffs by defining an array of backoff values. In this example, the retry delay will be 1 second for the first retry, 5 seconds for the second retry, 10 seconds for the third retry, and 10 seconds for every subsequent retry if there are more attempts remaining:
+您可以通过定义退避值数组来轻松配置“指数”退避。在这个例子中，如果还有剩余尝试次数，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试为 10 秒：
 
 ```php
 <?php
@@ -3003,12 +3003,12 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!NOTE]
-> When using Amazon SQS, a job's backoff may be up to 12 hours.
+> 使用 Amazon SQS 时，任务的退避时间最长可达 12 小时。
 
 <a name="cleaning-up-after-failed-jobs"></a>
-### Cleaning Up After Failed Jobs
+### 失败任务后的清理
 
-When a particular job fails, you may want to send an alert to your users or revert any actions that were partially completed by the job. To accomplish this, you may define a `failed` method on your job class. The `Throwable` instance that caused the job to fail will be passed to the `failed` method:
+当某个任务失败时，您可能希望向用户发送警报，或回滚任务已部分完成的任何操作。为此，您可以在任务类上定义一个 `failed` 方法。导致任务失败的 `Throwable` 实例将传递给 `failed` 方法：
 
 ```php
 <?php
@@ -3051,80 +3051,80 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 > [!WARNING]
-> A new instance of the job is instantiated before invoking the `failed` method; therefore, any class property modifications that may have occurred within the `handle` method will be lost.
+> 在调用 `failed` 方法之前会实例化一个新的任务实例；因此，在 `handle` 方法中可能发生的任何类属性修改都将丢失。
 
-A failed job is not necessarily one that encountered an unhandled exception. A job may also be considered failed when it has exhausted all of its allowed attempts. These attempts can be consumed in several ways:
+失败的任务不一定就是遇到未处理异常的任务。当任务已耗尽所有允许的尝试次数时，也可能被视为失败。这些尝试可以通过以下几种方式被消耗：
 
 <div class="content-list" markdown="1">
 
-- The job timed out.
-- The job encounters an unhandled exception during execution.
-- The job is released back to the queue either manually or by a middleware.
+- 任务超时。
+- 任务在执行期间遇到未处理的异常。
+- 任务被手动或由中间件释放回队列。
 
 </div>
 
-If the final attempt fails due to an exception thrown during job execution, that exception will be passed to the job's `failed` method. However, if the job fails because it has reached the maximum number of allowed attempts, the `$exception` will be an instance of `Illuminate\Queue\MaxAttemptsExceededException`. Similarly, if the job fails due to exceeding the configured timeout, the `$exception` will be an instance of `Illuminate\Queue\TimeoutExceededException`.
+如果最后一次尝试因任务执行期间抛出的异常而失败，该异常将传递给任务的 `failed` 方法。然而，如果任务因达到最大允许尝试次数而失败，`$exception` 将是 `Illuminate\Queue\MaxAttemptsExceededException` 的实例。同样，如果任务因超出配置的超时而失败，`$exception` 将是 `Illuminate\Queue\TimeoutExceededException` 的实例。
 
 <a name="retrying-failed-jobs"></a>
-### Retrying Failed Jobs
+### 重试失败任务
 
-To view all of the failed jobs that have been inserted into your `failed_jobs` database table, you may use the `queue:failed` Artisan command:
+要查看所有已插入 `failed_jobs` 数据库表的失败任务，您可以使用 `queue:failed` Artisan 命令：
 
 ```shell
 php artisan queue:failed
 ```
 
-The `queue:failed` command will list the job ID, connection, queue, failure time, and other information about the job. The job ID may be used to retry the failed job. For instance, to retry a failed job that has an ID of `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece`, issue the following command:
+`queue:failed` 命令将列出任务 ID、连接、队列、失败时间以及其他有关任务的信息。任务 ID 可用于重试失败的任务。例如，要重试 ID 为 `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece` 的失败任务，请发出以下命令：
 
 ```shell
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece
 ```
 
-If necessary, you may pass multiple IDs to the command:
+如有必要，您可以向命令传递多个 ID：
 
 ```shell
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece 91401d2c-0784-4f43-824c-34f94a33c24d
 ```
 
-You may also retry all of the failed jobs for a particular queue:
+您还可以重试特定队列的所有失败任务：
 
 ```shell
 php artisan queue:retry --queue=name
 ```
 
-To retry all of your failed jobs, execute the `queue:retry` command and pass `all` as the ID:
+要重试所有失败任务，请执行 `queue:retry` 命令并传递 `all` 作为 ID：
 
 ```shell
 php artisan queue:retry all
 ```
 
-If you would like to delete a failed job, you may use the `queue:forget` command:
+如果您想删除失败任务，可以使用 `queue:forget` 命令：
 
 ```shell
 php artisan queue:forget 91401d2c-0784-4f43-824c-34f94a33c24d
 ```
 
 > [!NOTE]
-> When using [Horizon](/docs/{{version}}/horizon), you should use the `horizon:forget` command to delete a failed job instead of the `queue:forget` command.
+> 使用 [Horizon](/docs/{{version}}/horizon) 时，您应使用 `horizon:forget` 命令删除失败任务，而不是 `queue:forget` 命令。
 
-To delete all of your failed jobs from the `failed_jobs` table, you may use the `queue:flush` command:
+要从 `failed_jobs` 表中删除所有失败任务，可以使用 `queue:flush` 命令：
 
 ```shell
 php artisan queue:flush
 ```
 
-The `queue:flush` command removes all failed job records from your queue, no matter how old the failed job is. You may use the `--hours` option to only delete jobs that failed a certain number of hours ago or earlier:
+`queue:flush` 命令会从队列中移除所有失败任务记录，无论失败任务有多旧。您可以使用 `--hours` 选项只删除在特定小时数之前或更早失败的任务：
 
 ```shell
 php artisan queue:flush --hours=48
 ```
 
 <a name="ignoring-missing-models"></a>
-### Ignoring Missing Models
+### 忽略缺失的模型
 
-When injecting an Eloquent model into a job, the model is automatically serialized before being placed on the queue and re-retrieved from the database when the job is processed. However, if the model has been deleted while the job was waiting to be processed by a worker, your job may fail with a `ModelNotFoundException`.
+当将 Eloquent 模型注入任务时，模型会在被放入队列之前自动序列化，并在任务被处理时从数据库中重新检索。然而，如果模型在任务等待 worker 处理期间已被删除，您的任务可能会因 `ModelNotFoundException` 而失败。
 
-For convenience, you may choose to automatically delete jobs with missing models using the `DeleteWhenMissingModels` attribute on your job class. When this attribute is present, Laravel will quietly discard the job without raising an exception:
+为方便起见，您可以选择使用任务类上的 `DeleteWhenMissingModels` 属性自动删除缺少模型的任务。当存在此属性时，Laravel 会静默丢弃该任务而不抛出异常：
 
 ```php
 <?php
@@ -3141,34 +3141,34 @@ class ProcessPodcast implements ShouldQueue
 ```
 
 <a name="pruning-failed-jobs"></a>
-### Pruning Failed Jobs
+### 修剪失败任务
 
-You may prune the records in your application's `failed_jobs` table by invoking the `queue:prune-failed` Artisan command:
+您可以通过调用 `queue:prune-failed` Artisan 命令来修剪应用程序 `failed_jobs` 表中的记录：
 
 ```shell
 php artisan queue:prune-failed
 ```
 
-By default, all the failed job records that are more than 24 hours old will be pruned. If you provide the `--hours` option to the command, only the failed job records that were inserted within the last N number of hours will be retained. For example, the following command will delete all the failed job records that were inserted more than 48 hours ago:
+默认情况下，所有超过 24 小时的失败任务记录都会被修剪。如果您向命令提供 `--hours` 选项，则只保留在最近 N 小时内插入的失败任务记录。例如，以下命令将删除所有在超过 48 小时前插入的失败任务记录：
 
 ```shell
 php artisan queue:prune-failed --hours=48
 ```
 
 <a name="storing-failed-jobs-in-dynamodb"></a>
-### Storing Failed Jobs in DynamoDB
+### 将失败任务存储在 DynamoDB 中
 
-Laravel also provides support for storing your failed job records in [DynamoDB](https://aws.amazon.com/dynamodb) instead of a relational database table. However, you must manually create a DynamoDB table to store all of the failed job records. Typically, this table should be named `failed_jobs`, but you should name the table based on the value of the `queue.failed.table` configuration value within your application's `queue` configuration file.
+Laravel 还支持将失败任务记录存储在 [DynamoDB](https://aws.amazon.com/dynamodb) 中，而不是关系型数据库表中。不过，您必须手动创建一个 DynamoDB 表来存储所有失败任务记录。通常，该表应命名为 `failed_jobs`，但您应根据应用程序的 `queue` 配置文件中 `queue.failed.table` 配置项的值来命名该表。
 
-The `failed_jobs` table should have a string primary partition key named `application` and a string primary sort key named `uuid`. The `application` portion of the key will contain your application's name as defined by the `name` configuration value within your application's `app` configuration file. Since the application name is part of the DynamoDB table's key, you can use the same table to store failed jobs for multiple Laravel applications.
+`failed_jobs` 表应具有一个名为 `application` 的字符串主分区键和一个名为 `uuid` 的字符串主排序键。键的 `application` 部分将包含应用程序的名称，该名称由应用程序的 `app` 配置文件中的 `name` 配置值定义。由于应用程序名称是 DynamoDB 表键的一部分，您可以使用同一个表为多个 Laravel 应用程序存储失败任务。
 
-In addition, ensure that you install the AWS SDK so that your Laravel application can communicate with Amazon DynamoDB:
+此外，请确保安装 AWS SDK，以便您的 Laravel 应用程序能够与 Amazon DynamoDB 通信：
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-Next, set the `queue.failed.driver` configuration option's value to `dynamodb`. In addition, you should define `key`, `secret`, and `region` configuration options within the failed job configuration array. These options will be used to authenticate with AWS. When using the `dynamodb` driver, the `queue.failed.database` configuration option is unnecessary:
+接下来，将 `queue.failed.driver` 配置选项的值设置为 `dynamodb`。此外，您应在失败任务配置数组中定义 `key`、`secret` 和 `region` 配置选项。这些选项将用于向 AWS 进行认证。使用 `dynamodb` 驱动时，不需要 `queue.failed.database` 配置选项：
 
 ```php
 'failed' => [
@@ -3181,18 +3181,18 @@ Next, set the `queue.failed.driver` configuration option's value to `dynamodb`. 
 ```
 
 <a name="disabling-failed-job-storage"></a>
-### Disabling Failed Job Storage
+### 禁用失败任务存储
 
-You may instruct Laravel to discard failed jobs without storing them by setting the `queue.failed.driver` configuration option's value to `null`. Typically, this may be accomplished via the `QUEUE_FAILED_DRIVER` environment variable:
+您可以通过将 `queue.failed.driver` 配置选项的值设置为 `null`，指示 Laravel 丢弃失败任务而不存储它们。通常，这可以通过 `QUEUE_FAILED_DRIVER` 环境变量来完成：
 
 ```ini
 QUEUE_FAILED_DRIVER=null
 ```
 
 <a name="failed-job-events"></a>
-### Failed Job Events
+### 失败任务事件
 
-If you would like to register an event listener that will be invoked when a job fails, you may use the `Queue` facade's `failing` method. For example, we may attach a closure to this event from the `boot` method of the `AppServiceProvider` that is included with Laravel:
+如果您想注册一个在任务失败时被调用的事件监听器，可以使用 `Queue` 门面的 `failing` 方法。例如，我们可以从 Laravel 自带的 `AppServiceProvider` 的 `boot` 方法中为该事件附加一个闭包：
 
 ```php
 <?php
@@ -3228,38 +3228,38 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="clearing-jobs-from-queues"></a>
-## Clearing Jobs From Queues
+## 清空队列中的任务
 
 > [!NOTE]
-> When using [Horizon](/docs/{{version}}/horizon), you should use the `horizon:clear` command to clear jobs from the queue instead of the `queue:clear` command.
+> 使用 [Horizon](/docs/{{version}}/horizon) 时，您应使用 `horizon:clear` 命令清空队列中的任务，而不是 `queue:clear` 命令。
 
-If you would like to delete all jobs from the default queue of the default connection, you may do so using the `queue:clear` Artisan command:
+如果您想从默认连接的默认队列中删除所有任务，可以使用 `queue:clear` Artisan 命令：
 
 ```shell
 php artisan queue:clear
 ```
 
-You may also provide the `connection` argument and `queue` option to delete jobs from a specific connection and queue:
+您还可以提供 `connection` 参数和 `queue` 选项，以删除特定连接和队列中的任务：
 
 ```shell
 php artisan queue:clear redis --queue=emails
 ```
 
 > [!WARNING]
-> Clearing jobs from queues is only available for the SQS, Redis, and database queue drivers. In addition, the SQS message deletion process takes up to 60 seconds, so jobs sent to the SQS queue up to 60 seconds after you clear the queue might also be deleted.
+> 清空队列中的任务仅适用于 SQS、Redis 和 database 队列驱动。此外，SQS 消息删除过程最多需要 60 秒，因此在您清空队列后最多 60 秒内发送到 SQS 队列的任务也可能被删除。
 
 <a name="monitoring-your-queues"></a>
-## Monitoring Your Queues
+## 监控队列
 
-If your queue receives a sudden influx of jobs, it could become overwhelmed, leading to a long wait time for jobs to complete. If you wish, Laravel can alert you when your queue job count exceeds a specified threshold.
+如果您的队列突然涌入大量任务，可能会不堪重负，导致任务的等待时间很长。如果您愿意，Laravel 可以在队列任务数量超过指定阈值时提醒您。
 
-To get started, you should schedule the `queue:monitor` command to [run every minute](/docs/{{version}}/scheduling). The command accepts the names of the queues you wish to monitor as well as your desired job count threshold:
+要开始使用，您应调度 `queue:monitor` 命令，使其 [每分钟运行](/docs/{{version}}/scheduling)。该命令接受您希望监控的队列名称以及所需的任务数量阈值：
 
 ```shell
 php artisan queue:monitor redis:default,redis:deployments --max=100
 ```
 
-Scheduling this command alone is not enough to trigger a notification alerting you of the queue's overwhelmed status. When the command encounters a queue that has a job count exceeding your threshold, an `Illuminate\Queue\Events\QueueBusy` event will be dispatched. You may listen for this event within your application's `AppServiceProvider` in order to send a notification to you or your development team:
+仅调度此命令还不足以触发提醒您队列已不堪重负的通知。当命令遇到任务数量超过阈值的队列时，会分发一个 `Illuminate\Queue\Events\QueueBusy` 事件。您可以在应用程序的 `AppServiceProvider` 中监听此事件，以便向您或您的开发团队发送通知：
 
 ```php
 use App\Notifications\QueueHasLongWaitTime;
@@ -3284,11 +3284,11 @@ public function boot(): void
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-When testing code that dispatches jobs, you may wish to instruct Laravel to not actually execute the job itself, since the job's code can be tested directly and separately of the code that dispatches it. Of course, to test the job itself, you may instantiate a job instance and invoke the `handle` method directly in your test.
+在测试分发任务的代码时，您可能希望指示 Laravel 不要实际执行任务本身，因为任务的代码可以直接且独立于分发它的代码进行测试。当然，要测试任务本身，您可以在测试中实例化任务实例并直接调用 `handle` 方法。
 
-You may use the `Queue` facade's `fake` method to prevent queued jobs from actually being pushed to the queue. After calling the `Queue` facade's `fake` method, you may then assert that the application attempted to push jobs to the queue:
+您可以使用 `Queue` 门面的 `fake` 方法，防止队列任务实际被推入队列。在调用 `Queue` 门面的 `fake` 方法后，您可以断言应用程序尝试将任务推入了队列：
 
 ```php tab=Pest
 <?php
@@ -3379,7 +3379,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-You may pass a closure to the `assertPushed`, `assertNotPushed`, `assertClosurePushed`, or `assertClosureNotPushed` methods in order to assert that a job was pushed that passes a given "truth test". If at least one job was pushed that passes the given truth test then the assertion will be successful:
+您可以将闭包传递给 `assertPushed`、`assertNotPushed`、`assertClosurePushed` 或 `assertClosureNotPushed` 方法，以断言推送了通过给定“真值测试”的任务。如果至少有一个推送的任务通过了给定的真值测试，则断言将成功：
 
 ```php
 use Illuminate\Queue\CallQueuedClosure;
@@ -3393,7 +3393,7 @@ Queue::assertClosurePushed(function (CallQueuedClosure $job) {
 });
 ```
 
-Alternatively, you may pass an array of expected property values as the second argument to `assertPushed` or `assertNotPushed`, or as the third argument to `assertPushedOn`:
+或者，您可以将期望属性值的数组作为第二个参数传递给 `assertPushed` 或 `assertNotPushed`，或作为第三个参数传递给 `assertPushedOn`：
 
 ```php
 Queue::assertPushed(ShipOrder::class, ['order' => $order]);
@@ -3401,12 +3401,12 @@ Queue::assertPushed(ShipOrder::class, ['order' => $order]);
 Queue::assertPushedOn('shipping', ShipOrder::class, ['order' => $order]);
 ```
 
-All specified properties must match. Values are compared using strict equality, while Eloquent models are compared using their `is` method. The `Bus` facade's `assertDispatched`, `assertNotDispatched`, `assertDispatchedSync`, and `assertDispatchedAfterResponse` methods also accept an array of expected property values as their second argument.
+所有指定的属性都必须匹配。值使用严格相等进行比较，而 Eloquent 模型则使用其 `is` 方法进行比较。`Bus` 门面的 `assertDispatched`、`assertNotDispatched`、`assertDispatchedSync` 和 `assertDispatchedAfterResponse` 方法也接受期望属性值的数组作为第二个参数。
 
 <a name="faking-a-subset-of-jobs"></a>
-### Faking a Subset of Jobs
+### 伪造部分任务
 
-If you only need to fake specific jobs while allowing your other jobs to execute normally, you may pass the class names of the jobs that should be faked to the `fake` method:
+如果您只需要伪造特定任务，而允许其他任务正常执行，可以将应被伪造的任务的类名传递给 `fake` 方法：
 
 ```php tab=Pest
 test('orders can be shipped', function () {
@@ -3435,7 +3435,7 @@ public function test_orders_can_be_shipped(): void
 }
 ```
 
-You may fake all jobs except for a set of specified jobs using the `except` method:
+您可以使用 `except` 方法伪造除一组指定任务之外的所有任务：
 
 ```php
 Queue::fake()->except([
@@ -3444,9 +3444,9 @@ Queue::fake()->except([
 ```
 
 <a name="testing-job-chains"></a>
-### Testing Job Chains
+### 测试任务链
 
-To test job chains, you will need to utilize the `Bus` facade's faking capabilities. The `Bus` facade's `assertChained` method may be used to assert that a [chain of jobs](/docs/{{version}}/queues#job-chaining) was dispatched. The `assertChained` method accepts an array of chained jobs as its first argument:
+要测试任务链，您需要使用 `Bus` 门面的伪造功能。`Bus` 门面的 `assertChained` 方法可用于断言已分发 [任务链](/docs/{{version}}/queues#job-chaining)。`assertChained` 方法接受链式任务数组作为其第一个参数：
 
 ```php
 use App\Jobs\RecordShipment;
@@ -3465,7 +3465,7 @@ Bus::assertChained([
 ]);
 ```
 
-As you can see in the example above, the array of chained jobs may be an array of the job's class names. However, you may also provide an array of actual job instances. When doing so, Laravel will ensure that the job instances are of the same class and have the same property values of the chained jobs dispatched by your application:
+如您在上面的示例中所见，链式任务数组可以是任务类名的数组。不过，您也可以提供实际任务实例的数组。这样做时，Laravel 将确保这些任务实例具有相同的类，并且具有与您的应用程序分发的链式任务相同的属性值：
 
 ```php
 Bus::assertChained([
@@ -3475,16 +3475,16 @@ Bus::assertChained([
 ]);
 ```
 
-You may use the `assertDispatchedWithoutChain` method to assert that a job was pushed without a chain of jobs:
+您可以使用 `assertDispatchedWithoutChain` 方法断言任务是在没有任务链的情况下推送的：
 
 ```php
 Bus::assertDispatchedWithoutChain(ShipOrder::class);
 ```
 
 <a name="testing-chain-modifications"></a>
-#### Testing Chain Modifications
+#### 测试链修改
 
-If a chained job [prepends or appends jobs to an existing chain](#adding-jobs-to-the-chain), you may use the job's `assertHasChain` method to assert that the job has the expected chain of remaining jobs:
+如果链式任务 [向现有链的前端或末尾添加任务](#adding-jobs-to-the-chain)，您可以使用任务的 `assertHasChain` 方法断言该任务具有预期的剩余任务链：
 
 ```php
 $job = new ProcessPodcast;
@@ -3498,16 +3498,16 @@ $job->assertHasChain([
 ]);
 ```
 
-The `assertDoesntHaveChain` method may be used to assert that the job's remaining chain is empty:
+`assertDoesntHaveChain` 方法可用于断言任务的剩余链为空：
 
 ```php
 $job->assertDoesntHaveChain();
 ```
 
 <a name="testing-chained-batches"></a>
-#### Testing Chained Batches
+#### 测试链式批次
 
-If your job chain [contains a batch of jobs](#chains-and-batches), you may assert that the chained batch matches your expectations by inserting a `Bus::chainedBatch` definition within your chain assertion:
+如果您的任务链 [包含一批任务](#chains-and-batches)，您可以在链断言中插入一个 `Bus::chainedBatch` 定义，以断言链式批次符合您的预期：
 
 ```php
 use App\Jobs\ShipOrder;
@@ -3525,9 +3525,9 @@ Bus::assertChained([
 ```
 
 <a name="testing-job-batches"></a>
-### Testing Job Batches
+### 测试任务批次
 
-The `Bus` facade's `assertBatched` method may be used to assert that a [batch of jobs](/docs/{{version}}/queues#job-batching) was dispatched. The closure given to the `assertBatched` method receives an instance of `Illuminate\Bus\PendingBatch`, which may be used to inspect the jobs within the batch:
+`Bus` 门面的 `assertBatched` 方法可用于断言已分发 [一批任务](/docs/{{version}}/queues#job-batching)。传递给 `assertBatched` 方法的闭包接收一个 `Illuminate\Bus\PendingBatch` 实例，可用于检查批次中的任务：
 
 ```php
 use Illuminate\Bus\PendingBatch;
@@ -3543,7 +3543,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-The `hasJobs` method may be used on the pending batch to verify that the batch contains the expected jobs. The method accepts an array of job instances, class names, or closures:
+`hasJobs` 方法可用于待处理批次上，以验证批次包含预期的任务。该方法接受任务实例、类名或闭包组成的数组：
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3555,7 +3555,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-When using closures, the closure will receive the job instance. The expected job type will be inferred from the closure's type hint:
+使用闭包时，闭包将接收任务实例。预期的任务类型将从闭包的类型提示中推断：
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3567,7 +3567,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-If you only need to assert that a given job was dispatched within a batch, you may use the `assertBatchedJob` method. This method searches the jobs in every dispatched batch, including jobs within chains. Like the `assertDispatched` method, you may pass an integer to assert that the job was batched a given number of times, an array of expected property values, or a closure that receives the job instance:
+如果您只需要断言某个给定任务是在批次中分发的，可以使用 `assertBatchedJob` 方法。此方法会搜索每个已分发批次中的任务，包括链中的任务。与 `assertDispatched` 方法类似，您可以传递一个整数以断言该任务被批处理了给定次数，传递期望属性值的数组，或传递一个接收任务实例的闭包：
 
 ```php
 Bus::assertBatchedJob(ProcessCsvRow::class, 3);
@@ -3577,22 +3577,22 @@ Bus::assertBatchedJob(ProcessCsvRow::class, ['row' => 1]);
 Bus::assertBatchedJob(fn (ProcessCsvRow $job) => $job->row === 2);
 ```
 
-You may use the `assertBatchCount` method to assert that a given number of batches were dispatched:
+您可以使用 `assertBatchCount` 方法断言已分发给定数量的批次：
 
 ```php
 Bus::assertBatchCount(3);
 ```
 
-You may use `assertNothingBatched` to assert that no batches were dispatched:
+您可以使用 `assertNothingBatched` 断言没有分发任何批次：
 
 ```php
 Bus::assertNothingBatched();
 ```
 
 <a name="testing-job-batch-interaction"></a>
-#### Testing Job / Batch Interaction
+#### 测试任务 / 批次交互
 
-In addition, you may occasionally need to test an individual job's interaction with its underlying batch. For example, you may need to test if a job cancelled further processing for its batch. To accomplish this, you need to assign a fake batch to the job via the `withFakeBatch` method. The `withFakeBatch` method returns a tuple containing the job instance and the fake batch:
+此外，您有时可能需要测试单个任务与其底层批次的交互。例如，您可能需要测试任务是否取消了其批次的进一步处理。为此，您需要通过 `withFakeBatch` 方法将伪造批次分配给任务。`withFakeBatch` 方法返回一个包含任务实例和伪造批次的元组：
 
 ```php
 [$job, $batch] = (new ShipOrder)->withFakeBatch();
@@ -3604,11 +3604,11 @@ $this->assertEmpty($batch->added);
 ```
 
 <a name="testing-job-queue-interactions"></a>
-### Testing Job / Queue Interactions
+### 测试任务 / 队列交互
 
-Sometimes, you may need to test that a queued job [releases itself back onto the queue](#manually-releasing-a-job). Or, you may need to test that the job deleted itself. You may test these queue interactions by instantiating the job and invoking the `withFakeQueueInteractions` method.
+有时，您可能需要测试队列任务 [将自身释放回队列](#manually-releasing-a-job)。或者，您可能需要测试任务删除了自身。您可以通过实例化任务并调用 `withFakeQueueInteractions` 方法来测试这些队列交互。
 
-Once the job's queue interactions have been faked, you may invoke the `handle` method on the job. After invoking the job, various assertion methods are available to verify the job's queue interactions:
+任务的队列交互被伪造后，您可以在任务上调用 `handle` 方法。调用任务后，有多种断言方法可用于验证任务的队列交互：
 
 ```php
 use App\Exceptions\CorruptedAudioException;
@@ -3627,9 +3627,9 @@ $job->assertNotFailed();
 ```
 
 <a name="job-events"></a>
-## Job Events
+## 任务事件
 
-Using the `before` and `after` methods on the `Queue` [facade](/docs/{{version}}/facades), you may specify callbacks to be executed before or after a queued job is processed. These callbacks are a great opportunity to perform additional logging or increment statistics for a dashboard. Typically, you should call these methods from the `boot` method of a [service provider](/docs/{{version}}/providers). For example, we may use the `AppServiceProvider` that is included with Laravel:
+使用 `Queue` [门面](/docs/{{version}}/facades) 上的 `before` 和 `after` 方法，您可以指定在队列任务被处理之前或之后执行的回调。这些回调是执行额外日志记录或为仪表板增加统计数据的绝佳机会。通常，您应从 [服务提供者](/docs/{{version}}/providers) 的 `boot` 方法中调用这些方法。例如，我们可以使用 Laravel 自带的 `AppServiceProvider`：
 
 ```php
 <?php
@@ -3671,7 +3671,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-Using the `looping` method on the `Queue` [facade](/docs/{{version}}/facades), you may specify callbacks that execute before the worker attempts to fetch a job from a queue. For example, you might register a closure to rollback any transactions that were left open by a previously failed job:
+使用 `Queue` [门面](/docs/{{version}}/facades) 上的 `looping` 方法，您可以指定在 worker 尝试从队列获取任务之前执行的回调。例如，您可以注册一个闭包来回滚先前失败任务留下的任何未关闭事务：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -3684,7 +3684,7 @@ Queue::looping(function () {
 });
 ```
 
-Laravel also dispatches an `Illuminate\Queue\Events\WorkerIdle` event when a queue worker is unable to retrieve a job from the queue:
+当队列 worker 无法从队列中检索任务时，Laravel 还会分发一个 `Illuminate\Queue\Events\WorkerIdle` 事件：
 
 ```php
 use Illuminate\Queue\Events\WorkerIdle;
