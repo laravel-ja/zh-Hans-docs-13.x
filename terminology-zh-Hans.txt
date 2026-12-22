@@ -16,3 +16,11 @@
 # 禁止表現の種（混同しやすい訳語）
 # 「要求」は request の訳語に使わない（「请求」に統一）。「回应」ではなく「响应」。
 #
+# 翻訳中に確定した用語（第1波・2026-12-22）
+# agent = 智能体 / skill = 技能 / prompt = 提示 / embedding = 嵌入 / reranking = 重排序
+# queued job = 队列任务 / contract = 契约 / truth test = 真值测试 / macroable = 可宏扩展的
+# higher order messages = 高阶消息 / Lazy Collection = 延迟集合 / glue = 粘合字符串
+# dump = 打印 / Fluent Strings = 流畅字符串 / pluralizer = 单复数转换器 / transliterate = 转写
+# excerpt = 摘录 / fluent = 流式 / deferred functions = 延迟函数 / lottery = 抽奖 / interval = 间隔
+# slug は英語のまま（slug）。Timebox・Sleep はクラス名なので英語のまま。
+#

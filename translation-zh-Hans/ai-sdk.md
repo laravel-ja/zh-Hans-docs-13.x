@@ -1,99 +1,99 @@
 # Laravel AI SDK
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Configuration](#configuration)
-    - [Custom Base URLs](#custom-base-urls)
-    - [OpenAI-Compatible Providers](#openai-compatible-providers)
-    - [On-Demand Providers](#on-demand-providers)
-    - [Provider Support](#provider-support)
-- [Agents](#agents)
-    - [Prompting](#prompting)
-    - [Conversation Context](#conversation-context)
-    - [Structured Output](#structured-output)
-    - [Attachments](#attachments)
-    - [Streaming](#streaming)
-    - [Broadcasting](#broadcasting)
-    - [Queueing](#queueing)
-    - [Tools](#tools)
-    - [Deferred Tool Loading](#deferred-tool-loading)
-    - [File Storage Tools](#file-storage-tools)
-    - [MCP Tools](#mcp-tools)
-    - [Skills](#skills)
-    - [Provider Tools](#provider-tools)
-    - [Sub-Agents](#sub-agents)
-    - [Middleware](#middleware)
-    - [Anonymous Agents](#anonymous-agents)
-    - [Agent Configuration](#agent-configuration)
-    - [Provider Options](#provider-options)
-    - [Prompt Caching](#prompt-caching)
-- [Human Tool Approval](#human-tool-approval)
-    - [Complete Approval Flow](#complete-approval-flow)
-- [Images](#images)
-- [Audio (TTS)](#audio)
-- [Transcription (STT)](#transcription)
-- [Text Summarization](#text-summarization)
-- [Embeddings](#embeddings)
-    - [Multimodal Embeddings](#multimodal-embeddings)
-    - [Querying Embeddings](#querying-embeddings)
-    - [Caching Embeddings](#caching-embeddings)
-- [Reranking](#reranking)
-    - [Reranking Collections](#reranking-collections)
-- [Classification](#classification)
-    - [Classifying Images](#classifying-images)
-    - [Yes or No Decisions](#yes-or-no-decisions)
-    - [Choosing From Collections](#choosing-from-collections)
-- [Files](#files)
-    - [Using Stored Files in Conversations](#using-stored-files-in-conversations)
-- [Vector Stores](#vector-stores)
-    - [Adding Files to Stores](#adding-files-to-stores)
-    - [Listing Store Documents](#listing-store-documents)
-- [Usage](#usage)
-- [Failover](#failover)
-- [Testing](#testing)
-    - [Agents](#testing-agents)
-    - [Images](#testing-images)
-    - [Audio](#testing-audio)
-    - [Transcriptions](#testing-transcriptions)
-    - [Embeddings](#testing-embeddings)
-    - [Reranking](#testing-reranking)
-    - [Classification](#testing-classification)
-    - [Files](#testing-files)
-    - [Vector Stores](#testing-vector-stores)
-- [Events](#events)
+- [简介](#introduction)
+- [安装](#installation)
+    - [配置](#configuration)
+    - [自定义基础 URL](#custom-base-urls)
+    - [兼容 OpenAI 的服务提供者](#openai-compatible-providers)
+    - [按需服务提供者](#on-demand-providers)
+    - [服务提供者支持](#provider-support)
+- [智能体](#agents)
+    - [提示](#prompting)
+    - [会话上下文](#conversation-context)
+    - [结构化输出](#structured-output)
+    - [附件](#attachments)
+    - [流式传输](#streaming)
+    - [广播](#broadcasting)
+    - [队列](#queueing)
+    - [工具](#tools)
+    - [延迟工具加载](#deferred-tool-loading)
+    - [文件存储工具](#file-storage-tools)
+    - [MCP 工具](#mcp-tools)
+    - [技能](#skills)
+    - [服务提供者工具](#provider-tools)
+    - [子智能体](#sub-agents)
+    - [中间件](#middleware)
+    - [匿名智能体](#anonymous-agents)
+    - [智能体配置](#agent-configuration)
+    - [服务提供者选项](#provider-options)
+    - [提示缓存](#prompt-caching)
+- [人工工具审批](#human-tool-approval)
+    - [完整审批流程](#complete-approval-flow)
+- [图像](#images)
+- [音频（TTS）](#audio)
+- [转录（STT）](#transcription)
+- [文本摘要](#text-summarization)
+- [嵌入](#embeddings)
+    - [多模态嵌入](#multimodal-embeddings)
+    - [查询嵌入](#querying-embeddings)
+    - [缓存嵌入](#caching-embeddings)
+- [重排序](#reranking)
+    - [重排序集合](#reranking-collections)
+- [分类](#classification)
+    - [对图像分类](#classifying-images)
+    - [是或否判定](#yes-or-no-decisions)
+    - [从集合中选择](#choosing-from-collections)
+- [文件](#files)
+    - [在会话中使用已存储的文件](#using-stored-files-in-conversations)
+- [向量存储](#vector-stores)
+    - [向存储添加文件](#adding-files-to-stores)
+    - [列出存储中的文档](#listing-store-documents)
+- [用量](#usage)
+- [故障转移](#failover)
+- [测试](#testing)
+    - [智能体](#testing-agents)
+    - [图像](#testing-images)
+    - [音频](#testing-audio)
+    - [转录](#testing-transcriptions)
+    - [嵌入](#testing-embeddings)
+    - [重排序](#testing-reranking)
+    - [分类](#testing-classification)
+    - [文件](#testing-files)
+    - [向量存储](#testing-vector-stores)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-The [Laravel AI SDK](https://github.com/laravel/ai) provides a unified, expressive API for interacting with AI providers such as OpenAI, Anthropic, Gemini, and more. With the AI SDK, you can build intelligent agents with tools and structured output, generate images, synthesize and transcribe audio, create vector embeddings, and much more — all using a consistent, Laravel-friendly interface.
+[Laravel AI SDK](https://github.com/laravel/ai) 提供了一套统一且富有表现力的 API，用于与 OpenAI、Anthropic、Gemini 等 AI 服务提供者交互。借助 AI SDK，您可以构建带有工具和结构化输出的智能体、生成图像、合成并转录音频、创建向量嵌入等等——所有这些都通过一致且对 Laravel 友好的接口完成。
 
-To connect your agents to Slack, Telegram, GitHub, or web chat, use [Laravel Converse](/docs/{{version}}/converse). To start a new agent with everything already wired together, use [Agent Kit](/docs/{{version}}/agent-kit).
+要将您的智能体连接到 Slack、Telegram、GitHub 或网页聊天，请使用 [Laravel Converse](/docs/{{version}}/converse)。要创建一个所有组件都已连接好的全新智能体，请使用 [Agent Kit](/docs/{{version}}/agent-kit)。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-You can install the Laravel AI SDK via Composer:
+您可以通过 Composer 安装 Laravel AI SDK：
 
 ```shell
 composer require laravel/ai
 ```
 
-Next, you should publish the AI SDK configuration and migration files using the `vendor:publish` Artisan command:
+接下来，您应该使用 `vendor:publish` Artisan 命令发布 AI SDK 的配置文件和迁移文件：
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Ai\AiServiceProvider"
 ```
 
-Finally, you should run your application's database migrations. This will create a `agent_conversations` and `agent_conversation_messages` table that the AI SDK uses to power its conversation storage:
+最后，您应该运行应用程序的数据库迁移。这会创建 `agent_conversations` 和 `agent_conversation_messages` 表，AI SDK 使用它们来支撑会话存储：
 
 ```shell
 php artisan migrate
 ```
 
 <a name="configuration"></a>
-### Configuration
+### 配置
 
-You may define your AI provider credentials in your application's `config/ai.php` configuration file or as environment variables in your application's `.env` file:
+您可以在应用程序的 `config/ai.php` 配置文件中或应用程序的 `.env` 文件中以环境变量的形式定义 AI 服务提供者凭据：
 
 ```ini
 ANTHROPIC_API_KEY=
@@ -115,14 +115,14 @@ VOYAGEAI_API_KEY=
 XAI_API_KEY=
 ```
 
-The default models used for text, images, audio, transcription, and embeddings may also be configured in your application's `config/ai.php` configuration file.
+用于文本、图像、音频、转录和嵌入的默认模型也可以在应用程序的 `config/ai.php` 配置文件中配置。
 
 <a name="custom-base-urls"></a>
-### Custom Base URLs
+### 自定义基础 URL
 
-By default, the Laravel AI SDK connects directly to each provider's public API endpoint. However, you may need to route requests through a different endpoint - for example, when using a proxy service to centralize API key management, implement rate limiting, or route traffic through a corporate gateway.
+默认情况下，Laravel AI SDK 会直接连接到每个服务提供者的公共 API 端点。但是，您可能需要通过不同的端点路由请求——例如，当使用代理服务来集中管理 API 密钥、实施速率限制，或通过企业网关路由流量时。
 
-You may configure custom base URLs by adding a `url` parameter to your provider configuration:
+您可以通过在服务提供者配置中添加 `url` 参数来配置自定义基础 URL：
 
 ```php
 'providers' => [
@@ -140,14 +140,14 @@ You may configure custom base URLs by adding a `url` parameter to your provider 
 ],
 ```
 
-This is useful when routing requests through a proxy service (such as LiteLLM or Azure OpenAI Gateway) or using alternative endpoints.
+当通过代理服务（例如 LiteLLM 或 Azure OpenAI Gateway）路由请求或使用替代端点时，这很有用。
 
-Custom base URLs are supported for the following providers: OpenAI, Anthropic, Gemini, Groq, Cohere, DeepSeek, xAI, OpenRouter, and TypeSafe.
+以下服务提供者支持自定义基础 URL：OpenAI、Anthropic、Gemini、Groq、Cohere、DeepSeek、xAI、OpenRouter 和 TypeSafe。
 
 <a name="openai-compatible-providers"></a>
-### OpenAI-Compatible Providers
+### 兼容 OpenAI 的服务提供者
 
-If you are using an OpenAI-compatible API, such as LM Studio, vLLM, Together, Fireworks, or a local gateway, you may configure an `openai-compatible` provider. The `url` option is required, while the `key` option is optional and will be sent as a bearer token when present:
+如果您使用的是兼容 OpenAI 的 API，例如 LM Studio、vLLM、Together、Fireworks 或本地网关，您可以配置一个 `openai-compatible` 服务提供者。`url` 选项是必需的，而 `key` 选项是可选的，存在时会作为 bearer 令牌发送：
 
 ```php
 'providers' => [
@@ -159,13 +159,13 @@ If you are using an OpenAI-compatible API, such as LM Studio, vLLM, Together, Fi
 ],
 ```
 
-Once configured, you may use the named provider like any other provider:
+配置完成后，您可以像使用任何其他服务提供者一样使用这个命名服务提供者：
 
 ```php
 agent()->prompt('What is Laravel?', provider: 'local', model: 'local-model');
 ```
 
-You may also configure a default text model for the provider so that you do not need to pass a model explicitly:
+您还可以为该服务提供者配置默认的文本模型，这样就不需要显式传递模型：
 
 ```php
 'local' => [
@@ -180,7 +180,7 @@ You may also configure a default text model for the provider so that you do not 
 ],
 ```
 
-You may add custom HTTP headers to every outgoing request for the provider by defining a `headers` array in its configuration. This is useful when an endpoint requires an additional identifying or authentication header beyond the bearer token:
+您可以通过在服务提供者配置中定义 `headers` 数组，为该服务提供者的每个传出请求添加自定义 HTTP 标头。当端点需要在 bearer 令牌之外提供额外的标识或认证标头时，这很有用：
 
 ```php
 'local' => [
@@ -193,12 +193,12 @@ You may add custom HTTP headers to every outgoing request for the provider by de
 ],
 ```
 
-OpenAI-compatible providers support text generation, streaming, tools, structured output, image attachments, embeddings, transcription, and classification. If your endpoint requires additional request body fields, provide them using [provider options](#provider-options).
+兼容 OpenAI 的服务提供者支持文本生成、流式传输、工具、结构化输出、图像附件、嵌入、转录和分类。如果您的端点需要额外的请求体字段，请使用[服务提供者选项](#provider-options)提供它们。
 
 <a name="openai-compatible-embeddings"></a>
-#### OpenAI-Compatible Embeddings
+#### 兼容 OpenAI 的嵌入
 
-Since arbitrary endpoints have no known models, you must configure a default embeddings model to use `embeddings()` with an OpenAI-compatible provider. You may also configure a fixed dimensions value; if omitted, the request is sent without a `dimensions` parameter and the model's native dimensions are used.
+由于任意端点没有已知的模型，您必须配置一个默认的嵌入模型，才能在兼容 OpenAI 的服务提供者上使用 `embeddings()`。您也可以配置固定的维度值；如果省略，请求将在不带 `dimensions` 参数的情况下发送，并使用模型的原生维度。
 
 ```php
 'local' => [
@@ -215,9 +215,9 @@ Since arbitrary endpoints have no known models, you must configure a default emb
 ```
 
 <a name="openai-compatible-transcriptions"></a>
-#### OpenAI-Compatible Transcriptions
+#### 兼容 OpenAI 的转录
 
-Likewise, you must configure a default transcription model to use `Transcription` with an OpenAI-compatible provider. The audio will be uploaded to the endpoint's `/audio/transcriptions` route as a standard multipart request:
+同样，您必须配置一个默认的转录模型，才能在兼容 OpenAI 的服务提供者上使用 `Transcription`。音频将作为标准的多部分请求上传到端点的 `/audio/transcriptions` 路由：
 
 ```php
 'local' => [
@@ -233,12 +233,12 @@ Likewise, you must configure a default transcription model to use `Transcription
 ```
 
 > [!NOTE]
-> OpenAI-compatible and Groq providers do not support diarization. Invoking the `diarize` method when using these providers will throw an exception.
+> 兼容 OpenAI 的服务提供者和 Groq 服务提供者不支持说话人分离。在这些服务提供者上调用 `diarize` 方法会抛出异常。
 
 <a name="openai-compatible-classification"></a>
-#### OpenAI-Compatible Classification
+#### 兼容 OpenAI 的分类
 
-If your endpoint implements OpenAI's decisions endpoint, you may use [classification](#classification) with an OpenAI-compatible provider. The SDK sends questions to the endpoint's `/decisions` route and supports [image attachments](#classifying-images). Since the SDK does not know which models your endpoint supports, configure a default classification model or pass a model to the `classify` method:
+如果您的端点实现了 OpenAI 的 decisions 端点，您可以在兼容 OpenAI 的服务提供者上使用[分类](#classification)。SDK 会将问题发送到端点的 `/decisions` 路由，并支持[图像附件](#classifying-images)。由于 SDK 不知道您的端点支持哪些模型，请配置默认分类模型，或向 `classify` 方法传递模型：
 
 ```php
 'local' => [
@@ -254,9 +254,9 @@ If your endpoint implements OpenAI's decisions endpoint, you may use [classifica
 ```
 
 <a name="on-demand-providers"></a>
-### On-Demand Providers
+### 按需服务提供者
 
-Sometimes you may need to use provider credentials that are not defined in your application's configuration file, such as API keys that are stored in your database for each tenant of a multi-tenant application. You may use the `Ai::build` method to create a provider from a configuration array. The array should have the same structure as a provider entry in your application's `config/ai.php` configuration file:
+有时您可能需要使用未在应用程序配置文件中定义的服务提供者凭据，例如为多租户应用程序的每个租户存储在数据库中的 API 密钥。您可以使用 `Ai::build` 方法从配置数组创建服务提供者。该数组的结构应与应用程序 `config/ai.php` 配置文件中的服务提供者条目相同：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -270,7 +270,7 @@ $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provide
 ]);
 ```
 
-On-demand providers may be used anywhere a provider is accepted, including [failover](#failover) lists and when generating images, audio, transcriptions, and embeddings. To specify a model for an on-demand provider, include a `models` array in its configuration:
+按需服务提供者可以在任何接受服务提供者的地方使用，包括[故障转移](#failover)列表，以及生成图像、音频、转录和嵌入时。要为按需服务提供者指定模型，请在其配置中包含 `models` 数组：
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provider: [
@@ -283,7 +283,7 @@ $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provide
 ]);
 ```
 
-When an agent should always use an on-demand provider, you may return the provider from the agent's `provider` method. Since the provider is rebuilt when the agent is used, this approach also works well for [queued](#queueing) agents:
+当智能体应始终使用按需服务提供者时，您可以从智能体的 `provider` 方法返回该服务提供者。由于服务提供者会在使用智能体时重新构建，这种方法也很适合[队列](#queueing)中的智能体：
 
 ```php
 use Laravel\Ai\Ai;
@@ -296,29 +296,29 @@ public function provider(): Provider
 ```
 
 > [!NOTE]
-> You should pass on-demand providers within an array, as shown in the examples above. If you give an on-demand provider a `name` in its configuration array, the name may not match a built-in provider or a provider defined in your `config/ai.php` configuration file.
+> 您应该像上面的示例那样，在数组中传递按需服务提供者。如果您在按需服务提供者的配置数组中为其指定了 `name`，该名称可能与内置服务提供者或 `config/ai.php` 配置文件中定义的服务提供者不匹配。
 
 <a name="provider-support"></a>
-### Provider Support
+### 服务提供者支持
 
-The AI SDK supports a variety of providers across its features. The following table summarizes which providers are available for each feature:
+AI SDK 的各项功能支持多种服务提供者。下表总结了每项功能可用的服务提供者：
 
 <div class="overflow-auto">
 
-| Feature | Providers |
+| 功能 | 服务提供者 |
 |---|---|
-| Text | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
-| Images | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
+| 文本 | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| 图像 | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| Embeddings | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
-| Reranking | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| Classification | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
-| Files | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
+| 嵌入 | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| 重排序 | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
+| 分类 | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| 文件 | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
 
-The `Laravel\Ai\Enums\Lab` enum may be used to reference providers throughout your code instead of using plain strings:
+可以在整个代码中使用 `Laravel\Ai\Enums\Lab` 枚举来引用服务提供者，而不必使用普通字符串：
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -331,11 +331,11 @@ Lab::Gemini;
 ```
 
 <a name="agents"></a>
-## Agents
+## 智能体
 
-Agents are the fundamental building block for interacting with AI providers in the Laravel AI SDK. Each agent is a dedicated PHP class that encapsulates the instructions, conversation context, tools, and output schema needed to interact with a large language model. Think of an agent as a specialized assistant — a sales coach, a document analyzer, a support bot — that you configure once and prompt as needed throughout your application.
+智能体是在 Laravel AI SDK 中与 AI 服务提供者交互的基本构建块。每个智能体都是一个专用的 PHP 类，封装了与大语言模型交互所需的指令、会话上下文、工具和输出架构。可以把智能体看作一个专门的助手——销售教练、文档分析器、支持机器人——您只需配置一次，即可在整个应用程序中按需向其发送提示。
 
-You can create an agent via the `make:agent` Artisan command:
+您可以通过 `make:agent` Artisan 命令创建智能体：
 
 ```shell
 php artisan make:agent SalesCoach
@@ -343,7 +343,7 @@ php artisan make:agent SalesCoach
 php artisan make:agent SalesCoach --structured
 ```
 
-Within the generated agent class, you can define the system prompt / instructions, message context, available tools, and output schema (if applicable):
+在生成的智能体类中，您可以定义系统提示 / 指令、消息上下文、可用工具和输出架构（如适用）：
 
 ```php
 <?php
@@ -417,9 +417,9 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
 ```
 
 <a name="prompting"></a>
-### Prompting
+### 提示
 
-To prompt an agent, first create an instance using the `make` method or standard instantiation, then call `prompt`:
+要向智能体发送提示，首先使用 `make` 方法或标准实例化创建一个实例，然后调用 `prompt`：
 
 ```php
 $response = (new SalesCoach)
@@ -428,13 +428,13 @@ $response = (new SalesCoach)
 return (string) $response;
 ```
 
-The `make` method resolves your agent from the container, allowing automatic dependency injection. You may also pass arguments to the agent's constructor:
+`make` 方法会从容器中解析您的智能体，从而允许自动依赖注入。您还可以将参数传递给智能体的构造函数：
 
 ```php
 $agent = SalesCoach::make(user: $user);
 ```
 
-By passing additional arguments to the `prompt` method, you may override the default provider, model, or HTTP timeout when prompting:
+通过向 `prompt` 方法传递额外的参数，您可以在发送提示时覆盖默认的服务提供者、模型或 HTTP 超时：
 
 ```php
 $response = (new SalesCoach)->prompt(
@@ -446,9 +446,9 @@ $response = (new SalesCoach)->prompt(
 ```
 
 <a name="raw-http-responses"></a>
-#### Raw HTTP Responses
+#### 原始 HTTP 响应
 
-Every response returned from a text-generating agent exposes the raw HTTP response from the underlying provider API call via a `raw` property. This gives you access to provider-specific information that isn't part of the AI SDK's generic response - rate-limit headers, request IDs, or other exact payload fields:
+文本生成智能体返回的每个响应都通过 `raw` 属性公开来自底层服务提供者 API 调用的原始 HTTP 响应。这使您可以访问不属于 AI SDK 通用响应的服务提供者特定信息——速率限制标头、请求 ID 或其他确切的负载字段：
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -459,7 +459,7 @@ $response->raw->header('X-RateLimit-Remaining-Requests');
 $response->raw->json('id');
 ```
 
-In a tool-call loop, each step retains the raw response of its own request:
+在工具调用循环中，每一步都会保留其自身请求的原始响应：
 
 ```php
 foreach ($response->steps as $step) {
@@ -467,7 +467,7 @@ foreach ($response->steps as $step) {
 }
 ```
 
-Image, transcription, embeddings, reranking, classification, and file responses expose the same `raw` property. For example, you may read the cost that OpenRouter reports for a request:
+图像、转录、嵌入、重排序、分类和文件响应也公开相同的 `raw` 属性。例如，您可以读取 OpenRouter 为某个请求报告的开销：
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -477,12 +477,12 @@ $response = Embeddings::for(['Hello world'])->generate(provider: 'openrouter');
 $response->raw?->json('usage.cost');
 ```
 
-> **Note:** The `raw` property is `null` when streaming a response, when using the Bedrock provider (which performs its API calls via the AWS SDK instead of an HTTP client), on embeddings that were entirely served from the [cache](#caching-embeddings), on serialized responses, and on faked responses unless one is provided explicitly via `withRawResponse`.
+> **注意：** `raw` 属性在以下情况下为 `null`：流式传输响应时、使用 Bedrock 服务提供者时（它通过 AWS SDK 而非 HTTP 客户端执行 API 调用）、嵌入完全由[缓存](#caching-embeddings)提供时、序列化响应时，以及伪造响应时（除非通过 `withRawResponse` 显式提供）。
 
 <a name="conversation-context"></a>
-### Conversation Context
+### 会话上下文
 
-If your agent implements the `Conversational` interface, you may use the `messages` method to return the previous conversation context, if applicable:
+如果您的智能体实现了 `Conversational` 接口，您可以使用 `messages` 方法返回之前的会话上下文（如适用）：
 
 ```php
 /**
@@ -501,7 +501,7 @@ public function messages(): iterable
 }
 ```
 
-If your agent does not implement the `Conversational` interface, you may use the `withMessages` method to provide the conversation history for a single run, such as a history posted by your application's frontend:
+如果您的智能体未实现 `Conversational` 接口，您可以使用 `withMessages` 方法为单次运行提供会话历史，例如由应用程序前端发布的历史记录：
 
 ```php
 use Laravel\Ai\Messages\Message;
@@ -514,14 +514,14 @@ $response = (new SalesCoach)
     ->prompt('What should they say next time?');
 ```
 
-Agents that implement the `Conversational` interface load their own history, so combining the two approaches will throw a `LogicException`.
+实现了 `Conversational` 接口的智能体会加载自己的历史记录，因此同时使用这两种方法会抛出 `LogicException`。
 
 <a name="remembering-conversations"></a>
-#### Remembering Conversations
+#### 记住会话
 
-> **Warning:** Before using the `RemembersConversations` trait, you should publish and run the AI SDK migrations using the `vendor:publish` Artisan command. These migrations will create the necessary database tables to store conversations.
+> **警告：** 在使用 `RemembersConversations` trait 之前，您应该使用 `vendor:publish` Artisan 命令发布并运行 AI SDK 的迁移。这些迁移将创建用于存储会话的必要数据库表。
 
-If you would like Laravel to automatically store and retrieve conversation history for your agent, you may use the `RemembersConversations` trait. This trait provides a simple way to persist conversation messages to the database without manually implementing the `Conversational` interface:
+如果您希望 Laravel 自动为您的智能体存储和检索会话历史，可以使用 `RemembersConversations` trait。该 trait 提供了一种简单的方式将会话消息持久化到数据库，而无需手动实现 `Conversational` 接口：
 
 ```php
 <?php
@@ -547,9 +547,9 @@ class SalesCoach implements Agent, Conversational
 }
 ```
 
-When using the `RemembersConversations` trait, do not manually define a `messages` method in your agent class. If a `messages` method is present, it will take precedence over the trait's implementation and conversation history will not be loaded from the database.
+使用 `RemembersConversations` trait 时，不要在智能体类中手动定义 `messages` 方法。如果存在 `messages` 方法，它将优先于该 trait 的实现，并且不会从数据库加载会话历史。
 
-To start a new conversation for a user, call the `forUser` method before prompting:
+要为用户开始新的会话，请在发送提示前调用 `forUser` 方法：
 
 ```php
 $response = (new SalesCoach)->forUser($user)->prompt('Hello!');
@@ -557,7 +557,7 @@ $response = (new SalesCoach)->forUser($user)->prompt('Hello!');
 $conversationId = $response->conversationId;
 ```
 
-The conversation ID is returned on the response and can be stored for future reference. If you would like to retrieve all of a user's conversations using Eloquent, you may add the `HasConversations` trait to your user model:
+响应上会返回会话 ID，可以将其存储以备将来使用。如果您希望使用 Eloquent 检索用户的所有会话，可以将 `HasConversations` trait 添加到用户模型：
 
 ```php
 <?php
@@ -573,7 +573,7 @@ class User extends Authenticatable
 }
 ```
 
-Once the trait has been added to your model, you may retrieve and query the user's conversations via the `conversations` relationship:
+将 trait 添加到模型后，您可以通过 `conversations` 关系检索和查询用户的会话：
 
 ```php
 $conversations = $user->conversations()
@@ -581,7 +581,7 @@ $conversations = $user->conversations()
     ->paginate(20);
 ```
 
-To continue an existing conversation, use the `continue` method:
+要继续现有会话，请使用 `continue` 方法：
 
 ```php
 $response = (new SalesCoach)
@@ -589,7 +589,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-The `continueOrStart` method may be used to continue the given conversation, or start a new conversation if the given ID is `null`:
+`continueOrStart` 方法可用于继续给定的会话，或在给定 ID 为 `null` 时开始新会话：
 
 ```php
 $response = (new SalesCoach)
@@ -597,7 +597,7 @@ $response = (new SalesCoach)
     ->prompt('Hello!');
 ```
 
-When using the `RemembersConversations` trait, previous messages are automatically loaded and included in the conversation context when prompting. New messages (both user and assistant) are automatically stored after each interaction. Each response also contains the IDs of the conversation and messages that were stored:
+使用 `RemembersConversations` trait 时，发送提示时会自动加载之前的消息并将其包含在会话上下文中。每次交互后，新消息（包括用户和助手消息）都会自动存储。每个响应还包含已存储的会话和消息的 ID：
 
 ```php
 $response->conversationId;
@@ -605,7 +605,7 @@ $response->userMessageId;
 $response->assistantMessageId;
 ```
 
-By default, the AI SDK generates a title for each new conversation by making an additional AI request. If you would like to disable AI-generated conversation titles, you may set the `ai.conversations.generate_title` configuration option to `false` in your application's `config/ai.php` configuration file:
+默认情况下，AI SDK 会通过发起额外的 AI 请求为每个新会话生成标题。如果您希望禁用 AI 生成的会话标题，可以在应用程序的 `config/ai.php` 配置文件中将 `ai.conversations.generate_title` 配置选项设置为 `false`：
 
 ```php
 'conversations' => [
@@ -613,12 +613,12 @@ By default, the AI SDK generates a title for each new conversation by making an 
 ],
 ```
 
-When AI-generated conversation titles are disabled, a truncated version of the initial prompt will be used as the conversation's title instead.
+当禁用 AI 生成的会话标题时，将使用初始提示的截断版本作为会话标题。
 
 <a name="conversation-participants"></a>
-#### Conversation Participants
+#### 会话参与者
 
-Although users are the most common conversation participants, conversations may belong to any Eloquent model. Use the `forParticipant` method to start a conversation for another type of model:
+虽然用户是最常见的会话参与者，但会话可以属于任何 Eloquent 模型。使用 `forParticipant` 方法可以为其他类型的模型开始会话：
 
 ```php
 $response = (new SalesCoach)
@@ -626,9 +626,9 @@ $response = (new SalesCoach)
     ->prompt('Review our latest sales results.');
 ```
 
-The participant's morph class and primary key are stored with the conversation. Therefore, models of different types that have the same primary key, such as `User` ID `1` and `Team` ID `1`, have separate conversation histories. The `forUser` method is an alias for `forParticipant`.
+参与者的 morph 类和主键与会话一起存储。因此，具有相同主键但类型不同的模型（例如 `User` ID `1` 和 `Team` ID `1`）拥有各自独立的会话历史。`forUser` 方法是 `forParticipant` 的别名。
 
-You may continue the participant's most recent conversation with the agent using the `continueLastConversation` method. Conversations are scoped to the agent, so only conversations that the agent participated in will be continued:
+您可以使用 `continueLastConversation` 方法继续参与者与该智能体的最近一次会话。会话的作用域限定为智能体，因此只会继续该智能体参与过的会话：
 
 ```php
 $response = (new SalesCoach)
@@ -636,7 +636,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-When continuing a specific conversation, pass the participant to the `continue` method:
+继续特定会话时，请将参与者传递给 `continue` 方法：
 
 ```php
 $response = (new SalesCoach)
@@ -644,7 +644,7 @@ $response = (new SalesCoach)
     ->prompt('Tell me more about that.');
 ```
 
-The `HasConversations` trait may be added to any Eloquent model that participates in conversations. The resulting `conversations` relationship is a polymorphic relationship scoped to that model's type and primary key. You may also access the participant that owns a conversation through its inverse relationship:
+`HasConversations` trait 可以添加到任何参与会话的 Eloquent 模型。生成的 `conversations` 关系是一个多态关系，其作用域限定为该模型的类型和主键。您还可以通过其反向关系访问拥有会话的参与者：
 
 ```php
 $conversations = $team->conversations;
@@ -652,15 +652,15 @@ $conversations = $team->conversations;
 $participant = $conversation->participant;
 ```
 
-If your application uses multiple participant model types, you should consider defining an [Eloquent morph map](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types) so that stored participant types are not coupled to your model class names.
+如果您的应用程序使用多种参与者模型类型，您应该考虑定义 [Eloquent morph 映射](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types)，以免存储的参与者类型与模型类名耦合。
 
 > [!WARNING]
-> The `continue` and `continueOrStart` methods do not verify that the given participant owns the conversation. Your application should authorize access to the conversation before continuing it.
+> `continue` 和 `continueOrStart` 方法不会验证给定的参与者是否拥有该会话。您的应用程序应该在继续会话之前授权对该会话的访问。
 
 <a name="inspecting-stored-conversations"></a>
-#### Inspecting Stored Conversations
+#### 检查已存储的会话
 
-When displaying a conversation to your users, you often need details such as message IDs, timestamps, and tool calls. You may resolve the conversation store from the service container to read the stored messages without querying the AI SDK's tables directly:
+向用户展示会话时，您通常需要消息 ID、时间戳和工具调用等详细信息。您可以从服务容器中解析会话存储，以便读取已存储的消息，而无需直接查询 AI SDK 的表：
 
 ```php
 use Laravel\Ai\Contracts\ConversationStore;
@@ -668,7 +668,7 @@ use Laravel\Ai\Contracts\ConversationStore;
 $store = app(ConversationStore::class);
 ```
 
-Messages are paginated newest first using a cursor and are returned as `StoredMessage` instances, which contain each message's ID, timestamps, usage, metadata, and attachments:
+消息使用游标按最新优先进行分页，并返回为 `StoredMessage` 实例，其中包含每条消息的 ID、时间戳、用量、元数据和附件：
 
 ```php
 $messages = $store->paginateConversationMessages($conversationId, perPage: 25);
@@ -683,7 +683,7 @@ foreach ($messages as $message) {
 }
 ```
 
-Each turn, which consists of a user prompt and the assistant's reply, is stored as a list of steps. A step is a single request to the provider, so a turn in which the model calls tools will contain several steps. Each tool result is recorded on the tool call that produced it. The `toolCalls`, `providerToolCalls`, and `toolResults` methods flatten these steps in order, so you do not need to traverse them yourself:
+每个轮次由一条用户提示和助手的回复组成，存储为一系列步骤。步骤是对服务提供者的一次单独请求，因此模型调用工具的轮次会包含多个步骤。每个工具结果都记录在产生它的工具调用上。`toolCalls`、`providerToolCalls` 和 `toolResults` 方法会按顺序展平这些步骤，因此您无需自己遍历它们：
 
 ```php
 $message->steps;
@@ -693,11 +693,11 @@ $message->providerToolCalls();
 $message->toolResults();
 ```
 
-A tool call contains a `result` once it has been executed. Tool calls that contain an `approval_reason` but no `result` are still awaiting a [tool approval](#human-tool-approval).
+工具调用在执行后会包含一个 `result`。包含 `approval_reason` 但没有 `result` 的工具调用仍在等待[工具审批](#human-tool-approval)。
 
-The `status` property contains a `Laravel\Ai\Enums\MessageStatus` instance. A turn that failed partway through is stored as `Failed` along with the steps it had already completed, so tool calls that ran before the failure remain in the history. When the conversation continues, any tool call without a recorded result is sent to the model marked as interrupted, since Laravel cannot determine whether it ran.
+`status` 属性包含一个 `Laravel\Ai\Enums\MessageStatus` 实例。中途失败的轮次会存储为 `Failed`，同时保留其已完成的步骤，因此在失败之前运行的工具调用仍保留在历史记录中。当会话继续时，任何没有记录结果的工具调用都会以“已中断”标记发送给模型，因为 Laravel 无法确定它是否运行过。
 
-Before continuing a conversation via an ID provided by your application's frontend, you should verify that the conversation was stored for the given participant:
+在通过应用程序前端提供的 ID 继续会话之前，您应该验证该会话是为给定参与者存储的：
 
 ```php
 abort_unless($store->conversationBelongsTo(
@@ -705,7 +705,7 @@ abort_unless($store->conversationBelongsTo(
 ), 403);
 ```
 
-If the most recent turn is paused awaiting [tool approval](#human-tool-approval), you may render its pending tool calls after a page reload without resuming the run:
+如果最近的轮次因等待[工具审批](#human-tool-approval)而暂停，您可以在页面重新加载后渲染其待处理的工具调用，而无需恢复运行：
 
 ```php
 foreach ($store->pendingApprovalsFor($conversationId) as $approval) {
@@ -713,12 +713,12 @@ foreach ($store->pendingApprovalsFor($conversationId) as $approval) {
 }
 ```
 
-These methods are defined by the `PaginatesConversations`, `VerifiesConversationOwnership`, and `ResolvesPendingApprovals` contracts. The included database store implements all three, while a custom store may implement only the contracts it needs.
+这些方法由 `PaginatesConversations`、`VerifiesConversationOwnership` 和 `ResolvesPendingApprovals` 契约定义。内置的数据库存储实现了全部三个契约，而自定义存储可以只实现它需要的契约。
 
 <a name="structured-output"></a>
-### Structured Output
+### 结构化输出
 
-If you would like your agent to return structured output, implement the `HasStructuredOutput` interface, which requires that your agent define a `schema` method:
+如果您希望智能体返回结构化输出，请实现 `HasStructuredOutput` 接口，这要求您的智能体定义一个 `schema` 方法：
 
 ```php
 <?php
@@ -748,7 +748,7 @@ class SalesCoach implements Agent, HasStructuredOutput
 }
 ```
 
-When prompting an agent that returns structured output, you can access the returned `StructuredAgentResponse` like an array:
+向返回结构化输出的智能体发送提示时，您可以像访问数组一样访问返回的 `StructuredAgentResponse`：
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -757,9 +757,9 @@ return $response['score'];
 ```
 
 <a name="structured-output-nested-objects"></a>
-#### Nested Objects
+#### 嵌套对象
 
-To define nested structured output, use the `object` method with a closure:
+要定义嵌套的结构化输出，请使用带闭包的 `object` 方法：
 
 ```php
 <?php
@@ -794,9 +794,9 @@ class SalesCoach implements Agent, HasStructuredOutput
 ```
 
 <a name="structured-output-arrays-of-objects"></a>
-#### Arrays of Objects
+#### 对象数组
 
-If your agent should return a list of structured items, combine the `array` and `object` methods:
+如果您的智能体应返回结构化项列表，请结合使用 `array` 和 `object` 方法：
 
 ```php
 public function schema(JsonSchema $schema): array
@@ -814,7 +814,7 @@ public function schema(JsonSchema $schema): array
 }
 ```
 
-If a value may match one of several schemas, use the `anyOf` method:
+如果某个值可能匹配多个架构之一，请使用 `anyOf` 方法：
 
 ```php
 public function schema(JsonSchema $schema): array
@@ -835,9 +835,9 @@ public function schema(JsonSchema $schema): array
 ```
 
 <a name="attachments"></a>
-### Attachments
+### 附件
 
-When prompting, you may also pass attachments with the prompt to allow the model to inspect images and documents:
+发送提示时，您还可以随提示传递附件，让模型可以检查图像和文档：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -853,7 +853,7 @@ $response = (new SalesCoach)->prompt(
 );
 ```
 
-Likewise, the `Laravel\Ai\Files\Image` class may be used to attach images to a prompt:
+同样，`Laravel\Ai\Files\Image` 类可用于将图像附加到提示：
 
 ```php
 use App\Ai\Agents\ImageAnalyzer;
@@ -870,9 +870,9 @@ $response = (new ImageAnalyzer)->prompt(
 ```
 
 <a name="streaming"></a>
-### Streaming
+### 流式传输
 
-You may stream an agent's response by invoking the `stream` method. The returned `StreamableAgentResponse` may be returned from a route to automatically send a streaming response (SSE) to the client:
+您可以通过调用 `stream` 方法流式传输智能体的响应。返回的 `StreamableAgentResponse` 可以从路由返回，以自动向客户端发送流式响应（SSE）：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -882,7 +882,7 @@ Route::get('/coach', function () {
 });
 ```
 
-The `then` method may be used to provide a closure that will be invoked when the entire response has been streamed to the client:
+`then` 方法可用于提供一个闭包，当整个响应已流式传输给客户端时该闭包会被调用：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -897,7 +897,7 @@ Route::get('/coach', function () {
 });
 ```
 
-Alternatively, you may iterate through the streamed events manually:
+或者，您可以手动迭代流式事件：
 
 ```php
 $stream = (new SalesCoach)->stream('Analyze this sales transcript...');
@@ -907,7 +907,7 @@ foreach ($stream as $event) {
 }
 ```
 
-The response also contains the model's reasoning and any sources it cited. Both are stored with the assistant message when using the `RemembersConversations` trait:
+响应还包含模型的推理内容及其引用的任何来源。使用 `RemembersConversations` trait 时，两者都随助手消息一起存储：
 
 ```php
 use Laravel\Ai\Responses\StreamedAgentResponse;
@@ -920,15 +920,15 @@ use Laravel\Ai\Responses\StreamedAgentResponse;
     });
 ```
 
-Reasoning is also available on responses returned by the `prompt` method.
+由 `prompt` 方法返回的响应上也提供推理内容。
 
 <a name="streaming-using-the-vercel-ai-sdk-protocol"></a>
 <a name="stream-protocols"></a>
-#### Stream Protocols
+#### 流协议
 
-By default, streamed responses use the AI SDK's own event format. However, you may use a frontend streaming protocol instead, which allows you to pair your agent with an existing chat interface rather than building your own.
+默认情况下，流式响应使用 AI SDK 自己的事件格式。但是，您可以改用前端流式协议，这样便能将您的智能体与现有的聊天界面配对，而无需自行构建界面。
 
-You may stream the events using the [Vercel AI SDK stream protocol](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol) by invoking the `usingVercelDataProtocol` method on the streamable response:
+您可以通过在可流式响应上调用 `usingVercelDataProtocol` 方法，使用 [Vercel AI SDK 流协议](https://ai-sdk.dev/docs/ai-sdk-ui/stream-protocol)来流式传输事件：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -940,13 +940,13 @@ Route::get('/coach', function () {
 });
 ```
 
-You may pass a message ID if your application's frontend assigns its own:
+如果您的应用程序前端分配自己的消息 ID，您可以传递该消息 ID：
 
 ```php
 ->usingVercelDataProtocol($request->string('messageId'));
 ```
 
-Alternatively, the `usingAgentUserInteractionProtocol` method may be used to stream using the [Agent User Interaction (AG-UI) protocol](https://docs.ag-ui.com):
+或者，可以使用 `usingAgentUserInteractionProtocol` 方法通过 [Agent User Interaction (AG-UI) 协议](https://docs.ag-ui.com)进行流式传输：
 
 ```php
 Route::post('/coach', function (Request $request) {
@@ -957,7 +957,7 @@ Route::post('/coach', function (Request $request) {
 });
 ```
 
-The `threadId` and `runId` arguments are optional and default to the conversation ID and the invocation ID:
+`threadId` 和 `runId` 参数是可选的，默认值为会话 ID 和调用 ID：
 
 ```php
 ->usingAgentUserInteractionProtocol(
@@ -966,7 +966,7 @@ The `threadId` and `runId` arguments are optional and default to the conversatio
 );
 ```
 
-To use a protocol that the AI SDK does not implement, you may pass your own `Laravel\Ai\Streaming\Protocols\StreamProtocol` implementation to the `usingProtocol` method:
+要使用 AI SDK 未实现的协议，您可以将自己的 `Laravel\Ai\Streaming\Protocols\StreamProtocol` 实现传递给 `usingProtocol` 方法：
 
 ```php
 use App\Ai\Protocols\CustomProtocol;
@@ -978,13 +978,13 @@ return (new SalesCoach)
 
 <a name="chat-requests"></a>
 <a name="frontend-integration"></a>
-#### Frontend Integration
+#### 前端集成
 
-To add a chat interface to your application's pages, use the [Laravel Converse web chat](/docs/{{version}}/converse#web-chat).
+要为应用程序的页面添加聊天界面，请使用 [Laravel Converse 网页聊天](/docs/{{version}}/converse#web-chat)。
 
-If you're building your own interface with a library such as Vercel's `useChat` or CopilotKit, your application only needs to handle the requests it sends. Each request contains the conversation history, the newest user message, and any tool approval responses.
+如果您正在使用 Vercel 的 `useChat` 或 CopilotKit 等库构建自己的界面，应用程序只需处理它发送的请求。每个请求都包含会话历史、最新的用户消息以及任何工具审批响应。
 
-The `Vercel::chat` and `AgentUserInteraction::chat` methods convert such a request into an object that may be passed directly to an agent's `stream` method:
+`Vercel::chat` 和 `AgentUserInteraction::chat` 方法会将此类请求转换为一个对象，该对象可以直接传递给智能体的 `stream` 方法：
 
 ```php
 use Laravel\Ai\Vercel\Vercel;
@@ -999,12 +999,12 @@ Route::post('/chat', function (Request $request) {
 });
 ```
 
-If the request contains [approval decisions](#human-tool-approval), the agent will resume using those decisions. Otherwise, the agent is prompted with the request's newest user message and attachments. The `protocol` method returns the protocol used by the client.
+如果请求包含[审批决定](#human-tool-approval)，智能体将使用这些决定恢复运行。否则，将使用请求中最新的用户消息和附件来提示智能体。`protocol` 方法返回客户端使用的协议。
 
 > [!NOTE]
-> Agents that implement the `Conversational` interface load their own history, so the `withMessages` method may be omitted.
+> 实现了 `Conversational` 接口的智能体会加载自己的历史记录，因此可以省略 `withMessages` 方法。
 
-The `AgentUserInteraction::chat` method provides the same API for AG-UI clients, in addition to the request's thread and run IDs:
+`AgentUserInteraction::chat` 方法为 AG-UI 客户端提供相同的 API，此外还提供请求的线程 ID 和运行 ID：
 
 ```php
 use Laravel\Ai\AgentUserInteraction\AgentUserInteraction;
@@ -1015,7 +1015,7 @@ $chat->threadId();
 $chat->runId();
 ```
 
-You may also convert stored messages back into the format a client expects, allowing the client to display a previous conversation, such as after a page reload:
+您还可以将已存储的消息转换回客户端期望的格式，使客户端能够显示之前的会话，例如在页面重新加载后：
 
 ```php
 $messages = $conversation->messages()->oldest()->get();
@@ -1023,16 +1023,16 @@ $messages = $conversation->messages()->oldest()->get();
 return ['messages' => Vercel::toUiMessages($messages)];
 ```
 
-The `AgentUserInteraction::toClientState` method performs the same conversion for AG-UI clients, in addition to returning any pending approval interrupts:
+`AgentUserInteraction::toClientState` 方法为 AG-UI 客户端执行相同的转换，此外还会返回任何待处理的审批中断：
 
 ```php
 return AgentUserInteraction::toClientState($messages);
 ```
 
 <a name="broadcasting"></a>
-### Broadcasting
+### 广播
 
-You may broadcast streamed events in a few different ways. First, you can simply invoke the `broadcast` or `broadcastNow` method on a streamed event:
+您可以通过几种不同的方式广播流式事件。首先，您可以直接对流式事件调用 `broadcast` 或 `broadcastNow` 方法：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -1045,7 +1045,7 @@ foreach ($stream as $event) {
 }
 ```
 
-Or, you can invoke an agent's `broadcastOnQueue` method to queue the agent operation and broadcast the streamed events as they are available:
+或者，您可以调用智能体的 `broadcastOnQueue` 方法，将智能体操作加入队列，并在流式事件可用时进行广播：
 
 ```php
 (new SalesCoach)->broadcastOnQueue(
@@ -1054,7 +1054,7 @@ Or, you can invoke an agent's `broadcastOnQueue` method to queue the agent opera
 );
 ```
 
-Each event is broadcast under its type, such as `stream_start`, `text_delta`, `tool_call`, `tool_result`, and `stream_end`. Errors returned by the provider are always broadcast as `error`, and the provider's own error code is available in the payload's `type` key. When a queued broadcast fails, a `stream_failed` event is broadcast so your frontend can stop waiting for the response. Since these are [custom broadcast names](/docs/{{version}}/broadcasting#broadcast-name), you should prefix them with a `.` when [listening with Laravel Echo](/docs/{{version}}/broadcasting#listening-for-events):
+每个事件都按其类型进行广播，例如 `stream_start`、`text_delta`、`tool_call`、`tool_result` 和 `stream_end`。服务提供者返回的错误始终以 `error` 广播，服务提供者自己的错误代码可在负载的 `type` 键中获取。当队列广播失败时，会广播 `stream_failed` 事件，以便您的前端停止等待响应。由于这些是[自定义广播名称](/docs/{{version}}/broadcasting#broadcast-name)，在使用 [Laravel Echo 监听](/docs/{{version}}/broadcasting#listening-for-events)时，应该为它们加上 `.` 前缀：
 
 ```js
 Echo.channel('channel-name')
@@ -1070,9 +1070,9 @@ Echo.channel('channel-name')
 ```
 
 <a name="skipping-oversized-events"></a>
-#### Skipping Oversized Events
+#### 跳过超大事件
 
-Some broadcasting platforms limit WebSocket messages to around 10KB. Data-heavy stream events, like large tool results, can exceed this limit and cause broadcasting to fail. You may exclude specific event types from broadcasting using the `WithoutBroadcasting` attribute:
+某些广播平台将 WebSocket 消息限制在 10KB 左右。数据密集型流事件（如大型工具结果）可能会超过此限制并导致广播失败。您可以使用 `WithoutBroadcasting` 属性将特定事件类型排除在广播之外：
 
 ```php
 <?php
@@ -1095,12 +1095,12 @@ class SearchAgent implements Agent, HasTools
 }
 ```
 
-The excluded events are never broadcast, but they are still persisted to the `agent_conversation_messages` table, so your frontend can load the full tool data after the stream completes. This works for both queued (`broadcastOnQueue`) and synchronous (`broadcast` / `broadcastNow`) broadcasting.
+被排除的事件永远不会被广播，但仍会持久化到 `agent_conversation_messages` 表，因此您的前端可以在流完成后加载完整的工具数据。这同时适用于队列广播（`broadcastOnQueue`）和同步广播（`broadcast` / `broadcastNow`）。
 
 <a name="queueing"></a>
-### Queueing
+### 队列
 
-Using an agent's `queue` method, you may prompt the agent, but allow it to process the response in the background, keeping your application feeling fast and responsive. The `then` and `catch` methods may be used to register closures that will be invoked when a response is available or if an exception occurs:
+使用智能体的 `queue` 方法，您可以提示智能体，但允许它在后台处理响应，使您的应用程序保持快速响应。`then` 和 `catch` 方法可用于注册闭包，当响应可用或发生异常时会被调用：
 
 ```php
 use Illuminate\Http\Request;
@@ -1122,15 +1122,15 @@ Route::post('/coach', function (Request $request) {
 ```
 
 <a name="tools"></a>
-### Tools
+### 工具
 
-Tools may be used to give agents additional functionality that they can utilize while responding to prompts. Tools can be created using the `make:tool` Artisan command:
+工具可用于为智能体提供额外的功能，使其在响应提示时使用。可以使用 `make:tool` Artisan 命令创建工具：
 
 ```shell
 php artisan make:tool RandomNumberGenerator
 ```
 
-The generated tool will be placed in your application's `app/Ai/Tools` directory. Each tool contains a `handle` method that will be invoked by the agent when it needs to utilize the tool:
+生成的工具将放置在应用程序的 `app/Ai/Tools` 目录中。每个工具都包含一个 `handle` 方法，智能体在需要利用该工具时会调用它：
 
 ```php
 <?php
@@ -1173,7 +1173,7 @@ class RandomNumberGenerator implements Tool
 }
 ```
 
-Once you have defined your tool, you may return it from the `tools` method of any of your agents:
+定义工具后，您可以将其从任何智能体的 `tools` 方法返回：
 
 ```php
 use App\Ai\Tools\RandomNumberGenerator;
@@ -1192,9 +1192,9 @@ public function tools(): iterable
 ```
 
 <a name="runtime-tool-overrides"></a>
-#### Runtime Tool Overrides
+#### 运行时工具覆盖
 
-The `withTools` method may be used to replace the tools declared by an agent instance. This is useful for per-tenant or feature-flagged tool sets:
+`withTools` 方法可用于替换智能体实例声明的工具。这对于按租户或按功能开关配置的工具集很有用：
 
 ```php
 $response = (new SupportAgent)
@@ -1202,7 +1202,7 @@ $response = (new SupportAgent)
     ->prompt('Where is order 12345?');
 ```
 
-You may also pass a closure, which receives the agent's declared tools, allowing you to append to or filter them:
+您还可以传递一个闭包，它会接收智能体声明的工具，从而允许您追加或筛选这些工具：
 
 ```php
 $response = (new SupportAgent)
@@ -1211,9 +1211,9 @@ $response = (new SupportAgent)
 ```
 
 <a name="validating-tool-arguments"></a>
-#### Validating Tool Arguments
+#### 验证工具参数
 
-Although your tool's schema constrains the arguments a model may provide, you may validate the incoming arguments using the request's `validate` method:
+尽管工具的结构定义约束了模型可以提供的参数，您仍可以使用请求的 `validate` 方法验证传入的参数：
 
 ```php
 public function handle(Request $request): Stringable|string
@@ -1227,12 +1227,12 @@ public function handle(Request $request): Stringable|string
 }
 ```
 
-When validation fails, the validation messages are returned to the model as the tool's result, allowing it to correct the arguments and call the tool again.
+当验证失败时，验证消息会作为工具的结果返回给模型，使模型能够更正参数并再次调用工具。
 
 <a name="repairing-tool-calls"></a>
-#### Repairing Tool Calls
+#### 修复工具调用
 
-Use the `RepairToolCalls` attribute to let an agent recover when a model calls an unknown local tool. Laravel returns the failed call to the model with the names of the available local tools, allowing it to correct the call:
+使用 `RepairToolCalls` 属性可以让智能体在模型调用未知的本地工具时进行恢复。Laravel 会将失败的调用连同可用本地工具的名称一起返回给模型，使其能够更正调用：
 
 ```php
 use Laravel\Ai\Attributes\RepairToolCalls;
@@ -1249,25 +1249,25 @@ class SupportAgent implements Agent, HasTools
 }
 ```
 
-When Laravel derives the maximum number of steps automatically, this attribute adds one step for the repaired call. Explicit `MaxSteps` limits are unchanged.
+当 Laravel 自动推导最大步骤数时，该属性会为修复后的调用增加一个步骤。显式的 `MaxSteps` 限制保持不变。
 
 <a name="handling-tool-failures"></a>
-#### Handling Tool Failures
+#### 处理工具失败
 
-When a tool throws an exception, the agent's run continues. The exception is reported to your application's exception handler, a `ToolFailed` [event](#events) is dispatched, and the model receives the failure as the tool's result, allowing it to explain what went wrong or try another approach. For example, if a tool throws an exception with the message "Order 1234 can no longer be refunded.", the model receives:
+当工具抛出异常时，智能体的运行会继续。该异常会报告给应用程序的异常处理器，派发一个 `ToolFailed` [事件](#events)，并将失败作为工具的结果传递给模型，让模型能够解释出错原因或尝试其他方法。例如，如果某个工具抛出的异常消息为“订单 1234 已无法退款。”，则模型会收到：
 
 ```text
 The tool call failed: Order 1234 can no longer be refunded.
 ```
 
-The failed result is available through the response's `toolResults`, and streamed responses emit it as a failed `tool_result` event. [Sub-agents](#sub-agents) used as tools are handled the same way when they throw.
+失败结果可以通过响应的 `toolResults` 获取，流式响应会将其作为失败的 `tool_result` 事件发出。作为工具使用的[子智能体](#sub-agents)在抛出异常时也以相同方式处理。
 
 <a name="similarity-search"></a>
-#### Similarity Search
+#### 相似度搜索
 
-The `SimilaritySearch` tool allows agents to search for documents similar to a given query using vector embeddings stored in your database. This is useful for retrieval-augmented generation (RAG) when you want to give agents access to search your application's data.
+`SimilaritySearch` 工具允许智能体使用存储在数据库中的向量嵌入搜索与给定查询相似的文档。当您希望让智能体能够搜索应用程序的数据时，这对于检索增强生成（RAG）很有用。
 
-The simplest way to create a similarity search tool is using the `usingModel` method with an Eloquent model that has vector embeddings:
+创建相似度搜索工具最简单的方式是对具有向量嵌入的 Eloquent 模型使用 `usingModel` 方法：
 
 ```php
 use App\Models\Document;
@@ -1281,9 +1281,9 @@ public function tools(): iterable
 }
 ```
 
-The first argument is the Eloquent model class, and the second argument is the column containing the vector embeddings.
+第一个参数是 Eloquent 模型类，第二个参数是包含向量嵌入的列。
 
-You may also provide a minimum similarity threshold between `0.0` and `1.0` and a closure to customize the query:
+您还可以提供 `0.0` 到 `1.0` 之间的最小相似度阈值，以及用于自定义查询的闭包：
 
 ```php
 SimilaritySearch::usingModel(
@@ -1295,7 +1295,7 @@ SimilaritySearch::usingModel(
 ),
 ```
 
-For more control, you may create a similarity search tool with a custom closure that returns the search results:
+如需更多控制，您可以创建一个带有自定义闭包的相似度搜索工具，该闭包返回搜索结果：
 
 ```php
 use App\Models\Document;
@@ -1315,7 +1315,7 @@ public function tools(): iterable
 }
 ```
 
-You may customize the tool's description using the `withDescription` method:
+您可以使用 `withDescription` 方法自定义工具的说明：
 
 ```php
 SimilaritySearch::usingModel(Document::class, 'embedding')
@@ -1323,9 +1323,9 @@ SimilaritySearch::usingModel(Document::class, 'embedding')
 ```
 
 <a name="deferred-tool-loading"></a>
-### Deferred Tool Loading
+### 延迟工具加载
 
-By default, every tool an agent exposes is sent to the provider with each request. When an agent provides a large number of tools, this consumes tokens and may reduce the accuracy of the model's tool selection. Using the `ToolSearch` provider tool with OpenAI, Azure, or Anthropic, you may defer tool definitions so that the provider only loads them when they are needed:
+默认情况下，智能体公开的每个工具都会随每次请求发送给服务提供者。当智能体提供大量工具时，这会消耗令牌，并可能降低模型工具选择的准确性。在 OpenAI、Azure 或 Anthropic 上使用 `ToolSearch` 服务提供者工具，您可以延迟加载工具定义，使服务提供者仅在需要时才加载它们：
 
 ```php
 use App\Ai\Tools\RefundOrder;
@@ -1345,15 +1345,15 @@ public function tools(): iterable
 }
 ```
 
-The wrapped tools do not require any modification. The provider will search for and load them when they are relevant to the prompt, after which the agent may call them like any other tool.
+被包装的工具不需要任何修改。服务提供者在它们与提示相关时会搜索并加载它们，之后智能体就可以像调用任何其他工具一样调用它们。
 
-When using Anthropic, the `strategy` argument may be used to determine how the provider should search for deferred tools. The supported strategies are `regex` (default) and `bm25`:
+使用 Anthropic 时，可以使用 `strategy` 参数来确定服务提供者应如何搜索被延迟的工具。支持的策略有 `regex`（默认）和 `bm25`：
 
 ```php
 new ToolSearch(tools: [new SearchInvoices], strategy: 'bm25'),
 ```
 
-When using Anthropic, additional provider-specific options may be passed to the search tool using the `withProviderOptions` method:
+使用 Anthropic 时，可以使用 `withProviderOptions` 方法将额外的服务提供者特定选项传递给搜索工具：
 
 ```php
 (new ToolSearch(tools: [new SearchInvoices]))
@@ -1361,12 +1361,12 @@ When using Anthropic, additional provider-specific options may be passed to the 
 ```
 
 > [!WARNING]
-> Providers that do not support tool search will throw an exception rather than silently discarding the deferred tools. In addition, Anthropic requires that at least one tool is provided outside of the `ToolSearch` wrapper.
+> 不支持工具搜索的服务提供者会抛出异常，而不是静默丢弃被延迟的工具。此外，Anthropic 要求在 `ToolSearch` 包装器之外至少提供一个工具。
 
 <a name="file-storage-tools"></a>
-### File Storage Tools
+### 文件存储工具
 
-The `FileStorage` tool factory allows you to give agents access to a Laravel [filesystem disk](/docs/{{version}}/filesystem). The `all` method returns tools that allow the agent to list, read, inspect, generate URLs for, write, delete, copy, and move files on the given disk:
+`FileStorage` 工具工厂允许您让智能体访问 Laravel [文件系统磁盘](/docs/{{version}}/filesystem)。`all` 方法返回的工具允许智能体在给定磁盘上列出、读取、检查、生成 URL、写入、删除、复制和移动文件：
 
 ```php
 use Laravel\Ai\Tools\FileStorage;
@@ -1377,13 +1377,13 @@ public function tools(): iterable
 }
 ```
 
-If your agent should only be able to inspect files, use the `readOnly` method:
+如果您的智能体只能检查文件，请使用 `readOnly` 方法：
 
 ```php
 return FileStorage::readOnly('local');
 ```
 
-These methods return an `Illuminate\Support\Collection`, allowing you to further filter the tools that are provided to the agent:
+这些方法返回一个 `Illuminate\Support\Collection`，允许您进一步筛选提供给智能体的工具：
 
 ```php
 use Laravel\Ai\Tools\Filesystem\DeleteFile;
@@ -1393,14 +1393,14 @@ return FileStorage::all('s3')
 ```
 
 <a name="mcp-tools"></a>
-### MCP Tools
+### MCP 工具
 
-If your application uses [Laravel MCP](/docs/{{version}}/mcp), you may give your agents tools exposed by [Model Context Protocol](https://modelcontextprotocol.io) servers. Using the [Laravel MCP client](/docs/{{version}}/mcp#client), you may connect to a remote or local MCP server and pass its tools directly to your agent.
+如果您的应用程序使用 [Laravel MCP](/docs/{{version}}/mcp)，您可以向智能体提供由 [Model Context Protocol](https://modelcontextprotocol.io) 服务器公开的工具。使用 [Laravel MCP 客户端](/docs/{{version}}/mcp#client)，您可以连接到远程或本地 MCP 服务器，并将其工具直接传递给智能体。
 
 > [!NOTE]
-> MCP tools require the [Laravel MCP](/docs/{{version}}/mcp) package to be installed in your application.
+> MCP 工具需要在应用程序中安装 [Laravel MCP](/docs/{{version}}/mcp) 包。
 
-Because an MCP client's `tools` method returns a collection, spread it into your agent's `tools` array using the `...` operator:
+由于 MCP 客户端的 `tools` 方法返回一个集合，请使用 `...` 运算符将其展开到智能体的 `tools` 数组中：
 
 ```php
 use App\Ai\Tools\RandomNumberGenerator;
@@ -1423,7 +1423,7 @@ public function tools(): iterable
 }
 ```
 
-The AI SDK automatically wraps each MCP tool so the agent can call it like any other tool. You may also use a [named MCP client](/docs/{{version}}/mcp#named-clients):
+AI SDK 会自动包装每个 MCP 工具，使智能体能够像调用任何其他工具一样调用它。您也可以使用[命名 MCP 客户端](/docs/{{version}}/mcp#named-clients)：
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -1436,7 +1436,7 @@ public function tools(): iterable
 }
 ```
 
-Or connect to a [local MCP server](/docs/{{version}}/mcp#client-connecting):
+或者连接到[本地 MCP 服务器](/docs/{{version}}/mcp#client-connecting)：
 
 ```php
 use Laravel\Mcp\Client;
@@ -1449,14 +1449,14 @@ public function tools(): iterable
 }
 ```
 
-For more information on creating and authenticating MCP clients, including bearer tokens and OAuth, consult the [MCP client documentation](/docs/{{version}}/mcp#client).
+有关创建和认证 MCP 客户端的更多信息（包括 bearer 令牌和 OAuth），请查阅 [MCP 客户端文档](/docs/{{version}}/mcp#client)。
 
 <a name="skills"></a>
-### Skills
+### 技能
 
-[Agent Skills](https://agentskills.io) are folders of instructions and supporting files that teach an agent how to perform a specific task. Because skills follow an open standard, the same skill may be shared between your application's agents and the coding agents you use to build your application.
+[Agent Skills](https://agentskills.io) 是指令与支持文件的文件夹，用于教智能体如何执行特定任务。由于技能遵循开放标准，同一个技能可以在您应用程序的智能体与您用于构建应用程序的编码智能体之间共享。
 
-Each skill is a directory within your application's `resources/skills` directory that contains a `SKILL.md` file. Any other files in the directory, such as reference documents, are bundled with the skill:
+每个技能都是应用程序 `resources/skills` 目录中的一个目录，其中包含一个 `SKILL.md` 文件。目录中的任何其他文件（例如参考文档）都会与技能一起打包：
 
 ```text
 resources/skills/
@@ -1465,7 +1465,7 @@ resources/skills/
     └── references/EDGE-CASES.md
 ```
 
-The `SKILL.md` file begins with YAML frontmatter containing the skill's `name` and a `description` of when the skill should be used, followed by the skill's instructions:
+`SKILL.md` 文件以 YAML frontmatter 开头，其中包含技能的 `name` 和描述技能何时应使用的 `description`，随后是技能的指令：
 
 ```markdown
 ---
@@ -1478,9 +1478,9 @@ description: Use when a customer asks for a refund or disputes a charge.
 Customers may request a full refund within 30 days of purchase...
 ```
 
-If the `name` is omitted, the name of the skill's directory will be used. Skills without a `description` are ignored.
+如果省略 `name`，将使用技能目录的名称。没有 `description` 的技能会被忽略。
 
-To give an agent access to your skills, implement the `HasSkills` interface and return your skill sources from the `skills` method:
+要让智能体访问您的技能，请实现 `HasSkills` 接口并从 `skills` 方法返回您的技能来源：
 
 ```php
 use Laravel\Ai\Contracts\HasSkills;
@@ -1504,23 +1504,23 @@ class SupportAgent implements Agent, HasSkills
 }
 ```
 
-Sources may be directories, `Skill` instances, or closures returning skills, which are only invoked once the agent needs them. When two skills share a name, the source listed first takes precedence.
+来源可以是目录、`Skill` 实例或返回技能的闭包，闭包只会在智能体需要时才被调用。当两个技能同名时，先列出的来源优先。
 
-The agent receives a `LoadSkill` tool that lists each skill's name and description, loading a skill's full instructions and bundled text files only when a prompt calls for it. Binary files and files larger than 256 KB are not returned.
+智能体会收到一个 `LoadSkill` 工具，该工具列出每个技能的名称和描述，只有在提示需要时才加载技能的完整指令和捆绑的文本文件。二进制文件以及大于 256 KB 的文件不会被返回。
 
 <a name="provider-tools"></a>
-### Provider Tools
+### 服务提供者工具
 
-Provider tools are special tools implemented natively by AI providers, offering capabilities like web searching, URL fetching, and file searching. Unlike regular tools, provider tools are executed by the provider itself rather than your application.
+服务提供者工具是由 AI 服务提供者原生实现的特殊工具，提供网页搜索、URL 获取和文件搜索等能力。与常规工具不同，服务提供者工具由服务提供者本身执行，而不是由您的应用程序执行。
 
-Provider tools can be returned by your agent's `tools` method.
+服务提供者工具可以从智能体的 `tools` 方法返回。
 
 <a name="web-search"></a>
-#### Web Search
+#### 网页搜索
 
-The `WebSearch` provider tool allows agents to search the web for real-time information. This is useful for answering questions about current events, recent data, or topics that may have changed since the model's training cutoff.
+`WebSearch` 服务提供者工具允许智能体搜索网页以获取实时信息。这对于回答有关当前事件、最近数据或自模型训练截止日期以来可能已发生变化的话题的问题很有用。
 
-**Supported providers:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq, OpenRouter
+**支持的服务提供者：** Anthropic、OpenAI、Azure、Gemini、xAI、Groq、OpenRouter
 
 ```php
 use Laravel\Ai\Providers\Tools\WebSearch;
@@ -1533,13 +1533,13 @@ public function tools(): iterable
 }
 ```
 
-You may configure the web search tool to limit the number of searches or restrict results to specific domains:
+您可以配置网页搜索工具以限制搜索次数或将结果限制在特定域：
 
 ```php
 (new WebSearch)->max(5)->allow(['laravel.com', 'php.net']),
 ```
 
-To refine search results based on user location, use the `location` method:
+要根据用户位置优化搜索结果，请使用 `location` 方法：
 
 ```php
 (new WebSearch)->location(
@@ -1550,14 +1550,14 @@ To refine search results based on user location, use the `location` method:
 ```
 
 > [!NOTE]
-> Groq only supports web search on its GPT-OSS models, and ignores the `max`, `allow`, and `location` methods.
+> Groq 仅在其 GPT-OSS 模型上支持网页搜索，并且会忽略 `max`、`allow` 和 `location` 方法。
 
 <a name="web-fetch"></a>
-#### Web Fetch
+#### 网页获取
 
-The `WebFetch` provider tool allows agents to fetch and read the contents of web pages. This is useful when you need the agent to analyze specific URLs or retrieve detailed information from known web pages.
+`WebFetch` 服务提供者工具允许智能体获取并阅读网页内容。当您需要智能体分析特定 URL 或从已知网页检索详细信息时，这很有用。
 
-**Supported providers:** Anthropic, Gemini, OpenRouter
+**支持的服务提供者：** Anthropic、Gemini、OpenRouter
 
 ```php
 use Laravel\Ai\Providers\Tools\WebFetch;
@@ -1570,18 +1570,18 @@ public function tools(): iterable
 }
 ```
 
-You may configure the web fetch tool to limit the number of fetches or restrict to specific domains:
+您可以配置网页获取工具以限制获取次数或限制在特定域：
 
 ```php
 (new WebFetch)->max(3)->allow(['docs.laravel.com']),
 ```
 
 <a name="file-search"></a>
-#### File Search
+#### 文件搜索
 
-The `FileSearch` provider tool allows agents to search through [files](#files) stored in [vector stores](#vector-stores). This enables retrieval-augmented generation (RAG) by allowing the agent to search your uploaded documents for relevant information.
+`FileSearch` 服务提供者工具允许智能体搜索存储在[向量存储](#vector-stores)中的[文件](#files)。通过允许智能体搜索您上传的文档以获取相关信息，这实现了检索增强生成（RAG）。
 
-**Supported providers:** OpenAI, Azure, Gemini, xAI
+**支持的服务提供者：** OpenAI、Azure、Gemini、xAI
 
 ```php
 use Laravel\Ai\Providers\Tools\FileSearch;
@@ -1594,13 +1594,13 @@ public function tools(): iterable
 }
 ```
 
-You may provide multiple vector store IDs to search across multiple stores:
+您可以提供多个向量存储 ID 以跨多个存储搜索：
 
 ```php
 new FileSearch(stores: ['store_1', 'store_2']);
 ```
 
-If your files have [metadata](#adding-files-to-stores), you may filter the search results by providing a `where` argument. For simple equality filters, pass an array:
+如果您的文件具有[元数据](#adding-files-to-stores)，您可以通过提供 `where` 参数来筛选搜索结果。对于简单的相等筛选，请传递一个数组：
 
 ```php
 new FileSearch(stores: ['store_id'], where: [
@@ -1609,7 +1609,7 @@ new FileSearch(stores: ['store_id'], where: [
 ]);
 ```
 
-For more complex filters, you may pass a closure that receives a `FileSearchQuery` instance:
+对于更复杂的筛选，您可以传递一个接收 `FileSearchQuery` 实例的闭包：
 
 ```php
 use Laravel\Ai\Providers\Tools\FileSearchQuery;
@@ -1622,11 +1622,11 @@ new FileSearch(stores: ['store_id'], where: fn (FileSearchQuery $query) =>
 ```
 
 <a name="code-execution"></a>
-#### Code Execution
+#### 代码执行
 
-The `CodeExecution` provider tool allows agents to run code in a sandbox hosted by the AI provider. This is useful for performing calculations and analyzing data.
+`CodeExecution` 服务提供者工具允许智能体在由 AI 服务提供者托管的沙箱中运行代码。这对于执行计算和分析数据很有用。
 
-**Supported providers:** Anthropic, OpenAI, Azure, Gemini, xAI, Groq
+**支持的服务提供者：** Anthropic、OpenAI、Azure、Gemini、xAI、Groq
 
 ```php
 use Laravel\Ai\Providers\Tools\CodeExecution;
@@ -1637,7 +1637,7 @@ public function tools(): iterable
 }
 ```
 
-When using OpenAI or Azure, you may make [stored files](#files) available to the sandbox via provider options:
+使用 OpenAI 或 Azure 时，您可以通过服务提供者选项使[已存储的文件](#files)可用于沙箱：
 
 ```php
 (new CodeExecution)->withProviderOptions([
@@ -1646,14 +1646,14 @@ When using OpenAI or Azure, you may make [stored files](#files) available to the
 ```
 
 > [!NOTE]
-> Groq only supports code execution on its GPT-OSS models.
+> Groq 仅在其 GPT-OSS 模型上支持代码执行。
 
 <a name="sub-agents"></a>
-### Sub-Agents
+### 子智能体
 
-Agents may also be returned from another agent's `tools` method. When an agent is returned as a tool, the parent agent may delegate a specific task to the sub-agent and use the sub-agent's response while answering the original prompt. This is useful when a general-purpose agent needs access to specialized agents with their own instructions, tools, model configuration, or provider preferences.
+智能体也可以从另一个智能体的 `tools` 方法返回。当智能体作为工具返回时，父智能体可以将特定任务委派给子智能体，并在回答原始提示时使用子智能体的响应。当通用智能体需要访问具有自己的指令、工具、模型配置或服务提供者偏好的专用智能体时，这很有用。
 
-For example, a customer support agent could delegate refund eligibility questions to a dedicated refunds agent:
+例如，客户支持智能体可以将退款资格问题委派给专门处理退款的智能体：
 
 ```php
 <?php
@@ -1690,7 +1690,7 @@ class CustomerSupportAgent implements Agent, HasTools
 }
 ```
 
-To customize how the sub-agent is exposed to the parent agent, implement the `CanActAsTool` interface on the sub-agent and define a tool-facing name and description:
+要自定义子智能体向父智能体公开的方式，请在子智能体上实现 `CanActAsTool` 接口，并定义面向工具的名称和描述：
 
 ```php
 use Laravel\Ai\Attributes\Provider;
@@ -1720,12 +1720,12 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
 }
 ```
 
-If a sub-agent does not implement `CanActAsTool`, Laravel will use the agent's class basename as the tool name and a generic description that asks the parent agent to pass a clear, self-contained task description. Each sub-agent invocation runs in isolation and does not receive the parent agent's conversation history.
+如果子智能体未实现 `CanActAsTool`，Laravel 将使用智能体类的基类名作为工具名称，并使用通用描述，要求父智能体传递清晰、自包含的任务描述。每次子智能体调用都在隔离环境中运行，不会接收父智能体的会话历史。
 
 > [!WARNING]
-> Sub-agents do not currently support tools that require [human approval](#human-tool-approval). If a sub-agent's tool requires approval, the sub-agent pauses. However, the parent agent receives a normal tool result and continues its run without notifying your application of the pending approval. Register tools that require approval on the top-level agent.
+> 子智能体目前不支持需要[人工审批](#human-tool-approval)的工具。如果子智能体的工具需要审批，子智能体会暂停。但是，父智能体会收到正常的工具结果并继续运行，而不会通知您的应用程序有待处理的审批。请在顶层智能体上注册需要审批的工具。
 
-When the parent agent is [streaming](#streaming), its sub-agents stream as well, unless they produce [structured output](#structured-output). For streaming sub-agents, the parent agent emits preliminary `ToolResult` events containing the text the sub-agent has produced so far. The tool call's final result follows these events, so you may skip preliminary events when iterating events manually:
+当父智能体正在[流式传输](#streaming)时，其子智能体也会流式传输，除非它们生成[结构化输出](#structured-output)。对于流式传输的子智能体，父智能体会发出初步的 `ToolResult` 事件，其中包含子智能体迄今生成的文本。工具调用的最终结果紧随这些事件之后，因此您在手动迭代事件时可以跳过初步事件：
 
 ```php
 use Laravel\Ai\Streaming\Events\ToolResult;
@@ -1739,18 +1739,18 @@ foreach ($stream as $event) {
 }
 ```
 
-Response values such as `text`, `usage`, and `toolResults` ignore preliminary events. The [Vercel protocol](#stream-protocols) renders them as native streaming tool output, so `useChat` displays the progress without any custom code, while the AG-UI protocol reports them as activity snapshots. The sub-agent's final text becomes the tool call's result, which is available through the completed response's `toolResults`. The completed response's `text`, `reasoning`, `citations`, and `usage` only include the parent agent's own output. To track the usage of a sub-agent, you may listen for the `AgentStreamed` [event](#events) and compare the event's `prompt->parentInvocationId` with the parent response's `invocationId`.
+`text`、`usage` 和 `toolResults` 等响应值会忽略初步事件。[Vercel 协议](#stream-protocols)会将它们渲染为原生的流式工具输出，因此 `useChat` 无需任何自定义代码即可显示进度，而 AG-UI 协议会将它们报告为活动快照。子智能体的最终文本会成为工具调用的结果，可通过已完成响应的 `toolResults` 获取。已完成响应的 `text`、`reasoning`、`citations` 和 `usage` 仅包含父智能体自身的输出。要跟踪子智能体的用量，您可以监听 `AgentStreamed` [事件](#events)，并将事件的 `prompt->parentInvocationId` 与父响应的 `invocationId` 进行比较。
 
 <a name="middleware"></a>
-### Middleware
+### 中间件
 
-Agents support middleware, allowing you to intercept and modify each generation step before it is sent to the provider. Middleware is invoked once per step, so a run that takes three steps will invoke it three times. Middleware can be created using the `make:agent-middleware` Artisan command:
+智能体支持中间件，允许您在每次生成步骤发送给服务提供者之前拦截并修改它。中间件每个步骤调用一次，因此需要三个步骤的运行会调用它三次。可以使用 `make:agent-middleware` Artisan 命令创建中间件：
 
 ```shell
 php artisan make:agent-middleware LogPrompts
 ```
 
-The generated middleware will be placed in your application's `app/Ai/Middleware` directory. To add middleware to an agent, implement the `HasMiddleware` interface and define a `middleware` method that returns an array of middleware classes:
+生成的中间件将放置在应用程序的 `app/Ai/Middleware` 目录中。要为智能体添加中间件，请实现 `HasMiddleware` 接口并定义一个返回中间件类数组的 `middleware` 方法：
 
 ```php
 <?php
@@ -1780,7 +1780,7 @@ class SalesCoach implements Agent, HasMiddleware
 }
 ```
 
-Each middleware class should define a `handle` method that receives a `PendingStep` and a `Closure` that passes the step to the next middleware:
+每个中间件类都应定义一个 `handle` 方法，该方法接收一个 `PendingStep` 和一个将步骤传递给下一个中间件的 `Closure`：
 
 ```php
 <?php
@@ -1805,7 +1805,7 @@ class LogPrompts
 }
 ```
 
-In addition to the `provider`, `model`, `instructions`, `messages`, and `tools` that are about to be sent, the step exposes the steps that have already completed, their combined usage, and the progress of the run:
+除了即将发送的 `provider`、`model`、`instructions`、`messages` 和 `tools` 之外，步骤还会公开已完成的步骤、它们的合并用量以及运行的进度：
 
 ```php
 $step->steps;
@@ -1816,7 +1816,7 @@ $step->isFirstStep();
 $step->isFinalStep;
 ```
 
-The `withModel`, `withInstructions`, `withMessages`, `withTools`, `onlyTools`, `withoutTools`, `withToolChoice`, `withMaxTokens`, and `withProviderOptions` methods each return a copy of the step. For example, you may remove an expensive tool once the agent has used it:
+`withModel`、`withInstructions`、`withMessages`、`withTools`、`onlyTools`、`withoutTools`、`withToolChoice`、`withMaxTokens` 和 `withProviderOptions` 方法各自返回步骤的副本。例如，您可以在智能体使用过某个昂贵的工具后将其移除：
 
 ```php
 public function handle(PendingStep $step, Closure $next)
@@ -1829,7 +1829,7 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-Or, you may keep a long tool calling loop within the context window by summarizing the middle of the conversation:
+或者，您可以通过摘要会话的中间部分，使较长的工具调用循环保持在上下文窗口内：
 
 ```php
 use App\Ai\Agents\Summarizer;
@@ -1853,9 +1853,9 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-Messages passed to the `withMessages` method only change what is sent for the current step. Later steps and the stored conversation continue to use the full, unsummarized history.
+传递给 `withMessages` 方法的消息只会更改当前步骤发送的内容。后续步骤和已存储的会话仍继续使用完整的、未摘要的历史记录。
 
-You may use the `then` method to execute code once the model has answered the step, before its tool calls are executed. This works for both synchronous and streaming responses:
+您可以使用 `then` 方法在模型回答完该步骤之后、执行其工具调用之前执行代码。这适用于同步和流式响应：
 
 ```php
 use Laravel\Ai\Gateway\StepResponse;
@@ -1868,12 +1868,12 @@ public function handle(PendingStep $step, Closure $next)
 }
 ```
 
-Middleware must return the result of `$next`, a `StepResponse`, or `StepResult::stop()`. Return a `StepResponse` to answer the step without invoking the model, such as when serving a cached response. Return `StepResult::stop()` to end the run. Any other return value causes a `LogicException`.
+中间件必须返回 `$next` 的结果、一个 `StepResponse` 或 `StepResult::stop()`。返回一个 `StepResponse` 可以在不调用模型的情况下回答该步骤，例如提供缓存的响应时。返回 `StepResult::stop()` 可结束运行。任何其他返回值都会导致 `LogicException`。
 
 <a name="stopping-runs"></a>
-#### Stopping Runs
+#### 停止运行
 
-To end an agent's run before its next model call, use the `Stop` middleware. For example, you may stop a run when a user presses a "stop" button or the run reaches an input-token budget. The response retains the completed steps and their combined usage:
+要在智能体的下一次模型调用之前结束其运行，请使用 `Stop` 中间件。例如，您可以在用户按下“停止”按钮或运行达到输入令牌预算时停止运行。响应会保留已完成的步骤及其合并用量：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -1893,9 +1893,9 @@ public function middleware(): array
 }
 ```
 
-Before each step, `when` stops the run if the condition is true, and `unless` stops the run if the condition is false. A stopped streaming run has a `cancelled` finish reason.
+在每个步骤之前，`when` 在条件为真时停止运行，而 `unless` 在条件为假时停止运行。已停止的流式运行具有 `cancelled` 结束原因。
 
-Custom middleware may also end the run by returning `StepResult::stop()` instead of the result of `$next`:
+自定义中间件也可以通过返回 `StepResult::stop()` 而不是 `$next` 的结果来结束运行：
 
 ```php
 use Laravel\Ai\Gateway\StepResult;
@@ -1907,9 +1907,9 @@ public function handle(PendingStep $step, Closure $next)
 ```
 
 <a name="anonymous-agents"></a>
-### Anonymous Agents
+### 匿名智能体
 
-Sometimes you may want to quickly interact with a model without creating a dedicated agent class. You can create an ad-hoc, anonymous agent using the `agent` function:
+有时您可能希望快速与模型交互，而不创建专用的智能体类。您可以使用 `agent` 函数创建一个临时的匿名智能体：
 
 ```php
 use function Laravel\Ai\{agent};
@@ -1921,7 +1921,7 @@ $response = agent(
 )->prompt('Tell me about Laravel');
 ```
 
-Anonymous agents may also produce structured output:
+匿名智能体也可以生成结构化输出：
 
 ```php
 use Illuminate\Contracts\JsonSchema\JsonSchema;
@@ -1936,19 +1936,19 @@ $response = agent(
 ```
 
 <a name="agent-configuration"></a>
-### Agent Configuration
+### 智能体配置
 
-You may configure text generation options for an agent using PHP attributes. The following attributes are available:
+您可以使用 PHP 属性为智能体配置文本生成选项。以下属性可用：
 
-- `MaxSteps`: The maximum number of steps the agent may take when using tools.
-- `MaxTokens`: The maximum number of tokens the model may generate.
-- `Model`: The model the agent should use.
-- `Provider`: The AI provider (or providers for failover) to use for the agent.
-- `Temperature`: The sampling temperature to use for generation (0.0 to 1.0).
-- `Timeout`: The HTTP timeout in seconds for agent requests (default: 60).
-- `TopP`: The nucleus sampling probability to use for generation (0.0 to 1.0).
-- `UseCheapestModel`: Use the provider's cheapest text model for cost optimization.
-- `UseSmartestModel`: Use the provider's most capable text model for complex tasks.
+- `MaxSteps`：智能体在使用工具时可采取的最大步骤数。
+- `MaxTokens`：模型可生成的最大令牌数。
+- `Model`：智能体应使用的模型。
+- `Provider`：智能体要使用的 AI 服务提供者（或用于故障转移的多个服务提供者）。
+- `Temperature`：生成时使用的采样温度（0.0 到 1.0）。
+- `Timeout`：智能体请求的 HTTP 超时时间（秒）（默认值：60）。
+- `TopP`：生成时使用的核采样概率（0.0 到 1.0）。
+- `UseCheapestModel`：使用服务提供者最便宜的文本模型以优化成本。
+- `UseSmartestModel`：使用服务提供者能力最强的文本模型来处理复杂任务。
 
 ```php
 <?php
@@ -1981,7 +1981,7 @@ class SalesCoach implements Agent
 }
 ```
 
-The `UseCheapestModel` and `UseSmartestModel` attributes allow you to automatically select the most cost-effective or most capable model for a given provider without specifying a model name. This is useful when you want to optimize for cost or capability across different providers:
+`UseCheapestModel` 和 `UseSmartestModel` 属性允许您为给定的服务提供者自动选择最具成本效益或能力最强的模型，而无需指定模型名称。当您希望在多个服务提供者之间优化成本或能力时，这很有用：
 
 ```php
 use Laravel\Ai\Attributes\UseCheapestModel;
@@ -2007,12 +2007,12 @@ class ComplexReasoner implements Agent
 ```
 
 > [!NOTE]
-> The underlying model selected by `UseCheapestModel` and `UseSmartestModel` may change between releases of the Laravel AI SDK as providers release new models. Switching models can introduce behavioral changes, deprecated parameters, and significant cost differences. If you need a stable, predictable model and pricing, specify the model explicitly using the `Model` attribute.
+> `UseCheapestModel` 和 `UseSmartestModel` 选择的底层模型可能会随着 Laravel AI SDK 的版本发布而变化，因为服务提供者会发布新模型。切换模型可能会引入行为变更、已弃用的参数以及显著的成本差异。如果您需要稳定、可预测的模型和定价，请使用 `Model` 属性显式指定模型。
 
 <a name="provider-options"></a>
-### Provider Options
+### 服务提供者选项
 
-If your agent needs to pass provider-specific options (such as OpenAI reasoning effort or penalty settings), implement the `HasProviderOptions` contract and define a `providerOptions` method:
+如果您的智能体需要传递服务提供者特定选项（例如 OpenAI 的推理强度或惩罚设置），请实现 `HasProviderOptions` 契约并定义 `providerOptions` 方法：
 
 ```php
 <?php
@@ -2051,11 +2051,11 @@ class SalesCoach implements Agent, HasProviderOptions
 }
 ```
 
-The `providerOptions` method receives the provider currently being used (`Lab` enum or string), allowing you to return different options per provider. This is especially useful when using [failover](#failover), since each fallback provider can receive its own configuration.
+`providerOptions` 方法会接收当前正在使用的服务提供者（`Lab` 枚举或字符串），允许您为每个服务提供者返回不同的选项。这在使用[故障转移](#failover)时特别有用，因为每个回退服务提供者都可以接收自己的配置。
 
-The Anthropic example above also enables [prompt caching](#prompt-caching) via `cache_control`.
+上面的 Anthropic 示例还通过 `cache_control` 启用了[提示缓存](#prompt-caching)。
 
-The [image](#images), [audio](#audio), [transcription](#transcription), [embedding](#embeddings), and [reranking](#reranking) builders accept provider options as well:
+[图像](#images)、[音频](#audio)、[转录](#transcription)、[嵌入](#embeddings)和[重排序](#reranking)构建器也接受服务提供者选项：
 
 ```php
 use Laravel\Ai\Audio;
@@ -2065,12 +2065,12 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-You may also pass a closure instead of an array, which will receive the provider currently being used.
+您也可以传递一个闭包代替数组，该闭包会接收当前正在使用的服务提供者。
 
 <a name="custom-http-headers"></a>
-#### Custom HTTP Headers
+#### 自定义 HTTP 标头
 
-Headers configured for a provider within your application's `config/ai.php` configuration file are sent with every request that provider makes. To send headers on a per-request basis, such as metadata used by an AI gateway, you may use the `withHeaders` method, which is available on the image, audio, transcription, embedding, and reranking builders, as well as on [file uploads](#files):
+在应用程序 `config/ai.php` 配置文件中为某个服务提供者配置的标头会随该服务提供者的每个请求一起发送。要按请求发送标头（例如 AI 网关使用的元数据），您可以使用 `withHeaders` 方法，该方法在图像、音频、转录、嵌入和重排序构建器以及[文件上传](#files)上可用：
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2081,21 +2081,21 @@ $embeddings = Embeddings::for($chunks)
     ->generate();
 ```
 
-Headers may also be given as a closure, which receives the provider currently being used. Headers are not included in the request body and do not affect [embedding cache keys](#caching-embeddings).
+标头也可以以闭包的形式提供，该闭包会接收当前正在使用的服务提供者。标头不会包含在请求体中，也不会影响[嵌入缓存键](#caching-embeddings)。
 
 <a name="prompt-caching"></a>
-### Prompt Caching
+### 提示缓存
 
-Most providers cache repeated prompt prefixes automatically and bill the cached portion at a discount. OpenAI, Gemini, Groq, DeepSeek, and xAI require no configuration, and you may inspect the savings via the response's usage:
+大多数服务提供者会自动缓存重复的提示前缀，并以折扣价对缓存部分计费。OpenAI、Gemini、Groq、DeepSeek 和 xAI 无需配置，您可以通过响应的用量查看节省情况：
 
 ```php
 $response->usage->cacheReadInputTokens;
 $response->usage->cacheWriteInputTokens;
 ```
 
-Both of these counts are subsets of the input token total, which is discussed further in the [usage documentation](#usage).
+这两个计数都是输入令牌总数的子集，[用量文档](#usage)中对此有进一步讨论。
 
-The `anthropic` and `bedrock` providers only cache when asked. The `CacheInstructions` and `CacheToolDefinitions` attributes place a cache breakpoint at the end of your agent's instructions and tool definitions, so every conversation reads that prefix from the cache instead of writing it again:
+`anthropic` 和 `bedrock` 服务提供者仅在要求时才进行缓存。`CacheInstructions` 和 `CacheToolDefinitions` 属性会在智能体指令和工具定义末尾放置缓存断点，因此每个会话都会从缓存中读取该前缀，而不是重新写入：
 
 ```php
 use Laravel\Ai\Attributes\CacheInstructions;
@@ -2111,29 +2111,29 @@ class SalesCoach implements Agent
 }
 ```
 
-If your instructions change on every request, such as when they embed the current date, use `CacheToolDefinitions` alone. Caching a prefix that changes on every request creates a new cache entry each time, so you pay to write it to the cache without ever reusing it.
+如果您的指令在每个请求中都会变化（例如其中嵌入了当前日期），请仅使用 `CacheToolDefinitions`。缓存每个请求都会变化的前缀会在每次创建新的缓存条目，因此您需要为写入缓存付费却永远无法复用。
 
-Providers that do not support these attributes ignore them, so an agent may safely declare them while using [failover](#failover).
+不支持这些属性的服务提供者会忽略它们，因此智能体在使用[故障转移](#failover)时可以安全地声明它们。
 
-Cached prefixes are retained for five minutes by default. Anthropic may retain them for an hour if you pass a TTL to the attribute:
+缓存前缀默认保留五分钟。如果您向属性传递 TTL，Anthropic 可以将其保留一小时：
 
 ```php
 #[CacheInstructions('1h')]
 #[CacheToolDefinitions('1h')]
 ```
 
-Alternatively, Anthropic's automatic caching may be enabled via a top-level `cache_control` [provider option](#provider-options). This places a single breakpoint after the last block of the request, so the breakpoint advances as the conversation grows and each turn reads the previous turns from the cache. Both mechanisms may be combined.
+或者，可以通过顶层 `cache_control` [服务提供者选项](#provider-options)启用 Anthropic 的自动缓存。这会在请求的最后一个块之后放置单个断点，因此断点会随着会话增长而前移，每一轮都会从缓存中读取之前的轮次。这两种机制可以结合使用。
 
 > [!WARNING]
-> Because providers build prompts in the order tools, instructions, and messages, caching instructions for an hour also requires caching tool definitions for an hour. Mixing the two throws an `InvalidArgumentException`.
+> 由于服务提供者按工具、指令和消息的顺序构建提示，将指令缓存一小时也要求将工具定义缓存一小时。混合使用两者会抛出 `InvalidArgumentException`。
 
 <a name="human-tool-approval"></a>
-## Human Tool Approval
+## 人工工具审批
 
 > [!WARNING]
-> Tool approval requires the paused turn's history to be available when the run is resumed. You should either use a `Conversational` agent, such as one using the `RemembersConversations` trait, or provide the history from your application's frontend using the [`withMessages` method](#conversation-context). Agents that do neither will throw an `ApprovalNotResumableException` when a tool pauses.
+> 工具审批要求在恢复运行时暂停轮次的历史记录可用。您应该使用 `Conversational` 智能体（例如使用 `RemembersConversations` trait 的智能体），或使用 [`withMessages` 方法](#conversation-context)从应用程序前端提供历史记录。两者都不做的智能体在工具暂停时会抛出 `ApprovalNotResumableException`。
 
-Tools that perform sensitive or irreversible actions may require human approval before they are executed. To make a tool approvable, implement the `Approvable` contract and use the `InteractsWithApprovals` trait. Approvable tools require approval by default:
+执行敏感或不可逆操作的工具可能需要在执行前获得人工审批。要使工具可审批，请实现 `Approvable` 契约并使用 `InteractsWithApprovals` trait。可审批的工具默认需要审批：
 
 ```php
 <?php
@@ -2182,7 +2182,7 @@ class DeleteFile implements Approvable, Tool
 }
 ```
 
-To determine whether approval is needed based on the tool call's arguments, define a `needsApproval` method on the tool. This method may return a boolean or an `Approval` instance that includes a reason for the approval request:
+要根据工具调用的参数确定是否需要审批，请在工具上定义 `needsApproval` 方法。该方法可以返回布尔值或包含审批请求原因的 `Approval` 实例：
 
 ```php
 use Laravel\Ai\Approvals\Approval;
@@ -2198,7 +2198,7 @@ protected function needsApproval(Request $request): Approval|bool
 }
 ```
 
-You may override a tool's approval requirement when returning it from an agent's `tools` method:
+从智能体的 `tools` 方法返回工具时，您可以覆盖该工具的审批要求：
 
 ```php
 public function tools(): iterable
@@ -2210,7 +2210,7 @@ public function tools(): iterable
 }
 ```
 
-When an approvable tool is called, the agent pauses before executing it. You may inspect the response's pending approvals, which contain each tool call's ID, tool name, arguments, and approval reason:
+当调用可审批的工具时，智能体会在执行前暂停。您可以检查响应的待处理审批，其中包含每个工具调用的 ID、工具名称、参数和审批原因：
 
 ```php
 $response = (new FileAssistant)
@@ -2227,7 +2227,7 @@ if ($response->hasPendingApprovals()) {
 }
 ```
 
-To resume the agent, continue the conversation and provide a `Decisions` instance containing a decision for each pending tool call. Decisions may approve the call, reject it, or edit its arguments before execution:
+要恢复智能体，请继续会话并提供包含每个待处理工具调用决定的 `Decisions` 实例。决定可以批准调用、拒绝调用，或在执行前编辑其参数：
 
 ```php
 use Laravel\Ai\Approvals\Decision;
@@ -2242,9 +2242,9 @@ $response = (new FileAssistant)
 ```
 
 > [!WARNING]
-> Paused turns are matched by their conversation and pending tool calls, not by the participant that paused them. Therefore, your application should authorize access to the conversation before resuming it, as demonstrated in the [complete approval flow](#complete-approval-flow), or verify access using the conversation store's `conversationBelongsTo` method.
+> 暂停的轮次是通过其会话和待处理的工具调用进行匹配的，而不是通过暂停它们的参与者。因此，您的应用程序应在恢复会话之前授权对该会话的访问，如[完整审批流程](#complete-approval-flow)所示，或使用会话存储的 `conversationBelongsTo` 方法验证访问权限。
 
-The boolean values `true` and `false` may be used as shorthand for approval and rejection. Every pending tool call must receive a decision. Unknown, missing, or previously resolved tool call IDs will cause an `ApprovalMismatchException` to be thrown. You may provide a default for calls without an explicit decision using the `approveRemaining` or `rejectRemaining` methods:
+布尔值 `true` 和 `false` 可用作批准和拒绝的简写。每个待处理的工具调用都必须收到一个决定。未知、缺失或之前已解析的工具调用 ID 会导致抛出 `ApprovalMismatchException`。您可以使用 `approveRemaining` 或 `rejectRemaining` 方法为没有显式决定的调用提供默认值：
 
 ```php
 $decisions = Decisions::from([
@@ -2256,13 +2256,13 @@ $response = (new FileAssistant)
     ->prompt($decisions);
 ```
 
-A rejection with a result, such as `Decision::reject('Not approved.')`, is returned to the model so it may continue responding. A rejection without a result stops the generation loop after recording the rejection.
+带有结果的拒绝（例如 `Decision::reject('Not approved.')`）会返回给模型，使其可以继续响应。不带结果的拒绝会在记录拒绝后停止生成循环。
 
-Tool approval is supported by the `prompt`, `stream`, `queue`, `broadcast`, `broadcastNow`, and `broadcastOnQueue` methods.
+工具审批由 `prompt`、`stream`、`queue`、`broadcast`、`broadcastNow` 和 `broadcastOnQueue` 方法支持。
 
-During streaming and broadcasting, a pause is represented by a `tool_approval_request` event. When using the [Vercel AI SDK stream protocol](#stream-protocols), approval requests and results are emitted using the protocol's native tool approval parts, and the Agent User Interaction protocol reports them as interrupts.
+在流式传输和广播期间，暂停由 `tool_approval_request` 事件表示。使用 [Vercel AI SDK 流协议](#stream-protocols)时，审批请求和结果使用该协议原生的工具审批部分发出，而 Agent User Interaction 协议将它们报告为中断。
 
-Clients that use either protocol post their decisions along with the rest of the conversation, so a [chat request](#frontend-integration) may be passed directly to the agent:
+使用任一协议的客户端都会将其决定与其余会话一起发布，因此可以将[聊天请求](#frontend-integration)直接传递给智能体：
 
 ```php
 $chat = Vercel::chat($request);
@@ -2273,16 +2273,16 @@ return (new FileAssistant)
     ->usingProtocol($chat->protocol());
 ```
 
-When a paused turn is resumed, the resumed steps are merged into that turn, so each turn is stored as a single assistant message. The response's `assistantMessageId` contains the ID of the paused message, and that message's usage includes both the pause and the resume.
+当暂停的轮次恢复时，恢复的步骤会合并到该轮次中，因此每个轮次都存储为单条助手消息。响应的 `assistantMessageId` 包含已暂停消息的 ID，并且该消息的用量包括暂停和恢复两部分。
 
-For queued agents, the resulting response is passed to the `then` callback, and Laravel also dispatches a `ToolApprovalRequested` event.
+对于队列中的智能体，生成的响应会传递给 `then` 回调，Laravel 还会派发一个 `ToolApprovalRequested` 事件。
 
-Laravel stores the result of an approved tool before asking the model to continue. If generation then fails, the approval has already been resolved. Continue the conversation with a normal text prompt instead of submitting the same approval decisions again.
+Laravel 会在要求模型继续之前存储已批准工具的结果。如果此时生成失败，审批已经解析完成。请使用普通的文本提示继续会话，而不是再次提交相同的审批决定。
 
 <a name="complete-approval-flow"></a>
-### Complete Approval Flow
+### 完整审批流程
 
-The following route demonstrates a complete approval flow, accepting either a new text prompt or approval decisions from the chat screen. This example assumes the application's `User` model uses the `HasConversations` trait:
+以下路由演示了完整的审批流程，它接受来自聊天屏幕的新文本提示或审批决定。此示例假设应用程序的 `User` 模型使用了 `HasConversations` trait：
 
 ```php
 use App\Ai\Agents\FileAssistant;
@@ -2326,7 +2326,7 @@ Route::post('/chat/{conversation}', function (Request $request, Conversation $co
 })->middleware('auth');
 ```
 
-When the response status is `awaiting_approval`, the chat screen should render the pending approvals and submit the user's choices to the same endpoint using the tool call ID as each decision's key. Otherwise, the screen may submit a plain `message` value:
+当响应状态为 `awaiting_approval` 时，聊天屏幕应渲染待处理的审批，并使用工具调用 ID 作为每个决定的键，将用户的选择提交到同一端点。否则，屏幕可以提交普通的 `message` 值：
 
 ```json
 {
@@ -2343,9 +2343,9 @@ When the response status is `awaiting_approval`, the chat screen should render t
 ```
 
 <a name="images"></a>
-## Images
+## 图像
 
-The `Laravel\Ai\Image` class may be used to generate images using the `openai`, `gemini`, or `xai` providers:
+`Laravel\Ai\Image` 类可用于使用 `openai`、`gemini` 或 `xai` 服务提供者生成图像：
 
 ```php
 use Laravel\Ai\Image;
@@ -2355,7 +2355,7 @@ $image = Image::of('A donut sitting on the kitchen counter')->generate();
 $rawContent = (string) $image;
 ```
 
-The `square`, `portrait`, and `landscape` methods may be used to control the aspect ratio of the image, while the `quality` method may be used to guide the model on final image quality (`high`, `medium`, `low`). The `timeout` method may be used to specify the HTTP timeout in seconds:
+`square`、`portrait` 和 `landscape` 方法可用于控制图像的宽高比，而 `quality` 方法可用于指导模型的最终图像质量（`high`、`medium`、`low`）。`timeout` 方法可用于指定 HTTP 超时时间（秒）：
 
 ```php
 use Laravel\Ai\Image;
@@ -2367,7 +2367,7 @@ $image = Image::of('A donut sitting on the kitchen counter')
     ->generate();
 ```
 
-You may attach reference images using the `attachments` method:
+您可以使用 `attachments` 方法附加参考图像：
 
 ```php
 use Laravel\Ai\Files;
@@ -2384,7 +2384,7 @@ $image = Image::of('Update this photo of me to be in the style of an impressioni
     ->generate();
 ```
 
-Some providers may generate multiple images in a single request. OpenAI, Azure, and xAI accept an `n` [provider option](#provider-options), and the response will contain every image that was returned:
+某些服务提供者可以在单个请求中生成多张图像。OpenAI、Azure 和 xAI 接受 `n` [服务提供者选项](#provider-options)，响应将包含返回的每张图像：
 
 ```php
 $response = Image::of('A donut sitting on the kitchen counter')
@@ -2396,7 +2396,7 @@ $response->images;          // A collection of generated images...
 $response->firstImage();    // The first generated image...
 ```
 
-Generated images may be easily stored on the default disk configured in your application's `config/filesystems.php` configuration file:
+生成的图像可以轻松存储在应用程序 `config/filesystems.php` 配置文件中配置的默认磁盘上：
 
 ```php
 $image = Image::of('A donut sitting on the kitchen counter')->generate();
@@ -2407,7 +2407,7 @@ $path = $image->storePublicly();
 $path = $image->storePubliclyAs('image.jpg');
 ```
 
-Image generation may also be queued:
+图像生成也可以加入队列：
 
 ```php
 use Laravel\Ai\Image;
@@ -2424,9 +2424,9 @@ Image::of('A donut sitting on the kitchen counter')
 ```
 
 <a name="audio"></a>
-## Audio
+## 音频
 
-The `Laravel\Ai\Audio` class may be used to generate audio from the given text:
+`Laravel\Ai\Audio` 类可用于根据给定的文本生成音频：
 
 ```php
 use Laravel\Ai\Audio;
@@ -2436,7 +2436,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-You may also generate audio from a string using the `toAudio` method available via Laravel's `Stringable` class:
+您还可以使用 Laravel `Stringable` 类提供的 `toAudio` 方法从字符串生成音频：
 
 ```php
 use Illuminate\Support\Str;
@@ -2444,7 +2444,7 @@ use Illuminate\Support\Str;
 $audio = Str::of('I love coding with Laravel.')->toAudio();
 ```
 
-The `male`, `female`, and `voice` methods may be used to determine the voice of the generated audio:
+`male`、`female` 和 `voice` 方法可用于确定生成音频的声音：
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')
@@ -2456,7 +2456,7 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-Similarly, the `instructions` method may be used to dynamically coach the model on how the generated audio should sound:
+同样，`instructions` 方法可用于动态指导模型生成音频应听起来如何：
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')
@@ -2465,7 +2465,7 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-Generated audio may be easily stored on the default disk configured in your application's `config/filesystems.php` configuration file:
+生成的音频可以轻松存储在应用程序 `config/filesystems.php` 配置文件中配置的默认磁盘上：
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')->generate();
@@ -2476,7 +2476,7 @@ $path = $audio->storePublicly();
 $path = $audio->storePubliclyAs('audio.mp3');
 ```
 
-Audio generation may also be queued:
+音频生成也可以加入队列：
 
 ```php
 use Laravel\Ai\Audio;
@@ -2492,9 +2492,9 @@ Audio::of('I love coding with Laravel.')
 ```
 
 <a name="transcription"></a>
-## Transcriptions
+## 转录
 
-The `Laravel\Ai\Transcription` class may be used to generate a transcript of the given audio:
+`Laravel\Ai\Transcription` 类可用于为给定音频生成转录文本：
 
 ```php
 use Laravel\Ai\Transcription;
@@ -2506,7 +2506,7 @@ $transcript = Transcription::fromUpload($request->file('audio'))->generate();
 return (string) $transcript;
 ```
 
-The `diarize` method may be used to indicate you would like the response to include the diarized transcript in addition to the raw text transcript, allowing you to access the segmented transcript by speaker:
+`diarize` 方法可用于表示您希望响应除了原始文本转录外还包含说话人分离的转录，使您可以访问按说话人分段的转录：
 
 ```php
 $transcript = Transcription::fromStorage('audio.mp3')
@@ -2514,7 +2514,7 @@ $transcript = Transcription::fromStorage('audio.mp3')
     ->generate();
 ```
 
-Transcription generation may also be queued:
+转录生成也可以加入队列：
 
 ```php
 use Laravel\Ai\Transcription;
@@ -2528,9 +2528,9 @@ Transcription::fromStorage('audio.mp3')
 ```
 
 <a name="text-summarization"></a>
-## Text Summarization
+## 文本摘要
 
-You may summarize text using the `summarize` method available via Laravel's `Stringable` class. By default, the summary will contain no more than three sentences and will be generated using the configured provider's cheapest text model:
+您可以使用 Laravel `Stringable` 类提供的 `summarize` 方法对文本进行摘要。默认情况下，摘要不超过三句话，并使用所配置服务提供者最便宜的文本模型生成：
 
 ```php
 use Illuminate\Support\Str;
@@ -2538,7 +2538,7 @@ use Illuminate\Support\Str;
 $summary = Str::of($article)->summarize();
 ```
 
-You may specify the maximum number of sentences, provider, model, and timeout used to generate the summary. The `Str` class also offers a static version of the method:
+您可以指定生成摘要时使用的最大句子数、服务提供者、模型和超时时间。`Str` 类还提供了该方法的静态版本：
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -2554,9 +2554,9 @@ $summary = Str::summarize($article, sentences: 4);
 ```
 
 <a name="embeddings"></a>
-## Embeddings
+## 嵌入
 
-You may easily generate vector embeddings for any given string using the new `toEmbeddings` method available via Laravel's `Stringable` class:
+您可以使用 Laravel `Stringable` 类提供的新 `toEmbeddings` 方法轻松地为任何给定字符串生成向量嵌入：
 
 ```php
 use Illuminate\Support\Str;
@@ -2564,7 +2564,7 @@ use Illuminate\Support\Str;
 $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
-Alternatively, you may use the `Embeddings` class to generate embeddings for multiple inputs at once:
+或者，您可以使用 `Embeddings` 类一次为多个输入生成嵌入：
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2577,7 +2577,7 @@ $response = Embeddings::for([
 $response->embeddings; // [[0.123, 0.456, ...], [0.789, 0.012, ...]]
 ```
 
-You may specify the dimensions and provider for the embeddings:
+您可以为嵌入指定维度和服务提供者：
 
 ```php
 $response = Embeddings::for(['Napa Valley has great wine.'])
@@ -2586,9 +2586,9 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
 ```
 
 <a name="multimodal-embeddings"></a>
-### Multimodal Embeddings
+### 多模态嵌入
 
-In addition to strings, the `Embeddings::for` method accepts image, audio, document, and video inputs, allowing you to generate embeddings for non-text content. Gemini supports image, audio, document, and video embeddings, while VoyageAI supports image and video embeddings:
+除了字符串，`Embeddings::for` 方法还接受图像、音频、文档和视频输入，允许您为非文本内容生成嵌入。Gemini 支持图像、音频、文档和视频嵌入，而 VoyageAI 支持图像和视频嵌入：
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -2603,7 +2603,7 @@ $response = Embeddings::for([
 ])->generate(Lab::Gemini);
 ```
 
-Multimodal inputs use the same [file classes used for attachments](#attachments). These files may be created from a local path, a filesystem disk, a remote URL, or Base64-encoded content. Images, documents, and videos may also be created from uploaded files, while documents may be created from raw string content:
+多模态输入使用与[附件所使用的文件类](#attachments)相同的类。这些文件可以从本地路径、文件系统磁盘、远程 URL 或 Base64 编码的内容创建。图像、文档和视频也可以从上传文件创建，而文档可以从原始字符串内容创建：
 
 ```php
 use Laravel\Ai\Files\Audio;
@@ -2628,12 +2628,12 @@ Document::fromUpload($request->file('report'));
 ```
 
 > [!NOTE]
-> VoyageAI does not allow remote URL media and Base64-encoded media to be mixed in a single request. Local, stored, and uploaded files are sent as Base64-encoded content, and text inputs may be combined with either media source. Consult your provider's documentation to determine which multimodal models and inputs are available.
+> VoyageAI 不允许在单个请求中混合使用远程 URL 媒体和 Base64 编码的媒体。本地文件、已存储的文件和上传的文件会作为 Base64 编码内容发送，文本输入可以与任一媒体源组合。请查阅服务提供者的文档，以确定可用的多模态模型和输入。
 
 <a name="querying-embeddings"></a>
-### Querying Embeddings
+### 查询嵌入
 
-Once you have generated embeddings, you will typically store them in a `vector` column in your database for later querying. Laravel provides native support for vector columns on PostgreSQL via the `pgvector` extension and MariaDB. To get started, define a `vector` column in your migration, specifying the number of dimensions:
+生成嵌入后，您通常会将它们存储在数据库的 `vector` 列中以便日后查询。Laravel 通过 `pgvector` 扩展和 MariaDB 为 PostgreSQL 上的向量列提供原生支持。要开始使用，请在迁移中定义一个 `vector` 列，并指定维度数量：
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -2647,13 +2647,13 @@ Schema::create('documents', function (Blueprint $table) {
 });
 ```
 
-You may also add a vector index to speed up similarity searches. When calling `index` on a vector column, Laravel will automatically create an HNSW index with cosine distance:
+您还可以添加向量索引以加快相似度搜索。在向量列上调用 `index` 时，Laravel 会自动创建一个使用余弦距离的 HNSW 索引：
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
 ```
 
-On your Eloquent model, you should cast the vector column using the `AsVector` cast:
+在 Eloquent 模型上，您应该使用 `AsVector` 类型转换来转换向量列：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -2666,7 +2666,7 @@ protected function casts(): array
 }
 ```
 
-To query for similar records, use the `whereVectorSimilarTo` method. This method filters results by a minimum cosine similarity (between `0.0` and `1.0`, where `1.0` is identical) and orders the results by similarity:
+要查询相似记录，请使用 `whereVectorSimilarTo` 方法。该方法按最小余弦相似度（在 `0.0` 和 `1.0` 之间，其中 `1.0` 表示完全相同）筛选结果，并按相似度对结果排序：
 
 ```php
 use App\Models\Document;
@@ -2677,7 +2677,7 @@ $documents = Document::query()
     ->get();
 ```
 
-The `$queryEmbedding` may be an array of floats or a plain string. When a string is given, Laravel will automatically generate embeddings for it:
+`$queryEmbedding` 可以是由浮点数组成的数组或普通字符串。当给定字符串时，Laravel 会自动为其生成嵌入：
 
 ```php
 $documents = Document::query()
@@ -2686,7 +2686,7 @@ $documents = Document::query()
     ->get();
 ```
 
-If you need more control, you may use the lower-level `whereVectorDistanceLessThan`, `selectVectorDistance`, and `orderByVectorDistance` methods independently:
+如果需要更多控制，您可以单独使用更底层的 `whereVectorDistanceLessThan`、`selectVectorDistance` 和 `orderByVectorDistance` 方法：
 
 ```php
 $documents = Document::query()
@@ -2698,15 +2698,15 @@ $documents = Document::query()
     ->get();
 ```
 
-If you would like to give an agent the ability to perform similarity searches as a tool, check out the [Similarity Search](#similarity-search) tool documentation.
+如果您希望让智能体能够以工具的形式执行相似度搜索，请查阅[相似度搜索](#similarity-search)工具文档。
 
 > [!NOTE]
-> Vector queries are currently supported on PostgreSQL connections using the `pgvector` extension, or on MariaDB 11.7 or later using its native vector support.
+> 向量查询目前支持使用 `pgvector` 扩展的 PostgreSQL 连接，或使用其原生向量支持的 MariaDB 11.7 或更高版本。
 
 <a name="caching-embeddings"></a>
-### Caching Embeddings
+### 缓存嵌入
 
-Embedding generation can be cached to avoid redundant API calls for identical inputs. To enable caching, set the `ai.caching.embeddings.cache` configuration option to `true`:
+嵌入生成可以被缓存，以避免对相同输入进行冗余的 API 调用。要启用缓存，请将 `ai.caching.embeddings.cache` 配置选项设置为 `true`：
 
 ```php
 'caching' => [
@@ -2719,11 +2719,11 @@ Embedding generation can be cached to avoid redundant API calls for identical in
 ],
 ```
 
-When caching is enabled, embeddings are cached for 30 days. The cache key is based on the provider, model, dimensions, and input content, ensuring that identical requests return cached results while different configurations generate fresh embeddings.
+启用缓存后，嵌入会被缓存 30 天。缓存键基于服务提供者、模型、维度和输入内容，确保相同请求返回缓存结果，而不同配置生成新的嵌入。
 
-By default, each input's embedding is cached under its own key, so a later request may hit the cache for inputs it has seen before even when the set of inputs or their order has changed. To instead cache the entire set of inputs under a single key, set the `ai.caching.embeddings.individually` configuration option to `false`.
+默认情况下，每个输入的嵌入都缓存在自己的键下，因此即使输入集合或其顺序发生变化，后续请求仍可命中之前见过的输入的缓存。要改为在单个键下缓存整个输入集合，请将 `ai.caching.embeddings.individually` 配置选项设置为 `false`。
 
-You may also enable caching for a specific request using the `cache` method, even when global caching is disabled:
+即使全局缓存已禁用，您也可以使用 `cache` 方法为特定请求启用缓存：
 
 ```php
 $response = Embeddings::for(['Napa Valley has great wine.'])
@@ -2731,7 +2731,7 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
     ->generate();
 ```
 
-You may specify a custom cache duration in seconds:
+您可以指定自定义的缓存持续时间（秒）：
 
 ```php
 $response = Embeddings::for(['Napa Valley has great wine.'])
@@ -2739,7 +2739,7 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
     ->generate();
 ```
 
-The `toEmbeddings` Stringable method also accepts a `cache` argument:
+`toEmbeddings` Stringable 方法也接受 `cache` 参数：
 
 ```php
 // Cache with default duration...
@@ -2750,11 +2750,11 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings(cache: 3600);
 ```
 
 <a name="reranking"></a>
-## Reranking
+## 重排序
 
-Reranking allows you to reorder a list of documents based on their relevance to a given query. This is useful for improving search results by using semantic understanding:
+重排序允许您根据文档与给定查询的相关性重新排列文档列表。这对于利用语义理解改进搜索结果很有用：
 
-The `Laravel\Ai\Reranking` class may be used to rerank documents:
+`Laravel\Ai\Reranking` 类可用于对文档进行重排序：
 
 ```php
 use Laravel\Ai\Reranking;
@@ -2771,7 +2771,7 @@ $response->first()->score;    // 0.95
 $response->first()->index;    // 1 (original position)
 ```
 
-The `limit` method may be used to restrict the number of results returned, while the `timeout` method may be used to specify the HTTP timeout in seconds, which defaults to 30:
+`limit` 方法可用于限制返回的结果数，而 `timeout` 方法可用于指定 HTTP 超时时间（秒），默认值为 30：
 
 ```php
 $response = Reranking::of($documents)
@@ -2781,9 +2781,9 @@ $response = Reranking::of($documents)
 ```
 
 <a name="reranking-collections"></a>
-### Reranking Collections
+### 重排序集合
 
-For convenience, Laravel collections may be reranked using the `rerank` macro. The first argument specifies which field(s) to use for reranking, and the second argument is the query:
+为方便起见，可以使用 `rerank` 宏对 Laravel 集合进行重排序。第一个参数指定用于重排序的字段，第二个参数是查询：
 
 ```php
 // Rerank by a single field...
@@ -2800,7 +2800,7 @@ $reranked = $posts->rerank(
 );
 ```
 
-You may also limit the number of results and specify a provider:
+您还可以限制结果数量并指定服务提供者：
 
 ```php
 $reranked = $posts->rerank(
@@ -2813,14 +2813,14 @@ $reranked = $posts->rerank(
 ```
 
 <a name="classification"></a>
-## Classification
+## 分类
 
 > [!WARNING]
-> Classification is currently experimental and its API may change in future minor releases of the AI SDK.
+> 分类目前属于实验性功能，其 API 可能会在 AI SDK 的未来次要版本中发生变化。
 
-Classification allows you to ask a fixed set of questions about a given string or array of data and receive a typed answer, backed by a probability, for each question instead of free-form text. This is useful for routing, moderation, and scoring, where you need to compare an answer against a threshold or make assertions about it in your tests.
+分类允许您针对给定的字符串或数据数组提出一组固定的问题，并为每个问题获得带概率的类型化答案，而不是自由格式的文本。这对于路由、审核和评分很有用，因为您需要将答案与阈值进行比较，或在测试中对其进行断言。
 
-The `Laravel\Ai\Classification` class may be used to classify content. Each question is given a key, and the corresponding answer may be retrieved from the response using that key:
+`Laravel\Ai\Classification` 类可用于对内容进行分类。每个问题都有一个键，相应的答案可以使用该键从响应中检索：
 
 ```php
 use Laravel\Ai\Classification;
@@ -2848,14 +2848,14 @@ $result = Classification::of($supportRequest)
     ->classify();
 ```
 
-`Boolean` questions return the probability that the answer is "true". The `isTrue` method may be used to determine whether that probability meets a given threshold, which defaults to `0.5`:
+`Boolean` 问题返回答案为“true”的概率。`isTrue` 方法可用于确定该概率是否达到给定阈值，该阈值默认为 `0.5`：
 
 ```php
 $result['urgent']->probability;             // 0.94
 $result['urgent']->isTrue(threshold: 0.8);  // true
 ```
 
-`Choice` questions return one of the given options along with the probability of each option. The `confidence` property indicates how certain the provider is across the full set of probabilities, and will be `null` when the provider is unable to measure it:
+`Choice` 问题返回给定选项之一以及每个选项的概率。`confidence` 属性表示服务提供者在一整组概率上的确定程度，当服务提供者无法衡量时为 `null`：
 
 ```php
 $result['department']->choice;                      // 'technical'
@@ -2864,7 +2864,7 @@ $result['department']->probabilities;               // ['billing' => 0.08, 'tech
 $result['department']->confidence;                  // 0.82
 ```
 
-`Score` questions return a position on the ordered levels that were provided. The `score` property is probability-weighted and may fall between two levels, while the `level` and `label` methods describe the most probable level:
+`Score` 问题返回所提供有序层级上的位置。`score` 属性是概率加权的，可能落在两个层级之间，而 `level` 和 `label` 方法描述最可能所处的层级：
 
 ```php
 $result['frustration']->score;          // 1.24, the probability-weighted level
@@ -2874,9 +2874,9 @@ $result['frustration']->normalized();   // 0.62, the score as a fraction of the 
 $result['frustration']->probabilities;  // [0.12, 0.52, 0.36]
 ```
 
-The criteria given to a `Boolean` question, the option descriptions given to a `Choice` question, and the levels given to a `Score` question may each be an array when a single sentence is not sufficient. `Choice` questions require at least two options, while `Score` questions require at least two levels.
+当单个句子不足以说明时，提供给 `Boolean` 问题的标准、提供给 `Choice` 问题的选项描述以及提供给 `Score` 问题的层级都可以是数组。`Choice` 问题至少需要两个选项，而 `Score` 问题至少需要两个层级。
 
-The response may be iterated, counted, and accessed as an array. In addition, the `answer` method may be used to retrieve a single answer, while the `collect` method returns all of the answers as a [collection](/docs/{{version}}/collections):
+响应可以被迭代、计数并作为数组访问。此外，`answer` 方法可用于检索单个答案，而 `collect` 方法以[集合](/docs/{{version}}/collections)形式返回所有答案：
 
 ```php
 $result->answer('urgent');
@@ -2887,9 +2887,9 @@ $result->meta->provider;
 ```
 
 <a name="classifying-images"></a>
-### Classifying Images
+### 对图像分类
 
-When using the OpenAI, OpenAI-compatible, Gemini, TypeSafe, or OpenRouter providers, images may be classified alongside the given content by passing them as the second argument to the `of` method. Images may be created using the same [file classes used for attachments](#attachments):
+使用 OpenAI、兼容 OpenAI、Gemini、TypeSafe 或 OpenRouter 服务提供者时，可以将图像作为第二个参数传递给 `of` 方法，从而与给定内容一起分类。图像可以使用与[附件所使用的文件类](#attachments)相同的类创建：
 
 ```php
 use Laravel\Ai\Classification;
@@ -2903,7 +2903,7 @@ $result = Classification::of('Inspect the product in this photo.', [
     ->classify(provider: 'openai');
 ```
 
-To refer to a specific image in a question, attach images with string keys. The SDK sends each image's key to the provider as its name:
+要在问题中引用特定的图像，请使用字符串键附加图像。SDK 会将每个图像的键作为其名称发送给服务提供者：
 
 ```php
 $result = Classification::of('Inspect the products in these photos.', [
@@ -2915,9 +2915,9 @@ $result = Classification::of('Inspect the products in these photos.', [
 ```
 
 <a name="yes-or-no-decisions"></a>
-### Yes or No Decisions
+### 是或否判定
 
-For a single yes or no decision, you may use the `decide` method available via Laravel's `Stringable` class, which returns a boolean instead of a full response. You may describe what a "yes" and a "no" mean, and specify the probability the answer must reach, which defaults to `0.5`:
+对于单个是或否判定，您可以使用 Laravel `Stringable` 类提供的 `decide` 方法，它返回布尔值而不是完整响应。您可以描述“是”和“否”的含义，并指定答案必须达到的概率，默认值为 `0.5`：
 
 ```php
 use Illuminate\Support\Str;
@@ -2933,11 +2933,11 @@ $spam = Str::of($message)->decide('Is this spam?', criteria: [
 ```
 
 <a name="choosing-from-collections"></a>
-### Choosing From Collections
+### 从集合中选择
 
-To quickly choose a single item from a list of options, you may use the `decide` method available on Laravel's `Collection` class. The method accepts a question and the text to classify, and returns the chosen item from the collection.
+要从选项列表中快速选择单个项目，您可以使用 Laravel `Collection` 类上的 `decide` 方法。该方法接受一个问题以及要分类的文本，并从集合中返回所选项目。
 
-Collections of strings and enums may be used directly, while other items should be named using the `by` argument. You may also provide a field, array of fields, or closure via the `describe` argument to give the model more detail about each option:
+字符串和枚举集合可以直接使用，而其他项目应使用 `by` 参数进行命名。您还可以通过 `describe` 参数提供字段、字段数组或闭包，以便为模型提供有关每个选项的更多细节：
 
 ```php
 $department = collect(['billing', 'technical', 'sales'])
@@ -2954,7 +2954,7 @@ $department = Department::all()->decide(
 );
 ```
 
-The description defined via the `describe` argument serves as the criteria the model uses to determine whether the text matches that option, which is helpful when an option's name alone is ambiguous. When a closure is provided to the `describe` argument, it receives each item and should return a string or array describing it:
+通过 `describe` 参数定义的描述充当模型用来确定文本是否匹配该选项的标准，这在仅凭选项名称有歧义时很有帮助。当向 `describe` 参数提供闭包时，它会接收每个项目，并应返回描述该项的字符串或数组：
 
 ```php
 $priority = collect(Priority::cases())->decide(
@@ -2964,7 +2964,7 @@ $priority = collect(Priority::cases())->decide(
 );
 ```
 
-When a collection of strings is keyed by strings, its keys are used as the options and its values as their descriptions, and the chosen key is returned. If a `threshold` is given and the probability of the chosen option is below it, `null` is returned:
+当字符串集合以字符串为键时，其键用作选项，其值用作描述，并返回所选的键。如果给定了 `threshold` 且所选选项的概率低于该值，则返回 `null`：
 
 ```php
 $department = collect([
@@ -2974,9 +2974,9 @@ $department = collect([
 ```
 
 <a name="files"></a>
-## Files
+## 文件
 
-The `Laravel\Ai\Files` class or the individual file classes may be used to store files with your AI provider for later use in conversations. This is useful for large documents or files you want to reference multiple times without re-uploading:
+`Laravel\Ai\Files` 类或各个文件类可用于将文件存储在您的 AI 服务提供者处，以便稍后在会话中使用。这对于大型文档或您希望多次引用而无需重新上传的文件很有用：
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -2997,7 +2997,7 @@ $response = Image::fromUrl('https://example.com/photo.jpg')->put();
 return $response->id;
 ```
 
-You may also store raw content or uploaded files:
+您也可以存储原始内容或上传的文件：
 
 ```php
 use Laravel\Ai\Files;
@@ -3010,7 +3010,7 @@ $stored = Document::fromString('Hello, World!', 'text/plain')->put();
 $stored = Document::fromUpload($request->file('document'))->put();
 ```
 
-Once a file has been stored, you may reference the file when generating text via agents instead of re-uploading the file:
+文件存储后，您可以在通过智能体生成文本时引用该文件，而不必重新上传：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3024,7 +3024,7 @@ $response = (new SalesCoach)->prompt(
 );
 ```
 
-To retrieve a previously stored file, use the `get` method on a file instance:
+要检索之前存储的文件，请使用文件实例上的 `get` 方法：
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3035,13 +3035,13 @@ $file->id;
 $file->mimeType();
 ```
 
-To delete a file from the provider, use the `delete` method:
+要从服务提供者删除文件，请使用 `delete` 方法：
 
 ```php
 Document::fromId('file-id')->delete();
 ```
 
-By default, the `Files` class uses the default AI provider configured in your application's `config/ai.php` configuration file. For most operations, you may specify a different provider using the `provider` argument:
+默认情况下，`Files` 类使用应用程序 `config/ai.php` 配置文件中配置的默认 AI 服务提供者。对于大多数操作，您可以使用 `provider` 参数指定不同的服务提供者：
 
 ```php
 $response = Document::fromPath(
@@ -3049,7 +3049,7 @@ $response = Document::fromPath(
 )->put(provider: Lab::Anthropic);
 ```
 
-You may pass provider-specific upload options using the `withProviderOptions` method. For example, you may set OpenAI's file `purpose`:
+您可以使用 `withProviderOptions` 方法传递服务提供者特定的上传选项。例如，您可以设置 OpenAI 文件的 `purpose`：
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3059,7 +3059,7 @@ $response = Document::fromPath('/home/laravel/knowledge.txt')
     ->put();
 ```
 
-To scope options per provider, pass a closure that receives the current provider:
+要为每个服务提供者限定选项，请传递一个接收当前服务提供者的闭包：
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3074,9 +3074,9 @@ $response = Document::fromPath('/home/laravel/training.jsonl')
 ```
 
 <a name="using-stored-files-in-conversations"></a>
-### Using Stored Files in Conversations
+### 在会话中使用已存储的文件
 
-Once a file has been stored with a provider, you may reference it in agent conversations using the `fromId` method on the `Document` or `Image` classes:
+文件与服务提供者一起存储后，您可以在智能体会话中使用 `Document` 或 `Image` 类上的 `fromId` 方法引用它：
 
 ```php
 use App\Ai\Agents\DocumentAnalyzer;
@@ -3093,7 +3093,7 @@ $response = (new DocumentAnalyzer)->prompt(
 );
 ```
 
-Similarly, stored images may be referenced using the `Image` class:
+同样，可以使用 `Image` 类引用已存储的图像：
 
 ```php
 use Laravel\Ai\Files;
@@ -3110,9 +3110,9 @@ $response = (new ImageAnalyzer)->prompt(
 ```
 
 <a name="vector-stores"></a>
-## Vector Stores
+## 向量存储
 
-Vector stores allow you to create searchable collections of files that can be used for retrieval-augmented generation (RAG). The `Laravel\Ai\Stores` class provides methods for creating, retrieving, and deleting vector stores:
+向量存储允许您创建可搜索的文件集合，用于检索增强生成（RAG）。`Laravel\Ai\Stores` 类提供了创建、检索和删除向量存储的方法：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3130,7 +3130,7 @@ $store = Stores::create(
 return $store->id;
 ```
 
-To retrieve an existing vector store by its ID, use the `get` method:
+要按 ID 检索现有向量存储，请使用 `get` 方法：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3143,7 +3143,7 @@ $store->fileCounts;
 $store->ready;
 ```
 
-To delete a vector store, use the `delete` method on the `Stores` class or the store instance:
+要删除向量存储，请使用 `Stores` 类或存储实例上的 `delete` 方法：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3158,9 +3158,9 @@ $store->delete();
 ```
 
 <a name="adding-files-to-stores"></a>
-### Adding Files to Stores
+### 向存储添加文件
 
-Once you have a vector store, you may add [files](#files) to it using the `add` method. Files added to a store are automatically indexed for semantic searching using the [file search provider tool](#file-search):
+拥有向量存储后，您可以使用 `add` 方法向其中添加[文件](#files)。添加到存储的文件会自动建立索引，以便使用[文件搜索服务提供者工具](#file-search)进行语义搜索：
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3181,11 +3181,11 @@ $document->id;
 $document->fileId;
 ```
 
-> **Note:** Typically, when adding previously stored files to vector stores, the returned document ID will match the file's previously assigned ID; however, some vector storage providers may return a new, different "document ID". Therefore, it's recommended that you always store both IDs in your database for future reference.
+> **注意：** 通常，在将之前存储的文件添加到向量存储时，返回的文档 ID 会与文件先前分配的 ID 相匹配；但是，某些向量存储服务提供者可能会返回一个新的、不同的“文档 ID”。因此，建议您始终将两个 ID 都存储在数据库中，以备将来参考。
 
-When adding a file to a Gemini store, Laravel waits for the import to finish so that the document is searchable once the call returns. A `Laravel\Ai\Exceptions\AiException` will be thrown if the import fails or exceeds five minutes, so you may wish to add Gemini files from a [queued job](/docs/{{version}}/queues).
+向 Gemini 存储添加文件时，Laravel 会等待导入完成，以便在调用返回后文档即可被搜索。如果导入失败或超过五分钟，将抛出 `Laravel\Ai\Exceptions\AiException`，因此您可能希望从[队列任务](/docs/{{version}}/queues)添加 Gemini 文件。
 
-You may attach metadata to files when adding them to a store. This metadata can later be used to filter search results when using the [file search provider tool](#file-search):
+在向存储添加文件时，您可以附带元数据。之后在使用[文件搜索服务提供者工具](#file-search)时，可以使用这些元数据筛选搜索结果：
 
 ```php
 $store->add(Document::fromPath('/path/to/document.pdf'), metadata: [
@@ -3195,24 +3195,24 @@ $store->add(Document::fromPath('/path/to/document.pdf'), metadata: [
 ]);
 ```
 
-To remove a file from a store, use the `remove` method:
+要从存储中移除文件，请使用 `remove` 方法：
 
 ```php
 $store->remove('file_id');
 ```
 
-Removing a file from a vector store does not remove it from the provider's [file storage](#files). To remove a file from the vector store and delete it permanently from file storage, use the `deleteFile` argument:
+从向量存储中移除文件并不会将其从服务提供者的[文件存储](#files)中移除。要从向量存储中移除文件并将其从文件存储中永久删除，请使用 `deleteFile` 参数：
 
 ```php
 $store->remove('file_abc123', deleteFile: true);
 ```
 
 <a name="listing-store-documents"></a>
-### Listing Store Documents
+### 列出存储中的文档
 
-**Supported providers:** OpenAI, Azure, Gemini
+**支持的服务提供者：** OpenAI、Azure、Gemini
 
-To list the documents in a store, use the `documents` method. This method returns a [lazy collection](/docs/{{version}}/collections#lazy-collections), so each page of documents is only requested from the provider as you iterate over the collection:
+要列出存储中的文档，请使用 `documents` 方法。该方法返回一个[惰性集合](/docs/{{version}}/collections#lazy-collections)，因此只有当您迭代集合时，才会从服务提供者请求每页文档：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3227,11 +3227,11 @@ foreach ($store->documents() as $document) {
 }
 ```
 
-The `status` property is a `Laravel\Ai\Enums\StoreDocumentStatus` enum value of `Completed`, `Pending`, or `Failed`, or `null` if the provider does not report a status. You may use the `completed` method to determine if the provider has finished processing a document. Any metadata that was attached when the file was added is returned as an array.
+`status` 属性是 `Laravel\Ai\Enums\StoreDocumentStatus` 枚举值 `Completed`、`Pending` 或 `Failed`，如果服务提供者未报告状态则为 `null`。您可以使用 `completed` 方法确定服务提供者是否已完成对文档的处理。添加文件时附带的任何元数据都会以数组形式返回。
 
-A document's ID is not always the same as the ID of the file it was created from, so you should pass the document itself, or its `id`, to the `remove` method. Gemini does not return the ID of the original file, so the `fileId` property will be `null` for Gemini stores.
+文档的 ID 并不总是与其来源文件的 ID 相同，因此您应该将文档本身或其 `id` 传递给 `remove` 方法。Gemini 不会返回原始文件的 ID，因此对于 Gemini 存储，`fileId` 属性将为 `null`。
 
-Since removing documents changes the pages returned by the provider, you should gather the documents you wish to remove using the `collect` method before removing them:
+由于移除文档会改变服务提供者返回的页面，您应该先使用 `collect` 方法收集要移除的文档，然后再移除它们：
 
 ```php
 use Laravel\Ai\Enums\StoreDocumentStatus;
@@ -3244,9 +3244,9 @@ $store->documents()
 ```
 
 <a name="usage"></a>
-## Usage
+## 用量
 
-Every response contains a `usage` property containing the token counts reported by the provider. The input and output counts are totals, so tokens counted as cached or reasoning tokens are also included in the total they belong to:
+每个响应都包含一个 `usage` 属性，其中包含服务提供者报告的令牌计数。输入和输出计数是总数，因此被计为缓存令牌或推理令牌的令牌也包含在它们所属的总数中：
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -3256,7 +3256,7 @@ $response->usage->outputTokens;
 $response->usage->totalTokens();
 ```
 
-Text generation returns a `Laravel\Ai\Responses\Data\TextUsage` instance, which breaks these totals down further. Each of these values will be `null`, rather than `0`, when the provider does not report it:
+文本生成返回一个 `Laravel\Ai\Responses\Data\TextUsage` 实例，它进一步细分这些总数。当服务提供者未报告某个值时，该值将为 `null` 而不是 `0`：
 
 ```php
 $response->usage->cacheReadInputTokens; // Subset of the input tokens read from a prompt cache...
@@ -3266,23 +3266,23 @@ $response->usage->reasoningTokens; // Subset of the output tokens spent on reaso
 $response->usage->uncachedInputTokens(); // Input tokens that were neither read from nor written to the cache...
 ```
 
-Cache reads, cache writes, and uncached input are billed at different rates, so you should price these three counts separately instead of using the input total alone.
+缓存读取、缓存写入和未缓存输入按不同费率计费，因此您应该分别核算这三个计数，而不是仅使用输入总数。
 
-The remaining capabilities return a usage object containing the counts specific to them:
+其余功能返回一个包含其特定计数的用量对象：
 
 <div class="overflow-auto">
 
-| Capability | Usage object | Adds |
+| 功能 | 用量对象 | 增加 |
 |---|---|---|
-| Text, classification | `TextUsage` | Cache read, cache write, and reasoning tokens |
-| Images | `ImageUsage` | `imageInputTokens` and `imageOutputTokens` |
-| Transcription | `TranscriptionUsage` | `audioSeconds`, the duration of the transcribed audio |
-| Reranking | `RerankingUsage` | `searchUnits`, which some providers bill instead of tokens |
-| Audio, embeddings | `Usage` | |
+| 文本、分类 | `TextUsage` | 缓存读取、缓存写入和推理令牌 |
+| 图像 | `ImageUsage` | `imageInputTokens` 和 `imageOutputTokens` |
+| 转录 | `TranscriptionUsage` | `audioSeconds`，被转录音频的时长 |
+| 重排序 | `RerankingUsage` | `searchUnits`，某些服务提供者以此代替令牌计费 |
+| 音频、嵌入 | `Usage` | |
 
 </div>
 
-Not every provider reports every count, and counts that a provider does not report will be `null`:
+并非每个服务提供者都会报告每个计数，服务提供者未报告的计数将为 `null`：
 
 ```php
 use Laravel\Ai\Image;
@@ -3294,9 +3294,9 @@ Transcription::fromPath('/home/laravel/meeting.mp3')->generate()->usage->audioSe
 ```
 
 <a name="failover"></a>
-## Failover
+## 故障转移
 
-When prompting or generating other media, you may provide an array of providers / models to automatically failover to a backup provider / model if a service interruption or rate limit is encountered on the primary provider:
+在发送提示或生成其他媒体时，您可以提供服务者 / 模型数组，以便在主服务提供者遇到服务中断或速率限制时自动故障转移到备用服务提供者 / 模型：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3312,9 +3312,9 @@ $image = Image::of('A donut sitting on the kitchen counter')
     ->generate(provider: [Lab::Gemini, Lab::xAI]);
 ```
 
-Failover only occurs when a `FailoverableException` is thrown — such as a rate limit (`RateLimitedException`), an overloaded or unavailable provider (`ProviderOverloadedException`), or insufficient credits (`InsufficientCreditsException`). Ordinary errors, like a validation or bad request error, will not trigger failover.
+仅当抛出 `FailoverableException` 时才会进行故障转移——例如速率限制（`RateLimitedException`）、服务提供者过载或不可用（`ProviderOverloadedException`），或额度不足（`InsufficientCreditsException`）。普通错误（例如验证错误或错误请求错误）不会触发故障转移。
 
-When you pass a plain list of providers, such as `[Lab::OpenAI, Lab::Anthropic]`, each provider uses its default model. To specify a particular model for each provider in the failover chain, pass an associative array keyed by the provider, using the `Lab` enum's `value` as the key (enum cases cannot be used directly as PHP array keys):
+当您传递纯服务提供者列表（例如 `[Lab::OpenAI, Lab::Anthropic]`）时，每个服务提供者使用其默认模型。要为故障转移链中的每个服务提供者指定特定模型，请传递一个以服务提供者为键的关联数组，使用 `Lab` 枚举的 `value` 作为键（枚举用例不能直接用作 PHP 数组键）：
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3329,14 +3329,14 @@ $response = (new SalesCoach)->prompt(
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-When faking queued image, audio, transcription, or embeddings generation, any `then` callback registered on the queued generation will be invoked with the faked response, allowing you to test the logic contained within the callback. If you would prefer that these callbacks are not invoked, you may fake the queue using `Queue::fake()` as well.
+伪造队列中的图像、音频、转录或嵌入生成时，队列生成上注册的任何 `then` 回调都会以伪造的响应被调用，使您可以测试回调中包含的逻辑。如果您希望不调用这些回调，也可以使用 `Queue::fake()` 伪造队列。
 
 <a name="testing-agents"></a>
-### Agents
+### 智能体
 
-To fake an agent's responses during tests, call the `fake` method on the agent class. You may optionally provide an array of responses or a closure:
+要在测试期间伪造智能体的响应，请在智能体类上调用 `fake` 方法。您可以选择提供响应数组或闭包：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3356,7 +3356,7 @@ SalesCoach::fake(function (string $prompt) {
 });
 ```
 
-When faking an agent that returns structured output, you may provide arrays as responses. The agent will return a structured response containing the given data:
+伪造返回结构化输出的智能体时，您可以提供数组作为响应。智能体将返回包含给定数据的结构化响应：
 
 ```php
 SalesCoach::fake([
@@ -3364,7 +3364,7 @@ SalesCoach::fake([
 ]);
 ```
 
-You may also fake a response that is awaiting tool approval:
+您也可以伪造正在等待工具审批的响应：
 
 ```php
 use Laravel\Ai\Approvals\PendingApproval;
@@ -3386,7 +3386,7 @@ $response = (new FileAssistant)->prompt('Delete the invoice.');
 $response->hasPendingApprovals(); // true
 ```
 
-In addition, you can fake a response that includes reasoning. The fake emits reasoning events, so the reasoning is reported on streamed runs as well:
+此外，您可以伪造包含推理的响应。伪造会发出推理事件，因此推理也会在流式运行中报告：
 
 ```php
 use Laravel\Ai\Responses\AgentResponse;
@@ -3404,9 +3404,9 @@ foreach ($response as $event) {
 $response->reasoning; // 'They asked about pricing.'
 ```
 
-> **Note:** When `Agent::fake()` is invoked on an agent that returns structured output and fake output was not explicitly provided, Laravel will automatically generate fake data that matches your agent's defined output schema.
+> **注意：** 当对返回结构化输出的智能体调用 `Agent::fake()` 且未显式提供伪造输出时，Laravel 会自动生成与智能体定义的输出架构匹配的伪造数据。
 
-After prompting the agent, you may make assertions about the prompts that were received:
+提示智能体后，您可以对收到的提示进行断言：
 
 ```php
 use Laravel\Ai\Prompts\AgentPrompt;
@@ -3424,7 +3424,7 @@ SalesCoach::assertNotPrompted('Missing prompt');
 SalesCoach::assertNeverPrompted();
 ```
 
-When asserting an approval continuation, you may inspect the prompt's approval decisions:
+断言审批继续时，您可以检查提示的审批决定：
 
 ```php
 use Laravel\Ai\Approvals\Decisions;
@@ -3442,7 +3442,7 @@ FileAssistant::assertPrompted(function (AgentPrompt $prompt) {
 });
 ```
 
-For queued agent invocations, use the queued assertion methods:
+对于队列中的智能体调用，请使用队列断言方法：
 
 ```php
 use Laravel\Ai\QueuedAgentPrompt;
@@ -3458,16 +3458,16 @@ SalesCoach::assertNotQueued('Missing prompt');
 SalesCoach::assertNeverQueued();
 ```
 
-To ensure all agent invocations have a corresponding fake response, you may use `preventStrayPrompts`. If an agent is invoked without a defined fake response, an exception will be thrown:
+要确保所有智能体调用都有对应的伪造响应，您可以使用 `preventStrayPrompts`。如果在没有定义伪造响应的情况下调用智能体，将抛出异常：
 
 ```php
 SalesCoach::fake()->preventStrayPrompts();
 ```
 
 <a name="testing-images"></a>
-### Images
+### 图像
 
-Image generations may be faked by invoking the `fake` method on the `Image` class. Once image has been faked, various assertions may be performed against the recorded image generation prompts:
+可以通过在 `Image` 类上调用 `fake` 方法来伪造图像生成。一旦图像已被伪造，就可以对记录的图像生成提示执行各种断言：
 
 ```php
 use Laravel\Ai\Image;
@@ -3489,7 +3489,7 @@ Image::fake(function (ImagePrompt $prompt) {
 });
 ```
 
-After generating images, you may make assertions about the prompts that were received:
+生成图像后，您可以对收到的提示进行断言：
 
 ```php
 Image::assertGenerated(function (ImagePrompt $prompt) {
@@ -3503,7 +3503,7 @@ Image::assertNotGenerated(
 Image::assertNothingGenerated();
 ```
 
-For queued image generations, use the queued assertion methods:
+对于队列中的图像生成，请使用队列断言方法：
 
 ```php
 Image::assertQueued(
@@ -3517,16 +3517,16 @@ Image::assertNotQueued(
 Image::assertNothingQueued();
 ```
 
-To ensure all image generations have a corresponding fake response, you may use `preventStrayImages`. If an image is generated without a defined fake response, an exception will be thrown:
+要确保所有图像生成都有对应的伪造响应，您可以使用 `preventStrayImages`。如果在没有定义伪造响应的情况下生成图像，将抛出异常：
 
 ```php
 Image::fake()->preventStrayImages();
 ```
 
 <a name="testing-audio"></a>
-### Audio
+### 音频
 
-Audio generations may be faked by invoking the `fake` method on the `Audio` class. Once audio has been faked, various assertions may be performed against the recorded audio generation prompts:
+可以通过在 `Audio` 类上调用 `fake` 方法来伪造音频生成。一旦音频已被伪造，就可以对记录的音频生成提示执行各种断言：
 
 ```php
 use Laravel\Ai\Audio;
@@ -3548,7 +3548,7 @@ Audio::fake(function (AudioPrompt $prompt) {
 });
 ```
 
-After generating audio, you may make assertions about the prompts that were received:
+生成音频后，您可以对收到的提示进行断言：
 
 ```php
 Audio::assertGenerated(function (AudioPrompt $prompt) {
@@ -3562,7 +3562,7 @@ Audio::assertNotGenerated(
 Audio::assertNothingGenerated();
 ```
 
-For queued audio generations, use the queued assertion methods:
+对于队列中的音频生成，请使用队列断言方法：
 
 ```php
 Audio::assertQueued(
@@ -3576,16 +3576,16 @@ Audio::assertNotQueued(
 Audio::assertNothingQueued();
 ```
 
-To ensure all audio generations have a corresponding fake response, you may use `preventStrayAudio`. If audio is generated without a defined fake response, an exception will be thrown:
+要确保所有音频生成都有对应的伪造响应，您可以使用 `preventStrayAudio`。如果在没有定义伪造响应的情况下生成音频，将抛出异常：
 
 ```php
 Audio::fake()->preventStrayAudio();
 ```
 
 <a name="testing-transcriptions"></a>
-### Transcriptions
+### 转录
 
-Transcription generations may be faked by invoking the `fake` method on the `Transcription` class. Once transcription has been faked, various assertions may be performed against the recorded transcription generation prompts:
+可以通过在 `Transcription` 类上调用 `fake` 方法来伪造转录生成。一旦转录已被伪造，就可以对记录的转录生成提示执行各种断言：
 
 ```php
 use Laravel\Ai\Transcription;
@@ -3607,7 +3607,7 @@ Transcription::fake(function (TranscriptionPrompt $prompt) {
 });
 ```
 
-After generating transcriptions, you may make assertions about the prompts that were received:
+生成转录后，您可以对收到的提示进行断言：
 
 ```php
 Transcription::assertGenerated(function (TranscriptionPrompt $prompt) {
@@ -3621,7 +3621,7 @@ Transcription::assertNotGenerated(
 Transcription::assertNothingGenerated();
 ```
 
-For queued transcription generations, use the queued assertion methods:
+对于队列中的转录生成，请使用队列断言方法：
 
 ```php
 Transcription::assertQueued(
@@ -3635,16 +3635,16 @@ Transcription::assertNotQueued(
 Transcription::assertNothingQueued();
 ```
 
-To ensure all transcription generations have a corresponding fake response, you may use `preventStrayTranscriptions`. If a transcription is generated without a defined fake response, an exception will be thrown:
+要确保所有转录生成都有对应的伪造响应，您可以使用 `preventStrayTranscriptions`。如果在没有定义伪造响应的情况下生成转录，将抛出异常：
 
 ```php
 Transcription::fake()->preventStrayTranscriptions();
 ```
 
 <a name="testing-embeddings"></a>
-### Embeddings
+### 嵌入
 
-Embeddings generations may be faked by invoking the `fake` method on the `Embeddings` class. Once embeddings has been faked, various assertions may be performed against the recorded embeddings generation prompts:
+可以通过在 `Embeddings` 类上调用 `fake` 方法来伪造嵌入生成。一旦嵌入已被伪造，就可以对记录的嵌入生成提示执行各种断言：
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -3669,7 +3669,7 @@ Embeddings::fake(function (EmbeddingsPrompt $prompt) {
 });
 ```
 
-After generating embeddings, you may make assertions about the prompts that were received:
+生成嵌入后，您可以对收到的提示进行断言：
 
 ```php
 Embeddings::assertGenerated(function (EmbeddingsPrompt $prompt) {
@@ -3683,7 +3683,7 @@ Embeddings::assertNotGenerated(
 Embeddings::assertNothingGenerated();
 ```
 
-For queued embeddings generations, use the queued assertion methods:
+对于队列中的嵌入生成，请使用队列断言方法：
 
 ```php
 Embeddings::assertQueued(
@@ -3697,16 +3697,16 @@ Embeddings::assertNotQueued(
 Embeddings::assertNothingQueued();
 ```
 
-To ensure all embeddings generations have a corresponding fake response, you may use `preventStrayEmbeddings`. If embeddings are generated without a defined fake response, an exception will be thrown:
+要确保所有嵌入生成都有对应的伪造响应，您可以使用 `preventStrayEmbeddings`。如果在没有定义伪造响应的情况下生成嵌入，将抛出异常：
 
 ```php
 Embeddings::fake()->preventStrayEmbeddings();
 ```
 
 <a name="testing-reranking"></a>
-### Reranking
+### 重排序
 
-Reranking operations may be faked by invoking the `fake` method on the `Reranking` class:
+可以通过在 `Reranking` 类上调用 `fake` 方法来伪造重排序操作：
 
 ```php
 use Laravel\Ai\Reranking;
@@ -3725,7 +3725,7 @@ Reranking::fake([
 ]);
 ```
 
-After reranking, you may make assertions about the operations that were performed:
+重排序后，您可以对执行的操作进行断言：
 
 ```php
 Reranking::assertReranked(function (RerankingPrompt $prompt) {
@@ -3740,9 +3740,9 @@ Reranking::assertNothingReranked();
 ```
 
 <a name="testing-classification"></a>
-### Classification
+### 分类
 
-Classification may be faked by invoking the `fake` method on the `Classification` class. If no custom responses are provided, Laravel will automatically generate answers that match the shape of each question:
+可以通过在 `Classification` 类上调用 `fake` 方法来伪造分类。如果未提供自定义响应，Laravel 将自动生成与每个问题的形状相匹配的答案：
 
 ```php
 use Laravel\Ai\Classification;
@@ -3771,9 +3771,9 @@ Classification::fake(fn (ClassificationPrompt $prompt) => [
 ]);
 ```
 
-Questions that are omitted from a fake response will still receive a generated answer, so your tests only need to provide the answers they make assertions against.
+伪造响应中省略的问题仍会收到生成的答案，因此您的测试只需提供它们要断言的那些答案。
 
-After classifying, you may make assertions about the operations that were performed:
+分类后，您可以对执行的操作进行断言：
 
 ```php
 Classification::assertClassified(function (ClassificationPrompt $prompt) {
@@ -3788,9 +3788,9 @@ Classification::assertNothingClassified();
 ```
 
 <a name="testing-files"></a>
-### Files
+### 文件
 
-File operations may be faked by invoking the `fake` method on the `Files` class:
+可以通过在 `Files` 类上调用 `fake` 方法来伪造文件操作：
 
 ```php
 use Laravel\Ai\Files;
@@ -3798,7 +3798,7 @@ use Laravel\Ai\Files;
 Files::fake();
 ```
 
-Once file operations have been faked, you may make assertions about the uploads and deletions that occurred:
+一旦文件操作已被伪造，就可以对发生的上传和删除进行断言：
 
 ```php
 use Laravel\Ai\Contracts\Files\StorableFile;
@@ -3822,7 +3822,7 @@ Files::assertNotStored(fn (StorableFile $file) =>
 Files::assertNothingStored();
 ```
 
-For asserting against file deletions, you may pass a file ID:
+要对文件删除进行断言，您可以传递文件 ID：
 
 ```php
 Files::assertDeleted('file-id');
@@ -3831,9 +3831,9 @@ Files::assertNothingDeleted();
 ```
 
 <a name="testing-vector-stores"></a>
-### Vector Stores
+### 向量存储
 
-Vector store operations may be faked by invoking the `fake` method on the `Stores` class. Faking stores will also fake [file operations](#files) automatically:
+可以通过在 `Stores` 类上调用 `fake` 方法来伪造向量存储操作。伪造存储也会自动伪造[文件操作](#files)：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3841,7 +3841,7 @@ use Laravel\Ai\Stores;
 Stores::fake();
 ```
 
-Once store operations have been faked, you may make assertions about the stores that were created or deleted:
+一旦存储操作已被伪造，就可以对创建或删除的存储进行断言：
 
 ```php
 use Laravel\Ai\Stores;
@@ -3861,7 +3861,7 @@ Stores::assertNotCreated('Other Store');
 Stores::assertNothingCreated();
 ```
 
-For asserting against store deletions, you may provide the store ID:
+要对存储删除进行断言，您可以提供存储 ID：
 
 ```php
 Stores::assertDeleted('store_id');
@@ -3869,7 +3869,7 @@ Stores::assertNotDeleted('other_store_id');
 Stores::assertNothingDeleted();
 ```
 
-To assert files were added or removed from a store, use the assertion methods on a given `Store` instance:
+要断言文件已添加到存储或从存储中移除，请使用给定 `Store` 实例上的断言方法：
 
 ```php
 Stores::fake();
@@ -3888,7 +3888,7 @@ $store->assertNotAdded('other_file_id');
 $store->assertNotRemoved('other_file_id');
 ```
 
-If a file is stored in the provider's [file storage](#files) and added to a vector store in the same request, you may not know the file's provider ID. In this case, you can pass a closure to the `assertAdded` method to assert against the content of the added file:
+如果文件存储于服务提供者的[文件存储](#files)并在同一请求中添加到了向量存储，您可能不知道文件的提供者 ID。在这种情况下，您可以向 `assertAdded` 方法传递闭包，对添加文件的内容进行断言：
 
 ```php
 use Laravel\Ai\Contracts\Files\StorableFile;
@@ -3900,7 +3900,7 @@ $store->assertAdded(fn (StorableFile $file) => $file->name() === 'hello.txt');
 $store->assertAdded(fn (StorableFile $file) => $file->content() === 'Hello, World!');
 ```
 
-When store operations are faked, files added to a store are returned by the store's `documents` method, and removed files are not. You may also seed a fake store with documents using the `withDocuments` method, which accepts file IDs or `StoreDocument` instances:
+伪造存储操作时，添加到存储的文件会由存储的 `documents` 方法返回，而已移除的文件则不会返回。您还可以使用 `withDocuments` 方法为伪造存储填充文档，该方法接受文件 ID 或 `StoreDocument` 实例：
 
 ```php
 use Laravel\Ai\Enums\StoreDocumentStatus;
@@ -3916,9 +3916,9 @@ $documents = Stores::get('store_id')->documents();
 ```
 
 <a name="events"></a>
-## Events
+## 事件
 
-The Laravel AI SDK dispatches a variety of [events](/docs/{{version}}/events), including:
+Laravel AI SDK 会派发各种[事件](/docs/{{version}}/events)，包括：
 
 - `AddingFileToStore`
 - `AddingFileToStoreFailed`
@@ -3968,4 +3968,4 @@ The Laravel AI SDK dispatches a variety of [events](/docs/{{version}}/events), i
 - `TranscriptionFailed`
 - `TranscriptionGenerated`
 
-You can listen to any of these events to log or store AI SDK usage information.
+您可以监听这些事件中的任何一个，以记录或存储 AI SDK 的使用信息。
