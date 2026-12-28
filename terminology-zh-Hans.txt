@@ -93,3 +93,8 @@
 # cache store = 缓存存储 / cache item = 缓存项 / memoization = 记忆化 / owner token = 所有者令牌
 # failover = 故障转移 / stale-while-revalidate は英語のまま（初出は括注）
 #
+# 翻訳中に確定した用語（第11波・2026-12-29）
+# scoping = 作用域限定 / single action = 单动作 / singleton = 单例
+# passkey = 通行密钥 / two-factor authentication = 双因素认证 / WebAuthn ceremony = WebAuthn 仪式
+# canonical URL = 规范 URL / breadcrumbs = 面包屑导航 / discovery = 发现
+#

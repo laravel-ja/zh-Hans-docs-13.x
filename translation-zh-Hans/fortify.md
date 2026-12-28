@@ -1,104 +1,104 @@
 # Laravel Fortify
 
-- [Introduction](#introduction)
-    - [What is Fortify?](#what-is-fortify)
-    - [When Should I Use Fortify?](#when-should-i-use-fortify)
-- [Installation](#installation)
-    - [Fortify Features](#fortify-features)
-    - [Disabling Views](#disabling-views)
-- [Authentication](#authentication)
-    - [Customizing User Authentication](#customizing-user-authentication)
-    - [Customizing the Authentication Pipeline](#customizing-the-authentication-pipeline)
-    - [Customizing Redirects](#customizing-authentication-redirects)
-- [Two-Factor Authentication](#two-factor-authentication)
-    - [Enabling Two-Factor Authentication](#enabling-two-factor-authentication)
-    - [Authenticating With Two-Factor Authentication](#authenticating-with-two-factor-authentication)
-    - [Disabling Two-Factor Authentication](#disabling-two-factor-authentication)
-- [Passkeys](#passkeys)
-    - [Enabling Passkeys](#enabling-passkeys)
-    - [JavaScript Client](#passkeys-javascript-client)
-    - [Authenticating With Passkeys](#authenticating-with-passkeys)
-    - [Confirming Password With Passkeys](#confirming-password-with-passkeys)
-    - [Registering Passkeys](#registering-passkeys)
-    - [Deleting Passkeys](#deleting-passkeys)
-- [Registration](#registration)
-    - [Customizing Registration](#customizing-registration)
-- [Password Reset](#password-reset)
-    - [Requesting a Password Reset Link](#requesting-a-password-reset-link)
-    - [Resetting the Password](#resetting-the-password)
-    - [Customizing Password Resets](#customizing-password-resets)
-- [Email Verification](#email-verification)
-    - [Protecting Routes](#protecting-routes)
-- [Password Confirmation](#password-confirmation)
+- [简介](#introduction)
+    - [什么是 Fortify？](#what-is-fortify)
+    - [何时应该使用 Fortify？](#when-should-i-use-fortify)
+- [安装](#installation)
+    - [Fortify 功能](#fortify-features)
+    - [禁用视图](#disabling-views)
+- [认证](#authentication)
+    - [自定义用户认证](#customizing-user-authentication)
+    - [自定义认证管道](#customizing-the-authentication-pipeline)
+    - [自定义重定向](#customizing-authentication-redirects)
+- [双因素认证](#two-factor-authentication)
+    - [启用双因素认证](#enabling-two-factor-authentication)
+    - [使用双因素认证进行认证](#authenticating-with-two-factor-authentication)
+    - [禁用双因素认证](#disabling-two-factor-authentication)
+- [通行密钥](#passkeys)
+    - [启用通行密钥](#enabling-passkeys)
+    - [JavaScript 客户端](#passkeys-javascript-client)
+    - [使用通行密钥进行认证](#authenticating-with-passkeys)
+    - [使用通行密钥确认密码](#confirming-password-with-passkeys)
+    - [注册通行密钥](#registering-passkeys)
+    - [删除通行密钥](#deleting-passkeys)
+- [注册](#registration)
+    - [自定义注册](#customizing-registration)
+- [密码重置](#password-reset)
+    - [请求密码重置链接](#requesting-a-password-reset-link)
+    - [重置密码](#resetting-the-password)
+    - [自定义密码重置](#customizing-password-resets)
+- [电子邮件验证](#email-verification)
+    - [保护路由](#protecting-routes)
+- [密码确认](#password-confirmation)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Fortify](https://github.com/laravel/fortify) is a frontend agnostic authentication backend implementation for Laravel. Fortify registers the routes and controllers needed to implement all of Laravel's authentication features, including login, registration, password reset, email verification, and more. After installing Fortify, you may run the `route:list` Artisan command to see the routes that Fortify has registered.
+[Laravel Fortify](https://github.com/laravel/fortify) 是一个与前端无关的 Laravel 认证后端实现。Fortify 注册实现 Laravel 所有认证功能所需的路由和控制器，包括登录、注册、密码重置、电子邮件验证等。安装 Fortify 后，您可以运行 `route:list` Artisan 命令来查看 Fortify 已注册的路由。
 
-Since Fortify does not provide its own user interface, it is meant to be paired with your own user interface which makes requests to the routes it registers. We will discuss exactly how to make requests to these routes in the remainder of this documentation.
+由于 Fortify 不提供自己的用户界面，它旨在与您自己的用户界面配合使用，由您的用户界面向其注册的路由发出请求。在本文档的其余部分中，我们将详细讨论如何向这些路由发出请求。
 
 > [!NOTE]
-> Remember, Fortify is a package that is meant to give you a head start implementing Laravel's authentication features. **You are not required to use it.** You are always free to manually interact with Laravel's authentication services by following the documentation available in the [authentication](/docs/{{version}}/authentication), [password reset](/docs/{{version}}/passwords), and [email verification](/docs/{{version}}/verification) documentation.
+> 请记住，Fortify 是一个旨在帮助您快速开始实现 Laravel 认证功能的软件包。**您并不被要求必须使用它。** 您始终可以自由地按照[认证](/docs/{{version}}/authentication)、[密码重置](/docs/{{version}}/passwords) 和[电子邮件验证](/docs/{{version}}/verification) 文档中提供的说明，手动与 Laravel 的认证服务进行交互。
 
 <a name="what-is-fortify"></a>
-### What is Fortify?
+### 什么是 Fortify？
 
-As mentioned previously, Laravel Fortify is a frontend agnostic authentication backend implementation for Laravel. Fortify registers the routes and controllers needed to implement all of Laravel's authentication features, including login, registration, password reset, email verification, and more.
+如前所述，Laravel Fortify 是一个与前端无关的 Laravel 认证后端实现。Fortify 注册实现 Laravel 所有认证功能所需的路由和控制器，包括登录、注册、密码重置、电子邮件验证等。
 
-**You are not required to use Fortify in order to use Laravel's authentication features.** You are always free to manually interact with Laravel's authentication services by following the documentation available in the [authentication](/docs/{{version}}/authentication), [password reset](/docs/{{version}}/passwords), and [email verification](/docs/{{version}}/verification) documentation.
+**要使用 Laravel 的认证功能，并不要求您使用 Fortify。** 您始终可以自由地按照[认证](/docs/{{version}}/authentication)、[密码重置](/docs/{{version}}/passwords) 和[电子邮件验证](/docs/{{version}}/verification) 文档中提供的说明，手动与 Laravel 的认证服务进行交互。
 
-If you are new to Laravel, you may wish to explore [our application starter kits](/docs/{{version}}/starter-kits). Laravel's application starter kits use Fortify internally to provide authentication scaffolding for your application that includes a user interface built with [Tailwind CSS](https://tailwindcss.com). This allows you to study and get comfortable with Laravel's authentication features.
+如果您是 Laravel 新手，您可能希望探索[我们的应用程序入门套件](/docs/{{version}}/starter-kits)。Laravel 的应用程序入门套件在内部使用 Fortify 为您的应用程序提供认证脚手架，其中包括使用 [Tailwind CSS](https://tailwindcss.com) 构建的用户界面。这使您可以学习并熟悉 Laravel 的认证功能。
 
-Laravel Fortify essentially takes the routes and controllers of our application starter kits and offers them as a package that does not include a user interface. This allows you to still quickly scaffold the backend implementation of your application's authentication layer without being tied to any particular frontend opinions.
+Laravel Fortify 本质上是将我们应用程序入门套件的路由和控制器作为一个不包含用户界面的软件包提供出来。这使您仍然可以快速地为应用程序的认证层搭建后端实现的脚手架，而不必受制于任何特定的前端主张。
 
 <a name="when-should-i-use-fortify"></a>
-### When Should I Use Fortify?
+### 何时应该使用 Fortify？
 
-You may be wondering when it is appropriate to use Laravel Fortify. First, if you are using one of Laravel's [application starter kits](/docs/{{version}}/starter-kits), you do not need to install Laravel Fortify since all of Laravel's application starter kits use Fortify and already provide a full authentication implementation.
+您可能想知道什么时候适合使用 Laravel Fortify。首先，如果您正在使用 Laravel 的某个[应用程序入门套件](/docs/{{version}}/starter-kits)，则无需安装 Laravel Fortify，因为 Laravel 的所有应用程序入门套件都使用 Fortify，并且已经提供了完整的认证实现。
 
-If you are not using an application starter kit and your application needs authentication features, you have two options: manually implement your application's authentication features or use Laravel Fortify to provide the backend implementation of these features.
+如果您没有使用应用程序入门套件，而您的应用程序需要认证功能，您有两种选择：手动实现应用程序的认证功能，或者使用 Laravel Fortify 来提供这些功能的后端实现。
 
-If you choose to install Fortify, your user interface will make requests to Fortify's authentication routes that are detailed in this documentation in order to authenticate and register users.
+如果您选择安装 Fortify，您的用户界面将向本文档中详述的 Fortify 认证路由发出请求，以便对用户进行认证和注册。
 
-If you choose to manually interact with Laravel's authentication services instead of using Fortify, you may do so by following the documentation available in the [authentication](/docs/{{version}}/authentication), [password reset](/docs/{{version}}/passwords), and [email verification](/docs/{{version}}/verification) documentation.
+如果您选择手动与 Laravel 的认证服务进行交互而不是使用 Fortify，您可以按照[认证](/docs/{{version}}/authentication)、[密码重置](/docs/{{version}}/passwords) 和[电子邮件验证](/docs/{{version}}/verification) 文档中提供的说明进行操作。
 
 <a name="laravel-fortify-and-laravel-sanctum"></a>
-#### Laravel Fortify and Laravel Sanctum
+#### Laravel Fortify 与 Laravel Sanctum
 
-Some developers become confused regarding the difference between [Laravel Sanctum](/docs/{{version}}/sanctum) and Laravel Fortify. Because the two packages solve two different but related problems, Laravel Fortify and Laravel Sanctum are not mutually exclusive or competing packages.
+有些开发者会对 [Laravel Sanctum](/docs/{{version}}/sanctum) 与 Laravel Fortify 之间的区别感到困惑。由于这两个软件包解决的是两个不同但相关的问题，因此 Laravel Fortify 和 Laravel Sanctum 并不是互斥或相互竞争的软件包。
 
-Laravel Sanctum is only concerned with managing API tokens and authenticating existing users using session cookies or tokens. Sanctum does not provide any routes that handle user registration, password reset, etc.
+Laravel Sanctum 只关注管理 API 令牌，以及使用会话 Cookie 或令牌对现有用户进行认证。Sanctum 不提供任何处理用户注册、密码重置等的路由。
 
-If you are attempting to manually build the authentication layer for an application that offers an API or serves as the backend for a single-page application, it is entirely possible that you will utilize both Laravel Fortify (for user registration, password reset, etc.) and Laravel Sanctum (API token management, session authentication).
+如果您试图为一个提供 API 或作为单页应用后端的应用程序手动构建认证层，您完全可能同时使用 Laravel Fortify（用于用户注册、密码重置等）和 Laravel Sanctum（API 令牌管理、会话认证）。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-To get started, install Fortify using the Composer package manager:
+首先，使用 Composer 包管理器安装 Fortify：
 
 ```shell
 composer require laravel/fortify
 ```
 
-Next, publish Fortify's resources using the `fortify:install` Artisan command:
+接下来，使用 `fortify:install` Artisan 命令发布 Fortify 的资源：
 
 ```shell
 php artisan fortify:install
 ```
 
-This command will publish Fortify's actions to your `app/Actions` directory, which will be created if it does not exist. In addition, the `FortifyServiceProvider`, configuration file, and all necessary database migrations will be published.
+该命令将把 Fortify 的操作发布到您的 `app/Actions` 目录，如果该目录不存在，将会创建它。此外，`FortifyServiceProvider`、配置文件和所有必要的数据库迁移也将被发布。
 
-Next, you should migrate your database:
+接下来，您应该迁移您的数据库：
 
 ```shell
 php artisan migrate
 ```
 
 <a name="fortify-features"></a>
-### Fortify Features
+### Fortify 功能
 
-The `fortify` configuration file contains a `features` configuration array. This array defines which backend routes / features Fortify will expose by default. We recommend that you only enable the following features, which are the basic authentication features provided by most Laravel applications:
+`fortify` 配置文件包含一个 `features` 配置数组。该数组定义了 Fortify 默认将公开哪些后端路由/功能。我们建议您只启用以下功能，这些是大多数 Laravel 应用程序提供的基本认证功能：
 
 ```php
 'features' => [
@@ -109,25 +109,25 @@ The `fortify` configuration file contains a `features` configuration array. This
 ```
 
 <a name="disabling-views"></a>
-### Disabling Views
+### 禁用视图
 
-By default, Fortify defines routes that are intended to return views, such as a login screen or registration screen. However, if you are building a JavaScript driven single-page application, you may not need these routes. For that reason, you may disable these routes entirely by setting the `views` configuration value within your application's `config/fortify.php` configuration file to `false`:
+默认情况下，Fortify 定义了旨在返回视图的路由，例如登录屏幕或注册屏幕。然而，如果您正在构建一个由 JavaScript 驱动的单页应用，您可能不需要这些路由。因此，您可以通过将应用程序的 `config/fortify.php` 配置文件中的 `views` 配置值设置为 `false` 来完全禁用这些路由：
 
 ```php
 'views' => false,
 ```
 
 <a name="disabling-views-and-password-reset"></a>
-#### Disabling Views and Password Reset
+#### 禁用视图与密码重置
 
-If you choose to disable Fortify's views and you will be implementing password reset features for your application, you should still define a route named `password.reset` that is responsible for displaying your application's "reset password" view. This is necessary because Laravel's `Illuminate\Auth\Notifications\ResetPassword` notification will generate the password reset URL via the `password.reset` named route.
+如果您选择禁用 Fortify 的视图，并且将为您的应用程序实现密码重置功能，您仍然应该定义一个名为 `password.reset` 的路由，负责显示应用程序的“重置密码”视图。这是必需的，因为 Laravel 的 `Illuminate\Auth\Notifications\ResetPassword` 通知将通过 `password.reset` 命名路由生成密码重置 URL。
 
 <a name="authentication"></a>
-## Authentication
+## 认证
 
-To get started, we need to instruct Fortify how to return our "login" view. Remember, Fortify is a headless authentication library. If you would like a frontend implementation of Laravel's authentication features that are already completed for you, you should use an [application starter kit](/docs/{{version}}/starter-kits).
+要开始使用，我们需要告诉 Fortify 如何返回我们的“登录”视图。请记住，Fortify 是一个无头认证库。如果您想要一个已经为您完成的 Laravel 认证功能的前端实现，您应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
-All of the authentication view's rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\FortifyServiceProvider` class. Fortify will take care of defining the `/login` route that returns this view:
+所有认证视图的渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法。Fortify 将负责定义返回此视图的 `/login` 路由：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -145,18 +145,18 @@ public function boot(): void
 }
 ```
 
-Your login template should include a form that makes a POST request to `/login`. The `/login` endpoint expects a string `email` / `username` and a `password`. The name of the email / username field should match the `username` value within the `config/fortify.php` configuration file. In addition, a boolean `remember` field may be provided to indicate that the user would like to use the "remember me" functionality provided by Laravel.
+您的登录模板应包含一个向 `/login` 发出 POST 请求的表单。`/login` 端点期望一个字符串 `email`/`username` 和一个 `password`。电子邮件/用户名字段的名称应与 `config/fortify.php` 配置文件中的 `username` 值匹配。此外，可以提供一个布尔值 `remember` 字段，用于指示用户希望使用 Laravel 提供的“记住我”功能。
 
-If the login attempt is successful, Fortify will redirect you to the URI configured via the `home` configuration option within your application's `fortify` configuration file. If the login request was an XHR request, a 200 HTTP response will be returned.
+如果登录尝试成功，Fortify 将把您重定向到通过应用程序的 `fortify` 配置文件中的 `home` 配置选项所配置的 URI。如果登录请求是 XHR 请求，则会返回 200 HTTP 响应。
 
-If the request was not successful, the user will be redirected back to the login screen and the validation errors will be available to you via the shared `$errors` [Blade template variable](/docs/{{version}}/validation#quick-displaying-the-validation-errors). Or, in the case of an XHR request, the validation errors will be returned with the 422 HTTP response.
+如果请求未成功，用户将被重定向回登录屏幕，您可以通过共享的 `$errors` [Blade 模板变量](/docs/{{version}}/validation#quick-displaying-the-validation-errors) 访问验证错误。或者，如果是 XHR 请求，验证错误将随 422 HTTP 响应一起返回。
 
 <a name="customizing-user-authentication"></a>
-### Customizing User Authentication
+### 自定义用户认证
 
-Fortify will automatically retrieve and authenticate the user based on the provided credentials and the authentication guard that is configured for your application. However, you may sometimes wish to have full customization over how login credentials are authenticated and users are retrieved. Thankfully, Fortify allows you to easily accomplish this using the `Fortify::authenticateUsing` method.
+Fortify 将根据提供的凭据以及为您的应用程序配置的认证守卫自动检索并认证用户。然而，您有时可能希望对登录凭据的认证方式以及用户的检索方式进行完全自定义。幸运的是，Fortify 允许您使用 `Fortify::authenticateUsing` 方法轻松实现这一点。
 
-This method accepts a closure which receives the incoming HTTP request. The closure is responsible for validating the login credentials attached to the request and returning the associated user instance. If the credentials are invalid or no user can be found, `null` or `false` should be returned by the closure. Typically, this method should be called from the `boot` method of your `FortifyServiceProvider`:
+该方法接受一个闭包，该闭包接收传入的 HTTP 请求。闭包负责验证附加到请求上的登录凭据并返回关联的用户实例。如果凭据无效或找不到用户，闭包应返回 `null` 或 `false`。通常，您应该从 `FortifyServiceProvider` 的 `boot` 方法中调用此方法：
 
 ```php
 use App\Models\User;
@@ -183,18 +183,18 @@ public function boot(): void
 ```
 
 <a name="authentication-guard"></a>
-#### Authentication Guard
+#### 认证守卫
 
-You may customize the authentication guard used by Fortify within your application's `fortify` configuration file. However, you should ensure that the configured guard is an implementation of `Illuminate\Contracts\Auth\StatefulGuard`. If you are attempting to use Laravel Fortify to authenticate an SPA, you should use Laravel's default `web` guard in combination with [Laravel Sanctum](https://laravel.com/docs/sanctum).
+您可以在应用程序的 `fortify` 配置文件中自定义 Fortify 使用的认证守卫。但是，您应确保所配置的守卫是 `Illuminate\Contracts\Auth\StatefulGuard` 的实现。如果您试图使用 Laravel Fortify 对 SPA 进行认证，您应该将 Laravel 默认的 `web` 守卫与 [Laravel Sanctum](https://laravel.com/docs/sanctum) 结合使用。
 
 <a name="customizing-the-authentication-pipeline"></a>
-### Customizing the Authentication Pipeline
+### 自定义认证管道
 
-Laravel Fortify authenticates login requests through a pipeline of invokable classes. If you would like, you may define a custom pipeline of classes that login requests should be piped through. Each class should have an `__invoke` method which receives the incoming `Illuminate\Http\Request` instance and, like [middleware](/docs/{{version}}/middleware), a `$next` variable that is invoked in order to pass the request to the next class in the pipeline.
+Laravel Fortify 通过一个由可调用类组成的管道来认证登录请求。如果您愿意，您可以定义一个自定义的类管道，登录请求应通过该管道传递。每个类都应该有一个 `__invoke` 方法，该方法接收传入的 `Illuminate\Http\Request` 实例，以及与[中间件](/docs/{{version}}/middleware)一样的一个 `$next` 变量，调用该变量以便将请求传递给管道中的下一个类。
 
-To define your custom pipeline, you may use the `Fortify::authenticateThrough` method. This method accepts a closure which should return the array of classes to pipe the login request through. Typically, this method should be called from the `boot` method of your `App\Providers\FortifyServiceProvider` class.
+要定义您的自定义管道，您可以使用 `Fortify::authenticateThrough` 方法。该方法接受一个闭包，该闭包应返回用于处理登录请求的类数组。通常，您应该从 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法。
 
-The example below contains the default pipeline definition that you may use as a starting point when making your own modifications:
+下面的示例包含默认的管道定义，您可以将其作为进行自定义修改时的起点：
 
 ```php
 use Laravel\Fortify\Actions\AttemptToAuthenticate;
@@ -217,25 +217,25 @@ Fortify::authenticateThrough(function (Request $request) {
 });
 ```
 
-#### Authentication Throttling
+#### 认证节流
 
-By default, Fortify will throttle authentication attempts using the `EnsureLoginIsNotThrottled` middleware. This middleware throttles attempts that are unique to a username and IP address combination.
+默认情况下，Fortify 将使用 `EnsureLoginIsNotThrottled` 中间件对认证尝试进行节流。该中间件对以用户名和 IP 地址组合为单位的尝试进行节流。
 
-Some applications may require a different approach to throttling authentication attempts, such as throttling by IP address alone. Therefore, Fortify allows you to specify your own [rate limiter](/docs/{{version}}/routing#rate-limiting) via the `fortify.limiters.login` configuration option.
+某些应用程序可能需要不同的认证尝试节流方式，例如仅按 IP 地址进行节流。因此，Fortify 允许您通过 `fortify.limiters.login` 配置选项指定您自己的[速率限制器](/docs/{{version}}/routing#rate-limiting)。
 
-When a custom login rate limiter is configured, Fortify automatically applies the corresponding `throttle` middleware to its login route, so you do not need to attach this middleware manually.
+当配置了自定义的登录速率限制器时，Fortify 会自动将相应的 `throttle` 中间件应用到其登录路由，因此您无需手动附加该中间件。
 
-This configuration option is available in your application's `config/fortify.php` configuration file.
+此配置选项位于应用程序的 `config/fortify.php` 配置文件中。
 
 > [!NOTE]
-> Utilizing a mixture of throttling, [two-factor authentication](/docs/{{version}}/fortify#two-factor-authentication), and an external web application firewall (WAF) will provide the most robust defense for your legitimate application users.
+> 结合使用节流、[双因素认证](/docs/{{version}}/fortify#two-factor-authentication)以及外部 Web 应用程序防火墙（WAF），将为您的合法应用程序用户提供最强大的防御。
 
 <a name="customizing-authentication-redirects"></a>
-### Customizing Redirects
+### 自定义重定向
 
-If the login attempt is successful, Fortify will redirect you to the URI configured via the `home` configuration option within your application's `fortify` configuration file. If the login request was an XHR request, a 200 HTTP response will be returned. After a user logs out of the application, the user will be redirected to the `/` URI.
+如果登录尝试成功，Fortify 将把您重定向到通过应用程序的 `fortify` 配置文件中的 `home` 配置选项所配置的 URI。如果登录请求是 XHR 请求，则会返回 200 HTTP 响应。用户注销应用程序后，将被重定向到 `/` URI。
 
-If you need advanced customization of this behavior, you may bind implementations of the `LoginResponse` and `LogoutResponse` contracts into the Laravel [service container](/docs/{{version}}/container). Typically, this should be done within the `register` method of your application's `App\Providers\FortifyServiceProvider` class:
+如果您需要对此行为进行高级自定义，您可以将 `LoginResponse` 和 `LogoutResponse` 契约的实现绑定到 Laravel [服务容器](/docs/{{version}}/container)中。通常，这应该在应用程序的 `App\Providers\FortifyServiceProvider` 类的 `register` 方法中完成：
 
 ```php
 use Laravel\Fortify\Contracts\LogoutResponse;
@@ -255,11 +255,11 @@ public function register(): void
 ```
 
 <a name="two-factor-authentication"></a>
-## Two-Factor Authentication
+## 双因素认证
 
-When Fortify's two-factor authentication feature is enabled, the user is required to input a six digit numeric token during the authentication process. This token is generated using a time-based one-time password (TOTP) that can be retrieved from any TOTP compatible mobile authentication application such as Google Authenticator.
+当启用 Fortify 的双因素认证功能时，用户在认证过程中需要输入一个六位数字令牌。该令牌使用基于时间的一次性密码（TOTP）生成，可以从任何兼容 TOTP 的移动身份验证器应用程序（例如 Google Authenticator）中获取。
 
-Before getting started, you should first ensure that your application's `App\Models\User` model uses the `Laravel\Fortify\TwoFactorAuthenticatable` trait:
+在开始之前，您应该首先确保应用程序的 `App\Models\User` 模型使用了 `Laravel\Fortify\TwoFactorAuthenticatable` trait：
 
 ```php
 <?php
@@ -276,16 +276,16 @@ class User extends Authenticatable
 }
 ```
 
-Next, you should build a screen within your application where users can manage their two-factor authentication settings. This screen should allow the user to enable and disable two-factor authentication, as well as regenerate their two-factor authentication recovery codes.
+接下来，您应该在应用程序中构建一个屏幕，用户可以在其中管理他们的双因素认证设置。该屏幕应允许用户启用和禁用双因素认证，以及重新生成他们的双因素认证恢复码。
 
-> By default, the `features` array of the `fortify` configuration file instructs Fortify's two-factor authentication settings to require password confirmation before modification. Therefore, your application should implement Fortify's [password confirmation](#password-confirmation) feature before continuing.
+> 默认情况下，`fortify` 配置文件的 `features` 数组指示 Fortify 的双因素认证设置在修改之前需要密码确认。因此，在继续之前，您的应用程序应该实现 Fortify 的[密码确认](#password-confirmation)功能。
 
 <a name="enabling-two-factor-authentication"></a>
-### Enabling Two-Factor Authentication
+### 启用双因素认证
 
-To begin enabling two-factor authentication, your application should make a POST request to the `/user/two-factor-authentication` endpoint defined by Fortify. If the request is successful, the user will be redirected back to the previous URL and the `status` session variable will be set to `two-factor-authentication-enabled`. You may detect this `status` session variable within your templates to display the appropriate success message. If the request was an XHR request, `200` HTTP response will be returned.
+要开始启用双因素认证，您的应用程序应向 Fortify 定义的 `/user/two-factor-authentication` 端点发出 POST 请求。如果请求成功，用户将被重定向回先前的 URL，并且 `status` 会话变量将被设置为 `two-factor-authentication-enabled`。您可以在模板中检测这个 `status` 会话变量以显示相应的成功消息。如果请求是 XHR 请求，则将返回 `200` HTTP 响应。
 
-After choosing to enable two-factor authentication, the user must still "confirm" their two-factor authentication configuration by providing a valid two-factor authentication code. So, your "success" message should instruct the user that two-factor authentication confirmation is still required:
+在选择启用双因素认证后，用户仍然必须通过提供有效的双因素认证码来“确认”其双因素认证配置。因此，您的“成功”消息应指示用户仍然需要确认双因素认证：
 
 ```html
 @if (session('status') == 'two-factor-authentication-enabled')
@@ -295,20 +295,20 @@ After choosing to enable two-factor authentication, the user must still "confirm
 @endif
 ```
 
-Next, you should display the two-factor authentication QR code for the user to scan into their authenticator application. If you are using Blade to render your application's frontend, you may retrieve the QR code SVG using the `twoFactorQrCodeSvg` method available on the user instance:
+接下来，您应该显示双因素认证二维码，供用户扫描到他们的身份验证器应用程序中。如果您使用 Blade 渲染应用程序的前端，您可以使用用户实例上可用的 `twoFactorQrCodeSvg` 方法检索二维码 SVG：
 
 ```php
 $request->user()->twoFactorQrCodeSvg();
 ```
 
-If you are building a JavaScript powered frontend, you may make an XHR GET request to the `/user/two-factor-qr-code` endpoint to retrieve the user's two-factor authentication QR code. This endpoint will return a JSON object containing an `svg` key.
+如果您正在构建由 JavaScript 驱动的前端，您可以向 `/user/two-factor-qr-code` 端点发出 XHR GET 请求，以检索用户的双因素认证二维码。该端点将返回一个包含 `svg` 键的 JSON 对象。
 
 <a name="confirming-two-factor-authentication"></a>
-#### Confirming Two-Factor Authentication
+#### 确认双因素认证
 
-In addition to displaying the user's two-factor authentication QR code, you should provide a text input where the user can supply a valid authentication code to "confirm" their two-factor authentication configuration. This code should be provided to the Laravel application via a POST request to the `/user/confirmed-two-factor-authentication` endpoint defined by Fortify.
+除了显示用户的双因素认证二维码之外，您还应该提供一个文本输入框，用户可以在其中提供有效的认证码来“确认”其双因素认证配置。该代码应通过向 Fortify 定义的 `/user/confirmed-two-factor-authentication` 端点发出 POST 请求来提供给 Laravel 应用程序。
 
-If the request is successful, the user will be redirected back to the previous URL and the `status` session variable will be set to `two-factor-authentication-confirmed`:
+如果请求成功，用户将被重定向回先前的 URL，并且 `status` 会话变量将被设置为 `two-factor-authentication-confirmed`：
 
 ```html
 @if (session('status') == 'two-factor-authentication-confirmed')
@@ -318,27 +318,27 @@ If the request is successful, the user will be redirected back to the previous U
 @endif
 ```
 
-If the request to the two-factor authentication confirmation endpoint was made via an XHR request, a `200` HTTP response will be returned.
+如果向双因素认证确认端点发出的请求是通过 XHR 请求进行的，则将返回 `200` HTTP 响应。
 
 <a name="displaying-the-recovery-codes"></a>
-#### Displaying the Recovery Codes
+#### 显示恢复码
 
-You should also display the user's two-factor recovery codes. These recovery codes allow the user to authenticate if they lose access to their mobile device. If you are using Blade to render your application's frontend, you may access the recovery codes via the authenticated user instance:
+您还应该显示用户的双因素恢复码。这些恢复码允许用户在失去对移动设备的访问权限时进行认证。如果您使用 Blade 渲染应用程序的前端，您可以通过已认证的用户实例访问恢复码：
 
 ```php
 (array) $request->user()->recoveryCodes();
 ```
 
-If you are building a JavaScript powered frontend, you may make an XHR GET request to the `/user/two-factor-recovery-codes` endpoint. This endpoint will return a JSON array containing the user's recovery codes.
+如果您正在构建由 JavaScript 驱动的前端，您可以向 `/user/two-factor-recovery-codes` 端点发出 XHR GET 请求。该端点将返回一个包含用户恢复码的 JSON 数组。
 
-To regenerate the user's recovery codes, your application should make a POST request to the `/user/two-factor-recovery-codes` endpoint.
+要重新生成用户的恢复码，您的应用程序应向 `/user/two-factor-recovery-codes` 端点发出 POST 请求。
 
 <a name="authenticating-with-two-factor-authentication"></a>
-### Authenticating With Two-Factor Authentication
+### 使用双因素认证进行认证
 
-During the authentication process, Fortify will automatically redirect the user to your application's two-factor authentication challenge screen. However, if your application is making an XHR login request, the JSON response returned after a successful authentication attempt will contain a JSON object that has a `two_factor` boolean property. You should inspect this value to know whether you should redirect to your application's two-factor authentication challenge screen.
+在认证过程中，Fortify 会自动将用户重定向到应用程序的双因素认证挑战屏幕。但是，如果您的应用程序正在发出 XHR 登录请求，则在成功认证尝试后返回的 JSON 响应将包含一个具有 `two_factor` 布尔属性的 JSON 对象。您应该检查此值，以了解是否应该重定向到应用程序的双因素认证挑战屏幕。
 
-To begin implementing two-factor authentication functionality, we need to instruct Fortify how to return our two-factor authentication challenge view. All of Fortify's authentication view rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\FortifyServiceProvider` class:
+要开始实现双因素认证功能，我们需要告诉 Fortify 如何返回我们的双因素认证挑战视图。Fortify 的所有认证视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -356,26 +356,26 @@ public function boot(): void
 }
 ```
 
-Fortify will take care of defining the `/two-factor-challenge` route that returns this view. Your `two-factor-challenge` template should include a form that makes a POST request to the `/two-factor-challenge` endpoint. The `/two-factor-challenge` action expects a `code` field that contains a valid TOTP token or a `recovery_code` field that contains one of the user's recovery codes.
+Fortify 将负责定义返回此视图的 `/two-factor-challenge` 路由。您的 `two-factor-challenge` 模板应包含一个向 `/two-factor-challenge` 端点发出 POST 请求的表单。`/two-factor-challenge` 操作期望一个包含有效 TOTP 令牌的 `code` 字段，或者一个包含用户某个恢复码的 `recovery_code` 字段。
 
-If the login attempt is successful, Fortify will redirect the user to the URI configured via the `home` configuration option within your application's `fortify` configuration file. If the login request was an XHR request, a 204 HTTP response will be returned.
+如果登录尝试成功，Fortify 将把用户重定向到通过应用程序的 `fortify` 配置文件中的 `home` 配置选项所配置的 URI。如果登录请求是 XHR 请求，则将返回 204 HTTP 响应。
 
-If the request was not successful, the user will be redirected back to the two-factor challenge screen and the validation errors will be available to you via the shared `$errors` [Blade template variable](/docs/{{version}}/validation#quick-displaying-the-validation-errors). Or, in the case of an XHR request, the validation errors will be returned with a 422 HTTP response.
+如果请求未成功，用户将被重定向回双因素挑战屏幕，您可以通过共享的 `$errors` [Blade 模板变量](/docs/{{version}}/validation#quick-displaying-the-validation-errors) 访问验证错误。或者，如果是 XHR 请求，验证错误将随 422 HTTP 响应一起返回。
 
 <a name="disabling-two-factor-authentication"></a>
-### Disabling Two-Factor Authentication
+### 禁用双因素认证
 
-To disable two-factor authentication, your application should make a DELETE request to the `/user/two-factor-authentication` endpoint. Remember, Fortify's two-factor authentication endpoints require [password confirmation](#password-confirmation) prior to being called.
+要禁用双因素认证，您的应用程序应向 `/user/two-factor-authentication` 端点发出 DELETE 请求。请记住，Fortify 的双因素认证端点在被调用之前需要[密码确认](#password-confirmation)。
 
 <a name="passkeys"></a>
-## Passkeys
+## 通行密钥
 
-Fortify supports passkey authentication using WebAuthn. Passkeys allow users to authenticate without passwords using platform authenticators such as Face ID, Touch ID, Windows Hello, or hardware security keys.
+Fortify 使用 WebAuthn 支持通行密钥认证。通行密钥允许用户使用平台身份验证器（例如 Face ID、Touch ID、Windows Hello 或硬件安全密钥）在没有密码的情况下进行认证。
 
 <a name="enabling-passkeys"></a>
-### Enabling Passkeys
+### 启用通行密钥
 
-To get started, ensure the `passkeys` feature is enabled in your application's `fortify` configuration file:
+要开始使用，请确保在应用程序的 `fortify` 配置文件中启用了 `passkeys` 功能：
 
 ```php
 use Laravel\Fortify\Features;
@@ -388,9 +388,9 @@ use Laravel\Fortify\Features;
 ],
 ```
 
-The `confirmPassword` option determines whether Fortify requires [password confirmation](#password-confirmation) before passkeys may be registered or deleted.
+`confirmPassword` 选项决定了 Fortify 在注册或删除通行密钥之前是否需要[密码确认](#password-confirmation)。
 
-Next, ensure your application's `App\Models\User` model implements `Laravel\Fortify\Contracts\PasskeyUser` and uses the `Laravel\Fortify\PasskeyAuthenticatable` trait:
+接下来，请确保应用程序的 `App\Models\User` 模型实现了 `Laravel\Fortify\Contracts\PasskeyUser` 并使用 `Laravel\Fortify\PasskeyAuthenticatable` trait：
 
 ```php
 <?php
@@ -408,7 +408,7 @@ class User extends Authenticatable implements PasskeyUser
 }
 ```
 
-Fortify's passkeys configuration options may be customized using the `passkeys` configuration array in your application's `config/fortify.php` file:
+Fortify 的通行密钥配置选项可以使用应用程序的 `config/fortify.php` 文件中的 `passkeys` 配置数组进行自定义：
 
 ```php
 'passkeys' => [
@@ -420,24 +420,24 @@ Fortify's passkeys configuration options may be customized using the `passkeys` 
 ```
 
 > [!NOTE]
-> Fortify wraps the `laravel/passkeys` Composer package and configures it for you. If you are using Fortify's passkeys feature, you should configure passkeys using your application's `config/fortify.php` file. You do not need to publish the `laravel/passkeys` configuration file, and any values defined there will be overridden by Fortify.
+> Fortify 封装了 `laravel/passkeys` Composer 包并为您进行了配置。如果您使用 Fortify 的通行密钥功能，您应该使用应用程序的 `config/fortify.php` 文件配置通行密钥。您无需发布 `laravel/passkeys` 配置文件，其中定义的任何值都将被 Fortify 覆盖。
 
-The `relying_party_id` should match your application's domain. The `allowed_origins` array lists the browser origins that may complete passkey registration and authentication. The `user_handle_secret` is used to derive opaque user identifiers, ensuring the same user is recognized across passkey registrations. The `timeout` option controls how long passkey registration and authentication operations may remain active.
+`relying_party_id` 应与应用程序的域匹配。`allowed_origins` 数组列出了可以完成通行密钥注册和认证的浏览器源。`user_handle_secret` 用于派生不透明的用户标识符，确保在多次通行密钥注册中识别出同一个用户。`timeout` 选项控制通行密钥注册和认证操作可以保持活动的时长。
 
-Fortify applies a dedicated passkeys rate limiter to its passkey login, confirmation, and registration routes. If needed, you may customize it using the `fortify.limiters.passkeys` configuration option and a corresponding `RateLimiter::for(...)` definition.
+Fortify 为其通行密钥登录、确认和注册路由应用了专用的通行密钥速率限制器。如有需要，您可以使用 `fortify.limiters.passkeys` 配置选项以及相应的 `RateLimiter::for(...)` 定义进行自定义。
 
 <a name="passkeys-javascript-client"></a>
-### JavaScript Client
+### JavaScript 客户端
 
-If you are building a custom frontend, including a Blade application with browser-side scripts, you may use the official [`@laravel/passkeys`](https://www.npmjs.com/package/@laravel/passkeys) package. This package handles browser WebAuthn ceremonies and sends requests to Fortify's passkey endpoints.
+如果您正在构建自定义前端，包括带有浏览器端脚本的 Blade 应用程序，您可以使用官方的 [`@laravel/passkeys`](https://www.npmjs.com/package/@laravel/passkeys) 软件包。该软件包处理浏览器端的 WebAuthn 仪式，并向 Fortify 的通行密钥端点发送请求。
 
-Install the package via npm:
+通过 npm 安装该软件包：
 
 ```shell
 npm install @laravel/passkeys
 ```
 
-Then, you may initiate passkey registration and verification from your frontend:
+然后，您可以从您的前端发起通行密钥注册和验证：
 
 ```js
 import { Passkeys } from "@laravel/passkeys";
@@ -446,7 +446,7 @@ await Passkeys.register({ name: "MacBook Pro" });
 await Passkeys.verify();
 ```
 
-If your application uses custom passkey endpoint URIs, you may override the routes on a per-call basis:
+如果您的应用程序使用自定义的通行密钥端点 URI，您可以按调用覆盖路由：
 
 ```js
 await Passkeys.verify({
@@ -465,78 +465,78 @@ await Passkeys.register({
 });
 ```
 
-The package also provides React, Vue, and Svelte helpers via `@laravel/passkeys/react`, `@laravel/passkeys/vue`, and `@laravel/passkeys/svelte`.
+该软件包还通过 `@laravel/passkeys/react`、`@laravel/passkeys/vue` 和 `@laravel/passkeys/svelte` 提供 React、Vue 和 Svelte 辅助函数。
 
 <a name="authenticating-with-passkeys"></a>
-### Authenticating With Passkeys
+### 使用通行密钥进行认证
 
-To authenticate a user with a passkey, your application should first make a GET request to the `/passkeys/login/options` endpoint. This endpoint returns the WebAuthn challenge options that your frontend should pass to `navigator.credentials.get(...)`.
+要使用通行密钥对用户进行认证，您的应用程序应首先向 `/passkeys/login/options` 端点发出 GET 请求。该端点返回 WebAuthn 挑战选项，您的前端应将这些选项传递给 `navigator.credentials.get(...)`。
 
-After the browser returns a credential, your application should make a POST request to `/passkeys/login` with the credential payload. You may also include a boolean `remember` field.
+在浏览器返回凭据后，您的应用程序应携带该凭据载荷向 `/passkeys/login` 发出 POST 请求。您还可以包含一个布尔值 `remember` 字段。
 
-If the request is successful, Fortify will log the user into the configured guard and return either:
+如果请求成功，Fortify 将把用户登录到所配置的守卫，并返回以下之一：
 
 <div class="content-list" markdown="1">
 
-- A redirect response to your intended destination for standard requests.
-- A `200` HTTP response containing a JSON payload with a `redirect` key for XHR requests.
+- 对于标准请求，重定向到您的预期目的地。
+- 对于 XHR 请求，返回包含 `redirect` 键的 JSON 载荷的 `200` HTTP 响应。
 
 </div>
 
 <a name="confirming-password-with-passkeys"></a>
-### Confirming Password With Passkeys
+### 使用通行密钥确认密码
 
-For authenticated sessions, Fortify provides passkey confirmation endpoints that satisfy Laravel's password confirmation requirement for the current session.
+对于已认证的会话，Fortify 提供了通行密钥确认端点，以满足 Laravel 对当前会话的密码确认要求。
 
-To confirm with a passkey, your application should first make a GET request to `/passkeys/confirm/options`. This endpoint returns the WebAuthn challenge options that your frontend should pass to `navigator.credentials.get(...)`.
+要使用通行密钥进行确认，您的应用程序应首先向 `/passkeys/confirm/options` 发出 GET 请求。该端点返回 WebAuthn 挑战选项，您的前端应将这些选项传递给 `navigator.credentials.get(...)`。
 
-After the browser returns a credential, your application should make a POST request to `/passkeys/confirm` with the credential payload.
+在浏览器返回凭据后，您的应用程序应携带该凭据载荷向 `/passkeys/confirm` 发出 POST 请求。
 
-If the request is successful, Fortify marks the current session as password confirmed and returns either:
+如果请求成功，Fortify 会将当前会话标记为密码已确认，并返回以下之一：
 
 <div class="content-list" markdown="1">
 
-- A redirect response to your intended destination for standard requests.
-- A `200` HTTP response containing a JSON payload with a `redirect` key for XHR requests.
+- 对于标准请求，重定向到您的预期目的地。
+- 对于 XHR 请求，返回包含 `redirect` 键的 JSON 载荷的 `200` HTTP 响应。
 
 </div>
 
 <a name="registering-passkeys"></a>
-### Registering Passkeys
+### 注册通行密钥
 
-To register a passkey for an authenticated user, your application should first make a GET request to `/user/passkeys/options`. This endpoint returns the WebAuthn creation options that your frontend should pass to `navigator.credentials.create(...)`.
+要为已认证的用户注册通行密钥，您的应用程序应首先向 `/user/passkeys/options` 发出 GET 请求。该端点返回 WebAuthn 创建选项，您的前端应将这些选项传递给 `navigator.credentials.create(...)`。
 
-After the browser returns a credential, your application should make a POST request to `/user/passkeys` with a `name` field and a `credential` field containing the serialized [`PublicKeyCredential`](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredential) object returned by `navigator.credentials.create(...)`.
+在浏览器返回凭据后，您的应用程序应向 `/user/passkeys` 发出 POST 请求，并携带一个 `name` 字段和一个 `credential` 字段，该字段包含由 `navigator.credentials.create(...)` 返回的序列化 [`PublicKeyCredential`](https://developer.mozilla.org/en-US/docs/Web/API/PublicKeyCredential) 对象。
 
-If the request is successful, Fortify will return either:
+如果请求成功，Fortify 将返回以下之一：
 
 <div class="content-list" markdown="1">
 
-- A redirect back response with a `passkey-registered` status in the session for standard requests.
-- A `200` HTTP response with a JSON payload containing a `status` key, along with the newly registered passkey's `id` and `name`.
+- 对于标准请求，返回重定向回先前页面的响应，并在会话中带有 `passkey-registered` 状态。
+- 返回 `200` HTTP 响应，其中包含带有 `status` 键的 JSON 载荷，以及新注册的通行密钥的 `id` 和 `name`。
 
 </div>
 
 <a name="deleting-passkeys"></a>
-### Deleting Passkeys
+### 删除通行密钥
 
-To delete a passkey, your application should make a DELETE request to `/user/passkeys/{passkey}`.
+要删除通行密钥，您的应用程序应向 `/user/passkeys/{passkey}` 发出 DELETE 请求。
 
-If the request is successful, Fortify will return either:
+如果请求成功，Fortify 将返回以下之一：
 
 <div class="content-list" markdown="1">
 
-- A redirect back response with a `passkey-deleted` status in the session for standard requests.
-- A `200` HTTP response with a JSON payload containing a `status` key for XHR requests.
+- 对于标准请求，返回重定向回先前页面的响应，并在会话中带有 `passkey-deleted` 状态。
+- 对于 XHR 请求，返回包含 `status` 键的 JSON 载荷的 `200` HTTP 响应。
 
 </div>
 
 <a name="registration"></a>
-## Registration
+## 注册
 
-To begin implementing our application's registration functionality, we need to instruct Fortify how to return our "register" view. Remember, Fortify is a headless authentication library. If you would like a frontend implementation of Laravel's authentication features that are already completed for you, you should use an [application starter kit](/docs/{{version}}/starter-kits).
+要开始实现我们应用程序的注册功能，我们需要告诉 Fortify 如何返回我们的“注册”视图。请记住，Fortify 是一个无头认证库。如果您想要一个已经为您完成的 Laravel 认证功能的前端实现，您应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
-All of Fortify's view rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your `App\Providers\FortifyServiceProvider` class:
+Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -554,28 +554,28 @@ public function boot(): void
 }
 ```
 
-Fortify will take care of defining the `/register` route that returns this view. Your `register` template should include a form that makes a POST request to the `/register` endpoint defined by Fortify.
+Fortify 将负责定义返回此视图的 `/register` 路由。您的 `register` 模板应包含一个向 Fortify 定义的 `/register` 端点发出 POST 请求的表单。
 
-The `/register` endpoint expects a string `name`, string email address / username, `password`, and `password_confirmation` fields. The name of the email / username field should match the `username` configuration value defined within your application's `fortify` configuration file.
+`/register` 端点期望一个字符串 `name`、字符串电子邮件地址/用户名、`password` 和 `password_confirmation` 字段。电子邮件/用户名字段的名称应与应用程序的 `fortify` 配置文件中定义的 `username` 配置值匹配。
 
-If the registration attempt is successful, Fortify will redirect the user to the URI configured via the `home` configuration option within your application's `fortify` configuration file. If the request was an XHR request, a 201 HTTP response will be returned.
+如果注册尝试成功，Fortify 将把用户重定向到通过应用程序的 `fortify` 配置文件中的 `home` 配置选项所配置的 URI。如果请求是 XHR 请求，则将返回 201 HTTP 响应。
 
-If the request was not successful, the user will be redirected back to the registration screen and the validation errors will be available to you via the shared `$errors` [Blade template variable](/docs/{{version}}/validation#quick-displaying-the-validation-errors). Or, in the case of an XHR request, the validation errors will be returned with a 422 HTTP response.
+如果请求未成功，用户将被重定向回注册屏幕，您可以通过共享的 `$errors` [Blade 模板变量](/docs/{{version}}/validation#quick-displaying-the-validation-errors) 访问验证错误。或者，如果是 XHR 请求，验证错误将随 422 HTTP 响应一起返回。
 
 <a name="customizing-registration"></a>
-### Customizing Registration
+### 自定义注册
 
-The user validation and creation process may be customized by modifying the `App\Actions\Fortify\CreateNewUser` action that was generated when you installed Laravel Fortify.
+用户验证和创建过程可以通过修改 `App\Actions\Fortify\CreateNewUser` 操作进行自定义，该操作是在您安装 Laravel Fortify 时生成的。
 
 <a name="password-reset"></a>
-## Password Reset
+## 密码重置
 
 <a name="requesting-a-password-reset-link"></a>
-### Requesting a Password Reset Link
+### 请求密码重置链接
 
-To begin implementing our application's password reset functionality, we need to instruct Fortify how to return our "forgot password" view. Remember, Fortify is a headless authentication library. If you would like a frontend implementation of Laravel's authentication features that are already completed for you, you should use an [application starter kit](/docs/{{version}}/starter-kits).
+要开始实现我们应用程序的密码重置功能，我们需要告诉 Fortify 如何返回我们的“忘记密码”视图。请记住，Fortify 是一个无头认证库。如果您想要一个已经为您完成的 Laravel 认证功能的前端实现，您应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
-All of Fortify's view rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\FortifyServiceProvider` class:
+Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -593,18 +593,18 @@ public function boot(): void
 }
 ```
 
-Fortify will take care of defining the `/forgot-password` endpoint that returns this view. Your `forgot-password` template should include a form that makes a POST request to the `/forgot-password` endpoint.
+Fortify 将负责定义返回此视图的 `/forgot-password` 端点。您的 `forgot-password` 模板应包含一个向 `/forgot-password` 端点发出 POST 请求的表单。
 
-The `/forgot-password` endpoint expects a string `email` field. The name of this field / database column should match the `email` configuration value within your application's `fortify` configuration file.
+`/forgot-password` 端点期望一个字符串 `email` 字段。该字段/数据库列的名称应与应用程序的 `fortify` 配置文件中的 `email` 配置值匹配。
 
 <a name="handling-the-password-reset-link-request-response"></a>
-#### Handling the Password Reset Link Request Response
+#### 处理密码重置链接请求响应
 
-If the password reset link request was successful, Fortify will redirect the user back to the `/forgot-password` endpoint and send an email to the user with a secure link they can use to reset their password. If the request was an XHR request, a 200 HTTP response will be returned.
+如果密码重置链接请求成功，Fortify 将把用户重定向回 `/forgot-password` 端点，并向用户发送一封包含可用于重置其密码的安全链接的电子邮件。如果请求是 XHR 请求，则将返回 200 HTTP 响应。
 
-After being redirected back to the `/forgot-password` endpoint after a successful request, the `status` session variable may be used to display the status of the password reset link request attempt.
+在成功请求后重定向回 `/forgot-password` 端点后，`status` 会话变量可用于显示密码重置链接请求尝试的状态。
 
-The value of the `$status` session variable will match one of the translation strings defined within your application's `passwords` [language file](/docs/{{version}}/localization). If you would like to customize this value and have not published Laravel's language files, you may do so via the `lang:publish` Artisan command:
+`$status` 会话变量的值将与应用程序的 `passwords` [语言文件](/docs/{{version}}/localization)中定义的某个翻译字符串匹配。如果您想自定义此值，并且尚未发布 Laravel 的语言文件，您可以通过 `lang:publish` Artisan 命令进行发布：
 
 ```html
 @if (session('status'))
@@ -614,14 +614,14 @@ The value of the `$status` session variable will match one of the translation st
 @endif
 ```
 
-If the request was not successful, the user will be redirected back to the request password reset link screen and the validation errors will be available to you via the shared `$errors` [Blade template variable](/docs/{{version}}/validation#quick-displaying-the-validation-errors). Or, in the case of an XHR request, the validation errors will be returned with a 422 HTTP response.
+如果请求未成功，用户将被重定向回请求密码重置链接屏幕，您可以通过共享的 `$errors` [Blade 模板变量](/docs/{{version}}/validation#quick-displaying-the-validation-errors) 访问验证错误。或者，如果是 XHR 请求，验证错误将随 422 HTTP 响应一起返回。
 
 <a name="resetting-the-password"></a>
-### Resetting the Password
+### 重置密码
 
-To finish implementing our application's password reset functionality, we need to instruct Fortify how to return our "reset password" view.
+要完成我们应用程序的密码重置功能实现，我们需要告诉 Fortify 如何返回我们的“重置密码”视图。
 
-All of Fortify's view rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\FortifyServiceProvider` class:
+Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -640,14 +640,14 @@ public function boot(): void
 }
 ```
 
-Fortify will take care of defining the route to display this view. Your `reset-password` template should include a form that makes a POST request to `/reset-password`.
+Fortify 将负责定义显示此视图的路由。您的 `reset-password` 模板应包含一个向 `/reset-password` 发出 POST 请求的表单。
 
-The `/reset-password` endpoint expects a string `email` field, a `password` field, a `password_confirmation` field, and a hidden field named `token` that contains the value of `request()->route('token')`. The name of the "email" field / database column should match the `email` configuration value defined within your application's `fortify` configuration file.
+`/reset-password` 端点期望一个字符串 `email` 字段、一个 `password` 字段、一个 `password_confirmation` 字段，以及一个名为 `token` 的隐藏字段，其中包含 `request()->route('token')` 的值。“email”字段/数据库列的名称应与应用程序的 `fortify` 配置文件中定义的 `email` 配置值匹配。
 
 <a name="handling-the-password-reset-response"></a>
-#### Handling the Password Reset Response
+#### 处理密码重置响应
 
-If the password reset request was successful, Fortify will redirect back to the `/login` route so that the user can log in with their new password. In addition, a `status` session variable will be set so that you may display the successful status of the reset on your login screen:
+如果密码重置请求成功，Fortify 将重定向回 `/login` 路由，以便用户使用新密码登录。此外，将设置一个 `status` 会话变量，以便您可以在登录屏幕上显示重置的成功状态：
 
 ```blade
 @if (session('status'))
@@ -657,23 +657,23 @@ If the password reset request was successful, Fortify will redirect back to the 
 @endif
 ```
 
-If the request was an XHR request, a 200 HTTP response will be returned.
+如果请求是 XHR 请求，则将返回 200 HTTP 响应。
 
-If the request was not successful, the user will be redirected back to the reset password screen and the validation errors will be available to you via the shared `$errors` [Blade template variable](/docs/{{version}}/validation#quick-displaying-the-validation-errors). Or, in the case of an XHR request, the validation errors will be returned with a 422 HTTP response.
+如果请求未成功，用户将被重定向回重置密码屏幕，您可以通过共享的 `$errors` [Blade 模板变量](/docs/{{version}}/validation#quick-displaying-the-validation-errors) 访问验证错误。或者，如果是 XHR 请求，验证错误将随 422 HTTP 响应一起返回。
 
 <a name="customizing-password-resets"></a>
-### Customizing Password Resets
+### 自定义密码重置
 
-The password reset process may be customized by modifying the `App\Actions\Fortify\ResetUserPassword` action that was generated when you installed Laravel Fortify.
+密码重置过程可以通过修改 `App\Actions\Fortify\ResetUserPassword` 操作进行自定义，该操作是在您安装 Laravel Fortify 时生成的。
 
 <a name="email-verification"></a>
-## Email Verification
+## 电子邮件验证
 
-After registration, you may wish for users to verify their email address before they continue accessing your application. To get started, ensure the `emailVerification` feature is enabled in your `fortify` configuration file's `features` array. Next, you should ensure that your `App\Models\User` class implements the `Illuminate\Contracts\Auth\MustVerifyEmail` interface.
+注册后，您可能希望用户在继续访问您的应用程序之前验证其电子邮件地址。要开始使用，请确保您的 `fortify` 配置文件的 `features` 数组中启用了 `emailVerification` 功能。接下来，您应确保 `App\Models\User` 类实现了 `Illuminate\Contracts\Auth\MustVerifyEmail` 接口。
 
-Once these two setup steps have been completed, newly registered users will receive an email prompting them to verify their email address ownership. However, we need to inform Fortify how to display the email verification screen which informs the user that they need to go click the verification link in the email.
+完成这两个设置步骤后，新注册的用户将收到一封提示他们验证其电子邮件地址归属的电子邮件。但是，我们需要告知 Fortify 如何显示电子邮件验证屏幕，该屏幕通知用户需要点击电子邮件中的验证链接。
 
-All of Fortify's view's rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\FortifyServiceProvider` class:
+Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -691,16 +691,16 @@ public function boot(): void
 }
 ```
 
-Fortify will take care of defining the route that displays this view when a user is redirected to the `/email/verify` endpoint by Laravel's built-in `verified` middleware.
+Fortify 将负责定义当用户被 Laravel 内置的 `verified` 中间件重定向到 `/email/verify` 端点时显示此视图的路由。
 
-Your `verify-email` template should include an informational message instructing the user to click the email verification link that was sent to their email address.
+您的 `verify-email` 模板应包含一条信息性消息，指示用户点击发送到其电子邮件地址的电子邮件验证链接。
 
 <a name="resending-email-verification-links"></a>
-#### Resending Email Verification Links
+#### 重新发送电子邮件验证链接
 
-If you wish, you may add a button to your application's `verify-email` template that triggers a POST request to the `/email/verification-notification` endpoint. When this endpoint receives a request, a new verification email link will be emailed to the user, allowing the user to get a new verification link if the previous one was accidentally deleted or lost.
+如果您愿意，您可以向应用程序的 `verify-email` 模板添加一个按钮，用于触发向 `/email/verification-notification` 端点的 POST 请求。当该端点收到请求时，将向用户发送一封新的验证电子邮件链接，允许用户在之前的链接被意外删除或丢失时获取新的验证链接。
 
-If the request to resend the verification link email was successful, Fortify will redirect the user back to the `/email/verify` endpoint with a `status` session variable, allowing you to display an informational message to the user informing them the operation was successful. If the request was an XHR request, a 202 HTTP response will be returned:
+如果重新发送验证链接电子邮件的请求成功，Fortify 将把用户重定向回 `/email/verify` 端点，并带有一个 `status` 会话变量，允许您向用户显示一条信息性消息，告知他们操作成功。如果请求是 XHR 请求，则将返回 202 HTTP 响应：
 
 ```blade
 @if (session('status') == 'verification-link-sent')
@@ -711,9 +711,9 @@ If the request to resend the verification link email was successful, Fortify wil
 ```
 
 <a name="protecting-routes"></a>
-### Protecting Routes
+### 保护路由
 
-To specify that a route or group of routes requires that the user has verified their email address, you should attach Laravel's built-in `verified` middleware to the route. The `verified` middleware alias is automatically registered by Laravel and serves as an alias for the `Illuminate\Auth\Middleware\EnsureEmailIsVerified` middleware:
+要指定某个路由或路由组要求用户已验证其电子邮件地址，您应该将 Laravel 内置的 `verified` 中间件附加到该路由。`verified` 中间件别名由 Laravel 自动注册，并作为 `Illuminate\Auth\Middleware\EnsureEmailIsVerified` 中间件的别名：
 
 ```php
 Route::get('/dashboard', function () {
@@ -722,13 +722,13 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="password-confirmation"></a>
-## Password Confirmation
+## 密码确认
 
-While building your application, you may occasionally have actions that should require the user to confirm their password before the action is performed. Typically, these routes are protected by Laravel's built-in `password.confirm` middleware.
+在构建应用程序时，您偶尔会有一些操作需要在执行之前要求用户确认其密码。通常，这些路由由 Laravel 内置的 `password.confirm` 中间件保护。
 
-To begin implementing password confirmation functionality, we need to instruct Fortify how to return our application's "password confirmation" view. Remember, Fortify is a headless authentication library. If you would like a frontend implementation of Laravel's authentication features that are already completed for you, you should use an [application starter kit](/docs/{{version}}/starter-kits).
+要开始实现密码确认功能，我们需要告诉 Fortify 如何返回我们的应用程序的“密码确认”视图。请记住，Fortify 是一个无头认证库。如果您想要一个已经为您完成的 Laravel 认证功能的前端实现，您应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
-All of Fortify's view rendering logic may be customized using the appropriate methods available via the `Laravel\Fortify\Fortify` class. Typically, you should call this method from the `boot` method of your application's `App\Providers\FortifyServiceProvider` class:
+Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，您应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
 ```php
 use Laravel\Fortify\Fortify;
@@ -746,8 +746,8 @@ public function boot(): void
 }
 ```
 
-Fortify will take care of defining the `/user/confirm-password` endpoint that returns this view. Your `confirm-password` template should include a form that makes a POST request to the `/user/confirm-password` endpoint. The `/user/confirm-password` endpoint expects a `password` field that contains the user's current password.
+Fortify 将负责定义返回此视图的 `/user/confirm-password` 端点。您的 `confirm-password` 模板应包含一个向 `/user/confirm-password` 端点发出 POST 请求的表单。`/user/confirm-password` 端点期望一个包含用户当前密码的 `password` 字段。
 
-If the password matches the user's current password, Fortify will redirect the user to the route they were attempting to access. If the request was an XHR request, a 201 HTTP response will be returned.
+如果密码与用户的当前密码匹配，Fortify 将把用户重定向到他们试图访问的路由。如果请求是 XHR 请求，则将返回 201 HTTP 响应。
 
-If the request was not successful, the user will be redirected back to the confirm password screen and the validation errors will be available to you via the shared `$errors` Blade template variable. Or, in the case of an XHR request, the validation errors will be returned with a 422 HTTP response.
+如果请求未成功，用户将被重定向回确认密码屏幕，您可以通过共享的 `$errors` Blade 模板变量访问验证错误。或者，如果是 XHR 请求，验证错误将随 422 HTTP 响应一起返回。

@@ -1,31 +1,31 @@
-# Service Container
+# 服务容器
 
-- [Introduction](#introduction)
-    - [Zero Configuration Resolution](#zero-configuration-resolution)
-    - [When to Utilize the Container](#when-to-use-the-container)
-- [Binding](#binding)
-    - [Binding Basics](#binding-basics)
-    - [Binding Interfaces to Implementations](#binding-interfaces-to-implementations)
-    - [Contextual Binding](#contextual-binding)
-    - [Contextual Attributes](#contextual-attributes)
-    - [Binding Primitives](#binding-primitives)
-    - [Binding Typed Variadics](#binding-typed-variadics)
-    - [Tagging](#tagging)
-    - [Extending Bindings](#extending-bindings)
-- [Resolving](#resolving)
-    - [The Make Method](#the-make-method)
-    - [Automatic Injection](#automatic-injection)
-- [Method Invocation and Injection](#method-invocation-and-injection)
-- [Container Events](#container-events)
-    - [Rebinding](#rebinding)
+- [简介](#introduction)
+    - [零配置解析](#zero-configuration-resolution)
+    - [何时使用容器](#when-to-use-the-container)
+- [绑定](#binding)
+    - [绑定基础](#binding-basics)
+    - [将接口绑定到实现](#binding-interfaces-to-implementations)
+    - [上下文绑定](#contextual-binding)
+    - [上下文属性](#contextual-attributes)
+    - [绑定原语](#binding-primitives)
+    - [绑定带类型的可变参数](#binding-typed-variadics)
+    - [标记](#tagging)
+    - [扩展绑定](#extending-bindings)
+- [解析](#resolving)
+    - [make 方法](#the-make-method)
+    - [自动注入](#automatic-injection)
+- [方法调用与注入](#method-invocation-and-injection)
+- [容器事件](#container-events)
+    - [重新绑定](#rebinding)
 - [PSR-11](#psr-11)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-The Laravel service container is a powerful tool for managing class dependencies and performing dependency injection. Dependency injection is a fancy phrase that essentially means this: class dependencies are "injected" into the class via the constructor or, in some cases, "setter" methods.
+Laravel 服务容器是一个强大的工具，用于管理类的依赖并执行依赖注入。依赖注入这个花哨的短语本质上意味着：类的依赖通过构造函数，或在某些情况下通过 "setter" 方法被"注入"到类中。
 
-Let's look at a simple example:
+让我们看一个简单的例子：
 
 ```php
 <?php
@@ -56,14 +56,14 @@ class PodcastController extends Controller
 }
 ```
 
-In this example, the `PodcastController` needs to retrieve podcasts from a data source such as Apple Music. So, we will **inject** a service that is able to retrieve podcasts. Since the service is injected, we are able to easily "mock", or create a dummy implementation of the `AppleMusic` service when testing our application.
+在这个例子中，`PodcastController` 需要从 Apple Music 这样的数据源中获取播客。因此，我们将**注入**一个能够获取播客的服务。由于该服务是被注入的，我们在测试应用程序时可以轻松地"模拟"，或为 `AppleMusic` 服务创建一个虚拟实现。
 
-A deep understanding of the Laravel service container is essential to building a powerful, large application, as well as for contributing to the Laravel core itself.
+深入理解 Laravel 服务容器对于构建强大而大型的应用程序，以及为 Laravel 核心本身做出贡献，都是必不可少的。
 
 <a name="zero-configuration-resolution"></a>
-### Zero Configuration Resolution
+### 零配置解析
 
-If a class has no dependencies or only depends on other concrete classes (not interfaces), the container does not need to be instructed on how to resolve that class. For example, you may place the following code in your `routes/web.php` file:
+如果一个类没有依赖，或者只依赖其他具体类（而非接口），则容器无需被指示如何解析该类。例如，您可以将以下代码放入 `routes/web.php` 文件中：
 
 ```php
 <?php
@@ -78,14 +78,14 @@ Route::get('/', function (Service $service) {
 });
 ```
 
-In this example, hitting your application's `/` route will automatically resolve the `Service` class and inject it into your route's handler. This is game changing. It means you can develop your application and take advantage of dependency injection without worrying about bloated configuration files.
+在这个例子中，访问应用程序的 `/` 路由会自动解析 `Service` 类并将其注入到路由的处理器中。这具有变革意义。它意味着您可以开发应用程序并利用依赖注入，而无需担心臃肿的配置文件。
 
-Thankfully, many of the classes you will be writing when building a Laravel application automatically receive their dependencies via the container, including [controllers](/docs/{{version}}/controllers), [event listeners](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware), and more. Additionally, you may type-hint dependencies in the `handle` method of [queued jobs](/docs/{{version}}/queues). Once you taste the power of automatic and zero configuration dependency injection it feels impossible to develop without it.
+所幸，在构建 Laravel 应用程序时您编写的许多类都会自动通过容器接收其依赖，包括[控制器](/docs/{{version}}/controllers)、[事件监听器](/docs/{{version}}/events)、[中间件](/docs/{{version}}/middleware)等。此外，您还可以在[队列任务](/docs/{{version}}/queues)的 `handle` 方法中类型提示依赖。一旦您体验过自动且零配置的依赖注入的强大，就会觉得离开它无法开发。
 
 <a name="when-to-use-the-container"></a>
-### When to Utilize the Container
+### 何时使用容器
 
-Thanks to zero configuration resolution, you will often type-hint dependencies on routes, controllers, event listeners, and elsewhere without ever manually interacting with the container. For example, you might type-hint the `Illuminate\Http\Request` object on your route definition so that you can easily access the current request. Even though we never have to interact with the container to write this code, it is managing the injection of these dependencies behind the scenes:
+得益于零配置解析，您通常会在路由、控制器、事件监听器和其他地方类型提示依赖，而无需手动与容器交互。例如，您可以在路由定义中类型提示 `Illuminate\Http\Request` 对象，以便轻松访问当前请求。尽管编写这段代码时我们从未与容器交互，但容器仍在幕后管理着这些依赖的注入：
 
 ```php
 use Illuminate\Http\Request;
@@ -95,22 +95,22 @@ Route::get('/', function (Request $request) {
 });
 ```
 
-In many cases, thanks to automatic dependency injection and [facades](/docs/{{version}}/facades), you can build Laravel applications without **ever** manually binding or resolving anything from the container. **So, when would you ever manually interact with the container?** Let's examine two situations.
+在许多情况下，得益于自动依赖注入和[门面](/docs/{{version}}/facades)，您可以构建 Laravel 应用程序而**从不**手动从容器中绑定或解析任何内容。**那么，什么时候您需要手动与容器交互呢？** 让我们考察两种情况。
 
-First, if you write a class that implements an interface and you wish to type-hint that interface on a route or class constructor, you must [tell the container how to resolve that interface](#binding-interfaces-to-implementations). Secondly, if you are [writing a Laravel package](/docs/{{version}}/packages) that you plan to share with other Laravel developers, you may need to bind your package's services into the container.
+首先，如果您编写了一个实现某接口的类，并希望在路由或类构造函数上类型提示该接口，您必须[告诉容器如何解析该接口](#binding-interfaces-to-implementations)。其次，如果您正在[编写 Laravel 包](/docs/{{version}}/packages)并计划与其他 Laravel 开发者分享，您可能需要将您的包的服务绑定到容器中。
 
 <a name="binding"></a>
-## Binding
+## 绑定
 
 <a name="binding-basics"></a>
-### Binding Basics
+### 绑定基础
 
 <a name="simple-bindings"></a>
-#### Simple Bindings
+#### 简单绑定
 
-Almost all of your service container bindings will be registered within [service providers](/docs/{{version}}/providers), so most of these examples will demonstrate using the container in that context.
+几乎所有的服务容器绑定都会在[服务提供者](/docs/{{version}}/providers)中注册，因此这些示例大多会演示在该上下文中使用容器。
 
-Within a service provider, you always have access to the container via the `$this->app` property. We can register a binding using the `bind` method, passing the class or interface name that we wish to register along with a closure that returns an instance of the class:
+在服务提供者中，您始终可以通过 `$this->app` 属性访问容器。我们可以使用 `bind` 方法注册绑定，传入我们希望注册的类或接口名称，以及一个返回该类实例的闭包：
 
 ```php
 use App\Services\Transistor;
@@ -122,9 +122,9 @@ $this->app->bind(Transistor::class, function (Application $app) {
 });
 ```
 
-Note that we receive the container itself as an argument to the resolver. We can then use the container to resolve sub-dependencies of the object we are building.
+请注意，我们接收容器本身作为解析器的参数。然后我们可以使用该容器来解析正在构建的对象的子依赖。
 
-As mentioned, you will typically be interacting with the container within service providers; however, if you would like to interact with the container outside of a service provider, you may do so via the `App` [facade](/docs/{{version}}/facades):
+如前所述，您通常会在服务提供者中与容器交互；不过，如果您希望在服务提供者之外与容器交互，可以通过 `App` [门面](/docs/{{version}}/facades)来实现：
 
 ```php
 use App\Services\Transistor;
@@ -136,7 +136,7 @@ App::bind(Transistor::class, function (Application $app) {
 });
 ```
 
-You may use the `bindIf` method to register a container binding only if a binding has not already been registered for the given type:
+您可以使用 `bindIf` 方法仅当给定类型尚未注册绑定时才注册容器绑定：
 
 ```php
 $this->app->bindIf(Transistor::class, function (Application $app) {
@@ -144,7 +144,7 @@ $this->app->bindIf(Transistor::class, function (Application $app) {
 });
 ```
 
-For convenience, you may omit providing the class or interface name that you wish to register as a separate argument and instead allow Laravel to infer the type from the return type of the closure you provide to the `bind` method:
+为方便起见，您可以省略将希望注册的类或接口名称作为单独参数传入，而让 Laravel 从您提供给 `bind` 方法的闭包的返回类型中推断类型：
 
 ```php
 App::bind(function (Application $app): Transistor {
@@ -153,12 +153,12 @@ App::bind(function (Application $app): Transistor {
 ```
 
 > [!NOTE]
-> There is no need to bind classes into the container if they do not depend on any interfaces. The container does not need to be instructed on how to build these objects, since it can automatically resolve these objects using reflection.
+> 如果类不依赖任何接口，则无需将其绑定到容器中。容器无需被指示如何构建这些对象，因为它可以使用反射自动解析这些对象。
 
 <a name="binding-a-singleton"></a>
-#### Binding A Singleton
+#### 绑定单例
 
-The `singleton` method binds a class or interface into the container that should only be resolved one time. Once a singleton binding is resolved, the same object instance will be returned on subsequent calls into the container:
+`singleton` 方法将类或接口绑定到容器中，使其只被解析一次。一旦单例绑定被解析，后续对容器的调用将返回同一个对象实例：
 
 ```php
 use App\Services\Transistor;
@@ -170,7 +170,7 @@ $this->app->singleton(Transistor::class, function (Application $app) {
 });
 ```
 
-You may use the `singletonIf` method to register a singleton container binding only if a binding has not already been registered for the given type:
+您可以使用 `singletonIf` 方法仅当给定类型尚未注册绑定时才注册单例容器绑定：
 
 ```php
 $this->app->singletonIf(Transistor::class, function (Application $app) {
@@ -179,9 +179,9 @@ $this->app->singletonIf(Transistor::class, function (Application $app) {
 ```
 
 <a name="singleton-attribute"></a>
-#### Singleton Attribute
+#### 单例属性
 
-Alternatively, you may mark an interface or class with the `#[Singleton]` attribute to indicate to the container that it should be resolved one time:
+或者，您可以使用 `#[Singleton]` 属性标记接口或类，向容器表明它应只被解析一次：
 
 ```php
 <?php
@@ -198,9 +198,9 @@ class Transistor
 ```
 
 <a name="binding-scoped"></a>
-#### Binding Scoped Singletons
+#### 绑定作用域单例
 
-The `scoped` method binds a class or interface into the container that should only be resolved one time within a given Laravel request / job lifecycle. While this method is similar to the `singleton` method, instances registered using the `scoped` method will be flushed whenever the Laravel application starts a new "lifecycle", such as when a [Laravel Octane](/docs/{{version}}/octane) worker processes a new request or when a Laravel [queue worker](/docs/{{version}}/queues) processes a new job:
+`scoped` 方法将类或接口绑定到容器中，使其在给定的 Laravel 请求 / 任务生命周期内只被解析一次。虽然该方法与 `singleton` 方法类似，但使用 `scoped` 方法注册的实例会在 Laravel 应用程序启动新的"生命周期"时被刷新，例如当 [Laravel Octane](/docs/{{version}}/octane) worker 处理新请求时，或当 Laravel [队列 worker](/docs/{{version}}/queues) 处理新任务时：
 
 ```php
 use App\Services\Transistor;
@@ -212,7 +212,7 @@ $this->app->scoped(Transistor::class, function (Application $app) {
 });
 ```
 
-You may use the `scopedIf` method to register a scoped container binding only if a binding has not already been registered for the given type:
+您可以使用 `scopedIf` 方法仅当给定类型尚未注册绑定时才注册作用域容器绑定：
 
 ```php
 $this->app->scopedIf(Transistor::class, function (Application $app) {
@@ -221,9 +221,9 @@ $this->app->scopedIf(Transistor::class, function (Application $app) {
 ```
 
 <a name="scoped-attribute"></a>
-#### Scoped Attribute
+#### 作用域属性
 
-Alternatively, you may mark an interface or class with the `#[Scoped]` attribute to indicate to the container that it should be resolved one time within a given Laravel request / job lifecycle:
+或者，您可以使用 `#[Scoped]` 属性标记接口或类，向容器表明它应在给定的 Laravel 请求 / 任务生命周期内只被解析一次：
 
 ```php
 <?php
@@ -240,9 +240,9 @@ class Transistor
 ```
 
 <a name="binding-instances"></a>
-#### Binding Instances
+#### 绑定实例
 
-You may also bind an existing object instance into the container using the `instance` method. The given instance will always be returned on subsequent calls into the container:
+您还可以使用 `instance` 方法将现有的对象实例绑定到容器中。后续对容器的调用将始终返回该给定实例：
 
 ```php
 use App\Services\Transistor;
@@ -254,9 +254,9 @@ $this->app->instance(Transistor::class, $service);
 ```
 
 <a name="binding-interfaces-to-implementations"></a>
-### Binding Interfaces to Implementations
+### 将接口绑定到实现
 
-A very powerful feature of the service container is its ability to bind an interface to a given implementation. For example, let's assume we have an `EventPusher` interface and a `RedisEventPusher` implementation. Once we have coded our `RedisEventPusher` implementation of this interface, we can register it with the service container like so:
+服务容器一个非常强大的功能是能够将接口绑定到给定的实现。例如，假设我们有一个 `EventPusher` 接口和一个 `RedisEventPusher` 实现。一旦我们编写好该接口的 `RedisEventPusher` 实现，我们就可以像这样将其注册到服务容器中：
 
 ```php
 use App\Contracts\EventPusher;
@@ -265,7 +265,7 @@ use App\Services\RedisEventPusher;
 $this->app->bind(EventPusher::class, RedisEventPusher::class);
 ```
 
-This statement tells the container that it should inject the `RedisEventPusher` when a class needs an implementation of `EventPusher`. Now we can type-hint the `EventPusher` interface in the constructor of a class that is resolved by the container. Remember, controllers, event listeners, middleware, and various other types of classes within Laravel applications are always resolved using the container:
+这条语句告诉容器，当类需要 `EventPusher` 的实现时，应注入 `RedisEventPusher`。现在我们可以在由容器解析的类的构造函数中类型提示 `EventPusher` 接口。请记住，Laravel 应用程序中的控制器、事件监听器、中间件以及其他各种类型的类始终使用容器解析：
 
 ```php
 use App\Contracts\EventPusher;
@@ -279,11 +279,11 @@ public function __construct(
 ```
 
 <a name="bind-attribute"></a>
-#### Bind Attribute
+#### Bind 属性
 
-Laravel also provides a `Bind` attribute for added convenience. You can apply this attribute to any interface to tell Laravel which implementation should be automatically injected whenever that interface is requested. When using the `Bind` attribute, there is no need to perform any additional service registration in your application's service providers.
+Laravel 还提供了 `Bind` 属性以提供额外便利。您可以将此属性应用于任何接口，告诉 Laravel 每当请求该接口时应自动注入哪个实现。使用 `Bind` 属性时，无需在应用程序的服务提供者中执行任何额外的服务注册。
 
-In addition, multiple `Bind` attributes may be placed on an interface in order to configure a different implementation that should be injected for a given set of environments:
+此外，可以在一个接口上放置多个 `Bind` 属性，以便为给定的一组环境配置应注入的不同实现：
 
 ```php
 <?php
@@ -302,7 +302,7 @@ interface EventPusher
 }
 ```
 
-Furthermore, [Singleton](#singleton-attribute) and [Scoped](#scoped-attribute) attributes may be applied to indicate if the container bindings should be resolved once or once per request / job lifecycle:
+此外，还可以应用 [Singleton](#singleton-attribute) 和 [Scoped](#scoped-attribute) 属性来指明容器绑定应只解析一次还是每个请求 / 任务生命周期解析一次：
 
 ```php
 use App\Services\RedisEventPusher;
@@ -317,7 +317,7 @@ interface EventPusher
 }
 ```
 
-For bindings that depend on an arbitrary condition, you may use the `BindWhen` attribute. The closure may receive the container and should return `true` when the binding should be applied. `Bind` and `BindWhen` attributes are evaluated in the order they are declared:
+对于依赖任意条件的绑定，您可以使用 `BindWhen` 属性。该闭包可以接收容器，并应在绑定应被应用时返回 `true`。`Bind` 和 `BindWhen` 属性按其声明的顺序进行求值：
 
 ```php
 use App\Services\BetaEventPusher;
@@ -332,12 +332,12 @@ interface EventPusher
 ```
 
 > [!NOTE]
-> The `BindWhen` attribute requires PHP 8.5 or greater.
+> `BindWhen` 属性需要 PHP 8.5 或更高版本。
 
 <a name="contextual-binding"></a>
-### Contextual Binding
+### 上下文绑定
 
-Sometimes you may have two classes that utilize the same interface, but you wish to inject different implementations into each class. For example, two controllers may depend on different implementations of the `Illuminate\Contracts\Filesystem\Filesystem` [contract](/docs/{{version}}/contracts). Laravel provides a simple, fluent interface for defining this behavior:
+有时您可能有两个类使用同一个接口，但希望向每个类注入不同的实现。例如，两个控制器可能依赖 `Illuminate\Contracts\Filesystem\Filesystem` [契约](/docs/{{version}}/contracts)的不同实现。Laravel 提供了一个简单、流畅的接口来定义这种行为：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -360,11 +360,11 @@ $this->app->when([VideoController::class, UploadController::class])
 ```
 
 <a name="contextual-attributes"></a>
-### Contextual Attributes
+### 上下文属性
 
-Since contextual binding is often used to inject implementations of drivers or configuration values, Laravel offers a variety of contextual binding attributes that allow to inject these types of values without manually defining the contextual bindings in your service providers.
+由于上下文绑定常用于注入驱动器的实现或配置值，Laravel 提供了多种上下文绑定属性，允许您注入这些类型的值，而无需在服务提供者中手动定义上下文绑定。
 
-For example, the `Storage` attribute may be used to inject a specific [storage disk](/docs/{{version}}/filesystem):
+例如，`Storage` 属性可用于注入特定的[存储磁盘](/docs/{{version}}/filesystem)：
 
 ```php
 <?php
@@ -384,7 +384,7 @@ class PhotoController extends Controller
 }
 ```
 
-In addition to the `Storage` attribute, Laravel offers `Auth`, `Cache`, `Config`, `Context`, `DB`, `Give`, `Log`, `RequestAttribute`, `RouteParameter`, and [Tag](#tagging) attributes:
+除 `Storage` 属性外，Laravel 还提供 `Auth`、`Cache`、`Config`、`Context`、`DB`、`Give`、`Log`、`RequestAttribute`、`RouteParameter` 和 [Tag](#tagging) 属性：
 
 ```php
 <?php
@@ -430,11 +430,11 @@ class PhotoController extends Controller
 }
 ```
 
-The `RouteParameter` attribute will resolve the route parameter matching the variable name. If needed, you may specify the route parameter name explicitly: `#[RouteParameter('photo')]`.
+`RouteParameter` 属性将解析与变量名匹配的路由参数。如有需要，您可以显式指定路由参数名称：`#[RouteParameter('photo')]`。
 
-The `RequestAttribute` attribute will resolve the value stored under the given key in the current request's [attribute bag](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data): `#[RequestAttribute('organization')]`.
+`RequestAttribute` 属性将解析当前请求的[属性包](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data)中指定键下存储的值：`#[RequestAttribute('organization')]`。
 
-In addition, Laravel provides a `CurrentUser` attribute for injecting the currently authenticated user into a given route or class:
+此外，Laravel 提供了 `CurrentUser` 属性，用于将当前已认证的用户注入到给定的路由或类中：
 
 ```php
 use App\Models\User;
@@ -446,9 +446,9 @@ Route::get('/user', function (#[CurrentUser] User $user) {
 ```
 
 <a name="defining-custom-attributes"></a>
-#### Defining Custom Attributes
+#### 定义自定义属性
 
-You can create your own contextual attributes by implementing the `Illuminate\Contracts\Container\ContextualAttribute` contract. The container will call your attribute's `resolve` method, which should resolve the value that should be injected into the class utilizing the attribute. In the example below, we will re-implement Laravel's built-in `Config` attribute:
+您可以通过实现 `Illuminate\Contracts\Container\ContextualAttribute` 契约来创建自己的上下文属性。容器将调用您属性的 `resolve` 方法，该方法应解析出应注入到使用该属性的类中的值。在下面的示例中，我们将重新实现 Laravel 内置的 `Config` 属性：
 
 ```php
 <?php
@@ -486,9 +486,9 @@ class Config implements ContextualAttribute
 ```
 
 <a name="binding-primitives"></a>
-### Binding Primitives
+### 绑定原语
 
-Sometimes you may have a class that receives some injected classes, but also needs an injected primitive value such as an integer. You may easily use contextual binding to inject any value your class may need:
+有时您可能有一个类接收一些注入的类，但也需要一个注入的原语值，例如整数。您可以轻松地使用上下文绑定来注入您的类可能需要的任何值：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -498,7 +498,7 @@ $this->app->when(UserController::class)
     ->give($value);
 ```
 
-Sometimes a class may depend on an array of [tagged](#tagging) instances. Using the `giveTagged` method, you may easily inject all of the container bindings with that tag:
+有时一个类可能依赖一个[已标记](#tagging)实例的数组。使用 `giveTagged` 方法，您可以轻松注入具有该标记的所有容器绑定：
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -506,7 +506,7 @@ $this->app->when(ReportAggregator::class)
     ->giveTagged('reports');
 ```
 
-If you need to inject a value from one of your application's configuration files, you may use the `giveConfig` method:
+如果您需要从应用程序的某个配置文件中注入值，可以使用 `giveConfig` 方法：
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -515,9 +515,9 @@ $this->app->when(ReportAggregator::class)
 ```
 
 <a name="binding-typed-variadics"></a>
-### Binding Typed Variadics
+### 绑定带类型的可变参数
 
-Occasionally, you may have a class that receives an array of typed objects using a variadic constructor argument:
+有时，您可能有一个类使用可变构造函数参数接收一个带类型对象的数组：
 
 ```php
 <?php
@@ -546,7 +546,7 @@ class Firewall
 }
 ```
 
-Using contextual binding, you may resolve this dependency by providing the `give` method with a closure that returns an array of resolved `Filter` instances:
+使用上下文绑定，您可以通过为 `give` 方法提供一个返回已解析 `Filter` 实例数组的闭包来解析此依赖：
 
 ```php
 $this->app->when(Firewall::class)
@@ -560,7 +560,7 @@ $this->app->when(Firewall::class)
     });
 ```
 
-For convenience, you may also just provide an array of class names to be resolved by the container whenever `Firewall` needs `Filter` instances:
+为方便起见，您也可以只提供一个类名数组，以便每当 `Firewall` 需要 `Filter` 实例时由容器解析：
 
 ```php
 $this->app->when(Firewall::class)
@@ -573,9 +573,9 @@ $this->app->when(Firewall::class)
 ```
 
 <a name="variadic-tag-dependencies"></a>
-#### Variadic Tag Dependencies
+#### 可变参数标记依赖
 
-Sometimes a class may have a variadic dependency that is type-hinted as a given class (`Report ...$reports`). Using the `needs` and `giveTagged` methods, you may easily inject all of the container bindings with that [tag](#tagging) for the given dependency:
+有时一个类可能有一个被类型提示为给定类的可变参数依赖（`Report ...$reports`）。使用 `needs` 和 `giveTagged` 方法，您可以轻松地为给定依赖注入带有该[标记](#tagging)的所有容器绑定：
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -584,9 +584,9 @@ $this->app->when(ReportAggregator::class)
 ```
 
 <a name="tagging"></a>
-### Tagging
+### 标记
 
-Occasionally, you may need to resolve all of a certain "category" of binding. For example, perhaps you are building a report analyzer that receives an array of many different `Report` interface implementations. After registering the `Report` implementations, you can assign them a tag using the `tag` method:
+有时，您可能需要解析某个"类别"的所有绑定。例如，也许您正在构建一个报表分析器，它接收许多不同 `Report` 接口实现的数组。注册 `Report` 实现后，您可以使用 `tag` 方法为它们分配一个标记：
 
 ```php
 $this->app->bind(CpuReport::class, function () {
@@ -600,7 +600,7 @@ $this->app->bind(MemoryReport::class, function () {
 $this->app->tag([CpuReport::class, MemoryReport::class], 'reports');
 ```
 
-Once the services have been tagged, you may easily resolve them all via the container's `tagged` method:
+一旦服务被标记，您就可以通过容器的 `tagged` 方法轻松解析它们全部：
 
 ```php
 $this->app->bind(ReportAnalyzer::class, function (Application $app) {
@@ -609,9 +609,9 @@ $this->app->bind(ReportAnalyzer::class, function (Application $app) {
 ```
 
 <a name="extending-bindings"></a>
-### Extending Bindings
+### 扩展绑定
 
-The `extend` method allows the modification of resolved services. For example, when a service is resolved, you may run additional code to decorate or configure the service. The `extend` method accepts two arguments, the service class you're extending and a closure that should return the modified service. The closure receives the service being resolved and the container instance:
+`extend` 方法允许修改已解析的服务。例如，当服务被解析时，您可以运行额外的代码来装饰或配置该服务。`extend` 方法接受两个参数：您正在扩展的服务类，以及一个应返回修改后服务的闭包。该闭包接收正在解析的服务和容器实例：
 
 ```php
 $this->app->extend(Service::class, function (Service $service, Application $app) {
@@ -620,12 +620,12 @@ $this->app->extend(Service::class, function (Service $service, Application $app)
 ```
 
 <a name="resolving"></a>
-## Resolving
+## 解析
 
 <a name="the-make-method"></a>
-### The `make` Method
+### `make` 方法
 
-You may use the `make` method to resolve a class instance from the container. The `make` method accepts the name of the class or interface you wish to resolve:
+您可以使用 `make` 方法从容器中解析类实例。`make` 方法接受您希望解析的类或接口的名称：
 
 ```php
 use App\Services\Transistor;
@@ -633,7 +633,7 @@ use App\Services\Transistor;
 $transistor = $this->app->make(Transistor::class);
 ```
 
-If some of your class's dependencies are not resolvable via the container, you may inject them by passing them as an associative array into the `makeWith` method. For example, we may manually pass the `$id` constructor argument required by the `Transistor` service:
+如果您类的某些依赖无法通过容器解析，您可以将它们作为关联数组传递给 `makeWith` 方法来注入。例如，我们可以手动传递 `Transistor` 服务所需的 `$id` 构造函数参数：
 
 ```php
 use App\Services\Transistor;
@@ -641,7 +641,7 @@ use App\Services\Transistor;
 $transistor = $this->app->makeWith(Transistor::class, ['id' => 1]);
 ```
 
-The `bound` method may be used to determine if a class or interface has been explicitly bound in the container:
+`bound` 方法可用于确定类或接口是否已在容器中被显式绑定：
 
 ```php
 if ($this->app->bound(Transistor::class)) {
@@ -649,7 +649,7 @@ if ($this->app->bound(Transistor::class)) {
 }
 ```
 
-If you are outside of a service provider in a location of your code that does not have access to the `$app` variable, you may use the `App` [facade](/docs/{{version}}/facades) or the `app` [helper](/docs/{{version}}/helpers#method-app) to resolve a class instance from the container:
+如果您在服务提供者之外，代码中的某个位置无法访问 `$app` 变量，您可以使用 `App` [门面](/docs/{{version}}/facades)或 `app` [辅助函数](/docs/{{version}}/helpers#method-app)从容器中解析类实例：
 
 ```php
 use App\Services\Transistor;
@@ -660,7 +660,7 @@ $transistor = App::make(Transistor::class);
 $transistor = app(Transistor::class);
 ```
 
-If you would like to have the Laravel container instance itself injected into a class that is being resolved by the container, you may type-hint the `Illuminate\Container\Container` class on your class's constructor:
+如果您希望将 Laravel 容器实例本身注入到由容器解析的类中，您可以在该类的构造函数上类型提示 `Illuminate\Container\Container` 类：
 
 ```php
 use Illuminate\Container\Container;
@@ -674,11 +674,11 @@ public function __construct(
 ```
 
 <a name="automatic-injection"></a>
-### Automatic Injection
+### 自动注入
 
-Alternatively, and importantly, you may type-hint the dependency in the constructor of a class that is resolved by the container, including [controllers](/docs/{{version}}/controllers), [event listeners](/docs/{{version}}/events), [middleware](/docs/{{version}}/middleware), and more. Additionally, you may type-hint dependencies in the `handle` method of [queued jobs](/docs/{{version}}/queues). In practice, this is how most of your objects should be resolved by the container.
+或者，而且重要的是，您可以在由容器解析的类的构造函数中类型提示依赖，包括[控制器](/docs/{{version}}/controllers)、[事件监听器](/docs/{{version}}/events)、[中间件](/docs/{{version}}/middleware)等。此外，您还可以在[队列任务](/docs/{{version}}/queues)的 `handle` 方法中类型提示依赖。在实践中，您的大多数对象都应该以这种方式由容器解析。
 
-For example, you may type-hint a service defined by your application in a controller's constructor. The service will automatically be resolved and injected into the class:
+例如，您可以在控制器的构造函数中类型提示由您的应用程序定义的服务。该服务将被自动解析并注入到类中：
 
 ```php
 <?php
@@ -707,9 +707,9 @@ class PodcastController extends Controller
 ```
 
 <a name="method-invocation-and-injection"></a>
-## Method Invocation and Injection
+## 方法调用与注入
 
-Sometimes you may wish to invoke a method on an object instance while allowing the container to automatically inject that method's dependencies. For example, given the following class:
+有时您可能希望在对象实例上调用方法，同时允许容器自动注入该方法的依赖。例如，给定以下类：
 
 ```php
 <?php
@@ -732,7 +732,7 @@ class PodcastStats
 }
 ```
 
-You may invoke the `generate` method via the container like so:
+您可以像这样通过容器调用 `generate` 方法：
 
 ```php
 use App\PodcastStats;
@@ -741,7 +741,7 @@ use Illuminate\Support\Facades\App;
 $stats = App::call([new PodcastStats, 'generate']);
 ```
 
-The `call` method accepts any PHP callable. The container's `call` method may even be used to invoke a closure while automatically injecting its dependencies:
+`call` 方法接受任何 PHP 可调用对象。容器的 `call` 方法甚至可用于在自动注入闭包依赖的同时调用闭包：
 
 ```php
 use App\Services\AppleMusic;
@@ -753,9 +753,9 @@ $result = App::call(function (AppleMusic $apple) {
 ```
 
 <a name="container-events"></a>
-## Container Events
+## 容器事件
 
-The service container fires an event each time it resolves an object. You may listen to this event using the `resolving` method:
+服务容器每次解析对象时都会触发一个事件。您可以使用 `resolving` 方法监听该事件：
 
 ```php
 use App\Services\Transistor;
@@ -770,12 +770,12 @@ $this->app->resolving(function (mixed $object, Application $app) {
 });
 ```
 
-As you can see, the object being resolved will be passed to the callback, allowing you to set any additional properties on the object before it is given to its consumer.
+正如您所看到的，正在解析的对象将被传递给回调，允许您在对象交给其使用者之前在该对象上设置任何额外的属性。
 
 <a name="rebinding"></a>
-### Rebinding
+### 重新绑定
 
-The `rebinding` method allows you to listen for when a service is re-bound to the container, meaning it is registered again or overridden after its initial binding. This can be useful when you need to update dependencies or modify behavior each time a specific binding is updated:
+`rebinding` 方法允许您监听服务何时被重新绑定到容器，即在其初始绑定之后再次注册或被覆盖。当您需要在每次特定绑定更新时更新依赖或修改行为时，这很有用：
 
 ```php
 use App\Contracts\PodcastPublisher;
@@ -799,7 +799,7 @@ $this->app->bind(PodcastPublisher::class, TransistorPublisher::class);
 <a name="psr-11"></a>
 ## PSR-11
 
-Laravel's service container implements the [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md) interface. Therefore, you may type-hint the PSR-11 container interface to obtain an instance of the Laravel container:
+Laravel 的服务容器实现了 [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md) 接口。因此，您可以类型提示 PSR-11 容器接口以获取 Laravel 容器的实例：
 
 ```php
 use App\Services\Transistor;
@@ -812,4 +812,4 @@ Route::get('/', function (ContainerInterface $container) {
 });
 ```
 
-An exception is thrown if the given identifier can't be resolved. The exception will be an instance of `Psr\Container\NotFoundExceptionInterface` if the identifier was never bound. If the identifier was bound but was unable to be resolved, an instance of `Psr\Container\ContainerExceptionInterface` will be thrown.
+如果给定的标识符无法解析，将抛出异常。如果该标识符从未绑定，异常将是 `Psr\Container\NotFoundExceptionInterface` 的实例。如果该标识符已绑定但无法解析，将抛出 `Psr\Container\ContainerExceptionInterface` 的实例。
