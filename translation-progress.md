@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-29 JST / 総行数 100,691 行 / 完了 44/108 ファイル
+実測: 2026-12-29 JST / 総行数 100,691 行 / 完了 48/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -30,7 +30,7 @@
 | 6 | ai.md | 109 | 未訳 |
 | 7 | structure.md | 177 | 未訳 |
 | 8 | frontend.md | 175 | 未訳 |
-| 9 | starter-kits.md | 607 | 未訳 |
+| 9 | starter-kits.md | 618 | 未訳 |
 | 10 | deployment.md | 255 | 未訳 |
 | 11 | lifecycle.md | 74 | 未訳 |
 | 12 | container.md | 815 | 完了 |
@@ -62,11 +62,11 @@
 | 38 | helpers.md | 3816 | 完了 |
 | 39 | http-client.md | 991 | 完了 |
 | 40 | images.md | 465 | 未訳 |
-| 41 | localization.md | 287 | 未訳 |
+| 41 | localization.md | 290 | 未訳 |
 | 42 | mail.md | 1656 | 完了 |
 | 43 | notifications.md | 2031 | 完了 |
 | 44 | packages.md | 477 | 未訳 |
-| 45 | processes.md | 687 | 未訳 |
+| 45 | processes.md | 687 | 完了 |
 | 46 | queues.md | 3698 | 完了 |
 | 47 | rate-limiting.md | 152 | 未訳 |
 | 48 | search.md | 317 | 未訳 |
@@ -79,7 +79,7 @@
 | 55 | hashing.md | 122 | 未訳 |
 | 56 | passwords.md | 256 | 未訳 |
 | 57 | database.md | 635 | 未訳 |
-| 58 | queries.md | 1776 | 完了 |
+| 58 | queries.md | 1785 | 完了 |
 | 59 | pagination.md | 416 | 未訳 |
 | 60 | migrations.md | 1664 | 完了 |
 | 61 | seeding.md | 156 | 未訳 |
@@ -91,9 +91,9 @@
 | 67 | eloquent-mutators.md | 1150 | 完了 |
 | 68 | eloquent-resources.md | 1308 | 完了 |
 | 69 | eloquent-serialization.md | 249 | 未訳 |
-| 70 | eloquent-factories.md | 675 | 未訳 |
+| 70 | eloquent-factories.md | 675 | 完了 |
 | 71 | ai-getting-started.md | 37 | 未訳 |
-| 72 | ai-sdk.md | 3971 | 完了 |
+| 72 | ai-sdk.md | 3990 | 完了 |
 | 73 | converse.md | 2995 | 完了 |
 | 74 | mcp.md | 2561 | 完了 |
 | 75 | boost.md | 497 | 未訳 |
@@ -113,11 +113,11 @@
 | 89 | homestead.md | 854 | 完了 |
 | 90 | horizon.md | 821 | 完了 |
 | 91 | mix.md | 23 | 未訳 |
-| 92 | octane.md | 711 | 未訳 |
+| 92 | octane.md | 711 | 完了 |
 | 93 | passport.md | 1431 | 完了 |
 | 94 | pennant.md | 1210 | 完了 |
 | 95 | pint.md | 292 | 未訳 |
-| 96 | precognition.md | 704 | 未訳 |
+| 96 | precognition.md | 704 | 完了 |
 | 97 | prompts.md | 1604 | 完了 |
 | 98 | pulse.md | 834 | 完了 |
 | 99 | reverb.md | 346 | 未訳 |
@@ -128,5 +128,5 @@
 | 104 | telescope.md | 513 | 未訳 |
 | 105 | valet.md | 560 | 未訳 |
 | 106 | documentation.md | 118 | 未訳 |
-| 107 | license.md | 20 | 原文維持 |
+| 107 | license.md | 21 | 原文維持 |
 | 108 | readme.md | 7 | 未訳 |

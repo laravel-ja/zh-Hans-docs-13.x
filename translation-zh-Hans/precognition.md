@@ -1,36 +1,36 @@
 # Precognition
 
-- [Introduction](#introduction)
-- [Live Validation](#live-validation)
-    - [Using Vue](#using-vue)
-    - [Using React](#using-react)
-    - [Using Alpine and Blade](#using-alpine)
-    - [Configuring Axios](#configuring-axios)
-- [Validating Arrays](#validating-arrays)
-- [Customizing Validation Rules](#customizing-validation-rules)
-- [Handling File Uploads](#handling-file-uploads)
-- [Managing Side-Effects](#managing-side-effects)
-- [Testing](#testing)
+- [介绍](#introduction)
+- [实时验证](#live-validation)
+    - [使用 Vue](#using-vue)
+    - [使用 React](#using-react)
+    - [使用 Alpine 和 Blade](#using-alpine)
+    - [配置 Axios](#configuring-axios)
+- [验证数组](#validating-arrays)
+- [自定义验证规则](#customizing-validation-rules)
+- [处理文件上传](#handling-file-uploads)
+- [处理副作用](#managing-side-effects)
+- [测试](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Laravel Precognition allows you to anticipate the outcome of a future HTTP request. One of the primary use cases of Precognition is the ability to provide "live" validation for your frontend JavaScript application without having to duplicate your application's backend validation rules.
+Laravel Precognition 允许您预判未来 HTTP 请求的结果。Precognition 的主要用例之一是为您的前端 JavaScript 应用程序提供“实时”验证，而无需复制应用程序的后端验证规则。
 
-When Laravel receives a "precognitive request", it will execute all of the route's middleware and resolve the route's controller dependencies, including validating [form requests](/docs/{{version}}/validation#form-request-validation) - but it will not actually execute the route's controller method.
+当 Laravel 收到“预知请求”时，它会执行该路由的所有中间件并解析路由的控制器依赖，包括验证[表单请求](/docs/{{version}}/validation#form-request-validation)——但它实际上不会执行路由的控制器方法。
 
 > [!NOTE]
-> As of Inertia 2.3, Precognition support is built-in. Please consult the [Inertia Forms documentation](https://inertiajs.com/forms) for more information. Earlier Inertia versions require Precognition 0.x.
+> 从 Inertia 2.3 起，Precognition 支持已内置。有关更多信息，请参阅 [Inertia 表单文档](https://inertiajs.com/forms)。更早的 Inertia 版本需要使用 Precognition 0.x。
 
 <a name="live-validation"></a>
-## Live Validation
+## 实时验证
 
 <a name="using-vue"></a>
-### Using Vue
+### 使用 Vue
 
-Using Laravel Precognition, you can offer live validation experiences to your users without having to duplicate your validation rules in your frontend Vue application. To illustrate how it works, let's build a form for creating new users within our application.
+使用 Laravel Precognition，您可以为用户提供实时验证体验，而无需在前端 Vue 应用程序中重复您的验证规则。为了说明其工作原理，让我们在应用程序中构建一个用于创建新用户的表单。
 
-First, to enable Precognition for a route, the `HandlePrecognitiveRequests` middleware should be added to the route definition. You should also create a [form request](/docs/{{version}}/validation#form-request-validation) to house the route's validation rules:
+首先，要为路由启用 Precognition，应将 `HandlePrecognitiveRequests` 中间件添加到路由定义中。您还应该创建一个[表单请求](/docs/{{version}}/validation#form-request-validation)来存放该路由的验证规则：
 
 ```php
 use App\Http\Requests\StoreUserRequest;
@@ -41,15 +41,15 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Next, you should install the Laravel Precognition frontend helpers for Vue via NPM:
+接下来，您应该通过 NPM 安装 Vue 的 Laravel Precognition 前端辅助函数：
 
 ```shell
 npm install laravel-precognition-vue
 ```
 
-With the Laravel Precognition package installed, you can now create a form object using Precognition's `useForm` function, providing the HTTP method (`post`), the target URL (`/users`), and the initial form data.
+安装 Laravel Precognition 包后，您现在可以使用 Precognition 的 `useForm` 函数创建一个表单对象，并提供 HTTP 方法（`post`）、目标 URL（`/users`）以及初始表单数据。
 
-Then, to enable live validation, invoke the form's `validate` method on each input's `change` event, providing the input's name:
+然后，要启用实时验证，请在每个输入的 `change` 事件上调用表单的 `validate` 方法，并提供输入的名称：
 
 ```vue
 <script setup>
@@ -93,13 +93,13 @@ const submit = () => form.submit();
 </template>
 ```
 
-Now, as the form is filled by the user, Precognition will provide live validation output powered by the validation rules in the route's form request. When the form's inputs are changed, a debounced "precognitive" validation request will be sent to your Laravel application. You may configure the debounce timeout by calling the form's `setValidationTimeout` function:
+现在，随着用户填写表单，Precognition 将根据路由的表单请求中的验证规则提供实时验证输出。当表单的输入发生变化时，会向您的 Laravel 应用程序发送一个经过防抖处理的“预知”验证请求。您可以通过调用表单的 `setValidationTimeout` 函数来配置防抖超时时间：
 
 ```js
 form.setValidationTimeout(3000);
 ```
 
-When a validation request is in-flight, the form's `validating` property will be `true`:
+当验证请求正在进行时，表单的 `validating` 属性将为 `true`：
 
 ```html
 <div v-if="form.validating">
@@ -107,7 +107,7 @@ When a validation request is in-flight, the form's `validating` property will be
 </div>
 ```
 
-Any validation errors returned during a validation request or a form submission will automatically populate the form's `errors` object:
+在验证请求或表单提交期间返回的任何验证错误都会自动填充表单的 `errors` 对象：
 
 ```html
 <div v-if="form.invalid('email')">
@@ -115,7 +115,7 @@ Any validation errors returned during a validation request or a form submission 
 </div>
 ```
 
-You can determine if the form has any errors using the form's `hasErrors` property:
+您可以使用表单的 `hasErrors` 属性来确定表单是否有任何错误：
 
 ```html
 <div v-if="form.hasErrors">
@@ -123,7 +123,7 @@ You can determine if the form has any errors using the form's `hasErrors` proper
 </div>
 ```
 
-You may also determine if an input has passed or failed validation by passing the input's name to the form's `valid` and `invalid` functions, respectively:
+您还可以将输入的名称分别传递给表单的 `valid` 和 `invalid` 函数，以确定输入是否通过或未通过验证：
 
 ```html
 <span v-if="form.valid('email')">
@@ -136,9 +136,9 @@ You may also determine if an input has passed or failed validation by passing th
 ```
 
 > [!WARNING]
-> A form input will only appear as valid or invalid once it has changed and a validation response has been received.
+> 只有当输入发生变化并收到验证响应之后，表单输入才会显示为有效或无效。
 
-If you are validating a subset of a form's inputs with Precognition, it can be useful to manually clear errors. You may use the form's `forgetError` function to achieve this:
+如果您使用 Precognition 验证表单输入的子集，手动清除错误可能会很有用。您可以使用表单的 `forgetError` 函数来实现这一点：
 
 ```html
 <input
@@ -152,9 +152,9 @@ If you are validating a subset of a form's inputs with Precognition, it can be u
 >
 ```
 
-As we have seen, you can hook into an input's `change` event and validate individual inputs as the user interacts with them; however, you may need to validate inputs that the user has not yet interacted with. This is common when building a "wizard", where you want to validate all visible inputs, whether the user has interacted with them or not, before moving to the next step.
+正如我们所看到的，您可以挂钩到输入的 `change` 事件，并在用户与输入交互时验证单个输入；但是，您可能需要验证用户尚未与之交互的输入。这在构建“向导”时很常见，此时您希望在进入下一步之前验证所有可见输入，无论用户是否与之交互过。
 
-To do this with Precognition, you should call the `validate` method passing the field names you wish to validate to the `only` configuration key. You may handle the validation result with `onSuccess` or `onValidationError` callbacks:
+要使用 Precognition 做到这一点，您应该调用 `validate` 方法，将您希望验证的字段名称传递给 `only` 配置键。您可以使用 `onSuccess` 或 `onValidationError` 回调来处理验证结果：
 
 ```html
 <button
@@ -167,7 +167,7 @@ To do this with Precognition, you should call the `validate` method passing the 
 >Next Step</button>
 ```
 
-Of course, you may also execute code in reaction to the response to the form submission. The form's `submit` function returns an Axios request promise. This provides a convenient way to access the response payload, reset the form inputs on successful submission, or handle a failed request:
+当然，您还可以针对表单提交的响应执行代码。表单的 `submit` 函数返回一个 Axios 请求 promise。这提供了一种便捷的方式来访问响应载荷、在提交成功后重置表单输入，或处理失败的请求：
 
 ```js
 const submit = () => form.submit()
@@ -181,7 +181,7 @@ const submit = () => form.submit()
     });
 ```
 
-You may determine if a form submission request is in-flight by inspecting the form's `processing` property:
+您可以通过检查表单的 `processing` 属性来确定表单提交请求是否正在进行中：
 
 ```html
 <button :disabled="form.processing">
@@ -190,11 +190,11 @@ You may determine if a form submission request is in-flight by inspecting the fo
 ```
 
 <a name="using-react"></a>
-### Using React
+### 使用 React
 
-Using Laravel Precognition, you can offer live validation experiences to your users without having to duplicate your validation rules in your frontend React application. To illustrate how it works, let's build a form for creating new users within our application.
+使用 Laravel Precognition，您可以为用户提供实时验证体验，而无需在前端 React 应用程序中重复您的验证规则。为了说明其工作原理，让我们在应用程序中构建一个用于创建新用户的表单。
 
-First, to enable Precognition for a route, the `HandlePrecognitiveRequests` middleware should be added to the route definition. You should also create a [form request](/docs/{{version}}/validation#form-request-validation) to house the route's validation rules:
+首先，要为路由启用 Precognition，应将 `HandlePrecognitiveRequests` 中间件添加到路由定义中。您还应该创建一个[表单请求](/docs/{{version}}/validation#form-request-validation)来存放该路由的验证规则：
 
 ```php
 use App\Http\Requests\StoreUserRequest;
@@ -205,15 +205,15 @@ Route::post('/users', function (StoreUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Next, you should install the Laravel Precognition frontend helpers for React via NPM:
+接下来，您应该通过 NPM 安装 React 的 Laravel Precognition 前端辅助函数：
 
 ```shell
 npm install laravel-precognition-react
 ```
 
-With the Laravel Precognition package installed, you can now create a form object using Precognition's `useForm` function, providing the HTTP method (`post`), the target URL (`/users`), and the initial form data.
+安装 Laravel Precognition 包后，您现在可以使用 Precognition 的 `useForm` 函数创建一个表单对象，并提供 HTTP 方法（`post`）、目标 URL（`/users`）以及初始表单数据。
 
-To enable live validation, you should listen to each input's `change` and `blur` event. In the `change` event handler, you should set the form's data with the `setData` function, passing the input's name and new value. Then, in the `blur` event handler invoke the form's `validate` method, providing the input's name:
+要启用实时验证，您应该监听每个输入的 `change` 和 `blur` 事件。在 `change` 事件处理器中，您应该使用 `setData` 函数设置表单的数据，传递输入的名称和新值。然后，在 `blur` 事件处理器中调用表单的 `validate` 方法，并提供输入的名称：
 
 ```jsx
 import { useForm } from 'laravel-precognition-react';
@@ -258,31 +258,31 @@ export default function Form() {
 };
 ```
 
-Now, as the form is filled by the user, Precognition will provide live validation output powered by the validation rules in the route's form request. When the form's inputs are changed, a debounced "precognitive" validation request will be sent to your Laravel application. You may configure the debounce timeout by calling the form's `setValidationTimeout` function:
+现在，随着用户填写表单，Precognition 将根据路由的表单请求中的验证规则提供实时验证输出。当表单的输入发生变化时，会向您的 Laravel 应用程序发送一个经过防抖处理的“预知”验证请求。您可以通过调用表单的 `setValidationTimeout` 函数来配置防抖超时时间：
 
 ```js
 form.setValidationTimeout(3000);
 ```
 
-When a validation request is in-flight, the form's `validating` property will be `true`:
+当验证请求正在进行时，表单的 `validating` 属性将为 `true`：
 
 ```jsx
 {form.validating && <div>Validating...</div>}
 ```
 
-Any validation errors returned during a validation request or a form submission will automatically populate the form's `errors` object:
+在验证请求或表单提交期间返回的任何验证错误都会自动填充表单的 `errors` 对象：
 
 ```jsx
 {form.invalid('email') && <div>{form.errors.email}</div>}
 ```
 
-You can determine if the form has any errors using the form's `hasErrors` property:
+您可以使用表单的 `hasErrors` 属性来确定表单是否有任何错误：
 
 ```jsx
 {form.hasErrors && <div><!-- ... --></div>}
 ```
 
-You may also determine if an input has passed or failed validation by passing the input's name to the form's `valid` and `invalid` functions, respectively:
+您还可以将输入的名称分别传递给表单的 `valid` 和 `invalid` 函数，以确定输入是否通过或未通过验证：
 
 ```jsx
 {form.valid('email') && <span>✅</span>}
@@ -291,9 +291,9 @@ You may also determine if an input has passed or failed validation by passing th
 ```
 
 > [!WARNING]
-> A form input will only appear as valid or invalid once it has changed and a validation response has been received.
+> 只有当输入发生变化并收到验证响应之后，表单输入才会显示为有效或无效。
 
-If you are validating a subset of a form's inputs with Precognition, it can be useful to manually clear errors. You may use the form's `forgetError` function to achieve this:
+如果您使用 Precognition 验证表单输入的子集，手动清除错误可能会很有用。您可以使用表单的 `forgetError` 函数来实现这一点：
 
 ```jsx
 <input
@@ -307,9 +307,9 @@ If you are validating a subset of a form's inputs with Precognition, it can be u
 >
 ```
 
-As we have seen, you can hook into an input's `blur` event and validate individual inputs as the user interacts with them; however, you may need to validate inputs that the user has not yet interacted with. This is common when building a "wizard", where you want to validate all visible inputs, whether the user has interacted with them or not, before moving to the next step.
+正如我们所看到的，您可以挂钩到输入的 `blur` 事件，并在用户与输入交互时验证单个输入；但是，您可能需要验证用户尚未与之交互的输入。这在构建“向导”时很常见，此时您希望在进入下一步之前验证所有可见输入，无论用户是否与之交互过。
 
-To do this with Precognition, you should call the `validate` method passing the field names you wish to validate to the `only` configuration key. You may handle the validation result with `onSuccess` or `onValidationError` callbacks:
+要使用 Precognition 做到这一点，您应该调用 `validate` 方法，将您希望验证的字段名称传递给 `only` 配置键。您可以使用 `onSuccess` 或 `onValidationError` 回调来处理验证结果：
 
 ```jsx
 <button
@@ -322,7 +322,7 @@ To do this with Precognition, you should call the `validate` method passing the 
 >Next Step</button>
 ```
 
-Of course, you may also execute code in reaction to the response to the form submission. The form's `submit` function returns an Axios request promise. This provides a convenient way to access the response payload, reset the form's inputs on a successful form submission, or handle a failed request:
+当然，您还可以针对表单提交的响应执行代码。表单的 `submit` 函数返回一个 Axios 请求 promise。这提供了一种便捷的方式来访问响应载荷、在表单提交成功后重置表单输入，或处理失败的请求：
 
 ```js
 const submit = (e) => {
@@ -340,7 +340,7 @@ const submit = (e) => {
 };
 ```
 
-You may determine if a form submission request is in-flight by inspecting the form's `processing` property:
+您可以通过检查表单的 `processing` 属性来确定表单提交请求是否正在进行中：
 
 ```html
 <button disabled={form.processing}>
@@ -349,11 +349,11 @@ You may determine if a form submission request is in-flight by inspecting the fo
 ```
 
 <a name="using-alpine"></a>
-### Using Alpine and Blade
+### 使用 Alpine 和 Blade
 
-Using Laravel Precognition, you can offer live validation experiences to your users without having to duplicate your validation rules in your frontend Alpine application. To illustrate how it works, let's build a form for creating new users within our application.
+使用 Laravel Precognition，您可以为用户提供实时验证体验，而无需在前端 Alpine 应用程序中重复您的验证规则。为了说明其工作原理，让我们在应用程序中构建一个用于创建新用户的表单。
 
-First, to enable Precognition for a route, the `HandlePrecognitiveRequests` middleware should be added to the route definition. You should also create a [form request](/docs/{{version}}/validation#form-request-validation) to house the route's validation rules:
+首先，要为路由启用 Precognition，应将 `HandlePrecognitiveRequests` 中间件添加到路由定义中。您还应该创建一个[表单请求](/docs/{{version}}/validation#form-request-validation)来存放该路由的验证规则：
 
 ```php
 use App\Http\Requests\CreateUserRequest;
@@ -364,13 +364,13 @@ Route::post('/users', function (CreateUserRequest $request) {
 })->middleware([HandlePrecognitiveRequests::class]);
 ```
 
-Next, you should install the Laravel Precognition frontend helpers for Alpine via NPM:
+接下来，您应该通过 NPM 安装 Alpine 的 Laravel Precognition 前端辅助函数：
 
 ```shell
 npm install laravel-precognition-alpine
 ```
 
-Then, register the Precognition plugin with Alpine in your `resources/js/app.js` file:
+然后，在您的 `resources/js/app.js` 文件中将 Precognition 插件注册到 Alpine：
 
 ```js
 import Alpine from 'alpinejs';
@@ -382,9 +382,9 @@ Alpine.plugin(Precognition);
 Alpine.start();
 ```
 
-With the Laravel Precognition package installed and registered, you can now create a form object using Precognition's `$form` "magic", providing the HTTP method (`post`), the target URL (`/users`), and the initial form data.
+安装并注册 Laravel Precognition 包后，您现在可以使用 Precognition 的 `$form` “魔法”创建一个表单对象，并提供 HTTP 方法（`post`）、目标 URL（`/users`）以及初始表单数据。
 
-To enable live validation, you should bind the form's data to its relevant input and then listen to each input's `change` event. In the `change` event handler, you should invoke the form's `validate` method, providing the input's name:
+要启用实时验证，您应该将表单的数据绑定到其对应的输入，然后监听每个输入的 `change` 事件。在 `change` 事件处理器中，您应该调用表单的 `validate` 方法，并提供输入的名称：
 
 ```html
 <form x-data="{
@@ -422,13 +422,13 @@ To enable live validation, you should bind the form's data to its relevant input
 </form>
 ```
 
-Now, as the form is filled by the user, Precognition will provide live validation output powered by the validation rules in the route's form request. When the form's inputs are changed, a debounced "precognitive" validation request will be sent to your Laravel application. You may configure the debounce timeout by calling the form's `setValidationTimeout` function:
+现在，随着用户填写表单，Precognition 将根据路由的表单请求中的验证规则提供实时验证输出。当表单的输入发生变化时，会向您的 Laravel 应用程序发送一个经过防抖处理的“预知”验证请求。您可以通过调用表单的 `setValidationTimeout` 函数来配置防抖超时时间：
 
 ```js
 form.setValidationTimeout(3000);
 ```
 
-When a validation request is in-flight, the form's `validating` property will be `true`:
+当验证请求正在进行时，表单的 `validating` 属性将为 `true`：
 
 ```html
 <template x-if="form.validating">
@@ -436,7 +436,7 @@ When a validation request is in-flight, the form's `validating` property will be
 </template>
 ```
 
-Any validation errors returned during a validation request or a form submission will automatically populate the form's `errors` object:
+在验证请求或表单提交期间返回的任何验证错误都会自动填充表单的 `errors` 对象：
 
 ```html
 <template x-if="form.invalid('email')">
@@ -444,7 +444,7 @@ Any validation errors returned during a validation request or a form submission 
 </template>
 ```
 
-You can determine if the form has any errors using the form's `hasErrors` property:
+您可以使用表单的 `hasErrors` 属性来确定表单是否有任何错误：
 
 ```html
 <template x-if="form.hasErrors">
@@ -452,7 +452,7 @@ You can determine if the form has any errors using the form's `hasErrors` proper
 </template>
 ```
 
-You may also determine if an input has passed or failed validation by passing the input's name to the form's `valid` and `invalid` functions, respectively:
+您还可以将输入的名称分别传递给表单的 `valid` 和 `invalid` 函数，以确定输入是否通过或未通过验证：
 
 ```html
 <template x-if="form.valid('email')">
@@ -465,11 +465,11 @@ You may also determine if an input has passed or failed validation by passing th
 ```
 
 > [!WARNING]
-> A form input will only appear as valid or invalid once it has changed and a validation response has been received.
+> 只有当输入发生变化并收到验证响应之后，表单输入才会显示为有效或无效。
 
-As we have seen, you can hook into an input's `change` event and validate individual inputs as the user interacts with them; however, you may need to validate inputs that the user has not yet interacted with. This is common when building a "wizard", where you want to validate all visible inputs, whether the user has interacted with them or not, before moving to the next step.
+正如我们所看到的，您可以挂钩到输入的 `change` 事件，并在用户与输入交互时验证单个输入；但是，您可能需要验证用户尚未与之交互的输入。这在构建“向导”时很常见，此时您希望在进入下一步之前验证所有可见输入，无论用户是否与之交互过。
 
-To do this with Precognition, you should call the `validate` method passing the field names you wish to validate to the `only` configuration key. You may handle the validation result with `onSuccess` or `onValidationError` callbacks:
+要使用 Precognition 做到这一点，您应该调用 `validate` 方法，将您希望验证的字段名称传递给 `only` 配置键。您可以使用 `onSuccess` 或 `onValidationError` 回调来处理验证结果：
 
 ```html
 <button
@@ -482,7 +482,7 @@ To do this with Precognition, you should call the `validate` method passing the 
 >Next Step</button>
 ```
 
-You may determine if a form submission request is in-flight by inspecting the form's `processing` property:
+您可以通过检查表单的 `processing` 属性来确定表单提交请求是否正在进行中：
 
 ```html
 <button :disabled="form.processing">
@@ -491,9 +491,9 @@ You may determine if a form submission request is in-flight by inspecting the fo
 ```
 
 <a name="repopulating-old-form-data"></a>
-#### Repopulating Old Form Data
+#### 重新填充旧表单数据
 
-In the user creation example discussed above, we are using Precognition to perform live validation; however, we are performing a traditional server-side form submission to submit the form. So, the form should be populated with any "old" input and validation errors returned from the server-side form submission:
+在上面讨论的用户创建示例中，我们使用 Precognition 执行实时验证；但是，我们执行的是传统的服务器端表单提交来提交表单。因此，表单应该填充任何来自服务器端表单提交返回的“旧”输入和验证错误：
 
 ```html
 <form x-data="{
@@ -504,7 +504,7 @@ In the user creation example discussed above, we are using Precognition to perfo
 }">
 ```
 
-Alternatively, if you would like to submit the form via XHR you may use the form's `submit` function, which returns an Axios request promise:
+或者，如果您想通过 XHR 提交表单，可以使用表单的 `submit` 函数，它返回一个 Axios 请求 promise：
 
 ```html
 <form
@@ -530,9 +530,9 @@ Alternatively, if you would like to submit the form via XHR you may use the form
 ```
 
 <a name="configuring-axios"></a>
-### Configuring Axios
+### 配置 Axios
 
-The Precognition validation libraries use the [Axios](https://github.com/axios/axios) HTTP client to send requests to your application's backend. For convenience, the Axios instance may be customized if required by your application. For example, when using the `laravel-precognition-vue` library, you may add additional request headers to each outgoing request in your application's `resources/js/app.js` file:
+Precognition 验证库使用 [Axios](https://github.com/axios/axios) HTTP 客户端向您的应用程序后端发送请求。为方便起见，您的应用程序可以根据需要自定义 Axios 实例。例如，在使用 `laravel-precognition-vue` 库时，您可以在应用程序的 `resources/js/app.js` 文件中为每个发出的请求添加额外的请求头：
 
 ```js
 import { client } from 'laravel-precognition-vue';
@@ -540,7 +540,7 @@ import { client } from 'laravel-precognition-vue';
 client.axios().defaults.headers.common['Authorization'] = authToken;
 ```
 
-Or, if you already have a configured Axios instance for your application, you may tell Precognition to use that instance instead:
+或者，如果您的应用程序已经有一个配置好的 Axios 实例，您可以告诉 Precognition 改用该实例：
 
 ```js
 import Axios from 'axios';
@@ -553,9 +553,9 @@ client.use(window.axios)
 ```
 
 <a name="validating-arrays"></a>
-## Validating Arrays
+## 验证数组
 
-You may use wildcards to validate fields within arrays or nested objects. Each `*` matches a single path segment:
+您可以使用通配符来验证数组或嵌套对象中的字段。每个 `*` 匹配单个路径段：
 
 ```js
 // Validate email for all users in an array...
@@ -569,11 +569,11 @@ form.validate('users.*.*');
 ```
 
 <a name="customizing-validation-rules"></a>
-## Customizing Validation Rules
+## 自定义验证规则
 
-It is possible to customize the validation rules executed during a precognitive request by using the request's `isPrecognitive` method.
+您可以使用请求的 `isPrecognitive` 方法自定义预知请求期间执行的验证规则。
 
-For example, on a user creation form, we may want to validate that a password is "uncompromised" only on the final form submission. For precognitive validation requests, we will simply validate that the password is required and has a minimum of 8 characters. Using the `isPrecognitive` method, we can customize the rules defined by our form request:
+例如，在用户创建表单上，我们可能只想在最终提交表单时验证密码是否“未泄露”。对于预知验证请求，我们只需验证密码是必填的且至少包含 8 个字符。使用 `isPrecognitive` 方法，我们可以自定义表单请求中定义的规则：
 
 ```php
 <?php
@@ -606,11 +606,11 @@ class StoreUserRequest extends FormRequest
 ```
 
 <a name="handling-file-uploads"></a>
-## Handling File Uploads
+## 处理文件上传
 
-By default, Laravel Precognition does not upload or validate files during a precognitive validation request. This ensure that large files are not unnecessarily uploaded multiple times.
+默认情况下，Laravel Precognition 在预知验证请求期间不会上传或验证文件。这确保了大型文件不会被不必要地上传多次。
 
-Because of this behavior, you should ensure that your application [customizes the corresponding form request's validation rules](#customizing-validation-rules) to specify the field is only required for full form submissions:
+由于这种行为，您应该确保您的应用程序[自定义相应表单请求的验证规则](#customizing-validation-rules)，以指定该字段仅在完整表单提交时才需要：
 
 ```php
 /**
@@ -632,18 +632,18 @@ public function rules()
 }
 ```
 
-If you would like to include files in every validation request, you may invoke the `validateFiles` function on your client-side form instance:
+如果您希望在每个验证请求中都包含文件，可以在客户端表单实例上调用 `validateFiles` 函数：
 
 ```js
 form.validateFiles();
 ```
 
 <a name="managing-side-effects"></a>
-## Managing Side-Effects
+## 处理副作用
 
-When adding the `HandlePrecognitiveRequests` middleware to a route, you should consider if there are any side-effects in _other_ middleware that should be skipped during a precognitive request.
+为路由添加 `HandlePrecognitiveRequests` 中间件时，您应该考虑 _其他_ 中间件中是否存在在预知请求期间应跳过的副作用。
 
-For example, you may have a middleware that increments the total number of "interactions" each user has with your application, but you may not want precognitive requests to be counted as an interaction. To accomplish this, we may check the request's `isPrecognitive` method before incrementing the interaction count:
+例如，您可能有一个中间件用于递增每个用户与应用程序的“交互”总数，但您可能不希望将预知请求计为一次交互。为此，我们可以在递增交互计数之前检查请求的 `isPrecognitive` 方法：
 
 ```php
 <?php
@@ -671,11 +671,11 @@ class InteractionMiddleware
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-If you would like to make precognitive requests in your tests, Laravel's `TestCase` includes a `withPrecognition` helper which will add the `Precognition` request header.
+如果您想在测试中发出预知请求，Laravel 的 `TestCase` 包含一个 `withPrecognition` 辅助函数，它会添加 `Precognition` 请求头。
 
-Additionally, if you would like to assert that a precognitive request was successful, e.g., did not return any validation errors, you may use the `assertSuccessfulPrecognition` method on the response:
+此外，如果您想断言预知请求成功，例如没有返回任何验证错误，可以在响应上使用 `assertSuccessfulPrecognition` 方法：
 
 ```php tab=Pest
 it('validates registration form with precognition', function () {

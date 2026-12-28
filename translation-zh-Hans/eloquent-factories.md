@@ -1,28 +1,28 @@
-# Eloquent: Factories
+# Eloquent：工厂
 
-- [Introduction](#introduction)
-- [Defining Model Factories](#defining-model-factories)
-    - [Generating Factories](#generating-factories)
-    - [Factory States](#factory-states)
-    - [Factory Callbacks](#factory-callbacks)
-- [Creating Models Using Factories](#creating-models-using-factories)
-    - [Instantiating Models](#instantiating-models)
-    - [Persisting Models](#persisting-models)
-    - [Sequences](#sequences)
-- [Factory Relationships](#factory-relationships)
-    - [Has Many Relationships](#has-many-relationships)
-    - [Belongs To Relationships](#belongs-to-relationships)
-    - [Many to Many Relationships](#many-to-many-relationships)
-    - [Polymorphic Relationships](#polymorphic-relationships)
-    - [Defining Relationships Within Factories](#defining-relationships-within-factories)
-    - [Recycling an Existing Model for Relationships](#recycling-an-existing-model-for-relationships)
+- [简介](#introduction)
+- [定义模型工厂](#defining-model-factories)
+    - [生成工厂](#generating-factories)
+    - [工厂状态](#factory-states)
+    - [工厂回调](#factory-callbacks)
+- [使用工厂创建模型](#creating-models-using-factories)
+    - [实例化模型](#instantiating-models)
+    - [持久化模型](#persisting-models)
+    - [序列](#sequences)
+- [工厂关系](#factory-relationships)
+    - [一对多关系](#has-many-relationships)
+    - [BelongsTo 关系](#belongs-to-relationships)
+    - [多对多关系](#many-to-many-relationships)
+    - [多态关系](#polymorphic-relationships)
+    - [在工厂中定义关系](#defining-relationships-within-factories)
+    - [为关系复用现有模型](#recycling-an-existing-model-for-relationships)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-When testing your application or seeding your database, you may need to insert a few records into your database. Instead of manually specifying the value of each column, Laravel allows you to define a set of default attributes for each of your [Eloquent models](/docs/{{version}}/eloquent) using model factories.
+当测试您的应用程序或填充数据库时，您可能需要向数据库中插入少量记录。Laravel 允许您使用模型工厂为每个 [Eloquent 模型](/docs/{{version}}/eloquent) 定义一组默认属性，而无需手动指定每个列的值。
 
-To see an example of how to write a factory, take a look at the `database/factories/UserFactory.php` file in your application. This factory is included with all new Laravel applications and contains the following factory definition:
+要查看如何编写工厂的示例，请查看您应用程序中的 `database/factories/UserFactory.php` 文件。此工厂包含在所有新的 Laravel 应用程序中，并包含以下工厂定义：
 
 ```php
 namespace Database\Factories;
@@ -69,33 +69,33 @@ class UserFactory extends Factory
 }
 ```
 
-As you can see, in their most basic form, factories are classes that extend Laravel's base factory class and define a `definition` method. The `definition` method returns the default set of attribute values that should be applied when creating a model using the factory.
+正如您所见，在最基本的形式中，工厂是继承 Laravel 基础工厂类并定义 `definition` 方法的类。`definition` 方法返回在使用该工厂创建模型时应应用的默认属性值集合。
 
-Via the `fake` helper, factories have access to the [Faker](https://github.com/FakerPHP/Faker) PHP library, which allows you to conveniently generate various kinds of random data for testing and seeding.
+通过 `fake` 辅助函数，工厂可以访问 [Faker](https://github.com/FakerPHP/Faker) PHP 库，它允许您方便地生成各种随机数据，用于测试和填充。
 
 > [!NOTE]
-> You can change your application's Faker locale by updating the `faker_locale` option in your `config/app.php` configuration file.
+> 您可以通过更新 `config/app.php` 配置文件中的 `faker_locale` 选项来更改应用程序的 Faker 区域设置。
 
 <a name="defining-model-factories"></a>
-## Defining Model Factories
+## 定义模型工厂
 
 <a name="generating-factories"></a>
-### Generating Factories
+### 生成工厂
 
-To create a factory, execute the `make:factory` [Artisan command](/docs/{{version}}/artisan):
+要创建工厂，请执行 `make:factory` [Artisan 命令](/docs/{{version}}/artisan)：
 
 ```shell
 php artisan make:factory PostFactory
 ```
 
-The new factory class will be placed in your `database/factories` directory.
+新的工厂类将放置在您的 `database/factories` 目录中。
 
 <a name="factory-and-model-discovery-conventions"></a>
-#### Model and Factory Discovery Conventions
+#### 模型与工厂的发现约定
 
-Once you have defined your factories, you may use the static `factory` method provided to your models by the `Illuminate\Database\Eloquent\Factories\HasFactory` trait in order to instantiate a factory instance for that model.
+定义工厂后，您可以使用由 `Illuminate\Database\Eloquent\Factories\HasFactory` trait 提供给模型的静态 `factory` 方法，为该模型实例化一个工厂实例。
 
-The `HasFactory` trait's `factory` method will use conventions to determine the proper factory for the model the trait is assigned to. Specifically, the method will look for a factory in the `Database\Factories` namespace that has a class name matching the model name and is suffixed with `Factory`. If these conventions do not apply to your particular application or factory, you may add the `UseFactory` attribute to the model to manually specify the model's factory:
+`HasFactory` trait 的 `factory` 方法将使用约定来确定分配给该 trait 的模型所对应的适当工厂。具体来说，该方法会在 `Database\Factories` 命名空间中查找类名与模型名称匹配并以 `Factory` 作为后缀的工厂。如果这些约定不适用于您的特定应用程序或工厂，您可以为模型添加 `UseFactory` 属性，以手动指定该模型的工厂：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\UseFactory;
@@ -108,7 +108,7 @@ class Flight extends Model
 }
 ```
 
-Alternatively, you may overwrite the `newFactory` method on your model to return an instance of the model's corresponding factory directly:
+或者，您可以覆盖模型上的 `newFactory` 方法，直接返回该模型对应工厂的实例：
 
 ```php
 use Database\Factories\Administration\FlightFactory;
@@ -122,7 +122,7 @@ protected static function newFactory()
 }
 ```
 
-Then, use the `UseModel` attribute on the corresponding factory to specify the model:
+然后，在相应的工厂上使用 `UseModel` 属性来指定模型：
 
 ```php
 use App\Administration\Flight;
@@ -137,11 +137,11 @@ class FlightFactory extends Factory
 ```
 
 <a name="factory-states"></a>
-### Factory States
+### 工厂状态
 
-State manipulation methods allow you to define discrete modifications that can be applied to your model factories in any combination. For example, your `Database\Factories\UserFactory` factory might contain a `suspended` state method that modifies one of its default attribute values.
+状态操作方法允许您定义可以以任意组合应用于模型工厂的离散修改。例如，您的 `Database\Factories\UserFactory` 工厂可能包含一个 `suspended` 状态方法，该方法会修改其某个默认属性值。
 
-State transformation methods typically call the `state` method provided by Laravel's base factory class. The `state` method accepts a closure which will receive the array of raw attributes defined for the factory and should return an array of attributes to modify:
+状态变换方法通常会调用 Laravel 基础工厂类提供的 `state` 方法。`state` 方法接受一个闭包，该闭包将接收为工厂定义的原始属性数组，并应返回一个要修改的属性数组：
 
 ```php
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -160,9 +160,9 @@ public function suspended(): Factory
 ```
 
 <a name="trashed-state"></a>
-#### "Trashed" State
+#### “Trashed”状态
 
-If your Eloquent model can be [soft deleted](/docs/{{version}}/eloquent#soft-deleting), you may invoke the built-in `trashed` state method to indicate that the created model should already be "soft deleted". You do not need to manually define the `trashed` state as it is automatically available to all factories:
+如果您的 Eloquent 模型可以被[软删除](/docs/{{version}}/eloquent#soft-deleting)，您可以调用内置的 `trashed` 状态方法，以指示创建的模型应该已处于“软删除”状态。您无需手动定义 `trashed` 状态，因为它自动对所有工厂可用：
 
 ```php
 use App\Models\User;
@@ -171,9 +171,9 @@ $user = User::factory()->trashed()->create();
 ```
 
 <a name="factory-callbacks"></a>
-### Factory Callbacks
+### 工厂回调
 
-Factory callbacks are registered using the `afterMaking` and `afterCreating` methods and allow you to perform additional tasks after making or creating a model. You should register these callbacks by defining a `configure` method on your factory class. This method will be automatically called by Laravel when the factory is instantiated:
+工厂回调通过 `afterMaking` 和 `afterCreating` 方法注册，允许您在生成或创建模型之后执行额外的任务。您应该通过在工厂类上定义 `configure` 方法来注册这些回调。当工厂被实例化时，Laravel 会自动调用该方法：
 
 ```php
 namespace Database\Factories;
@@ -199,7 +199,7 @@ class UserFactory extends Factory
 }
 ```
 
-You may also register factory callbacks within state methods to perform additional tasks that are specific to a given state:
+您还可以在状态方法中注册工厂回调，以执行特定于给定状态的额外任务：
 
 ```php
 use App\Models\User;
@@ -223,12 +223,12 @@ public function suspended(): Factory
 ```
 
 <a name="creating-models-using-factories"></a>
-## Creating Models Using Factories
+## 使用工厂创建模型
 
 <a name="instantiating-models"></a>
-### Instantiating Models
+### 实例化模型
 
-Once you have defined your factories, you may use the static `factory` method provided to your models by the `Illuminate\Database\Eloquent\Factories\HasFactory` trait in order to instantiate a factory instance for that model. Let's take a look at a few examples of creating models. First, we'll use the `make` method to create models without persisting them to the database:
+定义工厂后，您可以使用由 `Illuminate\Database\Eloquent\Factories\HasFactory` trait 提供给模型的静态 `factory` 方法，为该模型实例化一个工厂实例。让我们看几个创建模型的示例。首先，我们将使用 `make` 方法创建模型，而不将它们持久化到数据库：
 
 ```php
 use App\Models\User;
@@ -236,25 +236,25 @@ use App\Models\User;
 $user = User::factory()->make();
 ```
 
-You may create a collection of many models using the `count` method:
+您可以使用 `count` 方法创建包含多个模型的集合：
 
 ```php
 $users = User::factory()->count(3)->make();
 ```
 
 <a name="applying-states"></a>
-#### Applying States
+#### 应用状态
 
-You may also apply any of your [states](#factory-states) to the models. If you would like to apply multiple state transformations to the models, you may simply call the state transformation methods directly:
+您还可以将您的任何[状态](#factory-states)应用于模型。如果您想为模型应用多个状态变换，只需直接调用状态变换方法即可：
 
 ```php
 $users = User::factory()->count(5)->suspended()->make();
 ```
 
 <a name="overriding-attributes"></a>
-#### Overriding Attributes
+#### 覆盖属性
 
-If you would like to override some of the default values of your models, you may pass an array of values to the `make` method. Only the specified attributes will be replaced while the rest of the attributes remain set to their default values as specified by the factory:
+如果您想覆盖模型的某些默认值，可以向 `make` 方法传递一个值数组。只有指定的属性会被替换，其余属性则保持工厂所指定的默认值：
 
 ```php
 $user = User::factory()->make([
@@ -262,7 +262,7 @@ $user = User::factory()->make([
 ]);
 ```
 
-Alternatively, the `state` method may be called directly on the factory instance to perform an inline state transformation:
+或者，可以直接在工厂实例上调用 `state` 方法，执行内联的状态变换：
 
 ```php
 $user = User::factory()->state([
@@ -271,12 +271,12 @@ $user = User::factory()->state([
 ```
 
 > [!NOTE]
-> [Mass assignment protection](/docs/{{version}}/eloquent#mass-assignment) is automatically disabled when creating models using factories.
+> 使用工厂创建模型时，[批量赋值保护](/docs/{{version}}/eloquent#mass-assignment)会自动禁用。
 
 <a name="persisting-models"></a>
-### Persisting Models
+### 持久化模型
 
-The `create` method instantiates model instances and persists them to the database using Eloquent's `save` method:
+`create` 方法实例化模型实例，并使用 Eloquent 的 `save` 方法将它们持久化到数据库：
 
 ```php
 use App\Models\User;
@@ -288,7 +288,7 @@ $user = User::factory()->create();
 $users = User::factory()->count(3)->create();
 ```
 
-You may override the factory's default model attributes by passing an array of attributes to the `create` method:
+您可以通过向 `create` 方法传递属性数组来覆盖工厂的默认模型属性：
 
 ```php
 $user = User::factory()->create([
@@ -297,9 +297,9 @@ $user = User::factory()->create([
 ```
 
 <a name="sequences"></a>
-### Sequences
+### 序列
 
-Sometimes you may wish to alternate the value of a given model attribute for each created model. You may accomplish this by defining a state transformation as a sequence. For example, you may wish to alternate the value of an `admin` column between `Y` and `N` for each created user:
+有时，您可能希望为每个创建的模型交替设置某个模型属性的值。您可以通过将状态变换定义为序列来实现这一点。例如，您可能希望为每个创建的用户将 `admin` 列的值在 `Y` 和 `N` 之间交替：
 
 ```php
 use App\Models\User;
@@ -314,9 +314,9 @@ $users = User::factory()
     ->create();
 ```
 
-In this example, five users will be created with an `admin` value of `Y` and five users will be created with an `admin` value of `N`.
+在此示例中，将创建五个 `admin` 值为 `Y` 的用户和五个 `admin` 值为 `N` 的用户。
 
-If necessary, you may include a closure as a sequence value. The closure will be invoked each time the sequence needs a new value:
+如有必要，您可以将闭包作为序列值包含在内。每次序列需要新值时都会调用该闭包：
 
 ```php
 use Illuminate\Database\Eloquent\Factories\Sequence;
@@ -329,7 +329,7 @@ $users = User::factory()
     ->create();
 ```
 
-Within a sequence closure, you may access the `$index` property on the sequence instance that is injected into the closure. The `$index` property contains the number of iterations through the sequence that have occurred thus far:
+在序列闭包内，您可以访问注入到闭包中的序列实例上的 `$index` 属性。`$index` 属性包含目前为止对序列进行的迭代次数：
 
 ```php
 $users = User::factory()
@@ -340,7 +340,7 @@ $users = User::factory()
     ->create();
 ```
 
-For convenience, sequences may also be applied using the `sequence` method, which simply invokes the `state` method internally. The `sequence` method accepts a closure or arrays of sequenced attributes:
+为方便起见，也可以使用 `sequence` 方法应用序列，该方法在内部只是调用 `state` 方法。`sequence` 方法接受一个闭包或序列属性数组：
 
 ```php
 $users = User::factory()
@@ -353,12 +353,12 @@ $users = User::factory()
 ```
 
 <a name="factory-relationships"></a>
-## Factory Relationships
+## 工厂关系
 
 <a name="has-many-relationships"></a>
-### Has Many Relationships
+### 一对多关系
 
-Next, let's explore building Eloquent model relationships using Laravel's fluent factory methods. First, let's assume our application has an `App\Models\User` model and an `App\Models\Post` model. Also, let's assume that the `User` model defines a `hasMany` relationship with `Post`. We can create a user that has three posts using the `has` method provided by the Laravel's factories. The `has` method accepts a factory instance:
+接下来，让我们探索如何使用 Laravel 流畅的工厂方法构建 Eloquent 模型关系。首先，假设我们的应用程序有一个 `App\Models\User` 模型和一个 `App\Models\Post` 模型。同时，假设 `User` 模型定义了一个与 `Post` 的 `hasMany` 关系。我们可以使用 Laravel 工厂提供的 `has` 方法创建一个拥有三篇文章的用户。`has` 方法接受一个工厂实例：
 
 ```php
 use App\Models\Post;
@@ -369,7 +369,7 @@ $user = User::factory()
     ->create();
 ```
 
-By convention, when passing a `Post` model to the `has` method, Laravel will assume that the `User` model must have a `posts` method that defines the relationship. If necessary, you may explicitly specify the name of the relationship that you would like to manipulate:
+按照约定，当向 `has` 方法传递 `Post` 模型时，Laravel 会假定 `User` 模型必须有一个定义该关系的 `posts` 方法。如有必要，您可以显式指定您想要操作的关系名称：
 
 ```php
 $user = User::factory()
@@ -377,7 +377,7 @@ $user = User::factory()
     ->create();
 ```
 
-Of course, you may perform state manipulations on the related models. In addition, you may pass a closure-based state transformation if your state change requires access to the parent model:
+当然，您可以对相关模型执行状态操作。此外，如果您的状态变更需要访问父模型，您可以传递基于闭包的状态变换：
 
 ```php
 $user = User::factory()
@@ -392,9 +392,9 @@ $user = User::factory()
 ```
 
 <a name="has-many-relationships-using-magic-methods"></a>
-#### Using Magic Methods
+#### 使用魔术方法
 
-For convenience, you may use Laravel's magic factory relationship methods to build relationships. For example, the following example will use convention to determine that the related models should be created via a `posts` relationship method on the `User` model:
+为方便起见，您可以使用 Laravel 的魔法工厂关系方法来构建关系。例如，以下示例将使用约定来确定应该通过 `User` 模型上的 `posts` 关系方法创建相关模型：
 
 ```php
 $user = User::factory()
@@ -402,7 +402,7 @@ $user = User::factory()
     ->create();
 ```
 
-When using magic methods to create factory relationships, you may pass an array of attributes to override on the related models:
+在使用魔法方法创建工厂关系时，您可以传递一个属性数组来覆盖相关模型上的属性：
 
 ```php
 $user = User::factory()
@@ -412,7 +412,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may also pass multiple attribute arrays to create related models with per-model state. Laravel will apply each array in sequence:
+您还可以传递多个属性数组，以创建具有各自状态的相关模型。Laravel 将依次应用每个数组：
 
 ```php
 $user = User::factory()
@@ -424,7 +424,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may provide a closure-based state transformation if your state change requires access to the parent model:
+如果您的状态变更需要访问父模型，您可以提供基于闭包的状态变换：
 
 ```php
 $user = User::factory()
@@ -435,9 +435,9 @@ $user = User::factory()
 ```
 
 <a name="belongs-to-relationships"></a>
-### Belongs To Relationships
+### BelongsTo 关系
 
-Now that we have explored how to build "has many" relationships using factories, let's explore the inverse of the relationship. The `for` method may be used to define the parent model that factory created models belong to. For example, we can create three `App\Models\Post` model instances that belong to a single user:
+既然我们已经探索了如何使用工厂构建“has many”关系，现在让我们探索该关系的反向。可以使用 `for` 方法定义工厂创建的模型所归属的父模型。例如，我们可以创建三个属于同一个用户的 `App\Models\Post` 模型实例：
 
 ```php
 use App\Models\Post;
@@ -451,7 +451,7 @@ $posts = Post::factory()
     ->create();
 ```
 
-If you already have a parent model instance that should be associated with the models you are creating, you may pass the model instance to the `for` method:
+如果您已经有一个应关联到您正在创建的模型的父模型实例，可以将该模型实例传递给 `for` 方法：
 
 ```php
 $user = User::factory()->create();
@@ -463,9 +463,9 @@ $posts = Post::factory()
 ```
 
 <a name="belongs-to-relationships-using-magic-methods"></a>
-#### Using Magic Methods
+#### 使用魔术方法
 
-For convenience, you may use Laravel's magic factory relationship methods to define "belongs to" relationships. For example, the following example will use convention to determine that the three posts should belong to the `user` relationship on the `Post` model:
+为方便起见，您可以使用 Laravel 的魔法工厂关系方法来定义“belongs to”关系。例如，以下示例将使用约定来确定这三篇文章应属于 `Post` 模型上的 `user` 关系：
 
 ```php
 $posts = Post::factory()
@@ -477,9 +477,9 @@ $posts = Post::factory()
 ```
 
 <a name="many-to-many-relationships"></a>
-### Many to Many Relationships
+### 多对多关系
 
-Like [has many relationships](#has-many-relationships), "many to many" relationships may be created using the `has` method:
+与[一对多关系](#has-many-relationships)一样，可以使用 `has` 方法创建“多对多”关系：
 
 ```php
 use App\Models\Role;
@@ -491,9 +491,9 @@ $user = User::factory()
 ```
 
 <a name="pivot-table-attributes"></a>
-#### Pivot Table Attributes
+#### 中间表属性
 
-If you need to define attributes that should be set on the pivot / intermediate table linking the models, you may use the `hasAttached` method. This method accepts an array of pivot table attribute names and values as its second argument:
+如果您需要定义应设置在连接模型的中间表上的属性，可以使用 `hasAttached` 方法。该方法接受一个中间表属性名称和值的数组作为其第二个参数：
 
 ```php
 use App\Models\Role;
@@ -507,7 +507,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may provide a closure-based state transformation if your state change requires access to the related model:
+如果您的状态变更需要访问相关模型，您可以提供基于闭包的状态变换：
 
 ```php
 $user = User::factory()
@@ -522,7 +522,7 @@ $user = User::factory()
     ->create();
 ```
 
-You may also pass an array of pivot arrays to provide unique pivot data for each related model:
+您还可以传递一个由中间表数组组成的数组，为每个相关模型提供独立的中间表数据：
 
 ```php
 $user = User::factory()
@@ -536,7 +536,7 @@ $user = User::factory()
     ->create();
 ```
 
-If you already have model instances that you would like to be attached to the models you are creating, you may pass the model instances to the `hasAttached` method. In this example, the same three roles will be attached to all three users:
+如果您已经拥有想要附加到您正在创建的模型上的模型实例，可以将这些模型实例传递给 `hasAttached` 方法。在此示例中，同样的三个角色将被附加到全部三个用户：
 
 ```php
 $roles = Role::factory()->count(3)->create();
@@ -548,9 +548,9 @@ $users = User::factory()
 ```
 
 <a name="many-to-many-relationships-using-magic-methods"></a>
-#### Using Magic Methods
+#### 使用魔术方法
 
-For convenience, you may use Laravel's magic factory relationship methods to define many to many relationships. For example, the following example will use convention to determine that the related models should be created via a `roles` relationship method on the `User` model:
+为方便起见，您可以使用 Laravel 的魔法工厂关系方法来定义多对多关系。例如，以下示例将使用约定来确定应该通过 `User` 模型上的 `roles` 关系方法创建相关模型：
 
 ```php
 $user = User::factory()
@@ -561,9 +561,9 @@ $user = User::factory()
 ```
 
 <a name="polymorphic-relationships"></a>
-### Polymorphic Relationships
+### 多态关系
 
-[Polymorphic relationships](/docs/{{version}}/eloquent-relationships#polymorphic-relationships) may also be created using factories. Polymorphic "morph many" relationships are created in the same way as typical "has many" relationships. For example, if an `App\Models\Post` model has a `morphMany` relationship with an `App\Models\Comment` model:
+[多态关系](/docs/{{version}}/eloquent-relationships#polymorphic-relationships)也可以使用工厂创建。多态的“morph many”关系的创建方式与典型的“has many”关系相同。例如，如果 `App\Models\Post` 模型与 `App\Models\Comment` 模型具有 `morphMany` 关系：
 
 ```php
 use App\Models\Post;
@@ -572,9 +572,9 @@ $post = Post::factory()->hasComments(3)->create();
 ```
 
 <a name="morph-to-relationships"></a>
-#### Morph To Relationships
+#### Morph To 关系
 
-Magic methods may not be used to create `morphTo` relationships. Instead, the `for` method must be used directly and the name of the relationship must be explicitly provided. For example, imagine that the `Comment` model has a `commentable` method that defines a `morphTo` relationship. In this situation, we may create three comments that belong to a single post by using the `for` method directly:
+魔法方法不能用于创建 `morphTo` 关系。相反，必须直接使用 `for` 方法，并且必须显式提供关系的名称。例如，假设 `Comment` 模型有一个定义 `morphTo` 关系的 `commentable` 方法。在这种情况下，我们可以通过直接使用 `for` 方法，创建三条属于同一篇文章的评论：
 
 ```php
 $comments = Comment::factory()->count(3)->for(
@@ -583,9 +583,9 @@ $comments = Comment::factory()->count(3)->for(
 ```
 
 <a name="polymorphic-many-to-many-relationships"></a>
-#### Polymorphic Many to Many Relationships
+#### 多态多对多关系
 
-Polymorphic "many to many" (`morphToMany` / `morphedByMany`) relationships may be created just like non-polymorphic "many to many" relationships:
+多态的“多对多”（`morphToMany` / `morphedByMany`）关系可以像非多态的“多对多”关系一样创建：
 
 ```php
 use App\Models\Tag;
@@ -599,7 +599,7 @@ $video = Video::factory()
     ->create();
 ```
 
-Of course, the magic `has` method may also be used to create polymorphic "many to many" relationships:
+当然，也可以使用魔术 `has` 方法来创建多态的“多对多”关系：
 
 ```php
 $video = Video::factory()
@@ -608,9 +608,9 @@ $video = Video::factory()
 ```
 
 <a name="defining-relationships-within-factories"></a>
-### Defining Relationships Within Factories
+### 在工厂中定义关系
 
-To define a relationship within your model factory, you will typically assign a new factory instance to the foreign key of the relationship. This is normally done for the "inverse" relationships such as `belongsTo` and `morphTo` relationships. For example, if you would like to create a new user when creating a post, you may do the following:
+要在模型工厂中定义关系，通常会将一个新的工厂实例分配给该关系的外键。这通常用于“反向”关系，例如 `belongsTo` 和 `morphTo` 关系。例如，如果您希望在创建文章时创建一个新用户，可以像下面这样做：
 
 ```php
 use App\Models\User;
@@ -630,7 +630,7 @@ public function definition(): array
 }
 ```
 
-If the relationship's columns depend on the factory that defines it you may assign a closure to an attribute. The closure will receive the factory's evaluated attribute array:
+如果关系的列依赖于定义它的工厂，您可以为属性分配一个闭包。该闭包将接收工厂求值后的属性数组：
 
 ```php
 /**
@@ -652,11 +652,11 @@ public function definition(): array
 ```
 
 <a name="recycling-an-existing-model-for-relationships"></a>
-### Recycling an Existing Model for Relationships
+### 为关系复用现有模型
 
-If you have models that share a common relationship with another model, you may use the `recycle` method to ensure a single instance of the related model is recycled for all of the relationships created by the factory.
+如果您有多个模型与另一个模型共享同一个关系，可以使用 `recycle` 方法，确保工厂创建的所有关系都复用同一个相关模型实例。
 
-For example, imagine you have `Airline`, `Flight`, and `Ticket` models, where the ticket belongs to an airline and a flight, and the flight also belongs to an airline. When creating tickets, you will probably want the same airline for both the ticket and the flight, so you may pass an airline instance to the `recycle` method:
+例如，假设您有 `Airline`、`Flight` 和 `Ticket` 模型，其中机票属于一个航空公司和一趟航班，而航班也属于一个航空公司。在创建机票时，您可能希望机票和航班使用同一个航空公司，因此可以将一个航空公司实例传递给 `recycle` 方法：
 
 ```php
 Ticket::factory()
@@ -664,9 +664,9 @@ Ticket::factory()
     ->create();
 ```
 
-You may find the `recycle` method particularly useful if you have models belonging to a common user or team.
+如果您有属于同一个用户或团队的模型，您可能会发现 `recycle` 方法特别有用。
 
-The `recycle` method also accepts a collection of existing models. When a collection is provided to the `recycle` method, a random model from the collection will be chosen when the factory needs a model of that type:
+`recycle` 方法还接受现有模型的集合。当向 `recycle` 方法提供集合时，工厂在需要该类型的模型时将从集合中随机选择一个模型：
 
 ```php
 Ticket::factory()

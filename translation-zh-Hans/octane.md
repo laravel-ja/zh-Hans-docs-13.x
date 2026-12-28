@@ -1,66 +1,66 @@
 # Laravel Octane
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Server Prerequisites](#server-prerequisites)
+- [简介](#introduction)
+- [安装](#installation)
+- [服务器前提条件](#server-prerequisites)
     - [FrankenPHP](#frankenphp)
     - [RoadRunner](#roadrunner)
     - [Swoole](#swoole)
-- [Serving Your Application](#serving-your-application)
-    - [Serving Your Application via HTTPS](#serving-your-application-via-https)
-    - [Serving Your Application via Nginx](#serving-your-application-via-nginx)
-    - [Watching for File Changes](#watching-for-file-changes)
-    - [Specifying the Worker Count](#specifying-the-worker-count)
-    - [Specifying the Max Request Count](#specifying-the-max-request-count)
-    - [Specifying the Max Execution Time](#specifying-the-max-execution-time)
-    - [Reloading the Workers](#reloading-the-workers)
-    - [Stopping the Server](#stopping-the-server)
-- [Dependency Injection and Octane](#dependency-injection-and-octane)
-    - [Container Injection](#container-injection)
-    - [Request Injection](#request-injection)
-    - [Configuration Repository Injection](#configuration-repository-injection)
-- [Managing Memory Leaks](#managing-memory-leaks)
-- [Concurrent Tasks](#concurrent-tasks)
-- [Ticks and Intervals](#ticks-and-intervals)
-- [The Octane Cache](#the-octane-cache)
-    - [Cache Intervals](#cache-intervals)
-- [Tables](#tables)
+- [为您的应用程序提供服务](#serving-your-application)
+    - [通过 HTTPS 为您的应用程序提供服务](#serving-your-application-via-https)
+    - [通过 Nginx 为您的应用程序提供服务](#serving-your-application-via-nginx)
+    - [监视文件更改](#watching-for-file-changes)
+    - [指定 worker 数量](#specifying-the-worker-count)
+    - [指定最大请求数](#specifying-the-max-request-count)
+    - [指定最大执行时间](#specifying-the-max-execution-time)
+    - [重新加载 worker](#reloading-the-workers)
+    - [停止服务器](#stopping-the-server)
+- [依赖注入与 Octane](#dependency-injection-and-octane)
+    - [容器注入](#container-injection)
+    - [请求注入](#request-injection)
+    - [配置仓库注入](#configuration-repository-injection)
+- [管理内存泄漏](#managing-memory-leaks)
+- [并发任务](#concurrent-tasks)
+- [Tick 与间隔](#ticks-and-intervals)
+- [Octane 缓存](#the-octane-cache)
+    - [缓存间隔](#cache-intervals)
+- [表](#tables)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Octane](https://github.com/laravel/octane) supercharges your application's performance by serving your application using high-powered application servers, including [FrankenPHP](https://frankenphp.dev/), [Open Swoole](https://openswoole.com/), [Swoole](https://github.com/swoole/swoole-src), and [RoadRunner](https://roadrunner.dev). Octane boots your application once, keeps it in memory, and then feeds it requests at supersonic speeds.
+[Laravel Octane](https://github.com/laravel/octane) 通过使用高性能应用服务器来为您的应用程序提供服务，从而大幅提升应用程序的性能，这些服务器包括 [FrankenPHP](https://frankenphp.dev/)、[Open Swoole](https://openswoole.com/)、[Swoole](https://github.com/swoole/swoole-src) 和 [RoadRunner](https://roadrunner.dev)。Octane 会一次性启动您的应用程序，将其保留在内存中，然后以超音速的速度向其投递请求。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-Octane may be installed via the Composer package manager:
+Octane 可以通过 Composer 包管理器安装：
 
 ```shell
 composer require laravel/octane
 ```
 
-After installing Octane, you may execute the `octane:install` Artisan command, which will install Octane's configuration file into your application:
+安装 Octane 后，您可以执行 `octane:install` Artisan 命令，该命令会将 Octane 的配置文件安装到您的应用程序中：
 
 ```shell
 php artisan octane:install
 ```
 
 <a name="server-prerequisites"></a>
-## Server Prerequisites
+## 服务器前提条件
 
 <a name="frankenphp"></a>
 ### FrankenPHP
 
-[FrankenPHP](https://frankenphp.dev) is a PHP application server, written in Go, that supports modern web features like early hints, Brotli, and Zstandard compression. When you install Octane and choose FrankenPHP as your server, Octane will automatically download and install the FrankenPHP binary for you.
+[FrankenPHP](https://frankenphp.dev) 是一个用 Go 编写的 PHP 应用服务器，支持 early hints、Brotli 和 Zstandard 压缩等现代 Web 特性。当您安装 Octane 并选择 FrankenPHP 作为服务器时，Octane 会自动为您下载并安装 FrankenPHP 二进制文件。
 
 > [!WARNING]
-> The FrankenPHP static binary includes its own copy of PHP, so updating your system's PHP installation will not update the PHP version used by Octane. You may check the bundled PHP version using the `./frankenphp version` command. To apply PHP security updates, delete the `frankenphp` binary from your project's root directory and run the `php artisan octane:install --server=frankenphp` Artisan command to download the latest release, then restart Octane. If FrankenPHP is installed system-wide, update it using the method you used to install it.
+> FrankenPHP 静态二进制文件包含其自带的 PHP 副本，因此更新系统的 PHP 安装不会更新 Octane 使用的 PHP 版本。您可以使用 `./frankenphp version` 命令查看捆绑的 PHP 版本。要应用 PHP 安全更新，请从项目根目录中删除 `frankenphp` 二进制文件，并运行 `php artisan octane:install --server=frankenphp` Artisan 命令以下载最新版本，然后重启 Octane。如果 FrankenPHP 是全局安装的，请使用安装它时所用的方法进行更新。
 
 <a name="frankenphp-via-laravel-sail"></a>
-#### FrankenPHP via Laravel Sail
+#### 通过 Laravel Sail 使用 FrankenPHP
 
-If you plan to develop your application using [Laravel Sail](/docs/{{version}}/sail), you should run the following commands to install Octane and FrankenPHP:
+如果您计划使用 [Laravel Sail](/docs/{{version}}/sail) 开发您的应用程序，则应该运行以下命令来安装 Octane 和 FrankenPHP：
 
 ```shell
 ./vendor/bin/sail up
@@ -68,13 +68,13 @@ If you plan to develop your application using [Laravel Sail](/docs/{{version}}/s
 ./vendor/bin/sail composer require laravel/octane
 ```
 
-Next, you should use the `octane:install` Artisan command to install the FrankenPHP binary:
+接下来，您应使用 `octane:install` Artisan 命令来安装 FrankenPHP 二进制文件：
 
 ```shell
 ./vendor/bin/sail artisan octane:install --server=frankenphp
 ```
 
-Finally, add a `SUPERVISOR_PHP_COMMAND` environment variable to the `laravel.test` service definition in your application's `docker-compose.yml` file. This environment variable will contain the command that Sail will use to serve your application using Octane instead of the PHP development server:
+最后，将 `SUPERVISOR_PHP_COMMAND` 环境变量添加到您应用程序 `docker-compose.yml` 文件中 `laravel.test` 服务的定义中。该环境变量将包含 Sail 使用 Octane 而不是 PHP 开发服务器为您的应用程序提供服务的命令：
 
 ```yaml
 services:
@@ -85,7 +85,7 @@ services:
       XDG_DATA_HOME:  /var/www/html/data # [tl! add]
 ```
 
-To enable HTTPS, HTTP/2, and HTTP/3, apply these modifications instead:
+要启用 HTTPS、HTTP/2 和 HTTP/3，请改为应用以下修改：
 
 ```yaml
 services:
@@ -101,14 +101,14 @@ services:
       XDG_DATA_HOME:  /var/www/html/data # [tl! add]
 ```
 
-Typically, you should access your FrankenPHP Sail application via `https://localhost`, as using `https://127.0.0.1` requires additional configuration and is [discouraged](https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker).
+通常，您应通过 `https://localhost` 访问您的 FrankenPHP Sail 应用程序，因为使用 `https://127.0.0.1` 需要额外配置，并且是[不推荐](https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker)的。
 
 <a name="frankenphp-via-docker"></a>
-#### FrankenPHP via Docker
+#### 通过 Docker 使用 FrankenPHP
 
-Using FrankenPHP's official Docker images can offer improved performance and the use of additional extensions not included with static installations of FrankenPHP. In addition, the official Docker images provide support for running FrankenPHP on platforms it doesn't natively support, such as Windows. FrankenPHP's official Docker images are suitable for both local development and production usage.
+使用 FrankenPHP 的官方 Docker 镜像可以提供更好的性能，并使用 FrankenPHP 静态安装所不包含的额外扩展。此外，官方 Docker 镜像还支持在不原生支持 FrankenPHP 的平台上运行 FrankenPHP，例如 Windows。FrankenPHP 的官方 Docker 镜像既适用于本地开发，也适用于生产环境。
 
-You may use the following Dockerfile as a starting point for containerizing your FrankenPHP powered Laravel application:
+您可以将以下 Dockerfile 作为将基于 FrankenPHP 的 Laravel 应用程序容器化的起点：
 
 ```dockerfile
 FROM dunglas/frankenphp
@@ -122,7 +122,7 @@ COPY . /app
 ENTRYPOINT ["php", "artisan", "octane:frankenphp"]
 ```
 
-Then, during development, you may utilize the following Docker Compose file to run your application:
+然后，在开发期间，您可以使用以下 Docker Compose 文件来运行您的应用程序：
 
 ```yaml
 # compose.yaml
@@ -137,30 +137,30 @@ services:
       - .:/app
 ```
 
-If the `--log-level` option is explicitly passed to the `php artisan octane:start` command, Octane will use FrankenPHP's native logger and, unless configured differently, will produce structured JSON logs.
+如果向 `php artisan octane:start` 命令显式传递了 `--log-level` 选项，Octane 将使用 FrankenPHP 的原生日志记录器，并且除非另有配置，否则将生成结构化的 JSON 日志。
 
-You may consult [the official FrankenPHP documentation](https://frankenphp.dev/docs/docker/) for more information on running FrankenPHP with Docker.
+您可以查阅 [FrankenPHP 官方文档](https://frankenphp.dev/docs/docker/)，了解有关使用 Docker 运行 FrankenPHP 的更多信息。
 
 <a name="frankenphp-caddyfile"></a>
-#### Custom Caddyfile Configuration
+#### 自定义 Caddyfile 配置
 
-When using FrankenPHP, you may specify a custom Caddyfile using the `--caddyfile` option when starting Octane:
+使用 FrankenPHP 时，您可以在启动 Octane 时使用 `--caddyfile` 选项指定自定义的 Caddyfile：
 
 ```shell
 php artisan octane:start --server=frankenphp --caddyfile=/path/to/your/Caddyfile
 ```
 
-This allows you to customize FrankenPHP's configuration beyond the default settings, such as adding custom middleware, configuring advanced routing, or setting up custom directives. You may consult the [official Caddy documentation](https://caddyserver.com/docs/caddyfile) for more information on Caddyfile syntax and configuration options.
+这允许您在默认设置之外自定义 FrankenPHP 的配置，例如添加自定义中间件、配置高级路由或设置自定义指令。您可以查阅 [Caddy 官方文档](https://caddyserver.com/docs/caddyfile)，了解有关 Caddyfile 语法和配置选项的更多信息。
 
 <a name="roadrunner"></a>
 ### RoadRunner
 
-[RoadRunner](https://roadrunner.dev) is powered by the RoadRunner binary, which is built using Go. The first time you start a RoadRunner based Octane server, Octane will offer to download and install the RoadRunner binary for you.
+[RoadRunner](https://roadrunner.dev) 由使用 Go 构建的 RoadRunner 二进制文件提供支持。首次启动基于 RoadRunner 的 Octane 服务器时，Octane 会主动为您下载并安装 RoadRunner 二进制文件。
 
 <a name="roadrunner-via-laravel-sail"></a>
-#### RoadRunner via Laravel Sail
+#### 通过 Laravel Sail 使用 RoadRunner
 
-If you plan to develop your application using [Laravel Sail](/docs/{{version}}/sail), you should run the following commands to install Octane and RoadRunner:
+如果您计划使用 [Laravel Sail](/docs/{{version}}/sail) 开发您的应用程序，则应该运行以下命令来安装 Octane 和 RoadRunner：
 
 ```shell
 ./vendor/bin/sail up
@@ -168,7 +168,7 @@ If you plan to develop your application using [Laravel Sail](/docs/{{version}}/s
 ./vendor/bin/sail composer require laravel/octane spiral/roadrunner-cli spiral/roadrunner-http
 ```
 
-Next, you should start a Sail shell and use the `rr` executable to retrieve the latest Linux based build of the RoadRunner binary:
+接下来，您应启动 Sail shell，并使用 `rr` 可执行文件来获取基于 Linux 构建的最新版 RoadRunner 二进制文件：
 
 ```shell
 ./vendor/bin/sail shell
@@ -177,7 +177,7 @@ Next, you should start a Sail shell and use the `rr` executable to retrieve the 
 ./vendor/bin/rr get-binary
 ```
 
-Then, add a `SUPERVISOR_PHP_COMMAND` environment variable to the `laravel.test` service definition in your application's `docker-compose.yml` file. This environment variable will contain the command that Sail will use to serve your application using Octane instead of the PHP development server:
+然后，将 `SUPERVISOR_PHP_COMMAND` 环境变量添加到您应用程序 `docker-compose.yml` 文件中 `laravel.test` 服务的定义中。该环境变量将包含 Sail 使用 Octane 而不是 PHP 开发服务器为您的应用程序提供服务的命令：
 
 ```yaml
 services:
@@ -186,7 +186,7 @@ services:
       SUPERVISOR_PHP_COMMAND: "/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=roadrunner --host=0.0.0.0 --rpc-port=6001 --port='${APP_PORT:-80}'" # [tl! add]
 ```
 
-Finally, ensure the `rr` binary is executable and build your Sail images:
+最后，确保 `rr` 二进制文件可执行，并构建您的 Sail 镜像：
 
 ```shell
 chmod +x ./rr
@@ -197,7 +197,7 @@ chmod +x ./rr
 <a name="swoole"></a>
 ### Swoole
 
-If you plan to use the Swoole application server to serve your Laravel Octane application, you must install the Swoole PHP extension. Typically, this can be done via PECL:
+如果您计划使用 Swoole 应用服务器为您的 Laravel Octane 应用程序提供服务，则必须安装 Swoole PHP 扩展。通常，这可以通过 PECL 完成：
 
 ```shell
 pecl install swoole
@@ -206,23 +206,23 @@ pecl install swoole
 <a name="openswoole"></a>
 #### Open Swoole
 
-If you want to use the Open Swoole application server to serve your Laravel Octane application, you must install the Open Swoole PHP extension. Typically, this can be done via PECL:
+如果您想使用 Open Swoole 应用服务器为您的 Laravel Octane 应用程序提供服务，则必须安装 Open Swoole PHP 扩展。通常，这可以通过 PECL 完成：
 
 ```shell
 pecl install openswoole
 ```
 
-Using Laravel Octane with Open Swoole grants the same functionality provided by Swoole, such as concurrent tasks, ticks, and intervals.
+将 Laravel Octane 与 Open Swoole 一起使用可获得 Swoole 提供的相同功能，例如并发任务、tick 和间隔。
 
 <a name="swoole-via-laravel-sail"></a>
-#### Swoole via Laravel Sail
+#### 通过 Laravel Sail 使用 Swoole
 
 > [!WARNING]
-> Before serving an Octane application via Sail, ensure you have the latest version of Laravel Sail and execute `./vendor/bin/sail build --no-cache` within your application's root directory.
+> 通过 Sail 为 Octane 应用程序提供服务之前，请确保您拥有最新版本的 Laravel Sail，并在应用程序的根目录中执行 `./vendor/bin/sail build --no-cache`。
 
-Alternatively, you may develop your Swoole based Octane application using [Laravel Sail](/docs/{{version}}/sail), the official Docker based development environment for Laravel. Laravel Sail includes the Swoole extension by default. However, you will still need to adjust the `docker-compose.yml` file used by Sail.
+或者，您可以使用 [Laravel Sail](/docs/{{version}}/sail)（Laravel 官方的基于 Docker 的开发环境）来开发基于 Swoole 的 Octane 应用程序。Laravel Sail 默认包含 Swoole 扩展。但是，您仍然需要调整 Sail 所使用的 `docker-compose.yml` 文件。
 
-To get started, add a `SUPERVISOR_PHP_COMMAND` environment variable to the `laravel.test` service definition in your application's `docker-compose.yml` file. This environment variable will contain the command that Sail will use to serve your application using Octane instead of the PHP development server:
+首先，将 `SUPERVISOR_PHP_COMMAND` 环境变量添加到您应用程序 `docker-compose.yml` 文件中 `laravel.test` 服务的定义中。该环境变量将包含 Sail 使用 Octane 而不是 PHP 开发服务器为您的应用程序提供服务的命令：
 
 ```yaml
 services:
@@ -231,16 +231,16 @@ services:
       SUPERVISOR_PHP_COMMAND: "/usr/bin/php -d variables_order=EGPCS /var/www/html/artisan octane:start --server=swoole --host=0.0.0.0 --port='${APP_PORT:-80}'" # [tl! add]
 ```
 
-Finally, build your Sail images:
+最后，构建您的 Sail 镜像：
 
 ```shell
 ./vendor/bin/sail build --no-cache
 ```
 
 <a name="swoole-configuration"></a>
-#### Swoole Configuration
+#### Swoole 配置
 
-Swoole supports a few additional configuration options that you may add to your `octane` configuration file if necessary. Because they rarely need to be modified, these options are not included in the default configuration file:
+Swoole 支持一些额外的配置选项，如有必要，您可以将其添加到 `octane` 配置文件中。由于这些选项很少需要修改，因此未包含在默认配置文件中：
 
 ```php
 'swoole' => [
@@ -252,20 +252,20 @@ Swoole supports a few additional configuration options that you may add to your 
 ```
 
 <a name="serving-your-application"></a>
-## Serving Your Application
+## 为您的应用程序提供服务
 
-The Octane server can be started via the `octane:start` Artisan command. By default, this command will utilize the server specified by the `server` configuration option of your application's `octane` configuration file:
+Octane 服务器可以通过 `octane:start` Artisan 命令启动。默认情况下，此命令将使用您应用程序 `octane` 配置文件中 `server` 配置选项所指定的服务器：
 
 ```shell
 php artisan octane:start
 ```
 
-By default, Octane will start the server on port 8000, so you may access your application in a web browser via `http://localhost:8000`.
+默认情况下，Octane 将在 8000 端口启动服务器，因此您可以通过 `http://localhost:8000` 在 Web 浏览器中访问您的应用程序。
 
 <a name="keeping-octane-running-in-production"></a>
-#### Keeping Octane Running in Production
+#### 在生产环境中保持 Octane 运行
 
-If you are deploying your Octane application to production, you should use a process monitor such as Supervisor to ensure the Octane server stays running. A sample Supervisor configuration file for Octane might look like the following:
+如果您要将 Octane 应用程序部署到生产环境，则应使用诸如 Supervisor 之类的进程监视器来确保 Octane 服务器保持运行。Octane 的 Supervisor 配置文件示例可能如下所示：
 
 ```ini
 [program:octane]
@@ -280,23 +280,23 @@ stopwaitsecs=3600
 ```
 
 <a name="serving-your-application-via-https"></a>
-### Serving Your Application via HTTPS
+### 通过 HTTPS 为您的应用程序提供服务
 
-By default, applications running via Octane generate links prefixed with `http://`. The `OCTANE_HTTPS` environment variable, used within your application's `config/octane.php` configuration file, can be set to `true` when serving your application via HTTPS. When this configuration value is set to `true`, Octane will instruct Laravel to prefix all generated links with `https://`:
+默认情况下，通过 Octane 运行的应用程序生成的链接以 `http://` 为前缀。在通过 HTTPS 为您的应用程序提供服务时，可以将应用程序 `config/octane.php` 配置文件中使用的 `OCTANE_HTTPS` 环境变量设置为 `true`。当此配置值设置为 `true` 时，Octane 将指示 Laravel 为所有生成的链接加上 `https://` 前缀：
 
 ```php
 'https' => env('OCTANE_HTTPS', false),
 ```
 
 <a name="serving-your-application-via-nginx"></a>
-### Serving Your Application via Nginx
+### 通过 Nginx 为您的应用程序提供服务
 
 > [!NOTE]
-> If you aren't quite ready to manage your own server configuration or aren't comfortable configuring all of the various services needed to run a robust Laravel Octane application, check out [Laravel Cloud](https://cloud.laravel.com), which offers fully-managed Laravel Octane support.
+> 如果您还没有准备好管理自己的服务器配置，或者不熟悉如何配置运行健壮的 Laravel Octane 应用程序所需的各种服务，请查看 [Laravel Cloud](https://cloud.laravel.com)，它提供完全托管的 Laravel Octane 支持。
 
-In production environments, you should serve your Octane application behind a traditional web server such as Nginx or Apache. Doing so will allow the web server to serve your static assets such as images and stylesheets, as well as manage your SSL certificate termination.
+在生产环境中，您应在诸如 Nginx 或 Apache 之类的传统 Web 服务器后面为您的 Octane 应用程序提供服务。这样做可以让 Web 服务器提供图像和样式表等静态资源，并管理您的 SSL 证书终止。
 
-In the Nginx configuration example below, Nginx will serve the site's static assets and proxy requests to the Octane server that is running on port 8000:
+在下面的 Nginx 配置示例中，Nginx 将提供站点的静态资源，并将请求代理到运行在 8000 端口上的 Octane 服务器：
 
 ```nginx
 map $http_upgrade $connection_upgrade {
@@ -354,100 +354,100 @@ server {
 ```
 
 <a name="watching-for-file-changes"></a>
-### Watching for File Changes
+### 监视文件更改
 
-Since your application is loaded in memory once when the Octane server starts, any changes to your application's files will not be reflected when you refresh your browser. For example, route definitions added to your `routes/web.php` file will not be reflected until the server is restarted. For convenience, you may use the `--watch` flag to instruct Octane to automatically restart the server on any file changes within your application:
+由于 Octane 服务器启动时您的应用程序只会加载到内存一次，因此当您刷新浏览器时，对应用程序文件的任何更改都不会反映出来。例如，添加到 `routes/web.php` 文件中的路由定义只有在服务器重启后才会反映出来。为方便起见，您可以使用 `--watch` 标志指示 Octane 在应用程序内任何文件发生更改时自动重启服务器：
 
 ```shell
 php artisan octane:start --watch
 ```
 
-Before using this feature, you should ensure that [Node](https://nodejs.org) is installed within your local development environment. In addition, you should install the [Chokidar](https://github.com/paulmillr/chokidar) file-watching library within your project:
+在使用此功能之前，您应确保本地开发环境中已安装 [Node](https://nodejs.org)。此外，您还应在项目中安装 [Chokidar](https://github.com/paulmillr/chokidar) 文件监视库：
 
 ```shell
 npm install --save-dev chokidar
 ```
 
-You may configure the directories and files that should be watched using the `watch` configuration option within your application's `config/octane.php` configuration file.
+您可以使用应用程序 `config/octane.php` 配置文件中的 `watch` 配置选项来配置应监视的目录和文件。
 
 <a name="specifying-the-worker-count"></a>
-### Specifying the Worker Count
+### 指定 worker 数量
 
-By default, Octane will start an application request worker for each CPU core provided by your machine. These workers will then be used to serve incoming HTTP requests as they enter your application. You may manually specify how many workers you would like to start using the `--workers` option when invoking the `octane:start` command:
+默认情况下，Octane 将为您的机器提供的每个 CPU 核心启动一个应用程序请求 worker。这些 worker 随后将用于在传入的 HTTP 请求进入应用程序时为其提供服务。您可以在调用 `octane:start` 命令时使用 `--workers` 选项手动指定要启动的 worker 数量：
 
 ```shell
 php artisan octane:start --workers=4
 ```
 
-If you are using the Swoole application server, you may also specify how many ["task workers"](#concurrent-tasks) you wish to start:
+如果您使用的是 Swoole 应用服务器，您还可以指定希望启动多少个["task worker"](#concurrent-tasks)：
 
 ```shell
 php artisan octane:start --workers=4 --task-workers=6
 ```
 
 <a name="specifying-the-max-request-count"></a>
-### Specifying the Max Request Count
+### 指定最大请求数
 
-To help prevent stray memory leaks, Octane gracefully restarts any worker once it has handled 500 requests. To adjust this number, you may use the `--max-requests` option:
+为了帮助防止游离的内存泄漏，Octane 会在任何 worker 处理完 500 个请求后优雅地重启该 worker。要调整此数字，您可以使用 `--max-requests` 选项：
 
 ```shell
 php artisan octane:start --max-requests=250
 ```
 
 <a name="specifying-the-max-execution-time"></a>
-### Specifying the Max Execution Time
+### 指定最大执行时间
 
-By default, Laravel Octane sets a maximum execution time of 30 seconds for incoming requests via the `max_execution_time` option in your application's `config/octane.php` configuration file:
+默认情况下，Laravel Octane 通过应用程序 `config/octane.php` 配置文件中的 `max_execution_time` 选项，为传入请求设置 30 秒的最大执行时间：
 
 ```php
 'max_execution_time' => 30,
 ```
 
-This setting defines the maximum number of seconds that an incoming request is allowed to execute before being terminated. Setting this value to `0` will disable the execution time limit entirely. This configuration option is particularly useful for applications that handle long-running requests, such as file uploads, data processing, or API calls to external services.
+此设置定义了传入请求在被终止之前允许执行的最大秒数。将此值设置为 `0` 将完全禁用执行时间限制。此配置选项对于处理长时间运行请求的应用程序特别有用，例如文件上传、数据处理或对外部服务的 API 调用。
 
 > [!WARNING]
-> When you modify the `max_execution_time` configuration, you must restart the Octane server for the changes to take effect.
+> 当您修改 `max_execution_time` 配置时，必须重启 Octane 服务器才能使更改生效。
 
 <a name="reloading-the-workers"></a>
-### Reloading the Workers
+### 重新加载 worker
 
-You may gracefully restart the Octane server's application workers using the `octane:reload` command. Typically, this should be done after deployment so that your newly deployed code is loaded into memory and is used to serve to subsequent requests:
+您可以使用 `octane:reload` 命令优雅地重启 Octane 服务器的应用程序 worker。通常，这应在部署之后执行，以便您新部署的代码加载到内存中并用于为后续请求提供服务：
 
 ```shell
 php artisan octane:reload
 ```
 
 <a name="stopping-the-server"></a>
-### Stopping the Server
+### 停止服务器
 
-You may stop the Octane server using the `octane:stop` Artisan command:
+您可以使用 `octane:stop` Artisan 命令停止 Octane 服务器：
 
 ```shell
 php artisan octane:stop
 ```
 
 <a name="checking-the-server-status"></a>
-#### Checking the Server Status
+#### 检查服务器状态
 
-You may check the current status of the Octane server using the `octane:status` Artisan command:
+您可以使用 `octane:status` Artisan 命令检查 Octane 服务器的当前状态：
 
 ```shell
 php artisan octane:status
 ```
 
 <a name="dependency-injection-and-octane"></a>
-## Dependency Injection and Octane
+## 依赖注入与 Octane
 
-Since Octane boots your application once and keeps it in memory while serving requests, there are a few caveats you should consider while building your application. For example, the `register` and `boot` methods of your application's service providers will only be executed once when the request worker initially boots. On subsequent requests, the same application instance will be reused.
+由于 Octane 会一次性启动您的应用程序并在处理请求期间将其保留在内存中，因此在构建应用程序时有一些注意事项需要考虑。例如，应用程序服务提供者的 `register` 和 `boot` 方法只会在请求 worker 首次启动时执行一次。在后续请求中，将重用同一个应用程序实例。
 
-In light of this, you should take special care when injecting the application service container or request into any object's constructor. By doing so, that object may have a stale version of the container or request on subsequent requests.
+鉴于此，在将应用程序服务容器或请求注入任何对象的构造函数时应格外小心。如果这样做，该对象在后续请求中可能会持有过时的容器或请求版本。
 
-Octane will automatically handle resetting any first-party framework state between requests. However, Octane does not always know how to reset the global state created by your application. Therefore, you should be aware of how to build your application in a way that is Octane friendly. Below, we will discuss the most common situations that may cause problems while using Octane.
+Octane 会自动处理在请求之间重置任何第一方框架状态。但是，Octane 并非总是知道如何重置由您的应用程序创建的全局状态。因此，您应了解如何以对 Octane 友好的方式构建您的应用程序。下面，我们将讨论在使用 Octane 时可能导致问题的最常见情况。
 
 <a name="container-injection"></a>
-### Container Injection
+### 容器注入
 
-In general, you should avoid injecting the application service container or HTTP request instance into the constructors of other objects. For example, the following binding injects the entire application service container into an object that is bound as a singleton:
+通常，您应避免将应用程序服务容器或 HTTP 请求实例注入其他对象的构造函数中。例如，以下绑定将整个应用程序服务容器注入到一个绑定为单例的对象中：
 
 ```php
 use App\Service;
@@ -464,9 +464,9 @@ public function register(): void
 }
 ```
 
-In this example, if the `Service` instance is resolved during the application boot process, the container will be injected into the service and that same container will be held by the `Service` instance on subsequent requests. This **may** not be a problem for your particular application; however, it can lead to the container unexpectedly missing bindings that were added later in the boot cycle or by a subsequent request.
+在此示例中，如果 `Service` 实例在应用程序启动过程中被解析，则容器将被注入到该服务中，并且该同一容器将在后续请求中由 `Service` 实例持有。对于您的特定应用程序，这**可能**不会造成问题；但是，它可能导致容器意外缺少在启动周期后期或由后续请求添加的绑定。
 
-As a work-around, you could either stop registering the binding as a singleton, or you could inject a container resolver closure into the service that always resolves the current container instance:
+作为一种变通方法，您可以停止将该绑定注册为单例，或者将容器解析器闭包注入到服务中，该闭包始终解析当前的容器实例：
 
 ```php
 use App\Service;
@@ -482,12 +482,12 @@ $this->app->singleton(Service::class, function () {
 });
 ```
 
-The global `app` helper and the `Container::getInstance()` method will always return the latest version of the application container.
+全局 `app` 辅助函数和 `Container::getInstance()` 方法将始终返回最新版本的应用程序容器。
 
 <a name="request-injection"></a>
-### Request Injection
+### 请求注入
 
-In general, you should avoid injecting the application service container or HTTP request instance into the constructors of other objects. For example, the following binding injects the entire request instance into an object that is bound as a singleton:
+通常，您应避免将应用程序服务容器或 HTTP 请求实例注入其他对象的构造函数中。例如，以下绑定将整个请求实例注入到一个绑定为单例的对象中：
 
 ```php
 use App\Service;
@@ -504,9 +504,9 @@ public function register(): void
 }
 ```
 
-In this example, if the `Service` instance is resolved during the application boot process, the HTTP request will be injected into the service and that same request will be held by the `Service` instance on subsequent requests. Therefore, all headers, input, and query string data will be incorrect, as well as all other request data.
+在此示例中，如果 `Service` 实例在应用程序启动过程中被解析，则 HTTP 请求将被注入到该服务中，并且该同一请求将在后续请求中由 `Service` 实例持有。因此，所有标头、输入和查询字符串数据以及所有其他请求数据都将是不正确的。
 
-As a work-around, you could either stop registering the binding as a singleton, or you could inject a request resolver closure into the service that always resolves the current request instance. Or, the most recommended approach is simply to pass the specific request information your object needs to one of the object's methods at runtime:
+作为一种变通方法，您可以停止将该绑定注册为单例，或者将请求解析器闭包注入到服务中，该闭包始终解析当前的请求实例。或者，最推荐的做法是仅在运行时将对象所需的特定请求信息传递给该对象的某个方法：
 
 ```php
 use App\Service;
@@ -525,15 +525,15 @@ $this->app->singleton(Service::class, function (Application $app) {
 $service->method($request->input('name'));
 ```
 
-The global `request` helper will always return the request the application is currently handling and is therefore safe to use within your application.
+全局 `request` 辅助函数将始终返回应用程序当前正在处理的请求，因此在您的应用程序中使用是安全的。
 
 > [!NOTE]
-> It is acceptable to type-hint the `Illuminate\Http\Request` instance on your controller methods and route closures.
+> 在控制器方法和路由闭包上对 `Illuminate\Http\Request` 实例进行类型提示是可以接受的。
 
 <a name="configuration-repository-injection"></a>
-### Configuration Repository Injection
+### 配置仓库注入
 
-In general, you should avoid injecting the configuration repository instance into the constructors of other objects. For example, the following binding injects the configuration repository into an object that is bound as a singleton:
+通常，您应避免将配置仓库实例注入其他对象的构造函数中。例如，以下绑定将配置仓库注入到一个绑定为单例的对象中：
 
 ```php
 use App\Service;
@@ -550,9 +550,9 @@ public function register(): void
 }
 ```
 
-In this example, if the configuration values change between requests, that service will not have access to the new values because it's depending on the original repository instance.
+在此示例中，如果配置值在请求之间发生变化，该服务将无法访问新值，因为它依赖于原始的仓库实例。
 
-As a work-around, you could either stop registering the binding as a singleton, or you could inject a configuration repository resolver closure to the class:
+作为一种变通方法，您可以停止将该绑定注册为单例，或者将配置仓库解析器闭包注入到该类中：
 
 ```php
 use App\Service;
@@ -568,12 +568,12 @@ $this->app->singleton(Service::class, function () {
 });
 ```
 
-The global `config` will always return the latest version of the configuration repository and is therefore safe to use within your application.
+全局 `config` 将始终返回最新版本的配置仓库，因此在您的应用程序中使用是安全的。
 
 <a name="managing-memory-leaks"></a>
-### Managing Memory Leaks
+### 管理内存泄漏
 
-Remember, Octane keeps your application in memory between requests; therefore, adding data to a statically maintained array will result in a memory leak. For example, the following controller has a memory leak since each request to the application will continue to add data to the static `$data` array:
+请记住，Octane 在请求之间将您的应用程序保留在内存中；因此，向静态维护的数组添加数据将导致内存泄漏。例如，以下控制器存在内存泄漏，因为每次对应用程序的请求都会继续向静态 `$data` 数组添加数据：
 
 ```php
 use App\Service;
@@ -593,15 +593,15 @@ public function index(Request $request): array
 }
 ```
 
-While building your application, you should take special care to avoid creating these types of memory leaks. It is recommended that you monitor your application's memory usage during local development to ensure you are not introducing new memory leaks into your application.
+在构建应用程序时，您应格外小心避免创建这些类型的内存泄漏。建议您在本地开发期间监视应用程序的内存使用情况，以确保不会向应用程序引入新的内存泄漏。
 
 <a name="concurrent-tasks"></a>
-## Concurrent Tasks
+## 并发任务
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> 此功能需要 [Swoole](#swoole)。
 
-When using Swoole, you may execute operations concurrently via light-weight background tasks. You may accomplish this using Octane's `concurrently` method. You may combine this method with PHP array destructuring to retrieve the results of each operation:
+使用 Swoole 时，您可以通过轻量级的后台任务并发执行操作。您可以使用 Octane 的 `concurrently` 方法来实现这一点。您可以将此方法与 PHP 数组解构结合使用，以获取每个操作的结果：
 
 ```php
 use App\Models\User;
@@ -614,30 +614,30 @@ use Laravel\Octane\Facades\Octane;
 ]);
 ```
 
-Concurrent tasks processed by Octane utilize Swoole's "task workers", and execute within an entirely different process than the incoming request. The amount of workers available to process concurrent tasks is determined by the `--task-workers` directive on the `octane:start` command:
+由 Octane 处理的并发任务利用 Swoole 的 "task worker"，并在与传入请求完全不同的进程中执行。可用于处理并发任务的 worker 数量由 `octane:start` 命令上的 `--task-workers` 指令决定：
 
 ```shell
 php artisan octane:start --workers=4 --task-workers=6
 ```
 
-When invoking the `concurrently` method, you should not provide more than 1024 tasks due to limitations imposed by Swoole's task system.
+在调用 `concurrently` 方法时，由于 Swoole 任务系统的限制，您提供的任务数不应超过 1024 个。
 
 <a name="ticks-and-intervals"></a>
-## Ticks and Intervals
+## Tick 与间隔
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> 此功能需要 [Swoole](#swoole)。
 
-When using Swoole, you may register "tick" operations that will be executed every specified number of seconds. You may register "tick" callbacks via the `tick` method. The first argument provided to the `tick` method should be a string that represents the name of the ticker. The second argument should be a callable that will be invoked at the specified interval.
+使用 Swoole 时，您可以注册每隔指定秒数执行的 "tick" 操作。您可以通过 `tick` 方法注册 "tick" 回调。提供给 `tick` 方法的第一个参数应该是表示 ticker 名称的字符串。第二个参数应该是在指定间隔调用的可调用对象。
 
-In this example, we will register a closure to be invoked every 10 seconds. Typically, the `tick` method should be called within the `boot` method of one of your application's service providers:
+在此示例中，我们将注册一个每 10 秒调用一次的闭包。通常，`tick` 方法应在应用程序某个服务提供者的 `boot` 方法中调用：
 
 ```php
 Octane::tick('simple-ticker', fn () => ray('Ticking...'))
     ->seconds(10);
 ```
 
-Using the `immediate` method, you may instruct Octane to immediately invoke the tick callback when the Octane server initially boots, and every N seconds thereafter:
+使用 `immediate` 方法，您可以指示 Octane 在 Octane 服务器最初启动时立即调用 tick 回调，并在之后每隔 N 秒调用：
 
 ```php
 Octane::tick('simple-ticker', fn () => ray('Ticking...'))
@@ -646,26 +646,26 @@ Octane::tick('simple-ticker', fn () => ray('Ticking...'))
 ```
 
 <a name="the-octane-cache"></a>
-## The Octane Cache
+## Octane 缓存
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> 此功能需要 [Swoole](#swoole)。
 
-When using Swoole, you may leverage the Octane cache driver, which provides read and write speeds of up to 2 million operations per second. Therefore, this cache driver is an excellent choice for applications that need extreme read / write speeds from their caching layer.
+使用 Swoole 时，您可以利用 Octane 缓存驱动，它提供高达每秒 200 万次操作的读写速度。因此，对于需要缓存层提供极高读写速度的应用程序来说，此缓存驱动是一个绝佳的选择。
 
-This cache driver is powered by [Swoole tables](https://www.swoole.co.uk/docs/modules/swoole-table). All data stored in the cache is available to all workers on the server. However, the cached data will be flushed when the server is restarted:
+此缓存驱动由 [Swoole 表](https://www.swoole.co.uk/docs/modules/swoole-table) 提供支持。缓存中存储的所有数据都可供服务器上的所有 worker 使用。但是，当服务器重启时，缓存的数据将被清空：
 
 ```php
 Cache::store('octane')->put('framework', 'Laravel', 30);
 ```
 
 > [!NOTE]
-> The maximum number of entries allowed in the Octane cache may be defined in your application's `octane` configuration file.
+> Octane 缓存中允许的最大条目数可以在应用程序的 `octane` 配置文件中定义。
 
 <a name="cache-intervals"></a>
-### Cache Intervals
+### 缓存间隔
 
-In addition to the typical methods provided by Laravel's cache system, the Octane cache driver features interval based caches. These caches are automatically refreshed at the specified interval and should be registered within the `boot` method of one of your application's service providers. For example, the following cache will be refreshed every five seconds:
+除了 Laravel 缓存系统提供的常规方法之外，Octane 缓存驱动还提供基于间隔的缓存。这些缓存会按指定间隔自动刷新，并且应在应用程序某个服务提供者的 `boot` 方法中注册。例如，以下缓存将每五秒刷新一次：
 
 ```php
 use Illuminate\Support\Str;
@@ -676,14 +676,14 @@ Cache::store('octane')->interval('random', function () {
 ```
 
 <a name="tables"></a>
-## Tables
+## 表
 
 > [!WARNING]
-> This feature requires [Swoole](#swoole).
+> 此功能需要 [Swoole](#swoole)。
 
-When using Swoole, you may define and interact with your own arbitrary [Swoole tables](https://www.swoole.co.uk/docs/modules/swoole-table). Swoole tables provide extreme performance throughput and the data in these tables can be accessed by all workers on the server. However, the data within them will be lost when the server is restarted.
+使用 Swoole 时，您可以定义并操作自己任意的 [Swoole 表](https://www.swoole.co.uk/docs/modules/swoole-table)。Swoole 表提供极高的性能吞吐量，并且这些表中的数据可供服务器上的所有 worker 访问。但是，当服务器重启时，其中的数据将丢失。
 
-Tables should be defined within the `tables` configuration array of your application's `octane` configuration file. An example table that allows a maximum of 1000 rows is already configured for you. The maximum size of string columns may be configured by specifying the column size after the column type as seen below:
+表应在应用程序 `octane` 配置文件的 `tables` 配置数组中定义。一个最多允许 1000 行的示例表已经为您配置好了。如下所示，可以通过在列类型之后指定列大小来配置字符串列的最大大小：
 
 ```php
 'tables' => [
@@ -694,7 +694,7 @@ Tables should be defined within the `tables` configuration array of your applica
 ],
 ```
 
-To access a table, you may use the `Octane::table` method:
+要访问表，您可以使用 `Octane::table` 方法：
 
 ```php
 use Laravel\Octane\Facades\Octane;
@@ -708,4 +708,4 @@ return Octane::table('example')->get('uuid');
 ```
 
 > [!WARNING]
-> The column types supported by Swoole tables are: `string`, `int`, and `float`.
+> Swoole 表支持的列类型有：`string`、`int` 和 `float`。
