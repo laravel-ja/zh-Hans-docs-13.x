@@ -1,53 +1,53 @@
-# Package Development
+# 软件包开发
 
-- [Introduction](#introduction)
-    - [Creating a Package](#creating-a-package)
-    - [A Note on Facades](#a-note-on-facades)
-- [Package Discovery](#package-discovery)
-- [Service Providers](#service-providers)
-- [Resources](#resources)
-    - [Configuration](#configuration)
-    - [Routes](#routes)
-    - [Migrations](#migrations)
-    - [Language Files](#language-files)
-    - [Views](#views)
-    - [View Components](#view-components)
-    - ["About" Artisan Command](#about-artisan-command)
-- [Commands](#commands)
-    - [Optimize Commands](#optimize-commands)
-    - [Reload Commands](#reload-commands)
-- [Public Assets](#public-assets)
-- [Publishing File Groups](#publishing-file-groups)
+- [简介](#introduction)
+    - [创建软件包](#creating-a-package)
+    - [关于门面的说明](#a-note-on-facades)
+- [软件包发现](#package-discovery)
+- [服务提供者](#service-providers)
+- [资源](#resources)
+    - [配置](#configuration)
+    - [路由](#routes)
+    - [迁移](#migrations)
+    - [语言文件](#language-files)
+    - [视图](#views)
+    - [视图组件](#view-components)
+    - ["About" Artisan 命令](#about-artisan-command)
+- [命令](#commands)
+    - [优化命令](#optimize-commands)
+    - [重载命令](#reload-commands)
+- [公共资源](#public-assets)
+- [发布文件组](#publishing-file-groups)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Packages are the primary way of adding functionality to Laravel. Packages might be anything from a great way to work with dates like [Carbon](https://github.com/briannesbitt/Carbon) or a package that allows you to associate files with Eloquent models like Spatie's [Laravel Media Library](https://github.com/spatie/laravel-medialibrary).
+软件包是向 Laravel 添加功能的主要方式。软件包可以多种多样，比如像 [Carbon](https://github.com/briannesbitt/Carbon) 这样处理日期的出色方式，也可以是像 Spatie 的 [Laravel Media Library](https://github.com/spatie/laravel-medialibrary) 那样允许您将文件与 Eloquent 模型关联起来的软件包。
 
-There are different types of packages. Some packages are stand-alone, meaning they work with any PHP framework. Carbon and Pest are examples of stand-alone packages. Any of these packages may be used with Laravel by requiring them in your `composer.json` file.
+软件包有不同的类型。有些软件包是独立的，这意味着它们可以与任何 PHP 框架一起使用。Carbon 和 Pest 就是独立软件包的例子。这些软件包中的任何一个都可以通过在您的 `composer.json` 文件中引入它而在 Laravel 中使用。
 
-On the other hand, other packages are specifically intended for use with Laravel. These packages may have routes, controllers, views, and configuration specifically intended to enhance a Laravel application. This guide primarily covers the development of those packages that are Laravel specific.
+另一方面，其他软件包是专门为配合 Laravel 使用而设计的。这些软件包可能包含专门用于增强 Laravel 应用程序的路由、控制器、视图和配置。本指南主要涵盖这些特定于 Laravel 的软件包的开发。
 
 <a name="creating-a-package"></a>
-### Creating a Package
+### 创建软件包
 
-The easiest way to start building a new Laravel package is the official [Laravel package skeleton](https://github.com/laravel/package-skeleton). The skeleton provides everything you need to build a Laravel package, including a service provider, testing via Pest, static analysis via Larastan, code formatting via Pint, and a workbench application for end-to-end package development. You can create a new package using the `package` command of the [Laravel installer CLI](/docs/{{version}}/installation#creating-a-laravel-project):
+开始构建新的 Laravel 软件包最简单的方法是使用官方的 [Laravel 软件包骨架](https://github.com/laravel/package-skeleton)。该骨架提供了构建 Laravel 软件包所需的一切，包括服务提供者、通过 Pest 进行测试、通过 Larastan 进行静态分析、通过 Pint 进行代码格式化，以及用于端到端软件包开发的 workbench 应用程序。您可以使用 [Laravel 安装器 CLI](/docs/{{version}}/installation#creating-a-laravel-project) 的 `package` 命令创建一个新软件包：
 
 ```shell
 laravel package my-package
 ```
 
-An interactive configuration script will personalize the skeleton for your package, setting up your namespace, service provider, and only the features you need, such as configuration files, routes, views, translations, migrations, assets, commands, and a facade.
+交互式配置脚本将为您的软件包个性化骨架，设置您的命名空间、服务提供者，以及您需要的功能，例如配置文件、路由、视图、翻译、迁移、资源、命令和门面。
 
 <a name="a-note-on-facades"></a>
-### A Note on Facades
+### 关于门面的说明
 
-When writing a Laravel application, it generally does not matter if you use contracts or facades since both provide essentially equal levels of testability. However, when writing packages, your package will not typically have access to all of Laravel's testing helpers. If you would like to be able to write your package tests as if the package were installed inside a typical Laravel application, you may use the [Orchestral Testbench](https://github.com/orchestral/testbench) package.
+在编写 Laravel 应用程序时，使用契约还是门面通常无关紧要，因为两者提供的可测试性基本相同。然而，在编写软件包时，您的软件包通常无法访问 Laravel 的所有测试辅助函数。如果您希望像软件包安装在典型的 Laravel 应用程序中那样编写软件包的测试，可以使用 [Orchestral Testbench](https://github.com/orchestral/testbench) 软件包。
 
 <a name="package-discovery"></a>
-## Package Discovery
+## 软件包发现
 
-A Laravel application's `bootstrap/providers.php` file contains the list of service providers that should be loaded by Laravel. However, instead of requiring users to manually add your service provider to the list, you may define the provider in the `extra` section of your package's `composer.json` file so that it is automatically loaded by Laravel. In addition to service providers, you may also list any [facades](/docs/{{version}}/facades) you would like to be registered:
+Laravel 应用程序的 `bootstrap/providers.php` 文件包含应由 Laravel 加载的服务提供者列表。但是，您无需让用户手动将您的服务提供者添加到列表中，而是可以在软件包的 `composer.json` 文件的 `extra` 部分定义提供者，以便 Laravel 自动加载它。除了服务提供者之外，您还可以列出任何希望注册的[门面](/docs/{{version}}/facades)：
 
 ```json
 "extra": {
@@ -62,12 +62,12 @@ A Laravel application's `bootstrap/providers.php` file contains the list of serv
 },
 ```
 
-Once your package has been configured for discovery, Laravel will automatically register its service providers and facades when it is installed, creating a convenient installation experience for your package's users.
+一旦您的软件包已配置为可被发现，Laravel 将在安装该软件包时自动注册其服务提供者和门面，为您的软件包用户带来便捷的安装体验。
 
 <a name="opting-out-of-package-discovery"></a>
-#### Opting Out of Package Discovery
+#### 退出软件包发现
 
-If you are the consumer of a package and would like to disable package discovery for a package, you may list the package name in the `extra` section of your application's `composer.json` file:
+如果您是软件包的使用者，并且希望为某个软件包禁用软件包发现，可以在您的应用程序的 `composer.json` 文件的 `extra` 部分列出该软件包的名称：
 
 ```json
 "extra": {
@@ -79,7 +79,7 @@ If you are the consumer of a package and would like to disable package discovery
 },
 ```
 
-You may disable package discovery for all packages using the `*` character inside of your application's `dont-discover` directive:
+您可以使用应用程序的 `dont-discover` 指令中的 `*` 字符为所有软件包禁用软件包发现：
 
 ```json
 "extra": {
@@ -92,19 +92,19 @@ You may disable package discovery for all packages using the `*` character insid
 ```
 
 <a name="service-providers"></a>
-## Service Providers
+## 服务提供者
 
-[Service providers](/docs/{{version}}/providers) are the connection point between your package and Laravel. A service provider is responsible for binding things into Laravel's [service container](/docs/{{version}}/container) and informing Laravel where to load package resources such as views, configuration, and language files.
+[服务提供者](/docs/{{version}}/providers)是您的软件包与 Laravel 之间的连接点。服务提供者负责将事物绑定到 Laravel 的[服务容器](/docs/{{version}}/container)中，并告知 Laravel 从哪里加载软件包资源，例如视图、配置和语言文件。
 
-A service provider extends the `Illuminate\Support\ServiceProvider` class and contains two methods: `register` and `boot`. The base `ServiceProvider` class is located in the `illuminate/support` Composer package, which you should add to your own package's dependencies. To learn more about the structure and purpose of service providers, check out [their documentation](/docs/{{version}}/providers).
+服务提供者扩展了 `Illuminate\Support\ServiceProvider` 类，并包含两个方法：`register` 和 `boot`。基类 `ServiceProvider` 位于 `illuminate/support` Composer 软件包中，您应该将其添加到自己软件包的依赖中。要了解有关服务提供者结构及用途的更多信息，请查看[它们的文档](/docs/{{version}}/providers)。
 
 <a name="resources"></a>
-## Resources
+## 资源
 
 <a name="configuration"></a>
-### Configuration
+### 配置
 
-Typically, you will need to publish your package's configuration file to the application's `config` directory. This will allow users of your package to easily override your default configuration options. To allow your configuration files to be published, call the `publishes` method from the `boot` method of your service provider:
+通常，您需要将您的软件包的配置文件发布到应用程序的 `config` 目录。这将允许您软件包的用户轻松覆盖您的默认配置选项。要允许您的配置文件被发布，请从服务提供者的 `boot` 方法中调用 `publishes` 方法：
 
 ```php
 /**
@@ -118,21 +118,21 @@ public function boot(): void
 }
 ```
 
-Now, when users of your package execute Laravel's `vendor:publish` command, your file will be copied to the specified publish location. Once your configuration has been published, its values may be accessed like any other configuration file:
+现在，当您软件包的用户执行 Laravel 的 `vendor:publish` 命令时，您的文件将被复制到指定的发布位置。一旦您的配置被发布，其值就可以像任何其他配置文件一样被访问：
 
 ```php
 $value = config('courier.option');
 ```
 
 > [!WARNING]
-> You should not define closures in your configuration files. They cannot be serialized correctly when users execute the `config:cache` Artisan command.
+> 您不应该在配置文件中定义闭包。当用户执行 `config:cache` Artisan 命令时，它们无法被正确地序列化。
 
 <a name="default-package-configuration"></a>
-#### Default Package Configuration
+#### 默认软件包配置
 
-You may also merge your own package configuration file with the application's published copy. This will allow your users to define only the options they actually want to override in the published copy of the configuration file. To merge the configuration file values, use the `mergeConfigFrom` method within your service provider's `register` method.
+您还可以将自己的软件包配置文件与应用程序发布的副本合并。这将允许您的用户只定义他们真正想要在配置文件的发布副本中覆盖的选项。要合并配置文件的值，请在服务提供者的 `register` 方法中使用 `mergeConfigFrom` 方法。
 
-The `mergeConfigFrom` method accepts the path to your package's configuration file as its first argument and the name of the application's copy of the configuration file as its second argument:
+`mergeConfigFrom` 方法接受您的软件包的配置文件路径作为第一个参数，以及应用程序配置文件副本的名称作为第二个参数：
 
 ```php
 /**
@@ -147,12 +147,12 @@ public function register(): void
 ```
 
 > [!WARNING]
-> This method only merges the first level of the configuration array. If your users partially define a multi-dimensional configuration array, the missing options will not be merged.
+> 此方法只合并配置数组的第一层。如果您的用户部分定义了多维配置数组，缺失的选项将不会被合并。
 
 <a name="routes"></a>
-### Routes
+### 路由
 
-If your package contains routes, you may load them using the `loadRoutesFrom` method. This method will automatically determine if the application's routes are cached and will not load your routes file if the routes have already been cached:
+如果您的软件包包含路由，您可以使用 `loadRoutesFrom` 方法加载它们。此方法会自动判断应用程序的路由是否已缓存，如果路由已经被缓存，则不会加载您的路由文件：
 
 ```php
 /**
@@ -165,9 +165,9 @@ public function boot(): void
 ```
 
 <a name="migrations"></a>
-### Migrations
+### 迁移
 
-If your package contains [database migrations](/docs/{{version}}/migrations), you may use the `publishesMigrations` method to inform Laravel that the given directory or file contains migrations. When Laravel publishes the migrations, it will automatically update the timestamp within their filename to reflect the current date and time:
+如果您的软件包包含[数据库迁移](/docs/{{version}}/migrations)，您可以使用 `publishesMigrations` 方法告知 Laravel 给定的目录或文件包含迁移。当 Laravel 发布迁移时，它会自动更新其文件名中的时间戳，以反映当前的日期和时间：
 
 ```php
 /**
@@ -182,9 +182,9 @@ public function boot(): void
 ```
 
 <a name="language-files"></a>
-### Language Files
+### 语言文件
 
-If your package contains [language files](/docs/{{version}}/localization), you may use the `loadTranslationsFrom` method to inform Laravel how to load them. For example, if your package is named `courier`, you should add the following to your service provider's `boot` method:
+如果您的软件包包含[语言文件](/docs/{{version}}/localization)，您可以使用 `loadTranslationsFrom` 方法告知 Laravel 如何加载它们。例如，如果您的软件包名为 `courier`，您应该将以下内容添加到服务提供者的 `boot` 方法中：
 
 ```php
 /**
@@ -196,13 +196,13 @@ public function boot(): void
 }
 ```
 
-Package translation lines are referenced using the `package::file.line` syntax convention. So, you may load the `courier` package's `welcome` line from the `messages` file like so:
+软件包的翻译行使用 `package::file.line` 语法约定进行引用。因此，您可以像这样从 `messages` 文件中加载 `courier` 软件包的 `welcome` 行：
 
 ```php
 echo trans('courier::messages.welcome');
 ```
 
-You can register JSON translation files for your package using the `loadJsonTranslationsFrom` method. This method accepts the path to the directory that contains your package's JSON translation files:
+您可以使用 `loadJsonTranslationsFrom` 方法为您的软件包注册 JSON 翻译文件。该方法接受包含您的软件包的 JSON 翻译文件的目录路径：
 
 ```php
 /**
@@ -215,9 +215,9 @@ public function boot(): void
 ```
 
 <a name="publishing-language-files"></a>
-#### Publishing Language Files
+#### 发布语言文件
 
-If you would like to publish your package's language files to the application's `lang/vendor` directory, you may use the service provider's `publishes` method. The `publishes` method accepts an array of package paths and their desired publish locations. For example, to publish the language files for the `courier` package, you may do the following:
+如果您希望将您的软件包的语言文件发布到应用程序的 `lang/vendor` 目录，可以使用服务提供者的 `publishes` 方法。`publishes` 方法接受一个包含软件包路径及其期望发布位置的数组。例如，要发布 `courier` 软件包的语言文件，您可以这样做：
 
 ```php
 /**
@@ -233,12 +233,12 @@ public function boot(): void
 }
 ```
 
-Now, when users of your package execute Laravel's `vendor:publish` Artisan command, your package's language files will be published to the specified publish location.
+现在，当您软件包的用户执行 Laravel 的 `vendor:publish` Artisan 命令时，您软件包的语言文件将被发布到指定的发布位置。
 
 <a name="views"></a>
-### Views
+### 视图
 
-To register your package's [views](/docs/{{version}}/views) with Laravel, you need to tell Laravel where the views are located. You may do this using the service provider's `loadViewsFrom` method. The `loadViewsFrom` method accepts two arguments: the path to your view templates and your package's name. For example, if your package's name is `courier`, you would add the following to your service provider's `boot` method:
+要将您的软件包的[视图](/docs/{{version}}/views)注册到 Laravel，您需要告知 Laravel 视图所在的位置。您可以使用服务提供者的 `loadViewsFrom` 方法来实现这一点。`loadViewsFrom` 方法接受两个参数：您的视图模板路径和您的软件包名称。例如，如果您的软件包名称为 `courier`，您可以将以下内容添加到服务提供者的 `boot` 方法中：
 
 ```php
 /**
@@ -250,7 +250,7 @@ public function boot(): void
 }
 ```
 
-Package views are referenced using the `package::view` syntax convention. So, once your view path is registered in a service provider, you may load the `dashboard` view from the `courier` package like so:
+软件包视图使用 `package::view` 语法约定进行引用。因此，一旦您的视图路径在服务提供者中注册，您就可以像这样从 `courier` 软件包加载 `dashboard` 视图：
 
 ```php
 Route::get('/dashboard', function () {
@@ -259,14 +259,14 @@ Route::get('/dashboard', function () {
 ```
 
 <a name="overriding-package-views"></a>
-#### Overriding Package Views
+#### 覆盖软件包视图
 
-When you use the `loadViewsFrom` method, Laravel actually registers two locations for your views: the application's `resources/views/vendor` directory and the directory you specify. So, using the `courier` package as an example, Laravel will first check if a custom version of the view has been placed in the `resources/views/vendor/courier` directory by the developer. Then, if the view has not been customized, Laravel will search the package view directory you specified in your call to `loadViewsFrom`. This makes it easy for package users to customize / override your package's views.
+当您使用 `loadViewsFrom` 方法时，Laravel 实际上会为您的视图注册两个位置：应用程序的 `resources/views/vendor` 目录和您指定的目录。因此，以 `courier` 软件包为例，Laravel 会首先检查开发者是否已将自定义版本的视图放在 `resources/views/vendor/courier` 目录中。然后，如果视图未被自定义，Laravel 将搜索您在调用 `loadViewsFrom` 时指定的软件包视图目录。这使得软件包用户可以轻松地自定义 / 覆盖您的软件包的视图。
 
 <a name="publishing-views"></a>
-#### Publishing Views
+#### 发布视图
 
-If you would like to make your views available for publishing to the application's `resources/views/vendor` directory, you may use the service provider's `publishes` method. The `publishes` method accepts an array of package view paths and their desired publish locations:
+如果您希望让您的视图可以发布到应用程序的 `resources/views/vendor` 目录，可以使用服务提供者的 `publishes` 方法。`publishes` 方法接受一个包含软件包视图路径及其期望发布位置的数组：
 
 ```php
 /**
@@ -282,12 +282,12 @@ public function boot(): void
 }
 ```
 
-Now, when users of your package execute Laravel's `vendor:publish` Artisan command, your package's views will be copied to the specified publish location.
+现在，当您软件包的用户执行 Laravel 的 `vendor:publish` Artisan 命令时，您软件包的视图将被复制到指定的发布位置。
 
 <a name="view-components"></a>
-### View Components
+### 视图组件
 
-If you are building a package that utilizes Blade components or placing components in non-conventional directories, you will need to manually register your component class and its HTML tag alias so that Laravel knows where to find the component. You should typically register your components in the `boot` method of your package's service provider:
+如果您正在构建使用 Blade 组件或将组件放在非常规目录中的软件包，您将需要手动注册您的组件类及其 HTML 标签别名，以便 Laravel 知道在哪里找到该组件。通常，您应该在软件包的服务提供者的 `boot` 方法中注册您的组件：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -302,16 +302,16 @@ public function boot(): void
 }
 ```
 
-Once your component has been registered, it may be rendered using its tag alias:
+一旦您的组件注册完成，就可以使用其标签别名进行渲染：
 
 ```blade
 <x-package-alert/>
 ```
 
 <a name="autoloading-package-components"></a>
-#### Autoloading Package Components
+#### 自动加载软件包组件
 
-Alternatively, you may use the `componentNamespace` method to autoload component classes by convention. For example, a `Nightshade` package might have `Calendar` and `ColorPicker` components that reside within the `Nightshade\Views\Components` namespace:
+或者，您可以使用 `componentNamespace` 方法按约定自动加载组件类。例如，`Nightshade` 软件包可能有 `Calendar` 和 `ColorPicker` 组件，它们位于 `Nightshade\Views\Components` 命名空间内：
 
 ```php
 use Illuminate\Support\Facades\Blade;
@@ -325,28 +325,28 @@ public function boot(): void
 }
 ```
 
-This will allow the usage of package components by their vendor namespace using the `package-name::` syntax:
+这将允许使用 `package-name::` 语法通过其供应商命名空间来使用软件包组件：
 
 ```blade
 <x-nightshade::calendar />
 <x-nightshade::color-picker />
 ```
 
-Blade will automatically detect the class that's linked to this component by pascal-casing the component name. Subdirectories are also supported using "dot" notation.
+Blade 会通过对组件名称进行 pascal 大小写转换，自动检测与该组件关联的类。子目录也支持使用“点”记法。
 
 <a name="anonymous-components"></a>
-#### Anonymous Components
+#### 匿名组件
 
-If your package contains anonymous components, they must be placed within a `components` directory of your package's "views" directory (as specified by the [loadViewsFrom method](#views)). Then, you may render them by prefixing the component name with the package's view namespace:
+如果您的软件包包含匿名组件，它们必须放在您软件包的“views”目录内的 `components` 目录中（如 [loadViewsFrom 方法](#views)所指明的）。然后，您可以通过在组件名称前加上软件包的视图命名空间来渲染它们：
 
 ```blade
 <x-courier::alert />
 ```
 
 <a name="about-artisan-command"></a>
-### "About" Artisan Command
+### "About" Artisan 命令
 
-Laravel's built-in `about` Artisan command provides a synopsis of the application's environment and configuration. Packages may push additional information to this command's output via the `AboutCommand` class. Typically, this information may be added from your package service provider's `boot` method:
+Laravel 内置的 `about` Artisan 命令提供应用程序环境和配置的概览。软件包可以通过 `AboutCommand` 类向该命令的输出推送额外信息。通常，这些信息可以从您的软件包服务提供者的 `boot` 方法中添加：
 
 ```php
 use Illuminate\Foundation\Console\AboutCommand;
@@ -361,9 +361,9 @@ public function boot(): void
 ```
 
 <a name="commands"></a>
-## Commands
+## 命令
 
-To register your package's Artisan commands with Laravel, you may use the `commands` method. This method expects an array of command class names. Once the commands have been registered, you may execute them using the [Artisan CLI](/docs/{{version}}/artisan):
+要将您的软件包的 Artisan 命令注册到 Laravel，您可以使用 `commands` 方法。该方法期望一个命令类名数组。一旦命令注册完成，您就可以使用 [Artisan CLI](/docs/{{version}}/artisan) 执行它们：
 
 ```php
 use Courier\Console\Commands\InstallCommand;
@@ -384,9 +384,9 @@ public function boot(): void
 ```
 
 <a name="optimize-commands"></a>
-### Optimize Commands
+### 优化命令
 
-Laravel's [optimize command](/docs/{{version}}/deployment#optimization) caches the application's configuration, events, routes, and views. Using the `optimizes` method, you may register your package's own Artisan commands that should be invoked when the `optimize` and `optimize:clear` commands are executed:
+Laravel 的[优化命令](/docs/{{version}}/deployment#optimization)会缓存应用程序的配置、事件、路由和视图。使用 `optimizes` 方法，您可以注册您软件包自己的 Artisan 命令，这些命令应在 `optimize` 和 `optimize:clear` 命令被执行时被调用：
 
 ```php
 /**
@@ -404,9 +404,9 @@ public function boot(): void
 ```
 
 <a name="reload-commands"></a>
-### Reload Commands
+### 重载命令
 
-Laravel's [reload command](/docs/{{version}}/deployment#reloading-services) terminates any running services so they can be automatically restarted by a system process monitor. Using the `reloads` method, you may register your package's own Artisan commands that should be invoked when the `reload` command is executed:
+Laravel 的[重载命令](/docs/{{version}}/deployment#reloading-services)会终止任何正在运行的服务，以便它们可以由系统进程监视器自动重启。使用 `reloads` 方法，您可以注册您软件包自己的 Artisan 命令，这些命令应在 `reload` 命令被执行时被调用：
 
 ```php
 /**
@@ -421,9 +421,9 @@ public function boot(): void
 ```
 
 <a name="public-assets"></a>
-## Public Assets
+## 公共资源
 
-Your package may have assets such as JavaScript, CSS, and images. To publish these assets to the application's `public` directory, use the service provider's `publishes` method. In this example, we will also add a `public` asset group tag, which may be used to easily publish groups of related assets:
+您的软件包可能包含 JavaScript、CSS 和图像等资源。要将这些资源发布到应用程序的 `public` 目录，请使用服务提供者的 `publishes` 方法。在此示例中，我们还会添加一个 `public` 资源组标签，它可用于轻松发布相关资源的组：
 
 ```php
 /**
@@ -437,16 +437,16 @@ public function boot(): void
 }
 ```
 
-Now, when your package's users execute the `vendor:publish` command, your assets will be copied to the specified publish location. Since users will typically need to overwrite the assets every time the package is updated, they may use the `--force` flag:
+现在，当您的软件包的用户执行 `vendor:publish` 命令时，您的资源将被复制到指定的发布位置。由于用户通常需要在每次更新软件包时覆盖这些资源，他们可以使用 `--force` 标志：
 
 ```shell
 php artisan vendor:publish --tag=public --force
 ```
 
 <a name="publishing-file-groups"></a>
-## Publishing File Groups
+## 发布文件组
 
-You may want to publish groups of package assets and resources separately. For instance, you might want to allow your users to publish your package's configuration files without being forced to publish your package's assets. You may do this by "tagging" them when calling the `publishes` method from a package's service provider. For example, let's use tags to define two publish groups for the `courier` package (`courier-config` and `courier-migrations`) in the `boot` method of the package's service provider:
+您可能希望分别发布软件包的资源组和资源。例如，您可能希望允许您的用户发布您的软件包的配置文件，而不必被迫发布您的软件包的资源。您可以在从软件包的服务提供者调用 `publishes` 方法时为它们“打标签”来实现这一点。例如，让我们使用标签在软件包服务提供者的 `boot` 方法中为 `courier` 软件包定义两个发布组（`courier-config` 和 `courier-migrations`）：
 
 ```php
 /**
@@ -464,13 +464,13 @@ public function boot(): void
 }
 ```
 
-Now your users may publish these groups separately by referencing their tag when executing the `vendor:publish` command:
+现在，您的用户可以在执行 `vendor:publish` 命令时通过引用其标签来分别发布这些组：
 
 ```shell
 php artisan vendor:publish --tag=courier-config
 ```
 
-Your users can also publish all publishable files defined by your package's service provider using the `--provider` flag:
+您的用户还可以使用 `--provider` 标志发布您的软件包服务提供者定义的所有可发布文件：
 
 ```shell
 php artisan vendor:publish --provider="Your\Package\ServiceProvider"

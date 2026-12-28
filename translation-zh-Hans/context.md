@@ -1,26 +1,26 @@
-# Context
+# 上下文
 
-- [Introduction](#introduction)
-    - [How it Works](#how-it-works)
-- [Capturing Context](#capturing-context)
-    - [Stacks](#stacks)
-- [Retrieving Context](#retrieving-context)
-    - [Determining Item Existence](#determining-item-existence)
-- [Removing Context](#removing-context)
-- [Hidden Context](#hidden-context)
-- [Events](#events)
-    - [Dehydrating](#dehydrating)
-    - [Hydrated](#hydrated)
+- [介绍](#introduction)
+    - [工作原理](#how-it-works)
+- [捕获上下文](#capturing-context)
+    - [堆栈](#stacks)
+- [获取上下文](#retrieving-context)
+    - [判断条目是否存在](#determining-item-existence)
+- [移除上下文](#removing-context)
+- [隐藏上下文](#hidden-context)
+- [事件](#events)
+    - [脱水](#dehydrating)
+    - [水合](#hydrated)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Laravel's "context" capabilities enable you to capture, retrieve, and share information throughout requests, jobs, and commands executing within your application. This captured information is also included in logs written by your application, giving you deeper insight into the surrounding code execution history that occurred before a log entry was written and allowing you to trace execution flows throughout a distributed system.
+Laravel 的“上下文”功能使您能够在应用程序内执行的请求、任务和命令之间捕获、获取并共享信息。这些捕获的信息也会包含在您的应用程序写入的日志中，让您能够更深入地了解写入日志条目之前发生的相关代码执行历史，并允许您追踪整个分布式系统中的执行流程。
 
 <a name="how-it-works"></a>
-### How it Works
+### 工作原理
 
-The best way to understand Laravel's context capabilities is to see it in action using the built-in logging features. To get started, you may [add information to the context](#capturing-context) using the `Context` facade. In this example, we will use a [middleware](/docs/{{version}}/middleware) to add the request URL and a unique trace ID to the context on every incoming request:
+了解 Laravel 上下文功能的最佳方式，是通过内置的日志功能来实际体验。首先，您可以使用 `Context` 门面[向上下文添加信息](#capturing-context)。在此示例中，我们将使用一个[中间件](/docs/{{version}}/middleware)，在每个传入请求到来时向上下文添加请求 URL 和一个唯一的追踪 ID：
 
 ```php
 <?php
@@ -48,19 +48,19 @@ class AddContext
 }
 ```
 
-Information added to the context is automatically appended as metadata to any [log entries](/docs/{{version}}/logging) that are written throughout the request. Appending context as metadata allows information passed to individual log entries to be differentiated from the information shared via `Context`. For example, imagine we write the following log entry:
+添加到上下文的信息会自动作为元数据附加到整个请求期间写入的任何[日志条目](/docs/{{version}}/logging)中。将上下文作为元数据附加，可以让传递给各个日志条目的信息与通过 `Context` 共享的信息区分开来。例如，假设我们写入以下日志条目：
 
 ```php
 Log::info('User authenticated.', ['auth_id' => Auth::id()]);
 ```
 
-The written log will contain the `auth_id` passed to the log entry, but it will also contain the context's `url` and `trace_id` as metadata:
+写入的日志将包含传递给该日志条目的 `auth_id`，同时还会包含上下文的 `url` 和 `trace_id` 作为元数据：
 
 ```text
 User authenticated. {"auth_id":27} {"url":"https://example.com/login","trace_id":"e04e1a11-e75c-4db3-b5b5-cfef4ef56697"}
 ```
 
-Information added to the context is also made available to jobs dispatched to the queue. For example, imagine we dispatch a `ProcessPodcast` job to the queue after adding some information to the context:
+添加到上下文的信息也同样可供分发到队列的任务使用。例如，假设我们在向上下文添加一些信息之后，将一个 `ProcessPodcast` 任务分发到队列：
 
 ```php
 // In our middleware...
@@ -71,7 +71,7 @@ Context::add('trace_id', Str::uuid()->toString());
 ProcessPodcast::dispatch($podcast);
 ```
 
-When the job is dispatched, any information currently stored in the context is captured and shared with the job. The captured information is then hydrated back into the current context while the job is executing. So, if our job's handle method was to write to the log:
+当任务被分发时，当前存储在上下文中的任何信息都会被捕获并与该任务共享。然后，这些捕获的信息会在任务执行期间被水合回当前上下文。因此，如果我们的任务的 handle 方法要写入日志：
 
 ```php
 class ProcessPodcast implements ShouldQueue
@@ -94,18 +94,18 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-The resulting log entry would contain the information that was added to the context during the request that originally dispatched the job:
+生成的日志条目将包含最初分发该任务的请求期间添加到上下文中的信息：
 
 ```text
 Processing podcast. {"podcast_id":95} {"url":"https://example.com/login","trace_id":"e04e1a11-e75c-4db3-b5b5-cfef4ef56697"}
 ```
 
-Although we have focused on the built-in logging related features of Laravel's context, the following documentation will illustrate how context allows you to share information across the HTTP request / queued job boundary and even how to add [hidden context data](#hidden-context) that is not written with log entries.
+尽管我们着重介绍了 Laravel 上下文中与日志相关的内置功能，但以下文档将说明上下文如何让您跨越 HTTP 请求与队列任务之间的边界共享信息，甚至如何添加不会随日志条目写入的[隐藏上下文数据](#hidden-context)。
 
 <a name="capturing-context"></a>
-## Capturing Context
+## 捕获上下文
 
-You may store information in the current context using the `Context` facade's `add` method:
+您可以使用 `Context` 门面的 `add` 方法在当前上下文中存储信息：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -113,7 +113,7 @@ use Illuminate\Support\Facades\Context;
 Context::add('key', 'value');
 ```
 
-To add multiple items at once, you may pass an associative array to the `add` method:
+要一次添加多个条目，您可以向 `add` 方法传递一个关联数组：
 
 ```php
 Context::add([
@@ -122,7 +122,7 @@ Context::add([
 ]);
 ```
 
-The `add` method will override any existing value that shares the same key. If you only wish to add information to the context if the key does not already exist, you may use the `addIf` method:
+`add` 方法会覆盖任何使用相同键的现有值。如果您只希望在键尚不存在时才向上下文添加信息，可以使用 `addIf` 方法：
 
 ```php
 Context::add('key', 'first');
@@ -136,7 +136,7 @@ Context::get('key');
 // "first"
 ```
 
-Context also provides convenient methods for incrementing or decrementing a given key. Both of these methods accept at least one argument: the key to track. A second argument may be provided to specify the amount by which the key should be incremented or decremented:
+上下文还提供了用于递增或递减指定键的便捷方法。这两个方法都至少接受一个参数：要追踪的键。还可以提供第二个参数来指定该键递增或递减的数量：
 
 ```php
 Context::increment('records_added');
@@ -147,9 +147,9 @@ Context::decrement('records_added', 5);
 ```
 
 <a name="conditional-context"></a>
-#### Conditional Context
+#### 条件上下文
 
-The `when` method may be used to add data to the context based on a given condition. The first closure provided to the `when` method will be invoked if the given condition evaluates to `true`, while the second closure will be invoked if the condition evaluates to `false`:
+`when` 方法可用于根据给定条件向上下文添加数据。如果给定条件的求值结果为 `true`，将调用传递给 `when` 方法的第一个闭包；而如果条件求值结果为 `false`，则调用第二个闭包：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -163,9 +163,9 @@ Context::when(
 ```
 
 <a name="scoped-context"></a>
-#### Scoped Context
+#### 作用域上下文
 
-The `scope` method provides a way to temporarily modify the context during the execution of a given callback and restore the context to its original state when the callback finishes executing. Additionally, you can pass extra data that should be merged into the context (as the second and third arguments) while the closure executes.
+`scope` 方法提供了一种在给定回调执行期间临时修改上下文，并在回调执行完毕后将上下文恢复为原始状态的方式。此外，您还可以传递应当在闭包执行期间合并到上下文中的额外数据（作为第二个和第三个参数）。
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -199,12 +199,12 @@ Context::allHidden();
 ```
 
 > [!WARNING]
-> If an object within the context is modified inside the scoped closure, that mutation will be reflected outside of the scope.
+> 如果上下文中的某个对象在作用域闭包内被修改，该变更将反映到作用域之外。
 
 <a name="stacks"></a>
-### Stacks
+### 堆栈
 
-Context offers the ability to create "stacks", which are lists of data stored in the order that they were added. You can add information to a stack by invoking the `push` method:
+上下文提供了创建“堆栈”的能力，堆栈是按数据添加顺序存储的数据列表。您可以通过调用 `push` 方法向堆栈添加信息：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -221,7 +221,7 @@ Context::get('breadcrumbs');
 // ]
 ```
 
-Stacks can be useful to capture historical information about a request, such as events that are happening throughout your application. For example, you could create an event listener to push to a stack every time a query is executed, capturing the query SQL and duration as a tuple:
+堆栈可用于捕获关于请求的历史信息，例如整个应用程序中正在发生的事件。例如，您可以创建一个事件监听器，在每次执行查询时向堆栈推送数据，将查询 SQL 和持续时间作为一个元组捕获下来：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -233,7 +233,7 @@ DB::listen(function ($event) {
 });
 ```
 
-You may determine if a value is in a stack using the `stackContains` and `hiddenStackContains` methods:
+您可以使用 `stackContains` 和 `hiddenStackContains` 方法判断某个值是否存在于堆栈中：
 
 ```php
 if (Context::stackContains('breadcrumbs', 'first_value')) {
@@ -245,7 +245,7 @@ if (Context::hiddenStackContains('secrets', 'first_value')) {
 }
 ```
 
-The `stackContains` and `hiddenStackContains` methods also accept a closure as their second argument, allowing more control over the value comparison operation:
+`stackContains` 和 `hiddenStackContains` 方法也接受闭包作为第二个参数，从而可以对值比较操作进行更多控制：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -257,9 +257,9 @@ return Context::stackContains('breadcrumbs', function ($value) {
 ```
 
 <a name="retrieving-context"></a>
-## Retrieving Context
+## 获取上下文
 
-You may retrieve information from the context using the `Context` facade's `get` method:
+您可以使用 `Context` 门面的 `get` 方法从上下文中获取信息：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -267,7 +267,7 @@ use Illuminate\Support\Facades\Context;
 $value = Context::get('key');
 ```
 
-The `only` and `except` methods may be used to retrieve a subset of the information in the context:
+`only` 和 `except` 方法可用于获取上下文中信息的一个子集：
 
 ```php
 $data = Context::only(['first_key', 'second_key']);
@@ -275,13 +275,13 @@ $data = Context::only(['first_key', 'second_key']);
 $data = Context::except(['first_key']);
 ```
 
-The `pull` method may be used to retrieve information from the context and immediately remove it from the context:
+`pull` 方法可用于从上下文中获取信息，并立即将其从上下文中移除：
 
 ```php
 $value = Context::pull('key');
 ```
 
-If context data is stored in a [stack](#stacks), you may pop items from the stack using the `pop` method:
+如果上下文数据存储在[堆栈](#stacks)中，您可以使用 `pop` 方法从堆栈中弹出条目：
 
 ```php
 Context::push('breadcrumbs', 'first_value', 'second_value');
@@ -293,7 +293,7 @@ Context::get('breadcrumbs');
 // ['first_value']
 ```
 
-The `remember` and `rememberHidden` methods may be used to retrieve information from the context, while setting the context value to the value returned by the given closure if the requested information doesn't exist:
+`remember` 和 `rememberHidden` 方法可用于从上下文中获取信息，同时在所请求的信息不存在时，将上下文值设置为给定闭包返回的值：
 
 ```php
 $permissions = Context::remember(
@@ -302,16 +302,16 @@ $permissions = Context::remember(
 );
 ```
 
-If you would like to retrieve all of the information stored in the context, you may invoke the `all` method:
+如果您想获取存储在上下文中的所有信息，可以调用 `all` 方法：
 
 ```php
 $data = Context::all();
 ```
 
 <a name="determining-item-existence"></a>
-### Determining Item Existence
+### 判断条目是否存在
 
-You may use the `has` and `missing` methods to determine if the context has any value stored for the given key:
+您可以使用 `has` 和 `missing` 方法判断上下文是否为给定键存储了任何值：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -325,7 +325,7 @@ if (Context::missing('key')) {
 }
 ```
 
-The `has` method will return `true` regardless of the value stored. So, for example, a key with a `null` value will be considered present:
+无论存储的值是什么，`has` 方法都会返回 `true`。因此，例如，值为 `null` 的键将被视为存在：
 
 ```php
 Context::add('key', null);
@@ -335,9 +335,9 @@ Context::has('key');
 ```
 
 <a name="removing-context"></a>
-## Removing Context
+## 移除上下文
 
-The `forget` method may be used to remove a key and its value from the current context:
+`forget` 方法可用于从当前上下文中移除某个键及其值：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -351,16 +351,16 @@ Context::all();
 // ['second_key' => 2]
 ```
 
-You may forget several keys at once by providing an array to the `forget` method:
+您可以通过向 `forget` 方法提供数组来一次移除多个键：
 
 ```php
 Context::forget(['first_key', 'second_key']);
 ```
 
 <a name="hidden-context"></a>
-## Hidden Context
+## 隐藏上下文
 
-Context offers the ability to store "hidden" data. This hidden information is not appended to logs, and is not accessible via the data retrieval methods documented above. Context provides a different set of methods to interact with hidden context information:
+上下文提供了存储“隐藏”数据的能力。这些隐藏信息不会被附加到日志中，也无法通过上文所述的获取数据方法访问。上下文提供了一组不同的方法来与隐藏上下文信息交互：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -374,7 +374,7 @@ Context::get('key');
 // null
 ```
 
-The "hidden" methods mirror the functionality of the non-hidden methods documented above:
+“隐藏”方法镜像了上文所述的非隐藏方法的功能：
 
 ```php
 Context::addHidden(/* ... */);
@@ -392,18 +392,18 @@ Context::forgetHidden(/* ... */);
 ```
 
 <a name="events"></a>
-## Events
+## 事件
 
-Context dispatches two events that allow you to hook into the hydration and dehydration process of the context.
+上下文会分发两个事件，使您能够挂接到上下文的脱水和水合过程中。
 
-To illustrate how these events may be used, imagine that in a middleware of your application you set the `app.locale` configuration value based on the incoming HTTP request's `Accept-Language` header. Context's events allow you to capture this value during the request and restore it on the queue, ensuring notifications sent on the queue have the correct `app.locale` value. We can use context's events and [hidden](#hidden-context) data to achieve this, which the following documentation will illustrate.
+为了说明这些事件的使用方式，假设在您应用程序的某个中间件中，您根据传入的 HTTP 请求的 `Accept-Language` 标头来设置 `app.locale` 配置值。上下文的事件允许您在请求期间捕获该值，并在队列上恢复它，从而确保队列上发送的通知具有正确的 `app.locale` 值。我们可以利用上下文的事件和[隐藏](#hidden-context)数据来实现这一点，以下文档将对此进行说明。
 
 <a name="dehydrating"></a>
-### Dehydrating
+### 脱水
 
-Whenever a job is dispatched to the queue the data in the context is "dehydrated" and captured alongside the job's payload. The `Context::dehydrating` method allows you to register a closure that will be invoked during the dehydration process. Within this closure, you may make changes to the data that will be shared with the queued job.
+每当任务被分发到队列时，上下文中的数据都会被“脱水”，并与任务的载荷一起被捕获。`Context::dehydrating` 方法允许您注册一个将在脱水过程中被调用的闭包。在该闭包内，您可以修改将与队列任务共享的数据。
 
-Typically, you should register `dehydrating` callbacks within the `boot` method of your application's `AppServiceProvider` class:
+通常，您应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中注册 `dehydrating` 回调：
 
 ```php
 use Illuminate\Log\Context\Repository;
@@ -422,14 +422,14 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> You should not use the `Context` facade within the `dehydrating` callback, as that will change the context of the current process. Ensure you only make changes to the repository passed to the callback.
+> 您不应在 `dehydrating` 回调中使用 `Context` 门面，因为这会更改当前进程的上下文。请确保只对传递给回调的仓储对象进行更改。
 
 <a name="hydrated"></a>
-### Hydrated
+### 水合
 
-Whenever a queued job begins executing on the queue, any context that was shared with the job will be "hydrated" back into the current context. The `Context::hydrated` method allows you to register a closure that will be invoked during the hydration process.
+每当队列任务开始在队列上执行时，与该任务共享的任何上下文都会被“水合”回当前上下文。`Context::hydrated` 方法允许您注册一个将在水合过程中被调用的闭包。
 
-Typically, you should register `hydrated` callbacks within the `boot` method of your application's `AppServiceProvider` class:
+通常，您应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中注册 `hydrated` 回调：
 
 ```php
 use Illuminate\Log\Context\Repository;
@@ -450,4 +450,4 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> You should not use the `Context` facade within the `hydrated` callback and instead ensure you only make changes to the repository passed to the callback.
+> 您不应在 `hydrated` 回调中使用 `Context` 门面，而应确保只对传递给回调的仓储对象进行更改。

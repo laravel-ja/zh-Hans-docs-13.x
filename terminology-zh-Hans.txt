@@ -118,3 +118,9 @@
 # watcher = 监视器 / dump = 打印 / hydrate = 水合 / Local Only Installation = 仅本地安装
 # polyfill は英語のまま / docblock = 文档注释 / gadget chain = gadget 链 / setup hook = 设置钩子
 #
+# 翻訳中に確定した用語（第16波・2026-12-29）
+# guideline = AI 指南 / skill = 技能 / agent = 智能体 / project rules = 项目规则
+# frontmatter・glob・schema は英語のまま / package discovery = 软件包发现
+# transformation = 转换 / pipeline = 管道 / dominant color = 主色调
+# dehydrate = 脱水 / hydrate = 水合 / repository = 仓储对象 / trace ID = 追踪 ID
+#

@@ -18,7 +18,7 @@
 
 ## 進捗
 
-実測: 2026-12-29 JST / 総行数 100,691 行 / 完了 60/108 ファイル
+実測: 2026-12-29 JST / 総行数 100,691 行 / 完了 64/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
@@ -55,17 +55,17 @@
 | 31 | cache.md | 817 | 完了 |
 | 32 | collections.md | 4479 | 完了 |
 | 33 | concurrency.md | 112 | 未訳 |
-| 34 | context.md | 453 | 未訳 |
+| 34 | context.md | 453 | 完了 |
 | 35 | contracts.md | 159 | 未訳 |
 | 36 | events.md | 1362 | 完了 |
 | 37 | filesystem.md | 968 | 完了 |
 | 38 | helpers.md | 3816 | 完了 |
 | 39 | http-client.md | 991 | 完了 |
-| 40 | images.md | 465 | 未訳 |
+| 40 | images.md | 465 | 完了 |
 | 41 | localization.md | 290 | 未訳 |
 | 42 | mail.md | 1656 | 完了 |
 | 43 | notifications.md | 2031 | 完了 |
-| 44 | packages.md | 477 | 未訳 |
+| 44 | packages.md | 477 | 完了 |
 | 45 | processes.md | 687 | 完了 |
 | 46 | queues.md | 3698 | 完了 |
 | 47 | rate-limiting.md | 152 | 未訳 |
@@ -96,7 +96,7 @@
 | 72 | ai-sdk.md | 3990 | 完了 |
 | 73 | converse.md | 2995 | 完了 |
 | 74 | mcp.md | 2561 | 完了 |
-| 75 | boost.md | 497 | 未訳 |
+| 75 | boost.md | 497 | 完了 |
 | 76 | agent-kit.md | 409 | 未訳 |
 | 77 | testing.md | 280 | 未訳 |
 | 78 | http-tests.md | 2239 | 完了 |
