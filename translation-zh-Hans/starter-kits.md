@@ -1,42 +1,42 @@
-# Starter Kits
+# 入门套件
 
-- [Introduction](#introduction)
-- [Creating an Application Using a Starter Kit](#creating-an-application)
-- [Available Starter Kits](#available-starter-kits)
+- [简介](#introduction)
+- [使用入门套件创建应用程序](#creating-an-application)
+- [可用的入门套件](#available-starter-kits)
     - [React](#react)
     - [Svelte](#svelte)
     - [Vue](#vue)
     - [Livewire](#livewire)
     - [Agent Kit](#agent-kit)
-- [Starter Kit Customization](#starter-kit-customization)
+- [入门套件自定义](#starter-kit-customization)
     - [React](#react-customization)
     - [Svelte](#svelte-customization)
     - [Vue](#vue-customization)
     - [Livewire](#livewire-customization)
-- [Authentication](#authentication)
-    - [Enabling and Disabling Features](#enabling-and-disabling-features)
-    - [Customizing User Creation and Password Reset](#customizing-actions)
-    - [Two-Factor Authentication](#two-factor-authentication)
-    - [Passkeys](#passkeys)
-    - [Rate Limiting](#rate-limiting)
-- [Teams](#teams)
-- [WorkOS AuthKit Authentication](#workos)
-    - [Configuring Your WorkOS Starter Kit](#configuring-your-workos-starter-kit)
+- [认证](#authentication)
+    - [启用和禁用功能](#enabling-and-disabling-features)
+    - [自定义用户创建和密码重置](#customizing-actions)
+    - [双因素认证](#two-factor-authentication)
+    - [通行密钥](#passkeys)
+    - [速率限制](#rate-limiting)
+- [团队](#teams)
+- [WorkOS AuthKit 认证](#workos)
+    - [配置您的 WorkOS 入门套件](#configuring-your-workos-starter-kit)
 - [Inertia SSR](#inertia-ssr)
-- [Community Maintained Starter Kits](#community-maintained-starter-kits)
-- [Frequently Asked Questions](#faqs)
+- [社区维护的入门套件](#community-maintained-starter-kits)
+- [常见问题](#faqs)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-To give you a head start building your new Laravel application, we are happy to offer [application starter kits](https://laravel.com/starter-kits). These starter kits give you a head start on building your next Laravel application, and include the routes, controllers, and views you need to register and authenticate your application's users. The starter kits use [Laravel Fortify](/docs/{{version}}/fortify) to provide authentication.
+为了帮助您快速开始构建新的 Laravel 应用程序，我们很高兴提供[应用程序入门套件](https://laravel.com/starter-kits)。这些入门套件为您构建下一个 Laravel 应用程序提供了一个良好的开端，并包含注册和认证应用程序用户所需的路由、控制器和视图。这些入门套件使用 [Laravel Fortify](/docs/{{version}}/fortify) 来提供认证。
 
-While you are welcome to use these starter kits, they are not required. You are free to build your own application from the ground up by simply installing a fresh copy of Laravel. Either way, we know you will build something great!
+虽然欢迎您使用这些入门套件，但它们并非必需。您完全可以只安装一份全新的 Laravel，从头开始构建自己的应用程序。无论哪种方式，我们知道您都会构建出出色的作品！
 
 <a name="creating-an-application"></a>
-## Creating an Application Using a Starter Kit
+## 使用入门套件创建应用程序
 
-To create a new Laravel application using one of our starter kits, you should first [install PHP and the Laravel CLI](/docs/{{version}}/installation#installing-php). If you already have PHP and Composer installed, you may install the Laravel CLI directly:
+要使用我们的某个入门套件创建新的 Laravel 应用程序，您应该首先[安装 PHP 和 Laravel CLI](/docs/{{version}}/installation#installing-php)。如果您已经安装了 PHP 和 Composer，可以直接安装 Laravel CLI：
 
 ```shell tab=macOS / Linux
 curl -fsSL https://laravel.com/install.sh | sh
@@ -46,13 +46,13 @@ curl -fsSL https://laravel.com/install.sh | sh
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-Then, create a new Laravel application using the Laravel CLI. The CLI will prompt you to select your language and preferred starter kit:
+然后，使用 Laravel CLI 创建新的 Laravel 应用程序。CLI 将提示您选择语言和首选的入门套件：
 
 ```shell
 laravel new my-app
 ```
 
-After creating your Laravel application, you only need to install its frontend dependencies via NPM and start the Laravel development server:
+创建 Laravel 应用程序后，您只需通过 NPM 安装其前端依赖项并启动 Laravel 开发服务器：
 
 ```shell
 cd my-app
@@ -60,65 +60,65 @@ npm install && npm run build
 composer run dev
 ```
 
-Once you have started the Laravel development server, your application will be accessible in your web browser at [http://localhost:8000](http://localhost:8000).
+启动 Laravel 开发服务器后，您可以在 Web 浏览器中通过 [http://localhost:8000](http://localhost:8000) 访问您的应用程序。
 
 <a name="available-starter-kits"></a>
-## Available Starter Kits
+## 可用的入门套件
 
 <a name="react"></a>
 ### React
 
-Our React starter kit provides a robust, modern starting point for building Laravel applications with a React frontend using [Inertia](https://inertiajs.com).
+我们的 React 入门套件提供了一个健壮、现代的起点，用于使用 [Inertia](https://inertiajs.com) 构建带有 React 前端的 Laravel 应用程序。
 
-Inertia allows you to build modern, single-page React applications using classic server-side routing and controllers. This lets you enjoy the frontend power of React combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+Inertia 允许您使用经典的服务端路由和控制器构建现代化的单页 React 应用程序。这使您可以享受 React 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
 
-The React starter kit utilizes React 19, TypeScript, Tailwind, and the [shadcn/ui](https://ui.shadcn.com) component library.
+React 入门套件使用 React 19、TypeScript、Tailwind 和 [shadcn/ui](https://ui.shadcn.com) 组件库。
 
 <a name="svelte"></a>
 ### Svelte
 
-Our Svelte starter kit provides a robust, modern starting point for building Laravel applications with a Svelte frontend using [Inertia](https://inertiajs.com).
+我们的 Svelte 入门套件提供了一个健壮、现代的起点，用于使用 [Inertia](https://inertiajs.com) 构建带有 Svelte 前端的 Laravel 应用程序。
 
-Inertia allows you to build modern, single-page Svelte applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Svelte combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+Inertia 允许您使用经典的服务端路由和控制器构建现代化的单页 Svelte 应用程序。这使您可以享受 Svelte 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
 
-The Svelte starter kit utilizes Svelte 5, TypeScript, Tailwind, and the [shadcn-svelte](https://www.shadcn-svelte.com/) component library.
+Svelte 入门套件使用 Svelte 5、TypeScript、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 组件库。
 
 <a name="vue"></a>
 ### Vue
 
-Our Vue starter kit provides a great starting point for building Laravel applications with a Vue frontend using [Inertia](https://inertiajs.com).
+我们的 Vue 入门套件提供了一个很好的起点，用于使用 [Inertia](https://inertiajs.com) 构建带有 Vue 前端的 Laravel 应用程序。
 
-Inertia allows you to build modern, single-page Vue applications using classic server-side routing and controllers. This lets you enjoy the frontend power of Vue combined with the incredible backend productivity of Laravel and lightning-fast Vite compilation.
+Inertia 允许您使用经典的服务端路由和控制器构建现代化的单页 Vue 应用程序。这使您可以享受 Vue 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
 
-The Vue starter kit utilizes the Vue Composition API, TypeScript, Tailwind, and the [shadcn-vue](https://www.shadcn-vue.com/) component library.
+Vue 入门套件使用 Vue 组合式 API、TypeScript、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 组件库。
 
 <a name="livewire"></a>
 ### Livewire
 
-Our Livewire starter kit provides the perfect starting point for building Laravel applications with a [Laravel Livewire](https://livewire.laravel.com) frontend.
+我们的 Livewire 入门套件提供了使用 [Laravel Livewire](https://livewire.laravel.com) 前端构建 Laravel 应用程序的完美起点。
 
-Livewire is a powerful way of building dynamic, reactive, frontend UIs using just PHP. It's a great fit for teams that primarily use Blade templates and are looking for a simpler alternative to JavaScript-driven SPA frameworks like React, Svelte, and Vue.
+Livewire 是一种仅使用 PHP 构建动态、响应式前端 UI 的强大方式。它非常适合主要使用 Blade 模板并希望寻找比 React、Svelte 和 Vue 等 JavaScript 驱动的 SPA 框架更简单替代方案的团队。
 
-The Livewire starter kit utilizes Livewire, Tailwind, and the [Flux UI](https://fluxui.dev) component library.
+Livewire 入门套件使用 Livewire、Tailwind 和 [Flux UI](https://fluxui.dev) 组件库。
 
 <a name="agent-kit"></a>
 ### Agent Kit
 
-[Agent Kit](/docs/{{version}}/agent-kit) is a starter kit for building AI agents that work in Slack, Telegram, and GitHub. Unlike the other starter kits, it doesn't include a web frontend or user authentication. You may create an Agent Kit application using Composer:
+[Agent Kit](/docs/{{version}}/agent-kit) 是一个用于构建在 Slack、Telegram 和 GitHub 中工作的 AI 智能体的入门套件。与其他入门套件不同，它不包含 Web 前端或用户认证。您可以使用 Composer 创建 Agent Kit 应用程序：
 
 ```shell
 composer create-project laravel/agent-kit my-agent
 ```
 
 <a name="starter-kit-customization"></a>
-## Starter Kit Customization
+## 入门套件自定义
 
 <a name="react-customization"></a>
 ### React
 
-Our React starter kit is built with Inertia 3, React 19, Tailwind 4, and [shadcn/ui](https://ui.shadcn.com). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+我们的 React 入门套件使用 Inertia 3、React 19、Tailwind 4 和 [shadcn/ui](https://ui.shadcn.com) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
 
-The majority of the frontend code is located in the `resources/js` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+大部分前端代码位于 `resources/js` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/js/
@@ -130,13 +130,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-To publish additional shadcn components, first [find the component you want to publish](https://ui.shadcn.com). Then, publish the component using `npx`:
+要发布额外的 shadcn 组件，首先[找到您想要发布的组件](https://ui.shadcn.com)。然后，使用 `npx` 发布该组件：
 
 ```shell
 npx shadcn@latest add switch
 ```
 
-In this example, the command will publish the Switch component to `resources/js/components/ui/switch.tsx`. Once the component has been published, you can use it in any of your pages:
+在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/switch.tsx`。组件发布后，您可以在任何页面中使用它：
 
 ```jsx
 import { Switch } from "@/components/ui/switch"
@@ -153,9 +153,9 @@ export default MyPage;
 ```
 
 <a name="react-available-layouts"></a>
-#### Available Layouts
+#### 可用布局
 
-The React starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is imported at the top of your application's `resources/js/layouts/app-layout.tsx` file:
+React 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/js/layouts/app-layout.tsx` 文件顶部导入的布局来切换到 header 布局：
 
 ```js
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout'; // [tl! remove]
@@ -163,9 +163,9 @@ import AppLayoutTemplate from '@/layouts/app/app-header-layout'; // [tl! add]
 ```
 
 <a name="react-sidebar-variants"></a>
-#### Sidebar Variants
+#### 侧边栏变体
 
-The sidebar layout includes three different variants: the default sidebar variant, the "inset" variant, and the "floating" variant. You may choose the variant you like best by modifying the `resources/js/components/app-sidebar.tsx` component:
+侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。您可以通过修改 `resources/js/components/app-sidebar.tsx` 组件来选择最喜欢的变体：
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -173,11 +173,11 @@ The sidebar layout includes three different variants: the default sidebar varian
 ```
 
 <a name="react-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### 认证页面布局变体
 
-The authentication pages included with the React starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+React 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-To change your authentication layout, modify the layout that is imported at the top of your application's `resources/js/layouts/auth-layout.tsx` file:
+要更改您的认证布局，请修改应用程序 `resources/js/layouts/auth-layout.tsx` 文件顶部导入的布局：
 
 ```js
 import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout'; // [tl! remove]
@@ -187,9 +187,9 @@ import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
 <a name="svelte-customization"></a>
 ### Svelte
 
-Our Svelte starter kit is built with Inertia 3, Svelte 5, Tailwind, and [shadcn-svelte](https://www.shadcn-svelte.com/). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+我们的 Svelte 入门套件使用 Inertia 3、Svelte 5、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
 
-The majority of the frontend code is located in the `resources/js` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+大部分前端代码位于 `resources/js` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/js/
@@ -200,13 +200,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-To publish additional shadcn-svelte components, first [find the component you want to publish](https://www.shadcn-svelte.com). Then, publish the component using `npx`:
+要发布额外的 shadcn-svelte 组件，首先[找到您想要发布的组件](https://www.shadcn-svelte.com)。然后，使用 `npx` 发布该组件：
 
 ```shell
 npx shadcn-svelte@latest add switch
 ```
 
-In this example, the command will publish the Switch component to `resources/js/components/ui/switch/switch.svelte`. Once the component has been published, you can use it in any of your pages:
+在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/switch/switch.svelte`。组件发布后，您可以在任何页面中使用它：
 
 ```svelte
 <script lang="ts">
@@ -219,9 +219,9 @@ In this example, the command will publish the Switch component to `resources/js/
 ```
 
 <a name="svelte-available-layouts"></a>
-#### Available Layouts
+#### 可用布局
 
-The Svelte starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is imported at the top of your application's `resources/js/layouts/AppLayout.svelte` file:
+Svelte 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/js/layouts/AppLayout.svelte` 文件顶部导入的布局来切换到 header 布局：
 
 ```js
 import AppLayout from '@/layouts/app/AppSidebarLayout.svelte'; // [tl! remove]
@@ -229,9 +229,9 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.svelte'; // [tl! add]
 ```
 
 <a name="svelte-sidebar-variants"></a>
-#### Sidebar Variants
+#### 侧边栏变体
 
-The sidebar layout includes three different variants: the default sidebar variant, the "inset" variant, and the "floating" variant. You may choose the variant you like best by modifying the `resources/js/components/AppSidebar.svelte` component:
+侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。您可以通过修改 `resources/js/components/AppSidebar.svelte` 组件来选择最喜欢的变体：
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -239,11 +239,11 @@ The sidebar layout includes three different variants: the default sidebar varian
 ```
 
 <a name="svelte-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### 认证页面布局变体
 
-The authentication pages included with the Svelte starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Svelte 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-To change your authentication layout, modify the layout that is imported at the top of your application's `resources/js/layouts/AuthLayout.svelte` file:
+要更改您的认证布局，请修改应用程序 `resources/js/layouts/AuthLayout.svelte` 文件顶部导入的布局：
 
 ```js
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.svelte'; // [tl! remove]
@@ -253,9 +253,9 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.svelte'; // [tl! add]
 <a name="vue-customization"></a>
 ### Vue
 
-Our Vue starter kit is built with Inertia 3, Vue 3 Composition API, Tailwind, and [shadcn-vue](https://www.shadcn-vue.com/). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+我们的 Vue 入门套件使用 Inertia 3、Vue 3 组合式 API、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
 
-The majority of the frontend code is located in the `resources/js` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+大部分前端代码位于 `resources/js` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/js/
@@ -267,13 +267,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-To publish additional shadcn-vue components, first [find the component you want to publish](https://www.shadcn-vue.com). Then, publish the component using `npx`:
+要发布额外的 shadcn-vue 组件，首先[找到您想要发布的组件](https://www.shadcn-vue.com)。然后，使用 `npx` 发布该组件：
 
 ```shell
 npx shadcn-vue@latest add switch
 ```
 
-In this example, the command will publish the Switch component to `resources/js/components/ui/Switch.vue`. Once the component has been published, you can use it in any of your pages:
+在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/Switch.vue`。组件发布后，您可以在任何页面中使用它：
 
 ```vue
 <script setup lang="ts">
@@ -288,9 +288,9 @@ import { Switch } from '@/components/ui/switch'
 ```
 
 <a name="vue-available-layouts"></a>
-#### Available Layouts
+#### 可用布局
 
-The Vue starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is imported at the top of your application's `resources/js/layouts/AppLayout.vue` file:
+Vue 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/js/layouts/AppLayout.vue` 文件顶部导入的布局来切换到 header 布局：
 
 ```js
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue'; // [tl! remove]
@@ -298,9 +298,9 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.vue'; // [tl! add]
 ```
 
 <a name="vue-sidebar-variants"></a>
-#### Sidebar Variants
+#### 侧边栏变体
 
-The sidebar layout includes three different variants: the default sidebar variant, the "inset" variant, and the "floating" variant. You may choose the variant you like best by modifying the `resources/js/components/AppSidebar.vue` component:
+侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。您可以通过修改 `resources/js/components/AppSidebar.vue` 组件来选择最喜欢的变体：
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -308,11 +308,11 @@ The sidebar layout includes three different variants: the default sidebar varian
 ```
 
 <a name="vue-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### 认证页面布局变体
 
-The authentication pages included with the Vue starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Vue 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-To change your authentication layout, modify the layout that is imported at the top of your application's `resources/js/layouts/AuthLayout.vue` file:
+要更改您的认证布局，请修改应用程序 `resources/js/layouts/AuthLayout.vue` 文件顶部导入的布局：
 
 ```js
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.vue'; // [tl! remove]
@@ -322,9 +322,9 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.vue'; // [tl! add]
 <a name="livewire-customization"></a>
 ### Livewire
 
-Our Livewire starter kit is built with Livewire 4, Tailwind, and [Flux UI](https://fluxui.dev/). As with all of our starter kits, all of the backend and frontend code exists within your application to allow for full customization.
+我们的 Livewire 入门套件使用 Livewire 4、Tailwind 和 [Flux UI](https://fluxui.dev/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
 
-The majority of the frontend code is located in the `resources/views` directory. You are free to modify any of the code to customize the appearance and behavior of your application:
+大部分前端代码位于 `resources/views` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/views
@@ -338,9 +338,9 @@ resources/views
 ```
 
 <a name="livewire-available-layouts"></a>
-#### Available Layouts
+#### 可用布局
 
-The Livewire starter kit includes two different primary layouts for you to choose from: a "sidebar" layout and a "header" layout. The sidebar layout is the default, but you can switch to the header layout by modifying the layout that is used by your application's `resources/views/layouts/app.blade.php` file. In addition, you should add the `container` attribute to the main Flux component:
+Livewire 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/views/layouts/app.blade.php` 文件所使用的布局来切换到 header 布局。此外，您还应该将 `container` 属性添加到主 Flux 组件：
 
 ```blade
 <x-layouts::app.header>
@@ -351,11 +351,11 @@ The Livewire starter kit includes two different primary layouts for you to choos
 ```
 
 <a name="livewire-authentication-page-layout-variants"></a>
-#### Authentication Page Layout Variants
+#### 认证页面布局变体
 
-The authentication pages included with the Livewire starter kit, such as the login page and registration page, also offer three different layout variants: "simple", "card", and "split".
+Livewire 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-To change your authentication layout, modify the layout that is used by your application's `resources/views/layouts/auth.blade.php` file:
+要更改您的认证布局，请修改应用程序 `resources/views/layouts/auth.blade.php` 文件所使用的布局：
 
 ```blade
 <x-layouts::auth.split>
@@ -364,41 +364,41 @@ To change your authentication layout, modify the layout that is used by your app
 ```
 
 <a name="authentication"></a>
-## Authentication
+## 认证
 
-All starter kits use [Laravel Fortify](/docs/{{version}}/fortify) to handle authentication. Fortify provides routes, controllers, and logic for login, registration, password reset, email verification, and more.
+所有入门套件都使用 [Laravel Fortify](/docs/{{version}}/fortify) 来处理认证。Fortify 提供登录、注册、密码重置、电子邮件验证等所需的路由、控制器和逻辑。
 
-Fortify automatically registers the following authentication routes based on the features that are enabled in your application's `config/fortify.php` configuration file:
+Fortify 会根据应用程序 `config/fortify.php` 配置文件中启用的功能，自动注册以下认证路由：
 
 <div class="overflow-auto">
 
-| Route                              | Method | Description                         |
+| 路由                               | 方法   | 描述                                |
 | ---------------------------------- | ------ | ----------------------------------- |
-| `/login`                           | `GET`    | Display login form                  |
-| `/login`                           | `POST`   | Authenticate user                   |
-| `/logout`                          | `POST`   | Log user out                        |
-| `/register`                        | `GET`    | Display registration form           |
-| `/register`                        | `POST`   | Create new user                     |
-| `/forgot-password`                 | `GET`    | Display password reset request form |
-| `/forgot-password`                 | `POST`   | Send password reset link            |
-| `/reset-password/{token}`          | `GET`    | Display password reset form         |
-| `/reset-password`                  | `POST`   | Update password                     |
-| `/email/verify`                    | `GET`    | Display email verification notice   |
-| `/email/verify/{id}/{hash}`        | `GET`    | Verify email address                |
-| `/email/verification-notification` | `POST`   | Resend verification email           |
-| `/user/confirm-password`           | `GET`    | Display password confirmation form  |
-| `/user/confirm-password`           | `POST`   | Confirm password                    |
-| `/two-factor-challenge`            | `GET`    | Display 2FA challenge form          |
-| `/two-factor-challenge`            | `POST`   | Verify 2FA code                     |
+| `/login`                           | `GET`  | 显示登录表单                        |
+| `/login`                           | `POST` | 认证用户                            |
+| `/logout`                          | `POST` | 让用户退出登录                      |
+| `/register`                        | `GET`  | 显示注册表单                        |
+| `/register`                        | `POST` | 创建新用户                          |
+| `/forgot-password`                 | `GET`  | 显示密码重置请求表单                |
+| `/forgot-password`                 | `POST` | 发送密码重置链接                    |
+| `/reset-password/{token}`          | `GET`  | 显示密码重置表单                    |
+| `/reset-password`                  | `POST` | 更新密码                            |
+| `/email/verify`                    | `GET`  | 显示电子邮件验证通知                |
+| `/email/verify/{id}/{hash}`        | `GET`  | 验证电子邮件地址                    |
+| `/email/verification-notification` | `POST` | 重新发送验证电子邮件                |
+| `/user/confirm-password`           | `GET`  | 显示密码确认表单                    |
+| `/user/confirm-password`           | `POST` | 确认密码                            |
+| `/two-factor-challenge`            | `GET`  | 显示 2FA 挑战表单                   |
+| `/two-factor-challenge`            | `POST` | 验证 2FA 代码                       |
 
 </div>
 
-The `php artisan route:list` Artisan command can be used to display all of the routes in your application.
+`php artisan route:list` Artisan 命令可用于显示应用程序中的所有路由。
 
 <a name="enabling-and-disabling-features"></a>
-### Enabling and Disabling Features
+### 启用和禁用功能
 
-You can control which Fortify features are enabled in your application's `config/fortify.php` configuration file:
+您可以在应用程序的 `config/fortify.php` 配置文件中控制启用哪些 Fortify 功能：
 
 ```php
 use Laravel\Fortify\Features;
@@ -417,26 +417,26 @@ use Laravel\Fortify\Features;
 ],
 ```
 
-To disable a feature, comment out or remove that feature entry from the `features` array. For example, remove `Features::registration()` to disable public registration.
+要禁用某项功能，请注释掉或从 `features` 数组中移除该功能条目。例如，移除 `Features::registration()` 可以禁用公开注册。
 
-When using the [React](#react), [Svelte](#svelte) or [Vue](#vue) starter kits, you will also need to remove any references to the disabled feature's routes in your frontend code. For example, if you disable email verification, you should remove the imports and references to the `verification` routes in your React, Svelte, or Vue components. This is necessary because these starter kits use Wayfinder for type-safe routing, which generates route definitions at build time. If you reference routes that no longer exist, your application will fail to build.
+使用 [React](#react)、[Svelte](#svelte) 或 [Vue](#vue) 入门套件时，您还需要移除前端代码中对已禁用功能路由的任何引用。例如，如果您禁用电子邮件验证，您应该移除 React、Svelte 或 Vue 组件中对 `verification` 路由的导入和引用。这是必需的，因为这些入门套件使用 Wayfinder 进行类型安全的路由，它会在构建时生成路由定义。如果您引用了不再存在的路由，您的应用程序将无法构建。
 
 <a name="customizing-actions"></a>
-### Customizing User Creation and Password Reset
+### 自定义用户创建和密码重置
 
-When a user registers or resets their password, Fortify invokes action classes located in your application's `app/Actions/Fortify` directory:
+当用户注册或重置密码时，Fortify 会调用位于应用程序 `app/Actions/Fortify` 目录中的操作类：
 
 <div class="overflow-auto">
 
-| File                          | Description                           |
+| 文件                          | 描述                                  |
 | ----------------------------- | ------------------------------------- |
-| `CreateNewUser.php`           | Validates and creates new users       |
-| `ResetUserPassword.php`       | Validates and updates user passwords  |
-| `PasswordValidationRules.php` | Defines password validation rules     |
+| `CreateNewUser.php`           | 验证并创建新用户                      |
+| `ResetUserPassword.php`       | 验证并更新用户密码                    |
+| `PasswordValidationRules.php` | 定义密码验证规则                      |
 
 </div>
 
-For example, to customize your application's registration logic, you should edit the `CreateNewUser` action:
+例如，要自定义应用程序的注册逻辑，您应该编辑 `CreateNewUser` 操作：
 
 ```php
 public function create(array $input): User
@@ -458,23 +458,23 @@ public function create(array $input): User
 ```
 
 <a name="two-factor-authentication"></a>
-### Two-Factor Authentication
+### 双因素认证
 
-Starter kits include built-in two-factor authentication (2FA), allowing users to secure their accounts using any TOTP-compatible authenticator app. 2FA is enabled by default via `Features::twoFactorAuthentication()` in your application's `config/fortify.php` configuration file.
+入门套件包含内置的双因素认证（2FA），允许用户使用任何兼容 TOTP 的身份验证器应用程序来保护其帐户。2FA 默认通过 `Features::twoFactorAuthentication()` 启用，该功能位于应用程序的 `config/fortify.php` 配置文件中。
 
-The `confirm` option requires users to verify a code before 2FA is fully enabled, while `confirmPassword` requires password confirmation before enabling or disabling 2FA. For more details, see [Fortify's two-factor authentication documentation](/docs/{{version}}/fortify#two-factor-authentication).
+`confirm` 选项要求用户在 2FA 完全启用之前验证一个代码，而 `confirmPassword` 要求启用或禁用 2FA 之前进行密码确认。更多详细信息，请参阅 [Fortify 的双因素认证文档](/docs/{{version}}/fortify#two-factor-authentication)。
 
 <a name="passkeys"></a>
-### Passkeys
+### 通行密钥
 
-Starter kits include built-in passkey support, allowing users to sign in with Face ID, Touch ID, Windows Hello, or a hardware security key instead of a password. Passkeys are enabled by default via `Features::passkeys()` in your application's `config/fortify.php` configuration file.
+入门套件包含内置的通行密钥支持，允许用户使用 Face ID、Touch ID、Windows Hello 或硬件安全密钥代替密码进行登录。通行密钥默认通过 `Features::passkeys()` 启用，该功能位于应用程序的 `config/fortify.php` 配置文件中。
 
-The `confirmPassword` option requires password confirmation before a user registers or deletes a passkey. For more details, see [Fortify's passkeys documentation](/docs/{{version}}/fortify#passkeys).
+`confirmPassword` 选项要求用户在注册或删除通行密钥之前进行密码确认。更多详细信息，请参阅 [Fortify 的通行密钥文档](/docs/{{version}}/fortify#passkeys)。
 
 <a name="rate-limiting"></a>
-### Rate Limiting
+### 速率限制
 
-Rate limiting prevents brute-forcing and repeated login attempts from overwhelming your authentication endpoints. You can customize Fortify's rate limiting behavior in your application's `FortifyServiceProvider`:
+速率限制可防止暴力破解和重复的登录尝试使您的认证端点不堪重负。您可以在应用程序的 `FortifyServiceProvider` 中自定义 Fortify 的速率限制行为：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -486,38 +486,38 @@ RateLimiter::for('login', function ($request) {
 ```
 
 <a name="teams"></a>
-## Teams
+## 团队
 
-The React, Svelte, Vue, and Livewire starter kits may also be generated with team support. When the teams feature is enabled, each user belongs to one or more teams and has a current team. During registration, new users are automatically given a personal team. The starter kits also include team management screens for creating teams, switching between teams, inviting members, and updating team details.
+React、Svelte、Vue 和 Livewire 入门套件也可以启用团队支持来生成。当启用团队功能时，每个用户属于一个或多个团队，并拥有一个当前团队。在注册期间，新用户会自动获得一个个人团队。入门套件还包含团队管理屏幕，用于创建团队、在团队之间切换、邀请成员以及更新团队详细信息。
 
-When a route is scoped to the current team, the current team's slug is included in the URL. For example, the dashboard route becomes `/{current_team}/dashboard`, while team management pages use routes such as `settings/teams/{team}`. When using the `{current_team}` and `{team}` route parameters, the starter kits automatically ensure that the authenticated user belongs to the requested team before allowing access to the route.
+当路由限定到当前团队时，当前团队的 slug 会包含在 URL 中。例如，仪表板路由变为 `/{current_team}/dashboard`，而团队管理页面使用诸如 `settings/teams/{team}` 的路由。使用 `{current_team}` 和 `{team}` 路由参数时，入门套件会自动确保认证用户属于请求的团队，然后才允许访问该路由。
 
-To make generating team-aware URLs more convenient, the starter kits register URL defaults for the authenticated user's current team. This allows calls to helpers such as `route('dashboard')` to automatically include the current team's slug. When a user signs in, registers, or switches teams, the starter kits update the current team and refresh these URL defaults so generated links continue to use the correct team context.
+为了让生成感知团队的 URL 更加方便，入门套件为认证用户的当前团队注册 URL 默认值。这允许调用 `route('dashboard')` 等辅助函数时自动包含当前团队的 slug。当用户登录、注册或切换团队时，入门套件会更新当前团队并刷新这些 URL 默认值，以便生成的链接继续使用正确的团队上下文。
 
-When creating or renaming a team, the starter kits also prevent users from choosing reserved names that could produce unsafe or conflicting route segments. For example, names that would collide with route prefixes such as `settings`, `login`, or `dashboard` may not be used.
+在创建或重命名团队时，入门套件还会阻止用户选择可能产生不安全或冲突路由段的保留名称。例如，与 `settings`、`login` 或 `dashboard` 等路由前缀冲突的名称可能无法使用。
 
 <a name="workos"></a>
-## WorkOS AuthKit Authentication
+## WorkOS AuthKit 认证
 
-By default, the React, Svelte, Vue, and Livewire starter kits all utilize Laravel's built-in authentication system to offer login, registration, password reset, email verification, and more. In addition, we also offer a [WorkOS AuthKit](https://authkit.com) powered variant of each starter kit that offers:
+默认情况下，React、Svelte、Vue 和 Livewire 入门套件都利用 Laravel 内置的认证系统来提供登录、注册、密码重置、电子邮件验证等功能。此外，我们还提供每个入门套件的由 [WorkOS AuthKit](https://authkit.com) 提供支持的变体，它提供：
 
 <div class="content-list" markdown="1">
 
-- Social authentication (Google, Microsoft, GitHub, and Apple)
-- Passkey authentication
-- Email based "Magic Auth"
+- 社交认证（Google、Microsoft、GitHub 和 Apple）
+- 通行密钥认证
+- 基于电子邮件的“Magic Auth”
 - SSO
 
 </div>
 
-Using WorkOS as your authentication provider [requires a WorkOS account](https://workos.com). WorkOS offers free authentication for applications up to 1 million monthly active users.
+使用 WorkOS 作为您的认证提供者[需要 WorkOS 账户](https://workos.com)。WorkOS 为应用程序提供免费认证，最多支持 100 万月活跃用户。
 
-To use WorkOS AuthKit as your application's authentication provider, select the WorkOS option when creating your new starter kit powered application via `laravel new`.
+要将 WorkOS AuthKit 用作应用程序的认证提供者，请在使用 `laravel new` 创建由入门套件提供支持的新应用程序时选择 WorkOS 选项。
 
 <a name="configuring-your-workos-starter-kit"></a>
-### Configuring Your WorkOS Starter Kit
+### 配置您的 WorkOS 入门套件
 
-After creating a new application using a WorkOS powered starter kit, you should set the `WORKOS_CLIENT_ID`, `WORKOS_API_KEY`, and `WORKOS_REDIRECT_URL` environment variables in your application's `.env` file. These variables should match the values provided to you in the WorkOS dashboard for your application:
+使用由 WorkOS 提供支持的入门套件创建新应用程序后，您应该在应用程序的 `.env` 文件中设置 `WORKOS_CLIENT_ID`、`WORKOS_API_KEY` 和 `WORKOS_REDIRECT_URL` 环境变量。这些变量应与 WorkOS 仪表板中为您的应用程序提供的值相匹配：
 
 ```ini
 WORKOS_CLIENT_ID=your-client-id
@@ -525,59 +525,59 @@ WORKOS_API_KEY=your-api-key
 WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
 ```
 
-Additionally, you should configure the application homepage URL in your WorkOS dashboard. This URL is where users will be redirected after they log out of your application.
+此外，您应该在 WorkOS 仪表板中配置应用程序的主页 URL。此 URL 是用户退出应用程序后将被重定向到的位置。
 
 <a name="configuring-authkit-authentication-methods"></a>
-#### Configuring AuthKit Authentication Methods
+#### 配置 AuthKit 认证方法
 
-When using a WorkOS powered starter kit, we recommend that you disable "Email + Password" authentication within your application's WorkOS AuthKit configuration settings, allowing users to only authenticate via social authentication providers, passkeys, "Magic Auth", and SSO. This allows your application to totally avoid handling user passwords.
+使用由 WorkOS 提供支持的入门套件时，我们建议您在应用程序的 WorkOS AuthKit 配置设置中禁用“Email + Password”认证，仅允许用户通过社交认证提供者、通行密钥、“Magic Auth”和 SSO 进行认证。这使您的应用程序可以完全避免处理用户密码。
 
 <a name="configuring-authkit-session-timeouts"></a>
-#### Configuring AuthKit Session Timeouts
+#### 配置 AuthKit 会话超时
 
-In addition, we recommend that you configure your WorkOS AuthKit session inactivity timeout to match your Laravel application's configured session timeout threshold, which is typically two hours.
+此外，我们建议您将 WorkOS AuthKit 的会话不活动超时配置为与 Laravel 应用程序配置的会话超时阈值相匹配，该阈值通常为两小时。
 
 <a name="inertia-ssr"></a>
 ### Inertia SSR
 
-The React, Svelte, and Vue starter kits are compatible with Inertia's [server-side rendering](https://inertiajs.com/server-side-rendering) capabilities. To build an Inertia SSR compatible bundle for your application, run the `build:ssr` command:
+React、Svelte 和 Vue 入门套件与 Inertia 的[服务器端渲染](https://inertiajs.com/server-side-rendering)功能兼容。要为应用程序构建兼容 Inertia SSR 的包，请运行 `build:ssr` 命令：
 
 ```shell
 npm run build:ssr
 ```
 
-For convenience, a `composer dev:ssr` command is also available. This command will start the Laravel development server and Inertia SSR server after building an SSR compatible bundle for your application, allowing you to test your application locally using Inertia's server-side rendering engine:
+为方便起见，还提供了 `composer dev:ssr` 命令。该命令将为应用程序构建兼容 SSR 的包后，启动 Laravel 开发服务器和 Inertia SSR 服务器，允许您使用 Inertia 的服务器端渲染引擎在本地测试应用程序：
 
 ```shell
 composer dev:ssr
 ```
 
 <a name="community-maintained-starter-kits"></a>
-### Community Maintained Starter Kits
+### 社区维护的入门套件
 
-When creating a new Laravel application using the Laravel installer, you may provide any community maintained starter kit available on Packagist to the `--using` flag:
+使用 Laravel 安装器创建新的 Laravel 应用程序时，您可以将 Packagist 上可用的任何社区维护的入门套件传递给 `--using` 标志：
 
 ```shell
 laravel new my-app --using=example/starter-kit
 ```
 
 <a name="creating-starter-kits"></a>
-#### Creating Starter Kits
+#### 创建入门套件
 
-To ensure your starter kit is available to others, you will need to publish it to [Packagist](https://packagist.org). Your starter kit should define its required environment variables in its `.env.example` file, and any necessary post-installation commands should be listed in the `post-create-project-cmd` array of the starter kit's `composer.json` file.
+为确保您的入门套件可供他人使用，您需要将其发布到 [Packagist](https://packagist.org)。您的入门套件应该在其 `.env.example` 文件中定义所需的环境变量，任何必要的安装后命令应列在入门套件 `composer.json` 文件的 `post-create-project-cmd` 数组中。
 
 <a name="faqs"></a>
-### Frequently Asked Questions
+### 常见问题
 
 <a name="faq-upgrade"></a>
-#### How do I upgrade?
+#### 如何升级？
 
-Every starter kit gives you a solid starting point for your next application. With full ownership of the code, you can tweak, customize, and build your application exactly as you envision. However, there is no need to update the starter kit itself.
+每个入门套件都为您的下一个应用程序提供了一个坚实的起点。拥有代码的完全所有权，您可以按照自己的设想调整、自定义和构建应用程序。但是，无需更新入门套件本身。
 
 <a name="faq-enable-email-verification"></a>
-#### How do I enable email verification?
+#### 如何启用电子邮件验证？
 
-Email verification can be added by uncommenting the `MustVerifyEmail` import in your `App/Models/User.php` model and ensuring the model implements the `MustVerifyEmail` interface:
+可以通过取消注释 `App/Models/User.php` 模型中的 `MustVerifyEmail` 导入，并确保模型实现 `MustVerifyEmail` 接口来添加电子邮件验证：
 
 ```php
 <?php
@@ -593,7 +593,7 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-After registration, users will receive a verification email. To restrict access to certain routes until the user's email address is verified, add the `verified` middleware to the routes:
+注册后，用户将收到验证电子邮件。要限制在用户电子邮件地址验证之前访问某些路由，请将 `verified` 中间件添加到路由：
 
 ```php
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -604,15 +604,15 @@ Route::middleware(['auth', 'verified'])->group(function () {
 ```
 
 > [!NOTE]
-> Email verification is not required when using the [WorkOS](#workos) variant of the starter kits.
+> 使用入门套件的 [WorkOS](#workos) 变体时，不需要电子邮件验证。
 
 <a name="faq-modify-email-template"></a>
-#### How do I modify the default email template?
+#### 如何修改默认电子邮件模板？
 
-You may want to customize the default email template to better align with your application's branding. To modify this template, you should publish the email views to your application with the following command:
+您可能希望自定义默认电子邮件模板，以更好地与应用程序的品牌保持一致。要修改此模板，您应该使用以下命令将电子邮件视图发布到应用程序：
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-This will generate several files in `resources/views/vendor/mail`. You can modify any of these files as well as the `resources/views/vendor/mail/themes/default.css` file to change the look and appearance of the default email template.
+这将在 `resources/views/vendor/mail` 中生成几个文件。您可以修改这些文件中的任何一个，以及 `resources/views/vendor/mail/themes/default.css` 文件，以更改默认电子邮件模板的外观和视觉样式。

@@ -1,67 +1,67 @@
-# Logging
+# 日志记录
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Available Channel Drivers](#available-channel-drivers)
-    - [Channel Prerequisites](#channel-prerequisites)
-    - [Logging Deprecation Warnings](#logging-deprecation-warnings)
-- [Building Log Stacks](#building-log-stacks)
-- [Writing Log Messages](#writing-log-messages)
-    - [Contextual Information](#contextual-information)
-    - [Writing to Specific Channels](#writing-to-specific-channels)
-- [Monolog Channel Customization](#monolog-channel-customization)
-    - [Customizing Monolog for Channels](#customizing-monolog-for-channels)
-    - [Creating Monolog Handler Channels](#creating-monolog-handler-channels)
-    - [Creating Custom Channels via Factories](#creating-custom-channels-via-factories)
-- [Tailing Log Messages Using Pail](#tailing-log-messages-using-pail)
-    - [Installation](#pail-installation)
-    - [Usage](#pail-usage)
-    - [Filtering Logs](#pail-filtering-logs)
+- [简介](#introduction)
+- [配置](#configuration)
+    - [可用的通道驱动](#available-channel-drivers)
+    - [通道前提条件](#channel-prerequisites)
+    - [记录弃用警告](#logging-deprecation-warnings)
+- [构建日志堆栈](#building-log-stacks)
+- [编写日志消息](#writing-log-messages)
+    - [上下文信息](#contextual-information)
+    - [写入特定通道](#writing-to-specific-channels)
+- [自定义 Monolog 通道](#monolog-channel-customization)
+    - [为通道自定义 Monolog](#customizing-monolog-for-channels)
+    - [创建 Monolog 处理器通道](#creating-monolog-handler-channels)
+    - [通过工厂创建自定义通道](#creating-custom-channels-via-factories)
+- [使用 Pail 跟踪日志消息](#tailing-log-messages-using-pail)
+    - [安装](#pail-installation)
+    - [用法](#pail-usage)
+    - [过滤日志](#pail-filtering-logs)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-To help you learn more about what's happening within your application, Laravel provides robust logging services that allow you to log messages to files, the system error log, and even to Slack to notify your entire team.
+为了帮助您了解更多关于应用程序内部正在发生的事情，Laravel 提供了强大的日志记录服务，允许您将消息记录到文件、系统错误日志，甚至记录到 Slack 以通知您的整个团队。
 
-Laravel logging is based on "channels". Each channel represents a specific way of writing log information. For example, the `single` channel writes log files to a single log file, while the `slack` channel sends log messages to Slack. Log messages may be written to multiple channels based on their severity.
+Laravel 的日志记录基于“通道”。每个通道代表一种写入日志信息的特定方式。例如，`single` 通道将日志写入单个日志文件，而 `slack` 通道将日志消息发送到 Slack。日志消息可以根据其严重程度写入多个通道。
 
-Under the hood, Laravel utilizes the [Monolog](https://github.com/Seldaek/monolog) library, which provides support for a variety of powerful log handlers. Laravel makes it a cinch to configure these handlers, allowing you to mix and match them to customize your application's log handling.
+在底层，Laravel 使用了 [Monolog](https://github.com/Seldaek/monolog) 库，它提供了对各种强大的日志处理器的支持。Laravel 让配置这些处理器变得轻而易举，您可以混合搭配它们以自定义应用程序的日志处理方式。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-All of the configuration options that control your application's logging behavior are housed in the `config/logging.php` configuration file. This file allows you to configure your application's log channels, so be sure to review each of the available channels and their options. We'll review a few common options below.
+所有控制应用程序日志记录行为的配置选项都存放在 `config/logging.php` 配置文件中。该文件允许您配置应用程序的日志通道，因此请务必查看每个可用通道及其选项。我们将在下面介绍几个常见选项。
 
-By default, Laravel will use the `stack` channel when logging messages. The `stack` channel is used to aggregate multiple log channels into a single channel. For more information on building stacks, check out the [documentation below](#building-log-stacks).
+默认情况下，Laravel 在记录消息时使用 `stack` 通道。`stack` 通道用于将多个日志通道聚合为单个通道。有关构建堆栈的更多信息，请查看[下面的文档](#building-log-stacks)。
 
 <a name="available-channel-drivers"></a>
-### Available Channel Drivers
+### 可用的通道驱动
 
-Each log channel is powered by a "driver". The driver determines how and where the log message is actually recorded. The following log channel drivers are available in every Laravel application. An entry for most of these drivers is already present in your application's `config/logging.php` configuration file, so be sure to review this file to become familiar with its contents:
+每个日志通道都由一个“驱动”提供支持。驱动决定了日志消息的实际记录方式和位置。以下日志通道驱动在每个 Laravel 应用程序中都可用。大多数驱动的条目已经存在于您应用程序的 `config/logging.php` 配置文件中，因此请务必查看此文件以熟悉其内容：
 
 <div class="overflow-auto">
 
-| Name         | Description                                                          |
+| 名称         | 描述                                                                 |
 | ------------ | -------------------------------------------------------------------- |
-| `custom`     | A driver that calls a specified factory to create a channel.         |
-| `daily`      | A `RotatingFileHandler` based Monolog driver which rotates daily.    |
-| `monthly`    | A `RotatingFileHandler` based Monolog driver which rotates monthly.  |
-| `errorlog`   | An `ErrorLogHandler` based Monolog driver.                           |
-| `monolog`    | A Monolog factory driver that may use any supported Monolog handler. |
-| `single`     | A single file or path based logger channel (`StreamHandler`).        |
-| `slack`      | A `SlackWebhookHandler` based Monolog driver.                        |
-| `stack`      | A wrapper to facilitate creating "multi-channel" channels.           |
-| `syslog`     | A `SyslogHandler` based Monolog driver.                              |
+| `custom`     | 调用指定工厂来创建通道的驱动。                                        |
+| `daily`      | 基于 `RotatingFileHandler` 的 Monolog 驱动，按天轮换。               |
+| `monthly`    | 基于 `RotatingFileHandler` 的 Monolog 驱动，按月轮换。               |
+| `errorlog`   | 基于 `ErrorLogHandler` 的 Monolog 驱动。                              |
+| `monolog`    | Monolog 工厂驱动，可使用任何受支持的 Monolog 处理器。                |
+| `single`     | 基于单个文件或路径的日志通道（`StreamHandler`）。                     |
+| `slack`      | 基于 `SlackWebhookHandler` 的 Monolog 驱动。                          |
+| `stack`      | 用于方便地创建“多通道”通道的包装器。                                  |
+| `syslog`     | 基于 `SyslogHandler` 的 Monolog 驱动。                                |
 
 </div>
 
 > [!NOTE]
-> Check out the documentation on [advanced channel customization](#monolog-channel-customization) to learn more about the `monolog` and `custom` drivers.
+> 请查看关于[高级通道自定义](#monolog-channel-customization)的文档，以了解更多关于 `monolog` 和 `custom` 驱动的信息。
 
 <a name="configuring-the-channel-name"></a>
-#### Configuring the Channel Name
+#### 配置通道名称
 
-By default, Monolog is instantiated with a "channel name" that matches the current environment, such as `production` or `local`. To change this value, you may add a `name` option to your channel's configuration:
+默认情况下，Monolog 实例化时会使用与当前环境匹配的“通道名称”，例如 `production` 或 `local`。要更改此值，您可以在通道配置中添加一个 `name` 选项：
 
 ```php
 'stack' => [
@@ -72,41 +72,41 @@ By default, Monolog is instantiated with a "channel name" that matches the curre
 ```
 
 <a name="channel-prerequisites"></a>
-### Channel Prerequisites
+### 通道前提条件
 
 <a name="configuring-the-single-daily-and-monthly-channels"></a>
-#### Configuring the Single, Daily, and Monthly Channels
+#### 配置 single、daily 和 monthly 通道
 
-The `single`, `daily`, and `monthly` channels have three optional configuration options: `bubble`, `permission`, and `locking`.
+`single`、`daily` 和 `monthly` 通道有三个可选配置选项：`bubble`、`permission` 和 `locking`。
 
 <div class="overflow-auto">
 
-| Name         | Description                                                                   | Default |
-| ------------ | ----------------------------------------------------------------------------- | ------- |
-| `bubble`     | Indicates if messages should bubble up to other channels after being handled. | `true`  |
-| `locking`    | Attempt to lock the log file before writing to it.                            | `false` |
-| `permission` | The log file's permissions.                                                   | `0644`  |
+| 名称         | 描述                                                                   | 默认值  |
+| ------------ | ---------------------------------------------------------------------- | ------- |
+| `bubble`     | 指示消息在处理后是否应冒泡到其他通道。                                 | `true`  |
+| `locking`    | 尝试在写入日志文件之前锁定它。                                         | `false` |
+| `permission` | 日志文件的权限。                                                       | `0644`  |
 
 </div>
 
-Additionally, the retention policy for the `daily` and `monthly` channels can be configured via the `max_files` configuration option. The `LOG_DAILY_DAYS` environment variable may also be used to configure retention for the `daily` channel.
+此外，`daily` 和 `monthly` 通道的保留策略可以通过 `max_files` 配置选项进行配置。`LOG_DAILY_DAYS` 环境变量也可用于配置 `daily` 通道的保留天数。
 
 <a name="configuring-the-papertrail-channel"></a>
-#### Configuring the Papertrail Channel
+#### 配置 Papertrail 通道
 
-The `papertrail` channel requires `host` and `port` configuration options. These may be defined via the `PAPERTRAIL_URL` and `PAPERTRAIL_PORT` environment variables. You can obtain these values from [Papertrail](https://help.papertrailapp.com/kb/configuration/configuring-centralized-logging-from-php-apps/#send-events-from-php-app).
+`papertrail` 通道需要 `host` 和 `port` 配置选项。这些可以通过 `PAPERTRAIL_URL` 和 `PAPERTRAIL_PORT` 环境变量定义。您可以从 [Papertrail](https://help.papertrailapp.com/kb/configuration/configuring-centralized-logging-from-php-apps/#send-events-from-php-app) 获取这些值。
 
 <a name="configuring-the-slack-channel"></a>
-#### Configuring the Slack Channel
+#### 配置 Slack 通道
 
-The `slack` channel requires a `url` configuration option. This value may be defined via the `LOG_SLACK_WEBHOOK_URL` environment variable. This URL should match a URL for an [incoming webhook](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks) that you have configured for your Slack team.
+`slack` 通道需要一个 `url` 配置选项。此值可以通过 `LOG_SLACK_WEBHOOK_URL` 环境变量定义。该 URL 应与您为 Slack 团队配置的[传入 webhook](https://slack.com/apps/A0F7XDUAZ-incoming-webhooks) 的 URL 匹配。
 
-By default, Slack will only receive logs at the `critical` level and above; however, you can adjust this using the `LOG_LEVEL` environment variable or by modifying the `level` configuration option within your Slack log channel's configuration array.
+默认情况下，Slack 只会接收 `critical` 级别及以上的日志；但是，您可以使用 `LOG_LEVEL` 环境变量或修改 Slack 日志通道配置数组中的 `level` 配置选项来调整此设置。
 
 <a name="logging-deprecation-warnings"></a>
-### Logging Deprecation Warnings
+### 记录弃用警告
 
-PHP, Laravel, and other libraries often notify their users that some of their features have been deprecated and will be removed in a future version. If you would like to log these deprecation warnings, you may specify your preferred `deprecations` log channel using the `LOG_DEPRECATIONS_CHANNEL` environment variable, or within your application's `config/logging.php` configuration file:
+PHP、Laravel 和其他库经常会通知用户它们的某些功能已被弃用，并将在未来版本中移除。如果您希望记录这些弃用警告，可以使用 `LOG_DEPRECATIONS_CHANNEL` 环境变量指定您首选的 `deprecations` 日志通道，或者在应用程序的 `config/logging.php` 配置文件中指定：
 
 ```php
 'deprecations' => [
@@ -119,7 +119,7 @@ PHP, Laravel, and other libraries often notify their users that some of their fe
 ]
 ```
 
-Or, you may define a log channel named `deprecations`. If a log channel with this name exists, it will always be used to log deprecations:
+或者，您可以定义一个名为 `deprecations` 的日志通道。如果存在具有此名称的日志通道，它将始终用于记录弃用警告：
 
 ```php
 'channels' => [
@@ -131,9 +131,9 @@ Or, you may define a log channel named `deprecations`. If a log channel with thi
 ```
 
 <a name="building-log-stacks"></a>
-## Building Log Stacks
+## 构建日志堆栈
 
-As mentioned previously, the `stack` driver allows you to combine multiple channels into a single log channel for convenience. To illustrate how to use log stacks, let's take a look at an example configuration that you might see in a production application:
+如前所述，`stack` 驱动允许您为了方便将多个通道组合成单个日志通道。为了说明如何使用日志堆栈，让我们看一个您可能在生产应用程序中看到的示例配置：
 
 ```php
 'channels' => [
@@ -161,29 +161,29 @@ As mentioned previously, the `stack` driver allows you to combine multiple chann
 ],
 ```
 
-Let's dissect this configuration. First, notice our `stack` channel aggregates two other channels via its `channels` option: `syslog` and `slack`. So, when logging messages, both of these channels will have the opportunity to log the message. However, as we will see below, whether these channels actually log the message may be determined by the message's severity / "level".
+让我们剖析一下这个配置。首先，请注意我们的 `stack` 通道通过其 `channels` 选项聚合了另外两个通道：`syslog` 和 `slack`。因此，在记录日志消息时，这两个通道都有机会记录该消息。不过，正如我们将在下面看到的，这些通道是否实际记录消息可能取决于消息的严重程度/“级别”。
 
 <a name="log-levels"></a>
-#### Log Levels
+#### 日志级别
 
-Take note of the `level` configuration option present on the `syslog` and `slack` channel configurations in the example above. This option determines the minimum "level" a message must be in order to be logged by the channel. Monolog, which powers Laravel's logging services, offers all of the log levels defined in the [RFC 5424 specification](https://tools.ietf.org/html/rfc5424). In descending order of severity, these log levels are: **emergency**, **alert**, **critical**, **error**, **warning**, **notice**, **info**, and **debug**.
+请注意上面示例中 `syslog` 和 `slack` 通道配置中的 `level` 配置选项。此选项决定消息必须达到的最低“级别”才能被该通道记录。为 Laravel 日志记录服务提供支持的 Monolog 提供了 [RFC 5424 规范](https://tools.ietf.org/html/rfc5424) 中定义的所有日志级别。按严重程度从高到低排列，这些日志级别为：**emergency**、**alert**、**critical**、**error**、**warning**、**notice**、**info** 和 **debug**。
 
-So, imagine we log a message using the `debug` method:
+那么，假设我们使用 `debug` 方法记录一条消息：
 
 ```php
 Log::debug('An informational message.');
 ```
 
-Given our configuration, the `syslog` channel will write the message to the system log; however, since the error message is not `critical` or above, it will not be sent to Slack. However, if we log an `emergency` message, it will be sent to both the system log and Slack since the `emergency` level is above our minimum level threshold for both channels:
+根据我们的配置，`syslog` 通道会将消息写入系统日志；但是，由于该错误消息并非 `critical` 或更高级别，它不会被发送到 Slack。然而，如果我们记录一条 `emergency` 消息，它将同时发送到系统日志和 Slack，因为 `emergency` 级别高于这两个通道的最低级别阈值：
 
 ```php
 Log::emergency('The system is down!');
 ```
 
 <a name="writing-log-messages"></a>
-## Writing Log Messages
+## 编写日志消息
 
-You may write information to the logs using the `Log` [facade](/docs/{{version}}/facades). As previously mentioned, the logger provides the eight logging levels defined in the [RFC 5424 specification](https://tools.ietf.org/html/rfc5424): **emergency**, **alert**, **critical**, **error**, **warning**, **notice**, **info** and **debug**:
+您可以使用 `Log` [门面](/docs/{{version}}/facades)将信息写入日志。如前所述，日志记录器提供了 [RFC 5424 规范](https://tools.ietf.org/html/rfc5424) 中定义的八个日志级别：**emergency**、**alert**、**critical**、**error**、**warning**、**notice**、**info** 和 **debug**：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -198,7 +198,7 @@ Log::info($message);
 Log::debug($message);
 ```
 
-You may call any of these methods to log a message for the corresponding level. By default, the message will be written to the default log channel as configured by your `logging` configuration file:
+您可以调用其中任何一个方法来记录相应级别的消息。默认情况下，消息将被写入由 `logging` 配置文件配置的默认日志通道：
 
 ```php
 <?php
@@ -226,9 +226,9 @@ class UserController extends Controller
 ```
 
 <a name="contextual-information"></a>
-### Contextual Information
+### 上下文信息
 
-An array of contextual data may be passed to the log methods. This contextual data will be formatted and displayed with the log message:
+可以将上下文数据数组传递给日志方法。这些上下文数据将被格式化并与日志消息一起显示：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -236,7 +236,7 @@ use Illuminate\Support\Facades\Log;
 Log::info('User {id} failed to login.', ['id' => $user->id]);
 ```
 
-Occasionally, you may wish to specify some contextual information that should be included with all subsequent log entries in a particular channel. For example, you may wish to log a request ID that is associated with each incoming request to your application. To accomplish this, you may call the `Log` facade's `withContext` method:
+有时，您可能希望指定一些应包含在特定通道的所有后续日志条目中的上下文信息。例如，您可能希望记录与进入应用程序的每个请求相关联的请求 ID。为此，您可以调用 `Log` 门面的 `withContext` 方法：
 
 ```php
 <?php
@@ -273,7 +273,7 @@ class AssignRequestId
 }
 ```
 
-If you would like to share contextual information across _all_ logging channels, you may invoke the `Log::shareContext()` method. This method will provide the contextual information to all created channels and any channels that are created subsequently:
+如果您希望在 _所有_ 日志通道之间共享上下文信息，可以调用 `Log::shareContext()` 方法。该方法将向所有已创建的通道以及随后创建的任何通道提供上下文信息：
 
 ```php
 <?php
@@ -307,12 +307,12 @@ class AssignRequestId
 ```
 
 > [!NOTE]
-> If you need to share log context while processing queued jobs, you may utilize [job middleware](/docs/{{version}}/queues#job-middleware).
+> 如果您需要在处理队列任务时共享日志上下文，可以使用[任务中间件](/docs/{{version}}/queues#job-middleware)。
 
 <a name="writing-to-specific-channels"></a>
-### Writing to Specific Channels
+### 写入特定通道
 
-Sometimes you may wish to log a message to a channel other than your application's default channel. You may use the `channel` method on the `Log` facade to retrieve and log to any channel defined in your configuration file:
+有时，您可能希望将消息记录到应用程序默认通道以外的通道。您可以使用 `Log` 门面上的 `channel` 方法获取并记录到配置文件中定义的任何通道：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -320,16 +320,16 @@ use Illuminate\Support\Facades\Log;
 Log::channel('slack')->info('Something happened!');
 ```
 
-If you would like to create an on-demand logging stack consisting of multiple channels, you may use the `stack` method:
+如果您希望创建一个由多个通道组成的按需日志堆栈，可以使用 `stack` 方法：
 
 ```php
 Log::stack(['single', 'slack'])->info('Something happened!');
 ```
 
 <a name="on-demand-channels"></a>
-#### On-Demand Channels
+#### 按需通道
 
-It is also possible to create an on-demand channel by providing the configuration at runtime without that configuration being present in your application's `logging` configuration file. To accomplish this, you may pass a configuration array to the `Log` facade's `build` method:
+也可以在运行时提供配置来创建按需通道，而无需在应用程序的 `logging` 配置文件中存在该配置。为此，您可以将配置数组传递给 `Log` 门面的 `build` 方法：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -340,7 +340,7 @@ Log::build([
 ])->info('Something happened!');
 ```
 
-You may also wish to include an on-demand channel in an on-demand logging stack. This can be achieved by including your on-demand channel instance in the array passed to the `stack` method:
+您可能还希望将按需通道包含在按需日志堆栈中。可以通过将按需通道实例包含在传递给 `stack` 方法的数组中来实现：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -354,14 +354,14 @@ Log::stack(['slack', $channel])->info('Something happened!');
 ```
 
 <a name="monolog-channel-customization"></a>
-## Monolog Channel Customization
+## 自定义 Monolog 通道
 
 <a name="customizing-monolog-for-channels"></a>
-### Customizing Monolog for Channels
+### 为通道自定义 Monolog
 
-Sometimes you may need complete control over how Monolog is configured for an existing channel. For example, you may want to configure a custom Monolog `FormatterInterface` implementation for Laravel's built-in `single` channel.
+有时您可能需要完全控制如何为现有通道配置 Monolog。例如，您可能想为 Laravel 内置的 `single` 通道配置自定义的 Monolog `FormatterInterface` 实现。
 
-To get started, define a `tap` array on the channel's configuration. The `tap` array should contain a list of classes that should have an opportunity to customize (or "tap" into) the Monolog instance after it is created. There is no conventional location where these classes should be placed, so you are free to create a directory within your application to contain these classes:
+要开始使用，请在通道的配置中定义一个 `tap` 数组。`tap` 数组应包含一组类，这些类在 Monolog 实例创建后有机会对其进行自定义（或“接入”）。这些类没有约定俗成的放置位置，因此您可以自由地在应用程序中创建一个目录来存放这些类：
 
 ```php
 'single' => [
@@ -373,7 +373,7 @@ To get started, define a `tap` array on the channel's configuration. The `tap` a
 ],
 ```
 
-Once you have configured the `tap` option on your channel, you're ready to define the class that will customize your Monolog instance. This class only needs a single method: `__invoke`, which receives an `Illuminate\Log\Logger` instance. The `Illuminate\Log\Logger` instance proxies all method calls to the underlying Monolog instance:
+在通道上配置了 `tap` 选项后，您就可以定义将自定义 Monolog 实例的类了。该类只需要一个方法：`__invoke`，它接收一个 `Illuminate\Log\Logger` 实例。`Illuminate\Log\Logger` 实例将所有方法调用代理到底层的 Monolog 实例：
 
 ```php
 <?php
@@ -400,14 +400,14 @@ class CustomizeFormatter
 ```
 
 > [!NOTE]
-> All of your "tap" classes are resolved by the [service container](/docs/{{version}}/container), so any constructor dependencies they require will automatically be injected.
+> 所有“tap”类都由[服务容器](/docs/{{version}}/container)解析，因此它们所需的任何构造函数依赖项都会自动注入。
 
 <a name="creating-monolog-handler-channels"></a>
-### Creating Monolog Handler Channels
+### 创建 Monolog 处理器通道
 
-Monolog has a variety of [available handlers](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Handler) and Laravel does not include a built-in channel for each one. In some cases, you may wish to create a custom channel that is merely an instance of a specific Monolog handler that does not have a corresponding Laravel log driver. These channels can be easily created using the `monolog` driver.
+Monolog 提供了各种[可用的处理器](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Handler)，而 Laravel 并未为每一个都包含内置通道。在某些情况下，您可能希望创建一个自定义通道，它只是一个特定 Monolog 处理器的实例，而没有对应的 Laravel 日志驱动。这些通道可以使用 `monolog` 驱动轻松创建。
 
-When using the `monolog` driver, the `handler` configuration option is used to specify which handler will be instantiated. Optionally, any constructor parameters the handler needs may be specified using the `handler_with` configuration option:
+使用 `monolog` 驱动时，`handler` 配置选项用于指定将实例化哪个处理器。此外，还可以使用 `handler_with` 配置选项指定处理器所需的任何构造函数参数：
 
 ```php
 'logentries' => [
@@ -421,9 +421,9 @@ When using the `monolog` driver, the `handler` configuration option is used to s
 ```
 
 <a name="monolog-formatters"></a>
-#### Monolog Formatters
+#### Monolog 格式化器
 
-When using the `monolog` driver, the Monolog `LineFormatter` will be used as the default formatter. However, you may customize the type of formatter passed to the handler using the `formatter` and `formatter_with` configuration options:
+使用 `monolog` 驱动时，Monolog 的 `LineFormatter` 将用作默认格式化器。但是，您可以使用 `formatter` 和 `formatter_with` 配置选项自定义传递给处理器的格式化器类型：
 
 ```php
 'browser' => [
@@ -436,7 +436,7 @@ When using the `monolog` driver, the Monolog `LineFormatter` will be used as the
 ],
 ```
 
-If you are using a Monolog handler that is capable of providing its own formatter, you may set the value of the `formatter` configuration option to `default`:
+如果您使用的 Monolog 处理器能够提供自己的格式化器，可以将 `formatter` 配置选项的值设置为 `default`：
 
 ```php
 'newrelic' => [
@@ -447,11 +447,11 @@ If you are using a Monolog handler that is capable of providing its own formatte
 ```
 
 <a name="monolog-processors"></a>
-#### Monolog Processors
+#### Monolog 处理器
 
-Monolog can also process messages before logging them. You can create your own processors or use the [existing processors offered by Monolog](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Processor).
+Monolog 还可以在记录日志之前处理消息。您可以创建自己的处理器，或者使用 [Monolog 提供的现有处理器](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Processor)。
 
-If you would like to customize the processors for a `monolog` driver, add a `processors` configuration value to your channel's configuration:
+如果您希望为 `monolog` 驱动自定义处理器，请在通道的配置中添加一个 `processors` 配置值：
 
 ```php
 'memory' => [
@@ -474,9 +474,9 @@ If you would like to customize the processors for a `monolog` driver, add a `pro
 ```
 
 <a name="creating-custom-channels-via-factories"></a>
-### Creating Custom Channels via Factories
+### 通过工厂创建自定义通道
 
-If you would like to define an entirely custom channel in which you have full control over Monolog's instantiation and configuration, you may specify a `custom` driver type in your `config/logging.php` configuration file. Your configuration should include a `via` option that contains the name of the factory class which will be invoked to create the Monolog instance:
+如果您希望定义一个完全自定义的通道，其中您可以完全控制 Monolog 的实例化和配置，可以在 `config/logging.php` 配置文件中指定一个 `custom` 驱动类型。您的配置应包含一个 `via` 选项，其中包含将调用以创建 Monolog 实例的工厂类名称：
 
 ```php
 'channels' => [
@@ -487,7 +487,7 @@ If you would like to define an entirely custom channel in which you have full co
 ],
 ```
 
-Once you have configured the `custom` driver channel, you're ready to define the class that will create your Monolog instance. This class only needs a single `__invoke` method which should return the Monolog logger instance. The method will receive the channels configuration array as its only argument:
+配置好 `custom` 驱动通道后，您就可以定义将创建 Monolog 实例的类了。该类只需要一个 `__invoke` 方法，该方法应返回 Monolog 日志记录器实例。该方法将接收通道配置数组作为其唯一参数：
 
 ```php
 <?php
@@ -509,56 +509,56 @@ class CreateCustomLogger
 ```
 
 <a name="tailing-log-messages-using-pail"></a>
-## Tailing Log Messages Using Pail
+## 使用 Pail 跟踪日志消息
 
-Often you may need to tail your application's logs in real time. For example, when debugging an issue or when monitoring your application's logs for specific types of errors.
+通常，您可能需要实时跟踪应用程序的日志。例如，在调试问题时，或者在监视应用程序日志以查找特定类型的错误时。
 
-Laravel Pail is a package that allows you to easily dive into your Laravel application's log files directly from the command line. Unlike the standard `tail` command, Pail is designed to work with any log driver, including [Laravel Nightwatch](https://nightwatch.laravel.com), Sentry, or Flare. In addition, Pail provides a set of useful filters to help you quickly find what you're looking for.
+Laravel Pail 是一个包，允许您直接从命令行轻松深入了解 Laravel 应用程序的日志文件。与标准的 `tail` 命令不同，Pail 旨在与任何日志驱动一起使用，包括 [Laravel Nightwatch](https://nightwatch.laravel.com)、Sentry 或 Flare。此外，Pail 提供了一组有用的过滤器，帮助您快速找到正在寻找的内容。
 
 <img src="https://laravel.com/img/docs/pail-example.png">
 
 <a name="pail-installation"></a>
-### Installation
+### 安装
 
 > [!WARNING]
-> Laravel Pail requires the [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP extension.
+> Laravel Pail 需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展。
 
-To get started, install Pail into your project using the Composer package manager:
+要开始使用，请使用 Composer 包管理器将 Pail 安装到您的项目中：
 
 ```shell
 composer require --dev laravel/pail
 ```
 
 <a name="pail-usage"></a>
-### Usage
+### 用法
 
-To start tailing logs, run the `pail` command:
+要开始跟踪日志，请运行 `pail` 命令：
 
 ```shell
 php artisan pail
 ```
 
-To increase the verbosity of the output and avoid truncation (…), use the `-v` option:
+要增加输出的详细程度并避免截断（…），请使用 `-v` 选项：
 
 ```shell
 php artisan pail -v
 ```
 
-For maximum verbosity and to display exception stack traces, use the `-vv` option:
+要获得最大详细程度并显示异常堆栈跟踪，请使用 `-vv` 选项：
 
 ```shell
 php artisan pail -vv
 ```
 
-To stop tailing logs, press `Ctrl+C` at any time.
+要停止跟踪日志，随时按 `Ctrl+C`。
 
 <a name="pail-filtering-logs"></a>
-### Filtering Logs
+### 过滤日志
 
 <a name="pail-filtering-logs-filter-option"></a>
 #### `--filter`
 
-You may use the `--filter` option to filter logs by their type, file, message, and stack trace content:
+您可以使用 `--filter` 选项按日志的类型、文件、消息和堆栈跟踪内容来过滤日志：
 
 ```shell
 php artisan pail --filter="QueryException"
@@ -567,7 +567,7 @@ php artisan pail --filter="QueryException"
 <a name="pail-filtering-logs-message-option"></a>
 #### `--message`
 
-To filter logs by only their message, you may use the `--message` option:
+要仅按消息过滤日志，可以使用 `--message` 选项：
 
 ```shell
 php artisan pail --message="User created"
@@ -576,7 +576,7 @@ php artisan pail --message="User created"
 <a name="pail-filtering-logs-level-option"></a>
 #### `--level`
 
-The `--level` option may be used to filter logs by their [log level](#log-levels):
+`--level` 选项可用于按[日志级别](#log-levels)过滤日志：
 
 ```shell
 php artisan pail --level=error
@@ -585,7 +585,7 @@ php artisan pail --level=error
 <a name="pail-filtering-logs-user-option"></a>
 #### `--user`
 
-To only display logs that were written while a given user was authenticated, you may provide the user's ID to the `--user` option:
+要仅显示在给定用户已认证时写入的日志，可以将用户的 ID 提供给 `--user` 选项：
 
 ```shell
 php artisan pail --user=1

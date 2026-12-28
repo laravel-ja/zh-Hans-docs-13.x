@@ -103,3 +103,9 @@
 # prerequisites = 前提条件 / tick は英語のまま / Precognition は英語のまま / precognitive request = 预知请求 / wizard = 向导
 # recycle = 复用 / magic methods = 魔术方法 / pivot table = 中间表 / BelongsTo・Morph To は英語のまま
 #
+# 翻訳中に確定した用語（第13波・2026-12-29）
+# schedule = 调度 / scheduler = 调度器 / scheduled task = 计划任务 / sub-minute = 亚分钟
+# unprepared = 未预处理的 / pooled = 池化 / pool = 池
+# log channel = 通道（日志。配信・Slack 等の channel = 频道は別） / log stack = 日志堆栈 / processor = 处理器
+# header layout = header 布局 / inset・floating は英語のまま
+#
