@@ -1,64 +1,64 @@
-# Search
+# 搜索
 
-- [Introduction](#introduction)
-    - [Full-Text Search](#introduction-full-text-search)
-    - [Semantic / Vector Search](#introduction-semantic-vector-search)
-    - [Reranking](#introduction-reranking)
-    - [Scout Search Engines](#introduction-scout-search-engines)
-- [Full-Text Search](#full-text-search)
-    - [Adding Full-Text Indexes](#adding-full-text-indexes)
-    - [Running Full-Text Queries](#running-full-text-queries)
-- [Semantic / Vector Search](#semantic-vector-search)
-    - [Generating Embeddings](#generating-embeddings)
-    - [Storing and Indexing Vectors](#storing-and-indexing-vectors)
-    - [Querying by Similarity](#querying-by-similarity)
-- [Reranking Results](#reranking-results)
+- [简介](#introduction)
+    - [全文搜索](#introduction-full-text-search)
+    - [语义 / 向量搜索](#introduction-semantic-vector-search)
+    - [重排序](#introduction-reranking)
+    - [Scout 搜索引擎](#introduction-scout-search-engines)
+- [全文搜索](#full-text-search)
+    - [添加全文索引](#adding-full-text-indexes)
+    - [运行全文查询](#running-full-text-queries)
+- [语义 / 向量搜索](#semantic-vector-search)
+    - [生成嵌入](#generating-embeddings)
+    - [存储和索引向量](#storing-and-indexing-vectors)
+    - [按相似度查询](#querying-by-similarity)
+- [重排序结果](#reranking-results)
 - [Laravel Scout](#laravel-scout)
-    - [Database Engine](#database-engine)
-    - [Third-Party Engines](#third-party-engines)
-- [Combining Techniques](#combining-techniques)
+    - [数据库引擎](#database-engine)
+    - [第三方引擎](#third-party-engines)
+- [组合使用这些技术](#combining-techniques)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Almost every application needs search. Whether your users are searching a knowledge base for relevant articles, exploring a product catalog, or asking natural-language questions against a corpus of documents, Laravel provides built-in tools to handle each of these scenarios — and you often don't need any external services to get there.
+几乎每个应用程序都需要搜索。无论您的用户是在知识库中搜索相关文章、浏览产品目录，还是针对文档语料库提出自然语言问题，Laravel 都提供了内置工具来处理这些场景——而且您通常不需要任何外部服务就能实现。
 
-Most applications will find that the built-in database-powered options provided by Laravel are more than sufficient — external search services are only necessary when you need features like faceted filtering or geo-search at massive scale.
+大多数应用程序会发现，Laravel 提供的内置数据库驱动选项已经绰绰有余——只有当您需要大规模的分面过滤或地理搜索等功能时，才需要外部搜索服务。
 
 <a name="introduction-full-text-search"></a>
-#### Full-Text Search
+#### 全文搜索
 
-When you need keyword relevance ranking — where the database scores and sorts results based on how well they match the search terms — Laravel's `whereFullText` query builder method leverages native full-text indexes on MariaDB, MySQL, and PostgreSQL. Full-text search understands word boundaries and stemming, so a search for "running" can match records containing "run". No external service is required.
+当您需要按关键词相关性进行排序——即数据库根据结果与搜索词的匹配程度对其评分和排序——时，Laravel 的 `whereFullText` 查询构造器方法会利用 MariaDB、MySQL 和 PostgreSQL 上的原生全文索引。全文搜索能够理解词边界和词干提取，因此搜索 "running" 可以匹配包含 "run" 的记录。无需任何外部服务。
 
 <a name="introduction-semantic-vector-search"></a>
-#### Semantic / Vector Search
+#### 语义 / 向量搜索
 
-For AI-powered semantic search that matches results by *meaning* rather than exact keywords, the `whereVectorSimilarTo` query builder method uses vector embeddings stored in PostgreSQL with the `pgvector` extension or MariaDB. For example, a search for "best wineries in Napa Valley" can surface an article titled "Top Vineyards to Visit" — even though the words don't overlap. Vector search requires PostgreSQL with the `pgvector` extension or MariaDB 11.7 or later, as well as the [Laravel AI SDK](/docs/{{version}}/ai-sdk).
+对于按*含义*而非精确关键词匹配结果的 AI 驱动语义搜索，`whereVectorSimilarTo` 查询构造器方法会使用存储在 PostgreSQL（配合 `pgvector` 扩展）或 MariaDB 中的向量嵌入。例如，搜索 "best wineries in Napa Valley" 可以找出标题为 "Top Vineyards to Visit" 的文章——尽管两者的词语完全没有重叠。向量搜索需要安装了 `pgvector` 扩展的 PostgreSQL 或 MariaDB 11.7 及更高版本，以及 [Laravel AI SDK](/docs/{{version}}/ai-sdk)。
 
 <a name="introduction-reranking"></a>
-#### Reranking
+#### 重排序
 
-Laravel's [AI SDK](/docs/{{version}}/ai-sdk) provides reranking capabilities that use AI models to reorder any set of results by semantic relevance to a query. Reranking is especially powerful as a second stage after a fast initial retrieval step like full-text search — giving you both speed and semantic accuracy.
+Laravel 的 [AI SDK](/docs/{{version}}/ai-sdk) 提供了重排序能力，它使用 AI 模型根据结果与查询的语义相关性对任意一组结果重新排序。作为全文搜索这类快速初步检索之后的第二阶段，重排序尤为强大——让您同时获得速度和语义准确性。
 
 <a name="introduction-scout-search-engines"></a>
-#### Laravel Scout Search
+#### Laravel Scout 搜索
 
-For applications that want a `Searchable` trait that automatically keeps search indexes in sync with Eloquent models, [Laravel Scout](/docs/{{version}}/scout) offers both a built-in database engine and drivers for third-party services like Algolia, Meilisearch, Typesense, and Turbopuffer.
+对于希望拥有一个能自动保持搜索索引与 Eloquent 模型同步的 `Searchable` trait 的应用程序，[Laravel Scout](/docs/{{version}}/scout) 既提供了内置的数据库引擎，也提供了用于 Algolia、Meilisearch、Typesense 和 Turbopuffer 等第三方服务的驱动程序。
 
 <a name="full-text-search"></a>
-## Full-Text Search
+## 全文搜索
 
-While `LIKE` queries work well for simple substring matching, they don't understand language. A `LIKE` search for "running" won't find a record containing "run", and results aren't ranked by relevance — they're simply returned in whatever order the database finds them. Full-text search solves both of these problems by using specialized indexes that understand word boundaries, stemming, and relevance scoring, allowing the database to return the most relevant results first.
+虽然 `LIKE` 查询在简单的子字符串匹配上表现良好，但它们并不理解语言。对 "running" 的 `LIKE` 搜索找不到包含 "run" 的记录，而且结果不会按相关性排序——它们只是按数据库找到的任意顺序返回。全文搜索通过使用能够理解词边界、词干提取和相关度评分的专用索引解决了这两个问题，让数据库可以先返回最相关的结果。
 
-Fast full-text search is built into MariaDB, MySQL, and PostgreSQL — no external search service is required. You only need to add a full-text index to the columns you want to search, and then use the `whereFullText` query builder method to search against them.
+MariaDB、MySQL 和 PostgreSQL 内置了快速的全文搜索——无需任何外部搜索服务。您只需为想要搜索的列添加全文索引，然后使用 `whereFullText` 查询构造器方法对它们进行搜索。
 
 > [!WARNING]
-> Full-text search is currently supported by MariaDB, MySQL, and PostgreSQL.
+> 目前 MariaDB、MySQL 和 PostgreSQL 支持全文搜索。
 
 <a name="adding-full-text-indexes"></a>
-### Adding Full-Text Indexes
+### 添加全文索引
 
-To use full-text search, first add a full-text index to the columns you want to search. You may add the index to a single column, or pass an array of columns to create a composite index that searches across multiple fields at once:
+要使用全文搜索，首先为想要搜索的列添加全文索引。您可以将索引添加到单个列，也可以传入列数组来创建一次跨多个字段搜索的复合索引：
 
 ```php
 Schema::create('articles', function (Blueprint $table) {
@@ -71,26 +71,26 @@ Schema::create('articles', function (Blueprint $table) {
 });
 ```
 
-On PostgreSQL, you may specify a language configuration for the index, which controls how words are stemmed:
+在 PostgreSQL 上，您可以为索引指定语言配置，它控制词语的词干提取方式：
 
 ```php
 $table->fullText('body')->language('english');
 ```
 
-For more information on creating indexes, consult the [migration documentation](/docs/{{version}}/migrations#available-index-types).
+有关创建索引的更多信息，请查阅 [迁移文档](/docs/{{version}}/migrations#available-index-types)。
 
 <a name="running-full-text-queries"></a>
-### Running Full-Text Queries
+### 运行全文查询
 
-Once the index is in place, use the `whereFullText` query builder method to search against it. Laravel will generate the appropriate SQL for your database driver — for example, `MATCH(...) AGAINST(...)` on MariaDB and MySQL, and `to_tsvector(...) @@ plainto_tsquery(...)` on PostgreSQL:
+索引就绪后，使用 `whereFullText` 查询构造器方法对其进行搜索。Laravel 会为您的数据库驱动程序生成相应的 SQL——例如 MariaDB 和 MySQL 上的 `MATCH(...) AGAINST(...)`，以及 PostgreSQL 上的 `to_tsvector(...) @@ plainto_tsquery(...)`：
 
 ```php
 $articles = Article::whereFullText('body', 'web developer')->get();
 ```
 
-When using MariaDB and MySQL, results are automatically ordered by relevance score. On PostgreSQL, `whereFullText` filters matching records but does not order them by relevance — if you need automatic relevance ordering on PostgreSQL, consider using [Scout's database engine](#database-engine), which handles this for you.
+使用 MariaDB 和 MySQL 时，结果会自动按相关性得分排序。在 PostgreSQL 上，`whereFullText` 会筛选出匹配的记录，但不会按相关性对它们排序——如果您需要在 PostgreSQL 上自动按相关性排序，可以考虑使用 [Scout 的数据库引擎](#database-engine)，它会为您处理这一点。
 
-If you created a composite full-text index across multiple columns, you may search against all of them by passing the same array of columns to `whereFullText`:
+如果您跨多个列创建了复合全文索引，可以通过将相同的列数组传入 `whereFullText` 来搜索所有这些列：
 
 ```php
 $articles = Article::whereFullText(
@@ -98,22 +98,22 @@ $articles = Article::whereFullText(
 )->get();
 ```
 
-The `orWhereFullText` method may be used to add a full-text search clause as an "or" condition. For complete details, consult the [query builder documentation](/docs/{{version}}/queries#full-text-where-clauses).
+`orWhereFullText` 方法可用于将全文搜索子句作为 "or" 条件添加。完整细节请查阅 [查询构造器文档](/docs/{{version}}/queries#full-text-where-clauses)。
 
 <a name="semantic-vector-search"></a>
-## Semantic / Vector Search
+## 语义 / 向量搜索
 
-Full-text search relies on matching keywords — the words in the query must appear (in some form) in the data. Semantic search takes a fundamentally different approach: it uses AI-generated vector embeddings to represent the *meaning* of text as arrays of numbers, and then finds results whose meaning is most similar to the query. For example, a search for "best wineries in Napa Valley" can surface an article titled "Top Vineyards to Visit" — even though the words don't overlap at all.
+全文搜索依赖于匹配关键词——查询中的词语必须以某种形式出现在数据中。语义搜索采用了根本不同的方法：它使用 AI 生成的向量嵌入将文本的*含义*表示为数字数组，然后找出含义与查询最相似的结果。例如，搜索 "best wineries in Napa Valley" 可以找出标题为 "Top Vineyards to Visit" 的文章——尽管两者的词语完全没有重叠。
 
-The basic workflow for vector search is: generate an embedding (a numeric array) for each piece of content and store it alongside your data, then at search time, generate an embedding for the user's query and find the stored embeddings that are closest to it in vector space.
+向量搜索的基本工作流程是：为每条内容生成一个嵌入（数字数组）并将其与数据一起存储，然后在搜索时为用户查询生成一个嵌入，并找出在向量空间中与其最接近的已存储嵌入。
 
 > [!NOTE]
-> Vector search requires the [Laravel AI SDK](/docs/{{version}}/ai-sdk) and is supported by PostgreSQL (requires the `pgvector` extension), MariaDB 11.7 or later, and MongoDB (requires the [Laravel MongoDB package](https://laravel.com/docs/13.x/mongodb)). All Postgres databases on [Laravel Cloud](https://laravel.com/cloud) already have `pgvector` installed.
+> 向量搜索需要 [Laravel AI SDK](/docs/{{version}}/ai-sdk)，并支持 PostgreSQL（需要 `pgvector` 扩展）、MariaDB 11.7 及更高版本以及 MongoDB（需要 [Laravel MongoDB 软件包](https://laravel.com/docs/13.x/mongodb)）。[Laravel Cloud](https://laravel.com/cloud) 上的所有 Postgres 数据库都已安装 `pgvector`。
 
 <a name="generating-embeddings"></a>
-### Generating Embeddings
+### 生成嵌入
 
-An embedding is a high-dimensional numeric array (typically hundreds or thousands of numbers) that represents the semantic meaning of a piece of text. You may generate embeddings for a string using the `toEmbeddings` method available on Laravel's `Stringable` class:
+嵌入是一个高维数字数组（通常包含数百或数千个数字），它表示一段文本的语义含义。您可以使用 `toEmbeddings` 方法为字符串生成嵌入，该方法在 Laravel 的 `Stringable` 类上提供：
 
 ```php
 use Illuminate\Support\Str;
@@ -121,7 +121,7 @@ use Illuminate\Support\Str;
 $embedding = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
-To generate embeddings for multiple inputs at once — which is more efficient than generating them one at a time since it requires only a single API call to the embedding provider — use the `Embeddings` class:
+要一次为多个输入生成嵌入——这比逐个生成更高效，因为只需向嵌入服务提供者发出一次 API 调用——请使用 `Embeddings` 类：
 
 ```php
 use Laravel\Ai\Embeddings;
@@ -134,12 +134,12 @@ $response = Embeddings::for([
 $response->embeddings; // [[0.123, 0.456, ...], [0.789, 0.012, ...]]
 ```
 
-For more details on configuring embedding providers, customizing dimensions, and caching, consult the [AI SDK documentation](/docs/{{version}}/ai-sdk#embeddings).
+有关配置嵌入服务提供者、自定义维度和缓存的更多细节，请查阅 [AI SDK 文档](/docs/{{version}}/ai-sdk#embeddings)。
 
 <a name="storing-and-indexing-vectors"></a>
-### Storing and Indexing Vectors
+### 存储和索引向量
 
-To store vector embeddings, define a `vector` column in your migration, specifying the number of dimensions that matches your embedding provider's output (for example, 1536 for OpenAI's `text-embedding-3-small` model). You should also call `index` on the column to create an HNSW (Hierarchical Navigable Small World) index, which dramatically speeds up similarity searches on large datasets:
+要存储向量嵌入，请在迁移中定义一个 `vector` 列，并指定与您的嵌入服务提供者输出相匹配的维度数量（例如 OpenAI 的 `text-embedding-3-small` 模型为 1536）。您还应对该列调用 `index` 来创建 HNSW（Hierarchical Navigable Small World，分层可导航小世界）索引，它能极大地加快大型数据集上的相似度搜索：
 
 ```php
 Schema::ensureVectorExtensionExists();
@@ -153,9 +153,9 @@ Schema::create('documents', function (Blueprint $table) {
 });
 ```
 
-The `Schema::ensureVectorExtensionExists` method ensures the `pgvector` extension is enabled on your PostgreSQL database before creating the table.
+`Schema::ensureVectorExtensionExists` 方法会在创建表之前确保您的 PostgreSQL 数据库已启用 `pgvector` 扩展。
 
-On your Eloquent model, use the `AsVector` cast so that Laravel automatically handles the conversion between PHP arrays and the database's vector format:
+在您的 Eloquent 模型上，使用 `AsVector` 类型转换，让 Laravel 自动处理 PHP 数组与数据库向量格式之间的转换：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -168,12 +168,12 @@ protected function casts(): array
 }
 ```
 
-For more details on vector columns and indexes, consult the [migration documentation](/docs/{{version}}/migrations#available-column-types).
+有关向量列和索引的更多细节，请查阅 [迁移文档](/docs/{{version}}/migrations#available-column-types)。
 
 <a name="querying-by-similarity"></a>
-### Querying by Similarity
+### 按相似度查询
 
-Once you have stored embeddings for your content, you can search for similar records using the `whereVectorSimilarTo` method. This method compares the given embedding against the stored vectors using cosine similarity, filters out results below the `minSimilarity` threshold, and automatically orders the results by relevance — with the most similar records first. The threshold should be a value between `0.0` and `1.0`, where `1.0` means the vectors are identical:
+为内容存储嵌入后，您可以使用 `whereVectorSimilarTo` 方法搜索相似的记录。该方法使用余弦相似度将给定的嵌入与已存储的向量进行比较，过滤掉低于 `minSimilarity` 阈值的结果，并自动按相关性对结果排序——最相似的记录排在前面。阈值应为 `0.0` 与 `1.0` 之间的值，其中 `1.0` 表示向量完全相同：
 
 ```php
 $documents = Document::query()
@@ -182,7 +182,7 @@ $documents = Document::query()
     ->get();
 ```
 
-As a convenience, when a plain string is given instead of an embedding array, Laravel will automatically generate the embedding for you using your configured embedding provider. This means you can pass the user's search query directly without manually converting it to an embedding first:
+为了方便起见，当传入的是普通字符串而非嵌入数组时，Laravel 会使用您配置的嵌入服务提供者自动为您生成嵌入。这意味着您可以直接传入用户的搜索查询，而无需先手动将其转换为嵌入：
 
 ```php
 $documents = Document::query()
@@ -191,16 +191,16 @@ $documents = Document::query()
     ->get();
 ```
 
-For lower-level control over vector queries, the `whereVectorDistanceLessThan`, `selectVectorDistance`, and `orderByVectorDistance` methods are also available. These methods let you work directly with distance values rather than similarity scores, select the computed distance as a column in your results, or manually control the ordering. For complete details, consult the [query builder documentation](/docs/{{version}}/queries#vector-similarity-clauses) and the [AI SDK documentation](/docs/{{version}}/ai-sdk#querying-embeddings).
+如需对向量查询进行更底层的控制，还可以使用 `whereVectorDistanceLessThan`、`selectVectorDistance` 和 `orderByVectorDistance` 方法。这些方法让您可以直接处理距离值而非相似度得分、将计算出的距离作为结果中的列选出，或手动控制排序。完整细节请查阅 [查询构造器文档](/docs/{{version}}/queries#vector-similarity-clauses) 和 [AI SDK 文档](/docs/{{version}}/ai-sdk#querying-embeddings)。
 
 <a name="reranking-results"></a>
-## Reranking Results
+## 重排序结果
 
-Reranking is a technique where an AI model reorders a set of results by how semantically relevant each result is to a given query. Unlike vector search, which requires you to pre-compute and store embeddings, reranking works on any collection of text — it takes the raw content and the query as input and returns the items sorted by relevance.
+重排序是一种技术，AI 模型会根据每个结果与给定查询的语义相关程度对一组结果重新排序。与需要预先计算并存储嵌入的向量搜索不同，重排序可作用于任何文本集合——它以原始内容和查询作为输入，返回按相关性排序的项。
 
-Reranking is especially powerful as a second stage after a fast initial retrieval step. For example, you might use full-text search to quickly narrow thousands of records down to the top 50 candidates, and then use reranking to put the most relevant results at the top. This "retrieve then rerank" pattern gives you both speed and semantic accuracy.
+作为快速初步检索之后的第二阶段，重排序尤其强大。例如，您可以使用全文搜索快速将数千条记录缩小为前 50 个候选，然后使用重排序将最相关的结果排在最前面。这种 "先检索再重排序" 的模式让您同时获得速度和语义准确性。
 
-You may rerank an array of strings using the `Reranking` class:
+您可以使用 `Reranking` 类对字符串数组进行重排序：
 
 ```php
 use Laravel\Ai\Reranking;
@@ -214,26 +214,26 @@ $response = Reranking::of([
 $response->first()->document; // "Laravel is a PHP web application framework."
 ```
 
-Laravel collections also have a `rerank` macro that accepts a field name (or closure) and a query, making it easy to rerank Eloquent results:
+Laravel 集合也有一个 `rerank` 宏，它接受字段名（或闭包）和查询，使重排序 Eloquent 结果变得简单：
 
 ```php
 $articles = Article::all()
     ->rerank('body', 'Laravel tutorials');
 ```
 
-For complete details on configuring reranking providers and available options, consult the [AI SDK documentation](/docs/{{version}}/ai-sdk#reranking).
+有关配置重排序提供者和可用选项的完整细节，请查阅 [AI SDK 文档](/docs/{{version}}/ai-sdk#reranking)。
 
 <a name="laravel-scout"></a>
 ## Laravel Scout
 
-The search techniques described above are all query builder methods that you call directly in your code. [Laravel Scout](/docs/{{version}}/scout) takes a different approach: it provides a `Searchable` trait that you add to your Eloquent models, and Scout automatically keeps your search indexes in sync as records are created, updated, and deleted. This is particularly convenient when you want your models to always be searchable without manually managing index updates.
+上面介绍的搜索技术都是您在代码中直接调用的查询构造器方法。[Laravel Scout](/docs/{{version}}/scout) 采用了不同的方式：它提供了一个 `Searchable` trait，您将其添加到 Eloquent 模型中，Scout 便会在记录被创建、更新和删除时自动保持搜索索引同步。当您希望模型始终可搜索而无需手动管理索引更新时，这尤其方便。
 
 <a name="database-engine"></a>
-### Database Engine
+### 数据库引擎
 
-Scout's built-in database engine performs full-text and `LIKE` searches against your existing database — no external service or extra infrastructure required. Simply add the `Searchable` trait to your model and define a `toSearchableArray` method that returns the columns you want to be searchable.
+Scout 内置的数据库引擎会针对您现有的数据库执行全文搜索和 `LIKE` 搜索——无需外部服务或额外的基础设施。只需将 `Searchable` trait 添加到模型，并定义一个返回您希望可搜索的列的 `toSearchableArray` 方法。
 
-You may use PHP attributes to control the search strategy for each column. `SearchUsingFullText` will use your database's full-text index, `SearchUsingPrefix` will only match from the beginning of the string (`example%`), and any columns without an attribute use a default `LIKE` strategy with wildcards on both sides (`%example%`):
+您可以使用 PHP 属性来控制每一列的搜索策略。`SearchUsingFullText` 将使用数据库的全文索引，`SearchUsingPrefix` 只从字符串开头进行匹配（`example%`），而任何没有属性的列使用默认的 `LIKE` 策略，两侧都带通配符（`%example%`）：
 
 ```php
 <?php
@@ -263,38 +263,38 @@ class Article extends Model
 ```
 
 > [!WARNING]
-> Before specifying that a column should use full-text query constraints, ensure that the column has been assigned a [full-text index](/docs/{{version}}/migrations#available-index-types).
+> 在指定某列应使用全文查询约束之前，请确保该列已分配 [全文索引](/docs/{{version}}/migrations#available-index-types)。
 
-Once the trait is added, you may search your model using Scout's `search` method. Scout's database engine will automatically order results by relevance, even on PostgreSQL:
+添加 trait 后，您可以使用 Scout 的 `search` 方法搜索模型。Scout 的数据库引擎会自动按相关性对结果排序，即使在 PostgreSQL 上也是如此：
 
 ```php
 $articles = Article::search('Laravel')->get();
 ```
 
-The database engine is a great choice when your search needs are moderate and you want the convenience of Scout's automatic index syncing without deploying an external service. It handles the most common search use cases well, including filtering, pagination, and soft-deleted record handling. For complete details, consult the [Scout documentation](/docs/{{version}}/scout#database-engine).
+当您的搜索需求适中，并且希望获得 Scout 自动同步索引的便利而无需部署外部服务时，数据库引擎是一个很好的选择。它能很好地处理最常见的搜索用例，包括过滤、分页和软删除记录的处理。完整细节请查阅 [Scout 文档](/docs/{{version}}/scout#database-engine)。
 
-On PostgreSQL, Scout also supports [weighted full-text search and typo tolerance](/docs/{{version}}/scout#postgresql-full-text-search) using stored `tsvector` columns and the `pg_trgm` extension.
+在 PostgreSQL 上，Scout 还支持使用存储的 `tsvector` 列和 `pg_trgm` 扩展的[加权全文搜索和错别字容忍](/docs/{{version}}/scout#postgresql-full-text-search)。
 
 <a name="third-party-engines"></a>
-### Third-Party Engines
+### 第三方引擎
 
-Scout also supports third-party search engines such as [Algolia](https://www.algolia.com/), [Meilisearch](https://www.meilisearch.com), and [Typesense](https://typesense.org). These dedicated search services offer advanced features like typo tolerance, faceted filtering, geo-search, and custom ranking rules — features that become important at very large scale or when you need a highly polished search-as-you-type experience.
+Scout 还支持第三方搜索引擎，例如 [Algolia](https://www.algolia.com/)、[Meilisearch](https://www.meilisearch.com) 和 [Typesense](https://typesense.org)。这些专用的搜索服务提供错别字容忍、分面过滤、地理搜索和自定义排序规则等高级功能——在超大规模或需要高度完善的边输入边搜索体验时，这些功能变得很重要。
 
-Since Scout provides a unified API across all of its drivers, switching from the database engine to a third-party engine later requires minimal code changes. You may start with the database engine and migrate to a third-party service only if your application's needs outgrow what the database can provide.
+由于 Scout 为其所有驱动程序提供了统一的 API，日后从数据库引擎切换到第三方引擎所需的代码改动非常少。您可以先使用数据库引擎，只有在应用程序的需求超出数据库所能提供的范围时，再迁移到第三方服务。
 
-For complete details on configuring third-party engines, consult the [Scout documentation](/docs/{{version}}/scout).
+有关配置第三方引擎的完整细节，请查阅 [Scout 文档](/docs/{{version}}/scout)。
 
 > [!NOTE]
-> Many applications never need an external search engine. The built-in techniques described on this page cover the vast majority of use cases.
+> 许多应用程序永远不需要外部搜索引擎。本页介绍的内置技术涵盖了绝大多数用例。
 
 <a name="combining-techniques"></a>
-## Combining Techniques
+## 组合使用这些技术
 
-The search techniques described on this page are not mutually exclusive — combining them often produces the best results. Here are two common patterns that demonstrate how these tools work together.
+本页介绍的搜索技术并非互斥——将它们组合起来往往能获得最佳结果。下面是演示这些工具如何协同工作的两个常见模式。
 
-**Full-Text Retrieval + Reranking**
+**全文检索 + 重排序**
 
-Use full-text search to quickly narrow a large dataset down to a candidate set, then apply reranking to sort those candidates by semantic relevance. This gives you the speed of database-native full-text search with the accuracy of AI-powered relevance scoring:
+使用全文搜索快速将大型数据集缩小为一个候选集，然后应用重排序按语义相关性对这些候选排序。这样既能获得数据库原生全文搜索的速度，又能获得 AI 驱动相关性评分的准确性：
 
 ```php
 $articles = Article::query()
@@ -304,9 +304,9 @@ $articles = Article::query()
     ->rerank('body', $request->input('query'), limit: 10);
 ```
 
-**Vector Search + Traditional Filters**
+**向量搜索 + 传统过滤器**
 
-Combine vector similarity with standard `where` clauses to scope semantic search to a subset of records. This is useful when you want meaning-based search but need to restrict results by ownership, category, or any other attribute:
+将向量相似度与标准的 `where` 子句结合，可将语义搜索限定在记录的子集范围内。当您希望进行基于含义的搜索，但又需要按所有权、分类或任何其他属性限制结果时，这很有用：
 
 ```php
 $documents = Document::query()

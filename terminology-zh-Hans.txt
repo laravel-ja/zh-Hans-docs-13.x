@@ -132,3 +132,7 @@
 # appended attributes = 追加属性 / facade root = 门面根 / publisher = 发布器 / stub = 存根
 # fluent = 流畅 / signed URL = 签名 URL / stale connection = 陈旧连接 / long-running = 长运行
 #
+# 翻訳中に確定した用語（第19波・2026-12-29）
+# typo tolerance = 错别字容忍 / search-as-you-type = 边输入边搜索 / retrieval = 检索
+# story = 故事 / task = 任务 / camel case = 驼峰式 / webhook は英語のまま
+#

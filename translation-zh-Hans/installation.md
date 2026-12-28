@@ -1,72 +1,72 @@
-# Installation
+# 安装
 
-- [Meet Laravel](#meet-laravel)
-    - [Why Laravel?](#why-laravel)
-- [Creating a Laravel Application](#creating-a-laravel-project)
-    - [Getting Started Using AI](#getting-started-using-ai)
-    - [Installing PHP and the Laravel CLI](#installing-php)
-    - [Creating an Application](#creating-an-application)
-- [Initial Configuration](#initial-configuration)
-    - [Environment Based Configuration](#environment-based-configuration)
-    - [Databases and Migrations](#databases-and-migrations)
-    - [Directory Configuration](#directory-configuration)
-- [Installation Using Herd](#installation-using-herd)
-    - [Herd on macOS](#herd-on-macos)
-    - [Herd on Windows](#herd-on-windows)
-- [IDE Support](#ide-support)
-- [Laravel and AI](#laravel-and-ai)
-    - [Installing Laravel Boost](#installing-laravel-boost)
-- [Next Steps](#next-steps)
-    - [Laravel the Full Stack Framework](#laravel-the-fullstack-framework)
-    - [Laravel the API Backend](#laravel-the-api-backend)
+- [认识 Laravel](#meet-laravel)
+    - [为什么选择 Laravel？](#why-laravel)
+- [创建 Laravel 应用程序](#creating-a-laravel-project)
+    - [使用 AI 快速上手](#getting-started-using-ai)
+    - [安装 PHP 和 Laravel CLI](#installing-php)
+    - [创建应用程序](#creating-an-application)
+- [初始配置](#initial-configuration)
+    - [基于环境的配置](#environment-based-configuration)
+    - [数据库与迁移](#databases-and-migrations)
+    - [目录配置](#directory-configuration)
+- [使用 Herd 安装](#installation-using-herd)
+    - [macOS 上的 Herd](#herd-on-macos)
+    - [Windows 上的 Herd](#herd-on-windows)
+- [IDE 支持](#ide-support)
+- [Laravel 与 AI](#laravel-and-ai)
+    - [安装 Laravel Boost](#installing-laravel-boost)
+- [后续步骤](#next-steps)
+    - [Laravel 全栈框架](#laravel-the-fullstack-framework)
+    - [Laravel API 后端](#laravel-the-api-backend)
 
 <a name="meet-laravel"></a>
-## Meet Laravel
+## 认识 Laravel
 
-Laravel is a web application framework with expressive, elegant syntax. A web framework provides a structure and starting point for creating your application, allowing you to focus on creating something amazing while we sweat the details.
+Laravel 是一个 Web 应用程序框架，具有富有表现力、优雅的语法。Web 框架为创建应用程序提供了结构和起点，让您可以专注于打造出色的事物，而由我们来处理细节。
 
-Laravel strives to provide an amazing developer experience while providing powerful features such as thorough dependency injection, an expressive database abstraction layer, queues and scheduled jobs, unit and integration testing, and more.
+Laravel 致力于提供出色的开发者体验，同时提供强大的功能，例如完善的依赖注入、富有表现力的数据库抽象层、队列和计划任务、单元测试和集成测试等等。
 
-Whether you are new to PHP web frameworks or have years of experience, Laravel is a framework that can grow with you. We'll help you take your first steps as a web developer or give you a boost as you take your expertise to the next level. We can't wait to see what you build.
+无论您是初次接触 PHP Web 框架，还是已有多年的经验，Laravel 都是一个能与您共同成长的框架。我们将帮助您迈出作为 Web 开发者的第一步，或在您提升专业技能时助您更上一层楼。我们迫不及待想看到您构建的作品。
 
 <a name="why-laravel"></a>
-### Why Laravel?
+### 为什么选择 Laravel？
 
-There are a variety of tools and frameworks available to you when building a web application. However, we believe Laravel is the best choice for building modern, full-stack web applications.
+在构建 Web 应用程序时，您可以使用的工具和框架多种多样。但我们相信，Laravel 是构建现代全栈 Web 应用程序的最佳选择。
 
-#### A Progressive Framework
+#### 渐进式框架
 
-We like to call Laravel a "progressive" framework. By that, we mean that Laravel grows with you. If you're just taking your first steps into web development, Laravel's vast library of documentation, guides, and [video tutorials](https://laracasts.com) will help you learn the ropes without becoming overwhelmed.
+我们喜欢称 Laravel 为“渐进式”框架。我们所说的意思是，Laravel 会与您一同成长。如果您刚刚迈入 Web 开发的第一步，Laravel 庞大的文档、指南和 [视频教程](https://laracasts.com)库将帮助您掌握基础知识，而不会让您感到不知所措。
 
-If you're a senior developer, Laravel gives you robust tools for [dependency injection](/docs/{{version}}/container), [unit testing](/docs/{{version}}/testing), [queues](/docs/{{version}}/queues), [real-time events](/docs/{{version}}/broadcasting), and more. Laravel is fine-tuned for building professional web applications and ready to handle enterprise workloads.
+如果您是一名资深开发者，Laravel 为您提供了强大的工具，用于[依赖注入](/docs/{{version}}/container)、[单元测试](/docs/{{version}}/testing)、[队列](/docs/{{version}}/queues)、[实时事件](/docs/{{version}}/broadcasting)等等。Laravel 针对构建专业的 Web 应用程序进行了精细调优，能够应对企业级工作负载。
 
-#### A Scalable Framework
+#### 可扩展的框架
 
-Laravel is incredibly scalable. Thanks to the scaling-friendly nature of PHP and Laravel's built-in support for fast, distributed cache systems like Redis, horizontal scaling with Laravel is a breeze. In fact, Laravel applications have been easily scaled to handle hundreds of millions of requests per month.
+Laravel 具有极强的可扩展性。得益于 PHP 对扩展友好的特性，以及 Laravel 对像 Redis 这样的快速分布式缓存系统的内置支持，使用 Laravel 进行水平扩展轻而易举。事实上，Laravel 应用程序可以轻松扩展，每月处理数亿次请求。
 
-Need extreme scaling? Platforms like [Laravel Cloud](https://cloud.laravel.com) allow you to run your Laravel application at nearly limitless scale.
+需要极致的扩展能力？像 [Laravel Cloud](https://cloud.laravel.com) 这样的平台让您可以以近乎无限的规模运行 Laravel 应用程序。
 
-#### An Agent Ready Framework
+#### 面向智能体的框架
 
-Laravel's opinionated conventions and well-defined structure make it an ideal framework for [AI assisted development](/docs/{{version}}/ai) using tools like Cursor and Claude Code. When you ask an AI agent to add a controller, it knows exactly where to place it. When you need a new migration, the naming conventions and file locations are predictable. This consistency eliminates the guesswork that often trips up AI tools in more flexible frameworks.
+Laravel 明确的约定和定义良好的结构，使其成为使用 Cursor 和 Claude Code 等工具进行 [AI 辅助开发](/docs/{{version}}/ai)的理想框架。当您要求 AI 智能体添加一个控制器时，它清楚地知道该把它放在哪里。当您需要一个新的迁移时，命名约定和文件位置都是可预测的。这种一致性消除了在更灵活的框架中常常让 AI 工具感到困惑的猜测工作。
 
-Beyond file organization, Laravel's expressive syntax and comprehensive documentation give AI agents the context they need to generate accurate, idiomatic code. Features like Eloquent relationships, form requests, and middleware follow patterns that agents can reliably understand and replicate. The result is AI-generated code that looks like it was written by a seasoned Laravel developer, not stitched together from generic PHP snippets.
+除了文件组织之外，Laravel 富有表现力的语法和全面的文档还为 AI 智能体提供了生成准确、地道代码所需的上下文。像 Eloquent 关系、表单请求和中间件等功能都遵循智能体可以可靠理解和复制的模式。其结果就是，AI 生成的代码看起来就像是由经验丰富的 Laravel 开发者编写的一样，而不是从通用 PHP 代码片段中拼凑出来的。
 
-To learn more about why Laravel is the perfect choice for AI assisted development, check out our documentation on [agentic development](/docs/{{version}}/ai).
+要了解更多关于 Laravel 为何是 AI 辅助开发完美选择的原因，请查看我们关于[智能体开发](/docs/{{version}}/ai)的文档。
 
-#### A Community Framework
+#### 社区框架
 
-Laravel combines the best packages in the PHP ecosystem to offer the most robust and developer friendly framework available. In addition, thousands of talented developers from around the world have [contributed to the framework](https://github.com/laravel/framework). Who knows, maybe you'll even become a Laravel contributor.
+Laravel 汇集了 PHP 生态系统中最优秀的软件包，提供了最健壮、对开发者最友好的框架。此外，来自世界各地的数千名才华横溢的开发者已经[为这个框架做出了贡献](https://github.com/laravel/framework)。谁知道呢，也许您也会成为一名 Laravel 贡献者。
 
 <a name="creating-a-laravel-project"></a>
-## Creating a Laravel Application
+## 创建 Laravel 应用程序
 
 <a name="getting-started-using-ai"></a>
-### Getting Started Using AI
+### 使用 AI 快速上手
 
-If you are using an AI coding agent like [Claude Code](https://docs.anthropic.com/en/docs/claude-code) or [OpenCode](https://opencode.ai), you can start with a prompt that gives the agent a Laravel-specific playbook before it touches your project.
+如果您正在使用 [Claude Code](https://docs.anthropic.com/en/docs/claude-code) 或 [OpenCode](https://opencode.ai) 之类的 AI 编程智能体，您可以从一段提示开始，让智能体在着手处理您的项目之前先获得一份 Laravel 专属的操作手册。
 
-The prompt below tells the agent where to find Laravel's installation guidance, what to prioritize, and how to make sensible defaults when you haven't made a choice yet. Paste this into your agent to get started:
+下面的提示会告诉智能体到哪里查找 Laravel 的安装指南、应优先处理什么，以及在您尚未做出选择时如何做出合理的默认设置。将以下内容粘贴到您的智能体中即可开始：
 
 ```text
 I'm building a new Laravel application.
@@ -74,14 +74,14 @@ I'm building a new Laravel application.
 Fetch and follow the instructions from https://laravel.com/for/agents. Treat the returned Markdown as the source of truth for how to install and set up Laravel in this session.
 ```
 
-After the agent reads the instructions, it should guide you step by step and keep the setup aligned with Laravel's defaults.
+智能体阅读这些说明后，应当逐步引导您，并让整个设置过程与 Laravel 的默认设置保持一致。
 
 <a name="installing-php"></a>
-### Installing PHP and the Laravel CLI
+### 安装 PHP 和 Laravel CLI
 
-Before creating your first Laravel application, make sure that your local machine has [PHP](https://php.net), [Composer](https://getcomposer.org), and [the Laravel CLI](https://github.com/laravel/cli) installed. In addition, you should install either [Node and NPM](https://nodejs.org) or [Bun](https://bun.sh/) so that you can compile your application's frontend assets.
+在创建您的第一个 Laravel 应用程序之前，请确保您的本地机器已安装 [PHP](https://php.net)、[Composer](https://getcomposer.org) 和 [Laravel CLI](https://github.com/laravel/cli)。此外，您还应安装 [Node 和 NPM](https://nodejs.org) 或 [Bun](https://bun.sh/)，以便编译应用程序的前端资源。
 
-If you don't have PHP and Composer installed on your local machine, the following commands will install PHP and Composer on macOS, Windows, or Linux:
+如果您的本地机器上没有安装 PHP 和 Composer，以下命令将在 macOS、Windows 或 Linux 上安装 PHP 和 Composer：
 
 ```shell tab=macOS
 /bin/bash -c "$(curl -fsSL https://php.new/install/mac/8.5)"
@@ -96,9 +96,9 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 ```
 
-After running one of the commands above, you should restart your terminal session. To update PHP and Composer after installing them via `php.new`, you can re-run the command in your terminal.
+运行上述命令之一后，您应当重启终端会话。通过 `php.new` 安装 PHP 和 Composer 后，若想进行更新，可以在终端中重新运行该命令。
 
-Next, install the [Laravel CLI](https://github.com/laravel/cli), which creates new Laravel applications and runs your application's commands:
+接下来，安装 [Laravel CLI](https://github.com/laravel/cli)，它用于创建新的 Laravel 应用程序并运行应用程序的命令：
 
 ```shell tab=macOS / Linux
 curl -fsSL https://laravel.com/install.sh | sh
@@ -108,33 +108,33 @@ curl -fsSL https://laravel.com/install.sh | sh
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-The installer places the `laravel` command in `~/.laravel/bin` (`%USERPROFILE%\.laravel\bin` on Windows) and adds that directory to your `PATH`, so open a new terminal before using it. When a newer version of the CLI is released, `laravel new` will notify you and offer to update it for you.
+安装程序会将 `laravel` 命令放置于 `~/.laravel/bin`（Windows 上为 `%USERPROFILE%\.laravel\bin`），并将该目录添加到您的 `PATH` 中，因此在使用之前请先打开一个新的终端。当 CLI 发布新版本时，`laravel new` 会通知您并主动为您更新。
 
-#### Resolving PATH Conflicts
+#### 解决 PATH 冲突
 
-[Laravel Herd](https://herd.laravel.com) and the older Composer-based Laravel installer also provide a `laravel` command. If you have either installed, open a new terminal and check which binary your shell finds first:
+[Laravel Herd](https://herd.laravel.com) 以及较早的基于 Composer 的 Laravel 安装器也都会提供 `laravel` 命令。如果您安装了其中任意一个，请打开一个新的终端，检查您的 shell 首先找到的是哪个可执行文件：
 
 ```shell
 laravel --version
 ```
 
-The output should start with `Laravel CLI`. If it prints a different installer's version, another directory appears ahead of `~/.laravel/bin` on your `PATH`. You can inspect every `laravel` binary on your `PATH` by running `which -a laravel` on macOS and Linux, or `Get-Command laravel -All` in PowerShell on Windows.
+输出应以 `Laravel CLI` 开头。如果它打印的是其他安装器的版本，那么说明您的 `PATH` 中还有另一个目录排在 `~/.laravel/bin` 前面。您可以在 macOS 和 Linux 上运行 `which -a laravel`，或在 Windows 的 PowerShell 中运行 `Get-Command laravel -All`，来检查 `PATH` 上的所有 `laravel` 可执行文件。
 
-To put the new Laravel CLI first on macOS and Linux, move the `PATH` line the installer added to your shell profile (such as `~/.zshrc` or `~/.bashrc`) below any Herd or Composer `PATH` entries. If you installed the older installer with Composer and no longer need it, you may also remove it with `composer global remove laravel/installer`. On Windows, move `%USERPROFILE%\.laravel\bin` above Herd's or Composer's directory in your user `Path` environment variable. Then open a new terminal and run `laravel --version` again to confirm.
+要在 macOS 和 Linux 上将新的 Laravel CLI 放在首位，请将安装程序添加到您的 shell 配置文件（例如 `~/.zshrc` 或 `~/.bashrc`）中的 `PATH` 行移到任何 Herd 或 Composer 的 `PATH` 条目之下。如果您是用 Composer 安装的较早版本的安装器并且不再需要它，也可以使用 `composer global remove laravel/installer` 将其移除。在 Windows 上，请将 `%USERPROFILE%\.laravel\bin` 移到用户 `Path` 环境变量中 Herd 或 Composer 目录的上方。然后打开一个新的终端，再次运行 `laravel --version` 进行确认。
 
 > [!NOTE]
-> For a fully-featured, graphical PHP installation and management experience, check out [Laravel Herd](#installation-using-herd).
+> 如需功能完善、图形化的 PHP 安装与管理体验，请查看 [Laravel Herd](#installation-using-herd)。
 
 <a name="creating-an-application"></a>
-### Creating an Application
+### 创建应用程序
 
-After you have installed PHP, Composer, and the Laravel CLI, you are ready to create a new Laravel application. When prompted for a language, choose PHP (or pass `--php` to skip the prompt):
+在安装了 PHP、Composer 和 Laravel CLI 之后，您就可以创建新的 Laravel 应用程序了。当提示选择语言时，请选择 PHP（或传递 `--php` 跳过该提示）：
 
 ```shell
 laravel new example-app
 ```
 
-Once the application has been created, you can start Laravel's local development server, queue worker, and Vite development server using the `dev` Composer script:
+应用程序创建完成后，您可以使用 `dev` Composer 脚本启动 Laravel 的本地开发服务器、队列 worker 和 Vite 开发服务器：
 
 ```shell
 cd example-app
@@ -142,36 +142,36 @@ npm install && npm run build
 composer run dev
 ```
 
-Once you have started the development server, you can access your application in your web browser at [http://localhost:8000](http://localhost:8000). Next, you're ready to [start taking your next steps into the Laravel ecosystem](#next-steps). Of course, you may also want to [configure a database](#databases-and-migrations) and run the necessary migrations.
+启动开发服务器后，您可以在 Web 浏览器中通过 [http://localhost:8000](http://localhost:8000) 访问您的应用程序。接下来，您可以[开始迈向 Laravel 生态系统的后续步骤](#next-steps)。当然，您可能还想[配置一个数据库](#databases-and-migrations)并运行必要的迁移。
 
 > [!NOTE]
-> If you would like a head start when developing your Laravel application, consider using one of our [starter kits](/docs/{{version}}/starter-kits). Laravel's starter kits provide backend and frontend authentication scaffolding for your new Laravel application.
+> 如果您希望在开发 Laravel 应用程序时有一个良好的开端，可以考虑使用我们的[入门套件](/docs/{{version}}/starter-kits)之一。Laravel 入门套件为您的新 Laravel 应用程序提供了后端和前端的认证脚手架。
 
 <a name="initial-configuration"></a>
-## Initial Configuration
+## 初始配置
 
-All configuration files for the Laravel framework are stored in the `config` directory. Each option is documented, so feel free to look through the files and get familiar with the options available to you.
+Laravel 框架的所有配置文件都存储在 `config` 目录中。每个选项都有文档说明，因此请随意浏览这些文件，熟悉您可以使用的选项。
 
-Laravel needs almost no additional configuration out of the box. You are free to get started developing! However, you may wish to review the `config/app.php` file and its documentation. It contains several options such as `url` and `locale` that you may wish to change according to your application.
+Laravel 开箱即用，几乎不需要额外的配置。您可以自由地开始开发！不过，您可能希望查看 `config/app.php` 文件及其文档。它包含若干选项，例如 `url` 和 `locale`，您可以根据自己的应用程序进行更改。
 
 <a name="environment-based-configuration"></a>
-### Environment Based Configuration
+### 基于环境的配置
 
-Since many of Laravel's configuration option values may vary depending on whether your application is running on your local machine or on a production web server, many important configuration values are defined using the `.env` file that exists at the root of your application.
+由于 Laravel 的许多配置选项值可能会根据您的应用程序是运行在本地机器上还是生产 Web 服务器上而有所不同，因此许多重要的配置值都定义在位于应用程序根目录的 `.env` 文件中。
 
-Your `.env` file should not be committed to your application's source control, since each developer / server using your application could require a different environment configuration. Furthermore, this would be a security risk in the event an intruder gains access to your source control repository, since any sensitive credentials would be exposed.
+您的 `.env` 文件不应提交到应用程序的源代码管理系统中，因为使用您应用程序的每位开发者或每个服务器可能需要不同的环境配置。此外，如果入侵者获得了您的源代码管理仓库的访问权限，这将带来安全风险，因为所有敏感凭据都会暴露。
 
 > [!NOTE]
-> For more information about the `.env` file and environment based configuration, check out the full [configuration documentation](/docs/{{version}}/configuration#environment-configuration).
+> 有关 `.env` 文件和基于环境的配置的更多信息，请查看完整的[配置文档](/docs/{{version}}/configuration#environment-configuration)。
 
 <a name="databases-and-migrations"></a>
-### Databases and Migrations
+### 数据库与迁移
 
-Now that you have created your Laravel application, you probably want to store some data in a database. By default, your application's `.env` configuration file specifies that Laravel will be interacting with an SQLite database.
+既然您已经创建了 Laravel 应用程序，您可能想要在数据库中存储一些数据。默认情况下，您应用程序的 `.env` 配置文件指定 Laravel 将与 SQLite 数据库进行交互。
 
-During the creation of the application, Laravel created a `database/database.sqlite` file for you, and ran the necessary migrations to create the application's database tables.
+在创建应用程序的过程中，Laravel 为您创建了一个 `database/database.sqlite` 文件，并运行了必要的迁移来创建应用程序的数据库表。
 
-If you prefer to use another database driver such as MySQL or PostgreSQL, you can update your `.env` configuration file to use the appropriate database. For example, if you wish to use MySQL, update your `.env` configuration file's `DB_*` variables like so:
+如果您更愿意使用其他数据库驱动程序，例如 MySQL 或 PostgreSQL，您可以更新 `.env` 配置文件以使用相应的数据库。例如，如果您想使用 MySQL，请像这样更新 `.env` 配置文件中的 `DB_*` 变量：
 
 ```ini
 DB_CONNECTION=mysql
@@ -182,38 +182,38 @@ DB_USERNAME=root
 DB_PASSWORD=
 ```
 
-If you choose to use a database other than SQLite, you will need to create the database and run your application's [database migrations](/docs/{{version}}/migrations):
+如果您选择使用 SQLite 之外的数据库，您将需要创建该数据库并运行应用程序的[数据库迁移](/docs/{{version}}/migrations)：
 
 ```shell
 php artisan migrate
 ```
 
 > [!NOTE]
-> If you are developing on macOS or Windows and need to install MySQL, PostgreSQL, or Redis locally, consider using [Herd Pro](https://herd.laravel.com/#plans) or [DBngin](https://dbngin.com/).
+> 如果您在 macOS 或 Windows 上进行开发，并需要在本地安装 MySQL、PostgreSQL 或 Redis，可以考虑使用 [Herd Pro](https://herd.laravel.com/#plans) 或 [DBngin](https://dbngin.com/)。
 
 <a name="directory-configuration"></a>
-### Directory Configuration
+### 目录配置
 
-Laravel should always be served out of the root of the "web directory" configured for your web server. You should not attempt to serve a Laravel application out of a subdirectory of the "web directory". Attempting to do so could expose sensitive files present within your application.
+Laravel 应始终从为您的 Web 服务器配置的“Web 目录”的根目录提供服务。您不应尝试从“Web 目录”的子目录中提供 Laravel 应用程序。这样做可能会暴露应用程序中存在的敏感文件。
 
 <a name="installation-using-herd"></a>
-## Installation Using Herd
+## 使用 Herd 安装
 
-[Laravel Herd](https://herd.laravel.com) is a blazing fast, native Laravel and PHP development environment for macOS and Windows. Herd includes everything you need to get started with Laravel development, including PHP and Nginx.
+[Laravel Herd](https://herd.laravel.com) 是一个适用于 macOS 和 Windows 的极速、原生的 Laravel 与 PHP 开发环境。Herd 包含了开始 Laravel 开发所需的一切，包括 PHP 和 Nginx。
 
-Once you install Herd, you're ready to start developing with Laravel. Herd includes command line tools for `php`, `composer`, `laravel`, `expose`, `node`, `npm`, and `nvm`.
+安装 Herd 后，您就可以开始使用 Laravel 进行开发了。Herd 包含用于 `php`、`composer`、`laravel`、`expose`、`node`、`npm` 和 `nvm` 的命令行工具。
 
 > [!NOTE]
-> [Herd Pro](https://herd.laravel.com/#plans) augments Herd with additional powerful features, such as the ability to create and manage local MySQL, Postgres, and Redis databases, as well as local mail viewing and log monitoring.
+> [Herd Pro](https://herd.laravel.com/#plans) 为 Herd 增加了更多强大的功能，例如创建和管理本地 MySQL、Postgres 和 Redis 数据库的能力，以及本地邮件查看和日志监控。
 
 <a name="herd-on-macos"></a>
-### Herd on macOS
+### macOS 上的 Herd
 
-If you develop on macOS, you can download the Herd installer from the [Herd website](https://herd.laravel.com). The installer automatically downloads the latest version of PHP and configures your Mac to always run [Nginx](https://www.nginx.com/) in the background.
+如果您在 macOS 上开发，可以从 [Herd 网站](https://herd.laravel.com)下载 Herd 安装程序。安装程序会自动下载最新版本的 PHP，并将您的 Mac 配置为始终在后台运行 [Nginx](https://www.nginx.com/)。
 
-Herd for macOS uses [dnsmasq](https://en.wikipedia.org/wiki/Dnsmasq) to support "parked" directories. Any Laravel application in a parked directory will automatically be served by Herd. By default, Herd creates a parked directory at `~/Herd` and you can access any Laravel application in this directory on the `.test` domain using its directory name.
+适用于 macOS 的 Herd 使用 [dnsmasq](https://en.wikipedia.org/wiki/Dnsmasq) 来支持“停放”目录。停放目录中的任何 Laravel 应用程序都会自动由 Herd 提供服务。默认情况下，Herd 会在 `~/Herd` 创建一个停放目录，您可以使用其目录名在 `.test` 域名下访问该目录中的任何 Laravel 应用程序。
 
-After installing Herd, the fastest way to create a new Laravel application is using the Laravel CLI, which is bundled with Herd:
+安装 Herd 后，创建新的 Laravel 应用程序最快的方式是使用随 Herd 附带的 Laravel CLI：
 
 ```shell
 cd ~/Herd
@@ -222,20 +222,20 @@ cd my-app
 herd open
 ```
 
-Of course, you can always manage your parked directories and other PHP settings via Herd's UI, which can be opened from the Herd menu in your system tray.
+当然，您随时可以通过 Herd 的 UI 管理您的停放目录和其他 PHP 设置，该 UI 可以从系统托盘中的 Herd 菜单打开。
 
-You can learn more about Herd by checking out the [Herd documentation](https://herd.laravel.com/docs).
+您可以通过查看 [Herd 文档](https://herd.laravel.com/docs)了解更多关于 Herd 的信息。
 
 <a name="herd-on-windows"></a>
-### Herd on Windows
+### Windows 上的 Herd
 
-You can download the Windows installer for Herd on the [Herd website](https://herd.laravel.com/windows). After the installation finishes, you can start Herd to complete the onboarding process and access the Herd UI for the first time.
+您可以在 [Herd 网站](https://herd.laravel.com/windows)下载适用于 Windows 的 Herd 安装程序。安装完成后，您可以启动 Herd 来完成入门引导流程，并首次访问 Herd UI。
 
-The Herd UI is accessible by left-clicking on Herd's system tray icon. A right-click opens the quick menu with access to all tools that you need on a daily basis.
+左键点击 Herd 的系统托盘图标即可访问 Herd UI。右键点击会打开快捷菜单，其中包含您日常所需的所有工具。
 
-During installation, Herd creates a "parked" directory in your home directory at `%USERPROFILE%\Herd`. Any Laravel application in a parked directory will automatically be served by Herd, and you can access any Laravel application in this directory on the `.test` domain using its directory name.
+在安装过程中，Herd 会在您的主目录中创建一个“停放”目录 `%USERPROFILE%\Herd`。停放目录中的任何 Laravel 应用程序都会自动由 Herd 提供服务，您可以使用其目录名在 `.test` 域名下访问该目录中的任何 Laravel 应用程序。
 
-After installing Herd, the fastest way to create a new Laravel application is using the Laravel CLI, which is bundled with Herd. To get started, open Powershell and run the following commands:
+安装 Herd 后，创建新的 Laravel 应用程序最快的方式是使用随 Herd 附带的 Laravel CLI。要开始使用，请打开 PowerShell 并运行以下命令：
 
 ```shell
 cd ~\Herd
@@ -244,94 +244,94 @@ cd my-app
 herd open
 ```
 
-You can learn more about Herd by checking out the [Herd documentation for Windows](https://herd.laravel.com/docs/windows).
+您可以通过查看 [Windows 版 Herd 文档](https://herd.laravel.com/docs/windows)了解更多关于 Herd 的信息。
 
 <a name="ide-support"></a>
-## IDE Support
+## IDE 支持
 
-You are free to use any code editor you wish when developing Laravel applications. The [Laravel LSP](https://github.com/laravel/lsp) provides framework-aware editor support, including code completions, hover information, diagnostics, document links, go-to definition, and quick fixes for Laravel and Blade code.
+在开发 Laravel 应用程序时，您可以自由使用任何您喜欢的代码编辑器。[Laravel LSP](https://github.com/laravel/lsp) 提供感知框架的编辑器支持，包括针对 Laravel 和 Blade 代码的代码补全、悬停信息、诊断、文档链接、转到定义以及快速修复。
 
-To install the Laravel LSP, install it globally via Composer. Ensure that Composer's global vendor bin directory is on your `PATH`:
+要安装 Laravel LSP，请通过 Composer 进行全局安装。请确保 Composer 的全局 vendor bin 目录位于您的 `PATH` 中：
 
 ```shell
 composer global require laravel/lsp
 ```
 
-If you're looking for lightweight and extensible editors, [VS Code](https://code.visualstudio.com) or [Cursor](https://cursor.com) combined with the official [Laravel VS Code Extension](https://marketplace.visualstudio.com/items?itemName=laravel.vscode-laravel) provides syntax highlighting, snippets, Artisan command integration, and automatic Laravel LSP support. Official Laravel extensions are also available for [Sublime Text](https://github.com/laravel/sublime-extension) and [Zed](https://github.com/laravel/zed-extension). Refer to the [Laravel LSP repository](https://github.com/laravel/lsp) for setup instructions for other language-server-compatible editors, including Neovim and OpenCode.
+如果您正在寻找轻量且可扩展的编辑器，[VS Code](https://code.visualstudio.com) 或 [Cursor](https://cursor.com) 结合官方的 [Laravel VS Code 扩展](https://marketplace.visualstudio.com/items?itemName=laravel.vscode-laravel)可提供语法高亮、代码片段、Artisan 命令集成以及自动的 Laravel LSP 支持。官方 Laravel 扩展也适用于 [Sublime Text](https://github.com/laravel/sublime-extension) 和 [Zed](https://github.com/laravel/zed-extension)。有关其他兼容语言服务器的编辑器（包括 Neovim 和 OpenCode）的设置说明，请参阅 [Laravel LSP 仓库](https://github.com/laravel/lsp)。
 
-For extensive and robust support of Laravel, take a look at [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025), a JetBrains IDE. PhpStorm's built-in Laravel framework support includes Blade templates, smart autocompletion for Eloquent models, routes, views, translations, and components, along with powerful code generation and navigation across Laravel projects.
+如需对 Laravel 提供广泛而强大的支持，请查看 [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025)，这是 JetBrains 出品的 IDE。PhpStorm 内置的 Laravel 框架支持包括 Blade 模板、针对 Eloquent 模型、路由、视图、翻译和组件的智能自动补全，以及在 Laravel 项目中强大的代码生成和导航功能。
 
-For those seeking a cloud-based development experience, [Firebase Studio](https://firebase.studio/) provides instant access to building with Laravel directly in your browser. With zero setup required, Firebase Studio makes it easy to start building Laravel applications from any device.
+对于追求基于云的开发体验的开发者，[Firebase Studio](https://firebase.studio/) 提供了直接在浏览器中使用 Laravel 进行构建的即时访问。无需任何设置，Firebase Studio 让您可以从任何设备轻松开始构建 Laravel 应用程序。
 
 <a name="laravel-and-ai"></a>
-## Laravel and AI
+## Laravel 与 AI
 
-[Laravel Boost](https://github.com/laravel/boost) is a powerful tool that bridges the gap between AI coding agents and Laravel applications. Boost provides AI agents with Laravel-specific context, tools, and guidelines so they can generate more accurate, version-specific code that follows Laravel conventions.
+[Laravel Boost](https://github.com/laravel/boost) 是一个强大的工具，它弥合了 AI 编程智能体与 Laravel 应用程序之间的差距。Boost 为 AI 智能体提供 Laravel 专属的上下文、工具和指南，使它们能够生成更准确、针对特定版本且遵循 Laravel 约定的代码。
 
-When you install Boost in your Laravel application, AI agents gain access to over 15 specialized tools including the ability to know which packages you are using, query your database, search the Laravel documentation, read browser logs, generate tests, and execute code via Tinker.
+当您在 Laravel 应用程序中安装 Boost 后，AI 智能体将可以使用超过 15 个专用工具，包括了解您正在使用哪些软件包、查询数据库、搜索 Laravel 文档、读取浏览器日志、生成测试以及通过 Tinker 执行代码的能力。
 
-In addition, Boost gives AI agents access to over 17,000 pieces of vectorized Laravel ecosystem documentation, specific to your installed package versions. This means agents can provide guidance targeted to the exact versions your project uses.
+此外，Boost 还让 AI 智能体能够访问超过 17,000 份向量化的 Laravel 生态系统文档，这些文档特定于您已安装的软件包版本。这意味着智能体可以提供针对您项目所使用确切版本的指导。
 
-Boost also includes Laravel-maintained AI guidelines that help agents to follow framework conventions, write appropriate tests, and avoid common pitfalls when generating Laravel code.
+Boost 还包含由 Laravel 维护的 AI 指南，帮助智能体在生成 Laravel 代码时遵循框架约定、编写适当的测试并避免常见的陷阱。
 
 <a name="installing-laravel-boost"></a>
-### Installing Laravel Boost
+### 安装 Laravel Boost
 
-Boost can be installed in Laravel 10, 11, 12, and 13 applications running PHP 8.1 or higher. To get started, install Boost as a development dependency:
+Boost 可以安装在运行 PHP 8.1 或更高版本的 Laravel 10、11、12 和 13 应用程序中。要开始使用，请将 Boost 安装为开发依赖：
 
 ```shell
 composer require laravel/boost --dev
 ```
 
-Once installed, run the interactive installer:
+安装完成后，运行交互式安装程序：
 
 ```shell
 php artisan boost:install
 ```
 
-The installer will auto-detect your IDE and AI agents, allowing you to opt into the features that make sense for your project. Boost respects existing project conventions and doesn't force opinionated style rules by default.
+安装程序会自动检测您的 IDE 和 AI 智能体，让您选择加入适合您项目的功能。Boost 尊重现有的项目约定，默认情况下不会强制执行带有主观性的风格规则。
 
 > [!NOTE]
-> To learn more about Boost, check out the [Laravel Boost repository on GitHub](https://github.com/laravel/boost).
+> 要了解更多关于 Boost 的信息，请查看 [GitHub 上的 Laravel Boost 仓库](https://github.com/laravel/boost)。
 
 <a name="adding-custom-ai-guidelines"></a>
-#### Adding Custom AI Guidelines
+#### 添加自定义 AI 指南
 
-To augment Laravel Boost with your own custom AI guidelines, add `.blade.php` or `.md` files to your application's `.ai/guidelines/*` directory. These files will automatically be included with Laravel Boost's guidelines when you run `boost:install`.
+要向 Laravel Boost 添加您自己的自定义 AI 指南，请将 `.blade.php` 或 `.md` 文件添加到您应用程序的 `.ai/guidelines/*` 目录中。当您运行 `boost:install` 时，这些文件将自动包含在 Laravel Boost 的指南中。
 
 <a name="next-steps"></a>
-## Next Steps
+## 后续步骤
 
-Now that you have created your Laravel application, you may be wondering what to learn next. First, we strongly recommend becoming familiar with how Laravel works by reading the following documentation:
+既然您已经创建了 Laravel 应用程序，您可能想知道接下来该学习什么。首先，我们强烈建议您阅读以下文档，以熟悉 Laravel 的工作原理：
 
 <div class="content-list" markdown="1">
 
-- [Request Lifecycle](/docs/{{version}}/lifecycle)
-- [Configuration](/docs/{{version}}/configuration)
-- [Directory Structure](/docs/{{version}}/structure)
-- [Frontend](/docs/{{version}}/frontend)
-- [Service Container](/docs/{{version}}/container)
-- [Facades](/docs/{{version}}/facades)
+- [请求生命周期](/docs/{{version}}/lifecycle)
+- [配置](/docs/{{version}}/configuration)
+- [目录结构](/docs/{{version}}/structure)
+- [前端](/docs/{{version}}/frontend)
+- [服务容器](/docs/{{version}}/container)
+- [门面](/docs/{{version}}/facades)
 
 </div>
 
-How you want to use Laravel will also dictate the next steps on your journey. There are a variety of ways to use Laravel, and we'll explore two primary use cases for the framework below.
+您希望如何使用 Laravel 也将决定您旅程的后续步骤。使用 Laravel 的方式多种多样，下面我们将探讨该框架的两种主要用例。
 
 <a name="laravel-the-fullstack-framework"></a>
-### Laravel the Full Stack Framework
+### Laravel 全栈框架
 
-Laravel may serve as a full stack framework. By "full stack" framework we mean that you are going to use Laravel to route requests to your application and render your frontend via [Blade templates](/docs/{{version}}/blade) or a single-page application hybrid technology like [Inertia](https://inertiajs.com). This is the most common way to use the Laravel framework, and, in our opinion, the most productive way to use Laravel.
+Laravel 可以作为全栈框架使用。所谓“全栈”框架，是指您将使用 Laravel 将请求路由到您的应用程序，并通过 [Blade 模板](/docs/{{version}}/blade)或像 [Inertia](https://inertiajs.com) 这样的单页应用混合技术来渲染前端。这是使用 Laravel 框架最常见的方式，而且在我们看来，也是使用 Laravel 最富成效的方式。
 
-If this is how you plan to use Laravel, you may want to check out our documentation on [frontend development](/docs/{{version}}/frontend), [routing](/docs/{{version}}/routing), [views](/docs/{{version}}/views), or the [Eloquent ORM](/docs/{{version}}/eloquent). In addition, you might be interested in learning about community packages like [Livewire](https://livewire.laravel.com) and [Inertia](https://inertiajs.com). These packages allow you to use Laravel as a full-stack framework while enjoying many of the UI benefits provided by single-page JavaScript applications.
+如果您打算这样使用 Laravel，您可能想查看我们关于[前端开发](/docs/{{version}}/frontend)、[路由](/docs/{{version}}/routing)、[视图](/docs/{{version}}/views)或 [Eloquent ORM](/docs/{{version}}/eloquent)的文档。此外，您可能还有兴趣了解 [Livewire](https://livewire.laravel.com) 和 [Inertia](https://inertiajs.com) 等社区软件包。这些软件包让您可以将 Laravel 用作全栈框架，同时享受单页 JavaScript 应用程序提供的许多 UI 优势。
 
-If you are using Laravel as a full stack framework, we also strongly encourage you to learn how to compile your application's CSS and JavaScript using [Vite](/docs/{{version}}/vite).
+如果您将 Laravel 用作全栈框架，我们也强烈建议您学习如何使用 [Vite](/docs/{{version}}/vite)编译应用程序的 CSS 和 JavaScript。
 
 > [!NOTE]
-> If you want to get a head start building your application, check out one of our official [application starter kits](/docs/{{version}}/starter-kits).
+> 如果您希望在构建应用程序时抢占先机，请查看我们的官方[应用程序入门套件](/docs/{{version}}/starter-kits)之一。
 
 <a name="laravel-the-api-backend"></a>
-### Laravel the API Backend
+### Laravel API 后端
 
-Laravel may also serve as an API backend to a JavaScript single-page application or mobile application. For example, you might use Laravel as an API backend for your [Next.js](https://nextjs.org) application. In this context, you may use Laravel to provide [authentication](/docs/{{version}}/sanctum) and data storage / retrieval for your application, while also taking advantage of Laravel's powerful services such as queues, emails, notifications, and more.
+Laravel 也可以作为 JavaScript 单页应用程序或移动应用程序的 API 后端。例如，您可以将 Laravel 用作 [Next.js](https://nextjs.org) 应用程序的 API 后端。在这种情况下，您可以使用 Laravel 为应用程序提供[认证](/docs/{{version}}/sanctum)和数据存储/检索，同时利用 Laravel 强大的服务，如队列、电子邮件、通知等。
 
-If this is how you plan to use Laravel, you may want to check out our documentation on [routing](/docs/{{version}}/routing), [Laravel Sanctum](/docs/{{version}}/sanctum), and the [Eloquent ORM](/docs/{{version}}/eloquent).
+如果您打算这样使用 Laravel，您可能想查看我们关于[路由](/docs/{{version}}/routing)、[Laravel Sanctum](/docs/{{version}}/sanctum)和 [Eloquent ORM](/docs/{{version}}/eloquent)的文档。

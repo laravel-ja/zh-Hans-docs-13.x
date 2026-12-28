@@ -1,26 +1,26 @@
 # Laravel Folio
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Page Paths / URIs](#page-paths-uris)
-    - [Subdomain Routing](#subdomain-routing)
-- [Creating Routes](#creating-routes)
-    - [Nested Routes](#nested-routes)
-    - [Index Routes](#index-routes)
-- [Route Parameters](#route-parameters)
-- [Route Model Binding](#route-model-binding)
-    - [Soft Deleted Models](#soft-deleted-models)
-- [Render Hooks](#render-hooks)
-- [Named Routes](#named-routes)
-- [Middleware](#middleware)
-- [Route Caching](#route-caching)
+- [简介](#introduction)
+- [安装](#installation)
+    - [页面路径 / URI](#page-paths-uris)
+    - [子域名路由](#subdomain-routing)
+- [创建路由](#creating-routes)
+    - [嵌套路由](#nested-routes)
+    - [索引路由](#index-routes)
+- [路由参数](#route-parameters)
+- [路由模型绑定](#route-model-binding)
+    - [软删除模型](#soft-deleted-models)
+- [渲染钩子](#render-hooks)
+- [命名路由](#named-routes)
+- [中间件](#middleware)
+- [路由缓存](#route-caching)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Folio](https://github.com/laravel/folio) is a powerful page based router designed to simplify routing in Laravel applications. With Laravel Folio, generating a route becomes as effortless as creating a Blade template within your application's `resources/views/pages` directory.
+[Laravel Folio](https://github.com/laravel/folio) 是一个功能强大的基于页面的路由器，旨在简化 Laravel 应用程序中的路由。使用 Laravel Folio，生成一个路由就像在应用程序的 `resources/views/pages` 目录中创建一个 Blade 模板一样轻松。
 
-For example, to create a page that is accessible at the `/greeting` URL, just create a `greeting.blade.php` file in your application's `resources/views/pages` directory:
+例如，要创建一个可通过 `/greeting` URL 访问的页面，只需在应用程序的 `resources/views/pages` 目录中创建一个 `greeting.blade.php` 文件：
 
 ```blade
 <div>
@@ -29,28 +29,28 @@ For example, to create a page that is accessible at the `/greeting` URL, just cr
 ```
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-To get started, install Folio into your project using the Composer package manager:
+首先，请使用 Composer 包管理器将 Folio 安装到您的项目中：
 
 ```shell
 composer require laravel/folio
 ```
 
-After installing Folio, you may execute the `folio:install` Artisan command, which will install Folio's service provider into your application. This service provider registers the directory where Folio will search for routes / pages:
+安装 Folio 后，您可以执行 `folio:install` Artisan 命令，该命令会将 Folio 的服务提供者安装到您的应用程序中。此服务提供者注册了 Folio 将用于搜索路由 / 页面的目录：
 
 ```shell
 php artisan folio:install
 ```
 
 <a name="page-paths-uris"></a>
-### Page Paths / URIs
+### 页面路径 / URI
 
-By default, Folio serves pages from your application's `resources/views/pages` directory, but you may customize these directories in your Folio service provider's `boot` method.
+默认情况下，Folio 从应用程序的 `resources/views/pages` 目录提供页面，但您可以在 Folio 服务提供者的 `boot` 方法中自定义这些目录。
 
-For example, sometimes it may be convenient to specify multiple Folio paths in the same Laravel application. You may wish to have a separate directory of Folio pages for your application's "admin" area, while using another directory for the rest of your application's pages.
+例如，有时在同一个 Laravel 应用程序中指定多个 Folio 路径可能会很方便。您可能希望为应用程序的“admin”区域使用单独的 Folio 页面目录，同时将另一个目录用于应用程序的其余页面。
 
-You may accomplish this using the `Folio::path` and `Folio::uri` methods. The `path` method registers a directory that Folio will scan for pages when routing incoming HTTP requests, while the `uri` method specifies the "base URI" for that directory of pages:
+您可以使用 `Folio::path` 和 `Folio::uri` 方法来实现这一点。`path` 方法注册一个目录，Folio 在路由传入的 HTTP 请求时会扫描该目录中的页面，而 `uri` 方法则指定该页面目录的“基础 URI”：
 
 ```php
 use Laravel\Folio\Folio;
@@ -70,9 +70,9 @@ Folio::path(resource_path('views/pages/admin'))
 ```
 
 <a name="subdomain-routing"></a>
-### Subdomain Routing
+### 子域名路由
 
-You may also route to pages based on the incoming request's subdomain. For example, you may wish to route requests from `admin.example.com` to a different page directory than the rest of your Folio pages. You may accomplish this by invoking the `domain` method after invoking the `Folio::path` method:
+您还可以根据传入请求的子域名路由到页面。例如，您可能希望将来自 `admin.example.com` 的请求路由到与其余 Folio 页面不同的页面目录。您可以在调用 `Folio::path` 方法之后调用 `domain` 方法来实现这一点：
 
 ```php
 use Laravel\Folio\Folio;
@@ -81,7 +81,7 @@ Folio::domain('admin.example.com')
     ->path(resource_path('views/pages/admin'));
 ```
 
-The `domain` method also allows you to capture parts of the domain or subdomain as parameters. These parameters will be injected into your page template:
+`domain` 方法还允许您将域名或子域名的部分捕获为参数。这些参数将被注入到您的页面模板中：
 
 ```php
 use Laravel\Folio\Folio;
@@ -91,22 +91,22 @@ Folio::domain('{account}.example.com')
 ```
 
 <a name="creating-routes"></a>
-## Creating Routes
+## 创建路由
 
-You may create a Folio route by placing a Blade template in any of your Folio mounted directories. By default, Folio mounts the `resources/views/pages` directory, but you may customize these directories in your Folio service provider's `boot` method.
+您可以通过将 Blade 模板放置在任何 Folio 挂载目录中来创建 Folio 路由。默认情况下，Folio 挂载 `resources/views/pages` 目录，但您可以在 Folio 服务提供者的 `boot` 方法中自定义这些目录。
 
-Once a Blade template has been placed in a Folio mounted directory, you may immediately access it via your browser. For example, a page placed in `pages/schedule.blade.php` may be accessed in your browser at `http://example.com/schedule`.
+一旦 Blade 模板被放置在 Folio 挂载目录中，您就可以立即通过浏览器访问它。例如，放置在 `pages/schedule.blade.php` 中的页面可以在浏览器中通过 `http://example.com/schedule` 访问。
 
-To quickly view a list of all of your Folio pages / routes, you may invoke the `folio:list` Artisan command:
+要快速查看所有 Folio 页面 / 路由的列表，您可以调用 `folio:list` Artisan 命令：
 
 ```shell
 php artisan folio:list
 ```
 
 <a name="nested-routes"></a>
-### Nested Routes
+### 嵌套路由
 
-You may create a nested route by creating one or more directories within one of Folio's directories. For instance, to create a page that is accessible via `/user/profile`, create a `profile.blade.php` template within the `pages/user` directory:
+您可以通过在 Folio 的某个目录中创建一个或多个目录来创建嵌套路由。例如，要创建一个可通过 `/user/profile` 访问的页面，请在 `pages/user` 目录中创建一个 `profile.blade.php` 模板：
 
 ```shell
 php artisan folio:page user/profile
@@ -115,9 +115,9 @@ php artisan folio:page user/profile
 ```
 
 <a name="index-routes"></a>
-### Index Routes
+### 索引路由
 
-Sometimes, you may wish to make a given page the "index" of a directory. By placing an `index.blade.php` template within a Folio directory, any requests to the root of that directory will be routed to that page:
+有时，您可能希望将某个页面设为目录的“索引”。通过在 Folio 目录中放置 `index.blade.php` 模板，对该目录根路径的任何请求都将被路由到该页面：
 
 ```shell
 php artisan folio:page index
@@ -128,9 +128,9 @@ php artisan folio:page users/index
 ```
 
 <a name="route-parameters"></a>
-## Route Parameters
+## 路由参数
 
-Often, you will need to have segments of the incoming request's URL injected into your page so that you can interact with them. For example, you may need to access the "ID" of the user whose profile is being displayed. To accomplish this, you may encapsulate a segment of the page's filename in square brackets:
+通常，您需要将传入请求 URL 的各个段注入到页面中，以便与它们交互。例如，您可能需要访问正在显示其个人资料的用户的“ID”。为此，您可以用方括号将页面文件名中的某个段包裹起来：
 
 ```shell
 php artisan folio:page "users/[id]"
@@ -138,7 +138,7 @@ php artisan folio:page "users/[id]"
 # pages/users/[id].blade.php → /users/1
 ```
 
-Captured segments can be accessed as variables within your Blade template:
+捕获的段可以在 Blade 模板中作为变量访问：
 
 ```html
 <div>
@@ -146,7 +146,7 @@ Captured segments can be accessed as variables within your Blade template:
 </div>
 ```
 
-To capture multiple segments, you can prefix the encapsulated segment with three dots `...`:
+要捕获多个段，您可以在被包裹的段前面加上三个点 `...`：
 
 ```shell
 php artisan folio:page "users/[...ids]"
@@ -154,7 +154,7 @@ php artisan folio:page "users/[...ids]"
 # pages/users/[...ids].blade.php → /users/1/2/3
 ```
 
-When capturing multiple segments, the captured segments will be injected into the page as an array:
+捕获多个段时，捕获的段将作为数组注入到页面中：
 
 ```html
 <ul>
@@ -165,9 +165,9 @@ When capturing multiple segments, the captured segments will be injected into th
 ```
 
 <a name="route-model-binding"></a>
-## Route Model Binding
+## 路由模型绑定
 
-If a wildcard segment of your page template's filename corresponds one of your application's Eloquent models, Folio will automatically take advantage of Laravel's route model binding capabilities and attempt to inject the resolved model instance into your page:
+如果页面模板的文件名中的通配符段与您的某个应用程序的 Eloquent 模型相对应，Folio 将自动利用 Laravel 的路由模型绑定功能，并尝试将解析后的模型实例注入到您的页面中：
 
 ```shell
 php artisan folio:page "users/[User]"
@@ -175,7 +175,7 @@ php artisan folio:page "users/[User]"
 # pages/users/[User].blade.php → /users/1
 ```
 
-Captured models can be accessed as variables within your Blade template. The model's variable name will be converted to "camel case":
+捕获的模型可以在 Blade 模板中作为变量访问。模型的变量名将被转换为“驼峰式”：
 
 ```html
 <div>
@@ -183,15 +183,15 @@ Captured models can be accessed as variables within your Blade template. The mod
 </div>
 ```
 
-#### Customizing the Key
+#### 自定义键
 
-Sometimes you may wish to resolve bound Eloquent models using a column other than `id`. To do so, you may specify the column in the page's filename. For example, a page with the filename `[Post:slug].blade.php` will attempt to resolve the bound model via the `slug` column instead of the `id` column.
+有时您可能希望使用除 `id` 之外的列来解析绑定的 Eloquent 模型。为此，您可以在页面的文件名中指定该列。例如，文件名为 `[Post:slug].blade.php` 的页面将尝试通过 `slug` 列而不是 `id` 列来解析绑定模型。
 
-On Windows, you should use `-` to separate the model name from the key: `[Post-slug].blade.php`.
+在 Windows 上，您应使用 `-` 来分隔模型名与键：`[Post-slug].blade.php`。
 
-#### Model Location
+#### 模型位置
 
-By default, Folio will search for your model within your application's `app/Models` directory. However, if needed, you may specify the fully-qualified model class name in your template's filename:
+默认情况下，Folio 会在应用程序的 `app/Models` 目录中搜索您的模型。但是，如有需要，您可以在模板的文件名中指定完全限定的模型类名：
 
 ```shell
 php artisan folio:page "users/[.App.Models.User]"
@@ -200,9 +200,9 @@ php artisan folio:page "users/[.App.Models.User]"
 ```
 
 <a name="soft-deleted-models"></a>
-### Soft Deleted Models
+### 软删除模型
 
-By default, models that have been soft deleted are not retrieved when resolving implicit model bindings. However, if you wish, you can instruct Folio to retrieve soft deleted models by invoking the `withTrashed` function within the page's template:
+默认情况下，解析隐式模型绑定时不会检索已被软删除的模型。但是，如果您愿意，可以通过在页面模板中调用 `withTrashed` 函数来指示 Folio 检索软删除的模型：
 
 ```php
 <?php
@@ -219,11 +219,11 @@ withTrashed();
 ```
 
 <a name="render-hooks"></a>
-## Render Hooks
+## 渲染钩子
 
-By default, Folio will return the content of the page's Blade template as the response to the incoming request. However, you may customize the response by invoking the `render` function within the page's template.
+默认情况下，Folio 将返回页面 Blade 模板的内容作为传入请求的响应。但是，您可以通过在页面模板中调用 `render` 函数来自定义响应。
 
-The `render` function accepts a closure which will receive the `View` instance being rendered by Folio, allowing you to add additional data to the view or customize the entire response. In addition to receiving the `View` instance, any additional route parameters or model bindings will also be provided to the `render` closure:
+`render` 函数接受一个闭包，该闭包将接收 Folio 正在渲染的 `View` 实例，允许您向视图添加额外的数据或自定义整个响应。除了接收 `View` 实例外，任何额外的路由参数或模型绑定也会被提供给 `render` 闭包：
 
 ```php
 <?php
@@ -252,9 +252,9 @@ render(function (View $view, Post $post) {
 ```
 
 <a name="named-routes"></a>
-## Named Routes
+## 命名路由
 
-You may specify a name for a given page's route using the `name` function:
+您可以使用 `name` 函数为给定页面的路由指定名称：
 
 ```php
 <?php
@@ -264,7 +264,7 @@ use function Laravel\Folio\name;
 name('users.index');
 ```
 
-Just like Laravel's named routes, you may use the `route` function to generate URLs to Folio pages that have been assigned a name:
+就像 Laravel 的命名路由一样，您可以使用 `route` 函数为已分配名称的 Folio 页面生成 URL：
 
 ```blade
 <a href="{{ route('users.index') }}">
@@ -272,16 +272,16 @@ Just like Laravel's named routes, you may use the `route` function to generate U
 </a>
 ```
 
-If the page has parameters, you may simply pass their values to the `route` function:
+如果页面有参数，您只需将其值传递给 `route` 函数：
 
 ```php
 route('users.show', ['user' => $user]);
 ```
 
 <a name="middleware"></a>
-## Middleware
+## 中间件
 
-You can apply middleware to a specific page by invoking the `middleware` function within the page's template:
+您可以通过在页面模板中调用 `middleware` 函数来将中间件应用于特定页面：
 
 ```php
 <?php
@@ -297,9 +297,9 @@ middleware(['auth', 'verified']);
 </div>
 ```
 
-Or, to assign middleware to a group of pages, you may chain the `middleware` method after invoking the `Folio::path` method.
+或者，要将中间件分配给一组页面，您可以在调用 `Folio::path` 方法之后链式调用 `middleware` 方法。
 
-To specify which pages the middleware should be applied to, the array of middleware may be keyed using the corresponding URL patterns of the pages they should be applied to. The `*` character may be utilized as a wildcard character:
+要指定中间件应应用于哪些页面，中间件数组可以使用其应应用于页面的相应 URL 模式作为键。`*` 字符可用作通配符：
 
 ```php
 use Laravel\Folio\Folio;
@@ -314,7 +314,7 @@ Folio::path(resource_path('views/pages'))->middleware([
 ]);
 ```
 
-You may include closures in the array of middleware to define inline, anonymous middleware:
+您可以在中间件数组中包含闭包，以定义内联的匿名中间件：
 
 ```php
 use Closure;
@@ -336,6 +336,6 @@ Folio::path(resource_path('views/pages'))->middleware([
 ```
 
 <a name="route-caching"></a>
-## Route Caching
+## 路由缓存
 
-When using Folio, you should always take advantage of [Laravel's route caching capabilities](/docs/{{version}}/routing#route-caching). Folio listens for the `route:cache` Artisan command to ensure that Folio page definitions and route names are properly cached for maximum performance.
+使用 Folio 时，您应始终利用 [Laravel 的路由缓存功能](/docs/{{version}}/routing#route-caching)。Folio 会监听 `route:cache` Artisan 命令，以确保 Folio 页面定义和路由名称被正确缓存，从而获得最大性能。

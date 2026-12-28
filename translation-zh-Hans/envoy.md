@@ -1,51 +1,51 @@
 # Laravel Envoy
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Writing Tasks](#writing-tasks)
-    - [Defining Tasks](#defining-tasks)
-    - [Multiple Servers](#multiple-servers)
-    - [Setup](#setup)
-    - [Variables](#variables)
-    - [Stories](#stories)
-    - [Hooks](#completion-hooks)
-- [Running Tasks](#running-tasks)
-    - [Confirming Task Execution](#confirming-task-execution)
-- [Notifications](#notifications)
+- [简介](#introduction)
+- [安装](#installation)
+- [编写任务](#writing-tasks)
+    - [定义任务](#defining-tasks)
+    - [多台服务器](#multiple-servers)
+    - [设置](#setup)
+    - [变量](#variables)
+    - [故事](#stories)
+    - [钩子](#completion-hooks)
+- [运行任务](#running-tasks)
+    - [确认任务执行](#confirming-task-execution)
+- [通知](#notifications)
     - [Slack](#slack)
     - [Discord](#discord)
     - [Telegram](#telegram)
     - [Microsoft Teams](#microsoft-teams)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Envoy](https://github.com/laravel/envoy) is a tool for executing common tasks you run on your remote servers. Using [Blade](/docs/{{version}}/blade) style syntax, you can easily set up tasks for deployment, Artisan commands, and more. Currently, Envoy only supports the Mac and Linux operating systems. However, Windows support is achievable using [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10).
+[Laravel Envoy](https://github.com/laravel/envoy) 是一个用于在你远程服务器上执行常见任务的工具。使用 [Blade](/docs/{{version}}/blade) 风格的语法，你可以轻松地为部署、Artisan 命令等设置任务。目前，Envoy 仅支持 Mac 和 Linux 操作系统。不过，借助 [WSL2](https://docs.microsoft.com/en-us/windows/wsl/install-win10) 也可以实现 Windows 支持。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-First, install Envoy into your project using the Composer package manager:
+首先，使用 Composer 包管理器将 Envoy 安装到你的项目中：
 
 ```shell
 composer require laravel/envoy --dev
 ```
 
-Once Envoy has been installed, the Envoy binary will be available in your application's `vendor/bin` directory:
+安装 Envoy 后，Envoy 二进制文件将位于你应用程序的 `vendor/bin` 目录中：
 
 ```shell
 php vendor/bin/envoy
 ```
 
 <a name="writing-tasks"></a>
-## Writing Tasks
+## 编写任务
 
 <a name="defining-tasks"></a>
-### Defining Tasks
+### 定义任务
 
-Tasks are the basic building block of Envoy. Tasks define the shell commands that should execute on your remote servers when the task is invoked. For example, you might define a task that executes the `php artisan queue:restart` command on all of your application's queue worker servers.
+任务是 Envoy 的基本构建块。任务定义了调用任务时应在远程服务器上执行的 shell 命令。例如，你可以定义一个在应用程序所有队列 worker 服务器上执行 `php artisan queue:restart` 命令的任务。
 
-All of your Envoy tasks should be defined in an `Envoy.blade.php` file at the root of your application. Here's an example to get you started:
+你所有的 Envoy 任务都应定义在应用程序根目录的 `Envoy.blade.php` 文件中。下面是一个帮助你入门的示例：
 
 ```blade
 @servers(['web' => ['user@192.168.1.1'], 'workers' => ['user@192.168.1.2']])
@@ -56,30 +56,30 @@ All of your Envoy tasks should be defined in an `Envoy.blade.php` file at the ro
 @endtask
 ```
 
-As you can see, an array of `@servers` is defined at the top of the file, allowing you to reference these servers via the `on` option of your task declarations. The `@servers` declaration should always be placed on a single line. Within your `@task` declarations, you should place the shell commands that should execute on your servers when the task is invoked.
+如你所见，文件顶部定义了一个 `@servers` 数组，使你能够通过任务声明中的 `on` 选项引用这些服务器。`@servers` 声明应始终放在单行中。在 `@task` 声明内，你应放置当调用任务时要在服务器上执行的 shell 命令。
 
 <a name="local-tasks"></a>
-#### Local Tasks
+#### 本地任务
 
-You can force a script to run on your local computer by specifying the server's IP address as `127.0.0.1`:
+你可以通过将服务器的 IP 地址指定为 `127.0.0.1` 来强制脚本在你的本地计算机上运行：
 
 ```blade
 @servers(['localhost' => '127.0.0.1'])
 ```
 
 <a name="importing-envoy-tasks"></a>
-#### Importing Envoy Tasks
+#### 导入 Envoy 任务
 
-Using the `@import` directive, you may import other Envoy files so their stories and tasks are added to yours. After the files have been imported, you may execute the tasks they contain as if they were defined in your own Envoy file:
+使用 `@import` 指令，你可以导入其他 Envoy 文件，使其故事和任务添加到你的文件中。导入文件后，你可以执行其中包含的任务，就像它们是在你自己的 Envoy 文件中定义的一样：
 
 ```blade
 @import('vendor/package/Envoy.blade.php')
 ```
 
 <a name="multiple-servers"></a>
-### Multiple Servers
+### 多台服务器
 
-Envoy allows you to easily run a task across multiple servers. First, add additional servers to your `@servers` declaration. Each server should be assigned a unique name. Once you have defined your additional servers you may list each of the servers in the task's `on` array:
+Envoy 让你可以轻松地在多台服务器上运行任务。首先，将额外的服务器添加到你的 `@servers` 声明中。每台服务器都应分配一个唯一的名称。定义好额外的服务器后，你可以在任务的 `on` 数组中列出每台服务器：
 
 ```blade
 @servers(['web-1' => '192.168.1.1', 'web-2' => '192.168.1.2'])
@@ -92,9 +92,9 @@ Envoy allows you to easily run a task across multiple servers. First, add additi
 ```
 
 <a name="parallel-execution"></a>
-#### Parallel Execution
+#### 并行执行
 
-By default, tasks will be executed on each server serially. In other words, a task will finish running on the first server before proceeding to execute on the second server. If you would like to run a task across multiple servers in parallel, add the `parallel` option to your task declaration:
+默认情况下，任务会在每台服务器上依次（串行）执行。换句话说，任务会在第一台服务器上运行完成后，才会继续在第二台服务器上执行。如果你希望并行地在多台服务器上运行任务，请在任务声明中添加 `parallel` 选项：
 
 ```blade
 @servers(['web-1' => '192.168.1.1', 'web-2' => '192.168.1.2'])
@@ -107,9 +107,9 @@ By default, tasks will be executed on each server serially. In other words, a ta
 ```
 
 <a name="setup"></a>
-### Setup
+### 设置
 
-Sometimes, you may need to execute arbitrary PHP code before running your Envoy tasks. You may use the `@setup` directive to define a block of PHP code that should execute before your tasks:
+有时，你可能需要在运行 Envoy 任务之前执行任意 PHP 代码。你可以使用 `@setup` 指令定义一个应在任务之前执行的 PHP 代码块：
 
 ```blade
 @setup
@@ -117,7 +117,7 @@ Sometimes, you may need to execute arbitrary PHP code before running your Envoy 
 @endsetup
 ```
 
-If you need to require other PHP files before your task is executed, you may use the `@include` directive at the top of your `Envoy.blade.php` file:
+如果你需要在任务执行前引入其他 PHP 文件，可以在 `Envoy.blade.php` 文件顶部使用 `@include` 指令：
 
 ```blade
 @include('vendor/autoload.php')
@@ -128,15 +128,15 @@ If you need to require other PHP files before your task is executed, you may use
 ```
 
 <a name="variables"></a>
-### Variables
+### 变量
 
-If needed, you may pass arguments to Envoy tasks by specifying them on the command line when invoking Envoy:
+如有需要，你可以在调用 Envoy 时在命令行上指定参数，将其传递给 Envoy 任务：
 
 ```shell
 php vendor/bin/envoy run deploy --branch=master
 ```
 
-You may access the options within your tasks using Blade's "echo" syntax. You may also define Blade `if` statements and loops within your tasks. For example, let's verify the presence of the `$branch` variable before executing the `git pull` command:
+你可以在任务中使用 Blade 的“echo”语法访问这些选项。你还可以在任务中定义 Blade `if` 语句和循环。例如，让我们在执行 `git pull` 命令之前验证 `$branch` 变量是否存在：
 
 ```blade
 @servers(['web' => ['user@192.168.1.1']])
@@ -153,9 +153,9 @@ You may access the options within your tasks using Blade's "echo" syntax. You ma
 ```
 
 <a name="stories"></a>
-### Stories
+### 故事
 
-Stories group a set of tasks under a single, convenient name. For instance, a `deploy` story may run the `update-code` and `install-dependencies` tasks by listing the task names within its definition:
+故事将一组任务归到一个便捷的名称之下。例如，`deploy` 故事可以通过在其定义中列出任务名称来运行 `update-code` 和 `install-dependencies` 任务：
 
 ```blade
 @servers(['web' => ['user@192.168.1.1']])
@@ -176,23 +176,23 @@ Stories group a set of tasks under a single, convenient name. For instance, a `d
 @endtask
 ```
 
-Once the story has been written, you may invoke it in the same way you would invoke a task:
+编写好故事后，你可以像调用任务一样调用它：
 
 ```shell
 php vendor/bin/envoy run deploy
 ```
 
 <a name="completion-hooks"></a>
-### Hooks
+### 钩子
 
-When tasks and stories run, a number of hooks are executed. The hook types supported by Envoy are `@before`, `@after`, `@error`, `@success`, and `@finished`. All of the code in these hooks is interpreted as PHP and executed locally, not on the remote servers that your tasks interact with.
+当任务和故事运行时，会执行若干钩子。Envoy 支持的钩子类型有 `@before`、`@after`、`@error`、`@success` 和 `@finished`。这些钩子中的所有代码都被解释为 PHP 并在本地执行，而不是在你的任务所交互的远程服务器上执行。
 
-You may define as many of each of these hooks as you like. They will be executed in the order that they appear in your Envoy script.
+你可以根据需要定义任意数量的这些钩子。它们将按照在 Envoy 脚本中出现的顺序执行。
 
 <a name="hook-before"></a>
 #### `@before`
 
-Before each task execution, all of the `@before` hooks registered in your Envoy script will execute. The `@before` hooks receive the name of the task that will be executed:
+在每次任务执行之前，Envoy 脚本中注册的所有 `@before` 钩子都会执行。`@before` 钩子接收将要执行的任务的名称：
 
 ```blade
 @before
@@ -205,7 +205,7 @@ Before each task execution, all of the `@before` hooks registered in your Envoy 
 <a name="completion-after"></a>
 #### `@after`
 
-After each task execution, all of the `@after` hooks registered in your Envoy script will execute. The `@after` hooks receive the name of the task that was executed:
+在每次任务执行之后，Envoy 脚本中注册的所有 `@after` 钩子都会执行。`@after` 钩子接收已执行的任务的名称：
 
 ```blade
 @after
@@ -218,7 +218,7 @@ After each task execution, all of the `@after` hooks registered in your Envoy sc
 <a name="completion-error"></a>
 #### `@error`
 
-After every task failure (exits with a status code greater than `0`), all of the `@error` hooks registered in your Envoy script will execute. The `@error` hooks receive the name of the task that was executed:
+在每次任务失败（以大于 `0` 的状态码退出）之后，Envoy 脚本中注册的所有 `@error` 钩子都会执行。`@error` 钩子接收已执行的任务的名称：
 
 ```blade
 @error
@@ -231,7 +231,7 @@ After every task failure (exits with a status code greater than `0`), all of the
 <a name="completion-success"></a>
 #### `@success`
 
-If all tasks have executed without errors, all of the `@success` hooks registered in your Envoy script will execute:
+如果所有任务都已无错误地执行，Envoy 脚本中注册的所有 `@success` 钩子都会执行：
 
 ```blade
 @success
@@ -242,7 +242,7 @@ If all tasks have executed without errors, all of the `@success` hooks registere
 <a name="completion-finished"></a>
 #### `@finished`
 
-After all tasks have been executed (regardless of exit status), all of the `@finished` hooks will be executed. The `@finished` hooks receive the status code of the completed task, which may be `null` or an `integer` greater than or equal to `0`:
+在所有任务执行完毕（无论退出状态如何）之后，所有 `@finished` 钩子都会执行。`@finished` 钩子接收已完成任务的状态码，该状态码可以是 `null` 或大于等于 `0` 的 `integer`：
 
 ```blade
 @finished
@@ -253,18 +253,18 @@ After all tasks have been executed (regardless of exit status), all of the `@fin
 ```
 
 <a name="running-tasks"></a>
-## Running Tasks
+## 运行任务
 
-To run a task or story that is defined in your application's `Envoy.blade.php` file, execute Envoy's `run` command, passing the name of the task or story you would like to execute. Envoy will execute the task and display the output from your remote servers as the task is running:
+要运行应用程序 `Envoy.blade.php` 文件中定义的任务或故事，请执行 Envoy 的 `run` 命令，并传入你想执行的任务或故事的名称。Envoy 将执行该任务，并在任务运行时显示来自远程服务器的输出：
 
 ```shell
 php vendor/bin/envoy run deploy
 ```
 
 <a name="confirming-task-execution"></a>
-### Confirming Task Execution
+### 确认任务执行
 
-If you would like to be prompted for confirmation before running a given task on your servers, you should add the `confirm` directive to your task declaration. This option is particularly useful for destructive operations:
+如果你希望在服务器上运行给定任务之前弹出确认提示，应在任务声明中添加 `confirm` 指令。此选项对于破坏性操作特别有用：
 
 ```blade
 @task('deploy', ['on' => 'web', 'confirm' => true])
@@ -275,14 +275,14 @@ If you would like to be prompted for confirmation before running a given task on
 ```
 
 <a name="notifications"></a>
-## Notifications
+## 通知
 
 <a name="slack"></a>
 ### Slack
 
-Envoy supports sending notifications to [Slack](https://slack.com) after each task is executed. The `@slack` directive accepts a Slack hook URL and a channel / user name. You may retrieve your webhook URL by creating an "Incoming WebHooks" integration in your Slack control panel.
+Envoy 支持在每个任务执行后向 [Slack](https://slack.com) 发送通知。`@slack` 指令接受一个 Slack 钩子 URL 以及频道 / 用户名。你可以通过在 Slack 控制面板中创建“Incoming WebHooks”集成来获取你的 webhook URL。
 
-You should pass the entire webhook URL as the first argument given to the `@slack` directive. The second argument given to the `@slack` directive should be a channel name (`#channel`) or a user name (`@user`):
+你应将完整的 webhook URL 作为传给 `@slack` 指令的第一个参数。传给 `@slack` 指令的第二个参数应为频道名称（`#channel`）或用户名（`@user`）：
 
 ```blade
 @finished
@@ -290,7 +290,7 @@ You should pass the entire webhook URL as the first argument given to the `@slac
 @endfinished
 ```
 
-By default, Envoy notifications will send a message to the notification channel describing the task that was executed. However, you may overwrite this message with your own custom message by passing a third argument to the `@slack` directive:
+默认情况下，Envoy 通知会向通知频道发送一条描述已执行任务的消息。不过，你可以通过向 `@slack` 指令传递第三个参数，用你自己的自定义消息覆盖此消息：
 
 ```blade
 @finished
@@ -301,7 +301,7 @@ By default, Envoy notifications will send a message to the notification channel 
 <a name="discord"></a>
 ### Discord
 
-Envoy also supports sending notifications to [Discord](https://discord.com) after each task is executed. The `@discord` directive accepts a Discord hook URL and a message. You may retrieve your webhook URL by creating a "Webhook" in your Server Settings and choosing which channel the webhook should post to. You should pass the entire Webhook URL into the `@discord` directive:
+Envoy 还支持在每个任务执行后向 [Discord](https://discord.com) 发送通知。`@discord` 指令接受一个 Discord 钩子 URL 和一条消息。你可以通过在服务器设置中创建一个“Webhook”并选择该 webhook 应发布到哪个频道来获取你的 webhook URL。你应将完整的 Webhook URL 传入 `@discord` 指令：
 
 ```blade
 @finished
@@ -312,7 +312,7 @@ Envoy also supports sending notifications to [Discord](https://discord.com) afte
 <a name="telegram"></a>
 ### Telegram
 
-Envoy also supports sending notifications to [Telegram](https://telegram.org) after each task is executed. The `@telegram` directive accepts a Telegram Bot ID and a Chat ID. You may retrieve your Bot ID by creating a new bot using [BotFather](https://t.me/botfather). You can retrieve a valid Chat ID using [@username_to_id_bot](https://t.me/username_to_id_bot). You should pass the entire Bot ID and Chat ID into the `@telegram` directive:
+Envoy 还支持在每个任务执行后向 [Telegram](https://telegram.org) 发送通知。`@telegram` 指令接受一个 Telegram Bot ID 和一个 Chat ID。你可以通过使用 [BotFather](https://t.me/botfather) 创建新机器人来获取你的 Bot ID。你可以使用 [@username_to_id_bot](https://t.me/username_to_id_bot) 获取有效的 Chat ID。你应将完整的 Bot ID 和 Chat ID 传入 `@telegram` 指令：
 
 ```blade
 @finished
@@ -323,7 +323,7 @@ Envoy also supports sending notifications to [Telegram](https://telegram.org) af
 <a name="microsoft-teams"></a>
 ### Microsoft Teams
 
-Envoy also supports sending notifications to [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams) after each task is executed. The `@microsoftTeams` directive accepts a Teams Webhook (required), a message, theme color (success, info, warning, error), and an array of options. You may retrieve your Teams Webhook by creating a new [incoming webhook](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook). The Teams API has many other attributes to customize your message box like title, summary, and sections. You can find more information on the [Microsoft Teams documentation](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message). You should pass the entire Webhook URL into the `@microsoftTeams` directive:
+Envoy 还支持在每个任务执行后向 [Microsoft Teams](https://www.microsoft.com/en-us/microsoft-teams) 发送通知。`@microsoftTeams` 指令接受一个 Teams Webhook（必需）、一条消息、主题色（success、info、warning、error）以及一个选项数组。你可以通过创建新的 [incoming webhook](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/add-incoming-webhook) 来获取你的 Teams Webhook。Teams API 还有许多其他属性可用于自定义你的消息框，例如 title、summary 和 sections。你可以在 [Microsoft Teams 文档](https://docs.microsoft.com/en-us/microsoftteams/platform/webhooks-and-connectors/how-to/connectors-using?tabs=cURL#example-of-connector-message) 中找到更多信息。你应将完整的 Webhook URL 传入 `@microsoftTeams` 指令：
 
 ```blade
 @finished
