@@ -1,35 +1,35 @@
 # Laravel Valet
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [Upgrading Valet](#upgrading-valet)
-- [Serving Sites](#serving-sites)
-    - [The "Park" Command](#the-park-command)
-    - [The "Link" Command](#the-link-command)
-    - [Securing Sites With TLS](#securing-sites)
-    - [Serving a Default Site](#serving-a-default-site)
-    - [Per-Site PHP Versions](#per-site-php-versions)
-- [Sharing Sites](#sharing-sites)
-    - [Sharing Sites on Your Local Network](#sharing-sites-on-your-local-network)
-- [Site Specific Environment Variables](#site-specific-environment-variables)
-- [Proxying Services](#proxying-services)
-- [Custom Valet Drivers](#custom-valet-drivers)
-    - [Local Drivers](#local-drivers)
-- [Other Valet Commands](#other-valet-commands)
-- [Valet Directories and Files](#valet-directories-and-files)
-    - [Disk Access](#disk-access)
+- [简介](#introduction)
+- [安装](#installation)
+    - [升级 Valet](#upgrading-valet)
+- [服务站点](#serving-sites)
+    - [“park” 命令](#the-park-command)
+    - [“link” 命令](#the-link-command)
+    - [使用 TLS 保护站点](#securing-sites)
+    - [服务默认站点](#serving-a-default-site)
+    - [按站点设置 PHP 版本](#per-site-php-versions)
+- [共享站点](#sharing-sites)
+    - [在本地网络上共享站点](#sharing-sites-on-your-local-network)
+- [站点特定环境变量](#site-specific-environment-variables)
+- [代理服务](#proxying-services)
+- [自定义 Valet 驱动程序](#custom-valet-drivers)
+    - [本地驱动程序](#local-drivers)
+- [其他 Valet 命令](#other-valet-commands)
+- [Valet 目录与文件](#valet-directories-and-files)
+    - [磁盘访问](#disk-access)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
 > [!NOTE]
-> Looking for an even easier way to develop Laravel applications on macOS or Windows? Check out [Laravel Herd](https://herd.laravel.com). Herd includes everything you need to get started with Laravel development, including Valet, PHP, and Composer.
+> 想要在 macOS 或 Windows 上开发 Laravel 应用程序的更简单方法吗？查看 [Laravel Herd](https://herd.laravel.com)。Herd 包含开始 Laravel 开发所需的一切，包括 Valet、PHP 和 Composer。
 
-[Laravel Valet](https://github.com/laravel/valet) is a development environment for macOS minimalists. Laravel Valet configures your Mac to always run [Nginx](https://www.nginx.com/) in the background when your machine starts. Then, using [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq), Valet proxies all requests on the `*.test` domain to point to sites installed on your local machine.
+[Laravel Valet](https://github.com/laravel/valet) 是一个为 macOS 极简主义者设计的开发环境。Laravel Valet 将您的 Mac 配置为在机器启动时始终在后台运行 [Nginx](https://www.nginx.com/)。然后，使用 [DnsMasq](https://en.wikipedia.org/wiki/Dnsmasq)，Valet 将所有对 `*.test` 域的请求代理到本地机器上安装的站点。
 
-In other words, Valet is a blazing fast Laravel development environment that uses roughly 7 MB of RAM. Valet isn't a complete replacement for [Sail](/docs/{{version}}/sail) or [Homestead](/docs/{{version}}/homestead), but provides a great alternative if you want flexible basics, prefer extreme speed, or are working on a machine with a limited amount of RAM.
+换句话说，Valet 是一个非常快速的 Laravel 开发环境，大约使用 7 MB 的 RAM。Valet 并不能完全替代 [Sail](/docs/{{version}}/sail) 或 [Homestead](/docs/{{version}}/homestead)，但如果您想要灵活的基础功能、追求极致速度，或者在一台内存有限的机器上工作，它提供了一个很好的选择。
 
-Out of the box, Valet support includes, but is not limited to:
+开箱即用，Valet 的支持包括但不限于：
 
 <style>
     #valet-support > ul {
@@ -64,49 +64,49 @@ Out of the box, Valet support includes, but is not limited to:
 
 </div>
 
-However, you may extend Valet with your own [custom drivers](#custom-valet-drivers).
+但是，您可以使用自己的[自定义驱动程序](#custom-valet-drivers)来扩展 Valet。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
 > [!WARNING]
-> Valet requires macOS and [Homebrew](https://brew.sh/). Before installation, you should make sure that no other programs such as Apache or Nginx are binding to your local machine's port 80.
+> Valet 需要 macOS 和 [Homebrew](https://brew.sh/)。在安装之前，您应确保没有其他程序（如 Apache 或 Nginx）占用本地机器的 80 端口。
 
-To get started, you first need to ensure that Homebrew is up to date using the `update` command:
+首先，您需要使用 `update` 命令确保 Homebrew 是最新的：
 
 ```shell
 brew update
 ```
 
-Next, you should use Homebrew to install PHP:
+接下来，您应该使用 Homebrew 安装 PHP：
 
 ```shell
 brew install php
 ```
 
-After installing PHP, you are ready to install the [Composer package manager](https://getcomposer.org). In addition, you should make sure the `$HOME/.composer/vendor/bin` directory is in your system's "PATH". After Composer has been installed, you may install Laravel Valet as a global Composer package:
+安装 PHP 后，您就可以安装 [Composer 包管理器](https://getcomposer.org)了。此外，您应确保 `$HOME/.composer/vendor/bin` 目录位于系统的“PATH”中。安装 Composer 后，您可以将 Laravel Valet 安装为全局 Composer 包：
 
 ```shell
 composer global require laravel/valet
 ```
 
-Finally, you may execute Valet's `install` command. This will configure and install Valet and DnsMasq. In addition, the daemons Valet depends on will be configured to launch when your system starts:
+最后，您可以执行 Valet 的 `install` 命令。这将配置并安装 Valet 和 DnsMasq。此外，Valet 依赖的守护进程将被配置为在系统启动时启动：
 
 ```shell
 valet install
 ```
 
-Once Valet is installed, try pinging any `*.test` domain on your terminal using a command such as `ping foobar.test`. If Valet is installed correctly you should see this domain responding on `127.0.0.1`.
+安装 Valet 后，尝试在终端中使用类似 `ping foobar.test` 的命令 ping 任何 `*.test` 域。如果 Valet 安装正确，您应该看到该域在 `127.0.0.1` 上响应。
 
-Valet will automatically start its required services each time your machine boots.
+每次机器启动时，Valet 都会自动启动其所需的服务。
 
 <a name="php-versions"></a>
-#### PHP Versions
+#### PHP 版本
 
 > [!NOTE]
-> Instead of modifying your global PHP version, you can instruct Valet to use per-site PHP versions via the `isolate` [command](#per-site-php-versions).
+> 您无需修改全局 PHP 版本，而是可以通过 `isolate` [命令](#per-site-php-versions)指示 Valet 使用按站点的 PHP 版本。
 
-Valet allows you to switch PHP versions using the `valet use php@version` command. Valet will install the specified PHP version via Homebrew if it is not already installed:
+Valet 允许您使用 `valet use php@version` 命令切换 PHP 版本。如果尚未安装指定的 PHP 版本，Valet 将通过 Homebrew 安装它：
 
 ```shell
 valet use php@8.2
@@ -114,54 +114,54 @@ valet use php@8.2
 valet use php
 ```
 
-You may also create a `.valetrc` file in the root of your project. The `.valetrc` file should contain the PHP version the site should use:
+您还可以在项目根目录中创建 `.valetrc` 文件。`.valetrc` 文件应包含站点应使用的 PHP 版本：
 
 ```shell
 php=php@8.2
 ```
 
-Once this file has been created, you may simply execute the `valet use` command and the command will determine the site's preferred PHP version by reading the file.
+创建此文件后，您只需执行 `valet use` 命令，该命令将通过读取文件来确定站点的首选 PHP 版本。
 
 > [!WARNING]
-> Valet only serves one PHP version at a time, even if you have multiple PHP versions installed.
+> Valet 一次只能服务一个 PHP 版本，即使您安装了多个 PHP 版本。
 
 <a name="database"></a>
-#### Database
+#### 数据库
 
-If your application needs a database, check out [DBngin](https://dbngin.com), which provides a free, all-in-one database management tool that includes MySQL, PostgreSQL, and Redis. After DBngin has been installed, you can connect to your database at `127.0.0.1` using the `root` username and an empty string for the password.
+如果您的应用程序需要数据库，请查看 [DBngin](https://dbngin.com)，它提供免费的一体化数据库管理工具，包括 MySQL、PostgreSQL 和 Redis。安装 DBngin 后，您可以使用 `root` 用户名和空字符串作为密码连接到位于 `127.0.0.1` 的数据库。
 
 <a name="resetting-your-installation"></a>
-#### Resetting Your Installation
+#### 重置您的安装
 
-If you are having trouble getting your Valet installation to run properly, executing the `composer global require laravel/valet` command followed by `valet install` will reset your installation and can solve a variety of problems. In rare cases, it may be necessary to "hard reset" Valet by executing `valet uninstall --force` followed by `valet install`.
+如果您在让 Valet 安装正常运行方面遇到问题，执行 `composer global require laravel/valet` 命令后跟 `valet install` 将重置您的安装，并可解决各种问题。在极少数情况下，可能需要通过执行 `valet uninstall --force` 后跟 `valet install` 来“硬重置”Valet。
 
 <a name="upgrading-valet"></a>
-### Upgrading Valet
+### 升级 Valet
 
-You may update your Valet installation by executing the `composer global require laravel/valet` command in your terminal. After upgrading, it is good practice to run the `valet install` command so Valet can make additional upgrades to your configuration files if necessary.
+您可以通过在终端中执行 `composer global require laravel/valet` 命令来更新 Valet 安装。升级后，运行 `valet install` 命令是个好习惯，这样 Valet 可以在必要时对您的配置文件进行额外的升级。
 
 <a name="upgrading-to-valet-4"></a>
-#### Upgrading to Valet 4
+#### 升级到 Valet 4
 
-If you're upgrading from Valet 3 to Valet 4, take the following steps to properly upgrade your Valet installation:
+如果您从 Valet 3 升级到 Valet 4，请采取以下步骤正确升级您的 Valet 安装：
 
 <div class="content-list" markdown="1">
 
-- If you've added `.valetphprc` files to customize your site's PHP version, rename each `.valetphprc` file to `.valetrc`. Then, prepend `php=` to the existing content of the `.valetrc` file.
-- Update any custom drivers to match the namespace, extension, type-hints, and return type-hints of the new driver system. You may consult Valet's [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) as an example.
-- If you use PHP 7.1 - 7.4 to serve your sites, make sure you still use Homebrew to install a version of PHP that's 8.0 or higher, as Valet will use this version, even if it's not your primary linked version, to run some of its scripts.
+- 如果您已添加 `.valetphprc` 文件来自定义站点的 PHP 版本，请将每个 `.valetphprc` 文件重命名为 `.valetrc`。然后，在 `.valetrc` 文件的现有内容前加上 `php=`。
+- 更新任何自定义驱动程序，使其与新的驱动程序系统的命名空间、扩展名、类型提示和返回类型提示匹配。您可以参考 Valet 的 [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) 作为示例。
+- 如果您使用 PHP 7.1 - 7.4 服务站点，请确保您仍然使用 Homebrew 安装 8.0 或更高版本的 PHP，因为 Valet 将使用此版本（即使它不是您的主要链接版本）来运行其一些脚本。
 
 </div>
 
 <a name="serving-sites"></a>
-## Serving Sites
+## 服务站点
 
-Once Valet is installed, you're ready to start serving your Laravel applications. Valet provides two commands to help you serve your applications: `park` and `link`.
+安装 Valet 后，您就可以开始服务您的 Laravel 应用程序了。Valet 提供两个命令来帮助您服务应用程序：`park` 和 `link`。
 
 <a name="the-park-command"></a>
-### The `park` Command
+### `park` 命令
 
-The `park` command registers a directory on your machine that contains your applications. Once the directory has been "parked" with Valet, all of the directories within that directory will be accessible in your web browser at `http://<directory-name>.test`:
+`park` 命令注册您机器上包含应用程序的目录。一旦该目录通过 Valet 被“停放”，该目录内的所有目录都可以在 Web 浏览器中通过 `http://<directory-name>.test` 访问：
 
 ```shell
 cd ~/Sites
@@ -169,12 +169,12 @@ cd ~/Sites
 valet park
 ```
 
-That's all there is to it. Now, any application you create within your "parked" directory will automatically be served using the `http://<directory-name>.test` convention. So, if your parked directory contains a directory named "laravel", the application within that directory will be accessible at `http://laravel.test`. In addition, Valet automatically allows you to access the site using wildcard subdomains (`http://foo.laravel.test`).
+就是这样。现在，您在“停放的”目录中创建的任何应用程序都将自动使用 `http://<directory-name>.test` 约定进行服务。因此，如果您停放的目录包含名为“laravel”的目录，则该目录中的应用程序可通过 `http://laravel.test` 访问。此外，Valet 自动允许您使用通配符子域（`http://foo.laravel.test`）访问站点。
 
 <a name="the-link-command"></a>
-### The `link` Command
+### `link` 命令
 
-The `link` command can also be used to serve your Laravel applications. This command is useful if you want to serve a single site in a directory and not the entire directory:
+`link` 命令也可用于服务您的 Laravel 应用程序。如果您想服务单个目录中的单个站点而不是整个目录，此命令很有用：
 
 ```shell
 cd ~/Sites/laravel
@@ -182,9 +182,9 @@ cd ~/Sites/laravel
 valet link
 ```
 
-Once an application has been linked to Valet using the `link` command, you may access the application using its directory name. So, the site that was linked in the example above may be accessed at `http://laravel.test`. In addition, Valet automatically allows you to access the site using wildcard sub-domains (`http://foo.laravel.test`).
+一旦应用程序使用 `link` 命令链接到 Valet，您就可以使用其目录名称访问该应用程序。因此，上面示例中链接的站点可以通过 `http://laravel.test` 访问。此外，Valet 自动允许您使用通配符子域（`http://foo.laravel.test`）访问站点。
 
-If you would like to serve the application at a different hostname, you may pass the hostname to the `link` command. For example, you may run the following command to make an application available at `http://application.test`:
+如果您希望在另一个主机名上服务该应用程序，可以将主机名传递给 `link` 命令。例如，您可以运行以下命令使应用程序在 `http://application.test` 可用：
 
 ```shell
 cd ~/Sites/laravel
@@ -192,19 +192,19 @@ cd ~/Sites/laravel
 valet link application
 ```
 
-Of course, you may also serve applications on subdomains using the `link` command:
+当然，您也可以使用 `link` 命令在子域上服务应用程序：
 
 ```shell
 valet link api.application
 ```
 
-You may execute the `links` command to display a list of all of your linked directories:
+您可以执行 `links` 命令来显示所有链接的目录列表：
 
 ```shell
 valet links
 ```
 
-The `unlink` command may be used to destroy the symbolic link for a site:
+`unlink` 命令可用于删除站点的符号链接：
 
 ```shell
 cd ~/Sites/laravel
@@ -213,31 +213,31 @@ valet unlink
 ```
 
 <a name="securing-sites"></a>
-### Securing Sites With TLS
+### 使用 TLS 保护站点
 
-By default, Valet serves sites over HTTP. However, if you would like to serve a site over encrypted TLS using HTTP/2, you may use the `secure` command. For example, if your site is being served by Valet on the `laravel.test` domain, you should run the following command to secure it:
+默认情况下，Valet 通过 HTTP 服务站点。但是，如果您想通过 HTTP/2 使用加密的 TLS 服务站点，您可以使用 `secure` 命令。例如，如果您的站点由 Valet 在 `laravel.test` 域上服务，您应该运行以下命令来保护它：
 
 ```shell
 valet secure laravel
 ```
 
-To "unsecure" a site and revert back to serving its traffic over plain HTTP, use the `unsecure` command. Like the `secure` command, this command accepts the hostname that you wish to unsecure:
+要“取消保护”站点并恢复通过明文 HTTP 服务其流量，请使用 `unsecure` 命令。与 `secure` 命令一样，此命令接受您希望取消保护的主机名：
 
 ```shell
 valet unsecure laravel
 ```
 
 <a name="serving-a-default-site"></a>
-### Serving a Default Site
+### 服务默认站点
 
-Sometimes, you may wish to configure Valet to serve a "default" site instead of a `404` when visiting an unknown `test` domain. To accomplish this, you may add a `default` option to your `~/.config/valet/config.json` configuration file containing the path to the site that should serve as your default site:
+有时，您可能希望配置 Valet 在访问未知的 `test` 域时服务“默认”站点而不是 `404`。为此，您可以向 `~/.config/valet/config.json` 配置文件添加 `default` 选项，其中包含应用作默认站点的站点路径：
 
     "default": "/Users/Sally/Sites/example-site",
 
 <a name="per-site-php-versions"></a>
-### Per-Site PHP Versions
+### 按站点设置 PHP 版本
 
-By default, Valet uses your global PHP installation to serve your sites. However, if you need to support multiple PHP versions across various sites, you may use the `isolate` command to specify which PHP version a particular site should use. The `isolate` command configures Valet to use the specified PHP version for the site located in your current working directory:
+默认情况下，Valet 使用您的全局 PHP 安装来服务站点。但是，如果您需要在多个站点之间支持多个 PHP 版本，您可以使用 `isolate` 命令指定特定站点应使用的 PHP 版本。`isolate` 命令配置 Valet 对位于当前工作目录中的站点使用指定的 PHP 版本：
 
 ```shell
 cd ~/Sites/example-site
@@ -245,13 +245,13 @@ cd ~/Sites/example-site
 valet isolate php@8.0
 ```
 
-If your site name does not match the name of the directory that contains it, you may specify the site name using the `--site` option:
+如果您的站点名称与其所在目录的名称不匹配，您可以使用 `--site` 选项指定站点名称：
 
 ```shell
 valet isolate php@8.0 --site="site-name"
 ```
 
-For convenience, you may use the `valet php`, `composer`, and `which-php` commands to proxy calls to the appropriate PHP CLI or tool based on the site's configured PHP version:
+为方便起见，您可以使用 `valet php`、`composer` 和 `which-php` 命令，根据站点配置的 PHP 版本将调用代理到适当的 PHP CLI 或工具：
 
 ```shell
 valet php
@@ -259,32 +259,32 @@ valet composer
 valet which-php
 ```
 
-You may execute the `isolated` command to display a list of all of your isolated sites and their PHP versions:
+您可以执行 `isolated` 命令来显示所有隔离的站点及其 PHP 版本列表：
 
 ```shell
 valet isolated
 ```
 
-To revert a site back to Valet's globally installed PHP version, you may invoke the `unisolate` command from the site's root directory:
+要将站点恢复为 Valet 全局安装的 PHP 版本，您可以从站点根目录调用 `unisolate` 命令：
 
 ```shell
 valet unisolate
 ```
 
 <a name="sharing-sites"></a>
-## Sharing Sites
+## 共享站点
 
-Valet includes a command to share your local sites with the world, providing an easy way to test your site on mobile devices or share it with team members and clients.
+Valet 包含一个命令，用于与世界共享您的本地站点，提供了一种在移动设备上测试站点或与团队成员和客户共享站点的简便方法。
 
-Out of the box, Valet supports sharing your sites via ngrok or Expose. Before sharing a site, you should update your Valet configuration using the `share-tool` command, specifying `ngrok`, `expose`, or `cloudflared`:
+开箱即用，Valet 支持通过 ngrok 或 Expose 共享您的站点。在共享站点之前，您应使用 `share-tool` 命令更新 Valet 配置，指定 `ngrok`、`expose` 或 `cloudflared`：
 
 ```shell
 valet share-tool ngrok
 ```
 
-If you choose a tool and don't have it installed via Homebrew (for ngrok and cloudflared) or Composer (for Expose), Valet will automatically prompt you to install it. Of course, both tools require you to authenticate your ngrok or Expose account before you can start sharing sites.
+如果您选择的工具尚未通过 Homebrew（对于 ngrok 和 cloudflared）或 Composer（对于 Expose）安装，Valet 会自动提示您安装它。当然，这两个工具都需要您在开始共享站点之前验证您的 ngrok 或 Expose 账户。
 
-To share a site, navigate to the site's directory in your terminal and run Valet's `share` command. A publicly accessible URL will be placed into your clipboard and is ready to paste directly into your browser or to be shared with your team:
+要共享站点，请在终端中导航到站点的目录并运行 Valet 的 `share` 命令。公开可访问的 URL 将被放入您的剪贴板，可以直接粘贴到浏览器中或与您的团队共享：
 
 ```shell
 cd ~/Sites/laravel
@@ -292,45 +292,45 @@ cd ~/Sites/laravel
 valet share
 ```
 
-To stop sharing your site, you may press `Control + C`.
+要停止共享您的站点，您可以按 `Control + C`。
 
 > [!WARNING]
-> If you're using a custom DNS server (like `1.1.1.1`), ngrok sharing may not work correctly. If this is the case on your machine, open your Mac's system settings, go to the Network settings, open the Advanced settings, then go the DNS tab and add `127.0.0.1` as your first DNS server.
+> 如果您使用自定义 DNS 服务器（如 `1.1.1.1`），ngrok 共享可能无法正常工作。如果您的机器上出现这种情况，请打开 Mac 的系统设置，转到网络设置，打开高级设置，然后转到 DNS 选项卡并将 `127.0.0.1` 添加为您的第一个 DNS 服务器。
 
 <a name="sharing-sites-via-ngrok"></a>
-#### Sharing Sites via Ngrok
+#### 通过 Ngrok 共享站点
 
-Sharing your site using ngrok requires you to [create an ngrok account](https://dashboard.ngrok.com/signup) and [set up an authentication token](https://dashboard.ngrok.com/get-started/your-authtoken). Once you have an authentication token, you can update your Valet configuration with that token:
+使用 ngrok 共享您的站点需要您[创建 ngrok 账户](https://dashboard.ngrok.com/signup)并[设置身份验证令牌](https://dashboard.ngrok.com/get-started/your-authtoken)。获得身份验证令牌后，您可以使用该令牌更新您的 Valet 配置：
 
 ```shell
 valet set-ngrok-token YOUR_TOKEN_HERE
 ```
 
 > [!NOTE]
-> You may pass additional ngrok parameters to the share command, such as `valet share --region=eu`. For more information, consult the [ngrok documentation](https://ngrok.com/docs).
+> 您可以将额外的 ngrok 参数传递给 share 命令，例如 `valet share --region=eu`。有关更多信息，请查阅 [ngrok 文档](https://ngrok.com/docs)。
 
 <a name="sharing-sites-via-expose"></a>
-#### Sharing Sites via Expose
+#### 通过 Expose 共享站点
 
-Sharing your site using Expose requires you to [create an Expose account](https://expose.dev/register) and [authenticate with Expose via your authentication token](https://expose.dev/docs/getting-started/authentication).
+使用 Expose 共享您的站点需要您[创建 Expose 账户](https://expose.dev/register)并[通过您的身份验证令牌与 Expose 进行身份验证](https://expose.dev/docs/getting-started/authentication)。
 
-You may consult the [Expose documentation](https://expose.dev/docs) for information regarding the additional command-line parameters it supports.
+您可以查阅 [Expose 文档](https://expose.dev/docs)以获取有关其支持的其他命令行参数的信息。
 
 <a name="sharing-sites-on-your-local-network"></a>
-### Sharing Sites on Your Local Network
+### 在本地网络上共享站点
 
-Valet restricts incoming traffic to the internal `127.0.0.1` interface by default so that your development machine isn't exposed to security risks from the Internet.
+默认情况下，Valet 将传入流量限制为内部 `127.0.0.1` 接口，以免您的开发机器暴露于来自 Internet 的安全风险。
 
-If you wish to allow other devices on your local network to access the Valet sites on your machine via your machine's IP address (eg: `192.168.1.10/application.test`), you will need to manually edit the appropriate Nginx configuration file for that site to remove the restriction on the `listen` directive. You should remove the `127.0.0.1:` prefix on the `listen` directive for ports 80 and 443.
+如果您希望允许本地网络上的其他设备通过您机器的 IP 地址（例如：`192.168.1.10/application.test`）访问您机器上的 Valet 站点，您需要手动编辑该站点的相应 Nginx 配置文件，以移除 `listen` 指令上的限制。您应该移除 80 和 443 端口的 `listen` 指令上的 `127.0.0.1:` 前缀。
 
-If you have not run `valet secure` on the project, you can open up network access for all non-HTTPS sites by editing the `/usr/local/etc/nginx/valet/valet.conf` file. However, if you're serving the project site over HTTPS (you have run `valet secure` for the site) then you should edit the `~/.config/valet/Nginx/app-name.test` file.
+如果您尚未对项目运行 `valet secure`，您可以通过编辑 `/usr/local/etc/nginx/valet/valet.conf` 文件来为所有非 HTTPS 站点开放网络访问。但是，如果您通过 HTTPS 服务项目站点（您已经对该站点运行了 `valet secure`），那么您应该编辑 `~/.config/valet/Nginx/app-name.test` 文件。
 
-Once you have updated your Nginx configuration, run the `valet restart` command to apply the configuration changes.
+更新 Nginx 配置后，运行 `valet restart` 命令以应用配置更改。
 
 <a name="site-specific-environment-variables"></a>
-## Site Specific Environment Variables
+## 站点特定环境变量
 
-Some applications using other frameworks may depend on server environment variables but do not provide a way for those variables to be configured within your project. Valet allows you to configure site specific environment variables by adding a `.valet-env.php` file within the root of your project. This file should return an array of site / environment variable pairs which will be added to the global `$_SERVER` array for each site specified in the array:
+使用其他框架的一些应用程序可能依赖服务器环境变量，但不提供在项目内配置这些变量的方法。Valet 允许您通过在项目根目录中添加 `.valet-env.php` 文件来配置站点特定的环境变量。此文件应返回一个站点 / 环境变量对的数组，该数组将被添加到数组中指定的每个站点的全局 `$_SERVER` 数组：
 
 ```php
 <?php
@@ -349,11 +349,11 @@ return [
 ```
 
 <a name="proxying-services"></a>
-## Proxying Services
+## 代理服务
 
-Sometimes you may wish to proxy a Valet domain to another service on your local machine. For example, you may occasionally need to run Valet while also running a separate site in Docker; however, Valet and Docker can't both bind to port 80 at the same time.
+有时您可能希望将 Valet 域代理到本地机器上的另一个服务。例如，您可能偶尔需要在运行 Valet 的同时在 Docker 中运行一个单独的站点；但是，Valet 和 Docker 不能同时绑定到 80 端口。
 
-To solve this, you may use the `proxy` command to generate a proxy. For example, you may proxy all traffic from `http://elasticsearch.test` to `http://127.0.0.1:9200`:
+要解决这个问题，您可以使用 `proxy` 命令生成代理。例如，您可以将来自 `http://elasticsearch.test` 的所有流量代理到 `http://127.0.0.1:9200`：
 
 ```shell
 # Proxy over HTTP...
@@ -363,35 +363,35 @@ valet proxy elasticsearch http://127.0.0.1:9200
 valet proxy elasticsearch http://127.0.0.1:9200 --secure
 ```
 
-You may remove a proxy using the `unproxy` command:
+您可以使用 `unproxy` 命令移除代理：
 
 ```shell
 valet unproxy elasticsearch
 ```
 
-You may use the `proxies` command to list all site configurations that are proxied:
+您可以使用 `proxies` 命令列出所有被代理的站点配置：
 
 ```shell
 valet proxies
 ```
 
 <a name="custom-valet-drivers"></a>
-## Custom Valet Drivers
+## 自定义 Valet 驱动程序
 
-You can write your own Valet "driver" to serve PHP applications running on a framework or CMS that is not natively supported by Valet. When you install Valet, a `~/.config/valet/Drivers` directory is created which contains a `SampleValetDriver.php` file. This file contains a sample driver implementation to demonstrate how to write a custom driver. Writing a driver only requires you to implement three methods: `serves`, `isStaticFile`, and `frontControllerPath`.
+您可以编写自己的 Valet“驱动程序”来服务运行在 Valet 原生不支持的框架或 CMS 上的 PHP 应用程序。安装 Valet 时，会创建一个 `~/.config/valet/Drivers` 目录，其中包含一个 `SampleValetDriver.php` 文件。此文件包含一个示例驱动程序实现，用于演示如何编写自定义驱动程序。编写驱动程序只需要您实现三个方法：`serves`、`isStaticFile` 和 `frontControllerPath`。
 
-All three methods receive the `$sitePath`, `$siteName`, and `$uri` values as their arguments. The `$sitePath` is the fully qualified path to the site being served on your machine, such as `/Users/Lisa/Sites/my-project`. The `$siteName` is the "host" / "site name" portion of the domain (`my-project`). The `$uri` is the incoming request URI (`/foo/bar`).
+所有三个方法都接收 `$sitePath`、`$siteName` 和 `$uri` 值作为参数。`$sitePath` 是您机器上正在服务的站点的完全限定路径，例如 `/Users/Lisa/Sites/my-project`。`$siteName` 是域的“主机”/“站点名称”部分（`my-project`）。`$uri` 是传入请求的 URI（`/foo/bar`）。
 
-Once you have completed your custom Valet driver, place it in the `~/.config/valet/Drivers` directory using the `FrameworkValetDriver.php` naming convention. For example, if you are writing a custom valet driver for WordPress, your filename should be `WordPressValetDriver.php`.
+完成自定义 Valet 驱动程序后，请使用 `FrameworkValetDriver.php` 命名约定将其放置在 `~/.config/valet/Drivers` 目录中。例如，如果您正在为 WordPress 编写自定义 Valet 驱动程序，您的文件名应为 `WordPressValetDriver.php`。
 
-Let's take a look at a sample implementation of each method your custom Valet driver should implement.
+让我们看一下您的自定义 Valet 驱动程序应实现的每个方法的示例实现。
 
 <a name="the-serves-method"></a>
-#### The `serves` Method
+#### `serves` 方法
 
-The `serves` method should return `true` if your driver should handle the incoming request. Otherwise, the method should return `false`. So, within this method, you should attempt to determine if the given `$sitePath` contains a project of the type you are trying to serve.
+如果您的驱动程序应处理传入请求，`serves` 方法应返回 `true`。否则，该方法应返回 `false`。因此，在此方法内，您应尝试确定给定的 `$sitePath` 是否包含您要服务的类型的项目。
 
-For example, let's imagine we are writing a `WordPressValetDriver`. Our `serves` method might look something like this:
+例如，假设我们正在编写一个 `WordPressValetDriver`。我们的 `serves` 方法可能如下所示：
 
 ```php
 /**
@@ -404,9 +404,9 @@ public function serves(string $sitePath, string $siteName, string $uri): bool
 ```
 
 <a name="the-isstaticfile-method"></a>
-#### The `isStaticFile` Method
+#### `isStaticFile` 方法
 
-The `isStaticFile` should determine if the incoming request is for a file that is "static", such as an image or a stylesheet. If the file is static, the method should return the fully qualified path to the static file on disk. If the incoming request is not for a static file, the method should return `false`:
+`isStaticFile` 应确定传入请求是否针对“静态”文件，例如图像或样式表。如果文件是静态的，该方法应返回磁盘上静态文件的完全限定路径。如果传入请求不是针对静态文件，该方法应返回 `false`：
 
 ```php
 /**
@@ -425,12 +425,12 @@ public function isStaticFile(string $sitePath, string $siteName, string $uri)
 ```
 
 > [!WARNING]
-> The `isStaticFile` method will only be called if the `serves` method returns `true` for the incoming request and the request URI is not `/`.
+> `isStaticFile` 方法仅在 `serves` 方法针对传入请求返回 `true` 且请求 URI 不为 `/` 时才会被调用。
 
 <a name="the-frontcontrollerpath-method"></a>
-#### The `frontControllerPath` Method
+#### `frontControllerPath` 方法
 
-The `frontControllerPath` method should return the fully qualified path to your application's "front controller", which is typically an "index.php" file or equivalent:
+`frontControllerPath` 方法应返回您的应用程序“前端控制器”的完全限定路径，通常是一个“index.php”文件或等效文件：
 
 ```php
 /**
@@ -443,9 +443,9 @@ public function frontControllerPath(string $sitePath, string $siteName, string $
 ```
 
 <a name="local-drivers"></a>
-### Local Drivers
+### 本地驱动程序
 
-If you would like to define a custom Valet driver for a single application, create a `LocalValetDriver.php` file in the application's root directory. Your custom driver may extend the base `ValetDriver` class or extend an existing application specific driver such as the `LaravelValetDriver`:
+如果您想为单个应用程序定义自定义 Valet 驱动程序，请在应用程序根目录中创建 `LocalValetDriver.php` 文件。您的自定义驱动程序可以扩展基类 `ValetDriver`，或扩展现有的特定于应用程序的驱动程序，例如 `LaravelValetDriver`：
 
 ```php
 use Valet\Drivers\LaravelValetDriver;
@@ -471,90 +471,90 @@ class LocalValetDriver extends LaravelValetDriver
 ```
 
 <a name="other-valet-commands"></a>
-## Other Valet Commands
+## 其他 Valet 命令
 
 <div class="overflow-auto">
 
-| Command | Description |
+| 命令 | 描述 |
 | --- | --- |
-| `valet list` | Display a list of all Valet commands. |
-| `valet diagnose` | Output diagnostics to aid in debugging Valet. |
-| `valet directory-listing` | Determine directory-listing behavior. Default is "off", which renders a 404 page for directories. |
-| `valet forget` | Run this command from a "parked" directory to remove it from the parked directory list. |
-| `valet log` | View a list of logs which are written by Valet's services. |
-| `valet paths` | View all of your "parked" paths. |
-| `valet restart` | Restart the Valet daemons. |
-| `valet start` | Start the Valet daemons. |
-| `valet stop` | Stop the Valet daemons. |
-| `valet trust` | Add sudoers files for Brew and Valet to allow Valet commands to be run without prompting for your password. |
-| `valet uninstall` | Uninstall Valet: shows instructions for manual uninstall. Pass the `--force` option to aggressively delete all of Valet's resources. |
+| `valet list` | 显示所有 Valet 命令的列表。 |
+| `valet diagnose` | 输出诊断信息以帮助调试 Valet。 |
+| `valet directory-listing` | 确定目录列表行为。默认为“关闭”，这会为目录渲染 404 页面。 |
+| `valet forget` | 从“停放的”目录中运行此命令以将其从停放的目录列表中移除。 |
+| `valet log` | 查看由 Valet 的服务写入的日志列表。 |
+| `valet paths` | 查看所有“停放的”路径。 |
+| `valet restart` | 重启 Valet 守护进程。 |
+| `valet start` | 启动 Valet 守护进程。 |
+| `valet stop` | 停止 Valet 守护进程。 |
+| `valet trust` | 为 Brew 和 Valet 添加 sudoers 文件，以允许运行 Valet 命令而无需提示输入密码。 |
+| `valet uninstall` | 卸载 Valet：显示手动卸载的说明。传递 `--force` 选项以彻底删除 Valet 的所有资源。 |
 
 </div>
 
 <a name="valet-directories-and-files"></a>
-## Valet Directories and Files
+## Valet 目录与文件
 
-You may find the following directory and file information helpful while troubleshooting issues with your Valet environment:
+在排查 Valet 环境问题期间，您可能会发现以下目录和文件信息很有用：
 
 #### `~/.config/valet`
 
-Contains all of Valet's configuration. You may wish to maintain a backup of this directory.
+包含 Valet 的所有配置。您可能希望保留此目录的备份。
 
 #### `~/.config/valet/dnsmasq.d/`
 
-This directory contains DNSMasq's configuration.
+此目录包含 DNSMasq 的配置。
 
 #### `~/.config/valet/Drivers/`
 
-This directory contains Valet's drivers. Drivers determine how a particular framework / CMS is served.
+此目录包含 Valet 的驱动程序。驱动程序决定特定框架 / CMS 的服务方式。
 
 #### `~/.config/valet/Nginx/`
 
-This directory contains all of Valet's Nginx site configurations. These files are rebuilt when running the `install` and `secure` commands.
+此目录包含 Valet 的所有 Nginx 站点配置。运行 `install` 和 `secure` 命令时会重新构建这些文件。
 
 #### `~/.config/valet/Sites/`
 
-This directory contains all of the symbolic links for your [linked projects](#the-link-command).
+此目录包含所有已[链接项目](#the-link-command)的符号链接。
 
 #### `~/.config/valet/config.json`
 
-This file is Valet's master configuration file.
+此文件是 Valet 的主配置文件。
 
 #### `~/.config/valet/valet.sock`
 
-This file is the PHP-FPM socket used by Valet's Nginx installation. This will only exist if PHP is running properly.
+此文件是 Valet 的 Nginx 安装使用的 PHP-FPM 套接字。仅在 PHP 正常运行的情况下才会存在。
 
 #### `~/.config/valet/Log/fpm-php.www.log`
 
-This file is the user log for PHP errors.
+此文件是 PHP 错误的用户日志。
 
 #### `~/.config/valet/Log/nginx-error.log`
 
-This file is the user log for Nginx errors.
+此文件是 Nginx 错误的用户日志。
 
 #### `/usr/local/var/log/php-fpm.log`
 
-This file is the system log for PHP-FPM errors.
+此文件是 PHP-FPM 错误的系统日志。
 
 #### `/usr/local/var/log/nginx`
 
-This directory contains the Nginx access and error logs.
+此目录包含 Nginx 的访问和错误日志。
 
 #### `/usr/local/etc/php/X.X/conf.d`
 
-This directory contains the `*.ini` files for various PHP configuration settings.
+此目录包含用于各种 PHP 配置设置的 `*.ini` 文件。
 
 #### `/usr/local/etc/php/X.X/php-fpm.d/valet-fpm.conf`
 
-This file is the PHP-FPM pool configuration file.
+此文件是 PHP-FPM 池配置文件。
 
 #### `~/.composer/vendor/laravel/valet/cli/stubs/secure.valet.conf`
 
-This file is the default Nginx configuration used for building SSL certificates for your sites.
+此文件是用于为您的站点构建 SSL 证书的默认 Nginx 配置。
 
 <a name="disk-access"></a>
-### Disk Access
+### 磁盘访问
 
-Since macOS 10.14, [access to some files and directories is restricted by default](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf). These restrictions include the Desktop, Documents, and Downloads directories. In addition, network volume and removable volume access is restricted. Therefore, Valet recommends your site folders are located outside of these protected locations.
+自 macOS 10.14 起，[默认情况下对某些文件和目录的访问受到限制](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf)。这些限制包括桌面、文稿和下载目录。此外，网络卷和可移动卷的访问也受到限制。因此，Valet 建议您的站点文件夹位于这些受保护位置之外。
 
-However, if you wish to serve sites from within one of those locations, you will need to give Nginx "Full Disk Access". Otherwise, you may encounter server errors or other unpredictable behavior from Nginx, especially when serving static assets. Typically, macOS will automatically prompt you to grant Nginx full access to these locations. Or, you may do so manually via `System Preferences` > `Security & Privacy` > `Privacy` and selecting `Full Disk Access`. Next, enable any `nginx` entries in the main window pane.
+但是，如果您希望从其中一个位置服务站点，您需要为 Nginx 授予“完全磁盘访问权限”。否则，您可能会遇到服务器错误或其他 Nginx 不可预测的行为，尤其是在服务静态资源时。通常，macOS 会自动提示您授予 Nginx 对这些位置的完全访问权限。或者，您可以通过 `System Preferences` > `Security & Privacy` > `Privacy` 手动执行此操作并选择 `Full Disk Access`。接下来，在主窗口窗格中启用任何 `nginx` 条目。

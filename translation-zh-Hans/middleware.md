@@ -1,33 +1,33 @@
-# Middleware
+# 中间件
 
-- [Introduction](#introduction)
-- [Defining Middleware](#defining-middleware)
-- [Registering Middleware](#registering-middleware)
-    - [Global Middleware](#global-middleware)
-    - [Assigning Middleware to Routes](#assigning-middleware-to-routes)
-    - [Middleware Groups](#middleware-groups)
-    - [Middleware Aliases](#middleware-aliases)
-    - [Sorting Middleware](#sorting-middleware)
-- [Middleware Parameters](#middleware-parameters)
-- [Terminable Middleware](#terminable-middleware)
+- [介绍](#introduction)
+- [定义中间件](#defining-middleware)
+- [注册中间件](#registering-middleware)
+    - [全局中间件](#global-middleware)
+    - [将中间件分配给路由](#assigning-middleware-to-routes)
+    - [中间件组](#middleware-groups)
+    - [中间件别名](#middleware-aliases)
+    - [中间件排序](#sorting-middleware)
+- [中间件参数](#middleware-parameters)
+- [可终止中间件](#terminable-middleware)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Middleware provide a convenient mechanism for inspecting and filtering HTTP requests entering your application. For example, Laravel includes a middleware that verifies the user of your application is authenticated. If the user is not authenticated, the middleware will redirect the user to your application's login screen. However, if the user is authenticated, the middleware will allow the request to proceed further into the application.
+中间件提供了一种便捷的机制，用于检查并过滤进入您应用程序的 HTTP 请求。例如，Laravel 包含一个中间件，用于验证您应用程序的用户是否已通过认证。如果用户未通过认证，该中间件会将用户重定向到您应用程序的登录屏幕。然而，如果用户已通过认证，该中间件将允许请求继续深入应用程序。
 
-Additional middleware can be written to perform a variety of tasks besides authentication. For example, a logging middleware might log all incoming requests to your application. A variety of middleware are included in Laravel, including middleware for authentication and CSRF protection; however, all user-defined middleware are typically located in your application's `app/Http/Middleware` directory.
+除了认证之外，还可以编写额外的中间件来执行各种任务。例如，一个日志中间件可以记录所有传入您应用程序的请求。Laravel 内置了多种中间件，包括用于认证和 CSRF 保护的中间件；不过，所有用户自定义的中间件通常位于您应用程序的 `app/Http/Middleware` 目录中。
 
 <a name="defining-middleware"></a>
-## Defining Middleware
+## 定义中间件
 
-To create a new middleware, use the `make:middleware` Artisan command:
+要创建新的中间件，请使用 `make:middleware` Artisan 命令：
 
 ```shell
 php artisan make:middleware EnsureTokenIsValid
 ```
 
-This command will place a new `EnsureTokenIsValid` class within your `app/Http/Middleware` directory. In this middleware, we will only allow access to the route if the supplied `token` input matches a specified value. Otherwise, we will redirect the users back to the `/home` URI:
+该命令将在您的 `app/Http/Middleware` 目录中放置一个新的 `EnsureTokenIsValid` 类。在这个中间件中，我们仅当提供的 `token` 输入与指定值匹配时才允许访问该路由。否则，我们会将用户重定向回 `/home` URI：
 
 ```php
 <?php
@@ -56,17 +56,17 @@ class EnsureTokenIsValid
 }
 ```
 
-As you can see, if the given `token` does not match our secret token, the middleware will return an HTTP redirect to the client; otherwise, the request will be passed further into the application. To pass the request deeper into the application (allowing the middleware to "pass"), you should call the `$next` callback with the `$request`.
+如您所见，如果给定的 `token` 不匹配我们的秘密令牌，中间件将向客户端返回 HTTP 重定向；否则，请求将被继续传递到应用程序中。要将请求更深入地传递到应用程序中（即允许中间件“通过”），您应该以 `$request` 调用 `$next` 回调。
 
-It's best to envision middleware as a series of "layers" HTTP requests must pass through before they hit your application. Each layer can examine the request and even reject it entirely.
+最好将中间件设想为 HTTP 请求在到达您的应用程序之前必须穿过的一系列“层”。每一层都可以检查请求，甚至可以完全拒绝它。
 
 > [!NOTE]
-> All middleware are resolved via the [service container](/docs/{{version}}/container), so you may type-hint any dependencies you need within a middleware's constructor.
+> 所有中间件都通过[服务容器](/docs/{{version}}/container)解析，因此您可以在中间件的构造函数中对所需的任何依赖进行类型提示。
 
 <a name="middleware-and-responses"></a>
-#### Middleware and Responses
+#### 中间件与响应
 
-Of course, a middleware can perform tasks before or after passing the request deeper into the application. For example, the following middleware would perform some task **before** the request is handled by the application:
+当然，中间件可以在将请求更深入地传递到应用程序之前或之后执行任务。例如，以下中间件将在请求被应用程序处理**之前**执行某项任务：
 
 ```php
 <?php
@@ -88,7 +88,7 @@ class BeforeMiddleware
 }
 ```
 
-However, this middleware would perform its task **after** the request is handled by the application:
+然而，这个中间件将在请求被应用程序处理**之后**执行其任务：
 
 ```php
 <?php
@@ -113,12 +113,12 @@ class AfterMiddleware
 ```
 
 <a name="registering-middleware"></a>
-## Registering Middleware
+## 注册中间件
 
 <a name="global-middleware"></a>
-### Global Middleware
+### 全局中间件
 
-If you want a middleware to run during every HTTP request to your application, you may append it to the global middleware stack in your application's `bootstrap/app.php` file:
+如果您希望中间件在每次 HTTP 请求到达您的应用程序时都运行，可以将其追加到应用程序 `bootstrap/app.php` 文件的全局中间件栈中：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -128,9 +128,9 @@ use App\Http\Middleware\EnsureTokenIsValid;
 })
 ```
 
-The `$middleware` object provided to the `withMiddleware` closure is an instance of `Illuminate\Foundation\Configuration\Middleware` and is responsible for managing the middleware assigned to your application's routes. The `append` method adds the middleware to the end of the list of global middleware. If you would like to add a middleware to the beginning of the list, you should use the `prepend` method.
+提供给 `withMiddleware` 闭包的 `$middleware` 对象是 `Illuminate\Foundation\Configuration\Middleware` 的实例，负责管理分配给应用程序路由的中间件。`append` 方法将中间件添加到全局中间件列表的末尾。如果您希望将中间件添加到列表的开头，则应使用 `prepend` 方法。
 
-If a middleware needs to run at a specific point in Laravel's default global middleware stack, you may use the `insertBefore` and `insertAfter` methods. Both methods accept the middleware already in the stack that you want to position against, followed by the middleware you want to insert:
+如果某个中间件需要在 Laravel 默认全局中间件栈的特定位置运行，您可以使用 `insertBefore` 和 `insertAfter` 方法。这两个方法都接受栈中已有的、您希望以其为参照定位的中间件，然后是您要插入的中间件：
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -145,15 +145,15 @@ use Illuminate\Http\Middleware\TrustProxies;
 })
 ```
 
-You may also pass an array of middleware as the second argument to either method.
+您也可以将中间件数组作为第二个参数传递给这两个方法中的任意一个。
 
 > [!WARNING]
-> If the middleware you are positioning against is not part of the global middleware stack, nothing will be inserted.
+> 如果您用于定位的中间件不属于全局中间件栈，则不会插入任何内容。
 
 <a name="manually-managing-laravels-default-global-middleware"></a>
-#### Manually Managing Laravel's Default Global Middleware
+#### 手动管理 Laravel 的默认全局中间件
 
-If you would like to manage Laravel's global middleware stack manually, you may provide Laravel's default stack of global middleware to the `use` method. Then, you may adjust the default middleware stack as necessary:
+如果您希望手动管理 Laravel 的全局中间件栈，可以将 Laravel 的默认全局中间件栈提供给 `use` 方法。然后，您可以按需调整默认中间件栈：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -172,9 +172,9 @@ If you would like to manage Laravel's global middleware stack manually, you may 
 ```
 
 <a name="assigning-middleware-to-routes"></a>
-### Assigning Middleware to Routes
+### 将中间件分配给路由
 
-If you would like to assign middleware to specific routes, you may invoke the `middleware` method when defining the route:
+如果您希望将中间件分配给特定路由，可以在定义路由时调用 `middleware` 方法：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -184,7 +184,7 @@ Route::get('/profile', function () {
 })->middleware(EnsureTokenIsValid::class);
 ```
 
-You may assign multiple middleware to the route by passing an array of middleware names to the `middleware` method:
+您可以通过将中间件名称数组传递给 `middleware` 方法，为路由分配多个中间件：
 
 ```php
 Route::get('/', function () {
@@ -193,9 +193,9 @@ Route::get('/', function () {
 ```
 
 <a name="excluding-middleware"></a>
-#### Excluding Middleware
+#### 排除中间件
 
-When assigning middleware to a group of routes, you may occasionally need to prevent the middleware from being applied to an individual route within the group. You may accomplish this using the `withoutMiddleware` method:
+当为路由组分配中间件时，您有时可能需要阻止该中间件应用于组内的某个单独路由。您可以使用 `withoutMiddleware` 方法来实现：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -211,7 +211,7 @@ Route::middleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-You may also exclude a given set of middleware from an entire [group](/docs/{{version}}/routing#route-groups) of route definitions:
+您也可以从整个[路由组](/docs/{{version}}/routing#route-groups)的路由定义中排除给定的一组中间件：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -223,12 +223,12 @@ Route::withoutMiddleware([EnsureTokenIsValid::class])->group(function () {
 });
 ```
 
-The `withoutMiddleware` method can only remove route middleware and does not apply to [global middleware](#global-middleware).
+`withoutMiddleware` 方法只能移除路由中间件，不适用于[全局中间件](#global-middleware)。
 
 <a name="middleware-groups"></a>
-### Middleware Groups
+### 中间件组
 
-Sometimes you may want to group several middleware under a single key to make them easier to assign to routes. You may accomplish this using the `appendToGroup` method within your application's `bootstrap/app.php` file:
+有时您可能希望将多个中间件归组到单个键下，使它们更容易分配给路由。您可以在应用程序的 `bootstrap/app.php` 文件中使用 `appendToGroup` 方法来实现：
 
 ```php
 use App\Http\Middleware\First;
@@ -247,7 +247,7 @@ use App\Http\Middleware\Second;
 })
 ```
 
-Middleware groups may be assigned to routes and controller actions using the same syntax as individual middleware:
+中间件组可以使用与单个中间件相同的语法分配给路由和控制器动作：
 
 ```php
 Route::get('/', function () {
@@ -260,13 +260,13 @@ Route::middleware(['group-name'])->group(function () {
 ```
 
 <a name="laravels-default-middleware-groups"></a>
-#### Laravel's Default Middleware Groups
+#### Laravel 的默认中间件组
 
-Laravel includes predefined `web` and `api` middleware groups that contain common middleware you may want to apply to your web and API routes. Remember, Laravel automatically applies these middleware groups to the corresponding `routes/web.php` and `routes/api.php` files:
+Laravel 包含预定义的 `web` 和 `api` 中间件组，其中包含您可能希望应用于 Web 和 API 路由的常用中间件。请记住，Laravel 会自动将这些中间件组应用于相应的 `routes/web.php` 和 `routes/api.php` 文件：
 
 <div class="overflow-auto">
 
-| The `web` Middleware Group                                |
+| `web` 中间件组                                           |
 | --------------------------------------------------------- |
 | `Illuminate\Cookie\Middleware\EncryptCookies`             |
 | `Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse` |
@@ -279,13 +279,13 @@ Laravel includes predefined `web` and `api` middleware groups that contain commo
 
 <div class="overflow-auto">
 
-| The `api` Middleware Group                         |
+| `api` 中间件组                                    |
 | -------------------------------------------------- |
 | `Illuminate\Routing\Middleware\SubstituteBindings` |
 
 </div>
 
-If you would like to append or prepend middleware to these groups, you may use the `web` and `api` methods within your application's `bootstrap/app.php` file. The `web` and `api` methods are convenient alternatives to the `appendToGroup` method:
+如果您想向这些组追加或前置中间件，可以在应用程序的 `bootstrap/app.php` 文件中使用 `web` 和 `api` 方法。`web` 和 `api` 方法是 `appendToGroup` 方法的便捷替代方案：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -302,7 +302,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-You may even replace one of Laravel's default middleware group entries with a custom middleware of your own:
+您甚至可以用自己的自定义中间件替换 Laravel 默认中间件组中的某个条目：
 
 ```php
 use App\Http\Middleware\StartCustomSession;
@@ -313,7 +313,7 @@ $middleware->web(replace: [
 ]);
 ```
 
-Or, you may remove a middleware entirely:
+或者，您可以完全移除某个中间件：
 
 ```php
 $middleware->web(remove: [
@@ -321,7 +321,7 @@ $middleware->web(remove: [
 ]);
 ```
 
-If you need a middleware to run at a particular position within a group, you may use the `insertBeforeInGroup` and `insertAfterInGroup` methods:
+如果您需要中间件在组内特定位置运行，可以使用 `insertBeforeInGroup` 和 `insertAfterInGroup` 方法：
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -331,9 +331,9 @@ $middleware->insertAfterInGroup('web', StartSession::class, EnsureUserIsSubscrib
 ```
 
 <a name="manually-managing-laravels-default-middleware-groups"></a>
-#### Manually Managing Laravel's Default Middleware Groups
+#### 手动管理 Laravel 的默认中间件组
 
-If you would like to manually manage all of the middleware within Laravel's default `web` and `api` middleware groups, you may redefine the groups entirely. The example below will define the `web` and `api` middleware groups with their default middleware, allowing you to customize them as necessary:
+如果您希望手动管理 Laravel 默认 `web` 和 `api` 中间件组中的所有中间件，您可以完全重新定义这些组。下面的示例将定义 `web` 和 `api` 中间件组及其默认中间件，并允许您按需自定义它们：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -356,12 +356,12 @@ If you would like to manually manage all of the middleware within Laravel's defa
 ```
 
 > [!NOTE]
-> By default, the `web` and `api` middleware groups are automatically applied to your application's corresponding `routes/web.php` and `routes/api.php` files by the `bootstrap/app.php` file.
+> 默认情况下，`web` 和 `api` 中间件组会由 `bootstrap/app.php` 文件自动应用于应用程序中相应的 `routes/web.php` 和 `routes/api.php` 文件。
 
 <a name="middleware-aliases"></a>
-### Middleware Aliases
+### 中间件别名
 
-You may assign aliases to middleware in your application's `bootstrap/app.php` file. Middleware aliases allow you to define a short alias for a given middleware class, which can be especially useful for middleware with long class names:
+您可以在应用程序的 `bootstrap/app.php` 文件中为中间件分配别名。中间件别名允许您为给定的中间件类定义一个简短的别名，这对于类名较长的中间件尤其有用：
 
 ```php
 use App\Http\Middleware\EnsureUserIsSubscribed;
@@ -373,7 +373,7 @@ use App\Http\Middleware\EnsureUserIsSubscribed;
 })
 ```
 
-Once the middleware alias has been defined in your application's `bootstrap/app.php` file, you may use the alias when assigning the middleware to routes:
+在应用程序的 `bootstrap/app.php` 文件中定义中间件别名后，您可以在将中间件分配给路由时使用该别名：
 
 ```php
 Route::get('/profile', function () {
@@ -381,11 +381,11 @@ Route::get('/profile', function () {
 })->middleware('subscribed');
 ```
 
-For convenience, some of Laravel's built-in middleware are aliased by default. For example, the `auth` middleware is an alias for the `Illuminate\Auth\Middleware\Authenticate` middleware. Below is a list of the default middleware aliases:
+为方便起见，Laravel 内置的一些中间件默认带有别名。例如，`auth` 中间件是 `Illuminate\Auth\Middleware\Authenticate` 中间件的别名。以下是默认中间件别名的列表：
 
 <div class="overflow-auto">
 
-| Alias              | Middleware                                                                                                    |
+| 别名               | 中间件                                                                                                        |
 | ------------------ | ------------------------------------------------------------------------------------------------------------- |
 | `auth`             | `Illuminate\Auth\Middleware\Authenticate`                                                                     |
 | `auth.basic`       | `Illuminate\Auth\Middleware\AuthenticateWithBasicAuth`                                                        |
@@ -397,15 +397,15 @@ For convenience, some of Laravel's built-in middleware are aliased by default. F
 | `precognitive`     | `Illuminate\Foundation\Http\Middleware\HandlePrecognitiveRequests`                                            |
 | `signed`           | `Illuminate\Routing\Middleware\ValidateSignature`                                                             |
 | `subscribed`       | `\Spark\Http\Middleware\VerifyBillableIsSubscribed`                                                           |
-| `throttle`         | `Illuminate\Routing\Middleware\ThrottleRequests` or `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` |
+| `throttle`         | `Illuminate\Routing\Middleware\ThrottleRequests` 或 `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` |
 | `verified`         | `Illuminate\Auth\Middleware\EnsureEmailIsVerified`                                                            |
 
 </div>
 
 <a name="sorting-middleware"></a>
-### Sorting Middleware
+### 中间件排序
 
-Rarely, you may need your middleware to execute in a specific order but not have control over their order when they are assigned to the route. In these situations, you may specify your middleware priority using the `priority` method in your application's `bootstrap/app.php` file:
+极少情况下，您可能需要中间件以特定顺序执行，但又无法控制它们分配给路由时的顺序。在这些情况下，您可以在应用程序的 `bootstrap/app.php` 文件中使用 `priority` 方法指定中间件优先级：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -426,7 +426,7 @@ Rarely, you may need your middleware to execute in a specific order but not have
 })
 ```
 
-If you would like to add middleware to the existing priority list without replacing it, you may use the `prependToPriorityList` or `appendToPriorityList` methods. The `prependToPriorityList` method inserts the given middleware before another middleware, while the `appendToPriorityList` method inserts it after another middleware:
+如果您希望在不替换现有优先级列表的情况下向其添加中间件，可以使用 `prependToPriorityList` 或 `appendToPriorityList` 方法。`prependToPriorityList` 方法将给定的中间件插入到另一个中间件之前，而 `appendToPriorityList` 方法将其插入到另一个中间件之后：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -442,14 +442,14 @@ If you would like to add middleware to the existing priority list without replac
 })
 ```
 
-The `before` and `after` arguments may also be an array of middleware classes.
+`before` 和 `after` 参数也可以是中间件类的数组。
 
 <a name="middleware-parameters"></a>
-## Middleware Parameters
+## 中间件参数
 
-Middleware can also receive additional parameters. For example, if your application needs to verify that the authenticated user has a given "role" before performing a given action, you could create an `EnsureUserHasRole` middleware that receives a role name as an additional argument.
+中间件还可以接收额外的参数。例如，如果您的应用程序需要在执行某个给定动作之前验证已认证的用户是否具有给定的“角色”，您可以创建一个 `EnsureUserHasRole` 中间件，它接收角色名称作为额外参数。
 
-Additional middleware parameters will be passed to the middleware after the `$next` argument:
+额外的中间件参数将在 `$next` 参数之后传递给中间件：
 
 ```php
 <?php
@@ -478,7 +478,7 @@ class EnsureUserHasRole
 }
 ```
 
-Middleware parameters may be specified when defining the route by separating the middleware name and parameters with a `:`:
+可以在定义路由时指定中间件参数，使用 `:` 分隔中间件名称和参数：
 
 ```php
 use App\Http\Middleware\EnsureUserHasRole;
@@ -488,7 +488,7 @@ Route::put('/post/{id}', function (string $id) {
 })->middleware(EnsureUserHasRole::class.':editor');
 ```
 
-Multiple parameters may be delimited by commas:
+多个参数可以用逗号分隔：
 
 ```php
 Route::put('/post/{id}', function (string $id) {
@@ -497,9 +497,9 @@ Route::put('/post/{id}', function (string $id) {
 ```
 
 <a name="terminable-middleware"></a>
-## Terminable Middleware
+## 可终止中间件
 
-Sometimes a middleware may need to do some work after the HTTP response has been sent to the browser. If you define a `terminate` method on your middleware and your web server is using [FastCGI](https://www.php.net/manual/en/install.fpm.php), the `terminate` method will automatically be called after the response is sent to the browser:
+有时中间件可能需要在 HTTP 响应已发送到浏览器之后执行一些工作。如果您在中间件上定义了 `terminate` 方法，并且您的 Web 服务器使用 [FastCGI](https://www.php.net/manual/en/install.fpm.php)，那么在响应发送到浏览器之后，`terminate` 方法将被自动调用：
 
 ```php
 <?php
@@ -532,9 +532,9 @@ class TerminatingMiddleware
 }
 ```
 
-The `terminate` method should receive both the request and the response. Once you have defined a terminable middleware, you should add it to the list of routes or global middleware in your application's `bootstrap/app.php` file.
+`terminate` 方法应同时接收请求和响应。定义了可终止中间件后，您应该将其添加到应用程序 `bootstrap/app.php` 文件中的路由或全局中间件列表中。
 
-When calling the `terminate` method on your middleware, Laravel will resolve a fresh instance of the middleware from the [service container](/docs/{{version}}/container). If you would like to use the same middleware instance when the `handle` and `terminate` methods are called, register the middleware with the container using the container's `singleton` method. Typically this should be done in the `register` method of your `AppServiceProvider`:
+在中间件上调用 `terminate` 方法时，Laravel 将从[服务容器](/docs/{{version}}/container)中解析一个全新的中间件实例。如果您希望在调用 `handle` 和 `terminate` 方法时使用同一个中间件实例，请使用容器的 `singleton` 方法将该中间件注册到容器中。通常，这应该在 `AppServiceProvider` 的 `register` 方法中完成：
 
 ```php
 use App\Http\Middleware\TerminatingMiddleware;

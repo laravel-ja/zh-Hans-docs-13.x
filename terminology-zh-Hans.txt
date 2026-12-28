@@ -109,3 +109,8 @@
 # log channel = 通道（日志。配信・Slack 等の channel = 频道は別） / log stack = 日志堆栈 / processor = 处理器
 # header layout = header 布局 / inset・floating は英語のまま
 #
+# 翻訳中に確定した用語（第14波・2026-12-29）
+# park = 停放（コードの park は英語のまま）/ driver = 驱动程序 / front controller = 前端控制器 / daemon = 守护进程
+# terminable middleware = 可终止中间件 / middleware stack = 中间件栈 / abilities（token）= 能力
+# pipelining = 管道命令 / scheme（接続設定）= 连接方案 / client-side sharding = 客户端分片
+#

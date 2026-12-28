@@ -1,74 +1,74 @@
 # Laravel Sanctum
 
-- [Introduction](#introduction)
-    - [How it Works](#how-it-works)
-- [Installation](#installation)
-- [Configuration](#configuration)
-    - [Overriding Default Models](#overriding-default-models)
-- [API Token Authentication](#api-token-authentication)
-    - [Issuing API Tokens](#issuing-api-tokens)
-    - [Token Abilities](#token-abilities)
-    - [Protecting Routes](#protecting-routes)
-    - [Revoking Tokens](#revoking-tokens)
-    - [Token Expiration](#token-expiration)
-- [SPA Authentication](#spa-authentication)
-    - [Configuration](#spa-configuration)
-    - [Authenticating](#spa-authenticating)
-    - [Protecting Routes](#protecting-spa-routes)
-    - [Authorizing Private Broadcast Channels](#authorizing-private-broadcast-channels)
-- [Mobile Application Authentication](#mobile-application-authentication)
-    - [Issuing API Tokens](#issuing-mobile-api-tokens)
-    - [Protecting Routes](#protecting-mobile-api-routes)
-    - [Revoking Tokens](#revoking-mobile-api-tokens)
-- [Testing](#testing)
+- [简介](#introduction)
+    - [工作原理](#how-it-works)
+- [安装](#installation)
+- [配置](#configuration)
+    - [覆盖默认模型](#overriding-default-models)
+- [API 令牌认证](#api-token-authentication)
+    - [签发 API 令牌](#issuing-api-tokens)
+    - [令牌能力](#token-abilities)
+    - [保护路由](#protecting-routes)
+    - [撤销令牌](#revoking-tokens)
+    - [令牌过期](#token-expiration)
+- [SPA 认证](#spa-authentication)
+    - [配置](#spa-configuration)
+    - [认证](#spa-authenticating)
+    - [保护路由](#protecting-spa-routes)
+    - [授权私有广播频道](#authorizing-private-broadcast-channels)
+- [移动应用程序认证](#mobile-application-authentication)
+    - [签发 API 令牌](#issuing-mobile-api-tokens)
+    - [保护路由](#protecting-mobile-api-routes)
+    - [撤销令牌](#revoking-mobile-api-tokens)
+- [测试](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Sanctum](https://github.com/laravel/sanctum) provides a featherweight authentication system for SPAs (single page applications), mobile applications, and simple, token based APIs. Sanctum allows each user of your application to generate multiple API tokens for their account. These tokens may be granted abilities / scopes which specify which actions the tokens are allowed to perform.
+[Laravel Sanctum](https://github.com/laravel/sanctum) 为 SPA（单页应用程序）、移动应用程序以及简单的基于令牌的 API 提供了一套轻量级的认证系统。Sanctum 允许您应用程序中的每个用户为其账户生成多个 API 令牌。这些令牌可以被授予能力 / 作用域，用于指定令牌被允许执行哪些操作。
 
 <a name="how-it-works"></a>
-### How it Works
+### 工作原理
 
-Laravel Sanctum exists to solve two separate problems. Let's discuss each before digging deeper into the library.
+Laravel Sanctum 存在的目的是解决两个独立的问题。在深入探讨这个库之前，我们先逐个讨论这些问题。
 
 <a name="how-it-works-api-tokens"></a>
-#### API Tokens
+#### API 令牌
 
-First, Sanctum is a simple package you may use to issue API tokens to your users without the complication of OAuth. This feature is inspired by GitHub and other applications which issue "personal access tokens". For example, imagine the "account settings" of your application has a screen where a user may generate an API token for their account. You may use Sanctum to generate and manage those tokens. These tokens typically have a very long expiration time (years), but may be manually revoked by the user anytime.
+首先，Sanctum 是一个简单的包，您可以用它向用户签发 API 令牌，而无需应对 OAuth 的复杂性。此功能的灵感来自 GitHub 以及其他签发“个人访问令牌”的应用程序。例如，假设您的应用程序的“账户设置”中有一个屏幕，用户可以在其中为其账户生成 API 令牌。您可以使用 Sanctum 来生成和管理这些令牌。这些令牌通常具有非常长的过期时间（数年），但用户可以随时手动撤销它们。
 
-Laravel Sanctum offers this feature by storing user API tokens in a single database table and authenticating incoming HTTP requests via the `Authorization` header which should contain a valid API token.
+Laravel Sanctum 通过将用户 API 令牌存储在单个数据库表中，并借助 `Authorization` 标头（其中应包含有效的 API 令牌）对传入的 HTTP 请求进行认证，从而实现此功能。
 
 <a name="how-it-works-spa-authentication"></a>
-#### SPA Authentication
+#### SPA 认证
 
-Second, Sanctum exists to offer a simple way to authenticate single page applications (SPAs) that need to communicate with a Laravel powered API. These SPAs might exist in the same repository as your Laravel application or might be an entirely separate repository, such as an SPA created using Next.js or Nuxt.
+其次，Sanctum 旨在提供一种简单的方式来认证需要与 Laravel 驱动的 API 通信的单页应用程序（SPA）。这些 SPA 可能与您的 Laravel 应用程序位于同一个仓库中，也可能位于完全独立的仓库中，例如使用 Next.js 或 Nuxt 创建的 SPA。
 
-For this feature, Sanctum does not use tokens of any kind. Instead, Sanctum uses Laravel's built-in cookie based session authentication services. Typically, Sanctum utilizes Laravel's `web` authentication guard to accomplish this. This provides the benefits of CSRF protection, session authentication, as well as protects against leakage of the authentication credentials via XSS.
+对于此功能，Sanctum 不使用任何类型的令牌。相反，Sanctum 使用 Laravel 内置的基于 cookie 的会话认证服务。通常，Sanctum 会利用 Laravel 的 `web` 认证守卫来实现这一点。这带来了 CSRF 保护、会话认证的好处，同时还能防止认证凭据通过 XSS 泄露。
 
-Sanctum will only attempt to authenticate using cookies when the incoming request originates from your own SPA frontend. When Sanctum examines an incoming HTTP request, it will first check for an authentication cookie and, if none is present, Sanctum will then examine the `Authorization` header for a valid API token.
+仅当传入请求来自您自己的 SPA 前端时，Sanctum 才会尝试使用 cookie 进行认证。当 Sanctum 检查传入的 HTTP 请求时，它会首先检查认证 cookie，如果不存在，Sanctum 随后会检查 `Authorization` 标头中是否有有效的 API 令牌。
 
 > [!NOTE]
-> It is perfectly fine to use Sanctum only for API token authentication or only for SPA authentication. Just because you use Sanctum does not mean you are required to use both features it offers.
+> 仅将 Sanctum 用于 API 令牌认证或仅用于 SPA 认证是完全可以的。使用了 Sanctum 并不意味着您必须使用它提供的两项功能。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-You may install Laravel Sanctum via the `install:api` Artisan command:
+您可以通过 `install:api` Artisan 命令安装 Laravel Sanctum：
 
 ```shell
 php artisan install:api
 ```
 
-Next, if you plan to utilize Sanctum to authenticate an SPA, please refer to the [SPA Authentication](#spa-authentication) section of this documentation.
+接下来，如果您计划利用 Sanctum 来认证 SPA，请参阅本文档的 [SPA 认证](#spa-authentication) 部分。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
 <a name="overriding-default-models"></a>
-### Overriding Default Models
+### 覆盖默认模型
 
-Although not typically required, you are free to extend the `PersonalAccessToken` model used internally by Sanctum:
+虽然通常不需要，但您可以自由扩展 Sanctum 内部使用的 `PersonalAccessToken` 模型：
 
 ```php
 use Laravel\Sanctum\PersonalAccessToken as SanctumPersonalAccessToken;
@@ -79,7 +79,7 @@ class PersonalAccessToken extends SanctumPersonalAccessToken
 }
 ```
 
-Then, you may instruct Sanctum to use your custom model via the `usePersonalAccessTokenModel` method provided by Sanctum. Typically, you should call this method in the `boot` method of your application's `AppServiceProvider` file:
+然后，您可以通过 Sanctum 提供的 `usePersonalAccessTokenModel` 方法指示 Sanctum 使用您的自定义模型。通常，您应该在应用程序的 `AppServiceProvider` 文件的 `boot` 方法中调用此方法：
 
 ```php
 use App\Models\Sanctum\PersonalAccessToken;
@@ -95,17 +95,17 @@ public function boot(): void
 ```
 
 <a name="api-token-authentication"></a>
-## API Token Authentication
+## API 令牌认证
 
 > [!NOTE]
-> You should not use API tokens to authenticate your own first-party SPA. Instead, use Sanctum's built-in [SPA authentication features](#spa-authentication).
+> 您不应使用 API 令牌来认证您自己的第一方 SPA。相反，请使用 Sanctum 内置的 [SPA 认证功能](#spa-authentication)。
 
 <a name="issuing-api-tokens"></a>
-### Issuing API Tokens
+### 签发 API 令牌
 
-Sanctum allows you to issue API tokens / personal access tokens that may be used to authenticate API requests to your application. When making requests using API tokens, the token should be included in the `Authorization` header as a `Bearer` token.
+Sanctum 允许您签发 API 令牌 / 个人访问令牌，这些令牌可用于认证发送到您应用程序的 API 请求。使用 API 令牌发出请求时，令牌应作为 `Bearer` 令牌包含在 `Authorization` 标头中。
 
-To begin issuing tokens for users, your User model should use the `Laravel\Sanctum\HasApiTokens` trait:
+要开始为用户签发令牌，您的 User 模型应使用 `Laravel\Sanctum\HasApiTokens` trait：
 
 ```php
 use Laravel\Sanctum\HasApiTokens;
@@ -116,7 +116,7 @@ class User extends Authenticatable
 }
 ```
 
-To issue a token, you may use the `createToken` method. The `createToken` method returns a `Laravel\Sanctum\NewAccessToken` instance. API tokens are hashed using SHA-256 hashing before being stored in your database, but you may access the plain-text value of the token using the `plainTextToken` property of the `NewAccessToken` instance. You should display this value to the user immediately after the token has been created:
+要签发令牌，您可以使用 `createToken` 方法。`createToken` 方法返回一个 `Laravel\Sanctum\NewAccessToken` 实例。API 令牌在存入数据库之前会使用 SHA-256 哈希进行哈希处理，但您可以使用 `NewAccessToken` 实例的 `plainTextToken` 属性访问令牌的纯文本值。您应该在令牌创建后立即向用户显示此值：
 
 ```php
 use Illuminate\Http\Request;
@@ -128,7 +128,7 @@ Route::post('/tokens/create', function (Request $request) {
 });
 ```
 
-You may access all of the user's tokens using the `tokens` Eloquent relationship provided by the `HasApiTokens` trait:
+您可以使用 `HasApiTokens` trait 提供的 `tokens` Eloquent 关系访问该用户的所有令牌：
 
 ```php
 foreach ($user->tokens as $token) {
@@ -137,15 +137,15 @@ foreach ($user->tokens as $token) {
 ```
 
 <a name="token-abilities"></a>
-### Token Abilities
+### 令牌能力
 
-Sanctum allows you to assign "abilities" to tokens. Abilities serve a similar purpose as OAuth's "scopes". You may pass an array of string abilities as the second argument to the `createToken` method:
+Sanctum 允许您为令牌分配“能力”。能力的作用类似于 OAuth 的“作用域”。您可以将字符串能力数组作为第二个参数传递给 `createToken` 方法：
 
 ```php
 return $user->createToken('token-name', ['server:update'])->plainTextToken;
 ```
 
-When handling an incoming request authenticated by Sanctum, you may determine if the token has a given ability using the `tokenCan` or `tokenCant` methods:
+在处理由 Sanctum 认证的传入请求时，您可以使用 `tokenCan` 或 `tokenCant` 方法判断令牌是否具有给定能力：
 
 ```php
 if ($user->tokenCan('server:update')) {
@@ -158,9 +158,9 @@ if ($user->tokenCant('server:update')) {
 ```
 
 <a name="token-ability-middleware"></a>
-#### Token Ability Middleware
+#### 令牌能力中间件
 
-Sanctum also includes two middleware that may be used to verify that an incoming request is authenticated with a token that has been granted a given ability. To get started, define the following middleware aliases in your application's `bootstrap/app.php` file:
+Sanctum 还包含两个中间件，可用于验证传入请求是否由已被授予给定能力的令牌进行认证。首先，在您应用程序的 `bootstrap/app.php` 文件中定义以下中间件别名：
 
 ```php
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
@@ -174,7 +174,7 @@ use Laravel\Sanctum\Http\Middleware\CheckForAnyAbility;
 })
 ```
 
-The `abilities` middleware may be assigned to a route to verify that the incoming request's token has all of the listed abilities:
+可以将 `abilities` 中间件分配给路由，以验证传入请求的令牌具有列表中列出的所有能力：
 
 ```php
 Route::get('/orders', function () {
@@ -182,7 +182,7 @@ Route::get('/orders', function () {
 })->middleware(['auth:sanctum', 'abilities:check-status,place-orders']);
 ```
 
-The `ability` middleware may be assigned to a route to verify that the incoming request's token has *at least one* of the listed abilities:
+可以将 `ability` 中间件分配给路由，以验证传入请求的令牌具有列表中列出的*至少一个*能力：
 
 ```php
 Route::get('/orders', function () {
@@ -191,27 +191,27 @@ Route::get('/orders', function () {
 ```
 
 <a name="first-party-ui-initiated-requests"></a>
-#### First-Party UI Initiated Requests
+#### 第一方 UI 发起的请求
 
-For convenience, the `tokenCan` method will always return `true` if the incoming authenticated request was from your first-party SPA and you are using Sanctum's built-in [SPA authentication](#spa-authentication).
+为方便起见，如果传入的已认证请求来自您的第一方 SPA，并且您正在使用 Sanctum 内置的 [SPA 认证](#spa-authentication)，`tokenCan` 方法将始终返回 `true`。
 
-However, this does not necessarily mean that your application has to allow the user to perform the action. Typically, your application's [authorization policies](/docs/{{version}}/authorization#creating-policies) will determine if the token has been granted the permission to perform the abilities as well as check that the user instance itself should be allowed to perform the action.
+然而，这并不一定意味着您的应用程序必须允许用户执行该操作。通常，您应用程序的 [授权策略](/docs/{{version}}/authorization#creating-policies) 将确定令牌是否已被授予执行这些能力的权限，并检查用户实例本身是否应被允许执行该操作。
 
-For example, if we imagine an application that manages servers, this might mean checking that the token is authorized to update servers **and** that the server belongs to the user:
+例如，假设有一个管理服务器的应用程序，这可能意味着检查令牌是否有权更新服务器**并且**该服务器属于该用户：
 
 ```php
 return $request->user()->id === $server->user_id &&
        $request->user()->tokenCan('server:update');
 ```
 
-At first, allowing the `tokenCan` method to be called and always return `true` for first-party UI initiated requests may seem strange; however, it is convenient to be able to always assume an API token is available and can be inspected via the `tokenCan` method. By taking this approach, you may always call the `tokenCan` method within your application's authorization policies without worrying about whether the request was triggered from your application's UI or was initiated by one of your API's third-party consumers.
+起初，允许调用 `tokenCan` 方法并让它对第一方 UI 发起的请求始终返回 `true` 可能看起来很奇怪；然而，能够始终假设存在可用的 API 令牌并可通过 `tokenCan` 方法进行检查是很方便的。采用这种方法，您可以在应用程序的授权策略中始终调用 `tokenCan` 方法，而无需担心请求是由您的应用程序 UI 触发的，还是由您的 API 的第三方消费者发起的。
 
 <a name="protecting-routes"></a>
-### Protecting Routes
+### 保护路由
 
-To protect routes so that all incoming requests must be authenticated, you should attach the `sanctum` authentication guard to your protected routes within your `routes/web.php` and `routes/api.php` route files. This guard will ensure that incoming requests are authenticated as either stateful, cookie authenticated requests or contain a valid API token header if the request is from a third party.
+要保护路由，使所有传入请求都必须通过认证，您应在 `routes/web.php` 和 `routes/api.php` 路由文件中将 `sanctum` 认证守卫附加到受保护的路由上。该守卫将确保传入请求要么被认证为有状态、基于 cookie 认证的请求，要么在请求来自第三方时包含有效的 API 令牌标头。
 
-You may be wondering why we suggest that you authenticate the routes within your application's `routes/web.php` file using the `sanctum` guard. Remember, Sanctum will first attempt to authenticate incoming requests using Laravel's typical session authentication cookie. If that cookie is not present then Sanctum will attempt to authenticate the request using a token in the request's `Authorization` header. In addition, authenticating all requests using Sanctum ensures that we may always call the `tokenCan` method on the currently authenticated user instance:
+您可能会疑惑为什么我们建议您在应用程序的 `routes/web.php` 文件中使用 `sanctum` 守卫来认证路由。请记住，Sanctum 会首先尝试使用 Laravel 典型的会话认证 cookie 来认证传入请求。如果该 cookie 不存在，Sanctum 将尝试使用请求 `Authorization` 标头中的令牌来认证请求。此外，使用 Sanctum 认证所有请求可以确保我们始终能在当前已认证的用户实例上调用 `tokenCan` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -222,9 +222,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="revoking-tokens"></a>
-### Revoking Tokens
+### 撤销令牌
 
-You may "revoke" tokens by deleting them from your database using the `tokens` relationship that is provided by the `Laravel\Sanctum\HasApiTokens` trait:
+您可以通过使用 `Laravel\Sanctum\HasApiTokens` trait 提供的 `tokens` 关系从数据库中删除令牌来“撤销”令牌：
 
 ```php
 // Revoke all tokens...
@@ -238,15 +238,15 @@ $user->tokens()->where('id', $tokenId)->delete();
 ```
 
 <a name="token-expiration"></a>
-### Token Expiration
+### 令牌过期
 
-By default, Sanctum tokens never expire and may only be invalidated by [revoking the token](#revoking-tokens). However, if you would like to configure an expiration time for your application's API tokens, you may do so via the `expiration` configuration option defined in your application's `sanctum` configuration file. This configuration option defines the number of minutes until an issued token will be considered expired:
+默认情况下，Sanctum 令牌永不过期，只能通过[撤销令牌](#revoking-tokens)来使其失效。但是，如果您想为应用程序的 API 令牌配置过期时间，可以通过应用程序 `sanctum` 配置文件中定义的 `expiration` 配置选项来实现。此配置选项定义了已签发令牌被视为过期之前的分钟数：
 
 ```php
 'expiration' => 525600,
 ```
 
-If you would like to specify the expiration time of each token independently, you may do so by providing the expiration time as the third argument to the `createToken` method:
+如果您想分别指定每个令牌的过期时间，可以将过期时间作为第三个参数传递给 `createToken` 方法：
 
 ```php
 return $user->createToken(
@@ -254,7 +254,7 @@ return $user->createToken(
 )->plainTextToken;
 ```
 
-If you have configured a token expiration time for your application, you may also wish to [schedule a task](/docs/{{version}}/scheduling) to prune your application's expired tokens. Thankfully, Sanctum includes a `sanctum:prune-expired` Artisan command that you may use to accomplish this. For example, you may configure a scheduled task to delete all expired token database records that have been expired for at least 24 hours:
+如果您已为应用程序配置了令牌过期时间，您可能还希望[调度一个任务](/docs/{{version}}/scheduling)来修剪应用程序中已过期的令牌。幸运的是，Sanctum 包含一个 `sanctum:prune-expired` Artisan 命令，您可以使用它来完成此操作。例如，您可以配置一个计划任务，删除所有已过期至少 24 小时的过期令牌数据库记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -263,32 +263,32 @@ Schedule::command('sanctum:prune-expired --hours=24')->daily();
 ```
 
 <a name="spa-authentication"></a>
-## SPA Authentication
+## SPA 认证
 
-Sanctum also exists to provide a simple method of authenticating single page applications (SPAs) that need to communicate with a Laravel powered API. These SPAs might exist in the same repository as your Laravel application or might be an entirely separate repository.
+Sanctum 的存在也是为了提供一种简单的方法来认证需要与 Laravel 驱动的 API 通信的单页应用程序（SPA）。这些 SPA 可能与您的 Laravel 应用程序位于同一个仓库中，也可能位于完全独立的仓库中。
 
-For this feature, Sanctum does not use tokens of any kind. Instead, Sanctum uses Laravel's built-in cookie based session authentication services. This approach to authentication provides the benefits of CSRF protection, session authentication, as well as protects against leakage of the authentication credentials via XSS.
+对于此功能，Sanctum 不使用任何类型的令牌。相反，Sanctum 使用 Laravel 内置的基于 cookie 的会话认证服务。这种认证方式带来了 CSRF 保护、会话认证的好处，同时还能防止认证凭据通过 XSS 泄露。
 
 > [!WARNING]
-> In order to authenticate, your SPA and API must share the same top-level domain. However, they may be placed on different subdomains. Additionally, you should ensure that you send the `Accept: application/json` header and either the `Referer` or `Origin` header with your request.
+> 为了进行认证，您的 SPA 和 API 必须共享相同的顶级域名。不过，它们可以放置在不同的子域上。此外，您应确保请求中发送 `Accept: application/json` 标头以及 `Referer` 或 `Origin` 标头。
 
 <a name="spa-configuration"></a>
-### Configuration
+### 配置
 
 <a name="configuring-your-first-party-domains"></a>
-#### Configuring Your First-Party Domains
+#### 配置第一方域
 
-First, you should configure which domains your SPA will be making requests from. You may configure these domains using the `stateful` configuration option in your `sanctum` configuration file. This configuration setting determines which domains will maintain "stateful" authentication using Laravel session cookies when making requests to your API.
+首先，您应该配置您的 SPA 将从哪些域发出请求。您可以使用 `sanctum` 配置文件中的 `stateful` 配置选项来配置这些域。此配置设置决定了在向您的 API 发出请求时，哪些域将使用 Laravel 会话 cookie 维持“有状态”认证。
 
-To assist you in setting up your first-party stateful domains, Sanctum provides two helper functions that you can include in the configuration. First, `Sanctum::currentApplicationUrlWithPort()` will return the current application URL from the `APP_URL` environment variable, and `Sanctum::currentRequestHost()` will inject a placeholder into the stateful domain list which, at runtime, will be replaced by the host from the current request so that all requests with the same domain are considered stateful.
+为了帮助您设置第一方有状态域，Sanctum 提供了两个辅助函数，您可以将其包含在配置中。首先，`Sanctum::currentApplicationUrlWithPort()` 将返回来自 `APP_URL` 环境变量的当前应用程序 URL，而 `Sanctum::currentRequestHost()` 将在有状态域列表中注入一个占位符，该占位符在运行时会替换为当前请求的主机，以便同一域的所有请求都被视为有状态的。
 
 > [!WARNING]
-> If you are accessing your application via a URL that includes a port (`127.0.0.1:8000`), you should ensure that you include the port number with the domain.
+> 如果您通过包含端口的 URL（`127.0.0.1:8000`）访问应用程序，您应确保将端口号包含在域中。
 
 <a name="sanctum-middleware"></a>
-#### Sanctum Middleware
+#### Sanctum 中间件
 
-Next, you should instruct Laravel that incoming requests from your SPA can authenticate using Laravel's session cookies, while still allowing requests from third parties or mobile applications to authenticate using API tokens. This can be easily accomplished by invoking the `statefulApi` middleware method in your application's `bootstrap/app.php` file:
+接下来，您应该指示 Laravel，来自您 SPA 的传入请求可以使用 Laravel 的会话 cookie 进行认证，同时仍允许来自第三方或移动应用程序的请求使用 API 令牌进行认证。这可以通过在应用程序的 `bootstrap/app.php` 文件中调用 `statefulApi` 中间件方法轻松实现：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -297,38 +297,38 @@ Next, you should instruct Laravel that incoming requests from your SPA can authe
 ```
 
 <a name="cors-and-cookies"></a>
-#### CORS and Cookies
+#### CORS 和 Cookie
 
-If you are having trouble authenticating with your application from an SPA that executes on a separate subdomain, you have likely misconfigured your CORS (Cross-Origin Resource Sharing) or session cookie settings.
+如果您在从运行于单独子域的 SPA 认证您的应用程序时遇到问题，您可能错误地配置了 CORS（跨域资源共享）或会话 cookie 设置。
 
-The `config/cors.php` configuration file is not published by default. If you need to customize Laravel's CORS options, you should publish the complete `cors` configuration file using the `config:publish` Artisan command:
+`config/cors.php` 配置文件默认不会发布。如果您需要自定义 Laravel 的 CORS 选项，您应使用 `config:publish` Artisan 命令发布完整的 `cors` 配置文件：
 
 ```shell
 php artisan config:publish cors
 ```
 
-Next, you should ensure that your application's CORS configuration is returning the `Access-Control-Allow-Credentials` header with a value of `True`. This may be accomplished by setting the `supports_credentials` option within your application's `config/cors.php` configuration file to `true`.
+接下来，您应确保应用程序的 CORS 配置返回值为 `True` 的 `Access-Control-Allow-Credentials` 标头。这可以通过将应用程序 `config/cors.php` 配置文件中的 `supports_credentials` 选项设置为 `true` 来实现。
 
-In addition, you should enable the `withCredentials` and `withXSRFToken` options on your application's global `axios` instance. This can be performed in your `resources/js/app.js` file. If you are not using Axios to make HTTP requests from your frontend, you should perform the equivalent configuration on your own HTTP client:
+此外，您应在应用程序的全局 `axios` 实例上启用 `withCredentials` 和 `withXSRFToken` 选项。这可以在您的 `resources/js/app.js` 文件中完成。如果您不使用 Axios 从前端发出 HTTP 请求，您应在自己的 HTTP 客户端上执行等效配置：
 
 ```js
 axios.defaults.withCredentials = true;
 axios.defaults.withXSRFToken = true;
 ```
 
-Finally, you should ensure your application's session cookie domain configuration supports any subdomain of your root domain. You may accomplish this by prefixing the domain with a leading `.` within your application's `config/session.php` configuration file:
+最后，您应确保应用程序的会话 cookie 域配置支持根域的任何子域。您可以通过在应用程序的 `config/session.php` 配置文件中为域添加前导 `.` 来实现这一点：
 
 ```php
 'domain' => '.domain.com',
 ```
 
 <a name="spa-authenticating"></a>
-### Authenticating
+### 认证
 
 <a name="csrf-protection"></a>
-#### CSRF Protection
+#### CSRF 保护
 
-To authenticate your SPA, your SPA's "login" page should first make a request to the `/sanctum/csrf-cookie` endpoint to initialize CSRF protection for the application:
+要认证您的 SPA，您的 SPA 的“登录”页面应首先向 `/sanctum/csrf-cookie` 端点发出请求，以初始化应用程序的 CSRF 保护：
 
 ```js
 axios.get('/sanctum/csrf-cookie').then(response => {
@@ -336,26 +336,26 @@ axios.get('/sanctum/csrf-cookie').then(response => {
 });
 ```
 
-During this request, Laravel will set an `XSRF-TOKEN` cookie containing the current CSRF token. This token should then be URL decoded and passed in an `X-XSRF-TOKEN` header on subsequent requests, which some HTTP client libraries like Axios and the Angular HttpClient will do automatically for you. If your JavaScript HTTP library does not set the value for you, you will need to manually set the `X-XSRF-TOKEN` header to match the URL decoded value of the `XSRF-TOKEN` cookie that is set by this route.
+在此请求期间，Laravel 会设置一个包含当前 CSRF 令牌的 `XSRF-TOKEN` cookie。然后，该令牌应进行 URL 解码，并在后续请求中通过 `X-XSRF-TOKEN` 标头传递，某些 HTTP 客户端库（如 Axios 和 Angular HttpClient）会自动为您完成此操作。如果您的 JavaScript HTTP 库未为您设置该值，您将需要手动设置 `X-XSRF-TOKEN` 标头，使其与本路由设置的 `XSRF-TOKEN` cookie 的 URL 解码值相匹配。
 
 <a name="logging-in"></a>
-#### Logging In
+#### 登录
 
-Once CSRF protection has been initialized, you should make a `POST` request to your Laravel application's `/login` route. This `/login` route may be [implemented manually](/docs/{{version}}/authentication#authenticating-users) or using a headless authentication package like [Laravel Fortify](/docs/{{version}}/fortify).
+一旦初始化了 CSRF 保护，您应该向 Laravel 应用程序的 `/login` 路由发出 `POST` 请求。此 `/login` 路由可以[手动实现](/docs/{{version}}/authentication#authenticating-users)，也可以使用无头认证包（如 [Laravel Fortify](/docs/{{version}}/fortify)）来实现。
 
-If the login request is successful, you will be authenticated and subsequent requests to your application's routes will automatically be authenticated via the session cookie that the Laravel application issued to your client. In addition, since your application already made a request to the `/sanctum/csrf-cookie` route, subsequent requests should automatically receive CSRF protection as long as your JavaScript HTTP client sends the value of the `XSRF-TOKEN` cookie in the `X-XSRF-TOKEN` header.
+如果登录请求成功，您将通过认证，并且之后向您的应用程序路由发出的请求将自动通过 Laravel 应用程序发给您客户端的会话 cookie 进行认证。此外，由于您的应用程序已经向 `/sanctum/csrf-cookie` 路由发出了请求，只要您的 JavaScript HTTP 客户端在 `X-XSRF-TOKEN` 标头中发送 `XSRF-TOKEN` cookie 的值，后续请求应自动获得 CSRF 保护。
 
-Of course, if your user's session expires due to lack of activity, subsequent requests to the Laravel application may receive a 401 or 419 HTTP error response. In this case, you should redirect the user to your SPA's login page.
+当然，如果由于缺乏活动导致用户会话过期，后续对 Laravel 应用程序的请求可能会收到 401 或 419 HTTP 错误响应。在这种情况下，您应该将用户重定向到您 SPA 的登录页面。
 
-Since this approach to SPA authentication is session based, you may use Laravel's standard authentication services, including ["remember me"](/docs/{{version}}/authentication#remembering-users) functionality.
+由于这种 SPA 认证方法基于会话，您可以使用 Laravel 的标准认证服务，包括[“记住我”](/docs/{{version}}/authentication#remembering-users)功能。
 
 > [!WARNING]
-> You are free to write your own `/login` endpoint; however, you should ensure that it authenticates the user using the standard, [session based authentication services that Laravel provides](/docs/{{version}}/authentication#authenticating-users). Typically, this means using the `web` authentication guard.
+> 您可以自由编写自己的 `/login` 端点；但是，您应确保它使用 Laravel 提供的标准、[基于会话的认证服务](/docs/{{version}}/authentication#authenticating-users)来认证用户。通常，这意味着使用 `web` 认证守卫。
 
 <a name="protecting-spa-routes"></a>
-### Protecting Routes
+### 保护路由
 
-To protect routes so that all incoming requests must be authenticated, you should attach the `sanctum` authentication guard to your API routes within your `routes/api.php` file. This guard will ensure that incoming requests are authenticated as either stateful authenticated requests from your SPA or contain a valid API token header if the request is from a third party:
+要保护路由，使所有传入请求都必须通过认证，您应在 `routes/api.php` 文件中将 `sanctum` 认证守卫附加到您的 API 路由上。该守卫将确保传入请求被认证为来自您 SPA 的有状态认证请求，或者在请求来自第三方时包含有效的 API 令牌标头：
 
 ```php
 use Illuminate\Http\Request;
@@ -366,9 +366,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="authorizing-private-broadcast-channels"></a>
-### Authorizing Private Broadcast Channels
+### 授权私有广播频道
 
-If your SPA needs to authenticate with [private / presence broadcast channels](/docs/{{version}}/broadcasting#authorizing-channels), you should remove the `channels` entry from the `withRouting` method contained in your application's `bootstrap/app.php` file. Instead, you should invoke the `withBroadcasting` method so that you may specify the correct middleware for your application's broadcasting routes:
+如果您的 SPA 需要向[私有 / 存在广播频道](/docs/{{version}}/broadcasting#authorizing-channels)进行认证，您应从应用程序的 `bootstrap/app.php` 文件中包含的 `withRouting` 方法中移除 `channels` 条目。相反，您应该调用 `withBroadcasting` 方法，以便可以为应用程序的广播路由指定正确的中间件：
 
 ```php
 return Application::configure(basePath: dirname(__DIR__))
@@ -383,7 +383,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->create();
 ```
 
-Next, in order for Pusher's authorization requests to succeed, you will need to provide a custom Pusher `authorizer` when initializing [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation). This allows your application to configure Pusher to use the `axios` instance that is [properly configured for cross-domain requests](#cors-and-cookies):
+接下来，为了使 Pusher 的授权请求成功，您需要在初始化 [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation) 时提供自定义的 Pusher `authorizer`。这允许您的应用程序配置 Pusher 使用[已为跨域请求正确配置](#cors-and-cookies)的 `axios` 实例：
 
 ```js
 window.Echo = new Echo({
@@ -411,16 +411,16 @@ window.Echo = new Echo({
 ```
 
 <a name="mobile-application-authentication"></a>
-## Mobile Application Authentication
+## 移动应用程序认证
 
-You may also use Sanctum tokens to authenticate your mobile application's requests to your API. The process for authenticating mobile application requests is similar to authenticating third-party API requests; however, there are small differences in how you will issue the API tokens.
+您还可以使用 Sanctum 令牌来认证移动应用程序向您的 API 发出的请求。认证移动应用程序请求的过程与认证第三方 API 请求的过程类似；但是，在如何签发 API 令牌方面存在一些细微差别。
 
 <a name="issuing-mobile-api-tokens"></a>
-### Issuing API Tokens
+### 签发 API 令牌
 
-To get started, create a route that accepts the user's email / username, password, and device name, then exchanges those credentials for a new Sanctum token. The "device name" given to this endpoint is for informational purposes and may be any value you wish. In general, the device name value should be a name the user would recognize, such as "Nuno's iPhone 17".
+首先，创建一个路由，接受用户的电子邮件 / 用户名、密码和设备名称，然后使用这些凭据交换新的 Sanctum 令牌。提供给此端点的“设备名称”仅用于提供信息，可以是您希望的任何值。通常，设备名称值应是用户能够识别的名称，例如“Nuno 的 iPhone 17”。
 
-Typically, you will make a request to the token endpoint from your mobile application's "login" screen. The endpoint will return the plain-text API token which may then be stored on the mobile device and used to make additional API requests:
+通常，您会从移动应用程序的“登录”屏幕向令牌端点发出请求。该端点将返回纯文本 API 令牌，之后可以将其存储在移动设备上，并用于发出其他 API 请求：
 
 ```php
 use App\Models\User;
@@ -447,15 +447,15 @@ Route::post('/sanctum/token', function (Request $request) {
 });
 ```
 
-When the mobile application uses the token to make an API request to your application, it should pass the token in the `Authorization` header as a `Bearer` token.
+当移动应用程序使用令牌向您的应用程序发出 API 请求时，它应将令牌作为 `Bearer` 令牌传递到 `Authorization` 标头中。
 
 > [!NOTE]
-> When issuing tokens for a mobile application, you are also free to specify [token abilities](#token-abilities).
+> 为移动应用程序签发令牌时，您也可以自由指定[令牌能力](#token-abilities)。
 
 <a name="protecting-mobile-api-routes"></a>
-### Protecting Routes
+### 保护路由
 
-As previously documented, you may protect routes so that all incoming requests must be authenticated by attaching the `sanctum` authentication guard to the routes:
+如前文所述，您可以通过将 `sanctum` 认证守卫附加到路由上来保护路由，使所有传入请求都必须通过认证：
 
 ```php
 Route::get('/user', function (Request $request) {
@@ -464,9 +464,9 @@ Route::get('/user', function (Request $request) {
 ```
 
 <a name="revoking-mobile-api-tokens"></a>
-### Revoking Tokens
+### 撤销令牌
 
-To allow users to revoke API tokens issued to mobile devices, you may list them by name, along with a "Revoke" button, within an "account settings" portion of your web application's UI. When the user clicks the "Revoke" button, you can delete the token from the database. Remember, you can access a user's API tokens via the `tokens` relationship provided by the `Laravel\Sanctum\HasApiTokens` trait:
+为了让用户能够撤销签发给移动设备的 API 令牌，您可以在 Web 应用程序 UI 的“账户设置”部分中按名称列出这些令牌，并配有一个“撤销”按钮。当用户点击“撤销”按钮时，您可以从数据库中删除该令牌。请记住，您可以通过 `Laravel\Sanctum\HasApiTokens` trait 提供的 `tokens` 关系访问用户的 API 令牌：
 
 ```php
 // Revoke all tokens...
@@ -477,9 +477,9 @@ $user->tokens()->where('id', $tokenId)->delete();
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-While testing, the `Sanctum::actingAs` method may be used to authenticate a user and specify which abilities should be granted to their token:
+在测试时，可以使用 `Sanctum::actingAs` 方法来认证用户，并指定应授予其令牌的能力：
 
 ```php tab=Pest
 use App\Models\User;
@@ -514,7 +514,7 @@ public function test_task_list_can_be_retrieved(): void
 }
 ```
 
-If you would like to grant all abilities to the token, you should include `*` in the ability list provided to the `actingAs` method:
+如果您希望将所有权能授予令牌，应在传递给 `actingAs` 方法的能力列表中包含 `*`：
 
 ```php
 Sanctum::actingAs(

@@ -1,32 +1,32 @@
 # Redis
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Clusters](#clusters)
+- [简介](#introduction)
+- [配置](#configuration)
+    - [集群](#clusters)
     - [Predis](#predis)
     - [PhpRedis](#phpredis)
-- [Interacting With Redis](#interacting-with-redis)
-    - [Transactions](#transactions)
-    - [Pipelining Commands](#pipelining-commands)
-- [Pub / Sub](#pubsub)
+- [与 Redis 交互](#interacting-with-redis)
+    - [事务](#transactions)
+    - [管道命令](#pipelining-commands)
+- [发布 / 订阅](#pubsub)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Redis](https://redis.io) is an open source, advanced key-value store. It is often referred to as a data structure server since keys can contain [strings](https://redis.io/docs/latest/develop/data-types/strings/), [hashes](https://redis.io/docs/latest/develop/data-types/hashes/), [lists](https://redis.io/docs/latest/develop/data-types/lists/), [sets](https://redis.io/docs/latest/develop/data-types/sets/), and [sorted sets](https://redis.io/docs/latest/develop/data-types/sorted-sets/).
+[Redis](https://redis.io) 是一个开源的、高级的键值存储。由于键可以包含[字符串](https://redis.io/docs/latest/develop/data-types/strings/)、[哈希](https://redis.io/docs/latest/develop/data-types/hashes/)、[列表](https://redis.io/docs/latest/develop/data-types/lists/)、[集合](https://redis.io/docs/latest/develop/data-types/sets/)和[有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)，因此它通常被称为数据结构服务器。
 
-Before using Redis with Laravel, we encourage you to install and use the [PhpRedis](https://github.com/phpredis/phpredis) PHP extension via PECL. The extension is more complex to install compared to "user-land" PHP packages but may yield better performance for applications that make heavy use of Redis. If you are using [Laravel Sail](/docs/{{version}}/sail), this extension is already installed in your application's Docker container.
+在与 Laravel 一起使用 Redis 之前，我们建议您通过 PECL 安装并使用 [PhpRedis](https://github.com/phpredis/phpredis) PHP 扩展。与“用户态”PHP 包相比，该扩展的安装更加复杂，但对于大量使用 Redis 的应用程序，它可能会带来更好的性能。如果您正在使用 [Laravel Sail](/docs/{{version}}/sail)，该扩展已安装在您应用程序的 Docker 容器中。
 
-If you are unable to install the PhpRedis extension, you may install the `predis/predis` package via Composer. Predis is a Redis client written entirely in PHP and does not require any additional extensions:
+如果您无法安装 PhpRedis 扩展，可以通过 Composer 安装 `predis/predis` 包。Predis 是一个完全用 PHP 编写的 Redis 客户端，不需要任何额外的扩展：
 
 ```shell
 composer require predis/predis
 ```
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-You may configure your application's Redis settings via the `config/database.php` configuration file. Within this file, you will see a `redis` array containing the Redis servers utilized by your application:
+您可以通过 `config/database.php` 配置文件来配置应用程序的 Redis 设置。在该文件中，您将看到一个 `redis` 数组，其中包含应用程序所使用的 Redis 服务器：
 
 ```php
 'redis' => [
@@ -59,7 +59,7 @@ You may configure your application's Redis settings via the `config/database.php
 ],
 ```
 
-Each Redis server defined in your configuration file is required to have a name, host, and a port unless you define a single URL to represent the Redis connection:
+配置文件中定义的每个 Redis 服务器都必须有名称、主机和端口，除非您定义一个 URL 来表示该 Redis 连接：
 
 ```php
 'redis' => [
@@ -83,25 +83,25 @@ Each Redis server defined in your configuration file is required to have a name,
 ```
 
 <a name="key-prefixes"></a>
-#### Key Prefixes
+#### 键前缀
 
-Laravel prefixes every key it stores in Redis using the `prefix` option of your Redis configuration. By default, this prefix is derived from your application's name. If several instances of the same application share a Redis server, such as a production and a staging environment hosted on the same machine, they will use the same prefix and read each other's data. For example, the queue worker of one instance may process jobs that were dispatched by another instance.
+Laravel 会使用 Redis 配置中的 `prefix` 选项为它存储在 Redis 中的每个键添加前缀。默认情况下，该前缀派生自应用程序的名称。如果同一个应用程序的多个实例共享一个 Redis 服务器，例如托管在同一台机器上的生产环境和预发布环境，它们将使用相同的前缀并读取彼此的数据。例如，一个实例的队列 worker 可能会处理由另一个实例分发的任务。
 
-To avoid this, give each instance a unique prefix using the `REDIS_PREFIX` environment variable, or point each instance to its own Redis databases using the `REDIS_DB` and `REDIS_CACHE_DB` environment variables:
+为避免这种情况，请使用 `REDIS_PREFIX` 环境变量为每个实例指定唯一的前缀，或者使用 `REDIS_DB` 和 `REDIS_CACHE_DB` 环境变量将每个实例指向各自独立的 Redis 数据库：
 
 ```ini
 REDIS_PREFIX=laravel-staging-database-
 ```
 
-If your application uses [Horizon](/docs/{{version}}/horizon), Horizon stores its own data under a separate prefix, which may be configured using the `HORIZON_PREFIX` environment variable.
+如果您的应用程序使用了 [Horizon](/docs/{{version}}/horizon)，Horizon 会在单独的前缀下存储自己的数据，可以使用 `HORIZON_PREFIX` 环境变量进行配置。
 
 > [!WARNING]
-> Changing the prefix of an existing application will cause any queued jobs and cached values stored under the previous prefix to be ignored.
+> 更改现有应用程序的前缀将导致之前前缀下存储的所有队列任务和缓存值被忽略。
 
 <a name="configuring-the-connection-scheme"></a>
-#### Configuring the Connection Scheme
+#### 配置连接方案
 
-By default, Redis clients will use the `tcp` scheme when connecting to your Redis servers; however, you may use TLS / SSL encryption by specifying a `scheme` configuration option in your Redis server's configuration array:
+默认情况下，Redis 客户端在连接到 Redis 服务器时会使用 `tcp` 方案；不过，您可以在 Redis 服务器配置数组中指定 `scheme` 配置选项来使用 TLS / SSL 加密：
 
 ```php
 'default' => [
@@ -116,9 +116,9 @@ By default, Redis clients will use the `tcp` scheme when connecting to your Redi
 ```
 
 <a name="clusters"></a>
-### Clusters
+### 集群
 
-If your application is utilizing a cluster of Redis servers, you should define these clusters within a `clusters` key of your Redis configuration. This configuration key does not exist by default so you will need to create it within your application's `config/database.php` configuration file:
+如果您的应用程序使用 Redis 服务器集群，您应该在 Redis 配置的 `clusters` 键中定义这些集群。该配置键默认不存在，因此您需要在应用程序的 `config/database.php` 配置文件中创建它：
 
 ```php
 'redis' => [
@@ -147,11 +147,11 @@ If your application is utilizing a cluster of Redis servers, you should define t
 ],
 ```
 
-By default, Laravel will use native Redis clustering since the `options.cluster` configuration value is set to `redis`. Redis clustering is a great default option, as it gracefully handles failover.
+默认情况下，Laravel 会使用原生 Redis 集群，因为 `options.cluster` 配置值设置为 `redis`。Redis 集群是一个很好的默认选项，因为它能够优雅地处理故障转移。
 
-Laravel also supports client-side sharding when using Predis. However, client-side sharding does not handle failover; therefore, it is primarily suited for transient cached data that is available from another primary data store.
+使用 Predis 时，Laravel 还支持客户端分片。但是，客户端分片不处理故障转移；因此，它主要适用于可以从另一个主数据存储获取的临时缓存数据。
 
-If you would like to use client-side sharding instead of native Redis clustering, you may remove the `options.cluster` configuration value within your application's `config/database.php` configuration file:
+如果您希望使用客户端分片而不是原生 Redis 集群，可以移除应用程序 `config/database.php` 配置文件中的 `options.cluster` 配置值：
 
 ```php
 'redis' => [
@@ -169,7 +169,7 @@ If you would like to use client-side sharding instead of native Redis clustering
 <a name="predis"></a>
 ### Predis
 
-If you would like your application to interact with Redis via the Predis package, you should ensure the `REDIS_CLIENT` environment variable's value is `predis`:
+如果您希望应用程序通过 Predis 包与 Redis 交互，应确保 `REDIS_CLIENT` 环境变量的值为 `predis`：
 
 ```php
 'redis' => [
@@ -180,7 +180,7 @@ If you would like your application to interact with Redis via the Predis package
 ],
 ```
 
-In addition to the default configuration options, Predis supports additional [connection parameters](https://github.com/nrk/predis/wiki/Connection-Parameters) that may be defined for each of your Redis servers. To utilize these additional configuration options, add them to your Redis server configuration in your application's `config/database.php` configuration file:
+除了默认配置选项外，Predis 还支持额外的[连接参数](https://github.com/nrk/predis/wiki/Connection-Parameters)，可以为每个 Redis 服务器定义。要使用这些额外的配置选项，请将它们添加到应用程序 `config/database.php` 配置文件的 Redis 服务器配置中：
 
 ```php
 'default' => [
@@ -197,7 +197,7 @@ In addition to the default configuration options, Predis supports additional [co
 <a name="phpredis"></a>
 ### PhpRedis
 
-By default, Laravel will use the PhpRedis extension to communicate with Redis. The client that Laravel will use to communicate with Redis is dictated by the value of the `redis.client` configuration option, which typically reflects the value of the `REDIS_CLIENT` environment variable:
+默认情况下，Laravel 会使用 PhpRedis 扩展与 Redis 通信。Laravel 用于与 Redis 通信的客户端由 `redis.client` 配置选项的值决定，该值通常反映 `REDIS_CLIENT` 环境变量的值：
 
 ```php
 'redis' => [
@@ -208,7 +208,7 @@ By default, Laravel will use the PhpRedis extension to communicate with Redis. T
 ],
 ```
 
-In addition to the default configuration options, PhpRedis supports the following additional connection parameters: `name`, `persistent`, `persistent_id`, `prefix`, `read_timeout`, `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, `backoff_cap`, `timeout`, and `context`. You may add any of these options to your Redis server configuration in the `config/database.php` configuration file:
+除了默认配置选项外，PhpRedis 还支持以下额外的连接参数：`name`、`persistent`、`persistent_id`、`prefix`、`read_timeout`、`retry_interval`、`max_retries`、`backoff_algorithm`、`backoff_base`、`backoff_cap`、`timeout` 和 `context`。您可以将其中任何选项添加到 `config/database.php` 配置文件中的 Redis 服务器配置：
 
 ```php
 'default' => [
@@ -227,9 +227,9 @@ In addition to the default configuration options, PhpRedis supports the followin
 ```
 
 <a name="retry-and-backoff-configuration"></a>
-#### Retry and Backoff Configuration
+#### 重试与退避配置
 
-The `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, and `backoff_cap` options may be used to configure how the PhpRedis client should attempt to reconnect to a Redis server. The following backoff algorithms are supported: `default`, `decorrelated_jitter`, `equal_jitter`, `exponential`, `uniform`, and `constant`:
+`retry_interval`、`max_retries`、`backoff_algorithm`、`backoff_base` 和 `backoff_cap` 选项可用于配置 PhpRedis 客户端应如何尝试重新连接到 Redis 服务器。支持以下退避算法：`default`、`decorrelated_jitter`、`equal_jitter`、`exponential`、`uniform` 和 `constant`：
 
 ```php
 'default' => [
@@ -246,7 +246,7 @@ The `retry_interval`, `max_retries`, `backoff_algorithm`, `backoff_base`, and `b
 ],
 ```
 
-Laravel automatically retries safe read commands once after a transient connection failure. You may use the `command_retries` option to configure the number of retries for all Redis commands:
+在短暂的连接失败后，Laravel 会自动重试安全的读取命令一次。您可以使用 `command_retries` 选项来配置所有 Redis 命令的重试次数：
 
 ```php
 'default' => [
@@ -255,7 +255,7 @@ Laravel automatically retries safe read commands once after a transient connecti
 ],
 ```
 
-Predis 3.4.0 and later supports built-in retry and backoff configuration via the `Retry` class. You may configure retries using the `max_retries` option and configure the backoff strategy using the `retry` option. The `retry` option should be an array keyed by one of the following strategy classes: `NoBackoff`, `EqualBackoff`, or `ExponentialBackoff`:
+Predis 3.4.0 及更高版本通过 `Retry` 类内置支持重试与退避配置。您可以使用 `max_retries` 选项配置重试次数，并使用 `retry` 选项配置退避策略。`retry` 选项应是一个以以下策略类之一作为键的数组：`NoBackoff`、`EqualBackoff` 或 `ExponentialBackoff`：
 
 ```php
 use Predis\Retry\Strategy\ExponentialBackoff;
@@ -274,7 +274,7 @@ use Predis\Retry\Strategy\ExponentialBackoff;
 ],
 ```
 
-When using Predis with a Redis cluster, you may define retry configuration in the `parameters` option of your cluster configuration:
+在将 Predis 与 Redis 集群一起使用时，您可以在集群配置的 `parameters` 选项中定义重试配置：
 
 ```php
 use Predis\Retry\Strategy\NoBackoff;
@@ -297,9 +297,9 @@ use Predis\Retry\Strategy\NoBackoff;
 ```
 
 <a name="unix-socket-connections"></a>
-#### Unix Socket Connections
+#### Unix Socket 连接
 
-Redis connections can also be configured to use Unix sockets instead of TCP. This can offer improved performance by eliminating TCP overhead for connections to Redis instances on the same server as your application. To configure Redis to use a Unix socket, set your `REDIS_HOST` environment variable to the path of the Redis socket and the `REDIS_PORT` environment variable to `0`:
+Redis 连接也可以配置为使用 Unix socket 而不是 TCP。对于与应用程序位于同一服务器上的 Redis 实例，这可以通过消除 TCP 开销来提供更好的性能。要将 Redis 配置为使用 Unix socket，请将 `REDIS_HOST` 环境变量设置为 Redis socket 的路径，并将 `REDIS_PORT` 环境变量设置为 `0`：
 
 ```env
 REDIS_HOST=/run/redis/redis.sock
@@ -307,9 +307,9 @@ REDIS_PORT=0
 ```
 
 <a name="phpredis-serialization"></a>
-#### PhpRedis Serialization and Compression
+#### PhpRedis 序列化与压缩
 
-The PhpRedis extension may also be configured to use a variety of serializers and compression algorithms. These algorithms can be configured via the `options` array of your Redis configuration:
+PhpRedis 扩展也可以配置为使用多种序列化器和压缩算法。这些算法可以通过 Redis 配置的 `options` 数组进行配置：
 
 ```php
 'redis' => [
@@ -327,14 +327,14 @@ The PhpRedis extension may also be configured to use a variety of serializers an
 ],
 ```
 
-Currently supported serializers include: `Redis::SERIALIZER_NONE` (default), `Redis::SERIALIZER_PHP`, `Redis::SERIALIZER_JSON`, `Redis::SERIALIZER_IGBINARY`, and `Redis::SERIALIZER_MSGPACK`.
+当前支持的序列化器包括：`Redis::SERIALIZER_NONE`（默认）、`Redis::SERIALIZER_PHP`、`Redis::SERIALIZER_JSON`、`Redis::SERIALIZER_IGBINARY` 和 `Redis::SERIALIZER_MSGPACK`。
 
-Supported compression algorithms include: `Redis::COMPRESSION_NONE` (default), `Redis::COMPRESSION_LZF`, `Redis::COMPRESSION_ZSTD`, and `Redis::COMPRESSION_LZ4`.
+支持的压缩算法包括：`Redis::COMPRESSION_NONE`（默认）、`Redis::COMPRESSION_LZF`、`Redis::COMPRESSION_ZSTD` 和 `Redis::COMPRESSION_LZ4`。
 
 <a name="interacting-with-redis"></a>
-## Interacting With Redis
+## 与 Redis 交互
 
-You may interact with Redis by calling various methods on the `Redis` [facade](/docs/{{version}}/facades). The `Redis` facade supports dynamic methods, meaning you may call any [Redis command](https://redis.io/commands) on the facade and the command will be passed directly to Redis. In this example, we will call the Redis `GET` command by calling the `get` method on the `Redis` facade:
+您可以通过在 `Redis` [门面](/docs/{{version}}/facades) 上调用各种方法来与 Redis 交互。`Redis` 门面支持动态方法，这意味着您可以在该门面上调用任意 [Redis 命令](https://redis.io/commands)，命令将被直接传递给 Redis。在这个示例中，我们将通过调用 `Redis` 门面上的 `get` 方法来调用 Redis 的 `GET` 命令：
 
 ```php
 <?php
@@ -358,7 +358,7 @@ class UserController extends Controller
 }
 ```
 
-As mentioned above, you may call any of Redis' commands on the `Redis` facade. Laravel uses magic methods to pass the commands to the Redis server. If a Redis command expects arguments, you should pass those to the facade's corresponding method:
+如上面所述，您可以在 `Redis` 门面上调用 Redis 的任何命令。Laravel 使用魔术方法将这些命令传递给 Redis 服务器。如果某个 Redis 命令需要参数，您应该将这些参数传递给门面上对应的方法：
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -368,31 +368,31 @@ Redis::set('name', 'Taylor');
 $values = Redis::lrange('names', 5, 10);
 ```
 
-Alternatively, you may pass commands to the server using the `Redis` facade's `command` method, which accepts the name of the command as its first argument and an array of values as its second argument:
+或者，您可以使用 `Redis` 门面的 `command` 方法向服务器传递命令，该方法接受命令的名称作为第一个参数，并接受一个值数组作为第二个参数：
 
 ```php
 $values = Redis::command('lrange', ['name', 5, 10]);
 ```
 
 <a name="using-multiple-redis-connections"></a>
-#### Using Multiple Redis Connections
+#### 使用多个 Redis 连接
 
-Your application's `config/database.php` configuration file allows you to define multiple Redis connections / servers. You may obtain a connection to a specific Redis connection using the `Redis` facade's `connection` method:
+应用程序的 `config/database.php` 配置文件允许您定义多个 Redis 连接 / 服务器。您可以使用 `Redis` 门面的 `connection` 方法获取某个特定 Redis 连接的连接实例：
 
 ```php
 $redis = Redis::connection('connection-name');
 ```
 
-To obtain an instance of the default Redis connection, you may call the `connection` method without any additional arguments:
+要获取默认 Redis 连接的实例，可以调用 `connection` 方法而不传递任何额外的参数：
 
 ```php
 $redis = Redis::connection();
 ```
 
 <a name="transactions"></a>
-### Transactions
+### 事务
 
-The `Redis` facade's `transaction` method provides a convenient wrapper around Redis' native `MULTI` and `EXEC` commands. The `transaction` method accepts a closure as its only argument. This closure will receive a Redis connection instance and may issue any commands it would like to this instance. All of the Redis commands issued within the closure will be executed in a single, atomic transaction:
+`Redis` 门面的 `transaction` 方法为 Redis 原生的 `MULTI` 和 `EXEC` 命令提供了一个便捷的封装。`transaction` 方法只接受一个参数——闭包。该闭包将接收一个 Redis 连接实例，并可以向该实例发出任何它想要的命令。闭包内发出的所有 Redis 命令都将在单个原子事务中执行：
 
 ```php
 use Redis;
@@ -405,15 +405,15 @@ Facades\Redis::transaction(function (Redis $redis) {
 ```
 
 > [!WARNING]
-> When defining a Redis transaction, you may not retrieve any values from the Redis connection. Remember, your transaction is executed as a single, atomic operation and that operation is not executed until your entire closure has finished executing its commands.
+> 在定义 Redis 事务时，您不能从 Redis 连接中检索任何值。请记住，您的事务是作为单个原子操作执行的，而在整个闭包执行完其命令之前，该操作不会被执行。
 
-#### Lua Scripts
+#### Lua 脚本
 
-The `eval` method provides another method of executing multiple Redis commands in a single, atomic operation. However, the `eval` method has the benefit of being able to interact with and inspect Redis key values during that operation. Redis scripts are written in the [Lua programming language](https://www.lua.org).
+`eval` 方法提供了另一种在单个原子操作中执行多个 Redis 命令的方式。不过，`eval` 方法的优势在于它能够在该操作期间与 Redis 键值交互并检查这些键值。Redis 脚本使用 [Lua 编程语言](https://www.lua.org)编写。
 
-The `eval` method can be a bit scary at first, but we'll explore a basic example to break the ice. The `eval` method expects several arguments. First, you should pass the Lua script (as a string) to the method. Secondly, you should pass the number of keys (as an integer) that the script interacts with. Thirdly, you should pass the names of those keys. Finally, you may pass any other additional arguments that you need to access within your script.
+`eval` 方法乍看之下可能有些令人害怕，但我们将通过一个基础示例来破冰。`eval` 方法需要几个参数。首先，您应该将 Lua 脚本（作为字符串）传递给该方法。其次，您应该传递脚本会与之交互的键的数量（作为整数）。第三，您应该传递这些键的名称。最后，您可以传递脚本中需要访问的任何其他附加参数。
 
-In this example, we will increment a counter, inspect its new value, and increment a second counter if the first counter's value is greater than five. Finally, we will return the value of the first counter:
+在这个示例中，我们将增加一个计数器、检查它的新值，并在第一个计数器的值大于五时增加第二个计数器。最后，我们将返回第一个计数器的值：
 
 ```php
 $value = Redis::eval(<<<'LUA'
@@ -428,12 +428,12 @@ LUA, 2, 'first-counter', 'second-counter');
 ```
 
 > [!NOTE]
-> Please consult the [Redis documentation](https://redis.io/commands/eval) for more information on Redis scripting.
+> 请查阅 [Redis 文档](https://redis.io/commands/eval) 以获取有关 Redis 脚本的更多信息。
 
 <a name="pipelining-commands"></a>
-### Pipelining Commands
+### 管道命令
 
-Sometimes you may need to execute dozens of Redis commands. Instead of making a network trip to your Redis server for each command, you may use the `pipeline` method. The `pipeline` method accepts one argument: a closure that receives a Redis instance. You may issue all of your commands to this Redis instance and they will all be sent to the Redis server at the same time to reduce network trips to the server. The commands will still be executed in the order they were issued:
+有时您可能需要执行几十个 Redis 命令。您可以不必为每个命令都向 Redis 服务器发起一次网络往返，而是使用 `pipeline` 方法。`pipeline` 方法接受一个参数：一个接收 Redis 实例的闭包。您可以向这个 Redis 实例发出所有命令，它们将同时发送到 Redis 服务器，以减少与服务器的网络往返次数。这些命令仍将按照发出的顺序执行：
 
 ```php
 use Redis;
@@ -447,11 +447,11 @@ Facades\Redis::pipeline(function (Redis $pipe) {
 ```
 
 <a name="pubsub"></a>
-## Pub / Sub
+## 发布 / 订阅
 
-Laravel provides a convenient interface to the Redis `publish` and `subscribe` commands. These Redis commands allow you to listen for messages on a given "channel". You may publish messages to the channel from another application, or even using another programming language, allowing easy communication between applications and processes.
+Laravel 为 Redis 的 `publish` 和 `subscribe` 命令提供了一个便捷的接口。这些 Redis 命令允许您在给定的“频道”上监听消息。您可以向该频道发布消息，消息可以来自另一个应用程序，甚至可以使用另一种编程语言，这使得应用程序和进程之间的通信变得简单。
 
-First, let's set up a channel listener using the `subscribe` method. We'll place this method call within an [Artisan command](/docs/{{version}}/artisan) since calling the `subscribe` method begins a long-running process:
+首先，我们使用 `subscribe` 方法设置一个频道监听器。我们将把这个方法调用放在 [Artisan 命令](/docs/{{version}}/artisan) 中，因为调用 `subscribe` 方法会启动一个长时间运行的进程：
 
 ```php
 <?php
@@ -489,7 +489,7 @@ class RedisSubscribe extends Command
 }
 ```
 
-Now we may publish messages to the channel using the `publish` method:
+现在我们可以使用 `publish` 方法向该频道发布消息：
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -504,9 +504,9 @@ Route::get('/publish', function () {
 ```
 
 <a name="wildcard-subscriptions"></a>
-#### Wildcard Subscriptions
+#### 通配符订阅
 
-Using the `psubscribe` method, you may subscribe to a wildcard channel, which may be useful for catching all messages on all channels. The channel name will be passed as the second argument to the provided closure:
+使用 `psubscribe` 方法，您可以订阅通配符频道，这对于捕获所有频道上的所有消息可能很有用。频道名称将作为第二个参数传递给提供的闭包：
 
 ```php
 Redis::psubscribe(['*'], function (string $message, string $channel) {
