@@ -140,3 +140,8 @@
 # mock = 模拟 / spy = 间谍 / view composer = 视图合成器 / scope（Access Scopes）= 作用域
 # fake = 伪造 / hydrate = 水合 / seeder = 填充器 / assertion = 断言
 #
+# 翻訳中に確定した用語（第21波・2026-12-29）
+# opinionated = 有主见的 / preset = 预设 / guidelines = 指南
+# fallback language = 回退语言 / short key = 短键 / pluralization = 复数化 / password broker = 密码代理
+# profiling = 剖析
+#

@@ -1,53 +1,53 @@
 # Laravel Pint
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Running Pint](#running-pint)
-- [Configuring Pint](#configuring-pint)
-    - [Presets](#presets)
-    - [Rules](#rules)
-    - [Excluding Files / Folders](#excluding-files-or-folders)
-- [Continuous Integration](#continuous-integration)
+- [介绍](#introduction)
+- [安装](#installation)
+- [运行 Pint](#running-pint)
+- [配置 Pint](#configuring-pint)
+    - [预设](#presets)
+    - [规则](#rules)
+    - [排除文件 / 文件夹](#excluding-files-or-folders)
+- [持续集成](#continuous-integration)
     - [GitHub Actions](#running-tests-on-github-actions)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-[Laravel Pint](https://github.com/laravel/pint) is an opinionated PHP code style fixer for minimalists. Pint is built on top of [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) and makes it simple to ensure that your code style stays clean and consistent.
+[Laravel Pint](https://github.com/laravel/pint) 是一个面向极简主义者、有主见的 PHP 代码风格修复工具。Pint 构建在 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之上，让确保您的代码风格保持整洁一致变得简单。
 
-Pint is automatically installed with all new Laravel applications so you may start using it immediately. By default, Pint does not require any configuration and will fix code style issues in your code by following the opinionated coding style of Laravel.
+Pint 会随所有新的 Laravel 应用程序自动安装，因此您可以立即开始使用它。默认情况下，Pint 不需要任何配置，它会按照 Laravel 有主见的编码风格来修复您代码中的代码风格问题。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-Pint is included in recent releases of the Laravel framework, so installation is typically unnecessary. However, for older applications, you may install Laravel Pint via Composer:
+Pint 已包含在 Laravel 框架的近期版本中，因此通常无需安装。不过，对于较旧的应用程序，您可以通过 Composer 安装 Laravel Pint：
 
 ```shell
 composer require laravel/pint --dev
 ```
 
 <a name="running-pint"></a>
-## Running Pint
+## 运行 Pint
 
-You can instruct Pint to fix code style issues by invoking the `pint` binary that is available in your project's `vendor/bin` directory:
+您可以调用项目 `vendor/bin` 目录中可用的 `pint` 二进制文件，指示 Pint 修复代码风格问题：
 
 ```shell
 ./vendor/bin/pint
 ```
 
-If you would like Pint to run in parallel mode (experimental) for improved performance, you may use the `--parallel` option:
+如果您希望 Pint 以并行模式（实验性）运行以获得更好的性能，可以使用 `--parallel` 选项：
 
 ```shell
 ./vendor/bin/pint --parallel
 ```
 
-Parallel mode also allows you to specify the maximum number of processes to run via the `--max-processes` option. If this option is not provided, Pint will use every available core on your machine:
+并行模式还允许您通过 `--max-processes` 选项指定要运行的最大进程数。如果未提供此选项，Pint 将使用您机器上的所有可用核心：
 
 ```shell
 ./vendor/bin/pint --parallel --max-processes=4
 ```
 
-You may also run Pint on specific files or directories:
+您还可以对特定的文件或目录运行 Pint：
 
 ```shell
 ./vendor/bin/pint app/Models
@@ -55,46 +55,46 @@ You may also run Pint on specific files or directories:
 ./vendor/bin/pint app/Models/User.php
 ```
 
-By default, Pint does not format Blade templates. If you would like to format your `.blade.php` files as well, you may use the `--blade` option, which enables the [`Pint/laravel_blade`](#laravel-blade) rule for the current run without modifying your `pint.json` file:
+默认情况下，Pint 不会格式化 Blade 模板。如果您希望同时格式化您的 `.blade.php` 文件，可以使用 `--blade` 选项，它会在当前运行中启用 [`Pint/laravel_blade`](#laravel-blade) 规则，而不会修改您的 `pint.json` 文件：
 
 ```shell
 ./vendor/bin/pint --blade
 ```
 
-Pint will display a thorough list of all of the files that it updates. You can view even more detail about Pint's changes by providing the `-v` option when invoking Pint:
+Pint 会显示它所更新的所有文件的详细列表。在调用 Pint 时提供 `-v` 选项，您可以查看有关 Pint 所做更改的更多细节：
 
 ```shell
 ./vendor/bin/pint -v
 ```
 
-If you would like Pint to simply inspect your code for style errors without actually changing the files, you may use the `--test` option. Pint will return a non-zero exit code if any code style errors are found:
+如果您希望 Pint 仅检查代码中的风格错误而不实际更改文件，可以使用 `--test` 选项。如果发现任何代码风格错误，Pint 将返回非零退出码：
 
 ```shell
 ./vendor/bin/pint --test
 ```
 
-If you would like Pint to only modify the files that differ from the provided branch according to Git, you may use the `--diff=[branch]` option. This can be effectively used in your CI environment (like GitHub actions) to save time by only inspecting new or modified files:
+如果您希望 Pint 只修改根据 Git 与所提供分支存在差异的文件，可以使用 `--diff=[branch]` 选项。这可以有效地用于您的 CI 环境（如 GitHub Actions）中，通过仅检查新增或修改的文件来节省时间：
 
 ```shell
 ./vendor/bin/pint --diff=main
 ```
 
-If you would like Pint to only modify the files that have uncommitted changes according to Git, you may use the `--dirty` option:
+如果您希望 Pint 只修改根据 Git 存在未提交更改的文件，可以使用 `--dirty` 选项：
 
 ```shell
 ./vendor/bin/pint --dirty
 ```
 
-If you would like Pint to fix any files with code style errors but also exit with a non-zero exit code if any errors were fixed, you may use the `--repair` option:
+如果您希望 Pint 修复所有存在代码风格错误的文件，同时在修复了任何错误的情况下以非零退出码退出，可以使用 `--repair` 选项：
 
 ```shell
 ./vendor/bin/pint --repair
 ```
 
 <a name="configuring-pint"></a>
-## Configuring Pint
+## 配置 Pint
 
-As previously mentioned, Pint does not require any configuration. However, if you wish to customize the presets, rules, or inspected folders, you may do so by creating a `pint.json` file in your project's root directory:
+如前所述，Pint 不需要任何配置。不过，如果您希望自定义预设、规则或检查的文件夹，可以通过在项目根目录中创建 `pint.json` 文件来实现：
 
 ```json
 {
@@ -102,22 +102,22 @@ As previously mentioned, Pint does not require any configuration. However, if yo
 }
 ```
 
-In addition, if you wish to use a `pint.json` from a specific directory, you may provide the `--config` option when invoking Pint:
+此外，如果您希望使用特定目录中的 `pint.json`，可以在调用 Pint 时提供 `--config` 选项：
 
 ```shell
 ./vendor/bin/pint --config vendor/my-company/coding-style/pint.json
 ```
 
 <a name="presets"></a>
-### Presets
+### 预设
 
-Presets define a set of rules that can be used to fix code style issues in your code. By default, Pint uses the `laravel` preset, which fixes issues by following the opinionated coding style of Laravel. However, you may specify a different preset by providing the `--preset` option to Pint:
+预设定义了一组可用于修复您代码中代码风格问题的规则。默认情况下，Pint 使用 `laravel` 预设，它按照 Laravel 有主见的编码风格来修复问题。不过，您可以通过向 Pint 提供 `--preset` 选项来指定不同的预设：
 
 ```shell
 ./vendor/bin/pint --preset psr12
 ```
 
-If you wish, you may also set the preset in your project's `pint.json` file:
+如果您愿意，也可以在项目的 `pint.json` 文件中设置预设：
 
 ```json
 {
@@ -125,14 +125,14 @@ If you wish, you may also set the preset in your project's `pint.json` file:
 }
 ```
 
-Pint's currently supported presets are: `laravel`, `per`, `psr12`, `symfony`, and `empty`.
+Pint 目前支持的预设包括：`laravel`、`per`、`psr12`、`symfony` 和 `empty`。
 
 <a name="rules"></a>
-### Rules
+### 规则
 
-Rules are style guidelines that Pint will use to fix code style issues in your code. As mentioned above, presets are predefined groups of rules that should be perfect for most PHP projects, so you typically will not need to worry about the individual rules they contain.
+规则是 Pint 用来修复您代码中代码风格问题的风格指南。如前所述，预设是预定义的规则组，对大多数 PHP 项目来说应该都很合适，因此您通常不需要担心其中包含的个别规则。
 
-However, if you wish, you may enable or disable specific rules in your `pint.json` file or use the `empty` preset and define the rules from scratch:
+不过，如果您愿意，可以在 `pint.json` 文件中启用或禁用特定规则，或者使用 `empty` 预设从头定义规则：
 
 ```json
 {
@@ -148,17 +148,17 @@ However, if you wish, you may enable or disable specific rules in your `pint.jso
 }
 ```
 
-Pint is built on top of [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer). Therefore, you may use any of its rules to fix code style issues in your project: [PHP CS Fixer Configurator](https://mlocati.github.io/php-cs-fixer-configurator).
+Pint 构建在 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之上。因此，您可以使用它的任何规则来修复您项目中的代码风格问题：[PHP CS Fixer 配置器](https://mlocati.github.io/php-cs-fixer-configurator)。
 
 <a name="custom-rules"></a>
-#### Custom Rules
+#### 自定义规则
 
-In addition to PHP CS Fixer rules, Pint provides custom rules prefixed with `Pint/`. These rules are not enabled by default, but you may enable them in your `pint.json` file.
+除了 PHP CS Fixer 规则之外，Pint 还提供了以 `Pint/` 为前缀的自定义规则。这些规则默认不启用，但您可以在您的 `pint.json` 文件中启用它们。
 
 <a name="laravel-blade"></a>
 ##### `Pint/laravel_blade`
 
-This rule formats your Blade templates, applying consistent indentation, spacing, and attribute formatting to your `.blade.php` files. By default, Pint does not format Blade files, so you must enable this rule in your `pint.json` file to opt in:
+此规则会格式化您的 Blade 模板，为您的 `.blade.php` 文件应用一致的缩进、间距和属性格式。默认情况下，Pint 不会格式化 Blade 文件，因此您必须在 `pint.json` 文件中启用此规则才能开启该功能：
 
 ```json
 {
@@ -169,27 +169,27 @@ This rule formats your Blade templates, applying consistent indentation, spacing
 }
 ```
 
-Once enabled, Pint will format your Blade templates in addition to your PHP files whenever it runs:
+一旦启用，Pint 每次运行时都会在格式化您的 PHP 文件之外，一并格式化您的 Blade 模板：
 
 ```shell
 ./vendor/bin/pint
 ```
 
-Alternatively, if you would like to enable this rule for a single run without modifying your `pint.json` file, you may use the `--blade` option:
+或者，如果您希望在不修改 `pint.json` 文件的情况下为单次运行启用此规则，可以使用 `--blade` 选项：
 
 ```shell
 ./vendor/bin/pint --blade
 ```
 
-Under the hood, this rule uses [Prettier](https://prettier.io) along with the `prettier-plugin-blade` and `prettier-plugin-tailwindcss` plugins, so [Node.js](https://nodejs.org) must be installed on your machine. The first time you run Pint with this rule enabled, Pint will detect any missing Prettier dependencies and prompt you to install them.
+在底层，此规则使用 [Prettier](https://prettier.io) 以及 `prettier-plugin-blade` 和 `prettier-plugin-tailwindcss` 插件，因此您机器上必须安装 [Node.js](https://nodejs.org)。首次在启用此规则的情况下运行 Pint 时，Pint 会检测任何缺失的 Prettier 依赖，并提示您安装它们。
 
 > [!NOTE]
-> This rule automatically skips files that typically rely on their own formatting, such as [Laravel Boost](https://github.com/laravel/boost) guidelines and email views located in the `resources/views/emails` and `resources/views/mail` directories.
+> 此规则会自动跳过那些通常依赖自身格式化的文件，例如 [Laravel Boost](https://github.com/laravel/boost) 指南以及位于 `resources/views/emails` 和 `resources/views/mail` 目录中的电子邮件视图。
 
 <a name="phpdoc-type-annotations-only"></a>
 ##### `Pint/phpdoc_type_annotations_only`
 
-This rule removes all comments and docblock prose from your code, keeping only lines that contain `@` annotations such as `@param`, `@return`, `@var`, `@phpstan-type`, etc:
+此规则会移除您代码中的所有注释以及文档注释中的说明文字，只保留包含 `@` 注解的行，例如 `@param`、`@return`、`@var`、`@phpstan-type` 等：
 
 ```php
 /**
@@ -200,13 +200,13 @@ This rule removes all comments and docblock prose from your code, keeping only l
 public function posts(): HasMany
 ```
 
-Single-line comments and block comments without `@` annotations are removed entirely. If you would like to keep a specific comment, you may prefix it with `@note`, `@warning`, or `@todo`:
+不带 `@` 注解的单行注释和块注释会被完整移除。如果您希望保留特定的注释，可以在其前面加上 `@note`、`@warning` 或 `@todo`：
 
 ```php
 // @note This comment will be preserved.
 ```
 
-To enable this rule, add it to your `pint.json` file:
+要启用此规则，请将其添加到您的 `pint.json` 文件中：
 
 ```json
 {
@@ -218,12 +218,12 @@ To enable this rule, add it to your `pint.json` file:
 ```
 
 > [!NOTE]
-> This rule automatically skips files in the `config` directory, as configuration files typically rely on comments for documentation.
+> 此规则会自动跳过 `config` 目录中的文件，因为配置文件通常依赖注释作为文档。
 
 <a name="excluding-files-or-folders"></a>
-### Excluding Files / Folders
+### 排除文件 / 文件夹
 
-By default, Pint will inspect all `.php` files in your project except those in the `vendor` directory. If you wish to exclude more folders, you may do so using the `exclude` configuration option:
+默认情况下，Pint 会检查您项目中的所有 `.php` 文件，但 `vendor` 目录中的文件除外。如果您希望排除更多文件夹，可以使用 `exclude` 配置选项：
 
 ```json
 {
@@ -233,7 +233,7 @@ By default, Pint will inspect all `.php` files in your project except those in t
 }
 ```
 
-If you wish to exclude all files that contain a given name pattern, you may do so using the `notName` configuration option:
+如果您希望排除所有包含给定名称模式的文件，可以使用 `notName` 配置选项：
 
 ```json
 {
@@ -243,7 +243,7 @@ If you wish to exclude all files that contain a given name pattern, you may do s
 }
 ```
 
-If you would like to exclude a file by providing an exact path to the file, you may do so using the `notPath` configuration option:
+如果您希望通过提供文件的精确路径来排除文件，可以使用 `notPath` 配置选项：
 
 ```json
 {
@@ -254,12 +254,12 @@ If you would like to exclude a file by providing an exact path to the file, you 
 ```
 
 <a name="continuous-integration"></a>
-## Continuous Integration
+## 持续集成
 
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-To automate linting your project with Laravel Pint, you can configure [GitHub Actions](https://github.com/features/actions) to run Pint whenever new code is pushed to GitHub. First, be sure to grant "Read and write permissions" to workflows within GitHub at **Settings > Actions > General > Workflow permissions**. Then, create a `.github/workflows/lint.yml` file with the following content:
+要使用 Laravel Pint 自动对您的项目进行代码风格检查，您可以配置 [GitHub Actions](https://github.com/features/actions)，使其在每次有新代码推送到 GitHub 时运行 Pint。首先，请确保在 GitHub 中于 **Settings > Actions > General > Workflow permissions** 处为工作流授予 "Read and write permissions"。然后，创建一个包含以下内容的 `.github/workflows/lint.yml` 文件：
 
 ```yaml
 name: Fix Code Style

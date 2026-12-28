@@ -1,50 +1,50 @@
-# Resetting Passwords
+# 重置密码
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-    - [Model Preparation](#model-preparation)
-    - [Configuring Trusted Hosts](#configuring-trusted-hosts)
-- [Routing](#routing)
-    - [Requesting the Password Reset Link](#requesting-the-password-reset-link)
-    - [Resetting the Password](#resetting-the-password)
-- [Deleting Expired Tokens](#deleting-expired-tokens)
-- [Customization](#password-customization)
+- [简介](#introduction)
+    - [配置](#configuration)
+    - [驱动程序前提条件](#driver-prerequisites)
+    - [模型准备](#model-preparation)
+    - [配置可信主机](#configuring-trusted-hosts)
+- [路由](#routing)
+    - [请求密码重置链接](#requesting-the-password-reset-link)
+    - [重置密码](#resetting-the-password)
+- [删除过期令牌](#deleting-expired-tokens)
+- [自定义](#password-customization)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Most web applications provide a way for users to reset their forgotten passwords. Rather than forcing you to re-implement this by hand for every application you create, Laravel provides convenient services for sending password reset links and secure resetting passwords.
+大多数 Web 应用程序都为用户提供了一种重置遗忘密码的方式。Laravel 提供了便捷的服务来发送密码重置链接并安全地重置密码，而无需您为创建的每个应用程序手动重新实现此功能。
 
 > [!NOTE]
-> Want to get started fast? Install a Laravel [application starter kit](/docs/{{version}}/starter-kits) in a fresh Laravel application. Laravel's starter kits will take care of scaffolding your entire authentication system, including resetting forgotten passwords.
+> 想要快速入门？在一个全新的 Laravel 应用程序中安装 Laravel [入门套件](/docs/{{version}}/starter-kits)。Laravel 的入门套件会为您搭建整个认证系统，包括重置遗忘的密码。
 
 <a name="configuration"></a>
-### Configuration
+### 配置
 
-Your application's password reset configuration file is stored at `config/auth.php`. Be sure to review the options available to you in this file. By default, Laravel is configured to use the `database` password reset driver.
+应用程序的密码重置配置文件位于 `config/auth.php`。请务必查看此文件中可供您使用的选项。默认情况下，Laravel 配置为使用 `database` 密码重置驱动程序。
 
-The password reset `driver` configuration option defines where password reset data will be stored. Laravel includes two drivers:
+密码重置的 `driver` 配置选项定义了密码重置数据的存储位置。Laravel 包含两个驱动程序：
 
 <div class="content-list" markdown="1">
 
-- `database` - password reset data is stored in a relational database.
-- `cache` - password reset data is stored in one of your cache-based stores.
+- `database` - 密码重置数据存储在关系数据库中。
+- `cache` - 密码重置数据存储在您的某个基于缓存的存储中。
 
 </div>
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### 驱动程序前提条件
 
 <a name="database"></a>
-#### Database
+#### 数据库
 
-When using the default `database` driver, a table must be created to store your application's password reset tokens. Typically, this is included in Laravel's default `0001_01_01_000000_create_users_table.php` database migration.
+当使用默认的 `database` 驱动程序时，必须创建一张表来存储应用程序的密码重置令牌。通常，这包含在 Laravel 默认的 `0001_01_01_000000_create_users_table.php` 数据库迁移中。
 
 <a name="cache"></a>
-#### Cache
+#### 缓存
 
-There is also a cache driver available for handling password resets, which does not require a dedicated database table. Entries are keyed by a SHA-256 hash of the user's email address:
+还有一种缓存驱动程序可用于处理密码重置，它不需要专用的数据库表。条目以用户电子邮件地址的 SHA-256 哈希作为键：
 
 ```php
 'passwords' => [
@@ -58,36 +58,36 @@ There is also a cache driver available for handling password resets, which does 
 ],
 ```
 
-To prevent a call to `artisan cache:clear` from flushing your password reset data, you can optionally specify a separate cache store with the `store` configuration key. The value should correspond to a store configured in your `config/cache.php` configuration value.
+为了防止 `artisan cache:clear` 调用清空您的密码重置数据，您可以选配 `store` 配置键来指定一个单独的缓存存储。该值应与 `config/cache.php` 配置值中配置的存储相对应。
 
 <a name="model-preparation"></a>
-### Model Preparation
+### 模型准备
 
-Before using the password reset features of Laravel, your application's `App\Models\User` model must use the `Illuminate\Notifications\Notifiable` trait. Typically, this trait is already included on the default `App\Models\User` model that is created with new Laravel applications.
+在使用 Laravel 的密码重置功能之前，应用程序的 `App\Models\User` 模型必须使用 `Illuminate\Notifications\Notifiable` trait。通常，使用新 Laravel 应用程序创建的默认 `App\Models\User` 模型已经包含了此 trait。
 
-Next, verify that your `App\Models\User` model implements the `Illuminate\Contracts\Auth\CanResetPassword` contract. The `App\Models\User` model included with the framework already implements this interface, and uses the `Illuminate\Auth\Passwords\CanResetPassword` trait to include the methods needed to implement the interface.
+接下来，请验证您的 `App\Models\User` 模型是否实现了 `Illuminate\Contracts\Auth\CanResetPassword` 契约。框架自带的 `App\Models\User` 模型已经实现了此接口，并使用 `Illuminate\Auth\Passwords\CanResetPassword` trait 来包含实现该接口所需的方法。
 
 <a name="configuring-trusted-hosts"></a>
-### Configuring Trusted Hosts
+### 配置可信主机
 
-By default, Laravel will respond to all requests it receives regardless of the content of the HTTP request's `Host` header. In addition, the `Host` header's value will be used when generating absolute URLs to your application during a web request.
+默认情况下，无论 HTTP 请求的 `Host` 标头内容如何，Laravel 都会响应其收到的所有请求。此外，在 Web 请求期间生成指向应用程序的绝对 URL 时，也会使用 `Host` 标头的值。
 
-Typically, you should configure your web server, such as Nginx or Apache, to only send requests to your application that match a given hostname. However, if you do not have the ability to customize your web server directly and need to instruct Laravel to only respond to certain hostnames, you may do so by using the `trustHosts` middleware method in your application's `bootstrap/app.php` file. This is particularly important when your application offers password reset functionality.
+通常，您应该配置好 Web 服务器（例如 Nginx 或 Apache），使其仅向应用程序发送与给定主机名匹配的请求。但是，如果您无法直接自定义 Web 服务器，并需要指示 Laravel 仅响应某些主机名，则可以使用应用程序 `bootstrap/app.php` 文件中的 `trustHosts` 中间件方法来做到这一点。当您的应用程序提供密码重置功能时，这一点尤为重要。
 
-To learn more about this middleware method, please consult the [TrustHosts middleware documentation](/docs/{{version}}/requests#configuring-trusted-hosts).
+要了解有关此中间件方法的更多信息，请查阅 [TrustHosts 中间件文档](/docs/{{version}}/requests#configuring-trusted-hosts)。
 
 <a name="routing"></a>
-## Routing
+## 路由
 
-To properly implement support for allowing users to reset their passwords, we will need to define several routes. First, we will need a pair of routes to handle allowing the user to request a password reset link via their email address. Second, we will need a pair of routes to handle actually resetting the password once the user visits the password reset link that is emailed to them and completes the password reset form.
+为了正确地支持用户重置其密码，我们需要定义几个路由。首先，我们需要一对路由来处理允许用户通过其电子邮件地址请求密码重置链接。其次，我们需要一对路由来处理在用户访问发送到其邮箱的密码重置链接并完成密码重置表单之后实际重置密码。
 
 <a name="requesting-the-password-reset-link"></a>
-### Requesting the Password Reset Link
+### 请求密码重置链接
 
 <a name="the-password-reset-link-request-form"></a>
-#### The Password Reset Link Request Form
+#### 密码重置链接请求表单
 
-First, we will define the routes that are needed to request password reset links. To get started, we will define a route that returns a view with the password reset link request form:
+首先，我们将定义请求密码重置链接所需的路由。为此，我们定义一个返回带有密码重置链接请求表单的视图的路由：
 
 ```php
 Route::get('/forgot-password', function () {
@@ -95,12 +95,12 @@ Route::get('/forgot-password', function () {
 })->middleware('guest')->name('password.request');
 ```
 
-The view that is returned by this route should have a form containing an `email` field, which will allow the user to request a password reset link for a given email address.
+此路由返回的视图应包含一个带有 `email` 字段的表单，该字段允许用户为给定的电子邮件地址请求密码重置链接。
 
 <a name="password-reset-link-handling-the-form-submission"></a>
-#### Handling the Form Submission
+#### 处理表单提交
 
-Next, we will define a route that handles the form submission request from the "forgot password" view. This route will be responsible for validating the email address and sending the password reset request to the corresponding user:
+接下来，我们将定义一个处理来自“忘记密码”视图的表单提交请求的路由。此路由将负责验证电子邮件地址，并将密码重置请求发送给相应的用户：
 
 ```php
 use Illuminate\Http\Request;
@@ -119,25 +119,25 @@ Route::post('/forgot-password', function (Request $request) {
 })->middleware('guest')->name('password.email');
 ```
 
-Before moving on, let's examine this route in more detail. First, the request's `email` attribute is validated. Next, we will use Laravel's built-in "password broker" (via the `Password` facade) to send a password reset link to the user. The password broker will take care of retrieving the user by the given field (in this case, the email address) and sending the user a password reset link via Laravel's built-in [notification system](/docs/{{version}}/notifications).
+在继续之前，让我们更详细地检查此路由。首先，验证请求的 `email` 属性。然后，我们将使用 Laravel 内置的“密码代理”（通过 `Password` 门面）向用户发送密码重置链接。密码代理将负责根据给定字段（在本例中为电子邮件地址）检索用户，并通过 Laravel 内置的[通知系统](/docs/{{version}}/notifications)向用户发送密码重置链接。
 
-The `sendResetLink` method returns a "status" slug. This status may be translated using Laravel's [localization](/docs/{{version}}/localization) helpers in order to display a user-friendly message to the user regarding the status of their request. The translation of the password reset status is determined by your application's `lang/{lang}/passwords.php` language file. An entry for each possible value of the status slug is located within the `passwords` language file.
-
-> [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
-
-You may be wondering how Laravel knows how to retrieve the user record from your application's database when calling the `Password` facade's `sendResetLink` method. The Laravel password broker utilizes your authentication system's "user providers" to retrieve database records. The user provider used by the password broker is configured within the `passwords` configuration array of your `config/auth.php` configuration file. To learn more about writing custom user providers, consult the [authentication documentation](/docs/{{version}}/authentication#adding-custom-user-providers).
+`sendResetLink` 方法返回一个“状态” slug。可以使用 Laravel 的[本地化](/docs/{{version}}/localization)辅助函数翻译此状态，以便向用户显示有关其请求状态的友好消息。密码重置状态的翻译由应用程序的 `lang/{lang}/passwords.php` 语言文件决定。`passwords` 语言文件中包含状态 slug 每个可能值对应的条目。
 
 > [!NOTE]
-> When manually implementing password resets, you are required to define the contents of the views and routes yourself. If you would like scaffolding that includes all necessary authentication and verification logic, check out the [Laravel application starter kits](/docs/{{version}}/starter-kits).
+> 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果您想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
+
+您可能想知道，在调用 `Password` 门面的 `sendResetLink` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
+
+> [!NOTE]
+> 手动实现密码重置时，您需要自己定义视图和路由的内容。如果您想要包含所有必要认证和验证逻辑的脚手架，请查看 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)。
 
 <a name="resetting-the-password"></a>
-### Resetting the Password
+### 重置密码
 
 <a name="the-password-reset-form"></a>
-#### The Password Reset Form
+#### 密码重置表单
 
-Next, we will define the routes necessary to actually reset the password once the user clicks on the password reset link that has been emailed to them and provides a new password. First, let's define the route that will display the reset password form that is displayed when the user clicks the reset password link. This route will receive a `token` parameter that we will use later to verify the password reset request:
+接下来，我们将定义在用户点击发送给他们的密码重置链接并提供新密码后实际重置密码所需的路由。首先，让我们定义用于显示重置密码表单的路由——当用户点击重置密码链接时会显示该表单。此路由将接收一个 `token` 参数，稍后我们将使用它来验证密码重置请求：
 
 ```php
 Route::get('/reset-password/{token}', function (string $token) {
@@ -145,12 +145,12 @@ Route::get('/reset-password/{token}', function (string $token) {
 })->middleware('guest')->name('password.reset');
 ```
 
-The view that is returned by this route should display a form containing an `email` field, a `password` field, a `password_confirmation` field, and a hidden `token` field, which should contain the value of the secret `$token` received by our route.
+此路由返回的视图应显示一个包含 `email` 字段、`password` 字段、`password_confirmation` 字段以及隐藏的 `token` 字段的表单，该隐藏字段应包含路由所接收到的秘密 `$token` 的值。
 
 <a name="password-reset-handling-the-form-submission"></a>
-#### Handling the Form Submission
+#### 处理表单提交
 
-Of course, we need to define a route to actually handle the password reset form submission. This route will be responsible for validating the incoming request and updating the user's password in the database:
+当然，我们需要定义一个实际处理密码重置表单提交的路由。此路由将负责验证传入的请求并更新数据库中的用户密码：
 
 ```php
 use App\Models\User;
@@ -186,24 +186,24 @@ Route::post('/reset-password', function (Request $request) {
 })->middleware('guest')->name('password.update');
 ```
 
-Before moving on, let's examine this route in more detail. First, the request's `token`, `email`, and `password` attributes are validated. Next, we will use Laravel's built-in "password broker" (via the `Password` facade) to validate the password reset request credentials.
+在继续之前，让我们更详细地检查此路由。首先，验证请求的 `token`、`email` 和 `password` 属性。然后，我们将使用 Laravel 内置的“密码代理”（通过 `Password` 门面）来验证密码重置请求凭据。
 
-If the token, email address, and password given to the password broker are valid, the closure passed to the `reset` method will be invoked. Within this closure, which receives the user instance and the plain-text password provided to the password reset form, we may update the user's password in the database.
+如果提供给密码代理的令牌、电子邮件地址和密码有效，则将调用传递给 `reset` 方法的闭包。在这个闭包中，我们可以更新数据库中的用户密码，该闭包接收用户实例以及提供给密码重置表单的明文密码。
 
-The `reset` method returns a "status" slug. This status may be translated using Laravel's [localization](/docs/{{version}}/localization) helpers in order to display a user-friendly message to the user regarding the status of their request. The translation of the password reset status is determined by your application's `lang/{lang}/passwords.php` language file. An entry for each possible value of the status slug is located within the `passwords` language file. If your application does not contain a `lang` directory, you may create it using the `lang:publish` Artisan command.
+`reset` 方法返回一个“状态” slug。可以使用 Laravel 的[本地化](/docs/{{version}}/localization)辅助函数翻译此状态，以便向用户显示有关其请求状态的友好消息。密码重置状态的翻译由应用程序的 `lang/{lang}/passwords.php` 语言文件决定。`passwords` 语言文件中包含状态 slug 每个可能值对应的条目。如果您的应用程序不包含 `lang` 目录，可以使用 `lang:publish` Artisan 命令创建它。
 
-Before moving on, you may be wondering how Laravel knows how to retrieve the user record from your application's database when calling the `Password` facade's `reset` method. The Laravel password broker utilizes your authentication system's "user providers" to retrieve database records. The user provider used by the password broker is configured within the `passwords` configuration array of your `config/auth.php` configuration file. To learn more about writing custom user providers, consult the [authentication documentation](/docs/{{version}}/authentication#adding-custom-user-providers).
+在继续之前，您可能想知道，在调用 `Password` 门面的 `reset` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
 
 <a name="deleting-expired-tokens"></a>
-## Deleting Expired Tokens
+## 删除过期令牌
 
-If you are using the `database` driver, password reset tokens that have expired will still be present within your database. However, you may easily delete these records using the `auth:clear-resets` Artisan command:
+如果您使用的是 `database` 驱动程序，已过期的密码重置令牌仍会保留在数据库中。但是，您可以使用 `auth:clear-resets` Artisan 命令轻松删除这些记录：
 
 ```shell
 php artisan auth:clear-resets
 ```
 
-If you would like to automate this process, consider adding the command to your application's [scheduler](/docs/{{version}}/scheduling):
+如果您想自动化此过程，请考虑将该命令添加到应用程序的[调度器](/docs/{{version}}/scheduling)：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -212,12 +212,12 @@ Schedule::command('auth:clear-resets')->everyFifteenMinutes();
 ```
 
 <a name="password-customization"></a>
-## Customization
+## 自定义
 
 <a name="reset-link-customization"></a>
-#### Reset Link Customization
+#### 重置链接自定义
 
-You may customize the password reset link URL using the `createUrlUsing` method provided by the `ResetPassword` notification class. This method accepts a closure which receives the user instance that is receiving the notification as well as the password reset link token. Typically, you should call this method from the `boot` method of your application's `AppServiceProvider`:
+您可以使用 `ResetPassword` 通知类提供的 `createUrlUsing` 方法自定义密码重置链接 URL。此方法接受一个闭包，该闭包接收正在接收通知的用户实例以及密码重置链接令牌。通常，您应该从应用程序的 `AppServiceProvider` 的 `boot` 方法中调用此方法：
 
 ```php
 use App\Models\User;
@@ -235,9 +235,9 @@ public function boot(): void
 ```
 
 <a name="reset-email-customization"></a>
-#### Reset Email Customization
+#### 重置电子邮件自定义
 
-You may easily modify the notification class used to send the password reset link to the user. To get started, override the `sendPasswordResetNotification` method on your `App\Models\User` model. Within this method, you may send the notification using any [notification class](/docs/{{version}}/notifications) of your own creation. The password reset `$token` is the first argument received by the method. You may use this `$token` to build the password reset URL of your choice and send your notification to the user:
+您可以轻松修改用于向用户发送密码重置链接的通知类。首先，请覆盖 `App\Models\User` 模型上的 `sendPasswordResetNotification` 方法。在此方法中，您可以使用自己创建的任何[通知类](/docs/{{version}}/notifications)发送通知。密码重置 `$token` 是该方法的第一个参数。您可以使用此 `$token` 构建您选择的密码重置 URL，并向用户发送通知：
 
 ```php
 use App\Notifications\ResetPasswordNotification;

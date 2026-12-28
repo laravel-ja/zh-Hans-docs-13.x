@@ -1,26 +1,26 @@
-# Localization
+# 本地化
 
-- [Introduction](#introduction)
-    - [Publishing the Language Files](#publishing-the-language-files)
-    - [Configuring the Locale](#configuring-the-locale)
-    - [Pluralization Language](#pluralization-language)
-- [Defining Translation Strings](#defining-translation-strings)
-    - [Using Short Keys](#using-short-keys)
-    - [Using Translation Strings as Keys](#using-translation-strings-as-keys)
-- [Retrieving Translation Strings](#retrieving-translation-strings)
-    - [Replacing Parameters in Translation Strings](#replacing-parameters-in-translation-strings)
-    - [Pluralization](#pluralization)
-- [Overriding Package Language Files](#overriding-package-language-files)
+- [介绍](#introduction)
+    - [发布语言文件](#publishing-the-language-files)
+    - [配置区域设置](#configuring-the-locale)
+    - [复数化语言](#pluralization-language)
+- [定义翻译字符串](#defining-translation-strings)
+    - [使用短键](#using-short-keys)
+    - [使用翻译字符串作为键](#using-translation-strings-as-keys)
+- [获取翻译字符串](#retrieving-translation-strings)
+    - [替换翻译字符串中的参数](#replacing-parameters-in-translation-strings)
+    - [复数化](#pluralization)
+- [覆盖软件包语言文件](#overriding-package-language-files)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
 > [!NOTE]
-> By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files, you may publish them via the `lang:publish` Artisan command.
+> 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果您想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
 
-Laravel's localization features provide a convenient way to retrieve strings in various languages, allowing you to easily support multiple languages within your application.
+Laravel 的本地化功能提供了一种便捷的方式，用于获取各种语言的字符串，使您能够轻松地在应用程序中支持多种语言。
 
-Laravel provides two ways to manage translation strings. First, language strings may be stored in files within the application's `lang` directory. Within this directory, there may be subdirectories for each language supported by the application. This is the approach Laravel uses to manage translation strings for built-in Laravel features such as validation error messages:
+Laravel 提供了两种管理翻译字符串的方式。首先，语言字符串可以存储在应用程序的 `lang` 目录内的文件中。在此目录中，可以为应用程序支持的每种语言建立子目录。这是 Laravel 用来管理内置功能（如验证错误消息）翻译字符串的方式：
 
 ```text
 /lang
@@ -30,7 +30,7 @@ Laravel provides two ways to manage translation strings. First, language strings
         messages.php
 ```
 
-Or, translation strings may be defined within JSON files that are placed within the `lang` directory. When taking this approach, each language supported by your application would have a corresponding JSON file within this directory. This approach is recommended for applications that have a large number of translatable strings:
+或者，翻译字符串可以定义在放置于 `lang` 目录内的 JSON 文件中。采用这种方式时，应用程序支持的每种语言都会在该目录中有一个对应的 JSON 文件。对于拥有大量可翻译字符串的应用程序，推荐使用这种方式：
 
 ```text
 /lang
@@ -38,25 +38,25 @@ Or, translation strings may be defined within JSON files that are placed within 
     es.json
 ```
 
-We'll discuss each approach to managing translation strings within this documentation.
+我们将在本文档中讨论管理翻译字符串的每种方式。
 
 <a name="publishing-the-language-files"></a>
-### Publishing the Language Files
+### 发布语言文件
 
-By default, the Laravel application skeleton does not include the `lang` directory. If you would like to customize Laravel's language files or create your own, you should scaffold the `lang` directory via the `lang:publish` Artisan command. The `lang:publish` command will create the `lang` directory in your application and publish the default set of language files used by Laravel:
+默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果您想自定义 Laravel 的语言文件或创建自己的语言文件，您应该通过 `lang:publish` Artisan 命令搭建 `lang` 目录。`lang:publish` 命令将在您的应用程序中创建 `lang` 目录，并发布 Laravel 使用的默认语言文件集合：
 
 ```shell
 php artisan lang:publish
 ```
 
 <a name="configuring-the-locale"></a>
-### Configuring the Locale
+### 配置区域设置
 
-The default language for your application is stored in the `config/app.php` configuration file's `locale` configuration option, which is typically set using the `APP_LOCALE` environment variable. You are free to modify this value to suit the needs of your application.
+您的应用程序的默认语言存储在 `config/app.php` 配置文件的 `locale` 配置选项中，该选项通常通过 `APP_LOCALE` 环境变量设置。您可以自由修改此值以满足应用程序的需要。
 
-You may also configure a "fallback language", which will be used when the default language does not contain a given translation string. Like the default language, the fallback language is also configured in the `config/app.php` configuration file, and its value is typically set using the `APP_FALLBACK_LOCALE` environment variable.
+您还可以配置一个“回退语言”，当默认语言不包含给定的翻译字符串时将使用它。与默认语言一样，回退语言也在 `config/app.php` 配置文件中配置，其值通常通过 `APP_FALLBACK_LOCALE` 环境变量设置。
 
-You may modify the default language for a single HTTP request at runtime using the `setLocale` method provided by the `App` facade:
+您可以在运行时使用 `App` 门面提供的 `setLocale` 方法为单个 HTTP 请求修改默认语言：
 
 ```php
 use Illuminate\Support\Facades\App;
@@ -73,9 +73,9 @@ Route::get('/greeting/{locale}', function (string $locale) {
 ```
 
 <a name="determining-the-current-locale"></a>
-#### Determining the Current Locale
+#### 确定当前区域设置
 
-You may use the `currentLocale` and `isLocale` methods on the `App` facade to determine the current locale or check if the locale is a given value:
+您可以使用 `App` 门面上的 `currentLocale` 和 `isLocale` 方法来确定当前区域设置，或检查区域设置是否为给定值：
 
 ```php
 use Illuminate\Support\Facades\App;
@@ -88,7 +88,7 @@ if (App::isLocale('en')) {
 ```
 
 <a name="pluralization-language"></a>
-### Pluralization Language
+### 复数化语言
 
 <style>
 .code-list-no-flex-break code {
@@ -98,7 +98,7 @@ if (App::isLocale('en')) {
 
 <div class="code-list-no-flex-break">
 
-You may instruct Laravel's "pluralizer", which is used by Eloquent and other portions of the framework to convert singular strings to plural strings, to use a language other than English. This may be accomplished by invoking the `useLanguage` method within the `boot` method of one of your application's service providers. The pluralizer's currently supported languages are: `french`, `norwegian-bokmal`, `portuguese`, `spanish`, and `turkish`:
+您可以指示 Laravel 的“单复数转换器”（Eloquent 和框架的其他部分用它把单数字符串转换为复数字符串）使用英语以外的语言。这可以通过在应用程序某个服务提供者的 `boot` 方法中调用 `useLanguage` 方法来实现。该单复数转换器当前支持的语言有：`french`、`norwegian-bokmal`、`portuguese`、`spanish` 和 `turkish`：
 
 </div>
 
@@ -117,15 +117,15 @@ public function boot(): void
 ```
 
 > [!WARNING]
-> If you customize the pluralizer's language, you should explicitly define your Eloquent model's [table names](/docs/{{version}}/eloquent#table-names).
+> 如果您自定义了单复数转换器的语言，您应该显式定义 Eloquent 模型的[表名](/docs/{{version}}/eloquent#table-names)。
 
 <a name="defining-translation-strings"></a>
-## Defining Translation Strings
+## 定义翻译字符串
 
 <a name="using-short-keys"></a>
-### Using Short Keys
+### 使用短键
 
-Typically, translation strings are stored in files within the `lang` directory. Within this directory, there should be a subdirectory for each language supported by your application. This is the approach Laravel uses to manage translation strings for built-in Laravel features such as validation error messages:
+通常，翻译字符串存储在 `lang` 目录中的文件里。在此目录中，应该为应用程序支持的每种语言建立一个子目录。这是 Laravel 用来管理内置功能（如验证错误消息）翻译字符串的方式：
 
 ```text
 /lang
@@ -135,7 +135,7 @@ Typically, translation strings are stored in files within the `lang` directory. 
         messages.php
 ```
 
-All language files return an array of keyed strings. For example:
+所有语言文件都返回一个以键为索引的字符串数组。例如：
 
 ```php
 <?php
@@ -148,14 +148,14 @@ return [
 ```
 
 > [!WARNING]
-> For languages that differ by territory, you should name the language directories according to the ISO 15897. For example, "en_GB" should be used for British English rather than "en-gb".
+> 对于按地区区分的语言，您应该根据 ISO 15897 命名语言目录。例如，英国英语应使用 "en_GB" 而不是 "en-gb"。
 
 <a name="using-translation-strings-as-keys"></a>
-### Using Translation Strings as Keys
+### 使用翻译字符串作为键
 
-For applications with a large number of translatable strings, defining every string with a "short key" can become confusing when referencing the keys in your views and it is cumbersome to continually invent keys for every translation string supported by your application.
+对于拥有大量可翻译字符串的应用程序，用“短键”定义每个字符串在视图中引用键时可能会变得容易混淆，而且为应用程序支持的每个翻译字符串不断编造键也很繁琐。
 
-For this reason, Laravel also provides support for defining translation strings using the "default" translation of the string as the key. Language files that use translation strings as keys are stored as JSON files in the `lang` directory. For example, if your application has a Spanish translation, you should create a `lang/es.json` file:
+因此，Laravel 还支持使用字符串的“默认”翻译作为键来定义翻译字符串。使用翻译字符串作为键的语言文件以 JSON 文件的形式存储在 `lang` 目录中。例如，如果您的应用程序有西班牙语翻译，您应该创建一个 `lang/es.json` 文件：
 
 ```json
 {
@@ -163,51 +163,51 @@ For this reason, Laravel also provides support for defining translation strings 
 }
 ```
 
-#### Key / File Conflicts
+#### 键 / 文件冲突
 
-You should not define translation string keys that conflict with other translation filenames. For example, translating `__('Action')` for the "NL" locale while a `nl/action.php` file exists but a `nl.json` file does not exist will result in the translator returning the entire contents of `nl/action.php`.
+您不应定义与其他翻译文件名冲突的翻译字符串键。例如，当存在 `nl/action.php` 文件但不存在 `nl.json` 文件时，为 "NL" 区域设置翻译 `__('Action')` 会导致翻译器返回 `nl/action.php` 的全部内容。
 
 <a name="retrieving-translation-strings"></a>
-## Retrieving Translation Strings
+## 获取翻译字符串
 
-You may retrieve translation strings from your language files using the `__` helper function. If you are using "short keys" to define your translation strings, you should pass the file that contains the key and the key itself to the `__` function using "dot" syntax. For example, let's retrieve the `welcome` translation string from the `lang/en/messages.php` language file:
+您可以使用 `__` 辅助函数从语言文件中获取翻译字符串。如果您使用“短键”定义翻译字符串，您应该使用“点”语法将包含键的文件和键本身传递给 `__` 函数。例如，让我们从 `lang/en/messages.php` 语言文件中获取 `welcome` 翻译字符串：
 
 ```php
 echo __('messages.welcome');
 ```
 
-If the specified translation string does not exist, the `__` function will return the translation string key. So, using the example above, the `__` function would return `messages.welcome` if the translation string does not exist.
+如果指定的翻译字符串不存在，`__` 函数将返回该翻译字符串键。因此，沿用上面的示例，如果翻译字符串不存在，`__` 函数将返回 `messages.welcome`。
 
-If you are using your [default translation strings as your translation keys](#using-translation-strings-as-keys), you should pass the default translation of your string to the `__` function;
+如果您使用[默认翻译字符串作为翻译键](#using-translation-strings-as-keys)，您应该将字符串的默认翻译传递给 `__` 函数；
 
 ```php
 echo __('I love programming.');
 ```
 
-Again, if the translation string does not exist, the `__` function will return the translation string key that it was given.
+同样，如果翻译字符串不存在，`__` 函数将返回传给它的翻译字符串键。
 
-If you are using the [Blade templating engine](/docs/{{version}}/blade), you may use the `{{ }}` echo syntax to display the translation string:
+如果您使用 [Blade 模板引擎](/docs/{{version}}/blade)，您可以使用 `{{ }}` 回显语法来显示翻译字符串：
 
 ```blade
 {{ __('messages.welcome') }}
 ```
 
 <a name="replacing-parameters-in-translation-strings"></a>
-### Replacing Parameters in Translation Strings
+### 替换翻译字符串中的参数
 
-If you wish, you may define placeholders in your translation strings. All placeholders are prefixed with a `:`. For example, you may define a welcome message with a placeholder name:
+如有需要，您可以在翻译字符串中定义占位符。所有占位符都以 `:` 为前缀。例如，您可以定义带有名称占位符的欢迎消息：
 
 ```php
 'welcome' => 'Welcome, :name',
 ```
 
-To replace the placeholders when retrieving a translation string, you may pass an array of replacements as the second argument to the `__` function:
+要在获取翻译字符串时替换占位符，您可以将替换数组作为第二个参数传递给 `__` 函数：
 
 ```php
 echo __('messages.welcome', ['name' => 'dayle']);
 ```
 
-If your placeholder contains all capital letters, or only has its first letter capitalized, the translated value will be capitalized accordingly:
+如果您的占位符包含所有大写字母，或者只有首字母大写，则翻译后的值将相应大写：
 
 ```php
 'welcome' => 'Welcome, :NAME', // Welcome, DAYLE
@@ -215,14 +215,14 @@ If your placeholder contains all capital letters, or only has its first letter c
 ```
 
 > [!WARNING]
-> The `__` function does not escape the translation string or its replacement values. When displaying a translation string in a Blade template, you should use the `{{ }}` echo syntax so that the output is escaped. The `@lang` and `@choice` Blade directives display the translation string without escaping it, like the `{!! !!}` syntax, so you should escape any user supplied replacement values yourself: `@lang('messages.welcome', ['name' => e($user->name)])`.
+> `__` 函数不会转义翻译字符串或其替换值。在 Blade 模板中显示翻译字符串时，您应该使用 `{{ }}` 回显语法，以便对输出进行转义。`@lang` 和 `@choice` Blade 指令显示翻译字符串时不进行转义，就像 `{!! !!}` 语法一样，因此您应该自行转义任何用户提供的替换值：`@lang('messages.welcome', ['name' => e($user->name)])`。
 
 <a name="object-replacement-formatting"></a>
-#### Object Replacement Formatting
+#### 对象替换格式化
 
-If you attempt to provide an object as a translation placeholder, the object's `__toString` method will be invoked. The [__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) method is one of PHP's built-in "magic methods". However, sometimes you may not have control over the `__toString` method of a given class, such as when the class that you are interacting with belongs to a third-party library.
+如果您尝试将对象作为翻译占位符提供，则会调用该对象的 `__toString` 方法。[__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) 方法是 PHP 内置的“魔术方法”之一。然而，有时您可能无法控制给定类的 `__toString` 方法，例如当您与之交互的类属于第三方库时。
 
-In these cases, Laravel allows you to register a custom formatting handler for that particular type of object. To accomplish this, you should invoke the translator's `stringable` method. The `stringable` method accepts a closure, which should type-hint the type of object that it is responsible for formatting. Typically, the `stringable` method should be invoked within the `boot` method of your application's `AppServiceProvider` class:
+在这些情况下，Laravel 允许您为该特定类型的对象注册自定义格式化处理器。为此，您应该调用翻译器的 `stringable` 方法。`stringable` 方法接受一个闭包，该闭包应为其负责格式化的对象类型进行类型提示。通常，`stringable` 方法应在应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Support\Facades\Lang;
@@ -240,15 +240,15 @@ public function boot(): void
 ```
 
 <a name="pluralization"></a>
-### Pluralization
+### 复数化
 
-Pluralization is a complex problem, as different languages have a variety of complex rules for pluralization; however, Laravel can help you translate strings differently based on pluralization rules that you define. Using a `|` character, you may distinguish singular and plural forms of a string:
+复数化是一个复杂的问题，因为不同的语言有各种复杂的复数化规则；不过，Laravel 可以帮助您根据您定义的复数化规则以不同方式翻译字符串。使用 `|` 字符，您可以区分字符串的单数和复数形式：
 
 ```php
 'apples' => 'There is one apple|There are many apples',
 ```
 
-Of course, pluralization is also supported when using [translation strings as keys](#using-translation-strings-as-keys):
+当然，当使用[翻译字符串作为键](#using-translation-strings-as-keys)时也支持复数化：
 
 ```json
 {
@@ -256,19 +256,19 @@ Of course, pluralization is also supported when using [translation strings as ke
 }
 ```
 
-You may even create more complex pluralization rules which specify translation strings for multiple ranges of values:
+您甚至可以创建更复杂的复数化规则，为多个值范围指定翻译字符串：
 
 ```php
 'apples' => '{0} There are none|[1,19] There are some|[20,*] There are many',
 ```
 
-After defining a translation string that has pluralization options, you may use the `trans_choice` function to retrieve the line for a given "count". In this example, since the count is greater than one, the plural form of the translation string is returned:
+在定义具有复数化选项的翻译字符串后，您可以使用 `trans_choice` 函数来获取给定 "count" 对应的行。在此示例中，由于计数大于一，因此返回翻译字符串的复数形式：
 
 ```php
 echo trans_choice('messages.apples', 10);
 ```
 
-You may also define placeholder attributes in pluralization strings. These placeholders may be replaced by passing an array as the third argument to the `trans_choice` function:
+您还可以在复数化字符串中定义占位符属性。这些占位符可以通过将一个数组作为第三个参数传递给 `trans_choice` 函数来替换：
 
 ```php
 'minutes_ago' => '{1} :value minute ago|[2,*] :value minutes ago',
@@ -276,15 +276,15 @@ You may also define placeholder attributes in pluralization strings. These place
 echo trans_choice('time.minutes_ago', 5, ['value' => 5]);
 ```
 
-If you would like to display the integer value that was passed to the `trans_choice` function, you may use the built-in `:count` placeholder:
+如果您想显示传递给 `trans_choice` 函数的整数值，您可以使用内置的 `:count` 占位符：
 
 ```php
 'apples' => '{0} There are none|{1} There is one|[2,*] There are :count',
 ```
 
 <a name="overriding-package-language-files"></a>
-## Overriding Package Language Files
+## 覆盖软件包语言文件
 
-Some packages may ship with their own language files. Instead of changing the package's core files to tweak these lines, you may override them by placing files in the `lang/vendor/{package}/{locale}` directory.
+有些软件包可能自带语言文件。与其为了调整这些文本而修改软件包的核心文件，您可以将文件放置在 `lang/vendor/{package}/{locale}` 目录中来覆盖它们。
 
-So, for example, if you need to override the English translation strings in `messages.php` for a package named `skyrim/hearthfire`, you should place a language file at: `lang/vendor/hearthfire/en/messages.php`. Within this file, you should only define the translation strings you wish to override. Any translation strings you don't override will still be loaded from the package's original language files.
+因此，例如，如果您需要覆盖名为 `skyrim/hearthfire` 的软件包的 `messages.php` 中的英文翻译字符串，您应该将语言文件放置在：`lang/vendor/hearthfire/en/messages.php`。在此文件中，您只应定义您想要覆盖的翻译字符串。任何未覆盖的翻译字符串仍将从软件包的原始语言文件中加载。
