@@ -1,48 +1,48 @@
 # Laravel Reverb
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Configuration](#configuration)
-    - [Application Credentials](#application-credentials)
-    - [Allowed Origins](#allowed-origins)
-    - [Additional Applications](#additional-applications)
+- [简介](#introduction)
+- [安装](#installation)
+- [配置](#configuration)
+    - [应用凭据](#application-credentials)
+    - [允许的来源](#allowed-origins)
+    - [附加应用程序](#additional-applications)
     - [SSL](#ssl)
-- [Running the Server](#running-server)
-    - [Debugging](#debugging)
-    - [Restarting](#restarting)
-- [Monitoring](#monitoring)
-- [Running Reverb in Production](#production)
-    - [Open Files](#open-files)
-    - [Event Loop](#event-loop)
-    - [Web Server](#web-server)
-    - [Ports](#ports)
-    - [Process Management](#process-management)
-    - [Scaling](#scaling)
-- [Events](#events)
+- [运行服务器](#running-server)
+    - [调试](#debugging)
+    - [重启](#restarting)
+- [监控](#monitoring)
+- [在生产环境中运行 Reverb](#production)
+    - [打开的文件](#open-files)
+    - [事件循环](#event-loop)
+    - [Web 服务器](#web-server)
+    - [端口](#ports)
+    - [进程管理](#process-management)
+    - [扩展](#scaling)
+- [事件](#events)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[Laravel Reverb](https://github.com/laravel/reverb) brings blazing-fast and scalable real-time WebSocket communication directly to your Laravel application, and provides seamless integration with Laravel's existing suite of [event broadcasting tools](/docs/{{version}}/broadcasting).
+[Laravel Reverb](https://github.com/laravel/reverb) 将极速且可扩展的实时 WebSocket 通信直接引入您的 Laravel 应用程序，并与 Laravel 现有的 [事件广播工具](/docs/{{version}}/broadcasting) 套件无缝集成。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-You may install Reverb using the `install:broadcasting` Artisan command:
+您可以使用 `install:broadcasting` Artisan 命令安装 Reverb：
 
 ```shell
 php artisan install:broadcasting
 ```
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-Behind the scenes, the `install:broadcasting` Artisan command will run the `reverb:install` command, which will install Reverb with a sensible set of default configuration options. If you would like to make any configuration changes, you may do so by updating Reverb's environment variables or by updating the `config/reverb.php` configuration file.
+在幕后，`install:broadcasting` Artisan 命令会运行 `reverb:install` 命令，该命令会以一组合理的默认配置选项安装 Reverb。如果您想进行任何配置更改，可以通过更新 Reverb 的环境变量或更新 `config/reverb.php` 配置文件来完成。
 
 <a name="application-credentials"></a>
-### Application Credentials
+### 应用凭据
 
-In order to establish a connection to Reverb, a set of Reverb "application" credentials must be exchanged between the client and server. These credentials are configured on the server and are used to verify the request from the client. You may define these credentials using the following environment variables:
+为了建立与 Reverb 的连接，客户端与服务器之间必须交换一组 Reverb “应用程序”凭据。这些凭据在服务器上配置，用于验证来自客户端的请求。您可以使用以下环境变量定义这些凭据：
 
 ```ini
 REVERB_APP_ID=my-app-id
@@ -51,9 +51,9 @@ REVERB_APP_SECRET=my-app-secret
 ```
 
 <a name="allowed-origins"></a>
-### Allowed Origins
+### 允许的来源
 
-You may also define the origins from which client requests may originate by updating the value of the `allowed_origins` configuration value within the `apps` section of the `config/reverb.php` configuration file. Any requests from an origin not listed in your allowed origins will be rejected. You may allow all origins using `*`:
+您还可以通过更新 `config/reverb.php` 配置文件中 `apps` 部分内的 `allowed_origins` 配置值，定义客户端请求可以发起的来源。任何来自未列入允许来源的来源的请求都将被拒绝。您可以使用 `*` 允许所有来源：
 
 ```php
 'apps' => [
@@ -66,11 +66,11 @@ You may also define the origins from which client requests may originate by upda
 ```
 
 <a name="additional-applications"></a>
-### Additional Applications
+### 附加应用程序
 
-Typically, Reverb provides a WebSocket server for the application in which it is installed. However, it is possible to serve more than one application using a single Reverb installation.
+通常，Reverb 为安装它的应用程序提供 WebSocket 服务器。然而，使用单个 Reverb 安装也可以为多个应用程序提供服务。
 
-For example, you may wish to maintain a single Laravel application which, via Reverb, provides WebSocket connectivity for multiple applications. This can be achieved by defining multiple `apps` in your application's `config/reverb.php` configuration file:
+例如，您可能希望维护一个 Laravel 应用程序，通过 Reverb 为多个应用程序提供 WebSocket 连接。这可以通过在应用程序的 `config/reverb.php` 配置文件中定义多个 `apps` 来实现：
 
 ```php
 'apps' => [
@@ -88,17 +88,17 @@ For example, you may wish to maintain a single Laravel application which, via Re
 <a name="ssl"></a>
 ### SSL
 
-In most cases, secure WebSocket connections are handled by the upstream web server (Nginx, etc.) before the request is proxied to your Reverb server.
+在大多数情况下，安全的 WebSocket 连接由上游 Web 服务器（如 Nginx）处理，然后再将请求代理到您的 Reverb 服务器。
 
-However, it can sometimes be useful, such as during local development, for the Reverb server to handle secure connections directly. If you are using [Laravel Herd's](https://herd.laravel.com) secure site feature or you are using [Laravel Valet](/docs/{{version}}/valet) and have run the [secure command](/docs/{{version}}/valet#securing-sites) against your application, you may use the Herd / Valet certificate generated for your site to secure your Reverb connections. To do so, set the `REVERB_HOST` environment variable to your site's hostname or explicitly pass the hostname option when starting the Reverb server:
+然而，有时让 Reverb 服务器直接处理安全连接会很有用，例如在本地开发期间。如果您正在使用 [Laravel Herd 的](https://herd.laravel.com)安全站点功能，或者您正在使用 [Laravel Valet](/docs/{{version}}/valet) 并已针对应用程序运行了 [secure 命令](/docs/{{version}}/valet#securing-sites)，则可以使用为站点生成的 Herd / Valet 证书来保护您的 Reverb 连接。为此，请将 `REVERB_HOST` 环境变量设置为站点的主机名，或者在启动 Reverb 服务器时显式传递主机名选项：
 
 ```shell
 php artisan reverb:start --host="0.0.0.0" --port=8080 --hostname="laravel.test"
 ```
 
-Since Herd and Valet domains resolve to `localhost`, running the command above will result in your Reverb server being accessible via the secure WebSocket protocol (`wss`) at `wss://laravel.test:8080`.
+由于 Herd 和 Valet 域名解析为 `localhost`，运行上述命令后，您的 Reverb 服务器将可通过安全 WebSocket 协议（`wss`）在 `wss://laravel.test:8080` 访问。
 
-You may also manually choose a certificate by defining `tls` options in your application's `config/reverb.php` configuration file. Within the array of `tls` options, you may provide any of the options supported by [PHP's SSL context options](https://www.php.net/manual/en/context.ssl.php):
+您还可以通过在应用程序的 `config/reverb.php` 配置文件中定义 `tls` 选项来手动选择证书。在 `tls` 选项数组中，您可以提供 [PHP 的 SSL 上下文选项](https://www.php.net/manual/en/context.ssl.php) 所支持的任何选项：
 
 ```php
 'options' => [
@@ -109,25 +109,25 @@ You may also manually choose a certificate by defining `tls` options in your app
 ```
 
 <a name="running-server"></a>
-## Running the Server
+## 运行服务器
 
-The Reverb server can be started using the `reverb:start` Artisan command:
+Reverb 服务器可以使用 `reverb:start` Artisan 命令启动：
 
 ```shell
 php artisan reverb:start
 ```
 
-By default, the Reverb server will be started at `0.0.0.0:8080`, making it accessible from all network interfaces.
+默认情况下，Reverb 服务器将在 `0.0.0.0:8080` 启动，使其可从所有网络接口访问。
 
-If you need to specify a custom host or port, you may do so via the `--host` and `--port` options when starting the server:
+如果您需要指定自定义主机或端口，可以在启动服务器时通过 `--host` 和 `--port` 选项来指定：
 
 ```shell
 php artisan reverb:start --host=127.0.0.1 --port=9000
 ```
 
-Alternatively, you may define `REVERB_SERVER_HOST` and `REVERB_SERVER_PORT` environment variables in your application's `.env` configuration file.
+或者，您可以在应用程序的 `.env` 配置文件中定义 `REVERB_SERVER_HOST` 和 `REVERB_SERVER_PORT` 环境变量。
 
-The `REVERB_SERVER_HOST` and `REVERB_SERVER_PORT` environment variables should not be confused with `REVERB_HOST` and `REVERB_PORT`. The former specify the host and port on which to run the Reverb server itself, while the latter pair instruct Laravel where to send broadcast messages. For example, in a production environment, you may route requests from your public Reverb hostname on port `443` to a Reverb server operating on `0.0.0.0:8080`. In this scenario, your environment variables would be defined as follows:
+`REVERB_SERVER_HOST` 和 `REVERB_SERVER_PORT` 环境变量不应与 `REVERB_HOST` 和 `REVERB_PORT` 混淆。前者指定运行 Reverb 服务器本身的主机和端口，而后者告知 Laravel 将广播消息发送到哪里。例如，在生产环境中，您可以将公共 Reverb 主机名 `443` 端口上的请求路由到运行在 `0.0.0.0:8080` 上的 Reverb 服务器。在这种情况下，您的环境变量应定义如下：
 
 ```ini
 REVERB_SERVER_HOST=0.0.0.0
@@ -138,31 +138,31 @@ REVERB_PORT=443
 ```
 
 <a name="debugging"></a>
-### Debugging
+### 调试
 
-To improve performance, Reverb does not output any debug information by default. If you would like to see the stream of data passing through your Reverb server, you may provide the `--debug` option to the `reverb:start` command:
+为了提高性能，Reverb 默认不输出任何调试信息。如果您想查看流经 Reverb 服务器的数据流，可以向 `reverb:start` 命令提供 `--debug` 选项：
 
 ```shell
 php artisan reverb:start --debug
 ```
 
 <a name="restarting"></a>
-### Restarting
+### 重启
 
-Since Reverb is a long-running process, changes to your code will not be reflected without restarting the server via the `reverb:restart` Artisan command.
+由于 Reverb 是一个长运行进程，如果不通过 `reverb:restart` Artisan 命令重启服务器，对代码的更改将不会生效。
 
-The `reverb:restart` command ensures all connections are gracefully terminated before stopping the server. If you are running Reverb with a process manager such as Supervisor, the server will be automatically restarted by the process manager after all connections have been terminated:
+`reverb:restart` 命令会确保在停止服务器之前优雅地终止所有连接。如果您使用 Supervisor 之类的进程管理器运行 Reverb，则在所有连接终止后，进程管理器会自动重启服务器：
 
 ```shell
 php artisan reverb:restart
 ```
 
 <a name="monitoring"></a>
-## Monitoring
+## 监控
 
-Reverb may be monitored via an integration with [Laravel Pulse](/docs/{{version}}/pulse). By enabling Reverb's Pulse integration, you may track the number of connections and messages being handled by your server.
+可以通过与 [Laravel Pulse](/docs/{{version}}/pulse) 的集成来监控 Reverb。启用 Reverb 的 Pulse 集成后，您可以跟踪服务器正在处理的连接数和消息数。
 
-To enable the integration, you should first ensure you have [installed Pulse](/docs/{{version}}/pulse#installation). Then, add any of Reverb's recorders to your application's `config/pulse.php` configuration file:
+要启用该集成，您应首先确保已[安装 Pulse](/docs/{{version}}/pulse#installation)。然后，将 Reverb 的任意记录器添加到应用程序的 `config/pulse.php` 配置文件中：
 
 ```php
 use Laravel\Reverb\Pulse\Recorders\ReverbConnections;
@@ -181,7 +181,7 @@ use Laravel\Reverb\Pulse\Recorders\ReverbMessages;
 ],
 ```
 
-Next, add the Pulse cards for each recorder to your [Pulse dashboard](/docs/{{version}}/pulse#dashboard-customization):
+接下来，将每个记录器对应的 Pulse 卡片添加到您的 [Pulse 仪表板](/docs/{{version}}/pulse#dashboard-customization)：
 
 ```blade
 <x-pulse>
@@ -191,31 +191,31 @@ Next, add the Pulse cards for each recorder to your [Pulse dashboard](/docs/{{ve
 </x-pulse>
 ```
 
-Connection activity is recorded by polling for new updates on a periodic basis. To ensure this information is rendered correctly on the Pulse dashboard, you must run the `pulse:check` daemon on your Reverb server. If you are running Reverb in a [horizontally scaled](#scaling) configuration, you should only run this daemon on one of your servers.
+连接活动通过定期轮询新更新来记录。为确保此信息在 Pulse 仪表板上正确呈现，您必须在 Reverb 服务器上运行 `pulse:check` 守护进程。如果您以[水平扩展](#scaling)配置运行 Reverb，则只应在其中一台服务器上运行此守护进程。
 
 <a name="production"></a>
-## Running Reverb in Production
+## 在生产环境中运行 Reverb
 
-Due to the long-running nature of WebSocket servers, you may need to make some optimizations to your server and hosting environment to ensure your Reverb server can effectively handle the optimal number of connections for the resources available on your server.
+由于 WebSocket 服务器的长运行特性，您可能需要对服务器和托管环境进行一些优化，以确保您的 Reverb 服务器能够根据服务器可用资源有效处理最佳数量的连接。
 
 > [!NOTE]
-> [Laravel Cloud](https://cloud.laravel.com) offers fully managed WebSocket infrastructure powered by Laravel Reverb clusters, allowing you to scale and ship Reverb enabled applications without managing infrastructure.
+> [Laravel Cloud](https://cloud.laravel.com) 提供由 Laravel Reverb 集群驱动的全托管 WebSocket 基础设施，让您无需管理基础设施即可扩展并交付启用 Reverb 的应用程序。
 
 <a name="open-files"></a>
-### Open Files
+### 打开的文件
 
-Each WebSocket connection is held in memory until either the client or server disconnects. In Unix and Unix-like environments, each connection is represented by a file. However, there are often limits on the number of allowed open files at both the operating system and application level.
+每个 WebSocket 连接都会保存在内存中，直到客户端或服务器断开连接。在 Unix 和类 Unix 环境中，每个连接由一个文件表示。然而，在操作系统和应用程序级别，通常都对允许打开的文件数量有限制。
 
 <a name="operating-system"></a>
-#### Operating System
+#### 操作系统
 
-On a Unix based operating system, you may determine the allowed number of open files using the `ulimit` command:
+在基于 Unix 的操作系统上，您可以使用 `ulimit` 命令确定允许打开的文件数量：
 
 ```shell
 ulimit -n
 ```
 
-This command will display the open file limits allowed for different users. You may update these values by editing the `/etc/security/limits.conf` file. For example, updating the maximum number of open files to 10,000 for the `forge` user would look like the following:
+该命令将显示不同用户允许的打开文件限制。您可以编辑 `/etc/security/limits.conf` 文件来更新这些值。例如，将 `forge` 用户的最大打开文件数更新为 10,000 的示例如下：
 
 ```ini
 # /etc/security/limits.conf
@@ -224,20 +224,20 @@ forge        hard  nofile  10000
 ```
 
 <a name="event-loop"></a>
-### Event Loop
+### 事件循环
 
-Under the hood, Reverb uses a ReactPHP event loop to manage WebSocket connections on the server. By default, this event loop is powered by `stream_select`, which doesn't require any additional extensions. However, `stream_select` is typically limited to 1,024 open files. As such, if you plan to handle more than 1,000 concurrent connections, you will need to use an alternative event loop not bound to the same restrictions.
+在底层，Reverb 使用 ReactPHP 事件循环来管理服务器上的 WebSocket 连接。默认情况下，该事件循环由 `stream_select` 驱动，它不需要任何额外扩展。然而，`stream_select` 通常限制为 1,024 个打开的文件。因此，如果您计划处理超过 1,000 个并发连接，您将需要使用不受相同限制约束的替代事件循环。
 
-Reverb will automatically switch to an `ext-uv` powered loop when available. This PHP extension is available for install via PECL:
+当可用时，Reverb 会自动切换到由 `ext-uv` 驱动的循环。此 PHP 扩展可通过 PECL 安装：
 
 ```shell
 pecl install uv
 ```
 
 <a name="web-server"></a>
-### Web Server
+### Web 服务器
 
-In most cases, Reverb runs on a non web-facing port on your server. So, in order to route traffic to Reverb, you should configure a reverse proxy. Assuming Reverb is running on host `0.0.0.0` and port `8080` and your server utilizes the Nginx web server, a reverse proxy can be defined for your Reverb server using the following Nginx site configuration:
+在大多数情况下，Reverb 运行在服务器上不面向 Web 的端口上。因此，为了将流量路由到 Reverb，您应该配置反向代理。假设 Reverb 运行在主机 `0.0.0.0` 和端口 `8080` 上，并且您的服务器使用 Nginx Web 服务器，则可以使用以下 Nginx 站点配置为您的 Reverb 服务器定义反向代理：
 
 ```nginx
 server {
@@ -261,9 +261,9 @@ server {
 ```
 
 > [!WARNING]
-> Reverb listens for WebSocket connections at `/app` and handles API requests at `/apps`. You should ensure the web server handling Reverb requests can serve both of these URIs. If you are using [Laravel Forge](https://forge.laravel.com) to manage your servers, your Reverb server will be correctly configured by default.
+> Reverb 在 `/app` 监听 WebSocket 连接，并将 API 请求交由 `/apps` 处理。您应确保处理 Reverb 请求的 Web 服务器能够提供这两个 URI。如果您使用 [Laravel Forge](https://forge.laravel.com) 管理服务器，您的 Reverb 服务器将默认得到正确配置。
 
-Typically, web servers are configured to limit the number of allowed connections in order to prevent overloading the server. To increase the number of allowed connections on an Nginx web server to 10,000, the `worker_rlimit_nofile` and `worker_connections` values of the `nginx.conf` file should be updated:
+通常，Web 服务器会配置允许连接数的限制，以防止服务器过载。要将 Nginx Web 服务器上的允许连接数增加到 10,000，应更新 `nginx.conf` 文件中的 `worker_rlimit_nofile` 和 `worker_connections` 值：
 
 ```nginx
 user forge;
@@ -278,24 +278,24 @@ events {
 }
 ```
 
-The configuration above will allow up to 10,000 Nginx workers per process to be spawned. In addition, this configuration sets Nginx's open file limit to 10,000.
+上述配置将允许每个进程最多启动 10,000 个 Nginx worker。此外，该配置将 Nginx 的打开文件限制设置为 10,000。
 
 <a name="ports"></a>
-### Ports
+### 端口
 
-Unix-based operating systems typically limit the number of ports which can be opened on the server. You may see the current allowed range via the following command:
+基于 Unix 的操作系统通常限制服务器上可打开的端口数量。您可以通过以下命令查看当前允许的范围：
 
 ```shell
 cat /proc/sys/net/ipv4/ip_local_port_range
 # 32768	60999
 ```
 
-The output above shows the server can handle a maximum of 28,231 (60,999 - 32,768) connections since each connection requires a free port. Although we recommend [horizontal scaling](#scaling) to increase the number of allowed connections, you may increase the number of available open ports by updating the allowed port range in your server's `/etc/sysctl.conf` configuration file.
+上面的输出显示，服务器最多可以处理 28,231（60,999 - 32,768）个连接，因为每个连接都需要一个空闲端口。尽管我们建议使用[水平扩展](#scaling)来增加允许的连接数，但您也可以通过更新服务器的 `/etc/sysctl.conf` 配置文件中的允许端口范围来增加可用端口数量。
 
 <a name="process-management"></a>
-### Process Management
+### 进程管理
 
-In most cases, you should use a process manager such as Supervisor to ensure the Reverb server is continually running. If you are using Supervisor to run Reverb, you should update the `minfds` setting of your server's `supervisor.conf` file to ensure Supervisor is able to open the files required to handle connections to your Reverb server:
+在大多数情况下，您应该使用 Supervisor 之类的进程管理器来确保 Reverb 服务器持续运行。如果您使用 Supervisor 运行 Reverb，则应更新服务器的 `supervisor.conf` 文件中的 `minfds` 设置，以确保 Supervisor 能够打开处理 Reverb 服务器连接所需的文件：
 
 ```ini
 [supervisord]
@@ -304,43 +304,43 @@ minfds=10000
 ```
 
 <a name="scaling"></a>
-### Scaling
+### 扩展
 
-If you need to handle more connections than a single server will allow, you may scale your Reverb server horizontally. Utilizing the publish / subscribe capabilities of Redis, Reverb is able to manage connections across multiple servers. When a message is received by one of your application's Reverb servers, the server will use Redis to publish the incoming message to all other servers.
+如果您需要处理的连接数超过单台服务器所能允许的数量，可以水平扩展您的 Reverb 服务器。利用 Redis 的发布 / 订阅功能，Reverb 能够跨多台服务器管理连接。当应用程序的某台 Reverb 服务器收到消息时，该服务器将使用 Redis 将传入的消息发布到所有其他服务器。
 
-To enable horizontal scaling, you should set the `REVERB_SCALING_ENABLED` environment variable to `true` in your application's `.env` configuration file:
+要启用水平扩展，您应在应用程序的 `.env` 配置文件中将 `REVERB_SCALING_ENABLED` 环境变量设置为 `true`：
 
 ```env
 REVERB_SCALING_ENABLED=true
 ```
 
-Next, you should have a dedicated, central Redis server to which all of the Reverb servers will communicate. Reverb will use the [default Redis connection configured for your application](/docs/{{version}}/redis#configuration) to publish messages to all of your Reverb servers.
+接下来，您应该有一个专用的中心 Redis 服务器，所有 Reverb 服务器都将与之通信。Reverb 将使用[为应用程序配置的默认 Redis 连接](/docs/{{version}}/redis#configuration) 将消息发布到所有 Reverb 服务器。
 
-Once you have enabled Reverb's scaling option and configured a Redis server, you may simply invoke the `reverb:start` command on multiple servers that are able to communicate with your Redis server. These Reverb servers should be placed behind a load balancer that distributes incoming requests evenly among the servers.
+一旦启用了 Reverb 的扩展选项并配置了 Redis 服务器，您只需在能够与 Redis 服务器通信的多台服务器上调用 `reverb:start` 命令即可。这些 Reverb 服务器应放置在负载均衡器后面，由负载均衡器将传入请求均匀地分发到各服务器。
 
 <a name="events"></a>
-## Events
+## 事件
 
-Reverb dispatches internal events during the lifecycle of a connection and message handling. You may [listen for these events](/docs/{{version}}/events) to perform actions when connections are managed or messages are exchanged.
+Reverb 在连接的生命周期和消息处理期间分发内部事件。您可以[监听这些事件](/docs/{{version}}/events) 以在管理连接或交换消息时执行操作。
 
-The following events are dispatched by Reverb:
+Reverb 分发以下事件：
 
 #### `Laravel\Reverb\Events\ChannelCreated`
 
-Dispatched when a channel is created. This typically occurs when the first connection subscribes to a specific channel. The event receives the `Laravel\Reverb\Protocols\Pusher\Channel` instance.
+在创建频道时分发。这通常发生在第一个连接订阅特定频道时。该事件接收 `Laravel\Reverb\Protocols\Pusher\Channel` 实例。
 
 #### `Laravel\Reverb\Events\ChannelRemoved`
 
-Dispatched when a channel is removed. This typically occurs when the last connection unsubscribes from a channel. The event receives the `Laravel\Reverb\Protocols\Pusher\Channel` instance.
+在移除频道时分发。这通常发生在最后一个连接取消订阅频道时。该事件接收 `Laravel\Reverb\Protocols\Pusher\Channel` 实例。
 
 #### `Laravel\Reverb\Events\ConnectionPruned`
 
-Dispatched when a stale connection is pruned by the server. The event receives the `Laravel\Reverb\Contracts\Connection` instance.
+当服务器修剪陈旧连接时分发。该事件接收 `Laravel\Reverb\Contracts\Connection` 实例。
 
 #### `Laravel\Reverb\Events\MessageReceived`
 
-Dispatched when a message is received from a client connection. The event receives the `Laravel\Reverb\Contracts\Connection` instance and the raw string `$message`.
+当从客户端连接接收到消息时分发。该事件接收 `Laravel\Reverb\Contracts\Connection` 实例以及原始字符串 `$message`。
 
 #### `Laravel\Reverb\Events\MessageSent`
 
-Dispatched when a message is sent to a client connection. The event receives the `Laravel\Reverb\Contracts\Connection` instance and the raw string `$message`.
+当向客户端连接发送消息时分发。该事件接收 `Laravel\Reverb\Contracts\Connection` 实例以及原始字符串 `$message`。

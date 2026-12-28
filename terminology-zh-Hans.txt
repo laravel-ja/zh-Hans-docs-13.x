@@ -128,3 +128,7 @@
 # cursor = 游标 / offset = 偏移量 / hash fragment = 哈希片段 / item = 项
 # secret token = 秘密令牌 / cipher = 密码算法 / encrypter = 加密器 / source control = 源代码管理
 #
+# 翻訳中に確定した用語（第18波・2026-12-29）
+# appended attributes = 追加属性 / facade root = 门面根 / publisher = 发布器 / stub = 存根
+# fluent = 流畅 / signed URL = 签名 URL / stale connection = 陈旧连接 / long-running = 长运行
+#

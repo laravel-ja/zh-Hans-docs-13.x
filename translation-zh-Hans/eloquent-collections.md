@@ -1,15 +1,15 @@
-# Eloquent: Collections
+# Eloquent：集合
 
-- [Introduction](#introduction)
-- [Available Methods](#available-methods)
-- [Custom Collections](#custom-collections)
+- [简介](#introduction)
+- [可用方法](#available-methods)
+- [自定义集合](#custom-collections)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-All Eloquent methods that return more than one model result will return instances of the `Illuminate\Database\Eloquent\Collection` class, including results retrieved via the `get` method or accessed via a relationship. The Eloquent collection object extends Laravel's [base collection](/docs/{{version}}/collections), so it naturally inherits dozens of methods used to fluently work with the underlying array of Eloquent models. Be sure to review the Laravel collection documentation to learn all about these helpful methods!
+所有返回多个模型结果的 Eloquent 方法都会返回 `Illuminate\Database\Eloquent\Collection` 类的实例，包括通过 `get` 方法检索的结果以及通过关系访问的结果。Eloquent 集合对象扩展了 Laravel 的[基础集合](/docs/{{version}}/collections)，因此它自然地继承了数十个方法，用于流畅地处理底层的 Eloquent 模型数组。请务必查阅 Laravel 集合文档，了解所有这些有用方法的全部内容！
 
-All collections also serve as iterators, allowing you to loop over them as if they were simple PHP arrays:
+所有集合也充当迭代器，允许您像遍历简单的 PHP 数组一样遍历它们：
 
 ```php
 use App\Models\User;
@@ -21,7 +21,7 @@ foreach ($users as $user) {
 }
 ```
 
-However, as previously mentioned, collections are much more powerful than arrays and expose a variety of map / reduce operations that may be chained using an intuitive interface. For example, we may remove all inactive models and then gather the first name for each remaining user:
+但是，正如前面提到的，集合比数组强大得多，并且提供了各种各样的映射 / 归约操作，这些操作可以使用直观的接口进行链式调用。例如，我们可以移除所有非激活的模型，然后收集每个剩余用户的名字：
 
 ```php
 $names = User::all()->reject(function (User $user) {
@@ -32,16 +32,16 @@ $names = User::all()->reject(function (User $user) {
 ```
 
 <a name="eloquent-collection-conversion"></a>
-#### Eloquent Collection Conversion
+#### Eloquent 集合转换
 
-While most Eloquent collection methods return a new instance of an Eloquent collection, the `collapse`, `flatten`, `flip`, `keys`, `pluck`, and `zip` methods return a [base collection](/docs/{{version}}/collections) instance. Likewise, if a `map` operation returns a collection that does not contain any Eloquent models, it will be converted to a base collection instance.
+虽然大多数 Eloquent 集合方法返回一个 Eloquent 集合的新实例，但 `collapse`、`flatten`、`flip`、`keys`、`pluck` 和 `zip` 方法返回的是[基础集合](/docs/{{version}}/collections)实例。同样，如果 `map` 操作返回的集合不包含任何 Eloquent 模型，它将被转换为一个基础集合实例。
 
 <a name="available-methods"></a>
-## Available Methods
+## 可用方法
 
-All Eloquent collections extend the base [Laravel collection](/docs/{{version}}/collections#available-methods) object; therefore, they inherit all of the powerful methods provided by the base collection class.
+所有 Eloquent 集合都扩展了基础的 [Laravel 集合](/docs/{{version}}/collections#available-methods)对象；因此，它们继承了基础集合类提供的所有强大方法。
 
-In addition, the `Illuminate\Database\Eloquent\Collection` class provides a superset of methods to aid with managing your model collections. Most methods return `Illuminate\Database\Eloquent\Collection` instances; however, some methods, like `pluck`, return an `Illuminate\Support\Collection` instance.
+此外，`Illuminate\Database\Eloquent\Collection` 类提供了超集的方法来帮助您管理模型集合。大多数方法返回 `Illuminate\Database\Eloquent\Collection` 实例；但是，某些方法（如 `pluck`）返回 `Illuminate\Support\Collection` 实例。
 
 <style>
     .collection-method-list > p {
@@ -95,7 +95,7 @@ In addition, the `Illuminate\Database\Eloquent\Collection` class provides a supe
 <a name="method-append"></a>
 #### `append($attributes)` {.collection-method .first-collection-method}
 
-The `append` method may be used to indicate that an attribute should be [appended](/docs/{{version}}/eloquent-serialization#appending-values-to-json) for every model in the collection. This method accepts an array of attributes or a single attribute:
+`append` 方法可用于指定某个属性应为集合中的每个模型[追加](/docs/{{version}}/eloquent-serialization#appending-values-to-json)。该方法接受一个属性数组或单个属性：
 
 ```php
 $users->append('team');
@@ -106,7 +106,7 @@ $users->append(['team', 'is_admin']);
 <a name="method-contains"></a>
 #### `contains($key, $operator = null, $value = null)` {.collection-method}
 
-The `contains` method may be used to determine if a given model instance is contained by the collection. This method accepts a primary key or a model instance:
+`contains` 方法可用于判断集合是否包含给定的模型实例。该方法接受一个主键或一个模型实例：
 
 ```php
 $users->contains(1);
@@ -117,7 +117,7 @@ $users->contains(User::find(1));
 <a name="method-diff"></a>
 #### `diff($items)` {.collection-method}
 
-The `diff` method returns all of the models that are not present in the given collection:
+`diff` 方法返回所有不存在于给定集合中的模型：
 
 ```php
 use App\Models\User;
@@ -128,7 +128,7 @@ $users = $users->diff(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-except"></a>
 #### `except($keys)` {.collection-method}
 
-The `except` method returns all of the models that do not have the given primary keys:
+`except` 方法返回所有不具有给定主键的模型：
 
 ```php
 $users = $users->except([1, 2, 3]);
@@ -137,7 +137,7 @@ $users = $users->except([1, 2, 3]);
 <a name="method-find"></a>
 #### `find($key)` {.collection-method}
 
-The `find` method returns the model that has a primary key matching the given key. If `$key` is a model instance, `find` will attempt to return a model matching the primary key. If `$key` is an array of keys, `find` will return all models which have a primary key in the given array:
+`find` 方法返回主键与给定键匹配的模型。如果 `$key` 是一个模型实例，`find` 将尝试返回一个主键匹配的模型。如果 `$key` 是一个键数组，`find` 将返回所有主键位于给定数组中的模型：
 
 ```php
 $users = User::all();
@@ -148,7 +148,7 @@ $user = $users->find(1);
 <a name="method-find-or-fail"></a>
 #### `findOrFail($key)` {.collection-method}
 
-The `findOrFail` method returns the model that has a primary key matching the given key or throws an `Illuminate\Database\Eloquent\ModelNotFoundException` exception if no matching model can be found in the collection:
+`findOrFail` 方法返回主键与给定键匹配的模型，如果集合中找不到匹配的模型，则抛出 `Illuminate\Database\Eloquent\ModelNotFoundException` 异常：
 
 ```php
 $users = User::all();
@@ -159,7 +159,7 @@ $user = $users->findOrFail(1);
 <a name="method-fresh"></a>
 #### `fresh($with = [])` {.collection-method}
 
-The `fresh` method retrieves a fresh instance of each model in the collection from the database. In addition, any specified relationships will be eager loaded:
+`fresh` 方法从数据库中检索集合中每个模型的一个全新实例。此外，任何指定的关系都将被预加载：
 
 ```php
 $users = $users->fresh();
@@ -170,7 +170,7 @@ $users = $users->fresh('comments');
 <a name="method-intersect"></a>
 #### `intersect($items)` {.collection-method}
 
-The `intersect` method returns all of the models that are also present in the given collection:
+`intersect` 方法返回所有也存在于给定集合中的模型：
 
 ```php
 use App\Models\User;
@@ -181,7 +181,7 @@ $users = $users->intersect(User::whereIn('id', [1, 2, 3])->get());
 <a name="method-load"></a>
 #### `load($relations)` {.collection-method}
 
-The `load` method eager loads the given relationships for all models in the collection:
+`load` 方法为集合中的所有模型预加载给定的关系：
 
 ```php
 $users->load(['comments', 'posts']);
@@ -194,7 +194,7 @@ $users->load(['comments', 'posts' => fn ($query) => $query->where('active', 1)])
 <a name="method-loadMissing"></a>
 #### `loadMissing($relations)` {.collection-method}
 
-The `loadMissing` method eager loads the given relationships for all models in the collection if the relationships are not already loaded:
+如果关系尚未加载，`loadMissing` 方法会为集合中的所有模型预加载给定的关系：
 
 ```php
 $users->loadMissing(['comments', 'posts']);
@@ -207,7 +207,7 @@ $users->loadMissing(['comments', 'posts' => fn ($query) => $query->where('active
 <a name="method-modelKeys"></a>
 #### `modelKeys()` {.collection-method}
 
-The `modelKeys` method returns the primary keys for all models in the collection:
+`modelKeys` 方法返回集合中所有模型的主键：
 
 ```php
 $users->modelKeys();
@@ -218,7 +218,7 @@ $users->modelKeys();
 <a name="method-makeVisible"></a>
 #### `makeVisible($attributes)` {.collection-method}
 
-The `makeVisible` method [makes attributes visible](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) that are typically "hidden" on each model in the collection:
+`makeVisible` 方法[使属性可见](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)，这些属性通常在集合中的每个模型上是“隐藏”的：
 
 ```php
 $users = $users->makeVisible(['address', 'phone_number']);
@@ -227,7 +227,7 @@ $users = $users->makeVisible(['address', 'phone_number']);
 <a name="method-makeHidden"></a>
 #### `makeHidden($attributes)` {.collection-method}
 
-The `makeHidden` method [hides attributes](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) that are typically "visible" on each model in the collection:
+`makeHidden` 方法[隐藏属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)，这些属性通常在集合中的每个模型上是“可见”的：
 
 ```php
 $users = $users->makeHidden(['address', 'phone_number']);
@@ -236,7 +236,7 @@ $users = $users->makeHidden(['address', 'phone_number']);
 <a name="method-mergeVisible"></a>
 #### `mergeVisible($attributes)` {.collection-method}
 
-The `mergeVisible` method [makes additional attributes visible](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) while retaining existing visible attributes:
+`mergeVisible` 方法在保留现有可见属性的同时[使额外的属性可见](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
 
 ```php
 $users = $users->mergeVisible(['middle_name']);
@@ -245,7 +245,7 @@ $users = $users->mergeVisible(['middle_name']);
 <a name="method-mergeHidden"></a>
 #### `mergeHidden($attributes)` {.collection-method}
 
-The `mergeHidden` method [hides additional attributes](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json) while retaining existing hidden attributes:
+`mergeHidden` 方法在保留现有隐藏属性的同时[隐藏额外的属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
 
 ```php
 $users = $users->mergeHidden(['last_login_at']);
@@ -254,7 +254,7 @@ $users = $users->mergeHidden(['last_login_at']);
 <a name="method-only"></a>
 #### `only($keys)` {.collection-method}
 
-The `only` method returns all of the models that have the given primary keys:
+`only` 方法返回所有具有给定主键的模型：
 
 ```php
 $users = $users->only([1, 2, 3]);
@@ -263,7 +263,7 @@ $users = $users->only([1, 2, 3]);
 <a name="method-partition"></a>
 #### `partition` {.collection-method}
 
-The `partition` method returns an instance of `Illuminate\Support\Collection` containing `Illuminate\Database\Eloquent\Collection` collection instances:
+`partition` 方法返回一个 `Illuminate\Support\Collection` 实例，其中包含 `Illuminate\Database\Eloquent\Collection` 集合实例：
 
 ```php
 $partition = $users->partition(fn ($user) => $user->age > 18);
@@ -276,7 +276,7 @@ dump($partition[1]::class); // Illuminate\Database\Eloquent\Collection
 <a name="method-setAppends"></a>
 #### `setAppends($attributes)` {.collection-method}
 
-The `setAppends` method temporarily overrides all of the [appended attributes](/docs/{{version}}/eloquent-serialization#appending-values-to-json) on each model in the collection:
+`setAppends` 方法临时覆盖集合中每个模型上的所有[追加属性](/docs/{{version}}/eloquent-serialization#appending-values-to-json)：
 
 ```php
 $users = $users->setAppends(['is_admin']);
@@ -285,7 +285,7 @@ $users = $users->setAppends(['is_admin']);
 <a name="method-setVisible"></a>
 #### `setVisible($attributes)` {.collection-method}
 
-The `setVisible` method [temporarily overrides](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) all of the visible attributes on each model in the collection:
+`setVisible` 方法[临时覆盖](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility)集合中每个模型上的所有可见属性：
 
 ```php
 $users = $users->setVisible(['id', 'name']);
@@ -294,7 +294,7 @@ $users = $users->setVisible(['id', 'name']);
 <a name="method-setHidden"></a>
 #### `setHidden($attributes)` {.collection-method}
 
-The `setHidden` method [temporarily overrides](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility) all of the hidden attributes on each model in the collection:
+`setHidden` 方法[临时覆盖](/docs/{{version}}/eloquent-serialization#temporarily-modifying-attribute-visibility)集合中每个模型上的所有隐藏属性：
 
 ```php
 $users = $users->setHidden(['email', 'password', 'remember_token']);
@@ -303,7 +303,7 @@ $users = $users->setHidden(['email', 'password', 'remember_token']);
 <a name="method-toquery"></a>
 #### `toQuery()` {.collection-method}
 
-The `toQuery` method returns an Eloquent query builder instance containing a `whereIn` constraint on the collection model's primary keys:
+`toQuery` 方法返回一个 Eloquent 查询构造器实例，其中包含针对集合模型主键的 `whereIn` 约束：
 
 ```php
 use App\Models\User;
@@ -318,7 +318,7 @@ $users->toQuery()->update([
 <a name="method-unique"></a>
 #### `unique($key = null, $strict = false)` {.collection-method}
 
-The `unique` method returns all of the unique models in the collection. Any models with the same primary key as another model in the collection are removed:
+`unique` 方法返回集合中所有唯一的模型。任何与集合中另一个模型具有相同主键的模型都将被移除：
 
 ```php
 $users = $users->unique();
@@ -327,16 +327,16 @@ $users = $users->unique();
 <a name="method-withoutAppends"></a>
 #### `withoutAppends()` {.collection-method}
 
-The `withoutAppends` method temporarily removes all of the [appended attributes](/docs/{{version}}/eloquent-serialization#appending-values-to-json) on each model in the collection:
+`withoutAppends` 方法临时移除集合中每个模型上的所有[追加属性](/docs/{{version}}/eloquent-serialization#appending-values-to-json)：
 
 ```php
 $users = $users->withoutAppends();
 ```
 
 <a name="custom-collections"></a>
-## Custom Collections
+## 自定义集合
 
-If you would like to use a custom `Collection` object when interacting with a given model, you may add the `CollectedBy` attribute to your model:
+如果您希望在与给定模型交互时使用自定义的 `Collection` 对象，可以在模型上添加 `CollectedBy` 属性：
 
 ```php
 <?php
@@ -354,7 +354,7 @@ class User extends Model
 }
 ```
 
-Alternatively, you may define a `newCollection` method on your model:
+或者，您也可以在模型上定义一个 `newCollection` 方法：
 
 ```php
 <?php
@@ -386,6 +386,6 @@ class User extends Model
 }
 ```
 
-Once you have defined a `newCollection` method or added the `CollectedBy` attribute to your model, you will receive an instance of your custom collection anytime Eloquent would normally return an `Illuminate\Database\Eloquent\Collection` instance.
+一旦您在模型上定义了 `newCollection` 方法或添加了 `CollectedBy` 属性，每当 Eloquent 通常会返回 `Illuminate\Database\Eloquent\Collection` 实例时，您都将收到自定义集合的实例。
 
-If you would like to use a custom collection for every model in your application, you should define the `newCollection` method on a base model class that is extended by all of your application's models.
+如果您想为应用程序中的每个模型使用自定义集合，您应该在一个基模型类上定义 `newCollection` 方法，并让应用程序的所有模型都扩展该类。
