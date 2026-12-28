@@ -1,46 +1,46 @@
 # Laravel Socialite
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-- [Upgrading Socialite](#upgrading-socialite)
-- [Configuration](#configuration)
-- [Authentication](#authentication)
-    - [Routing](#routing)
-    - [Authentication and Storage](#authentication-and-storage)
-    - [Access Scopes](#access-scopes)
-    - [Slack Bot Scopes](#slack-bot-scopes)
-    - [Optional Parameters](#optional-parameters)
-- [Retrieving User Details](#retrieving-user-details)
-- [Testing](#testing)
+- [简介](#introduction)
+- [安装](#installation)
+- [升级 Socialite](#upgrading-socialite)
+- [配置](#configuration)
+- [认证](#authentication)
+    - [路由](#routing)
+    - [认证与存储](#authentication-and-storage)
+    - [访问作用域](#access-scopes)
+    - [Slack 机器人作用域](#slack-bot-scopes)
+    - [可选参数](#optional-parameters)
+- [获取用户详情](#retrieving-user-details)
+- [测试](#testing)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-In addition to typical, form based authentication, Laravel also provides a simple, convenient way to authenticate with OAuth providers using [Laravel Socialite](https://github.com/laravel/socialite). Socialite currently supports authentication via Facebook, X, LinkedIn, Google, GitHub, GitLab, Bitbucket, and Slack.
+除了典型的基于表单的认证之外，Laravel 还提供了一种简单便捷的方式，使用 [Laravel Socialite](https://github.com/laravel/socialite) 通过 OAuth 提供者进行认证。Socialite 目前支持通过 Facebook、X、LinkedIn、Google、GitHub、GitLab、Bitbucket 和 Slack 进行认证。
 
 > [!NOTE]
-> Adapters for other platforms are available via the community driven [Socialite Providers](https://socialiteproviders.com/) website.
+> 其他平台的适配器可通过社区驱动的 [Socialite Providers](https://socialiteproviders.com/) 网站获得。
 
 <a name="installation"></a>
-## Installation
+## 安装
 
-To get started with Socialite, use the Composer package manager to add the package to your project's dependencies:
+要开始使用 Socialite，请使用 Composer 包管理器将该软件包添加到项目的依赖中：
 
 ```shell
 composer require laravel/socialite
 ```
 
 <a name="upgrading-socialite"></a>
-## Upgrading Socialite
+## 升级 Socialite
 
-When upgrading to a new major version of Socialite, it's important that you carefully review [the upgrade guide](https://github.com/laravel/socialite/blob/master/UPGRADE.md).
+当升级到 Socialite 的新主版本时，务必仔细阅读[升级指南](https://github.com/laravel/socialite/blob/master/UPGRADE.md)。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-Before using Socialite, you will need to add credentials for the OAuth providers your application utilizes. Typically, these credentials may be retrieved by creating a "developer application" within the dashboard of the service you will be authenticating with.
+在使用 Socialite 之前，您需要为应用程序所使用的 OAuth 提供者添加凭据。通常，这些凭据可以通过在您要认证的服务的仪表板中创建一个“开发者应用”来获取。
 
-These credentials should be placed in your application's `config/services.php` configuration file, and should use the key `facebook`, `x`, `linkedin-openid`, `google`, `github`, `gitlab`, `bitbucket`, `slack`, or `slack-openid`, depending on the providers your application requires:
+这些凭据应放置在应用程序的 `config/services.php` 配置文件中，并应根据应用程序所需的提供者使用 `facebook`、`x`、`linkedin-openid`、`google`、`github`、`gitlab`、`bitbucket`、`slack` 或 `slack-openid` 键：
 
 ```php
 'github' => [
@@ -51,15 +51,15 @@ These credentials should be placed in your application's `config/services.php` c
 ```
 
 > [!NOTE]
-> If the `redirect` option contains a relative path, it will automatically be resolved to a fully qualified URL.
+> 如果 `redirect` 选项包含相对路径，它将被自动解析为完全限定的 URL。
 
 <a name="authentication"></a>
-## Authentication
+## 认证
 
 <a name="routing"></a>
-### Routing
+### 路由
 
-To authenticate users using an OAuth provider, you will need two routes: one for redirecting the user to the OAuth provider, and another for receiving the callback from the provider after authentication. The example routes below demonstrate the implementation of both routes:
+要使用 OAuth 提供者认证用户，您需要两个路由：一个用于将用户重定向到 OAuth 提供者，另一个用于在认证后接收来自提供者的回调。下面的示例路由演示了这两个路由的实现：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -75,12 +75,12 @@ Route::get('/auth/callback', function () {
 });
 ```
 
-The `redirect` method provided by the `Socialite` facade takes care of redirecting the user to the OAuth provider, while the `user` method will examine the incoming request and retrieve the user's information from the provider after they have approved the authentication request.
+`Socialite` 门面提供的 `redirect` 方法负责将用户重定向到 OAuth 提供者，而 `user` 方法将检查传入的请求，并在用户批准认证请求后从提供者检索用户的信息。
 
 <a name="authentication-and-storage"></a>
-### Authentication and Storage
+### 认证与存储
 
-Once the user has been retrieved from the OAuth provider, you may determine if the user exists in your application's database and [authenticate the user](/docs/{{version}}/authentication#authenticate-a-user-instance). If the user does not exist in your application's database, you will typically create a new record in your database to represent the user:
+从 OAuth 提供者检索到用户后，您可以确定该用户是否存在于应用程序的数据库中，并[认证该用户](/docs/{{version}}/authentication#authenticate-a-user-instance)。如果该用户不存在于应用程序的数据库中，您通常会在数据库中创建一条新记录来表示该用户：
 
 ```php
 use App\Models\User;
@@ -106,12 +106,12 @@ Route::get('/auth/callback', function () {
 ```
 
 > [!NOTE]
-> For more information regarding what user information is available from specific OAuth providers, please consult the documentation on [retrieving user details](#retrieving-user-details).
+> 有关特定 OAuth 提供者可用的用户信息的更多信息，请参阅[获取用户详情](#retrieving-user-details)的文档。
 
 <a name="access-scopes"></a>
-### Access Scopes
+### 访问作用域
 
-Before redirecting the user, you may use the `scopes` method to specify the "scopes" that should be included in the authentication request. This method will merge all previously specified scopes with the scopes that you specify:
+在重定向用户之前，您可以使用 `scopes` 方法指定应包含在认证请求中的“作用域”。此方法会将所有先前指定的作用域与您指定的作用域合并：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -121,7 +121,7 @@ return Socialite::driver('github')
     ->redirect();
 ```
 
-You can overwrite all existing scopes on the authentication request using the `setScopes` method:
+您可以使用 `setScopes` 方法覆盖认证请求上的所有现有作用域：
 
 ```php
 return Socialite::driver('github')
@@ -130,20 +130,20 @@ return Socialite::driver('github')
 ```
 
 <a name="slack-bot-scopes"></a>
-### Slack Bot Scopes
+### Slack 机器人作用域
 
-Slack's API provides [different types of access tokens](https://api.slack.com/authentication/token-types), each with their own set of [permission scopes](https://api.slack.com/scopes). Socialite is compatible with both of the following Slack access tokens types:
+Slack 的 API 提供了[不同类型的访问令牌](https://api.slack.com/authentication/token-types)，每种令牌都有自己的一组[权限作用域](https://api.slack.com/scopes)。Socialite 兼容以下两种 Slack 访问令牌类型：
 
 <div class="content-list" markdown="1">
 
-- Bot (prefixed with `xoxb-`)
-- User (prefixed with `xoxp-`)
+- 机器人（前缀为 `xoxb-`）
+- 用户（前缀为 `xoxp-`）
 
 </div>
 
-By default, the `slack` driver will generate a `user` token and invoking the driver's `user` method will return the user's details.
+默认情况下，`slack` 驱动程序会生成一个 `user` 令牌，调用驱动程序的 `user` 方法将返回用户的详情。
 
-Bot tokens are primarily useful if your application will be sending notifications to external Slack workspaces that are owned by your application's users. To generate a bot token, invoke the `asBotUser` method before redirecting the user to Slack for authentication:
+如果您的应用程序要向归您的应用程序用户所有的外部 Slack 工作区发送通知，那么机器人令牌主要是有用的。要生成机器人令牌，请在将用户重定向到 Slack 进行认证之前调用 `asBotUser` 方法：
 
 ```php
 return Socialite::driver('slack')
@@ -152,18 +152,18 @@ return Socialite::driver('slack')
     ->redirect();
 ```
 
-In addition, you must invoke the `asBotUser` method before invoking the `user` method after Slack redirects the user back to your application after authentication:
+此外，在 Slack 认证后将用户重定向回您的应用程序之后，您必须在调用 `user` 方法之前调用 `asBotUser` 方法：
 
 ```php
 $user = Socialite::driver('slack')->asBotUser()->user();
 ```
 
-When generating a bot token, the `user` method will still return a `Laravel\Socialite\Two\User` instance; however, only the `token` property will be hydrated. This token may be stored in order to [send notifications to the authenticated user's Slack workspaces](/docs/{{version}}/notifications#notifying-external-slack-workspaces).
+生成机器人令牌时，`user` 方法仍将返回一个 `Laravel\Socialite\Two\User` 实例；但是，只有 `token` 属性会被水合。可以存储此令牌，以便[向已认证用户的 Slack 工作区发送通知](/docs/{{version}}/notifications#notifying-external-slack-workspaces)。
 
 <a name="optional-parameters"></a>
-### Optional Parameters
+### 可选参数
 
-A number of OAuth providers support other optional parameters on the redirect request. To include any optional parameters in the request, call the `with` method with an associative array:
+许多 OAuth 提供者支持重定向请求上的其他可选参数。要在请求中包含任何可选参数，请使用关联数组调用 `with` 方法：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -174,14 +174,14 @@ return Socialite::driver('google')
 ```
 
 > [!WARNING]
-> When using the `with` method, be careful not to pass any reserved keywords such as `state` or `response_type`.
+> 使用 `with` 方法时，请注意不要传递 `state` 或 `response_type` 等任何保留关键字。
 
 <a name="retrieving-user-details"></a>
-## Retrieving User Details
+## 获取用户详情
 
-After the user is redirected back to your application's authentication callback route, you may retrieve the user's details using Socialite's `user` method. The user object returned by the `user` method provides a variety of properties and methods you may use to store information about the user in your own database.
+在用户被重定向回应用程序的认证回调路由后，您可以使用 Socialite 的 `user` 方法获取用户的详情。`user` 方法返回的用户对象提供了各种属性和方法，您可以使用它们将用户信息存储在自己的数据库中。
 
-Differing properties and methods may be available on this object depending on whether the OAuth provider you are authenticating with supports OAuth 1.0 or OAuth 2.0:
+根据您用于认证的 OAuth 提供者支持 OAuth 1.0 还是 OAuth 2.0，此对象上可用的属性和方法可能有所不同：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -208,9 +208,9 @@ Route::get('/auth/callback', function () {
 ```
 
 <a name="retrieving-user-details-from-a-token-oauth2"></a>
-#### Retrieving User Details From a Token
+#### 从令牌获取用户详情
 
-If you already have a valid access token for a user, you can retrieve their user details using Socialite's `userFromToken` method:
+如果您已经拥有用户的有效访问令牌，则可以使用 Socialite 的 `userFromToken` 方法获取其用户详情：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -218,16 +218,16 @@ use Laravel\Socialite\Socialite;
 $user = Socialite::driver('github')->userFromToken($token);
 ```
 
-If you are using Facebook Limited Login via an iOS application, Facebook will return an OIDC token instead of an access token. To retrieve user details from the OIDC token, provide the nonce used to initiate the login to the `userFromToken` method:
+如果您通过 iOS 应用程序使用 Facebook Limited Login，Facebook 将返回 OIDC 令牌而不是访问令牌。要从 OIDC 令牌获取用户详情，请将用于发起登录的 nonce 提供给 `userFromToken` 方法：
 
 ```php
 $user = Socialite::driver('facebook')->userFromToken($token, $nonce);
 ```
 
 <a name="stateless-authentication"></a>
-#### Stateless Authentication
+#### 无状态认证
 
-The `stateless` method may be used to disable session state verification. This is useful when adding social authentication to a stateless API that does not utilize cookie based sessions:
+`stateless` 方法可用于禁用会话状态验证。当将社交认证添加到不使用基于 Cookie 的会话的无状态 API 时，这很有用：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -236,14 +236,14 @@ return Socialite::driver('google')->stateless()->user();
 ```
 
 <a name="testing"></a>
-## Testing
+## 测试
 
-Laravel Socialite provides a convenient way to test OAuth authentication flows without making actual requests to OAuth providers. The `fake` method allows you to mock the OAuth provider's behavior and define the user data that should be returned.
+Laravel Socialite 提供了一种便捷的方式来测试 OAuth 认证流程，而无需向 OAuth 提供者发出实际请求。`fake` 方法允许您模拟 OAuth 提供者的行为，并定义应返回的用户数据。
 
 <a name="faking-the-redirect"></a>
-#### Faking the Redirect
+#### 伪造重定向
 
-To test that your application correctly redirects users to an OAuth provider, you may invoke the `fake` method before making a request to your redirect route. This will cause Socialite to return a redirect to a fake authorization URL instead of redirecting to the actual OAuth provider:
+要测试您的应用程序是否正确地将用户重定向到 OAuth 提供者，您可以在向重定向路由发出请求之前调用 `fake` 方法。这将导致 Socialite 返回重定向到伪造的授权 URL，而不是重定向到实际的 OAuth 提供者：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -258,9 +258,9 @@ test('user is redirected to github', function () {
 ```
 
 <a name="faking-the-callback"></a>
-#### Faking the Callback
+#### 伪造回调
 
-To test your application's callback route, you may invoke the `fake` method and provide a `User` instance that should be returned when your application requests the user's details from the provider. The `User` instance may be created using the `fake` method:
+要测试应用程序的回调路由，您可以调用 `fake` 方法，并提供一个 `User` 实例，当应用程序向提供者请求用户详情时应返回该实例。可以使用 `fake` 方法创建 `User` 实例：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -285,7 +285,7 @@ test('user can login with github', function () {
 });
 ```
 
-By default, the `User` instance will include fake OAuth token values. If needed, you may override these values by passing additional attributes to the `fake` method:
+默认情况下，`User` 实例将包含伪造的 OAuth 令牌值。如果需要，您可以通过向 `fake` 方法传递额外的属性来覆盖这些值：
 
 ```php
 $fakeUser = User::fake([
@@ -299,4 +299,4 @@ $fakeUser = User::fake([
 ]);
 ```
 
-OAuth 1 users may be faked using the `Laravel\Socialite\One\User` class.
+OAuth 1 用户可以使用 `Laravel\Socialite\One\User` 类来伪造。

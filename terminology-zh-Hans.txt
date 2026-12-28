@@ -136,3 +136,7 @@
 # typo tolerance = 错别字容忍 / search-as-you-type = 边输入边搜索 / retrieval = 检索
 # story = 故事 / task = 任务 / camel case = 驼峰式 / webhook は英語のまま
 #
+# 翻訳中に確定した用語（第20波・2026-12-29）
+# mock = 模拟 / spy = 间谍 / view composer = 视图合成器 / scope（Access Scopes）= 作用域
+# fake = 伪造 / hydrate = 水合 / seeder = 填充器 / assertion = 断言
+#

@@ -1,22 +1,22 @@
-# Mocking
+# 模拟
 
-- [Introduction](#introduction)
-- [Mocking Objects](#mocking-objects)
-- [Mocking Facades](#mocking-facades)
-    - [Facade Spies](#facade-spies)
-- [Interacting With Time](#interacting-with-time)
+- [介绍](#introduction)
+- [模拟对象](#mocking-objects)
+- [模拟门面](#mocking-facades)
+    - [门面间谍](#facade-spies)
+- [与时间交互](#interacting-with-time)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-When testing Laravel applications, you may wish to "mock" certain aspects of your application so they are not actually executed during a given test. For example, when testing a controller that dispatches an event, you may wish to mock the event listeners so they are not actually executed during the test. This allows you to only test the controller's HTTP response without worrying about the execution of the event listeners since the event listeners can be tested in their own test case.
+在测试 Laravel 应用程序时，您可能希望“模拟”应用程序的某些方面，使它们在给定测试期间不会实际执行。例如，在测试一个分发事件的控制器时，您可能希望模拟事件监听器，使其在测试期间不会实际执行。这样，您就可以只测试控制器的 HTTP 响应，而不必担心事件监听器的执行，因为事件监听器可以在它们自己的测试用例中进行测试。
 
-Laravel provides helpful methods for mocking events, jobs, and other facades out of the box. These helpers primarily provide a convenience layer over Mockery so you do not have to manually make complicated Mockery method calls.
+Laravel 开箱即用地提供了用于模拟事件、任务和其他门面的有用方法。这些辅助函数主要是在 Mockery 之上提供的一层便捷封装，使您不必手动进行复杂的 Mockery 方法调用。
 
 <a name="mocking-objects"></a>
-## Mocking Objects
+## 模拟对象
 
-When mocking an object that is going to be injected into your application via Laravel's [service container](/docs/{{version}}/container), you will need to bind your mocked instance into the container as an `instance` binding. This will instruct the container to use your mocked instance of the object instead of constructing the object itself:
+当模拟一个将通过 Laravel 的[服务容器](/docs/{{version}}/container)注入到您应用程序中的对象时，您需要以 `instance` 绑定的形式将模拟实例绑定到容器中。这会指示容器使用您对该对象的模拟实例，而不是自行构造该对象：
 
 ```php tab=Pest
 use App\Service;
@@ -49,7 +49,7 @@ public function test_something_can_be_mocked(): void
 }
 ```
 
-In order to make this more convenient, you may use the `mock` method that is provided by Laravel's base test case class. For example, the following example is equivalent to the example above:
+为了让这更加便捷，您可以使用 Laravel 基础测试用例类提供的 `mock` 方法。例如，以下示例与上面的示例等效：
 
 ```php
 use App\Service;
@@ -60,7 +60,7 @@ $mock = $this->mock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-You may use the `partialMock` method when you only need to mock a few methods of an object. The methods that are not mocked will be executed normally when called:
+当您只需要模拟对象的少数几个方法时，可以使用 `partialMock` 方法。未被模拟的方法在被调用时会正常执行：
 
 ```php
 use App\Service;
@@ -71,7 +71,7 @@ $mock = $this->partialMock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-Similarly, if you want to [spy](http://docs.mockery.io/en/latest/reference/spies.html) on an object, Laravel's base test case class offers a `spy` method as a convenient wrapper around the `Mockery::spy` method. Spies are similar to mocks; however, spies record any interaction between the spy and the code being tested, allowing you to make assertions after the code is executed:
+同样，如果您想对一个对象[使用间谍](http://docs.mockery.io/en/latest/reference/spies.html)，Laravel 的基础测试用例类提供了一个 `spy` 方法，作为 `Mockery::spy` 方法的便捷封装。间谍与模拟类似；不过，间谍会记录它与被测代码之间的任何交互，使您能够在代码执行后做出断言：
 
 ```php
 use App\Service;
@@ -84,9 +84,9 @@ $spy->shouldHaveReceived('process');
 ```
 
 <a name="mocking-facades"></a>
-## Mocking Facades
+## 模拟门面
 
-Unlike traditional static method calls, [facades](/docs/{{version}}/facades) (including [real-time facades](/docs/{{version}}/facades#real-time-facades)) may be mocked. This provides a great advantage over traditional static methods and grants you the same testability that you would have if you were using traditional dependency injection. When testing, you may often want to mock a call to a Laravel facade that occurs in one of your controllers. For example, consider the following controller action:
+与传统的静态方法调用不同，[门面](/docs/{{version}}/facades)（包括[实时门面](/docs/{{version}}/facades#real-time-facades)）是可以被模拟的。与传统的静态方法相比，这带来了巨大的优势，并且赋予您与使用传统依赖注入时相同的可测试性。在测试时，您常常可能希望模拟某个控制器中对 Laravel 门面的调用。例如，考虑以下控制器动作：
 
 ```php
 <?php
@@ -111,7 +111,7 @@ class UserController extends Controller
 }
 ```
 
-We can mock the call to the `Cache` facade by using the `expects` method, which will return an instance of a [Mockery](https://github.com/padraic/mockery) mock. Since facades are actually resolved and managed by the Laravel [service container](/docs/{{version}}/container), they have much more testability than a typical static class. For example, let's mock our call to the `Cache` facade's `get` method:
+我们可以模拟对 `Cache` 门面的调用，方法是使用 `expects` 方法，它会返回一个 [Mockery](https://github.com/padraic/mockery) 模拟实例。由于门面实际上是由 Laravel [服务容器](/docs/{{version}}/container)解析和管理的，因此它们比典型的静态类具有高得多的可测试性。例如，让我们来模拟对 `Cache` 门面的 `get` 方法的调用：
 
 ```php tab=Pest
 <?php
@@ -153,12 +153,12 @@ class UserControllerTest extends TestCase
 ```
 
 > [!WARNING]
-> You should not mock the `Request` facade. Instead, pass the input you desire into the [HTTP testing methods](/docs/{{version}}/http-tests) such as `get` and `post` when running your test. Likewise, instead of mocking the `Config` facade, call the `Config::set` method in your tests.
+> 您不应该模拟 `Request` 门面。相反，在运行测试时，应将所需的输入传递给 [HTTP 测试方法](/docs/{{version}}/http-tests)，例如 `get` 和 `post`。同样，与其模拟 `Config` 门面，不如在测试中调用 `Config::set` 方法。
 
 <a name="facade-spies"></a>
-### Facade Spies
+### 门面间谍
 
-If you would like to [spy](http://docs.mockery.io/en/latest/reference/spies.html) on a facade, you may call the `spy` method on the corresponding facade. Spies are similar to mocks; however, spies record any interaction between the spy and the code being tested, allowing you to make assertions after the code is executed:
+如果您想对一个门面[使用间谍](http://docs.mockery.io/en/latest/reference/spies.html)，可以在相应的门面上调用 `spy` 方法。间谍与模拟类似；不过，间谍会记录它与被测代码之间的任何交互，使您能够在代码执行后做出断言：
 
 ```php tab=Pest
 <?php
@@ -192,9 +192,9 @@ public function test_values_are_stored_in_cache(): void
 ```
 
 <a name="interacting-with-time"></a>
-## Interacting With Time
+## 与时间交互
 
-When testing, you may occasionally need to modify the time returned by helpers such as `now` or `Illuminate\Support\Carbon::now()`. Thankfully, Laravel's base feature test class includes helpers that allow you to manipulate the current time:
+在测试时，您有时可能需要修改由 `now` 或 `Illuminate\Support\Carbon::now()` 等辅助函数返回的时间。幸运的是，Laravel 的基础功能测试类包含了允许您操纵当前时间的辅助函数：
 
 ```php tab=Pest
 test('time can be manipulated', function () {
@@ -241,7 +241,7 @@ public function test_time_can_be_manipulated(): void
 }
 ```
 
-You may also provide a closure to the various time travel methods. The closure will be invoked with time frozen at the specified time. Once the closure has executed, time will resume as normal:
+您还可以向各种时间旅行方法提供一个闭包。闭包被调用时，时间将冻结在指定的时刻。一旦闭包执行完毕，时间将恢复正常流逝：
 
 ```php
 $this->travel(5)->days(function () {
@@ -253,7 +253,7 @@ $this->travelTo(now()->minus(days: 10), function () {
 });
 ```
 
-The `freezeTime` method may be used to freeze the current time. Similarly, the `freezeSecond` method will freeze the current time but at the start of the current second:
+`freezeTime` 方法可用于冻结当前时间。类似地，`freezeSecond` 方法会冻结当前时间，但会将其固定在当前秒的开始时刻：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -269,7 +269,7 @@ $this->freezeSecond(function (Carbon $time) {
 });
 ```
 
-As you would expect, all of the methods discussed above are primarily useful for testing time sensitive application behavior, such as locking inactive posts on a discussion forum:
+正如您所料，上述讨论的所有方法主要用于测试对时间敏感的应用程序行为，例如在讨论论坛中锁定不活跃的帖子：
 
 ```php tab=Pest
 use App\Models\Thread;

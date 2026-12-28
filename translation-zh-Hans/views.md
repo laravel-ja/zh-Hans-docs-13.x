@@ -1,23 +1,23 @@
-# Views
+# 视图
 
-- [Introduction](#introduction)
-    - [Writing Views in React / Svelte / Vue](#writing-views-in-react-svelte-or-vue)
-- [Creating and Rendering Views](#creating-and-rendering-views)
-    - [Nested View Directories](#nested-view-directories)
-    - [Creating the First Available View](#creating-the-first-available-view)
-    - [Determining if a View Exists](#determining-if-a-view-exists)
-- [Passing Data to Views](#passing-data-to-views)
-    - [Sharing Data With All Views](#sharing-data-with-all-views)
-- [View Composers](#view-composers)
-    - [View Creators](#view-creators)
-- [Optimizing Views](#optimizing-views)
+- [介绍](#introduction)
+    - [在 React / Svelte / Vue 中编写视图](#writing-views-in-react-svelte-or-vue)
+- [创建和渲染视图](#creating-and-rendering-views)
+    - [嵌套视图目录](#nested-view-directories)
+    - [创建第一个可用的视图](#creating-the-first-available-view)
+    - [确定视图是否存在](#determining-if-a-view-exists)
+- [向视图传递数据](#passing-data-to-views)
+    - [与所有视图共享数据](#sharing-data-with-all-views)
+- [视图合成器](#view-composers)
+    - [视图创建器](#view-creators)
+- [优化视图](#optimizing-views)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Of course, it's not practical to return entire HTML documents strings directly from your routes and controllers. Thankfully, views provide a convenient way to place all of our HTML in separate files.
+当然，直接从您的路由和控制器返回完整的 HTML 文档字符串并不实际。幸运的是，视图提供了一种便捷的方式，可以将我们所有的 HTML 放在单独的文件中。
 
-Views separate your controller / application logic from your presentation logic and are stored in the `resources/views` directory. When using Laravel, view templates are usually written using the [Blade templating language](/docs/{{version}}/blade). A simple view might look something like this:
+视图将控制器 / 应用程序逻辑与呈现逻辑分离，并存储在 `resources/views` 目录中。使用 Laravel 时，视图模板通常使用 [Blade 模板语言](/docs/{{version}}/blade) 编写。一个简单的视图可能看起来像这样：
 
 ```blade
 <!-- View stored in resources/views/greeting.blade.php -->
@@ -29,7 +29,7 @@ Views separate your controller / application logic from your presentation logic 
 </html>
 ```
 
-Since this view is stored at `resources/views/greeting.blade.php`, we may return it using the global `view` helper like so:
+由于此视图存储在 `resources/views/greeting.blade.php`，我们可以使用全局 `view` 辅助函数像这样返回它：
 
 ```php
 Route::get('/', function () {
@@ -38,27 +38,27 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> Looking for more information on how to write Blade templates? Check out the full [Blade documentation](/docs/{{version}}/blade) to get started.
+> 想要了解更多关于如何编写 Blade 模板的信息？请查看完整的 [Blade 文档](/docs/{{version}}/blade) 以开始使用。
 
 <a name="writing-views-in-react-svelte-or-vue"></a>
-### Writing Views in React / Svelte / Vue
+### 在 React / Svelte / Vue 中编写视图
 
-Instead of writing their frontend templates in PHP via Blade, many developers have begun to prefer to write their templates using React, Svelte, or Vue. Laravel makes this painless thanks to [Inertia](https://inertiajs.com/), a library that makes it a cinch to tie your React / Svelte / Vue frontend to your Laravel backend without the typical complexities of building an SPA.
+许多开发者已开始更倾向于使用 React、Svelte 或 Vue 来编写他们的模板，而不是通过 Blade 用 PHP 编写前端模板。多亏了 [Inertia](https://inertiajs.com/)，Laravel 让这一切变得轻松无痛；Inertia 是一个库，它让您毫不费力地将 React / Svelte / Vue 前端连接到 Laravel 后端，而无需构建 SPA 的典型复杂性。
 
-Our [React, Svelte, and Vue application starter kits](/docs/{{version}}/starter-kits) give you a great starting point for your next Laravel application powered by Inertia.
+我们的 [React、Svelte 和 Vue 应用程序入门套件](/docs/{{version}}/starter-kits) 为您的下一个由 Inertia 驱动的 Laravel 应用程序提供了绝佳的起点。
 
 <a name="creating-and-rendering-views"></a>
-## Creating and Rendering Views
+## 创建和渲染视图
 
-You may create a view by placing a file with the `.blade.php` extension in your application's `resources/views` directory or by using the `make:view` Artisan command:
+您可以通过在应用程序的 `resources/views` 目录中放置一个 `.blade.php` 扩展名的文件，或使用 `make:view` Artisan 命令来创建视图：
 
 ```shell
 php artisan make:view greeting
 ```
 
-The `.blade.php` extension informs the framework that the file contains a [Blade template](/docs/{{version}}/blade). Blade templates contain HTML as well as Blade directives that allow you to easily echo values, create "if" statements, iterate over data, and more.
+`.blade.php` 扩展名告知框架该文件包含一个 [Blade 模板](/docs/{{version}}/blade)。Blade 模板包含 HTML 以及 Blade 指令，使您可以轻松地回显值、创建 "if" 语句、遍历数据等等。
 
-Once you have created a view, you may return it from one of your application's routes or controllers using the global `view` helper:
+创建视图后，您可以使用全局 `view` 辅助函数从应用程序的某个路由或控制器中返回它：
 
 ```php
 Route::get('/', function () {
@@ -66,7 +66,7 @@ Route::get('/', function () {
 });
 ```
 
-Views may also be returned using the `View` facade:
+也可以使用 `View` 门面返回视图：
 
 ```php
 use Illuminate\Support\Facades\View;
@@ -74,24 +74,24 @@ use Illuminate\Support\Facades\View;
 return View::make('greeting', ['name' => 'James']);
 ```
 
-As you can see, the first argument passed to the `view` helper corresponds to the name of the view file in the `resources/views` directory. The second argument is an array of data that should be made available to the view. In this case, we are passing the `name` variable, which is displayed in the view using [Blade syntax](/docs/{{version}}/blade).
+如您所见，传递给 `view` 辅助函数的第一个参数对应于 `resources/views` 目录中视图文件的名称。第二个参数是应该提供给视图的数据数组。在这个例子中，我们传递了 `name` 变量，它在视图中使用 [Blade 语法](/docs/{{version}}/blade) 显示。
 
 <a name="nested-view-directories"></a>
-### Nested View Directories
+### 嵌套视图目录
 
-Views may also be nested within subdirectories of the `resources/views` directory. "Dot" notation may be used to reference nested views. For example, if your view is stored at `resources/views/admin/profile.blade.php`, you may return it from one of your application's routes / controllers like so:
+视图也可以嵌套在 `resources/views` 目录的子目录中。可以使用 "点" 符号引用嵌套视图。例如，如果您的视图存储在 `resources/views/admin/profile.blade.php`，您可以像这样从应用程序的某个路由 / 控制器中返回它：
 
 ```php
 return view('admin.profile', $data);
 ```
 
 > [!WARNING]
-> View directory names should not contain the `.` character.
+> 视图目录名称不应包含 `.` 字符。
 
 <a name="creating-the-first-available-view"></a>
-### Creating the First Available View
+### 创建第一个可用的视图
 
-Using the `View` facade's `first` method, you may create the first view that exists in a given array of views. This may be useful if your application or package allows views to be customized or overwritten:
+使用 `View` 门面的 `first` 方法，您可以创建给定视图数组中第一个存在的视图。如果您的应用程序或软件包允许自定义或覆盖视图，这可能很有用：
 
 ```php
 use Illuminate\Support\Facades\View;
@@ -100,9 +100,9 @@ return View::first(['custom.admin', 'admin'], $data);
 ```
 
 <a name="determining-if-a-view-exists"></a>
-### Determining if a View Exists
+### 确定视图是否存在
 
-If you need to determine if a view exists, you may use the `View` facade. The `exists` method will return `true` if the view exists:
+如果您需要确定视图是否存在，可以使用 `View` 门面。如果视图存在，`exists` 方法将返回 `true`：
 
 ```php
 use Illuminate\Support\Facades\View;
@@ -113,17 +113,17 @@ if (View::exists('admin.profile')) {
 ```
 
 <a name="passing-data-to-views"></a>
-## Passing Data to Views
+## 向视图传递数据
 
-As you saw in the previous examples, you may pass an array of data to views to make that data available to the view:
+正如您在前面的示例中所看到的，您可以向视图传递一个数据数组，以使该数据对视图可用：
 
 ```php
 return view('greetings', ['name' => 'Victoria']);
 ```
 
-When passing information in this manner, the data should be an array with key / value pairs. After providing data to a view, you can then access each value within your view using the data's keys, such as `<?php echo $name; ?>`.
+以这种方式传递信息时，数据应该是一个带有键 / 值对的数组。向视图提供数据后，您就可以在视图中使用数据的键访问每个值，例如 `<?php echo $name; ?>`。
 
-As an alternative to passing a complete array of data to the `view` helper function, you may use the `with` method to add individual pieces of data to the view. The `with` method returns an instance of the view object so that you can continue chaining methods before returning the view:
+除了向 `view` 辅助函数传递完整的数据数组之外，您还可以使用 `with` 方法向视图添加单独的数据项。`with` 方法返回视图对象的实例，以便您在返回视图之前可以继续链式调用方法：
 
 ```php
 return view('greeting')
@@ -132,9 +132,9 @@ return view('greeting')
 ```
 
 <a name="sharing-data-with-all-views"></a>
-### Sharing Data With All Views
+### 与所有视图共享数据
 
-Occasionally, you may need to share data with all views that are rendered by your application. You may do so using the `View` facade's `share` method. Typically, you should place calls to the `share` method within a service provider's `boot` method. You are free to add them to the `App\Providers\AppServiceProvider` class or generate a separate service provider to house them:
+有时，您可能需要与应用程序渲染的所有视图共享数据。您可以使用 `View` 门面的 `share` 方法来实现。通常，您应该将对 `share` 方法的调用放在服务提供者的 `boot` 方法中。您可以自由地将它们添加到 `App\Providers\AppServiceProvider` 类中，或生成一个单独的服务提供者来容纳它们：
 
 ```php
 <?php
@@ -165,13 +165,13 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="view-composers"></a>
-## View Composers
+## 视图合成器
 
-View composers are callbacks or class methods that are called when a view is rendered. If you have data that you want to be bound to a view each time that view is rendered, a view composer can help you organize that logic into a single location. View composers may prove particularly useful if the same view is returned by multiple routes or controllers within your application and always needs a particular piece of data.
+视图合成器是在渲染视图时被调用的回调或类方法。如果您有希望每次渲染该视图时都绑定到该视图的数据，视图合成器可以帮助您将该逻辑组织到一个位置。如果同一视图由应用程序中的多个路由或控制器返回，并且始终需要特定的数据，视图合成器可能特别有用。
 
-Typically, view composers will be registered within one of your application's [service providers](/docs/{{version}}/providers). In this example, we'll assume that the `App\Providers\AppServiceProvider` will house this logic.
+通常，视图合成器会在应用程序的某个[服务提供者](/docs/{{version}}/providers)中注册。在这个例子中，我们假设 `App\Providers\AppServiceProvider` 将容纳此逻辑。
 
-We'll use the `View` facade's `composer` method to register the view composer. Laravel does not include a default directory for class-based view composers, so you are free to organize them however you wish. For example, you could create an `app/View/Composers` directory to house all of your application's view composers:
+我们将使用 `View` 门面的 `composer` 方法注册视图合成器。Laravel 不包含用于基于类的视图合成器的默认目录，因此您可以随意组织它们。例如，您可以创建一个 `app/View/Composers` 目录来容纳应用程序的所有视图合成器：
 
 ```php
 <?php
@@ -213,7 +213,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-Now that we have registered the composer, the `compose` method of the `App\View\Composers\ProfileComposer` class will be executed each time the `profile` view is being rendered. Let's take a look at an example of the composer class:
+现在我们已经注册了合成器，每次渲染 `profile` 视图时，都会执行 `App\View\Composers\ProfileComposer` 类的 `compose` 方法。让我们看一个合成器类的示例：
 
 ```php
 <?php
@@ -242,12 +242,12 @@ class ProfileComposer
 }
 ```
 
-As you can see, all view composers are resolved via the [service container](/docs/{{version}}/container), so you may type-hint any dependencies you need within a composer's constructor.
+如您所见，所有视图合成器都是通过[服务容器](/docs/{{version}}/container)解析的，因此您可以在合成器的构造函数中类型提示您需要的任何依赖项。
 
 <a name="attaching-a-composer-to-multiple-views"></a>
-#### Attaching a Composer to Multiple Views
+#### 将合成器附加到多个视图
 
-You may attach a view composer to multiple views at once by passing an array of views as the first argument to the `composer` method:
+您可以通过将视图数组作为第一个参数传递给 `composer` 方法，一次将视图合成器附加到多个视图：
 
 ```php
 use App\Views\Composers\MultiComposer;
@@ -259,7 +259,7 @@ View::composer(
 );
 ```
 
-The `composer` method also accepts the `*` character as a wildcard, allowing you to attach a composer to all views:
+`composer` 方法还接受 `*` 字符作为通配符，允许您将合成器附加到所有视图：
 
 ```php
 use Illuminate\Support\Facades;
@@ -271,9 +271,9 @@ Facades\View::composer('*', function (View $view) {
 ```
 
 <a name="view-creators"></a>
-### View Creators
+### 视图创建器
 
-View "creators" are very similar to view composers; however, they are executed immediately after the view is instantiated instead of waiting until the view is about to render. To register a view creator, use the `creator` method:
+视图 "创建器" 与视图合成器非常相似；但是，它们在视图实例化后立即执行，而不是等到视图即将渲染时。要注册视图创建器，请使用 `creator` 方法：
 
 ```php
 use App\View\Creators\ProfileCreator;
@@ -283,17 +283,17 @@ View::creator('profile', ProfileCreator::class);
 ```
 
 <a name="optimizing-views"></a>
-## Optimizing Views
+## 优化视图
 
-By default, Blade template views are compiled on demand. When a request is executed that renders a view, Laravel will determine if a compiled version of the view exists. If the file exists, Laravel will then determine if the uncompiled view has been modified more recently than the compiled view. If the compiled view either does not exist, or the uncompiled view has been modified, Laravel will recompile the view.
+默认情况下，Blade 模板视图是按需编译的。当执行渲染视图的请求时，Laravel 会确定该视图的已编译版本是否存在。如果文件存在，Laravel 随后会确定未编译的视图是否比已编译的视图最近被修改过。如果已编译的视图不存在，或者未编译的视图已被修改，Laravel 将重新编译该视图。
 
-Compiling views during the request may have a small negative impact on performance, so Laravel provides the `view:cache` Artisan command to precompile all of the views utilized by your application. For increased performance, you may wish to run this command as part of your deployment process:
+在请求期间编译视图可能会对性能产生轻微的负面影响，因此 Laravel 提供了 `view:cache` Artisan 命令来预编译应用程序使用的所有视图。为了提高性能，您可能希望在部署过程中运行此命令：
 
 ```shell
 php artisan view:cache
 ```
 
-You may use the `view:clear` command to clear the view cache:
+您可以使用 `view:clear` 命令清除视图缓存：
 
 ```shell
 php artisan view:clear
