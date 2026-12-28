@@ -153,3 +153,7 @@
 # Versioning Scheme = 版本方案 / Support Policy = 支持政策 / quality-of-life improvements = 体验改进
 # seed = 种子数据 / queueable job = 可队列化的任务 / scaffold = 脚手架 / coding agent = 编程智能体
 #
+# 翻訳中に確定した用語（第24波・2026-12-29）
+# verification notice = 验证通知 / signed URL = 签名 URL / decay rate = 衰减率
+# mass assignment protection = 批量赋值保护 / seeding = 数据填充
+#

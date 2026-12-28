@@ -1,42 +1,42 @@
-# Contracts
+# 契约
 
-- [Introduction](#introduction)
-    - [Contracts vs. Facades](#contracts-vs-facades)
-- [When to Use Contracts](#when-to-use-contracts)
-- [How to Use Contracts](#how-to-use-contracts)
-- [Contract Reference](#contract-reference)
+- [介绍](#introduction)
+    - [契约与门面](#contracts-vs-facades)
+- [何时使用契约](#when-to-use-contracts)
+- [如何使用契约](#how-to-use-contracts)
+- [契约参考](#contract-reference)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Laravel's "contracts" are a set of interfaces that define the core services provided by the framework. For example, an `Illuminate\Contracts\Queue\Queue` contract defines the methods needed for queueing jobs, while the `Illuminate\Contracts\Mail\Mailer` contract defines the methods needed for sending e-mail.
+Laravel 的“契约”是一组接口，定义了框架提供的核心服务。例如，`Illuminate\Contracts\Queue\Queue` 契约定义了将任务加入队列所需的方法，而 `Illuminate\Contracts\Mail\Mailer` 契约定义了发送电子邮件所需的方法。
 
-Each contract has a corresponding implementation provided by the framework. For example, Laravel provides a queue implementation with a variety of drivers, and a mailer implementation that is powered by [Symfony Mailer](https://symfony.com/doc/current/mailer.html).
+每个契约都有一个由框架提供的对应实现。例如，Laravel 提供了支持多种驱动程序的队列实现，以及由 [Symfony Mailer](https://symfony.com/doc/current/mailer.html) 提供支持的邮件发送器实现。
 
-All of the Laravel contracts live in [their own GitHub repository](https://github.com/illuminate/contracts). This provides a quick reference point for all available contracts, as well as a single, decoupled package that may be utilized when building packages that interact with Laravel services.
+所有 Laravel 契约都存放在[它们自己的 GitHub 仓库](https://github.com/illuminate/contracts)中。这为所有可用契约提供了一个快速参考点，同时也提供了一个单一、解耦的软件包，可在构建与 Laravel 服务交互的软件包时使用。
 
 <a name="contracts-vs-facades"></a>
-### Contracts vs. Facades
+### 契约与门面
 
-Laravel's [facades](/docs/{{version}}/facades) and helper functions provide a simple way of utilizing Laravel's services without needing to type-hint and resolve contracts out of the service container. In most cases, each facade has an equivalent contract.
+Laravel 的[门面](/docs/{{version}}/facades)和辅助函数提供了一种使用 Laravel 服务的简单方式，无需在服务容器中进行类型提示并解析契约。在大多数情况下，每个门面都有一个等效的契约。
 
-Unlike facades, which do not require you to require them in your class' constructor, contracts allow you to define explicit dependencies for your classes. Some developers prefer to explicitly define their dependencies in this way and therefore prefer to use contracts, while other developers enjoy the convenience of facades. **In general, most applications can use facades without issue during development.**
+与不需要你在类的构造函数中引入它们的门面不同，契约允许你为类定义显式的依赖关系。一些开发者喜欢以这种方式显式定义依赖关系，因此更倾向于使用契约；而另一些开发者则享有门面的便利。**总的来说，大多数应用程序在开发过程中都可以毫无问题地使用门面。**
 
 <a name="when-to-use-contracts"></a>
-## When to Use Contracts
+## 何时使用契约
 
-The decision to use contracts or facades will come down to personal taste and the tastes of your development team. Both contracts and facades can be used to create robust, well-tested Laravel applications. Contracts and facades are not mutually exclusive. Some parts of your applications may use facades while others depend on contracts. As long as you are keeping your class' responsibilities focused, you will notice very few practical differences between using contracts and facades.
+决定使用契约还是门面取决于个人品味以及你的开发团队的品味。契约和门面都可以用来构建健壮、经过充分测试的 Laravel 应用程序。契约和门面并不互斥。你的应用程序的某些部分可能使用门面，而其他部分则依赖契约。只要你保持类的职责专注，你会发现使用契约和门面之间在实际操作中几乎没有区别。
 
-In general, most applications can use facades without issue during development. If you are building a package that integrates with multiple PHP frameworks you may wish to use the `illuminate/contracts` package to define your integration with Laravel's services without the need to require Laravel's concrete implementations in your package's `composer.json` file.
+总的来说，大多数应用程序在开发过程中都可以毫无问题地使用门面。如果你正在构建一个与多个 PHP 框架集成的软件包，你可能希望使用 `illuminate/contracts` 软件包来定义你与 Laravel 服务的集成，而无需在软件包的 `composer.json` 文件中引入 Laravel 的具体实现。
 
 <a name="how-to-use-contracts"></a>
-## How to Use Contracts
+## 如何使用契约
 
-So, how do you get an implementation of a contract? It's actually quite simple.
+那么，如何获取一个契约的实现呢？其实非常简单。
 
-Many types of classes in Laravel are resolved through the [service container](/docs/{{version}}/container), including controllers, event listeners, middleware, queued jobs, and even route closures. So, to get an implementation of a contract, you can just "type-hint" the interface in the constructor of the class being resolved.
+Laravel 中的许多类型的类都是通过[服务容器](/docs/{{version}}/container)解析的，包括控制器、事件监听器、中间件、队列任务，甚至路由闭包。因此，要获取契约的实现，你只需在正在解析的类的构造函数中对该接口进行“类型提示”。
 
-For example, take a look at this event listener:
+例如，看一下这个事件监听器：
 
 ```php
 <?php
@@ -66,16 +66,16 @@ class CacheOrderInformation
 }
 ```
 
-When the event listener is resolved, the service container will read the type-hints on the constructor of the class, and inject the appropriate value. To learn more about registering things in the service container, check out [its documentation](/docs/{{version}}/container).
+当事件监听器被解析时，服务容器会读取该类构造函数上的类型提示，并注入相应的值。要了解有关在服务容器中注册内容的更多信息，请查看[其文档](/docs/{{version}}/container)。
 
 <a name="contract-reference"></a>
-## Contract Reference
+## 契约参考
 
-This table provides a quick reference to all of the Laravel contracts and their equivalent facades:
+此表提供了所有 Laravel 契约及其等效门面的快速参考：
 
 <div class="overflow-auto">
 
-| Contract | References Facade |
+| 契约 | 引用的门面 |
 | --- | --- |
 | [Illuminate\Contracts\Auth\Access\Authorizable](https://github.com/illuminate/contracts/blob/{{version}}/Auth/Access/Authorizable.php) | &nbsp; |
 | [Illuminate\Contracts\Auth\Access\Gate](https://github.com/illuminate/contracts/blob/{{version}}/Auth/Access/Gate.php) | `Gate` |
