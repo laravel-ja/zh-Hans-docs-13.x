@@ -149,3 +149,7 @@
 # auto-scaling = 自动扩缩容 / process monitor = 进程监视器 / health route = 健康检查路由
 # console command = 控制台命令 / exit code = 退出码 / expectations = 预期
 #
+# 翻訳中に確定した用語（第23波・2026-12-29）
+# Versioning Scheme = 版本方案 / Support Policy = 支持政策 / quality-of-life improvements = 体验改进
+# seed = 种子数据 / queueable job = 可队列化的任务 / scaffold = 脚手架 / coding agent = 编程智能体
+#

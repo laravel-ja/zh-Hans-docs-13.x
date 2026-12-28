@@ -1,34 +1,34 @@
-# Release Notes
+# 发行说明
 
-- [Versioning Scheme](#versioning-scheme)
-- [Support Policy](#support-policy)
+- [版本方案](#versioning-scheme)
+- [支持政策](#support-policy)
 - [Laravel 13](#laravel-13)
 
 <a name="versioning-scheme"></a>
-## Versioning Scheme
+## 版本方案
 
-Laravel and its other first-party packages follow [Semantic Versioning](https://semver.org). Major framework releases are released every year (~Q1), while minor and patch releases may be released as often as every week. Minor and patch releases should **never** contain breaking changes.
+Laravel 及其其他第一方软件包遵循 [语义化版本控制](https://semver.org)。框架的主要版本每年发布一次（约第一季度），而次要版本和补丁版本可能每周发布一次。次要版本和补丁版本**绝不应**包含破坏性变更。
 
-When referencing the Laravel framework or its components from your application or package, you should always use a version constraint such as `^13.0`, since major releases of Laravel do include breaking changes. However, we strive to always ensure you may update to a new major release in one day or less.
+当在您的应用程序或软件包中引用 Laravel 框架或其组件时，您应始终使用诸如 `^13.0` 的版本约束，因为 Laravel 的主要版本确实包含破坏性变更。不过，我们始终致力于确保您能在一天或更短的时间内更新到新的主要版本。
 
 <a name="named-arguments"></a>
-#### Named Arguments
+#### 命名参数
 
-[Named arguments](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments) are not covered by Laravel's backwards compatibility guidelines. We may choose to rename function arguments when necessary in order to improve the Laravel codebase. Therefore, using named arguments when calling Laravel methods should be done cautiously and with the understanding that the parameter names may change in the future.
+[命名参数](https://www.php.net/manual/en/functions.arguments.php#functions.named-arguments) 不在 Laravel 的向后兼容性指南的覆盖范围内。在必要时，我们可能会为了改进 Laravel 代码库而选择重命名函数参数。因此，在调用 Laravel 方法时使用命名参数应格外谨慎，并且要理解参数名称将来可能会发生变化。
 
 <a name="support-policy"></a>
-## Support Policy
+## 支持政策
 
-For all Laravel releases, bug fixes are provided for 18 months and security fixes are provided for 2 years. For all additional libraries, only the latest major release receives bug fixes. In addition, please review the database versions [supported by Laravel](/docs/{{version}}/database#introduction).
+对于所有 Laravel 发行版本，Bug 修复提供 18 个月，安全修复提供 2 年。对于所有附加库，只有最新的主要版本才会获得 Bug 修复。此外，请查看 [Laravel 支持的](/docs/{{version}}/database#introduction) 数据库版本。
 
 <div class="overflow-auto">
 
-| Version | PHP (*)   | Release             | Bug Fixes Until     | Security Fixes Until |
+| 版本 | PHP (*)   | 发布日期             | Bug 修复截止日期     | 安全修复截止日期 |
 | ------- |-----------| ------------------- | ------------------- | -------------------- |
-| 10      | 8.1 - 8.3 | February 14th, 2023 | August 6th, 2024    | February 4th, 2025   |
-| 11      | 8.2 - 8.4 | March 12th, 2024    | September 3rd, 2025 | March 12th, 2026     |
-| 12      | 8.2 - 8.5 | February 24th, 2025 | August 13th, 2026   | February 24th, 2027  |
-| 13      | 8.3 - 8.6 | March 17th, 2026    | Q3 2027             | March 17th, 2028     |
+| 10      | 8.1 - 8.3 | 2023 年 2 月 14 日 | 2024 年 8 月 6 日    | 2025 年 2 月 4 日   |
+| 11      | 8.2 - 8.4 | 2024 年 3 月 12 日    | 2025 年 9 月 3 日 | 2026 年 3 月 12 日     |
+| 12      | 8.2 - 8.5 | 2025 年 2 月 24 日 | 2026 年 8 月 13 日   | 2027 年 2 月 24 日  |
+| 13      | 8.3 - 8.6 | 2026 年 3 月 17 日    | 2027 年第三季度             | 2028 年 3 月 17 日     |
 
 </div>
 
@@ -43,33 +43,33 @@ For all Laravel releases, bug fixes are provided for 18 months and security fixe
     </div>
 </div>
 
-(*) Supported PHP versions
+(*) 支持的 PHP 版本
 
 <a name="laravel-13"></a>
 ## Laravel 13
 
-Laravel 13 continues Laravel's annual release cadence with a focus on AI-native workflows, stronger defaults, and more expressive developer APIs. This release includes first-party AI primitives, JSON:API resources, semantic / vector search capabilities, and incremental improvements across queues, cache, and security.
+Laravel 13 延续了 Laravel 的年度发布节奏，重点关注 AI 原生工作流、更强大的默认配置以及更具表现力的开发者 API。此版本包含第一方 AI 原语、JSON:API 资源、语义 / 向量搜索能力，以及在队列、缓存和安全方面的渐进式改进。
 
 <a name="minimal-breaking-changes"></a>
-### Minimal Breaking Changes
+### 最少的破坏性变更
 
-Much of our focus during this release cycle has been minimizing breaking changes. Instead, we have dedicated ourselves to shipping continuous quality-of-life improvements throughout the year that do not break existing applications.
+在此发布周期中，我们的大部分精力都用于尽量减少破坏性变更。相反，我们始终致力于全年持续交付不会破坏现有应用程序的体验改进。
 
-Therefore, the Laravel 13 release is a relatively minor upgrade in terms of effort, while still delivering substantial new capabilities. In light of this, most Laravel applications may upgrade to Laravel 13 without changing much application code.
+因此，就所需投入的精力而言，Laravel 13 版本是一次相对较小的升级，同时仍然带来了大量新能力。有鉴于此，大多数 Laravel 应用程序都可以升级到 Laravel 13，而无需更改太多应用程序代码。
 
 <a name="php-8"></a>
 ### PHP 8.3
 
-Laravel 13.x requires a minimum PHP version of 8.3.
+Laravel 13.x 要求最低 PHP 版本为 8.3。
 
 <a name="ai-sdk"></a>
 ### Laravel AI SDK
 
-Laravel 13 introduces the first-party [Laravel AI SDK](https://laravel.com/ai), providing a unified API for text generation, tool-calling agents, embeddings, audio, images, and vector-store integrations.
+Laravel 13 引入了第一方 [Laravel AI SDK](https://laravel.com/ai)，为文本生成、工具调用智能体、嵌入、音频、图像以及向量存储集成提供统一的 API。
 
-With the AI SDK, you can build provider-agnostic AI features while keeping a consistent, Laravel-native developer experience.
+借助 AI SDK，您可以构建与提供商无关的 AI 功能，同时保持一致的、Laravel 原生的开发者体验。
 
-For example, a basic agent can be prompted with a single call:
+例如，只需一次调用即可为基本的智能体发送提示：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -79,9 +79,9 @@ $response = SalesCoach::make()->prompt('Analyze this sales transcript...');
 return (string) $response;
 ```
 
-The Laravel AI SDK can also generate images, audio, and embeddings:
+Laravel AI SDK 还可以生成图像、音频和嵌入：
 
-For visual generation use cases, the SDK offers a clean API for creating images from plain-language prompts:
+对于视觉生成用例，SDK 提供了简洁的 API，可根据自然语言提示创建图像：
 
 ```php
 use Laravel\Ai\Image;
@@ -91,7 +91,7 @@ $image = Image::of('A donut sitting on the kitchen counter')->generate();
 $rawContent = (string) $image;
 ```
 
-For voice experiences, you can synthesize natural-sounding audio from text for assistants, narrations, and accessibility features:
+对于语音体验，您可以由文本合成听起来自然的音频，用于助手、旁白和无障碍功能：
 
 ```php
 use Laravel\Ai\Audio;
@@ -101,7 +101,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-And for semantic search and retrieval workflows, you can generate embeddings directly from strings:
+而对于语义搜索和检索工作流，您可以直接从字符串生成嵌入：
 
 ```php
 use Illuminate\Support\Str;
@@ -110,34 +110,34 @@ $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings();
 ```
 
 <a name="json-api"></a>
-### JSON:API Resources
+### JSON:API 资源
 
-Laravel now includes first-party [JSON:API resources](/docs/{{version}}/eloquent-resources#jsonapi-resources), making it straightforward to return responses compliant with the JSON:API specification.
+Laravel 现在包含第一方 [JSON:API 资源](/docs/{{version}}/eloquent-resources#jsonapi-resources)，使返回符合 JSON:API 规范的响应变得简单直接。
 
-JSON:API resources handle resource object serialization, relationship inclusion, sparse fieldsets, links, and JSON:API-compliant response headers.
+JSON:API 资源处理资源对象序列化、关系包含、稀疏字段集、链接以及符合 JSON:API 规范的响应标头。
 
 <a name="request-forgery-protection"></a>
-### Request Forgery Protection
+### 请求伪造防护
 
-For security, Laravel's [request forgery protection](/docs/{{version}}/csrf#preventing-csrf-requests) middleware has been enhanced and formalized as `PreventRequestForgery`, adding origin-aware request verification while preserving compatibility with token-based CSRF protection.
+为了安全，Laravel 的 [请求伪造防护](/docs/{{version}}/csrf#preventing-csrf-requests) 中间件已经过增强，并正式确立为 `PreventRequestForgery`，它增加了能够识别来源的请求验证，同时保持与基于令牌的 CSRF 防护的兼容性。
 
 <a name="queue-routing"></a>
-### Queue Routing
+### 队列路由
 
-Laravel 13 adds [queue routing by class](/docs/{{version}}/queues#queue-routing) via `Queue::route(...)`, allowing you to define default queue / connection routing rules for specific jobs in a central place:
+Laravel 13 通过 `Queue::route(...)` 新增了[按类进行队列路由](/docs/{{version}}/queues#queue-routing)，允许您在一个中心位置为特定任务定义默认的队列 / 连接路由规则：
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
 ```
 
 <a name="php-attributes"></a>
-### Expanded PHP Attributes
+### 扩展的 PHP 属性
 
-Laravel 13 continues to expand first-party PHP attribute support across the framework, making common configuration and behavioral concerns more declarative and colocated with your classes and methods.
+Laravel 13 继续在整个框架中扩展第一方 PHP 属性支持，使常见的配置和行为关注点更具声明性，并与您的类和方法就近放置。
 
-Notable additions include controller and authorization attributes like [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) and [`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes), as well as queue-oriented job controls like [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout), [`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs), [`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout), and [`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout).
+值得注意的新增内容包括控制器和授权属性，例如 [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) 和 [`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes)，以及面向队列的任务控制，例如 [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout)、[`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs)、[`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) 和 [`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout)。
 
-For example, controller middleware and policy checks can now be declared directly on classes and methods:
+例如，控制器中间件和策略检查现在可以直接在类和方法上声明：
 
 ```php
 <?php
@@ -161,21 +161,21 @@ class CommentController
 }
 ```
 
-Additional attributes have also been introduced across Eloquent, events, notifications, validation, testing, and resource serialization APIs, giving you a consistent attribute-first option in more areas of the framework.
+此外，还在 Eloquent、事件、通知、验证、测试以及资源序列化 API 中引入了更多属性，从而在框架的更多领域为您提供一致的属性优先选项。
 
 <a name="cache-touch"></a>
-### Cache TTL Extension
+### 缓存 TTL 扩展
 
-Laravel now includes [`Cache::touch(...)`](/docs/{{version}}/cache), which lets you extend an existing cache item's TTL without retrieving and re-storing its value.
+Laravel 现在包含 [`Cache::touch(...)`](/docs/{{version}}/cache)，它允许您延长现有缓存项的 TTL，而无需检索并重新存储其值。
 
 <a name="semantic-search"></a>
-### Semantic / Vector Search
+### 语义 / 向量搜索
 
-Laravel 13 deepens its semantic search story with native vector query support, embedding workflows, and related APIs documented across [search](/docs/{{version}}/search#semantic-vector-search), [queries](/docs/{{version}}/queries#vector-similarity-clauses), and the [AI SDK](/docs/{{version}}/ai-sdk#embeddings).
+Laravel 13 深化了它的语义搜索体系，提供原生向量查询支持、嵌入工作流以及相关 API，这些内容记录在[搜索](/docs/{{version}}/search#semantic-vector-search)、[查询](/docs/{{version}}/queries#vector-similarity-clauses) 和 [AI SDK](/docs/{{version}}/ai-sdk#embeddings) 中。
 
-These features make it straightforward to build AI-powered search experiences using PostgreSQL + `pgvector`, including similarity search against embeddings generated directly from strings.
+这些功能使构建使用 PostgreSQL + `pgvector` 的 AI 驱动搜索体验变得简单直接，包括对直接从字符串生成的嵌入进行相似度搜索。
 
-For example, you may run semantic similarity searches directly from the query builder:
+例如，您可以直接从查询构造器运行语义相似度搜索：
 
 ```php
 $documents = DB::table('documents')

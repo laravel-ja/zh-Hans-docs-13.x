@@ -1,28 +1,28 @@
-# Contribution Guide
+# 贡献指南
 
-- [Bug Reports](#bug-reports)
-- [Support Questions](#support-questions)
-- [Which Branch?](#which-branch)
-- [Compiled Assets](#compiled-assets)
-- [AI-Generated Contributions](#ai-generated-contributions)
-- [Security Vulnerabilities](#security-vulnerabilities)
-- [Coding Style](#coding-style)
+- [Bug 报告](#bug-reports)
+- [支持问题](#support-questions)
+- [使用哪个分支？](#which-branch)
+- [编译资源](#compiled-assets)
+- [AI 生成的贡献](#ai-generated-contributions)
+- [安全漏洞](#security-vulnerabilities)
+- [编码风格](#coding-style)
     - [PHPDoc](#phpdoc)
     - [StyleCI](#styleci)
-- [Code of Conduct](#code-of-conduct)
+- [行为准则](#code-of-conduct)
 
 <a name="bug-reports"></a>
-## Bug Reports
+## Bug 报告
 
-To encourage active collaboration, Laravel strongly encourages pull requests that address problems, not GitHub issues. GitHub issues are disabled on most of our first-party packages.
+为了鼓励积极的协作，Laravel 强烈鼓励通过提交 pull request 来解决问题，而不是通过 GitHub issue。我们的大多数第一方软件包都已禁用 GitHub issue。
 
-If you discover a problem, please create a pull request that addresses the problem. Your pull request should contain a title and a clear description of the problem and its solution. You should also include as much relevant information as possible and a code sample that demonstrates the issue. The goal of a pull request is to make it easy for yourself - and others - to understand the problem and verify the fix.
+如果您发现了问题，请创建一个解决该问题的 pull request。您的 pull request 应包含标题以及对问题及其解决方案的清晰描述。您还应尽可能多地包含相关信息，以及一个演示该问题的代码示例。pull request 的目标是让您自己以及其他人能够轻松理解问题并验证修复。
 
-If you do not know how to fix the problem, describe the issue to a coding agent and use it to attempt a pull request.
+如果您不知道如何修复问题，请向编程智能体描述该问题，并使用它尝试提交 pull request。
 
-Pull requests will only be reviewed when marked as "ready for review" (not in the "draft" state) and all tests for new features are passing. Lingering, non-active pull requests left in the "draft" state will be closed after a few days.
+仅当 pull request 被标记为 "ready for review"（而非 "draft" 状态）且新功能的测试全部通过时，才会对其进行审查。长期处于 "draft" 状态的、不活跃的 pull request 将在几天后关闭。
 
-The Laravel source code is managed on GitHub, and there are repositories for each of the Laravel projects:
+Laravel 源代码托管在 GitHub 上，每个 Laravel 项目都有对应的仓库：
 
 <div class="content-list" markdown="1">
 
@@ -54,9 +54,9 @@ The Laravel source code is managed on GitHub, and there are repositories for eac
 </div>
 
 <a name="support-questions"></a>
-## Support Questions
+## 支持问题
 
-Laravel's GitHub issue trackers are not intended to provide Laravel help or support. Instead, use one of the following channels:
+Laravel 的 GitHub issue 跟踪器并非用于提供 Laravel 帮助或支持。请改为使用以下渠道之一：
 
 <div class="content-list" markdown="1">
 
@@ -70,46 +70,46 @@ Laravel's GitHub issue trackers are not intended to provide Laravel help or supp
 </div>
 
 <a name="which-branch"></a>
-## Which Branch?
+## 使用哪个分支？
 
-**All** bug fixes should be sent to the latest version that supports bug fixes (currently `13.x`). Bug fixes should **never** be sent to the `master` branch unless they fix features that exist only in the upcoming release.
+**所有** Bug 修复都应发送到支持 Bug 修复的最新版本（目前为 `13.x`）。除非修复仅存在于即将发布的版本中的功能，否则 Bug 修复**绝不应**发送到 `master` 分支。
 
-**Minor** features that are **fully backward compatible** with the current release may be sent to the latest stable branch (currently `13.x`).
+与当前版本**完全向后兼容**的**次要**功能可以发送到最新的稳定分支（目前为 `13.x`）。
 
-**Major** new features or features with breaking changes should always be sent to the `master` branch, which contains the upcoming release.
+**主要**新功能或包含破坏性变更的功能应始终发送到 `master` 分支，该分支包含即将发布的版本。
 
 <a name="compiled-assets"></a>
-## Compiled Assets
+## 编译资源
 
-If you are submitting a change that will affect a compiled file, such as most of the files in `resources/css` or `resources/js` of the `laravel/laravel` repository, do not commit the compiled files. Due to their large size, they cannot realistically be reviewed by a maintainer. This could be exploited as a way to inject malicious code into Laravel. In order to defensively prevent this, all compiled files will be generated and committed by Laravel maintainers.
+如果您提交的更改会影响编译后的文件，例如 `laravel/laravel` 仓库中 `resources/css` 或 `resources/js` 中的大多数文件，请不要提交这些编译后的文件。由于其体积庞大，维护者无法切实地对它们进行审查。这可能被利用来向 Laravel 注入恶意代码。为了防御性地防止这种情况，所有编译后的文件都将由 Laravel 维护者生成并提交。
 
 <a name="ai-generated-contributions"></a>
-## AI-Generated Contributions
+## AI 生成的贡献
 
-We appreciate every pull request submitted to Laravel. However, substantial contributions that are primarily AI-generated without thoughtful human review and consideration are not acceptable.
+我们感谢提交给 Laravel 的每一个 pull request。但是，主要由 AI 生成、且未经人工仔细审查和思考的重大贡献是不可接受的。
 
-If you choose to use AI tools to assist with large or complex contributions to the framework, the resulting code **must** be thoroughly reviewed, tested, and understood by you before submitting.
+如果您选择使用 AI 工具来协助对框架进行大型或复杂的贡献，那么在提交之前，生成的代码**必须**由您彻底审查、测试并理解。
 
-Pull request descriptions **must** be written entirely by the contributor. Pull requests with AI-generated descriptions will be closed.
+pull request 的描述**必须**完全由贡献者撰写。带有 AI 生成描述的 pull request 将被关闭。
 
-**Mass opening issues or pull requests that are entirely AI-generated will not be tolerated.** Such pull requests will be closed without review, and the contributing user may be blocked from the repository.
+**大量开启完全由 AI 生成的 issue 或 pull request 将不会被容忍。** 此类 pull request 将被关闭且不进行审查，贡献用户可能会被该仓库封禁。
 
-We encourage contributors to familiarize themselves with the existing codebase, engage with the community, and submit pull requests that reflect their own understanding and careful consideration of the problem they are solving.
+我们鼓励贡献者熟悉现有的代码库，与社区互动，并提交反映其自身理解以及对所解决问题的仔细思考的 pull request。
 
 <a name="security-vulnerabilities"></a>
-## Security Vulnerabilities
+## 安全漏洞
 
-If you discover a security vulnerability within Laravel, please email our security team at <a href="mailto:security@laravel.com">security@laravel.com</a>. All security vulnerabilities will be promptly addressed.
+如果您在 Laravel 中发现安全漏洞，请发送电子邮件至我们的安全团队 <a href="mailto:security@laravel.com">security@laravel.com</a>。所有安全漏洞都将得到及时处理。
 
 <a name="coding-style"></a>
-## Coding Style
+## 编码风格
 
-Laravel follows the [PSR-2](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) coding standard and the [PSR-4](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md) autoloading standard.
+Laravel 遵循 [PSR-2](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-2-coding-style-guide.md) 编码标准和 [PSR-4](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-4-autoloader.md) 自动加载标准。
 
 <a name="phpdoc"></a>
 ### PHPDoc
 
-Below is an example of a valid Laravel documentation block. Note that the `@param` attribute is followed by two spaces, the argument type, two more spaces, and finally the variable name:
+以下是一个有效的 Laravel 文档块的示例。请注意，`@param` 属性后跟两个空格、参数类型、再两个空格，最后是变量名：
 
 ```php
 /**
@@ -128,7 +128,7 @@ public function bind($abstract, $concrete = null, $shared = false)
 }
 ```
 
-When the `@param` or `@return` attributes are redundant due to the use of native types, they can be removed:
+当由于使用原生类型而使 `@param` 或 `@return` 属性显得多余时，可以将它们移除：
 
 ```php
 /**
@@ -142,7 +142,7 @@ public function handle(AudioProcessor $processor): void
 }
 ```
 
-However, when the native type is generic, please specify the generic type through the use of the `@param` or `@return` attributes:
+但是，当原生类型是泛型时，请通过使用 `@param` 或 `@return` 属性来指定泛型类型：
 
 ```php
 /**
@@ -161,18 +161,18 @@ public function attachments(): array
 <a name="styleci"></a>
 ### StyleCI
 
-Don't worry if your code styling isn't perfect! [StyleCI](https://styleci.io/) will automatically merge any style fixes into the Laravel repository after pull requests are merged. This allows us to focus on the content of the contribution and not the code style.
+如果您的代码风格不完美，请不要担心！[StyleCI](https://styleci.io/) 会在 pull request 合并后自动将任何风格修复合并到 Laravel 仓库中。这让我们能够专注于贡献的内容，而不是代码风格。
 
 <a name="code-of-conduct"></a>
-## Code of Conduct
+## 行为准则
 
-The Laravel code of conduct is derived from the Ruby code of conduct. Any violations of the code of conduct may be reported to Taylor Otwell (taylor@laravel.com):
+Laravel 行为准则源自 Ruby 行为准则。任何违反行为准则的行为都可以报告给 Taylor Otwell（taylor@laravel.com）：
 
 <div class="content-list" markdown="1">
 
-- Participants will be tolerant of opposing views.
-- Participants must ensure that their language and actions are free of personal attacks and disparaging personal remarks.
-- When interpreting the words and actions of others, participants should always assume good intentions.
-- Behavior that can be reasonably considered harassment will not be tolerated.
+- 参与者将对不同的观点保持宽容。
+- 参与者必须确保其语言和行为不包含人身攻击和贬损性的人身评论。
+- 在解读他人的言语和行为时，参与者应始终假设其出于善意。
+- 不会容忍可被合理视为骚扰的行为。
 
 </div>

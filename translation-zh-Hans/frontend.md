@@ -1,29 +1,29 @@
-# Frontend
+# 前端
 
-- [Introduction](#introduction)
-- [Using PHP](#using-php)
-    - [PHP and Blade](#php-and-blade)
+- [介绍](#introduction)
+- [使用 PHP](#using-php)
+    - [PHP 与 Blade](#php-and-blade)
     - [Livewire](#livewire)
-    - [Starter Kits](#php-starter-kits)
-- [Using React, Svelte, or Vue](#using-react-svelte-or-vue)
+    - [入门套件](#php-starter-kits)
+- [使用 React、Svelte 或 Vue](#using-react-svelte-or-vue)
     - [Inertia](#inertia)
-    - [Starter Kits](#inertia-starter-kits)
-- [Bundling Assets](#bundling-assets)
+    - [入门套件](#inertia-starter-kits)
+- [打包资源](#bundling-assets)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Laravel is a backend framework that provides all of the features you need to build modern web applications, such as [routing](/docs/{{version}}/routing), [validation](/docs/{{version}}/validation), [caching](/docs/{{version}}/cache), [queues](/docs/{{version}}/queues), [file storage](/docs/{{version}}/filesystem), and more. However, we believe it's important to offer developers a beautiful full-stack experience, including powerful approaches for building your application's frontend.
+Laravel 是一个后端框架，提供构建现代 Web 应用程序所需的全部功能，例如[路由](/docs/{{version}}/routing)、[验证](/docs/{{version}}/validation)、[缓存](/docs/{{version}}/cache)、[队列](/docs/{{version}}/queues)、[文件存储](/docs/{{version}}/filesystem)等。然而，我们认为为开发者提供美妙的完整全栈体验非常重要，其中包括构建应用程序前端的强大方式。
 
-There are two primary ways to tackle frontend development when building an application with Laravel, and which approach you choose is determined by whether you would like to build your frontend by leveraging PHP or by using JavaScript frameworks such as React, Svelte, and Vue. We'll discuss both of these options below so that you can make an informed decision regarding the best approach to frontend development for your application.
+使用 Laravel 构建应用程序时，有两种主要方式来处理前端开发，您选择哪种方式取决于您希望利用 PHP 构建前端，还是使用 React、Svelte 和 Vue 等 JavaScript 框架来构建前端。我们将在下面讨论这两种选择，以便您能就应用程序的最佳前端开发方式做出明智的决定。
 
 <a name="using-php"></a>
-## Using PHP
+## 使用 PHP
 
 <a name="php-and-blade"></a>
-### PHP and Blade
+### PHP 与 Blade
 
-In the past, most PHP applications rendered HTML to the browser using simple HTML templates interspersed with PHP `echo` statements which render data that was retrieved from a database during the request:
+在过去，大多数 PHP 应用程序使用简单的 HTML 模板来将 HTML 渲染到浏览器，这些模板中穿插着 PHP `echo` 语句，用于渲染在请求期间从数据库检索到的数据：
 
 ```blade
 <div>
@@ -33,7 +33,7 @@ In the past, most PHP applications rendered HTML to the browser using simple HTM
 </div>
 ```
 
-In Laravel, this approach to rendering HTML can still be achieved using [views](/docs/{{version}}/views) and [Blade](/docs/{{version}}/blade). Blade is an extremely light-weight templating language that provides convenient, short syntax for displaying data, iterating over data, and more:
+在 Laravel 中，仍然可以使用[视图](/docs/{{version}}/views)和 [Blade](/docs/{{version}}/blade) 实现这种渲染 HTML 的方式。Blade 是一种极其轻量的模板语言，它为显示数据、遍历数据等提供了便捷、简短的语法：
 
 ```blade
 <div>
@@ -43,23 +43,23 @@ In Laravel, this approach to rendering HTML can still be achieved using [views](
 </div>
 ```
 
-When building applications in this fashion, form submissions and other page interactions typically receive an entirely new HTML document from the server and the entire page is re-rendered by the browser. Even today, many applications may be perfectly suited to having their frontends constructed in this way using simple Blade templates.
+以这种方式构建应用程序时，表单提交和其他页面交互通常会从服务器接收一个全新的 HTML 文档，浏览器会重新渲染整个页面。即使在今天，许多应用程序也非常适合使用简单的 Blade 模板以这种方式构建其前端。
 
 <a name="growing-expectations"></a>
-#### Growing Expectations
+#### 不断提高的期望
 
-However, as user expectations regarding web applications have matured, many developers have found the need to build more dynamic frontends with interactions that feel more polished. In light of this, some developers choose to begin building their application's frontend using JavaScript frameworks such as React, Svelte, and Vue.
+然而，随着用户对 Web 应用程序的期望日趋成熟，许多开发者发现需要构建更具动态性的前端，其交互感觉更加精致。鉴于此，一些开发者选择开始使用 React、Svelte 和 Vue 等 JavaScript 框架来构建应用程序的前端。
 
-Others, preferring to stick with the backend language they are comfortable with, have developed solutions that allow the construction of modern web application UIs while still primarily utilizing their backend language of choice. For example, in the [Rails](https://rubyonrails.org/) ecosystem, this has spurred the creation of libraries such as [Turbo](https://turbo.hotwired.dev/) [Hotwire](https://hotwired.dev/), and [Stimulus](https://stimulus.hotwired.dev/).
+另一些人则更愿意坚持使用自己熟悉的后端语言，他们开发了一些解决方案，使得在主要使用自己首选的后端语言的同时，也能构建现代 Web 应用程序的 UI。例如，在 [Rails](https://rubyonrails.org/) 生态系统中，这促成了 [Turbo](https://turbo.hotwired.dev/) [Hotwire](https://hotwired.dev/) 和 [Stimulus](https://stimulus.hotwired.dev/) 等库的创建。
 
-Within the Laravel ecosystem, the need to create modern, dynamic frontends by primarily using PHP has led to the creation of [Laravel Livewire](https://livewire.laravel.com) and [Alpine.js](https://alpinejs.dev/).
+在 Laravel 生态系统中，主要使用 PHP 来创建现代、动态前端的需要，促成了 [Laravel Livewire](https://livewire.laravel.com) 和 [Alpine.js](https://alpinejs.dev/) 的诞生。
 
 <a name="livewire"></a>
 ### Livewire
 
-[Laravel Livewire](https://livewire.laravel.com) is a framework for building Laravel powered frontends that feel dynamic, modern, and alive just like frontends built with modern JavaScript frameworks like React, Svelte, and Vue.
+[Laravel Livewire](https://livewire.laravel.com) 是一个用于构建由 Laravel 驱动的前端的框架，这些前端感觉动态、现代且生动，就像使用 React、Svelte 和 Vue 等现代 JavaScript 框架构建的前端一样。
 
-When using Livewire, you will create Livewire "components" that render a discrete portion of your UI and expose methods and data that can be invoked and interacted with from your application's frontend. For example, a simple "Counter" component might look like the following:
+使用 Livewire 时，您将创建 Livewire“组件”，它们渲染 UI 的一个独立部分，并暴露可从应用程序前端调用和交互的方法和数据。例如，一个简单的“计数器”组件可能如下所示：
 
 ```php
 <?php
@@ -84,32 +84,32 @@ new class extends Component
 
 ```
 
-As you can see, Livewire enables you to write new HTML attributes such as `wire:click` that connect your Laravel application's frontend and backend. In addition, you can render your component's current state using simple Blade expressions.
+如您所见，Livewire 使您能够编写新的 HTML 属性（例如 `wire:click`），将 Laravel 应用程序的前端和后端连接起来。此外，您可以使用简单的 Blade 表达式渲染组件的当前状态。
 
-For many, Livewire has revolutionized frontend development with Laravel, allowing them to stay within the comfort of Laravel while constructing modern, dynamic web applications. Typically, developers using Livewire will also utilize [Alpine.js](https://alpinejs.dev/) to "sprinkle" JavaScript onto their frontend only where it is needed, such as in order to render a dialog window.
+对许多人来说，Livewire 彻底改变了使用 Laravel 进行前端开发的方式，使他们能够在构建现代、动态 Web 应用程序的同时，保持在 Laravel 的舒适区之内。通常，使用 Livewire 的开发者还会利用 [Alpine.js](https://alpinejs.dev/) 仅在需要的地方将 JavaScript“撒”到前端上，例如为了渲染对话框窗口。
 
-If you're new to Laravel, we recommend getting familiar with the basic usage of [views](/docs/{{version}}/views) and [Blade](/docs/{{version}}/blade). Then, consult the official [Laravel Livewire documentation](https://livewire.laravel.com/docs) to learn how to take your application to the next level with interactive Livewire components.
+如果您是 Laravel 新手，我们建议您先熟悉[视图](/docs/{{version}}/views)和 [Blade](/docs/{{version}}/blade) 的基本用法。然后，查阅官方的 [Laravel Livewire 文档](https://livewire.laravel.com/docs)，了解如何通过交互式 Livewire 组件将您的应用程序提升到新的水平。
 
 <a name="php-starter-kits"></a>
-### Starter Kits
+### 入门套件
 
-If you would like to build your frontend using PHP and Livewire, you can leverage our [Livewire starter kit](/docs/{{version}}/starter-kits) to jump-start your application's development.
+如果您想使用 PHP 和 Livewire 构建前端，您可以利用我们的 [Livewire 入门套件](/docs/{{version}}/starter-kits)来快速启动应用程序的开发。
 
 <a name="using-react-svelte-or-vue"></a>
-## Using React, Svelte, or Vue
+## 使用 React、Svelte 或 Vue
 
-Although it's possible to build modern frontends using Laravel and Livewire, many developers still prefer to leverage the power of a JavaScript framework like React, Svelte, or Vue. This allows developers to take advantage of the rich ecosystem of JavaScript packages and tools available via NPM.
+尽管使用 Laravel 和 Livewire 构建现代前端是可行的，但许多开发者仍然更愿意利用 React、Svelte 或 Vue 等 JavaScript 框架的强大能力。这使开发者能够利用通过 NPM 提供的丰富的 JavaScript 软件包和工具生态系统。
 
-However, without additional tooling, pairing Laravel with React, Svelte, or Vue would leave us needing to solve a variety of complicated problems such as client-side routing, data hydration, and authentication. Client-side routing is often simplified by using opinionated React / Svelte / Vue frameworks such as [Next](https://nextjs.org/) and [Nuxt](https://nuxt.com/); however, data hydration and authentication remain complicated and cumbersome problems to solve when pairing a backend framework like Laravel with these frontend frameworks.
+然而，如果没有额外的工具，将 Laravel 与 React、Svelte 或 Vue 配对将使我们面临需要解决的各种复杂问题，例如客户端路由、数据水合和认证。客户端路由通常可以通过使用有主见的 React / Svelte / Vue 框架（如 [Next](https://nextjs.org/) 和 [Nuxt](https://nuxt.com/)）来简化；然而，当将 Laravel 这样的后端框架与这些前端框架配对时，数据水合和认证仍然是复杂且繁琐的问题。
 
-In addition, developers are left maintaining two separate code repositories, often needing to coordinate maintenance, releases, and deployments across both repositories. While these problems are not insurmountable, we don't believe it's a productive or enjoyable way to develop applications.
+此外，开发者还需要维护两个独立的代码仓库，常常需要在两个仓库之间协调维护、发布和部署。虽然这些问题并非无法克服，但我们认为这不是一种高效或有乐趣的开发应用程序的方式。
 
 <a name="inertia"></a>
 ### Inertia
 
-Thankfully, Laravel offers the best of both worlds. [Inertia](https://inertiajs.com) bridges the gap between your Laravel application and your modern React, Svelte, or Vue frontend, allowing you to build full-fledged, modern frontends using React, Svelte, or Vue while leveraging Laravel routes and controllers for routing, data hydration, and authentication — all within a single code repository. With this approach, you can enjoy the full power of both Laravel and React / Svelte / Vue without crippling the capabilities of either tool.
+幸运的是，Laravel 提供了两全其美的方案。[Inertia](https://inertiajs.com) 弥合了您的 Laravel 应用程序与现代 React、Svelte 或 Vue 前端之间的差距，让您可以使用 React、Svelte 或 Vue 构建完整的现代前端，同时利用 Laravel 的路由和控制器来进行路由、数据水合和认证——所有这些都在单个代码仓库中完成。采用这种方式，您可以享受 Laravel 和 React / Svelte / Vue 的全部能力，而又不削弱任一工具的功能。
 
-After installing Inertia into your Laravel application, you will write routes and controllers like normal. However, instead of returning a Blade template from your controller, you will return an Inertia page:
+在将 Inertia 安装到您的 Laravel 应用程序之后，您将像往常一样编写路由和控制器。但是，您不再从控制器返回 Blade 模板，而是返回一个 Inertia 页面：
 
 ```php
 <?php
@@ -134,7 +134,7 @@ class UserController extends Controller
 }
 ```
 
-An Inertia page corresponds to a React, Svelte, or Vue component, typically stored within the `resources/js/pages` directory of your application. The data given to the page via the `Inertia::render` method will be used to hydrate the "props" of the page component:
+Inertia 页面对应于 React、Svelte 或 Vue 组件，通常存储在应用程序的 `resources/js/pages` 目录中。通过 `Inertia::render` 方法传递给页面的数据将用于水合页面组件的“props”：
 
 ```jsx
 import Layout from '@/layouts/authenticated';
@@ -151,25 +151,25 @@ export default function Show({ user }) {
 }
 ```
 
-As you can see, Inertia allows you to leverage the full power of React, Svelte, or Vue when building your frontend, while providing a light-weight bridge between your Laravel powered backend and your JavaScript powered frontend.
+如您所见，Inertia 让您在构建前端时能够充分利用 React、Svelte 或 Vue 的强大能力，同时在 Laravel 驱动的后端与 JavaScript 驱动的前端之间提供轻量级的桥梁。
 
-#### Server-Side Rendering
+#### 服务器端渲染
 
-If you're concerned about diving into Inertia because your application requires server-side rendering, don't worry. Inertia offers [server-side rendering support](https://inertiajs.com/server-side-rendering). And, when deploying your application via [Laravel Cloud](https://cloud.laravel.com) or [Laravel Forge](https://forge.laravel.com), it's a breeze to ensure that Inertia's server-side rendering process is always running.
+如果您因为应用程序需要服务器端渲染而对深入 Inertia 有所顾虑，请不要担心。Inertia 提供了[服务器端渲染支持](https://inertiajs.com/server-side-rendering)。而且，当通过 [Laravel Cloud](https://cloud.laravel.com) 或 [Laravel Forge](https://forge.laravel.com) 部署应用程序时，确保 Inertia 的服务器端渲染进程始终运行是轻而易举的。
 
 <a name="inertia-starter-kits"></a>
-### Starter Kits
+### 入门套件
 
-If you would like to build your frontend using Inertia and React / Svelte / Vue, you can leverage our [React, Svelte, or Vue application starter kits](/docs/{{version}}/starter-kits) to jump-start your application's development. All of these starter kits scaffold your application's backend and frontend authentication flow using Inertia, React / Svelte / Vue, [Tailwind](https://tailwindcss.com), and [Vite](https://vitejs.dev) so that you can start building your next big idea.
+如果您想使用 Inertia 和 React / Svelte / Vue 构建前端，您可以利用我们的 [React、Svelte 或 Vue 应用程序入门套件](/docs/{{version}}/starter-kits)来快速启动应用程序的开发。所有这些入门套件都会使用 Inertia、React / Svelte / Vue、[Tailwind](https://tailwindcss.com) 和 [Vite](https://vitejs.dev) 来为应用程序的后端和前端认证流程搭建脚手架，以便您可以开始构建下一个伟大的想法。
 
 <a name="bundling-assets"></a>
-## Bundling Assets
+## 打包资源
 
-Regardless of whether you choose to develop your frontend using Blade and Livewire or React / Svelte / Vue and Inertia, you will likely need to bundle your application's CSS into production-ready assets. Of course, if you choose to build your application's frontend with React, Svelte, or Vue, you will also need to bundle your components into browser ready JavaScript assets.
+无论您选择使用 Blade 和 Livewire 还是 React / Svelte / Vue 和 Inertia 来开发前端，您都可能需要将应用程序的 CSS 打包为可用于生产的资源。当然，如果您选择使用 React、Svelte 或 Vue 构建应用程序的前端，您还需要将组件打包为可供浏览器使用的 JavaScript 资源。
 
-By default, Laravel utilizes [Vite](https://vitejs.dev) to bundle your assets. Vite provides lightning-fast build times and near instantaneous Hot Module Replacement (HMR) during local development. In all new Laravel applications, including those using our [starter kits](/docs/{{version}}/starter-kits), you will find a `vite.config.js` file that loads our light-weight Laravel Vite plugin that makes Vite a joy to use with Laravel applications.
+默认情况下，Laravel 使用 [Vite](https://vitejs.dev) 来打包您的资源。Vite 提供极快的构建时间以及本地开发期间近乎即时的热模块替换（HMR）。在所有新的 Laravel 应用程序中，包括使用我们的[入门套件](/docs/{{version}}/starter-kits)的应用程序，您都会发现一个 `vite.config.js` 文件，它加载了我们轻量级的 Laravel Vite 插件，使 Vite 在 Laravel 应用程序中使用起来非常愉快。
 
-The fastest way to get started with Laravel and Vite is by beginning your application's development using [our application starter kits](/docs/{{version}}/starter-kits), which jump-starts your application by providing frontend and backend authentication scaffolding.
+开始使用 Laravel 和 Vite 的最快方式，是通过[我们的应用程序入门套件](/docs/{{version}}/starter-kits)来开始应用程序的开发，它通过提供前端和后端认证脚手架来快速启动您的应用程序。
 
 > [!NOTE]
-> For more detailed documentation on utilizing Vite with Laravel, please see our [dedicated documentation on bundling and compiling your assets](/docs/{{version}}/vite).
+> 有关将 Vite 与 Laravel 配合使用的更详细文档，请参阅我们[关于打包和编译资源的专门文档](/docs/{{version}}/vite)。
