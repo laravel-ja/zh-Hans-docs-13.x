@@ -103,6 +103,7 @@ DEEPSEEK_API_KEY=
 ELEVENLABS_API_KEY=
 GEMINI_API_KEY=
 GROQ_API_KEY=
+LARAVEL_CLOUD_MODEL_GATEWAY_API_KEY=
 MISTRAL_API_KEY=
 OLLAMA_API_KEY=
 OPENAI_API_KEY=
@@ -307,13 +308,13 @@ AI SDK 的各项功能支持多种服务提供者。下表总结了每项功能�
 
 | 功能 | 服务提供者 |
 |---|---|
-| 文本 | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere |
+| 文本 | OpenAI, OpenAI Compatible, Anthropic, Gemini, Azure, Bedrock, Groq, xAI, DeepSeek, Mistral, Ollama, OpenRouter, Cohere, Laravel Cloud |
 | 图像 | OpenAI, Gemini, xAI, Azure, Bedrock, OpenRouter |
 | TTS | OpenAI, ElevenLabs, Gemini, Mistral, OpenRouter |
 | STT | OpenAI, OpenAI Compatible, ElevenLabs, Groq, Mistral, Gemini, OpenRouter |
-| 嵌入 | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter |
+| 嵌入 | OpenAI, OpenAI Compatible, Gemini, Azure, Bedrock, Cohere, Mistral, Jina, VoyageAI, Ollama, OpenRouter, Laravel Cloud |
 | 重排序 | Cohere, Jina, VoyageAI, Bedrock, OpenRouter |
-| 分类 | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter |
+| 分类 | OpenAI, OpenAI Compatible, Gemini, TypeSafe, OpenRouter, Laravel Cloud |
 | 文件 | OpenAI, Anthropic, Gemini, Azure, OpenRouter |
 
 </div>
@@ -2124,8 +2125,26 @@ class SalesCoach implements Agent
 
 或者，可以通过顶层 `cache_control` [服务提供者选项](#provider-options)启用 Anthropic 的自动缓存。这会在请求的最后一个块之后放置单个断点，因此断点会随着会话增长而前移，每一轮都会从缓存中读取之前的轮次。这两种机制可以结合使用。
 
+`CacheMessages` 属性是自动缓存的属性版做法。它会在最后一条消息之后放置断点，让断点随着对话增长而前移，并接受可选的 `'1h'` TTL。`anthropic`、`bedrock` 和 `openrouter` 服务提供者都支持它：
+
+```php
+use Laravel\Ai\Attributes\CacheMessages;
+use Laravel\Ai\Attributes\CacheToolDefinitions;
+
+#[CacheToolDefinitions]
+#[CacheMessages]
+class SalesCoach implements Agent
+{
+    use Promptable;
+
+    // ...
+}
+```
+
+如果您同时传入顶层 `cache_control` 服务提供者选项，它的优先级高于 `CacheMessages` 属性。
+
 > [!WARNING]
-> 由于服务提供者按工具、指令和消息的顺序构建提示，将指令缓存一小时也要求将工具定义缓存一小时。混合使用两者会抛出 `InvalidArgumentException`。
+> 服务提供者按照工具、指令、消息的顺序构建提示，因此一小时的断点不能跟在有效期更短的断点之后。例如，`#[CacheToolDefinitions('1h')]` 与 `#[CacheInstructions('5m')]` 一起使用是允许的，但 `#[CacheInstructions('1h')]` 与 `#[CacheToolDefinitions('5m')]` 一起使用会抛出 `InvalidArgumentException`。同样，如果您的指令或工具定义的缓存时间不足一小时，一小时的 `CacheMessages` 属性或顶层 `cache_control` 选项也会抛出异常。
 
 <a name="human-tool-approval"></a>
 ## 人工工具审批
@@ -2889,7 +2908,7 @@ $result->meta->provider;
 <a name="classifying-images"></a>
 ### 对图像分类
 
-使用 OpenAI、兼容 OpenAI、Gemini、TypeSafe 或 OpenRouter 服务提供者时，可以将图像作为第二个参数传递给 `of` 方法，从而与给定内容一起分类。图像可以使用与[附件所使用的文件类](#attachments)相同的类创建：
+使用 OpenAI、兼容 OpenAI、Gemini、TypeSafe、OpenRouter 或 Laravel Cloud 服务提供者时，可以将图像作为第二个参数传入 `of` 方法，从而与给定内容一起分类。图像可以使用与[附件所使用的文件类](#attachments)相同的类创建：
 
 ```php
 use Laravel\Ai\Classification;

@@ -1601,6 +1601,15 @@ DB::table('users')
     ->get();
 ```
 
+使用 PostgreSQL 时，可以使用 `lockForNoKeyUpdate` 方法获取较弱的“for no key update”锁。此锁仍会阻止选中的记录被修改，但它不会阻止向其他表插入记录，即使这些表的外键引用了这些记录。在其他数据库上，此方法的行为与 `lockForUpdate` 相同：
+
+```php
+DB::table('users')
+    ->where('votes', '>', 100)
+    ->lockForNoKeyUpdate()
+    ->get();
+```
+
 虽然并非强制，但建议将悲观锁包裹在[事务](/docs/{{version}}/database#database-transactions)中。这确保检索到的数据在整个操作完成之前保持数据库中的原始状态。如果发生失败，事务将回滚所有更改并自动释放锁：
 
 ```php
