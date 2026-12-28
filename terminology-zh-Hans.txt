@@ -164,3 +164,6 @@
 # composable = 可组合 / version-aware = 能感知版本 / Application Introspection = 应用程序内省
 # rotate = 轮换（密钥轮换）
 #
+# 翻訳中に確定した用語（第27波・2026-12-29）
+# Getting Started = 入门 / Agent Kit = Agent Kit（製品名）
+#

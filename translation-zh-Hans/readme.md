@@ -1,7 +1,7 @@
-# Laravel Documentation
+# Laravel 文档
 
-You can find the online version of the Laravel documentation at [https://laravel.com/docs](https://laravel.com/docs)
+你可以在 [https://laravel.com/docs](https://laravel.com/docs) 找到 Laravel 文档的在线版本
 
-## Contribution Guidelines
+## 贡献指南
 
-If you are submitting documentation for the **current stable release**, submit it to the corresponding branch. For example, documentation for Laravel 13 would be submitted to the `13.x` branch. Documentation intended for the next release of Laravel should be submitted to the `master` branch.
+如果你要提交**当前稳定版**的文档，请将其提交到对应的分支。例如，Laravel 13 的文档应提交到 `13.x` 分支。面向下一个 Laravel 版本的文档应提交到 `master` 分支。

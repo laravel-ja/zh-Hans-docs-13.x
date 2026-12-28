@@ -1,23 +1,23 @@
 # Laravel Mix
 
-- [Introduction](#introduction)
+- [简介](#introduction)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
 > [!WARNING]
-> Laravel Mix is a legacy package that is no longer actively maintained. [Vite](/docs/{{version}}/vite) may be used as a modern alternative.
+> Laravel Mix 是一个遗留软件包，已不再积极维护。[Vite](/docs/{{version}}/vite) 可用作现代替代方案。
 
-[Laravel Mix](https://github.com/laravel-mix/laravel-mix), a package developed by [Laracasts](https://laracasts.com) creator Jeffrey Way, provides a fluent API for defining [webpack](https://webpack.js.org) build steps for your Laravel application using several common CSS and JavaScript pre-processors.
+[Laravel Mix](https://github.com/laravel-mix/laravel-mix) 是由 [Laracasts](https://laracasts.com) 创始人 Jeffrey Way 开发的软件包，它提供流畅的 API，用于使用几种常见的 CSS 和 JavaScript 预处理器为你的 Laravel 应用程序定义 [webpack](https://webpack.js.org) 构建步骤。
 
-In other words, Mix makes it a cinch to compile and minify your application's CSS and JavaScript files. Through simple method chaining, you can fluently define your asset pipeline. For example:
+换句话说，Mix 让你轻松编译和压缩应用程序的 CSS 和 JavaScript 文件。通过简单的方法链，你可以流畅地定义资源管道。例如：
 
 ```js
 mix.js('resources/js/app.js', 'public/js')
     .postCss('resources/css/app.css', 'public/css');
 ```
 
-If you've ever been confused and overwhelmed about getting started with webpack and asset compilation, you will love Laravel Mix. However, you are not required to use it while developing your application; you are free to use any asset pipeline tool you wish, or even none at all.
+如果你曾经对开始使用 webpack 和资源编译感到困惑和不知所措，你一定会喜欢 Laravel Mix。不过，在开发应用程序时你并不必须使用它；你可以自由选择任何资源管道工具，甚至完全不用。
 
 > [!NOTE]
-> Vite has replaced Laravel Mix in new Laravel installations. For Mix documentation, please visit the [official Laravel Mix](https://laravel-mix.com/) website. If you would like to switch to Vite, please see our [Vite migration guide](https://github.com/laravel/vite-plugin/blob/main/UPGRADE.md#migrating-from-laravel-mix-to-vite).
+> 在新的 Laravel 安装中，Vite 已取代 Laravel Mix。有关 Mix 文档，请访问 [Laravel Mix 官方](https://laravel-mix.com/)网站。如果你想切换到 Vite，请参阅我们的 [Vite 迁移指南](https://github.com/laravel/vite-plugin/blob/main/UPGRADE.md#migrating-from-laravel-mix-to-vite)。
