@@ -15,7 +15,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 提供了各种全局的“辅助”PHP 函数。其中许多函数由框架自身使用；不过，如果您觉得它们方便，完全可以自由地在自己的应用程序中使用它们。
+Laravel 提供了各种全局的“辅助”PHP 函数。其中许多函数由框架自身使用；不过，如果你觉得它们方便，完全可以自由地在自己的应用程序中使用它们。
 
 <a name="available-methods"></a>
 ## 可用方法
@@ -444,7 +444,7 @@ $filtered = Arr::exceptValues($array, ['foo', 'baz']);
 // ['bar', 'qux']
 ```
 
-您还可以向 `strict` 参数传递 `true`，以便在过滤时使用严格的类型比较：
+你还可以向 `strict` 参数传递 `true`，以便在过滤时使用严格的类型比较：
 
 ```php
 use Illuminate\Support\Arr;
@@ -708,7 +708,7 @@ $isList = Arr::isList(['product' => ['name' => 'Desk', 'price' => 100]]);
 <a name="method-array-join"></a>
 #### `Arr::join()` {.collection-method}
 
-`Arr::join` 方法使用字符串连接数组元素。通过该方法的第三个参数，您还可以指定数组最后一个元素的连接字符串：
+`Arr::join` 方法使用字符串连接数组元素。通过该方法的第三个参数，你还可以指定数组最后一个元素的连接字符串：
 
 ```php
 use Illuminate\Support\Arr;
@@ -877,7 +877,7 @@ $filtered = Arr::onlyValues($array, ['foo', 'baz']);
 // ['foo', 'baz']
 ```
 
-您还可以向 `strict` 参数传递 `true`，以便在过滤时使用严格的类型比较：
+你还可以向 `strict` 参数传递 `true`，以便在过滤时使用严格的类型比较：
 
 ```php
 use Illuminate\Support\Arr;
@@ -932,7 +932,7 @@ $names = Arr::pluck($array, 'developer.name');
 // ['Taylor', 'Abigail']
 ```
 
-您还可以指定结果列表的键方式：
+你还可以指定结果列表的键方式：
 
 ```php
 use Illuminate\Support\Arr;
@@ -957,7 +957,7 @@ $array = Arr::prepend($array, 'zero');
 // ['zero', 'one', 'two', 'three', 'four']
 ```
 
-如有需要，您可以指定用于该值的键：
+如有需要，你可以指定用于该值的键：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1068,7 +1068,7 @@ $random = Arr::random($array);
 // 4 - (retrieved randomly)
 ```
 
-您还可以将要返回的项数指定为可选的第二个参数。请注意，提供此参数将返回一个数组，即使只需要一个项也是如此：
+你还可以将要返回的项数指定为可选的第二个参数。请注意，提供此参数将返回一个数组，即使只需要一个项也是如此：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1187,7 +1187,7 @@ $sorted = Arr::sort($array);
 // ['Chair', 'Desk', 'Table']
 ```
 
-您还可以按给定闭包的结果对数组进行排序：
+你还可以按给定闭包的结果对数组进行排序：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1226,7 +1226,7 @@ $sorted = Arr::sortDesc($array);
 // ['Table', 'Desk', 'Chair']
 ```
 
-您还可以按给定闭包的结果对数组进行排序：
+你还可以按给定闭包的结果对数组进行排序：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1275,7 +1275,7 @@ $sorted = Arr::sortRecursive($array);
 */
 ```
 
-如果您希望结果按降序排序，可以使用 `Arr::sortRecursiveDesc` 方法。
+如果你希望结果按降序排序，可以使用 `Arr::sortRecursiveDesc` 方法。
 
 ```php
 $sorted = Arr::sortRecursiveDesc($array);
@@ -1315,7 +1315,7 @@ $chunk = Arr::take($array, 3);
 // [0, 1, 2]
 ```
 
-您还可以传入负整数，以从数组末尾获取指定数量的项：
+你还可以传入负整数，以从数组末尾获取指定数量的项：
 
 ```php
 $array = [0, 1, 2, 3, 4, 5];
@@ -1328,7 +1328,7 @@ $chunk = Arr::take($array, -2);
 <a name="method-array-to-css-classes"></a>
 #### `Arr::toCssClasses()` {.collection-method}
 
-`Arr::toCssClasses` 方法按条件编译 CSS 类字符串。该方法接受一个类数组，其中数组键包含您希望添加的一个或多个类，而值是布尔表达式。如果数组元素具有数字键，则它始终会被包含在渲染的类列表中：
+`Arr::toCssClasses` 方法按条件编译 CSS 类字符串。该方法接受一个类数组，其中数组键包含你希望添加的一个或多个类，而值是布尔表达式。如果数组元素具有数字键，则它始终会被包含在渲染的类列表中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1348,7 +1348,7 @@ $classes = Arr::toCssClasses($array);
 <a name="method-array-to-css-styles"></a>
 #### `Arr::toCssStyles()` {.collection-method}
 
-`Arr::toCssStyles` 方法按条件编译 CSS 样式字符串。该方法接受一个 CSS 声明数组，其中数组键包含您希望添加的 CSS 声明，而值是布尔表达式。如果数组元素具有数字键，则它始终会被包含在编译后的 CSS 样式字符串中：
+`Arr::toCssStyles` 方法按条件编译 CSS 样式字符串。该方法接受一个 CSS 声明数组，其中数组键包含你希望添加的 CSS 声明，而值是布尔表达式。如果数组元素具有数字键，则它始终会被包含在编译后的 CSS 样式字符串中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1564,7 +1564,7 @@ data_set($data, 'products.*.price', 200);
 */
 ```
 
-默认情况下，任何现有值都会被覆盖。如果您只想在值不存在时设置值，可以将 `false` 作为第四个参数传递给该函数：
+默认情况下，任何现有值都会被覆盖。如果你只想在值不存在时设置值，可以将 `false` 作为第四个参数传递给该函数：
 
 ```php
 $data = ['products' => ['desk' => ['price' => 100]]];
@@ -1933,7 +1933,7 @@ $number = Number::spell(88, locale: 'fr');
 // quatre-vingt-huit
 ```
 
-`after` 参数允许您指定一个值，超过该值的所有数字都会以单词拼写出来：
+`after` 参数允许你指定一个值，超过该值的所有数字都会以单词拼写出来：
 
 ```php
 $number = Number::spell(10, after: 10);
@@ -1945,7 +1945,7 @@ $number = Number::spell(11, after: 10);
 // eleven
 ```
 
-`until` 参数允许您指定一个值，低于该值的所有数字都会以单词拼写出来：
+`until` 参数允许你指定一个值，低于该值的所有数字都会以单词拼写出来：
 
 ```php
 $number = Number::spell(5, until: 10);
@@ -2061,7 +2061,7 @@ $number = Number::withCurrency('GBP', function () {
 <a name="method-app-path"></a>
 #### `app_path()` {.collection-method}
 
-`app_path` 函数返回应用程序 `app` 目录的完全限定路径。您还可以使用 `app_path` 函数生成相对于应用程序目录的文件的完全限定路径：
+`app_path` 函数返回应用程序 `app` 目录的完全限定路径。你还可以使用 `app_path` 函数生成相对于应用程序目录的文件的完全限定路径：
 
 ```php
 $path = app_path();
@@ -2072,7 +2072,7 @@ $path = app_path('Http/Controllers/Controller.php');
 <a name="method-base-path"></a>
 #### `base_path()` {.collection-method}
 
-`base_path` 函数返回应用程序根目录的完全限定路径。您还可以使用 `base_path` 函数生成相对于项目根目录的给定文件的完全限定路径：
+`base_path` 函数返回应用程序根目录的完全限定路径。你还可以使用 `base_path` 函数生成相对于项目根目录的给定文件的完全限定路径：
 
 ```php
 $path = base_path();
@@ -2083,7 +2083,7 @@ $path = base_path('vendor/bin');
 <a name="method-config-path"></a>
 #### `config_path()` {.collection-method}
 
-`config_path` 函数返回应用程序 `config` 目录的完全限定路径。您还可以使用 `config_path` 函数生成应用程序配置目录内给定文件的完全限定路径：
+`config_path` 函数返回应用程序 `config` 目录的完全限定路径。你还可以使用 `config_path` 函数生成应用程序配置目录内给定文件的完全限定路径：
 
 ```php
 $path = config_path();
@@ -2094,7 +2094,7 @@ $path = config_path('app.php');
 <a name="method-database-path"></a>
 #### `database_path()` {.collection-method}
 
-`database_path` 函数返回应用程序 `database` 目录的完全限定路径。您还可以使用 `database_path` 函数生成数据库目录内给定文件的完全限定路径：
+`database_path` 函数返回应用程序 `database` 目录的完全限定路径。你还可以使用 `database_path` 函数生成数据库目录内给定文件的完全限定路径：
 
 ```php
 $path = database_path();
@@ -2105,7 +2105,7 @@ $path = database_path('factories/UserFactory.php');
 <a name="method-lang-path"></a>
 #### `lang_path()` {.collection-method}
 
-`lang_path` 函数返回应用程序 `lang` 目录的完全限定路径。您还可以使用 `lang_path` 函数生成该目录内给定文件的完全限定路径：
+`lang_path` 函数返回应用程序 `lang` 目录的完全限定路径。你还可以使用 `lang_path` 函数生成该目录内给定文件的完全限定路径：
 
 ```php
 $path = lang_path();
@@ -2114,12 +2114,12 @@ $path = lang_path('en/messages.php');
 ```
 
 > [!NOTE]
-> 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果您想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
+> 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果你想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
 
 <a name="method-public-path"></a>
 #### `public_path()` {.collection-method}
 
-`public_path` 函数返回应用程序 `public` 目录的完全限定路径。您还可以使用 `public_path` 函数生成 public 目录内给定文件的完全限定路径：
+`public_path` 函数返回应用程序 `public` 目录的完全限定路径。你还可以使用 `public_path` 函数生成 public 目录内给定文件的完全限定路径：
 
 ```php
 $path = public_path();
@@ -2130,7 +2130,7 @@ $path = public_path('css/app.css');
 <a name="method-resource-path"></a>
 #### `resource_path()` {.collection-method}
 
-`resource_path` 函数返回应用程序 `resources` 目录的完全限定路径。您还可以使用 `resource_path` 函数生成 resources 目录内给定文件的完全限定路径：
+`resource_path` 函数返回应用程序 `resources` 目录的完全限定路径。你还可以使用 `resource_path` 函数生成 resources 目录内给定文件的完全限定路径：
 
 ```php
 $path = resource_path();
@@ -2141,7 +2141,7 @@ $path = resource_path('sass/app.scss');
 <a name="method-storage-path"></a>
 #### `storage_path()` {.collection-method}
 
-`storage_path` 函数返回应用程序 `storage` 目录的完全限定路径。您还可以使用 `storage_path` 函数生成 storage 目录内给定文件的完全限定路径：
+`storage_path` 函数返回应用程序 `storage` 目录的完全限定路径。你还可以使用 `storage_path` 函数生成 storage 目录内给定文件的完全限定路径：
 
 ```php
 $path = storage_path();
@@ -2163,7 +2163,7 @@ use App\Http\Controllers\HomeController;
 $url = action([HomeController::class, 'index']);
 ```
 
-如果该方法接受路由参数，您可以将它们作为第二个参数传递给该方法：
+如果该方法接受路由参数，你可以将它们作为第二个参数传递给该方法：
 
 ```php
 $url = action([UserController::class, 'profile'], ['id' => 1]);
@@ -2178,7 +2178,7 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 $url = asset('img/photo.jpg');
 ```
 
-您可以通过在 `.env` 文件中设置 `ASSET_URL` 变量来配置资源 URL 主机。如果您将资源托管在 Amazon S3 或其他 CDN 等外部服务上，这会很有用：
+你可以通过在 `.env` 文件中设置 `ASSET_URL` 变量来配置资源 URL 主机。如果你将资源托管在 Amazon S3 或其他 CDN 等外部服务上，这会很有用：
 
 ```php
 // ASSET_URL=http://example.com/assets
@@ -2195,13 +2195,13 @@ $url = asset('img/photo.jpg'); // http://example.com/assets/img/photo.jpg
 $url = route('route.name');
 ```
 
-如果路由接受参数，您可以将它们作为第二个参数传递给该函数：
+如果路由接受参数，你可以将它们作为第二个参数传递给该函数：
 
 ```php
 $url = route('route.name', ['id' => 1]);
 ```
 
-默认情况下，`route` 函数生成绝对 URL。如果您希望生成相对 URL，可以将 `false` 作为第三个参数传递给该函数：
+默认情况下，`route` 函数生成绝对 URL。如果你希望生成相对 URL，可以将 `false` 作为第三个参数传递给该函数：
 
 ```php
 $url = route('route.name', ['id' => 1], false);
@@ -2238,7 +2238,7 @@ use App\Http\Controllers\UserController;
 return to_action([UserController::class, 'show'], ['user' => 1]);
 ```
 
-如有必要，您可以将应分配给重定向的 HTTP 状态码以及任何额外的响应头作为第三个和第四个参数传递给 `to_action` 方法：
+如有必要，你可以将应分配给重定向的 HTTP 状态码以及任何额外的响应头作为第三个和第四个参数传递给 `to_action` 方法：
 
 ```php
 return to_action(
@@ -2258,7 +2258,7 @@ return to_action(
 return to_route('users.show', ['user' => 1]);
 ```
 
-如有必要，您可以将应分配给重定向的 HTTP 状态码以及任何额外的响应头作为第三个和第四个参数传递给 `to_route` 方法：
+如有必要，你可以将应分配给重定向的 HTTP 状态码以及任何额外的响应头作为第三个和第四个参数传递给 `to_route` 方法：
 
 ```php
 return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
@@ -2283,7 +2283,7 @@ use App\Http\Controllers\UserController;
 $uri = uri([UserController::class, 'show'], ['user' => $user]);
 ```
 
-如果控制器是可调用的，您只需提供控制器类名：
+如果控制器是可调用的，你只需提供控制器类名：
 
 ```php
 use App\Http\Controllers\UserIndexController;
@@ -2332,7 +2332,7 @@ $previous = url()->previous();
 abort(403);
 ```
 
-您还可以提供异常的消息以及应发送给浏览器的自定义 HTTP 响应头：
+你还可以提供异常的消息以及应发送给浏览器的自定义 HTTP 响应头：
 
 ```php
 abort(403, 'Unauthorized.', $headers);
@@ -2347,7 +2347,7 @@ abort(403, 'Unauthorized.', $headers);
 abort_if(! Auth::user()->isAdmin(), 403);
 ```
 
-与 `abort` 方法一样，您还可以将异常的响应文本作为第三个参数、自定义响应头数组作为第四个参数传递给该函数。
+与 `abort` 方法一样，你还可以将异常的响应文本作为第三个参数、自定义响应头数组作为第四个参数传递给该函数。
 
 <a name="method-abort-unless"></a>
 #### `abort_unless()` {.collection-method}
@@ -2358,7 +2358,7 @@ abort_if(! Auth::user()->isAdmin(), 403);
 abort_unless(Auth::user()->isAdmin(), 403);
 ```
 
-与 `abort` 方法一样，您还可以将异常的响应文本作为第三个参数、自定义响应头数组作为第四个参数传递给该函数。
+与 `abort` 方法一样，你还可以将异常的响应文本作为第三个参数、自定义响应头数组作为第四个参数传递给该函数。
 
 <a name="method-app"></a>
 #### `app()` {.collection-method}
@@ -2369,7 +2369,7 @@ abort_unless(Auth::user()->isAdmin(), 403);
 $container = app();
 ```
 
-您可以传递类或接口名称以从容器中解析它：
+你可以传递类或接口名称以从容器中解析它：
 
 ```php
 $api = app('HelpSpot\API');
@@ -2378,13 +2378,13 @@ $api = app('HelpSpot\API');
 <a name="method-auth"></a>
 #### `auth()` {.collection-method}
 
-`auth` 函数返回[认证器](/docs/{{version}}/authentication)实例。您可以将其作为 `Auth` 门面的替代方式：
+`auth` 函数返回[认证器](/docs/{{version}}/authentication)实例。你可以将其作为 `Auth` 门面的替代方式：
 
 ```php
 $user = auth()->user();
 ```
 
-如有需要，您可以指定要访问的守卫实例：
+如有需要，你可以指定要访问的守卫实例：
 
 ```php
 $user = auth('admin')->user();
@@ -2404,7 +2404,7 @@ return back();
 <a name="method-bcrypt"></a>
 #### `bcrypt()` {.collection-method}
 
-`bcrypt` 函数使用 Bcrypt 对给定值进行[哈希](/docs/{{version}}/hashing)。您可以将其作为 `Hash` 门面的替代方式：
+`bcrypt` 函数使用 Bcrypt 对给定值进行[哈希](/docs/{{version}}/hashing)。你可以将其作为 `Hash` 门面的替代方式：
 
 ```php
 $password = bcrypt('my-secret-password');
@@ -2476,7 +2476,7 @@ $value = cache('key');
 $value = cache('key', 'default');
 ```
 
-您可以通过向该函数传递键 / 值对数组来向缓存添加项。您还应该传递缓存值应被视为有效的秒数或持续时间：
+你可以通过向该函数传递键 / 值对数组来向缓存添加项。你还应该传递缓存值应被视为有效的秒数或持续时间：
 
 ```php
 cache(['key' => 'value'], 300);
@@ -2505,7 +2505,7 @@ $collection = collect(['Taylor', 'Abigail']);
 <a name="method-config"></a>
 #### `config()` {.collection-method}
 
-`config` 函数获取[配置](/docs/{{version}}/configuration)变量的值。配置值可以使用“点”语法访问，其中包括文件名和您希望访问的选项。您还可以提供默认值，如果配置选项不存在，将返回该默认值：
+`config` 函数获取[配置](/docs/{{version}}/configuration)变量的值。配置值可以使用“点”语法访问，其中包括文件名和你希望访问的选项。你还可以提供默认值，如果配置选项不存在，将返回该默认值：
 
 ```php
 $value = config('app.timezone');
@@ -2513,7 +2513,7 @@ $value = config('app.timezone');
 $value = config('app.timezone', $default);
 ```
 
-您可以通过传递键 / 值对数组在运行时设置配置变量。但是请注意，该函数仅影响当前请求的配置值，不会更新实际的配置值：
+你可以通过传递键 / 值对数组在运行时设置配置变量。但是请注意，该函数仅影响当前请求的配置值，不会更新实际的配置值：
 
 ```php
 config(['app.debug' => true]);
@@ -2522,7 +2522,7 @@ config(['app.debug' => true]);
 <a name="method-context"></a>
 #### `context()` {.collection-method}
 
-`context` 函数从当前[上下文](/docs/{{version}}/context)中获取值。您还可以提供默认值，如果上下文键不存在，将返回该默认值：
+`context` 函数从当前[上下文](/docs/{{version}}/context)中获取值。你还可以提供默认值，如果上下文键不存在，将返回该默认值：
 
 ```php
 $value = context('trace_id');
@@ -2530,7 +2530,7 @@ $value = context('trace_id');
 $value = context('trace_id', $default);
 ```
 
-您可以通过传递键 / 值对数组来设置上下文值：
+你可以通过传递键 / 值对数组来设置上下文值：
 
 ```php
 use Illuminate\Support\Str;
@@ -2568,7 +2568,7 @@ $token = csrf_token();
 <a name="method-decrypt"></a>
 #### `decrypt()` {.collection-method}
 
-`decrypt` 函数[解密](/docs/{{version}}/encryption)给定值。您可以将其作为 `Crypt` 门面的替代方式：
+`decrypt` 函数[解密](/docs/{{version}}/encryption)给定值。你可以将其作为 `Crypt` 门面的替代方式：
 
 ```php
 $password = decrypt($value);
@@ -2587,7 +2587,7 @@ dd($value);
 dd($value1, $value2, $value3, ...);
 ```
 
-如果您不想停止脚本的执行，请改用 [dump](#method-dump) 函数。
+如果你不想停止脚本的执行，请改用 [dump](#method-dump) 函数。
 
 <a name="method-dispatch"></a>
 #### `dispatch()` {.collection-method}
@@ -2618,12 +2618,12 @@ dump($value);
 dump($value1, $value2, $value3, ...);
 ```
 
-如果您想在转储变量后停止执行脚本，请改用 [dd](#method-dd) 函数。
+如果你想在转储变量后停止执行脚本，请改用 [dd](#method-dd) 函数。
 
 <a name="method-encrypt"></a>
 #### `encrypt()` {.collection-method}
 
-`encrypt` 函数[加密](/docs/{{version}}/encryption)给定值。您可以将其作为 `Crypt` 门面的替代方式：
+`encrypt` 函数[加密](/docs/{{version}}/encryption)给定值。你可以将其作为 `Crypt` 门面的替代方式：
 
 ```php
 $secret = encrypt('my-secret-value');
@@ -2643,7 +2643,7 @@ $env = env('APP_ENV', 'production');
 ```
 
 > [!WARNING]
-> 如果您在部署过程中执行 `config:cache` 命令，应确保只从配置文件内部调用 `env` 函数。一旦配置被缓存，`.env` 文件将不会被加载，所有对 `env` 函数的调用将返回外部环境变量（例如服务器级或系统级环境变量）或 `null`。
+> 如果你在部署过程中执行 `config:cache` 命令，应确保只从配置文件内部调用 `env` 函数。一旦配置被缓存，`.env` 文件将不会被加载，所有对 `env` 函数的调用将返回外部环境变量（例如服务器级或系统级环境变量）或 `null`。
 
 <a name="method-event"></a>
 #### `event()` {.collection-method}
@@ -2671,7 +2671,7 @@ event(new UserRegistered($user));
 @endfor
 ```
 
-默认情况下，`fake` 函数将使用 `config/app.php` 配置中的 `app.faker_locale` 配置选项。通常，此配置选项通过 `APP_FAKER_LOCALE` 环境变量设置。您也可以将区域设置传递给 `fake` 函数来指定它。每个区域设置都会解析一个单独的单例：
+默认情况下，`fake` 函数将使用 `config/app.php` 配置中的 `app.faker_locale` 配置选项。通常，此配置选项通过 `APP_FAKER_LOCALE` 环境变量设置。你也可以将区域设置传递给 `fake` 函数来指定它。每个区域设置都会解析一个单独的单例：
 
 ```php
 fake('nl_NL')->name();
@@ -2781,7 +2781,7 @@ $value = old('value');
 $value = old('value', 'default');
 ```
 
-由于作为第二个参数传递给 `old` 函数的“默认值”通常是 Eloquent 模型的属性，Laravel 允许您直接将整个 Eloquent 模型作为第二个参数传递给 `old` 函数。这样做时，Laravel 将假定传递给 `old` 函数的第一个参数是应被视为“默认值”的 Eloquent 属性名称：
+由于作为第二个参数传递给 `old` 函数的“默认值”通常是 Eloquent 模型的属性，Laravel 允许你直接将整个 Eloquent 模型作为第二个参数传递给 `old` 函数。这样做时，Laravel 将假定传递给 `old` 函数的第一个参数是应被视为“默认值”的 Eloquent 属性名称：
 
 ```blade
 {{ old('name', $user->name) }}
@@ -2835,7 +2835,7 @@ $secondService->all(); // (cached result)
 <a name="method-optional"></a>
 #### `optional()` {.collection-method}
 
-`optional` 函数接受任意参数，并允许您访问该对象的属性或调用其方法。如果给定对象为 `null`，属性和方法将返回 `null`，而不会导致错误：
+`optional` 函数接受任意参数，并允许你访问该对象的属性或调用其方法。如果给定对象为 `null`，属性和方法将返回 `null`，而不会导致错误：
 
 ```php
 return optional($user->address)->street;
@@ -2932,7 +2932,7 @@ return rescue(function () {
 });
 ```
 
-您还可以向 `rescue` 函数传递第二个参数。该参数将作为在执行闭包时发生异常时应返回的“默认”值：
+你还可以向 `rescue` 函数传递第二个参数。该参数将作为在执行闭包时发生异常时应返回的“默认”值：
 
 ```php
 return rescue(function () {
@@ -2997,7 +2997,7 @@ return retry(5, function () {
 }, seconds(5));
 ```
 
-如果您希望手动计算每次尝试之间的休眠毫秒数，可以将闭包作为第三个参数传递给 `retry` 函数：
+如果你希望手动计算每次尝试之间的休眠毫秒数，可以将闭包作为第三个参数传递给 `retry` 函数：
 
 ```php
 use Exception;
@@ -3009,7 +3009,7 @@ return retry(5, function () {
 });
 ```
 
-为方便起见，您可以将数组作为第一个参数提供给 `retry` 函数。该数组将用于确定后续尝试之间休眠的毫秒数：
+为方便起见，你可以将数组作为第一个参数提供给 `retry` 函数。该数组将用于确定后续尝试之间休眠的毫秒数：
 
 ```php
 return retry([100, 200], function () {
@@ -3039,7 +3039,7 @@ return retry(5, function () {
 $value = session('key');
 ```
 
-您可以通过向该函数传递键 / 值对数组来设置值：
+你可以通过向该函数传递键 / 值对数组来设置值：
 
 ```php
 session(['chairs' => 7, 'instruments' => 3]);
@@ -3066,7 +3066,7 @@ $user = tap(User::first(), function (User $user) {
 });
 ```
 
-如果没有向 `tap` 函数传递闭包，您可以对给定的 `$value` 调用任何方法。您调用的方法的返回值将始终是 `$value`，无论该方法在其定义中实际返回什么。例如，Eloquent 的 `update` 方法通常返回整数。但是，我们可以通过 `tap` 函数链式调用 `update` 方法，强制该方法返回模型本身：
+如果没有向 `tap` 函数传递闭包，你可以对给定的 `$value` 调用任何方法。你调用的方法的返回值将始终是 `$value`，无论该方法在其定义中实际返回什么。例如，Eloquent 的 `update` 方法通常返回整数。但是，我们可以通过 `tap` 函数链式调用 `update` 方法，强制该方法返回模型本身：
 
 ```php
 $user = tap($user)->update([
@@ -3157,7 +3157,7 @@ $result = transform(null, $callback, 'The value is blank');
 <a name="method-validator"></a>
 #### `validator()` {.collection-method}
 
-`validator` 函数使用给定参数创建一个新的[验证器](/docs/{{version}}/validation)实例。您可以将其作为 `Validator` 门面的替代方式：
+`validator` 函数使用给定参数创建一个新的[验证器](/docs/{{version}}/validation)实例。你可以将其作为 `Validator` 门面的替代方式：
 
 ```php
 $validator = validator($data, $rules, $messages);
@@ -3166,7 +3166,7 @@ $validator = validator($data, $rules, $messages);
 <a name="method-value"></a>
 #### `value()` {.collection-method}
 
-`value` 函数返回传入的值。但是，如果您向该函数传递闭包，该闭包将被执行并返回其返回值：
+`value` 函数返回传入的值。但是，如果你向该函数传递闭包，该闭包将被执行并返回其返回值：
 
 ```php
 $result = value(true);
@@ -3247,7 +3247,7 @@ $value = when(true, fn () => 'Hello World');
 <a name="benchmarking"></a>
 ### 基准测试
 
-有时您可能希望快速测试应用程序某些部分的性能。在这些情况下，您可以使用 `Benchmark` 支持类来测量给定回调完成所需的毫秒数：
+有时你可能希望快速测试应用程序某些部分的性能。在这些情况下，你可以使用 `Benchmark` 支持类来测量给定回调完成所需的毫秒数：
 
 ```php
 <?php
@@ -3265,13 +3265,13 @@ Benchmark::dd([
 
 默认情况下，给定的回调将执行一次（一次迭代），其持续时间将显示在浏览器 / 控制台中。
 
-要多次调用回调，您可以将回调应被调用的迭代次数指定为方法的第二个参数。当多次执行回调时，`Benchmark` 类将返回在所有迭代中执行回调所需的平均毫秒数：
+要多次调用回调，你可以将回调应被调用的迭代次数指定为方法的第二个参数。当多次执行回调时，`Benchmark` 类将返回在所有迭代中执行回调所需的平均毫秒数：
 
 ```php
 Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 ```
 
-有时，您可能希望在基准测试回调执行的同时仍获取回调的返回值。`value` 方法将返回一个元组，其中包含回调返回的值以及执行回调所需的毫秒数：
+有时，你可能希望在基准测试回调执行的同时仍获取回调的返回值。`value` 方法将返回一个元组，其中包含回调返回的值以及执行回调所需的毫秒数：
 
 ```php
 [$count, $duration] = Benchmark::value(fn () => User::count());
@@ -3280,13 +3280,13 @@ Benchmark::dd(fn () => User::count(), iterations: 10); // 0.5 ms
 <a name="dates"></a>
 ### 日期与时间
 
-Laravel 包含 [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html)，这是一个强大的日期和时间操作库。要创建新的 `Carbon` 实例，您可以调用 `now` 函数。该函数在 Laravel 应用程序中全局可用：
+Laravel 包含 [Carbon](https://carbon.nesbot.com/guide/getting-started/introduction.html)，这是一个强大的日期和时间操作库。要创建新的 `Carbon` 实例，你可以调用 `now` 函数。该函数在 Laravel 应用程序中全局可用：
 
 ```php
 $now = now();
 ```
 
-或者，您可以使用 `Illuminate\Support\Carbon` 类创建新的 `Carbon` 实例：
+或者，你可以使用 `Illuminate\Support\Carbon` 类创建新的 `Carbon` 实例：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -3324,9 +3324,9 @@ Cache::put('metrics', $metrics, minutes(10));
 <a name="deferred-functions"></a>
 ### 延迟函数
 
-虽然 Laravel 的[队列任务](/docs/{{version}}/queues)允许您将任务排队以进行后台处理，但有时您可能有简单的任务想要延迟执行，而不必配置或维护长时间运行的队列 worker。
+虽然 Laravel 的[队列任务](/docs/{{version}}/queues)允许你将任务排队以进行后台处理，但有时你可能有简单的任务想要延迟执行，而不必配置或维护长时间运行的队列 worker。
 
-延迟函数允许您将闭包的执行推迟到 HTTP 响应发送给用户之后，从而让应用程序保持快速和响应性。要延迟闭包的执行，只需将闭包传递给 `Illuminate\Support\defer` 函数：
+延迟函数允许你将闭包的执行推迟到 HTTP 响应发送给用户之后，从而让应用程序保持快速和响应性。要延迟闭包的执行，只需将闭包传递给 `Illuminate\Support\defer` 函数：
 
 ```php
 use App\Services\Metrics;
@@ -3343,19 +3343,19 @@ Route::post('/orders', function (Request $request) {
 });
 ```
 
-默认情况下，仅当调用 `Illuminate\Support\defer` 的 HTTP 响应、Artisan 命令或队列任务成功完成时，才会执行延迟函数。这意味着如果请求结果为 `4xx` 或 `5xx` HTTP 响应，则不会执行延迟函数。如果您希望延迟函数始终执行，可以在延迟函数上链式调用 `always` 方法：
+默认情况下，仅当调用 `Illuminate\Support\defer` 的 HTTP 响应、Artisan 命令或队列任务成功完成时，才会执行延迟函数。这意味着如果请求结果为 `4xx` 或 `5xx` HTTP 响应，则不会执行延迟函数。如果你希望延迟函数始终执行，可以在延迟函数上链式调用 `always` 方法：
 
 ```php
 defer(fn () => Metrics::reportOrder($order))->always();
 ```
 
 > [!WARNING]
-> 如果您安装了 [Swoole PHP 扩展](https://www.php.net/manual/en/book.swoole.php)，Laravel 的 `defer` 函数可能与 Swoole 自身的全局 `defer` 函数冲突，导致 Web 服务器错误。确保通过显式指定命名空间来调用 Laravel 的 `defer` 辅助函数：`use function Illuminate\Support\defer;`
+> 如果你安装了 [Swoole PHP 扩展](https://www.php.net/manual/en/book.swoole.php)，Laravel 的 `defer` 函数可能与 Swoole 自身的全局 `defer` 函数冲突，导致 Web 服务器错误。确保通过显式指定命名空间来调用 Laravel 的 `defer` 辅助函数：`use function Illuminate\Support\defer;`
 
 <a name="cancelling-deferred-functions"></a>
 #### 取消延迟函数
 
-如果您需要在延迟函数执行前取消它，可以使用 `forget` 方法按名称取消该函数。要为延迟函数命名，请向 `Illuminate\Support\defer` 函数提供第二个参数：
+如果你需要在延迟函数执行前取消它，可以使用 `forget` 方法按名称取消该函数。要为延迟函数命名，请向 `Illuminate\Support\defer` 函数提供第二个参数：
 
 ```php
 defer(fn () => Metrics::report(), 'reportMetrics');
@@ -3366,7 +3366,7 @@ defer()->forget('reportMetrics');
 <a name="disabling-deferred-functions-in-tests"></a>
 #### 在测试中禁用延迟函数
 
-在编写测试时，禁用延迟函数可能会很有用。您可以在测试中调用 `withoutDefer` 来指示 Laravel 立即调用所有延迟函数：
+在编写测试时，禁用延迟函数可能会很有用。你可以在测试中调用 `withoutDefer` 来指示 Laravel 立即调用所有延迟函数：
 
 ```php tab=Pest
 test('without defer', function () {
@@ -3390,7 +3390,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-如果您想为测试用例中的所有测试禁用延迟函数，可以在基础 `TestCase` 类的 `setUp` 方法中调用 `withoutDefer` 方法：
+如果你想为测试用例中的所有测试禁用延迟函数，可以在基础 `TestCase` 类的 `setUp` 方法中调用 `withoutDefer` 方法：
 
 ```php
 <?php
@@ -3413,7 +3413,7 @@ abstract class TestCase extends BaseTestCase
 <a name="lottery"></a>
 ### 抽奖
 
-Laravel 的 lottery 类可用于根据一组给定的几率执行回调。当您只想为一定百分比的传入请求执行代码时，这特别有用：
+Laravel 的 lottery 类可用于根据一组给定的几率执行回调。当你只想为一定百分比的传入请求执行代码时，这特别有用：
 
 ```php
 use Illuminate\Support\Lottery;
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-您可以将 Laravel 的 lottery 类与其他 Laravel 功能结合使用。例如，您可能希望只向异常处理器报告一小部分慢查询。而且，由于 lottery 类是可调用的，我们可以将该类的实例传递给任何接受可调用对象的方法：
+你可以将 Laravel 的 lottery 类与其他 Laravel 功能结合使用。例如，你可能希望只向异常处理器报告一小部分慢查询。而且，由于 lottery 类是可调用的，我们可以将该类的实例传递给任何接受可调用对象的方法：
 
 ```php
 use Carbon\CarbonInterval;
@@ -3440,7 +3440,7 @@ DB::whenQueryingForLongerThan(
 <a name="testing-lotteries"></a>
 #### 测试抽奖
 
-Laravel 提供了一些简单的方法，让您轻松测试应用程序的 lottery 调用：
+Laravel 提供了一些简单的方法，让你轻松测试应用程序的 lottery 调用：
 
 ```php
 // Lottery will always win...
@@ -3482,11 +3482,11 @@ $user = Pipeline::send($user)
     ->then(fn (User $user) => $user);
 ```
 
-如您所见，管道中的每个可调用类或闭包都会收到输入和一个 `$next` 闭包。调用 `$next` 闭包将调用管道中的下一个可调用对象。您可能已经注意到，这与[中间件](/docs/{{version}}/middleware)非常相似。
+如你所见，管道中的每个可调用类或闭包都会收到输入和一个 `$next` 闭包。调用 `$next` 闭包将调用管道中的下一个可调用对象。你可能已经注意到，这与[中间件](/docs/{{version}}/middleware)非常相似。
 
-当管道中的最后一个可调用对象调用 `$next` 闭包时，将调用提供给 `then` 方法的可调用对象。通常，这个可调用对象只会返回给定的输入。为方便起见，如果您只想在处理后返回输入，可以使用 `thenReturn` 方法。
+当管道中的最后一个可调用对象调用 `$next` 闭包时，将调用提供给 `then` 方法的可调用对象。通常，这个可调用对象只会返回给定的输入。为方便起见，如果你只想在处理后返回输入，可以使用 `thenReturn` 方法。
 
-当然，如前所述，您不仅限于向管道提供闭包。您还可以提供可调用类。如果提供了类名，该类将通过 Laravel 的[服务容器](/docs/{{version}}/container)实例化，从而允许将依赖项注入到可调用类中：
+当然，如前所述，你不仅限于向管道提供闭包。你还可以提供可调用类。如果提供了类名，该类将通过 Laravel 的[服务容器](/docs/{{version}}/container)实例化，从而允许将依赖项注入到可调用类中：
 
 ```php
 $user = Pipeline::send($user)
@@ -3528,7 +3528,7 @@ while ($waiting) {
 }
 ```
 
-`Sleep` 类提供了多种方法，允许您处理不同的时间单位：
+`Sleep` 类提供了多种方法，允许你处理不同的时间单位：
 
 ```php
 // Return a value after sleeping...
@@ -3559,7 +3559,7 @@ Sleep::sleep(2);
 Sleep::usleep(5000);
 ```
 
-要轻松组合时间单位，您可以使用 `and` 方法：
+要轻松组合时间单位，你可以使用 `and` 方法：
 
 ```php
 Sleep::for(1)->second()->and(10)->milliseconds();
@@ -3568,7 +3568,7 @@ Sleep::for(1)->second()->and(10)->milliseconds();
 <a name="testing-sleep"></a>
 #### 测试休眠
 
-在测试使用 `Sleep` 类或 PHP 原生 sleep 函数的代码时，测试会暂停执行。正如您所料，这会使测试套件明显变慢。例如，假设您正在测试以下代码：
+在测试使用 `Sleep` 类或 PHP 原生 sleep 函数的代码时，测试会暂停执行。正如你所料，这会使测试套件明显变慢。例如，假设你正在测试以下代码：
 
 ```php
 $waiting = /* ... */;
@@ -3634,7 +3634,7 @@ public function test_it_checks_if_ready_three_times()
 }
 ```
 
-当然，`Sleep` 类还提供了各种其他断言，您可以在测试时使用：
+当然，`Sleep` 类还提供了各种其他断言，你可以在测试时使用：
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3655,7 +3655,7 @@ Sleep::assertNeverSlept();
 Sleep::assertInsomniac();
 ```
 
-有时，在发生伪造休眠时执行某个动作可能会很有用。为此，您可以向 `whenFakingSleep` 方法提供回调。在下面的示例中，我们使用 Laravel 的[时间操作辅助函数](/docs/{{version}}/mocking#interacting-with-time)来立即推进时间，推进量为每次休眠的持续时间：
+有时，在发生伪造休眠时执行某个动作可能会很有用。为此，你可以向 `whenFakingSleep` 方法提供回调。在下面的示例中，我们使用 Laravel 的[时间操作辅助函数](/docs/{{version}}/mocking#interacting-with-time)来立即推进时间，推进量为每次休眠的持续时间：
 
 ```php
 use Carbon\CarbonInterval as Duration;
@@ -3708,7 +3708,7 @@ use Illuminate\Support\Timebox;
 
 Laravel 的 `Uri` 类提供了一个方便且流畅的接口来创建和操作 URI。该类封装了底层 League URI 包提供的功能，并与 Laravel 的路由系统无缝集成。
 
-您可以使用静态方法轻松创建 `Uri` 实例：
+你可以使用静态方法轻松创建 `Uri` 实例：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -3730,7 +3730,7 @@ $uri = Uri::action(InvokableController::class);
 $uri = $request->uri();
 ```
 
-一旦有了 URI 实例，您可以流畅地修改它：
+一旦有了 URI 实例，你可以流畅地修改它：
 
 ```php
 $uri = Uri::of('https://example.com')
@@ -3745,7 +3745,7 @@ $uri = Uri::of('https://example.com')
 <a name="inspecting-uris"></a>
 #### 检查 URI
 
-`Uri` 类还允许您轻松检查底层 URI 的各个组成部分：
+`Uri` 类还允许你轻松检查底层 URI 的各个组成部分：
 
 ```php
 $origin = $uri->origin();
@@ -3803,7 +3803,7 @@ $uri = Uri::of('https://example.com');
 return $uri->redirect();
 ```
 
-或者，您可以直接从路由或控制器动作返回 `Uri` 实例，这将自动生成指向返回的 URI 的重定向响应：
+或者，你可以直接从路由或控制器动作返回 `Uri` 实例，这将自动生成指向返回的 URI 的重定向响应：
 
 ```php
 use Illuminate\Support\Facades\Route;

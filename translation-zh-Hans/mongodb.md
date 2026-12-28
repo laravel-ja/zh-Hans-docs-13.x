@@ -27,13 +27,13 @@ composer require mongodb/laravel-mongodb
 <a name="mongodb-driver"></a>
 ### MongoDB 驱动程序
 
-要连接到 MongoDB 数据库，需要使用 `mongodb` PHP 扩展。如果您使用 [Laravel Herd](https://herd.laravel.com) 在本地开发，或通过 `php.new` 安装了 PHP，那么您的系统上已经安装了此扩展。但是，如果您需要手动安装该扩展，可以通过 PECL 进行安装：
+要连接到 MongoDB 数据库，需要使用 `mongodb` PHP 扩展。如果你使用 [Laravel Herd](https://herd.laravel.com) 在本地开发，或通过 `php.new` 安装了 PHP，那么你的系统上已经安装了此扩展。但是，如果你需要手动安装该扩展，可以通过 PECL 进行安装：
 
 ```shell
 pecl install mongodb
 ```
 
-或者，您可以使用官方 PHP 扩展安装器 [PIE](https://github.com/php/pie) 来安装该扩展：
+或者，你可以使用官方 PHP 扩展安装器 [PIE](https://github.com/php/pie) 来安装该扩展：
 
 ```shell
 pie install mongodb/mongodb-extension
@@ -54,7 +54,7 @@ MONGODB_DATABASE="laravel_app"
 ```
 
 要将 MongoDB 托管在云端，可以考虑使用 [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)。
-要从应用程序在本地访问 MongoDB Atlas 集群，您需要[在集群的网络设置中添加您自己的 IP 地址](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/)，将其加入项目的 IP 访问列表。
+要从应用程序在本地访问 MongoDB Atlas 集群，你需要[在集群的网络设置中添加你自己的 IP 地址](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/)，将其加入项目的 IP 访问列表。
 
 MongoDB Atlas 的连接字符串也可以在 `.env` 文件中设置：
 
@@ -78,7 +78,7 @@ composer require mongodb/laravel-mongodb
 <a name="configuration"></a>
 ## 配置
 
-您可以通过应用程序的 `config/database.php` 配置文件配置 MongoDB 连接。在该文件中，添加一个使用 `mongodb` 驱动程序的 `mongodb` 连接：
+你可以通过应用程序的 `config/database.php` 配置文件配置 MongoDB 连接。在该文件中，添加一个使用 `mongodb` 驱动程序的 `mongodb` 连接：
 
 ```php
 'connections' => [
@@ -93,7 +93,7 @@ composer require mongodb/laravel-mongodb
 <a name="features"></a>
 ## 功能
 
-配置完成后，您可以在应用程序中使用 `mongodb` 软件包和数据库连接，以利用各种强大的功能：
+配置完成后，你可以在应用程序中使用 `mongodb` 软件包和数据库连接，以利用各种强大的功能：
 
 - [使用 Eloquent](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/eloquent-models/)，模型可以存储在 MongoDB 集合中。除了标准的 Eloquent 功能外，Laravel MongoDB 软件包还提供嵌入式关系等额外功能。该软件包还提供对 MongoDB 驱动程序的直接访问，可用于执行原始查询和聚合管道等操作。
 - 使用查询构造器[编写复杂查询](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/query-builder/)。

@@ -30,7 +30,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Artisan 是 Laravel 附带的命令行界面。Artisan 以 `artisan` 脚本的形式存在于应用程序的根目录中，并提供许多有用的命令，供您在构建应用程序时使用。要查看所有可用 Artisan 命令的列表，您可以使用 `list` 命令：
+Artisan 是 Laravel 附带的命令行界面。Artisan 以 `artisan` 脚本的形式存在于应用程序的根目录中，并提供许多有用的命令，供你在构建应用程序时使用。要查看所有可用 Artisan 命令的列表，你可以使用 `list` 命令：
 
 ```shell
 php artisan list
@@ -45,7 +45,7 @@ php artisan help migrate
 <a name="laravel-sail"></a>
 #### Laravel Sail
 
-如果您使用 [Laravel Sail](/docs/{{version}}/sail) 作为本地开发环境，请记得使用 `sail` 命令行来调用 Artisan 命令。Sail 会在应用程序的 Docker 容器中执行您的 Artisan 命令：
+如果你使用 [Laravel Sail](/docs/{{version}}/sail) 作为本地开发环境，请记得使用 `sail` 命令行来调用 Artisan 命令。Sail 会在应用程序的 Docker 容器中执行你的 Artisan 命令：
 
 ```shell
 ./vendor/bin/sail artisan list
@@ -59,37 +59,37 @@ php artisan help migrate
 <a name="installation"></a>
 #### 安装
 
-默认情况下，所有 Laravel 应用程序都包含 Tinker。但是，如果您之前已将其从应用程序中移除，则可以使用 Composer 安装 Tinker：
+默认情况下，所有 Laravel 应用程序都包含 Tinker。但是，如果你之前已将其从应用程序中移除，则可以使用 Composer 安装 Tinker：
 
 ```shell
 composer require laravel/tinker
 ```
 
 > [!NOTE]
-> 在与您的 Laravel 应用程序交互时，是否在寻找热重载、多行代码编辑和自动补全功能？请查看 [Tinkerwell](https://tinkerwell.app)！
+> 在与你的 Laravel 应用程序交互时，是否在寻找热重载、多行代码编辑和自动补全功能？请查看 [Tinkerwell](https://tinkerwell.app)！
 
 <a name="usage"></a>
 #### 用法
 
-Tinker 允许您在命令行中与整个 Laravel 应用程序进行交互，包括您的 Eloquent 模型、任务、事件等。要进入 Tinker 环境，请运行 `tinker` Artisan 命令：
+Tinker 允许你在命令行中与整个 Laravel 应用程序进行交互，包括你的 Eloquent 模型、任务、事件等。要进入 Tinker 环境，请运行 `tinker` Artisan 命令：
 
 ```shell
 php artisan tinker
 ```
 
-您可以使用 `vendor:publish` 命令发布 Tinker 的配置文件：
+你可以使用 `vendor:publish` 命令发布 Tinker 的配置文件：
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Tinker\TinkerServiceProvider"
 ```
 
 > [!WARNING]
-> `dispatch` 辅助函数和 `Dispatchable` 类上的 `dispatch` 方法都依赖垃圾回收来将任务放入队列。因此，在使用 Tinker 时，您应该使用 `Bus::dispatch` 或 `Queue::push` 来分发任务。
+> `dispatch` 辅助函数和 `Dispatchable` 类上的 `dispatch` 方法都依赖垃圾回收来将任务放入队列。因此，在使用 Tinker 时，你应该使用 `Bus::dispatch` 或 `Queue::push` 来分发任务。
 
 <a name="command-allow-list"></a>
 #### 命令允许列表
 
-Tinker 使用“允许”列表来确定其 shell 中允许运行哪些 Artisan 命令。默认情况下，您可以运行 `clear-compiled`、`down`、`env`、`inspire`、`migrate`、`migrate:install`、`up` 和 `optimize` 命令。如果您想允许更多命令，可以将它们添加到 `tinker.php` 配置文件的 `commands` 数组中：
+Tinker 使用“允许”列表来确定其 shell 中允许运行哪些 Artisan 命令。默认情况下，你可以运行 `clear-compiled`、`down`、`env`、`inspire`、`migrate`、`migrate:install`、`up` 和 `optimize` 命令。如果你想允许更多命令，可以将它们添加到 `tinker.php` 配置文件的 `commands` 数组中：
 
 ```php
 'commands' => [
@@ -100,7 +100,7 @@ Tinker 使用“允许”列表来确定其 shell 中允许运行哪些 Artisan 
 <a name="classes-that-should-not-be-aliased"></a>
 #### 不应设置别名的类
 
-通常，Tinker 会在您与类交互时自动为这些类设置别名。但是，您可能希望某些类永远不被设置别名。您可以通过在 `tinker.php` 配置文件的 `dont_alias` 数组中列出这些类来实现：
+通常，Tinker 会在你与类交互时自动为这些类设置别名。但是，你可能希望某些类永远不被设置别名。你可以通过在 `tinker.php` 配置文件的 `dont_alias` 数组中列出这些类来实现：
 
 ```php
 'dont_alias' => [
@@ -111,12 +111,12 @@ Tinker 使用“允许”列表来确定其 shell 中允许运行哪些 Artisan 
 <a name="writing-commands"></a>
 ## 编写命令
 
-除了 Artisan 提供的命令之外，您还可以构建自己的自定义命令。命令通常存储在 `app/Console/Commands` 目录中；不过，只要您指示 Laravel [扫描其他目录中的 Artisan 命令](#registering-commands)，就可以自由选择自己的存储位置。
+除了 Artisan 提供的命令之外，你还可以构建自己的自定义命令。命令通常存储在 `app/Console/Commands` 目录中；不过，只要你指示 Laravel [扫描其他目录中的 Artisan 命令](#registering-commands)，就可以自由选择自己的存储位置。
 
 <a name="generating-commands"></a>
 ### 生成命令
 
-要创建新命令，您可以使用 `make:command` Artisan 命令。该命令将在 `app/Console/Commands` 目录中创建一个新的命令类。如果您的应用程序中不存在此目录，不必担心——首次运行 `make:command` Artisan 命令时会自动创建它：
+要创建新命令，你可以使用 `make:command` Artisan 命令。该命令将在 `app/Console/Commands` 目录中创建一个新的命令类。如果你的应用程序中不存在此目录，不必担心——首次运行 `make:command` Artisan 命令时会自动创建它：
 
 ```shell
 php artisan make:command SendEmails
@@ -125,7 +125,7 @@ php artisan make:command SendEmails
 <a name="command-structure"></a>
 ### 命令结构
 
-生成命令后，您应使用 `Signature` 和 `Description` 属性定义命令的签名和描述。`Signature` 属性还允许您定义[命令的输入预期](#defining-input-expectations)。命令被执行时将调用 `handle` 方法。您可以将命令逻辑放在此方法中。
+生成命令后，你应使用 `Signature` 和 `Description` 属性定义命令的签名和描述。`Signature` 属性还允许你定义[命令的输入预期](#defining-input-expectations)。命令被执行时将调用 `handle` 方法。你可以将命令逻辑放在此方法中。
 
 让我们看一个示例命令。请注意，我们可以通过命令的 `handle` 方法请求所需的任何依赖。Laravel [服务容器](/docs/{{version}}/container)会自动注入该方法签名中类型提示的所有依赖：
 
@@ -168,7 +168,7 @@ $this->error('Something went wrong.');
 return 1;
 ```
 
-如果您想从命令内的任何方法让命令“失败”，可以使用 `fail` 方法。`fail` 方法会立即终止命令执行并返回退出码 `1`：
+如果你想从命令内的任何方法让命令“失败”，可以使用 `fail` 方法。`fail` 方法会立即终止命令执行并返回退出码 `1`：
 
 ```php
 $this->fail('Something went wrong.');
@@ -177,9 +177,9 @@ $this->fail('Something went wrong.');
 <a name="closure-commands"></a>
 ### 闭包命令
 
-基于闭包的命令提供了一种替代将控制台命令定义为类的方式。正如路由闭包是控制器的替代方案，您可以将命令闭包视为命令类的替代方案。
+基于闭包的命令提供了一种替代将控制台命令定义为类的方式。正如路由闭包是控制器的替代方案，你可以将命令闭包视为命令类的替代方案。
 
-尽管 `routes/console.php` 文件并不定义 HTTP 路由，但它定义了应用程序中基于控制台的入口点（路由）。在此文件中，您可以使用 `Artisan::command` 方法定义所有基于闭包的控制台命令。`command` 方法接受两个参数：[命令签名](#defining-input-expectations)以及一个接收命令参数和选项的闭包：
+尽管 `routes/console.php` 文件并不定义 HTTP 路由，但它定义了应用程序中基于控制台的入口点（路由）。在此文件中，你可以使用 `Artisan::command` 方法定义所有基于闭包的控制台命令。`command` 方法接受两个参数：[命令签名](#defining-input-expectations)以及一个接收命令参数和选项的闭包：
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -187,12 +187,12 @@ Artisan::command('mail:send {user}', function (string $user) {
 });
 ```
 
-闭包绑定到底层命令实例，因此您可以完全访问通常在完整命令类上能够访问的所有辅助方法。
+闭包绑定到底层命令实例，因此你可以完全访问通常在完整命令类上能够访问的所有辅助方法。
 
 <a name="type-hinting-dependencies"></a>
 #### 类型提示依赖
 
-除了接收命令的参数和选项外，命令闭包还可以对您希望从[服务容器](/docs/{{version}}/container)中解析的其他依赖进行类型提示：
+除了接收命令的参数和选项外，命令闭包还可以对你希望从[服务容器](/docs/{{version}}/container)中解析的其他依赖进行类型提示：
 
 ```php
 use App\Models\User;
@@ -207,7 +207,7 @@ Artisan::command('mail:send {user}', function (DripEmailer $drip, string $user) 
 <a name="closure-command-descriptions"></a>
 #### 闭包命令描述
 
-定义基于闭包的命令时，您可以使用 `purpose` 方法为命令添加描述。当您运行 `php artisan list` 或 `php artisan help` 命令时，将显示此描述：
+定义基于闭包的命令时，你可以使用 `purpose` 方法为命令添加描述。当你运行 `php artisan list` 或 `php artisan help` 命令时，将显示此描述：
 
 ```php
 Artisan::command('mail:send {user}', function (string $user) {
@@ -219,9 +219,9 @@ Artisan::command('mail:send {user}', function (string $user) {
 ### 可隔离命令
 
 > [!WARNING]
-> 要使用此功能，您的应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为应用程序的默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
+> 要使用此功能，你的应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为应用程序的默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
 
-有时您可能希望确保一次只能运行命令的一个实例。为此，您可以在命令类上实现 `Illuminate\Contracts\Console\Isolatable` 接口：
+有时你可能希望确保一次只能运行命令的一个实例。为此，你可以在命令类上实现 `Illuminate\Contracts\Console\Isolatable` 接口：
 
 ```php
 <?php
@@ -237,13 +237,13 @@ class SendEmails extends Command implements Isolatable
 }
 ```
 
-当您将命令标记为 `Isolatable` 时，Laravel 会自动为该命令提供 `--isolated` 选项，无需在命令的选项中显式定义它。当使用该选项调用命令时，Laravel 将确保没有该命令的其他实例正在运行。Laravel 通过尝试使用应用程序的默认缓存驱动获取原子锁来实现这一点。如果该命令的其他实例正在运行，则该命令不会执行；但是，该命令仍将以成功的退出状态码退出：
+当你将命令标记为 `Isolatable` 时，Laravel 会自动为该命令提供 `--isolated` 选项，无需在命令的选项中显式定义它。当使用该选项调用命令时，Laravel 将确保没有该命令的其他实例正在运行。Laravel 通过尝试使用应用程序的默认缓存驱动获取原子锁来实现这一点。如果该命令的其他实例正在运行，则该命令不会执行；但是，该命令仍将以成功的退出状态码退出：
 
 ```shell
 php artisan mail:send 1 --isolated
 ```
 
-如果您想指定命令无法执行时应返回的退出状态码，可以通过 `isolated` 选项提供所需的状态码：
+如果你想指定命令无法执行时应返回的退出状态码，可以通过 `isolated` 选项提供所需的状态码：
 
 ```shell
 php artisan mail:send 1 --isolated=12
@@ -252,7 +252,7 @@ php artisan mail:send 1 --isolated=12
 <a name="lock-id"></a>
 #### 锁 ID
 
-默认情况下，Laravel 将使用命令名称生成用于在应用程序缓存中获取原子锁的字符串键。但是，您可以通过在 Artisan 命令类上定义 `isolatableId` 方法来自定义此键，从而将命令的参数或选项集成到键中：
+默认情况下，Laravel 将使用命令名称生成用于在应用程序缓存中获取原子锁的字符串键。但是，你可以通过在 Artisan 命令类上定义 `isolatableId` 方法来自定义此键，从而将命令的参数或选项集成到键中：
 
 ```php
 /**
@@ -267,7 +267,7 @@ public function isolatableId(): string
 <a name="lock-expiration-time"></a>
 #### 锁过期时间
 
-默认情况下，隔离锁在命令完成后过期。或者，如果命令被中断而无法完成，锁将在一小时后过期。但是，您可以通过在命令上定义 `isolationLockExpiresAt` 方法来调整锁过期时间：
+默认情况下，隔离锁在命令完成后过期。或者，如果命令被中断而无法完成，锁将在一小时后过期。但是，你可以通过在命令上定义 `isolationLockExpiresAt` 方法来调整锁过期时间：
 
 ```php
 use DateTimeInterface;
@@ -285,7 +285,7 @@ public function isolationLockExpiresAt(): DateTimeInterface|DateInterval
 <a name="defining-input-expectations"></a>
 ## 定义输入预期
 
-编写控制台命令时，通常通过参数或选项从用户处收集输入。Laravel 使您可以使用命令上的 `signature` 属性非常方便地定义您期望从用户处获得的输入。`signature` 属性允许您以单一、富有表现力、类似路由的语法定义命令的名称、参数和选项。
+编写控制台命令时，通常通过参数或选项从用户处收集输入。Laravel 使你可以使用命令上的 `signature` 属性非常方便地定义你期望从用户处获得的输入。`signature` 属性允许你以单一、富有表现力、类似路由的语法定义命令的名称、参数和选项。
 
 <a name="arguments"></a>
 ### 参数
@@ -301,7 +301,7 @@ public function isolationLockExpiresAt(): DateTimeInterface|DateInterval
 protected $signature = 'mail:send {user}';
 ```
 
-您还可以使参数变为可选，或为参数定义默认值：
+你还可以使参数变为可选，或为参数定义默认值：
 
 ```php
 // Optional argument...
@@ -351,7 +351,7 @@ protected $signature = 'mail:send {user} {--queue=}';
 php artisan mail:send 1 --queue=default
 ```
 
-您可以通过在选项名称之后指定默认值来为选项分配默认值。如果用户未传递任何选项值，则将使用默认值：
+你可以通过在选项名称之后指定默认值来为选项分配默认值。如果用户未传递任何选项值，则将使用默认值：
 
 ```php
 'mail:send {user} {--queue=default}'
@@ -360,7 +360,7 @@ php artisan mail:send 1 --queue=default
 <a name="option-shortcuts"></a>
 #### 选项快捷方式
 
-定义选项时若要分配快捷方式，您可以在选项名称之前指定快捷方式，并使用 `|` 字符作为分隔符，将快捷方式与完整选项名称分开：
+定义选项时若要分配快捷方式，你可以在选项名称之前指定快捷方式，并使用 `|` 字符作为分隔符，将快捷方式与完整选项名称分开：
 
 ```php
 'mail:send {user} {--Q|queue=}'
@@ -375,7 +375,7 @@ php artisan mail:send 1 -Qdefault
 <a name="input-arrays"></a>
 ### 输入数组
 
-如果您想定义期望多个输入值的参数或选项，可以使用 `*` 字符。首先，让我们看一个指定此类参数的示例：
+如果你想定义期望多个输入值的参数或选项，可以使用 `*` 字符。首先，让我们看一个指定此类参数的示例：
 
 ```php
 'mail:send {user*}'
@@ -411,7 +411,7 @@ php artisan mail:send --id=1 --id=2
 <a name="input-descriptions"></a>
 ### 输入描述
 
-您可以使用冒号将参数名称与描述分开，从而为输入参数和选项分配描述。如果您需要更多空间来定义命令，可以随意将定义分散到多行：
+你可以使用冒号将参数名称与描述分开，从而为输入参数和选项分配描述。如果你需要更多空间来定义命令，可以随意将定义分散到多行：
 
 ```php
 /**
@@ -427,7 +427,7 @@ protected $signature = 'mail:send
 <a name="prompting-for-missing-input"></a>
 ### 提示缺失输入
 
-如果您的命令包含必需参数，则在未提供这些参数时用户将收到错误消息。或者，您可以通过实现 `PromptsForMissingInput` 接口来配置命令，在缺少必需参数时自动提示用户：
+如果你的命令包含必需参数，则在未提供这些参数时用户将收到错误消息。或者，你可以通过实现 `PromptsForMissingInput` 接口来配置命令，在缺少必需参数时自动提示用户：
 
 ```php
 <?php
@@ -450,7 +450,7 @@ class SendEmails extends Command implements PromptsForMissingInput
 }
 ```
 
-如果 Laravel 需要从用户处收集必需参数，它将使用参数名称或描述智能地组织问题，从而自动向用户询问该参数。如果您希望自定义用于收集必需参数的问题，可以实现 `promptForMissingArgumentsUsing` 方法，返回一个以参数名称为键的问题数组：
+如果 Laravel 需要从用户处收集必需参数，它将使用参数名称或描述智能地组织问题，从而自动向用户询问该参数。如果你希望自定义用于收集必需参数的问题，可以实现 `promptForMissingArgumentsUsing` 方法，返回一个以参数名称为键的问题数组：
 
 ```php
 /**
@@ -466,7 +466,7 @@ protected function promptForMissingArgumentsUsing(): array
 }
 ```
 
-您还可以使用包含问题和占位符的元组来提供占位符文本：
+你还可以使用包含问题和占位符的元组来提供占位符文本：
 
 ```php
 return [
@@ -474,7 +474,7 @@ return [
 ];
 ```
 
-如果您希望完全控制提示，可以提供一个用于提示用户并返回其答案的闭包：
+如果你希望完全控制提示，可以提供一个用于提示用户并返回其答案的闭包：
 
 ```php
 use App\Models\User;
@@ -496,7 +496,7 @@ return [
 > [!NOTE]
 全面的 [Laravel Prompts](/docs/{{version}}/prompts) 文档包含了有关可用提示及其用法的更多信息。
 
-如果您希望提示用户选择或输入[选项](#options)，可以在命令的 `handle` 方法中包含提示。但是，如果您只想在用户也被自动提示缺失参数后才提示用户，那么可以实现 `afterPromptingForMissingArguments` 方法：
+如果你希望提示用户选择或输入[选项](#options)，可以在命令的 `handle` 方法中包含提示。但是，如果你只想在用户也被自动提示缺失参数后才提示用户，那么可以实现 `afterPromptingForMissingArguments` 方法：
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -523,7 +523,7 @@ protected function afterPromptingForMissingArguments(InputInterface $input, Outp
 <a name="retrieving-input"></a>
 ### 获取输入
 
-在命令执行期间，您可能需要访问命令接受的参数和选项的值。为此，您可以使用 `argument` 和 `option` 方法。如果参数或选项不存在，将返回 `null`：
+在命令执行期间，你可能需要访问命令接受的参数和选项的值。为此，你可以使用 `argument` 和 `option` 方法。如果参数或选项不存在，将返回 `null`：
 
 ```php
 /**
@@ -535,7 +535,7 @@ public function handle(): void
 }
 ```
 
-如果您需要以 `array` 形式获取所有参数，请调用 `arguments` 方法：
+如果你需要以 `array` 形式获取所有参数，请调用 `arguments` 方法：
 
 ```php
 $arguments = $this->arguments();
@@ -551,7 +551,7 @@ $queueName = $this->option('queue');
 $options = $this->options();
 ```
 
-您可以使用 `input` 方法将命令的参数和选项作为 `Illuminate\Console\CommandInput` 实例获取，该实例提供与 HTTP 请求和其他数据容器相同的类型化访问器：
+你可以使用 `input` 方法将命令的参数和选项作为 `Illuminate\Console\CommandInput` 实例获取，该实例提供与 HTTP 请求和其他数据容器相同的类型化访问器：
 
 ```php
 use App\Enums\ReportType;
@@ -579,7 +579,7 @@ $queue = $this->input('queue', 'default');
 > [!NOTE]
 > [Laravel Prompts](/docs/{{version}}/prompts) 是一个 PHP 包，用于向命令行应用程序添加美观且用户友好的表单，并具有占位符文本和验证等类似浏览器的功能。
 
-除了显示输出之外，您还可以在命令执行期间要求用户提供输入。`ask` 方法将使用给定的问题提示用户，接受其输入，然后将用户的输入返回给您的命令：
+除了显示输出之外，你还可以在命令执行期间要求用户提供输入。`ask` 方法将使用给定的问题提示用户，接受其输入，然后将用户的输入返回给你的命令：
 
 ```php
 /**
@@ -608,7 +608,7 @@ $password = $this->secret('What is the password?');
 <a name="asking-for-confirmation"></a>
 #### 请求确认
 
-如果您需要向用户询问简单的“是或否”确认，可以使用 `confirm` 方法。默认情况下，此方法将返回 `false`。但是，如果用户响应提示输入 `y` 或 `yes`，该方法将返回 `true`。
+如果你需要向用户询问简单的“是或否”确认，可以使用 `confirm` 方法。默认情况下，此方法将返回 `false`。但是，如果用户响应提示输入 `y` 或 `yes`，该方法将返回 `true`。
 
 ```php
 if ($this->confirm('Do you wish to continue?')) {
@@ -616,7 +616,7 @@ if ($this->confirm('Do you wish to continue?')) {
 }
 ```
 
-如有必要，您可以通过将 `true` 作为第二个参数传递给 `true` 方法，指定确认提示默认返回 `confirm`：
+如有必要，你可以通过将 `true` 作为第二个参数传递给 `true` 方法，指定确认提示默认返回 `confirm`：
 
 ```php
 if ($this->confirm('Do you wish to continue?', true)) {
@@ -633,7 +633,7 @@ if ($this->confirm('Do you wish to continue?', true)) {
 $name = $this->anticipate('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-或者，您可以将闭包作为第二个参数传递给 `anticipate` 方法。每次用户键入一个输入字符时都会调用该闭包。闭包应接受一个包含用户当前输入的字符串参数，并返回用于自动补全的选项数组：
+或者，你可以将闭包作为第二个参数传递给 `anticipate` 方法。每次用户键入一个输入字符时都会调用该闭包。闭包应接受一个包含用户当前输入的字符串参数，并返回用于自动补全的选项数组：
 
 ```php
 use App\Models\Address;
@@ -649,7 +649,7 @@ $name = $this->anticipate('What is your address?', function (string $input) {
 <a name="multiple-choice-questions"></a>
 #### 多项选择题
 
-如果您在提问时需要向用户提供一组预定义的选项，可以使用 `choice` 方法。您可以通过将索引作为第三个参数传递给该方法，设置未选择任何选项时要返回的默认值的数组索引：
+如果你在提问时需要向用户提供一组预定义的选项，可以使用 `choice` 方法。你可以通过将索引作为第三个参数传递给该方法，设置未选择任何选项时要返回的默认值的数组索引：
 
 ```php
 $name = $this->choice(
@@ -674,7 +674,7 @@ $name = $this->choice(
 <a name="writing-output"></a>
 ### 写入输出
 
-要将输出发送到控制台，您可以使用 `line`、`newLine`、`info`、`comment`、`question`、`warn`、`alert` 和 `error` 方法。这些方法各自会根据其用途使用适当的 ANSI 颜色。例如，让我们向用户显示一些一般信息。通常，`info` 方法会在控制台中显示为绿色文本：
+要将输出发送到控制台，你可以使用 `line`、`newLine`、`info`、`comment`、`question`、`warn`、`alert` 和 `error` 方法。这些方法各自会根据其用途使用适当的 ANSI 颜色。例如，让我们向用户显示一些一般信息。通常，`info` 方法会在控制台中显示为绿色文本：
 
 ```php
 /**
@@ -694,13 +694,13 @@ public function handle(): void
 $this->error('Something went wrong!');
 ```
 
-您可以使用 `line` 方法显示普通、无颜色的文本：
+你可以使用 `line` 方法显示普通、无颜色的文本：
 
 ```php
 $this->line('Display this on the screen');
 ```
 
-您可以使用 `newLine` 方法显示空行：
+你可以使用 `newLine` 方法显示空行：
 
 ```php
 // Write a single blank line...
@@ -713,7 +713,7 @@ $this->newLine(3);
 <a name="tables"></a>
 #### 表格
 
-`table` 方法使格式化多行/列数据变得简单。您只需提供表格的列名称和数据，Laravel 就会自动为您计算适当的表格宽度和高度：
+`table` 方法使格式化多行/列数据变得简单。你只需提供表格的列名称和数据，Laravel 就会自动为你计算适当的表格宽度和高度：
 
 ```php
 use App\Models\User;
@@ -737,7 +737,7 @@ $users = $this->withProgressBar(User::all(), function (User $user) {
 });
 ```
 
-有时，您可能需要对进度条的推进方式进行更手动的控制。首先，定义此过程将迭代的总步数。然后，在处理每个项目后推进进度条：
+有时，你可能需要对进度条的推进方式进行更手动的控制。首先，定义此过程将迭代的总步数。然后，在处理每个项目后推进进度条：
 
 ```php
 $users = App\Models\User::all();
@@ -761,7 +761,7 @@ $bar->finish();
 <a name="registering-commands"></a>
 ## 注册命令
 
-默认情况下，Laravel 会自动注册 `app/Console/Commands` 目录中的所有命令。但是，您可以使用应用程序 `bootstrap/app.php` 文件中的 `withCommands` 方法指示 Laravel 扫描其他目录中的 Artisan 命令：
+默认情况下，Laravel 会自动注册 `app/Console/Commands` 目录中的所有命令。但是，你可以使用应用程序 `bootstrap/app.php` 文件中的 `withCommands` 方法指示 Laravel 扫描其他目录中的 Artisan 命令：
 
 ```php
 ->withCommands([
@@ -769,7 +769,7 @@ $bar->finish();
 ])
 ```
 
-如有必要，您还可以通过将命令的类名提供给 `withCommands` 方法来手动注册命令：
+如有必要，你还可以通过将命令的类名提供给 `withCommands` 方法来手动注册命令：
 
 ```php
 use App\Domain\Orders\Commands\SendEmails;
@@ -784,7 +784,7 @@ use App\Domain\Orders\Commands\SendEmails;
 <a name="programmatically-executing-commands"></a>
 ## 以编程方式执行命令
 
-有时您可能希望在 CLI 之外执行 Artisan 命令。例如，您可能希望从路由或控制器执行 Artisan 命令。您可以使用 `Artisan` 门面上的 `call` 方法来实现。`call` 方法接受命令的签名名称或类名作为其第一个参数，以及命令参数数组作为第二个参数。将返回退出码：
+有时你可能希望在 CLI 之外执行 Artisan 命令。例如，你可能希望从路由或控制器执行 Artisan 命令。你可以使用 `Artisan` 门面上的 `call` 方法来实现。`call` 方法接受命令的签名名称或类名作为其第一个参数，以及命令参数数组作为第二个参数。将返回退出码：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -799,7 +799,7 @@ Route::post('/user/{user}/mail', function (string $user) {
 });
 ```
 
-或者，您可以将整个 Artisan 命令作为字符串传递给 `call` 方法：
+或者，你可以将整个 Artisan 命令作为字符串传递给 `call` 方法：
 
 ```php
 Artisan::call('mail:send 1 --queue=default');
@@ -808,7 +808,7 @@ Artisan::call('mail:send 1 --queue=default');
 <a name="passing-array-values"></a>
 #### 传递数组值
 
-如果您的命令定义了一个接受数组的选项，您可以为该选项传递一个值数组：
+如果你的命令定义了一个接受数组的选项，你可以为该选项传递一个值数组：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -824,7 +824,7 @@ Route::post('/mail', function () {
 <a name="passing-boolean-values"></a>
 #### 传递布尔值
 
-如果您需要指定不接受字符串值的选项的值，例如 `migrate:refresh` 命令上的 `--force` 标志，则应传递 `true` 或 `false` 作为该选项的值：
+如果你需要指定不接受字符串值的选项的值，例如 `migrate:refresh` 命令上的 `--force` 标志，则应传递 `true` 或 `false` 作为该选项的值：
 
 ```php
 $exitCode = Artisan::call('migrate:refresh', [
@@ -835,7 +835,7 @@ $exitCode = Artisan::call('migrate:refresh', [
 <a name="queueing-artisan-commands"></a>
 #### 将 Artisan 命令加入队列
 
-使用 `Artisan` 门面上的 `queue` 方法，您甚至可以将 Artisan 命令加入队列，以便由[队列 worker](/docs/{{version}}/queues)在后台处理。在使用此方法之前，请确保您已配置队列并正在运行队列监听器：
+使用 `Artisan` 门面上的 `queue` 方法，你甚至可以将 Artisan 命令加入队列，以便由[队列 worker](/docs/{{version}}/queues)在后台处理。在使用此方法之前，请确保你已配置队列并正在运行队列监听器：
 
 ```php
 use Illuminate\Support\Facades\Artisan;
@@ -850,7 +850,7 @@ Route::post('/user/{user}/mail', function (string $user) {
 });
 ```
 
-使用 `onConnection` 和 `onQueue` 方法，您可以指定 Artisan 命令应分发到的连接或队列：
+使用 `onConnection` 和 `onQueue` 方法，你可以指定 Artisan 命令应分发到的连接或队列：
 
 ```php
 Artisan::queue('mail:send', [
@@ -861,7 +861,7 @@ Artisan::queue('mail:send', [
 <a name="calling-commands-from-other-commands"></a>
 ### 从其他命令调用命令
 
-有时您可能希望从现有 Artisan 命令调用其他命令。您可以使用 `call` 方法来做到这一点。此 `call` 方法接受命令名称以及命令参数/选项数组：
+有时你可能希望从现有 Artisan 命令调用其他命令。你可以使用 `call` 方法来做到这一点。此 `call` 方法接受命令名称以及命令参数/选项数组：
 
 ```php
 /**
@@ -877,7 +877,7 @@ public function handle(): void
 }
 ```
 
-如果您想调用另一个控制台命令并抑制其所有输出，可以使用 `callSilently` 方法。`callSilently` 方法与 `call` 方法具有相同的签名：
+如果你想调用另一个控制台命令并抑制其所有输出，可以使用 `callSilently` 方法。`callSilently` 方法与 `call` 方法具有相同的签名：
 
 ```php
 $this->callSilently('mail:send', [
@@ -888,7 +888,7 @@ $this->callSilently('mail:send', [
 <a name="signal-handling"></a>
 ## 信号处理
 
-您可能知道，操作系统允许向正在运行的进程发送信号。例如，`SIGTERM` 信号是操作系统要求程序优雅终止的方式。如果您希望在 Artisan 控制台命令中监听信号并在信号发生时执行代码，可以使用 `trap` 方法：
+你可能知道，操作系统允许向正在运行的进程发送信号。例如，`SIGTERM` 信号是操作系统要求程序优雅终止的方式。如果你希望在 Artisan 控制台命令中监听信号并在信号发生时执行代码，可以使用 `trap` 方法：
 
 ```php
 /**
@@ -904,7 +904,7 @@ public function handle(): void
 }
 ```
 
-要一次监听多个信号，您可以将信号数组提供给 `trap` 方法：
+要一次监听多个信号，你可以将信号数组提供给 `trap` 方法：
 
 ```php
 $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
@@ -923,7 +923,7 @@ $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
 php artisan dev
 ```
 
-在底层，`dev` 命令使用 `@laravel/multiplex` npm 包来管理进程，为每个进程提供独立的标签页，输出可搜索、可滚动。每个进程都有标签和颜色编码，以便您可以轻松区分它们。如果进程崩溃，它将自动重启；当您退出时，所有输出都会写回您的终端，因此不会丢失任何内容。
+在底层，`dev` 命令使用 `@laravel/multiplex` npm 包来管理进程，为每个进程提供独立的标签页，输出可搜索、可滚动。每个进程都有标签和颜色编码，以便你可以轻松区分它们。如果进程崩溃，它将自动重启；当你退出时，所有输出都会写回你的终端，因此不会丢失任何内容。
 
 > [!NOTE]
 > `dev` 命令需要 Node 22.13 或更高版本。在 Windows 上，它会回退到 `concurrently` npm 包，并且标签页界面不可用。
@@ -938,12 +938,12 @@ php artisan dev
 | `vite` | `npm run dev` |
 
 > [!NOTE]
-> `vite` 进程会自动检测您的 Node 包管理器（npm、pnpm、Yarn 或 Bun），并使用相应的运行命令。
+> `vite` 进程会自动检测你的 Node 包管理器（npm、pnpm、Yarn 或 Bun），并使用相应的运行命令。
 
 <a name="customizing-dev-processes"></a>
 ### 自定义 dev 进程
 
-您可以使用 `DevCommands` 类自定义 `dev` 命令运行的进程，通常位于应用程序 `AppServiceProvider` 的 `boot` 方法中。`register` 方法接受命令字符串和一个可选名称：
+你可以使用 `DevCommands` 类自定义 `dev` 命令运行的进程，通常位于应用程序 `AppServiceProvider` 的 `boot` 方法中。`register` 方法接受命令字符串和一个可选名称：
 
 ```php
 use Illuminate\Foundation\DevCommands;
@@ -957,7 +957,7 @@ public function boot(): void
 }
 ```
 
-注册 Artisan 命令时，您可以使用 `artisan` 方法，它会自动为命令添加 `php artisan` 前缀：
+注册 Artisan 命令时，你可以使用 `artisan` 方法，它会自动为命令添加 `php artisan` 前缀：
 
 ```php
 DevCommands::artisan('horizon', 'horizon');
@@ -971,13 +971,13 @@ DevCommands::node('storybook', 'storybook');
 DevCommands::nodeExec('tailwindcss -i resources/css/app.css -o public/css/app.css --watch', 'tailwind');
 ```
 
-如果您注册的进程与默认进程同名，您的进程将替换默认进程。例如，您可以自定义服务器进程以使用不同的端口：
+如果你注册的进程与默认进程同名，你的进程将替换默认进程。例如，你可以自定义服务器进程以使用不同的端口：
 
 ```php
 DevCommands::artisan('serve --host=localhost --port=9000', 'server');
 ```
 
-您还可以自定义终端中进程标签的颜色。可用的颜色方法有 `blue`、`purple`、`pink`、`orange`、`green` 和 `yellow`。您还可以向 `color` 方法传递自定义十六进制颜色：
+你还可以自定义终端中进程标签的颜色。可用的颜色方法有 `blue`、`purple`、`pink`、`orange`、`green` 和 `yellow`。你还可以向 `color` 方法传递自定义十六进制颜色：
 
 ```php
 DevCommands::register('my-command', 'my-process')->green();
@@ -996,13 +996,13 @@ php artisan dev:list
 
 如果进程崩溃，Laravel 将在短暂延迟后重启它，最多五次，然后将其标记为失败。在启动后一秒内死亡的进程不会被重启，因为它很可能一开始就没有成功启动。使用 `r` 手动重启进程会重置计数器。
 
-您可以使用 `--no-restart` 选项为单次运行禁用此行为：
+你可以使用 `--no-restart` 选项为单次运行禁用此行为：
 
 ```shell
 php artisan dev --no-restart
 ```
 
-或者，您可以使用 `disableAutoRestart` 方法为整个应用程序禁用它：
+或者，你可以使用 `disableAutoRestart` 方法为整个应用程序禁用它：
 
 ```php
 DevCommands::disableAutoRestart();
@@ -1011,7 +1011,7 @@ DevCommands::disableAutoRestart();
 <a name="filtering-dev-processes"></a>
 ### 过滤 dev 进程
 
-您可以使用 `only` 方法指示 `dev` 命令在调用时仅运行特定进程。同样，您可以使用 `except` 方法排除特定进程：
+你可以使用 `only` 方法指示 `dev` 命令在调用时仅运行特定进程。同样，你可以使用 `except` 方法排除特定进程：
 
 ```php
 // Only run the server and vite processes...
@@ -1021,7 +1021,7 @@ DevCommands::only('server', 'vite');
 DevCommands::except('queue');
 ```
 
-您可以使用 `withoutVendorCommands` 和 `withoutDefaultCommands` 方法排除由包或 Laravel 的默认命令注册的命令：
+你可以使用 `withoutVendorCommands` 和 `withoutDefaultCommands` 方法排除由包或 Laravel 的默认命令注册的命令：
 
 ```php
 DevCommands::withoutVendorCommands();
@@ -1032,13 +1032,13 @@ DevCommands::withoutDefaultCommands();
 <a name="stub-customization"></a>
 ## 存根自定义
 
-Artisan 控制台的 `make` 命令用于创建各种类，例如控制器、任务、迁移和测试。这些类使用“存根”文件生成，其中的值根据您的输入填充。但是，您可能希望对 Artisan 生成的文件进行小幅修改。为此，您可以使用 `stub:publish` 命令将最常见的存根发布到您的应用程序，以便对其进行自定义：
+Artisan 控制台的 `make` 命令用于创建各种类，例如控制器、任务、迁移和测试。这些类使用“存根”文件生成，其中的值根据你的输入填充。但是，你可能希望对 Artisan 生成的文件进行小幅修改。为此，你可以使用 `stub:publish` 命令将最常见的存根发布到你的应用程序，以便对其进行自定义：
 
 ```shell
 php artisan stub:publish
 ```
 
-发布的存根将位于应用程序根目录下的 `stubs` 目录中。当您使用 Artisan 的 `make` 命令生成相应的类时，您对这些存根所做的任何更改都会反映出来。
+发布的存根将位于应用程序根目录下的 `stubs` 目录中。当你使用 Artisan 的 `make` 命令生成相应的类时，你对这些存根所做的任何更改都会反映出来。
 
 <a name="events"></a>
 ## 事件

@@ -12,11 +12,11 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 在设计之初就考虑到了测试。事实上，开箱即包含了对 [Pest](https://pestphp.com) 和 [PHPUnit](https://phpunit.de) 的支持，并且您的应用程序已经配置好了 `phpunit.xml` 文件。框架还附带了便捷的辅助方法，让您能够以富有表现力的方式测试应用程序。
+Laravel 在设计之初就考虑到了测试。事实上，开箱即包含了对 [Pest](https://pestphp.com) 和 [PHPUnit](https://phpunit.de) 的支持，并且你的应用程序已经配置好了 `phpunit.xml` 文件。框架还附带了便捷的辅助方法，让你能够以富有表现力的方式测试应用程序。
 
 默认情况下，应用程序的 `tests` 目录包含两个目录：`Feature` 和 `Unit`。单元测试是聚焦于代码中非常小的、孤立的部分的测试。事实上，大多数单元测试可能只关注单个方法。“Unit” 测试目录中的测试不会启动 Laravel 应用程序，因此无法访问应用程序的数据库或其他框架服务。
 
-功能测试可以测试代码中更大的部分，包括多个对象之间如何交互，甚至是对 JSON 端点的完整 HTTP 请求。**一般来说，您的大部分测试都应该是功能测试。这类测试能让您最有信心地确认整个系统正在按预期运行。**
+功能测试可以测试代码中更大的部分，包括多个对象之间如何交互，甚至是对 JSON 端点的完整 HTTP 请求。**一般来说，你的大部分测试都应该是功能测试。这类测试能让你最有信心地确认整个系统正在按预期运行。**
 
 `Feature` 和 `Unit` 测试目录中都提供了 `ExampleTest.php` 文件。安装新的 Laravel 应用程序后，执行 `vendor/bin/pest`、`vendor/bin/phpunit` 或 `php artisan test` 命令即可运行测试。
 
@@ -25,12 +25,12 @@ Laravel 在设计之初就考虑到了测试。事实上，开箱即包含了对
 
 在运行测试时，由于 `phpunit.xml` 文件中定义的环境变量，Laravel 会自动将[配置环境](/docs/{{version}}/configuration#environment-configuration)设置为 `testing`。Laravel 还会自动将会话和缓存配置为 `array` 驱动程序，以便在测试期间不持久化任何会话或缓存数据。
 
-您可以按需定义其他测试环境配置值。`testing` 环境变量可以在应用程序的 `phpunit.xml` 文件中配置，但在运行测试之前，请确保使用 `config:clear` Artisan 命令清除配置缓存！
+你可以按需定义其他测试环境配置值。`testing` 环境变量可以在应用程序的 `phpunit.xml` 文件中配置，但在运行测试之前，请确保使用 `config:clear` Artisan 命令清除配置缓存！
 
 <a name="the-env-testing-environment-file"></a>
 #### `.env.testing` 环境文件
 
-此外，您可以在项目根目录中创建 `.env.testing` 文件。在运行 Pest 和 PHPUnit 测试或以 `--env=testing` 选项执行 Artisan 命令时，将使用该文件替代 `.env` 文件。
+此外，你可以在项目根目录中创建 `.env.testing` 文件。在运行 Pest 和 PHPUnit 测试或以 `--env=testing` 选项执行 Artisan 命令时，将使用该文件替代 `.env` 文件。
 
 <a name="creating-tests"></a>
 ## 创建测试
@@ -41,13 +41,13 @@ Laravel 在设计之初就考虑到了测试。事实上，开箱即包含了对
 php artisan make:test UserTest
 ```
 
-如果您想在 `tests/Unit` 目录中创建测试，可以在执行 `make:test` 命令时使用 `--unit` 选项：
+如果你想在 `tests/Unit` 目录中创建测试，可以在执行 `make:test` 命令时使用 `--unit` 选项：
 
 ```shell
 php artisan make:test UserTest --unit
 ```
 
-如果您的测试类主要依赖 Laravel 的测试功能，但某个特定的测试方法不需要启动框架，您可以为该方法应用 `#[UnitTest]` 属性，以便仅为该测试跳过应用程序启动。
+如果你的测试类主要依赖 Laravel 的测试功能，但某个特定的测试方法不需要启动框架，你可以为该方法应用 `#[UnitTest]` 属性，以便仅为该测试跳过应用程序启动。
 
 ```php tab=PHPUnit
 <?php
@@ -75,7 +75,7 @@ class LocationServiceTest extends TestCase
 > [!NOTE]
 > 测试存根可以通过[存根发布](/docs/{{version}}/artisan#stub-customization)进行自定义。
 
-测试生成后，您可以像往常一样使用 Pest 或 PHPUnit 定义测试。要运行测试，请在终端中执行 `vendor/bin/pest`、`vendor/bin/phpunit` 或 `php artisan test` 命令：
+测试生成后，你可以像往常一样使用 Pest 或 PHPUnit 定义测试。要运行测试，请在终端中执行 `vendor/bin/pest`、`vendor/bin/phpunit` 或 `php artisan test` 命令：
 
 ```php tab=Pest
 <?php
@@ -105,12 +105,12 @@ class ExampleTest extends TestCase
 ```
 
 > [!WARNING]
-> 如果您在测试类中定义了自己的 `setUp` / `tearDown` 方法，请务必在父类上调用相应的 `parent::setUp()` / `parent::tearDown()` 方法。通常，您应该在自己的 `setUp` 方法开头调用 `parent::setUp()`，并在 `tearDown` 方法末尾调用 `parent::tearDown()`。
+> 如果你在测试类中定义了自己的 `setUp` / `tearDown` 方法，请务必在父类上调用相应的 `parent::setUp()` / `parent::tearDown()` 方法。通常，你应该在自己的 `setUp` 方法开头调用 `parent::setUp()`，并在 `tearDown` 方法末尾调用 `parent::tearDown()`。
 
 <a name="running-tests"></a>
 ## 运行测试
 
-如前所述，编写测试后，您可以使用 `pest` 或 `phpunit` 运行它们：
+如前所述，编写测试后，你可以使用 `pest` 或 `phpunit` 运行它们：
 
 ```shell tab=Pest
 ./vendor/bin/pest
@@ -120,7 +120,7 @@ class ExampleTest extends TestCase
 ./vendor/bin/phpunit
 ```
 
-除了 `pest` 或 `phpunit` 命令外，您还可以使用 `test` Artisan 命令来运行测试。Artisan 测试运行器提供详细的测试报告，以便于开发和调试：
+除了 `pest` 或 `phpunit` 命令外，你还可以使用 `test` Artisan 命令来运行测试。Artisan 测试运行器提供详细的测试报告，以便于开发和调试：
 
 ```shell
 php artisan test
@@ -135,7 +135,7 @@ php artisan test --testsuite=Feature --stop-on-failure
 <a name="running-tests-in-parallel"></a>
 ### 并行运行测试
 
-默认情况下，Laravel 和 Pest / PHPUnit 在单个进程中顺序执行您的测试。不过，通过在多个进程中同时运行测试，您可以大幅减少运行测试所需的时间。首先，您应该将 `brianium/paratest` Composer 包安装为 "dev" 依赖。然后，在执行 `test` Artisan 命令时包含 `--parallel` 选项：
+默认情况下，Laravel 和 Pest / PHPUnit 在单个进程中顺序执行你的测试。不过，通过在多个进程中同时运行测试，你可以大幅减少运行测试所需的时间。首先，你应该将 `brianium/paratest` Composer 包安装为 "dev" 依赖。然后，在执行 `test` Artisan 命令时包含 `--parallel` 选项：
 
 ```shell
 composer require brianium/paratest --dev
@@ -143,7 +143,7 @@ composer require brianium/paratest --dev
 php artisan test --parallel
 ```
 
-默认情况下，Laravel 将创建与您机器上可用 CPU 核心数量相同的进程。不过，您可以使用 `--processes` 选项调整进程数量：
+默认情况下，Laravel 将创建与你机器上可用 CPU 核心数量相同的进程。不过，你可以使用 `--processes` 选项调整进程数量：
 
 ```shell
 php artisan test --parallel --processes=4
@@ -155,9 +155,9 @@ php artisan test --parallel --processes=4
 <a name="parallel-testing-and-databases"></a>
 #### 并行测试与数据库
 
-只要您配置了主数据库连接，Laravel 就会自动为运行测试的每个并行进程创建并迁移一个测试数据库。这些测试数据库会带上一个进程令牌作为后缀，该令牌对每个进程都是唯一的。例如，如果您有两个并行测试进程，Laravel 将创建并使用 `your_db_test_1` 和 `your_db_test_2` 测试数据库。
+只要你配置了主数据库连接，Laravel 就会自动为运行测试的每个并行进程创建并迁移一个测试数据库。这些测试数据库会带上一个进程令牌作为后缀，该令牌对每个进程都是唯一的。例如，如果你有两个并行测试进程，Laravel 将创建并使用 `your_db_test_1` 和 `your_db_test_2` 测试数据库。
 
-默认情况下，测试数据库在多次调用 `test` Artisan 命令之间会保留，以便后续的 `test` 调用可以再次使用它们。不过，您可以使用 `--recreate-databases` 选项重新创建它们：
+默认情况下，测试数据库在多次调用 `test` Artisan 命令之间会保留，以便后续的 `test` 调用可以再次使用它们。不过，你可以使用 `--recreate-databases` 选项重新创建它们：
 
 ```shell
 php artisan test --parallel --recreate-databases
@@ -166,9 +166,9 @@ php artisan test --parallel --recreate-databases
 <a name="parallel-testing-hooks"></a>
 #### 并行测试钩子
 
-有时，您可能需要准备应用程序测试所用的某些资源，以便多个测试进程能够安全地使用它们。
+有时，你可能需要准备应用程序测试所用的某些资源，以便多个测试进程能够安全地使用它们。
 
-使用 `ParallelTesting` 门面，您可以指定在进程或测试用例的 `setUp` 和 `tearDown` 时执行的代码。给定的闭包接收 `$token` 和 `$testCase` 变量，分别包含进程令牌和当前测试用例：
+使用 `ParallelTesting` 门面，你可以指定在进程或测试用例的 `setUp` 和 `tearDown` 时执行的代码。给定的闭包接收 `$token` 和 `$testCase` 变量，分别包含进程令牌和当前测试用例：
 
 ```php
 <?php
@@ -214,7 +214,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="accessing-the-parallel-testing-token"></a>
 #### 访问并行测试令牌
 
-如果您想从应用程序测试代码中的任何其他位置访问当前并行进程的「令牌」，可以使用 `token` 方法。该令牌是单个测试进程的唯一字符串标识符，可用于在并行测试进程之间分割资源。例如，Laravel 会自动将此令牌追加到每个并行测试进程创建的测试数据库末尾：
+如果你想从应用程序测试代码中的任何其他位置访问当前并行进程的「令牌」，可以使用 `token` 方法。该令牌是单个测试进程的唯一字符串标识符，可用于在并行测试进程之间分割资源。例如，Laravel 会自动将此令牌追加到每个并行测试进程创建的测试数据库末尾：
 
     $token = ParallelTesting::token();
 
@@ -224,7 +224,7 @@ class AppServiceProvider extends ServiceProvider
 > [!WARNING]
 > 此功能需要 [Xdebug](https://xdebug.org) 或 [PCOV](https://pecl.php.net/package/pcov)。
 
-在运行应用程序测试时，您可能想确定测试用例是否实际覆盖了应用程序代码，以及在运行测试时使用了多少应用程序代码。为此，您可以在调用 `test` 命令时提供 `--coverage` 选项：
+在运行应用程序测试时，你可能想确定测试用例是否实际覆盖了应用程序代码，以及在运行测试时使用了多少应用程序代码。为此，你可以在调用 `test` 命令时提供 `--coverage` 选项：
 
 ```shell
 php artisan test --coverage
@@ -233,7 +233,7 @@ php artisan test --coverage
 <a name="enforcing-a-minimum-coverage-threshold"></a>
 #### 强制执行最低覆盖率阈值
 
-您可以使用 `--min` 选项为应用程序定义最低测试覆盖率阈值。如果未达到该阈值，测试套件将失败：
+你可以使用 `--min` 选项为应用程序定义最低测试覆盖率阈值。如果未达到该阈值，测试套件将失败：
 
 ```shell
 php artisan test --coverage --min=80.3
@@ -242,7 +242,7 @@ php artisan test --coverage --min=80.3
 <a name="profiling-tests"></a>
 ### 分析测试
 
-Artisan 测试运行器还包含一个便捷机制，用于列出应用程序中最慢的测试。使用 `--profile` 选项调用 `test` 命令，将呈现您最慢的十个测试的列表，让您可以轻松调查哪些测试可以改进以加快测试套件：
+Artisan 测试运行器还包含一个便捷机制，用于列出应用程序中最慢的测试。使用 `--profile` 选项调用 `test` 命令，将呈现你最慢的十个测试的列表，让你可以轻松调查哪些测试可以改进以加快测试套件：
 
 ```shell
 php artisan test --profile
@@ -251,7 +251,7 @@ php artisan test --profile
 <a name="configuration-caching"></a>
 ## 配置缓存
 
-在运行测试时，Laravel 会为每个单独的测试方法启动应用程序。如果没有缓存配置文件，则必须在每个测试开始时加载应用程序中的每个配置文件。要为单次运行中的所有测试构建一次配置并重复使用，您可以使用 `Illuminate\Foundation\Testing\WithCachedConfig` trait：
+在运行测试时，Laravel 会为每个单独的测试方法启动应用程序。如果没有缓存配置文件，则必须在每个测试开始时加载应用程序中的每个配置文件。要为单次运行中的所有测试构建一次配置并重复使用，你可以使用 `Illuminate\Foundation\Testing\WithCachedConfig` trait：
 
 ```php tab=Pest
 <?php

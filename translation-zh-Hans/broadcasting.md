@@ -49,49 +49,49 @@
 
 在许多现代 Web 应用程序中，WebSocket 用于实现实时、动态更新的用户界面。当服务器上的某些数据更新时，通常会在 WebSocket 连接上发送一条消息，由客户端处理。对于持续轮询应用程序服务器以获取应反映在 UI 中的数据更改，WebSocket 提供了一种更高效的替代方案。
 
-例如，假设您的应用程序能够将用户数据导出为 CSV 文件并通过电子邮件发送给用户。然而，创建此 CSV 文件需要花费几分钟，因此您选择在[队列任务](/docs/{{version}}/queues)中创建并发送该 CSV。当 CSV 已创建并发送给用户后，我们可以使用事件广播来分发一个 `App\Events\UserDataExported` 事件，由应用程序的 JavaScript 接收。一旦收到该事件，我们就可以向用户显示一条消息，告知其 CSV 已通过电子邮件发送给他们，而无需他们刷新页面。
+例如，假设你的应用程序能够将用户数据导出为 CSV 文件并通过电子邮件发送给用户。然而，创建此 CSV 文件需要花费几分钟，因此你选择在[队列任务](/docs/{{version}}/queues)中创建并发送该 CSV。当 CSV 已创建并发送给用户后，我们可以使用事件广播来分发一个 `App\Events\UserDataExported` 事件，由应用程序的 JavaScript 接收。一旦收到该事件，我们就可以向用户显示一条消息，告知其 CSV 已通过电子邮件发送给他们，而无需他们刷新页面。
 
-为了帮助您构建这类功能，Laravel 使您能够轻松地通过 WebSocket 连接“广播”服务器端的 Laravel [事件](/docs/{{version}}/events)。广播 Laravel 事件让您可以在服务器端 Laravel 应用程序与客户端 JavaScript 应用程序之间共享相同的事件名称和数据。
+为了帮助你构建这类功能，Laravel 使你能够轻松地通过 WebSocket 连接“广播”服务器端的 Laravel [事件](/docs/{{version}}/events)。广播 Laravel 事件让你可以在服务器端 Laravel 应用程序与客户端 JavaScript 应用程序之间共享相同的事件名称和数据。
 
-广播背后的核心概念很简单：客户端连接到前端的命名频道，而您的 Laravel 应用程序在后端向这些频道广播事件。这些事件可以包含您希望提供给前端的任何附加数据。
+广播背后的核心概念很简单：客户端连接到前端的命名频道，而你的 Laravel 应用程序在后端向这些频道广播事件。这些事件可以包含你希望提供给前端的任何附加数据。
 
 <a name="supported-drivers"></a>
 #### 支持的驱动
 
-默认情况下，Laravel 包含四个服务器端广播驱动供您选择：[Laravel Reverb](https://reverb.laravel.com)、[Pusher Channels](https://pusher.com/channels)、[Ably](https://ably.com) 和 [Mercure](https://mercure.rocks)。
+默认情况下，Laravel 包含四个服务器端广播驱动供你选择：[Laravel Reverb](https://reverb.laravel.com)、[Pusher Channels](https://pusher.com/channels)、[Ably](https://ably.com) 和 [Mercure](https://mercure.rocks)。
 
 > [!NOTE]
-> 在深入了解事件广播之前，请确保您已阅读 Laravel 关于[事件与监听器](/docs/{{version}}/events)的文档。
+> 在深入了解事件广播之前，请确保你已阅读 Laravel 关于[事件与监听器](/docs/{{version}}/events)的文档。
 
 <a name="quickstart"></a>
 ## 快速开始
 
-默认情况下，新的 Laravel 应用程序未启用广播。您可以使用 `install:broadcasting` Artisan 命令启用广播：
+默认情况下，新的 Laravel 应用程序未启用广播。你可以使用 `install:broadcasting` Artisan 命令启用广播：
 
 ```shell
 php artisan install:broadcasting
 ```
 
-`install:broadcasting` 命令会提示您选择要使用的事件广播服务。此外，它还会创建 `config/broadcasting.php` 配置文件和 `routes/channels.php` 文件，您可以在其中注册应用程序的广播授权路由和回调。
+`install:broadcasting` 命令会提示你选择要使用的事件广播服务。此外，它还会创建 `config/broadcasting.php` 配置文件和 `routes/channels.php` 文件，你可以在其中注册应用程序的广播授权路由和回调。
 
-Laravel 开箱即用地支持多个广播驱动：[Laravel Reverb](/docs/{{version}}/reverb)、[Pusher Channels](https://pusher.com/channels)、[Ably](https://ably.com)、[Mercure](https://mercure.rocks)，以及用于本地开发和调试的 `log` 驱动。此外，还包含一个 `null` 驱动，允许您在测试期间禁用广播。`config/broadcasting.php` 配置文件中包含了每种驱动的配置示例。
+Laravel 开箱即用地支持多个广播驱动：[Laravel Reverb](/docs/{{version}}/reverb)、[Pusher Channels](https://pusher.com/channels)、[Ably](https://ably.com)、[Mercure](https://mercure.rocks)，以及用于本地开发和调试的 `log` 驱动。此外，还包含一个 `null` 驱动，允许你在测试期间禁用广播。`config/broadcasting.php` 配置文件中包含了每种驱动的配置示例。
 
-应用程序的所有事件广播配置都存储在 `config/broadcasting.php` 配置文件中。如果您的应用程序中不存在该文件，不必担心；运行 `install:broadcasting` Artisan 命令时会创建它。
+应用程序的所有事件广播配置都存储在 `config/broadcasting.php` 配置文件中。如果你的应用程序中不存在该文件，不必担心；运行 `install:broadcasting` Artisan 命令时会创建它。
 
 <a name="quickstart-next-steps"></a>
 #### 后续步骤
 
-启用事件广播后，您就可以进一步了解[定义广播事件](#defining-broadcast-events)和[监听事件](#listening-for-events)。如果您使用的是 Laravel 的 React、Vue 或 Svelte [入门套件](/docs/{{version}}/starter-kits)，则可以使用 Echo 的 [useEcho hook](#using-react-or-vue) 监听事件。
+启用事件广播后，你就可以进一步了解[定义广播事件](#defining-broadcast-events)和[监听事件](#listening-for-events)。如果你使用的是 Laravel 的 React、Vue 或 Svelte [入门套件](/docs/{{version}}/starter-kits)，则可以使用 Echo 的 [useEcho hook](#using-react-or-vue) 监听事件。
 
 > [!NOTE]
-> 在广播任何事件之前，您应首先配置并运行[队列 worker](/docs/{{version}}/queues)。所有事件广播都通过队列任务完成，以免应用程序的响应时间因事件广播而受到严重影响。Mercure 驱动是一个例外，因为它默认[同步广播事件](#mercure-synchronous-broadcasting)。
+> 在广播任何事件之前，你应首先配置并运行[队列 worker](/docs/{{version}}/queues)。所有事件广播都通过队列任务完成，以免应用程序的响应时间因事件广播而受到严重影响。Mercure 驱动是一个例外，因为它默认[同步广播事件](#mercure-synchronous-broadcasting)。
 
 <a name="server-side-installation"></a>
 ## 服务端安装
 
 要开始使用 Laravel 的事件广播，我们需要在 Laravel 应用程序内进行一些配置，并安装几个包。
 
-事件广播由服务器端广播驱动完成，该驱动广播您的 Laravel 事件，以便 Laravel Echo（一个 JavaScript 库）可以在浏览器客户端中接收它们。别担心——我们将逐步介绍安装过程的每个部分。
+事件广播由服务器端广播驱动完成，该驱动广播你的 Laravel 事件，以便 Laravel Echo（一个 JavaScript 库）可以在浏览器客户端中接收它们。别担心——我们将逐步介绍安装过程的每个部分。
 
 <a name="reverb"></a>
 ### Reverb
@@ -105,24 +105,24 @@ php artisan install:broadcasting --reverb
 <a name="reverb-manual-installation"></a>
 #### 手动安装
 
-运行 `install:broadcasting` 命令时，系统会提示您安装 [Laravel Reverb](/docs/{{version}}/reverb)。当然，您也可以使用 Composer 包管理器手动安装 Reverb：
+运行 `install:broadcasting` 命令时，系统会提示你安装 [Laravel Reverb](/docs/{{version}}/reverb)。当然，你也可以使用 Composer 包管理器手动安装 Reverb：
 
 ```shell
 composer require laravel/reverb
 ```
 
-安装包后，您可以运行 Reverb 的安装命令来发布配置、添加 Reverb 所需的环境变量，并在应用程序中启用事件广播：
+安装包后，你可以运行 Reverb 的安装命令来发布配置、添加 Reverb 所需的环境变量，并在应用程序中启用事件广播：
 
 ```shell
 php artisan reverb:install
 ```
 
-您可以在 [Reverb 文档](/docs/{{version}}/reverb)中找到详细的 Reverb 安装和使用说明。
+你可以在 [Reverb 文档](/docs/{{version}}/reverb)中找到详细的 Reverb 安装和使用说明。
 
 <a name="pusher-channels"></a>
 ### Pusher Channels
 
-要在使用 Pusher 作为事件广播器的同时快速启用对 Laravel 广播功能的支持，请使用 `--pusher` 选项调用 `install:broadcasting` Artisan 命令。该 Artisan 命令会提示您输入 Pusher 凭据，安装 Pusher PHP 和 JavaScript SDK，并使用适当的变量更新应用程序的 `.env` 文件：
+要在使用 Pusher 作为事件广播器的同时快速启用对 Laravel 广播功能的支持，请使用 `--pusher` 选项调用 `install:broadcasting` Artisan 命令。该 Artisan 命令会提示你输入 Pusher 凭据，安装 Pusher PHP 和 JavaScript SDK，并使用适当的变量更新应用程序的 `.env` 文件：
 
 ```shell
 php artisan install:broadcasting --pusher
@@ -131,13 +131,13 @@ php artisan install:broadcasting --pusher
 <a name="pusher-manual-installation"></a>
 #### 手动安装
 
-要手动安装 Pusher 支持，您应使用 Composer 包管理器安装 Pusher Channels PHP SDK：
+要手动安装 Pusher 支持，你应使用 Composer 包管理器安装 Pusher Channels PHP SDK：
 
 ```shell
 composer require pusher/pusher-php-server
 ```
 
-接下来，您应在 `config/broadcasting.php` 配置文件中配置 Pusher Channels 凭据。此文件中已包含 Pusher Channels 配置示例，使您可以快速指定 key、secret 和应用程序 ID。通常，您应在应用程序的 `.env` 文件中配置 Pusher Channels 凭据：
+接下来，你应在 `config/broadcasting.php` 配置文件中配置 Pusher Channels 凭据。此文件中已包含 Pusher Channels 配置示例，使你可以快速指定 key、secret 和应用程序 ID。通常，你应在应用程序的 `.env` 文件中配置 Pusher Channels 凭据：
 
 ```ini
 PUSHER_APP_ID="your-pusher-app-id"
@@ -149,7 +149,7 @@ PUSHER_SCHEME="https"
 PUSHER_APP_CLUSTER="mt1"
 ```
 
-`config/broadcasting.php` 文件的 `pusher` 配置还允许您指定 Channels 支持的额外 `options`，例如集群。
+`config/broadcasting.php` 文件的 `pusher` 配置还允许你指定 Channels 支持的额外 `options`，例如集群。
 
 然后，在应用程序的 `.env` 文件中将 `BROADCAST_CONNECTION` 环境变量设置为 `pusher`：
 
@@ -157,12 +157,12 @@ PUSHER_APP_CLUSTER="mt1"
 BROADCAST_CONNECTION=pusher
 ```
 
-最后，您就可以安装并配置 [Laravel Echo](#client-side-installation) 了，它将在客户端接收广播事件。
+最后，你就可以安装并配置 [Laravel Echo](#client-side-installation) 了，它将在客户端接收广播事件。
 
 <a name="pusher-manual-installation-encrypted-private-channels"></a>
 #### 加密私有频道
 
-如果您计划使用[端到端加密的私有频道](#encrypted-private-channels)，应在 `pusher` 连接的 `options` 数组中添加一个 `encryption_master_key_base64` 选项，其中包含经 base64 编码的 32 字节密钥：
+如果你计划使用[端到端加密的私有频道](#encrypted-private-channels)，应在 `pusher` 连接的 `options` 数组中添加一个 `encryption_master_key_base64` 选项，其中包含经 base64 编码的 32 字节密钥：
 
 ```php
 'options' => [
@@ -171,7 +171,7 @@ BROADCAST_CONNECTION=pusher
 ],
 ```
 
-您可以使用 `openssl` 命令生成合适的密钥：
+你可以使用 `openssl` 命令生成合适的密钥：
 
 ```shell
 openssl rand -base64 32
@@ -183,27 +183,27 @@ openssl rand -base64 32
 > [!NOTE]
 > 下面的文档讨论了如何在“Pusher 兼容”模式下使用 Ably。然而，Ably 团队推荐并维护了一个能够利用 Ably 独特能力的广播器和 Echo 客户端。有关使用 Ably 维护的驱动的更多信息，请[查阅 Ably 的 Laravel 广播器文档](https://github.com/ably/laravel-broadcaster)。
 
-要在使用 [Ably](https://ably.com) 作为事件广播器的同时快速启用对 Laravel 广播功能的支持，请使用 `--ably` 选项调用 `install:broadcasting` Artisan 命令。该 Artisan 命令会提示您输入 Ably 凭据，安装 Ably PHP 和 JavaScript SDK，并使用适当的变量更新应用程序的 `.env` 文件：
+要在使用 [Ably](https://ably.com) 作为事件广播器的同时快速启用对 Laravel 广播功能的支持，请使用 `--ably` 选项调用 `install:broadcasting` Artisan 命令。该 Artisan 命令会提示你输入 Ably 凭据，安装 Ably PHP 和 JavaScript SDK，并使用适当的变量更新应用程序的 `.env` 文件：
 
 ```shell
 php artisan install:broadcasting --ably
 ```
 
-**在继续之前，您应在 Ably 应用程序设置中启用 Pusher 协议支持。您可以在 Ably 应用程序设置仪表板的“Protocol Adapter Settings”部分启用此功能。**
+**在继续之前，你应在 Ably 应用程序设置中启用 Pusher 协议支持。你可以在 Ably 应用程序设置仪表板的“Protocol Adapter Settings”部分启用此功能。**
 
 <a name="ably-manual-installation"></a>
 #### 手动安装
 
-要手动安装 Ably 支持，您应使用 Composer 包管理器安装 Ably PHP SDK：
+要手动安装 Ably 支持，你应使用 Composer 包管理器安装 Ably PHP SDK：
 
 ```shell
 composer require ably/pubsub-server
 ```
 
 > [!NOTE]
-> `ably/pubsub-server` 包取代了 `ably/ably-php` 包。如果您的应用程序当前正在使用 `ably/ably-php`，则应将其替换为 `ably/pubsub-server`。如果您的 Ably 配置包含 `environment` 或 `restHost` 选项，则应将它们替换为 `endpoint` 选项，因为 `ably/pubsub-server` 会忽略这些选项。有关更多信息，请查阅 Ably 的[升级指南](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md)。
+> `ably/pubsub-server` 包取代了 `ably/ably-php` 包。如果你的应用程序当前正在使用 `ably/ably-php`，则应将其替换为 `ably/pubsub-server`。如果你的 Ably 配置包含 `environment` 或 `restHost` 选项，则应将它们替换为 `endpoint` 选项，因为 `ably/pubsub-server` 会忽略这些选项。有关更多信息，请查阅 Ably 的[升级指南](https://github.com/ably/ably-pubsub-php/blob/main/UPDATING.md)。
 
-接下来，您应在 `config/broadcasting.php` 配置文件中配置 Ably 凭据。此文件中已包含 Ably 配置示例，使您可以快速指定 key。通常，该值应通过 `ABLY_KEY` [环境变量](/docs/{{version}}/configuration#environment-configuration)设置：
+接下来，你应在 `config/broadcasting.php` 配置文件中配置 Ably 凭据。此文件中已包含 Ably 配置示例，使你可以快速指定 key。通常，该值应通过 `ABLY_KEY` [环境变量](/docs/{{version}}/configuration#environment-configuration)设置：
 
 ```ini
 ABLY_KEY=your-ably-key
@@ -215,12 +215,12 @@ ABLY_KEY=your-ably-key
 BROADCAST_CONNECTION=ably
 ```
 
-最后，您就可以安装并配置 [Laravel Echo](#client-side-installation) 了，它将在客户端接收广播事件。
+最后，你就可以安装并配置 [Laravel Echo](#client-side-installation) 了，它将在客户端接收广播事件。
 
 <a name="mercure"></a>
 ### Mercure
 
-要在使用 Mercure 作为事件广播器的同时快速启用对 Laravel 广播功能的支持，请使用 `--mercure` 选项调用 `install:broadcasting` Artisan 命令。该 Artisan 命令会提示您输入 Mercure 凭据，安装 Mercure PHP 和 JavaScript SDK，并使用适当的变量更新应用程序的 `.env` 文件：
+要在使用 Mercure 作为事件广播器的同时快速启用对 Laravel 广播功能的支持，请使用 `--mercure` 选项调用 `install:broadcasting` Artisan 命令。该 Artisan 命令会提示你输入 Mercure 凭据，安装 Mercure PHP 和 JavaScript SDK，并使用适当的变量更新应用程序的 `.env` 文件：
 
 ```shell
 php artisan install:broadcasting --mercure
@@ -229,13 +229,13 @@ php artisan install:broadcasting --mercure
 <a name="mercure-manual-installation"></a>
 #### 手动安装
 
-要手动安装 Mercure 支持，您应安装 Symfony Mercure 组件和 JWT 库：
+要手动安装 Mercure 支持，你应安装 Symfony Mercure 组件和 JWT 库：
 
 ```shell
 composer require symfony/mercure:^0.8 web-token/jwt-library:^4.1
 ```
 
-接下来，您应在应用程序的 `.env` 文件中配置 Mercure 连接：
+接下来，你应在应用程序的 `.env` 文件中配置 Mercure 连接：
 
 ```ini
 BROADCAST_CONNECTION=mercure
@@ -245,7 +245,7 @@ MERCURE_PUBLIC_URL=https://mercure.example.com/.well-known/mercure
 MERCURE_JWT_SECRET=<your-mercure-jwt-secret>
 ```
 
-`MERCURE_URL` 值是 Laravel 用来发布更新的 URL，而 `MERCURE_PUBLIC_URL` 是浏览器客户端用来订阅的 URL。您的 Mercure hub 必须配置相同的 JWT secret。
+`MERCURE_URL` 值是 Laravel 用来发布更新的 URL，而 `MERCURE_PUBLIC_URL` 是浏览器客户端用来订阅的 URL。你的 Mercure hub 必须配置相同的 JWT secret。
 
 要使用[端到端加密的私有频道](#encrypted-private-channels)，请配置一个 32 字节的 `MERCURE_ENCRYPTION_KEY` 环境变量：
 
@@ -253,12 +253,12 @@ MERCURE_JWT_SECRET=<your-mercure-jwt-secret>
 MERCURE_ENCRYPTION_KEY=<your-32-byte-encryption-key>
 ```
 
-最后，您就可以安装并配置 [Laravel Echo](#client-side-installation) 了，它将在客户端接收广播事件。
+最后，你就可以安装并配置 [Laravel Echo](#client-side-installation) 了，它将在客户端接收广播事件。
 
 <a name="mercure-frankenphp"></a>
 #### FrankenPHP 的内置 Hub
 
-[FrankenPHP](https://frankenphp.dev) 包含一个内置的 Mercure hub。当您的应用程序由 FrankenPHP 提供服务时，可以将 `MERCURE_URL` 和 `MERCURE_PUBLIC_URL` 环境变量留空。Laravel 随后会直接将更新发布到 hub，而不发出任何 HTTP 请求，浏览器则在您的应用程序域上订阅 `/.well-known/mercure`。使用 [Laravel Octane](/docs/{{version}}/octane) 时，内置 hub 会自动配置。
+[FrankenPHP](https://frankenphp.dev) 包含一个内置的 Mercure hub。当你的应用程序由 FrankenPHP 提供服务时，可以将 `MERCURE_URL` 和 `MERCURE_PUBLIC_URL` 环境变量留空。Laravel 随后会直接将更新发布到 hub，而不发出任何 HTTP 请求，浏览器则在你的应用程序域上订阅 `/.well-known/mercure`。使用 [Laravel Octane](/docs/{{version}}/octane) 时，内置 hub 会自动配置。
 
 只有在由 FrankenPHP 处理的请求中才能直接发布到内置 hub。要从其他进程（例如 Artisan 命令或队列 worker）广播事件，请配置 hub 的 URL：
 
@@ -285,7 +285,7 @@ MERCURE_ASYNC=true
 
 [Laravel Echo](https://github.com/laravel/echo) 是一个 JavaScript 库，它让订阅频道和监听服务器端广播驱动所广播的事件变得轻松无痛。
 
-通过 `install:broadcasting` Artisan 命令安装 Laravel Reverb 时，Reverb 和 Echo 的脚手架及配置会自动注入到您的应用程序中。不过，如果您希望手动配置 Laravel Echo，可以按照以下说明操作。
+通过 `install:broadcasting` Artisan 命令安装 Laravel Reverb 时，Reverb 和 Echo 的脚手架及配置会自动注入到你的应用程序中。不过，如果你希望手动配置 Laravel Echo，可以按照以下说明操作。
 
 <a name="reverb-client-manual-installation"></a>
 #### 手动安装
@@ -296,7 +296,7 @@ MERCURE_ASYNC=true
 npm install --save-dev laravel-echo pusher-js
 ```
 
-安装 Echo 后，您就可以在应用程序的 JavaScript 中创建一个新的 Echo 实例了。一个理想的位置是 Laravel 框架自带的 `resources/js/app.js` 文件末尾：
+安装 Echo 后，你就可以在应用程序的 JavaScript 中创建一个新的 Echo 实例了。一个理想的位置是 Laravel 框架自带的 `resources/js/app.js` 文件末尾：
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -357,7 +357,7 @@ configureEcho({
 });
 ```
 
-接下来，您应该编译应用程序的资源：
+接下来，你应该编译应用程序的资源：
 
 ```shell
 npm run build
@@ -371,7 +371,7 @@ npm run build
 
 [Laravel Echo](https://github.com/laravel/echo) 是一个 JavaScript 库，它让订阅频道和监听服务器端广播驱动所广播的事件变得轻松无痛。
 
-通过 `install:broadcasting --pusher` Artisan 命令安装广播支持时，Pusher 和 Echo 的脚手架及配置会自动注入到您的应用程序中。不过，如果您希望手动配置 Laravel Echo，可以按照以下说明操作。
+通过 `install:broadcasting --pusher` Artisan 命令安装广播支持时，Pusher 和 Echo 的脚手架及配置会自动注入到你的应用程序中。不过，如果你希望手动配置 Laravel Echo，可以按照以下说明操作。
 
 <a name="pusher-client-manual-installation"></a>
 #### 手动安装
@@ -382,7 +382,7 @@ npm run build
 npm install --save-dev laravel-echo pusher-js
 ```
 
-安装 Echo 后，您就可以在应用程序的 `resources/js/app.js` 文件中创建一个新的 Echo 实例了：
+安装 Echo 后，你就可以在应用程序的 `resources/js/app.js` 文件中创建一个新的 Echo 实例了：
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -443,7 +443,7 @@ configureEcho({
 });
 ```
 
-接下来，您应在应用程序的 `.env` 文件中为 Pusher 环境变量定义适当的值。如果这些变量尚不存在于您的 `.env` 文件中，则应添加它们：
+接下来，你应在应用程序的 `.env` 文件中为 Pusher 环境变量定义适当的值。如果这些变量尚不存在于你的 `.env` 文件中，则应添加它们：
 
 ```ini
 PUSHER_APP_ID="your-pusher-app-id"
@@ -462,7 +462,7 @@ VITE_PUSHER_SCHEME="${PUSHER_SCHEME}"
 VITE_PUSHER_APP_CLUSTER="${PUSHER_APP_CLUSTER}"
 ```
 
-根据应用程序的需要调整 Echo 配置后，您可以编译应用程序的资源：
+根据应用程序的需要调整 Echo 配置后，你可以编译应用程序的资源：
 
 ```shell
 npm run build
@@ -474,7 +474,7 @@ npm run build
 <a name="using-an-existing-client-instance"></a>
 #### 使用现有的客户端实例
 
-如果您已有一个预先配置好的 Pusher Channels 客户端实例并希望 Echo 使用它，可以通过 `client` 配置选项将其传递给 Echo：
+如果你已有一个预先配置好的 Pusher Channels 客户端实例并希望 Echo 使用它，可以通过 `client` 配置选项将其传递给 Echo：
 
 ```js
 import Echo from 'laravel-echo';
@@ -499,7 +499,7 @@ window.Echo = new Echo({
 
 [Laravel Echo](https://github.com/laravel/echo) 是一个 JavaScript 库，它让订阅频道和监听服务器端广播驱动所广播的事件变得轻松无痛。
 
-通过 `install:broadcasting --ably` Artisan 命令安装广播支持时，Ably 和 Echo 的脚手架及配置会自动注入到您的应用程序中。不过，如果您希望手动配置 Laravel Echo，可以按照以下说明操作。
+通过 `install:broadcasting --ably` Artisan 命令安装广播支持时，Ably 和 Echo 的脚手架及配置会自动注入到你的应用程序中。不过，如果你希望手动配置 Laravel Echo，可以按照以下说明操作。
 
 <a name="ably-client-manual-installation"></a>
 #### 手动安装
@@ -510,9 +510,9 @@ window.Echo = new Echo({
 npm install --save-dev laravel-echo pusher-js
 ```
 
-**在继续之前，您应在 Ably 应用程序设置中启用 Pusher 协议支持。您可以在 Ably 应用程序设置仪表板的“Protocol Adapter Settings”部分启用此功能。**
+**在继续之前，你应在 Ably 应用程序设置中启用 Pusher 协议支持。你可以在 Ably 应用程序设置仪表板的“Protocol Adapter Settings”部分启用此功能。**
 
-安装 Echo 后，您就可以在应用程序的 `resources/js/app.js` 文件中创建一个新的 Echo 实例了：
+安装 Echo 后，你就可以在应用程序的 `resources/js/app.js` 文件中创建一个新的 Echo 实例了：
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -569,9 +569,9 @@ configureEcho({
 });
 ```
 
-您可能已经注意到，我们的 Ably Echo 配置引用了一个 `VITE_ABLY_PUBLIC_KEY` 环境变量。该变量的值应为您的 Ably 公钥。公钥是 Ably key 中 `:` 字符之前的部分。
+你可能已经注意到，我们的 Ably Echo 配置引用了一个 `VITE_ABLY_PUBLIC_KEY` 环境变量。该变量的值应为你的 Ably 公钥。公钥是 Ably key 中 `:` 字符之前的部分。
 
-根据您的需要调整 Echo 配置后，您可以编译应用程序的资源：
+根据你的需要调整 Echo 配置后，你可以编译应用程序的资源：
 
 ```shell
 npm run dev
@@ -633,9 +633,9 @@ VITE_MERCURE_HUB_URL="${MERCURE_PUBLIC_URL}"
 <a name="concept-overview"></a>
 ## 概念概述
 
-Laravel 的事件广播允许您使用基于驱动的方式，将服务器端的 Laravel 事件广播到客户端的 JavaScript 应用程序。目前，Laravel 附带 [Laravel Reverb](https://reverb.laravel.com)、[Pusher Channels](https://pusher.com/channels)、[Ably](https://ably.com) 和 [Mercure](https://mercure.rocks) 驱动。这些事件可以在客户端使用 [Laravel Echo](#client-side-installation) JavaScript 包轻松消费。
+Laravel 的事件广播允许你使用基于驱动的方式，将服务器端的 Laravel 事件广播到客户端的 JavaScript 应用程序。目前，Laravel 附带 [Laravel Reverb](https://reverb.laravel.com)、[Pusher Channels](https://pusher.com/channels)、[Ably](https://ably.com) 和 [Mercure](https://mercure.rocks) 驱动。这些事件可以在客户端使用 [Laravel Echo](#client-side-installation) JavaScript 包轻松消费。
 
-事件通过“频道”进行广播，频道可以指定为公共或私有。任何访问您应用程序的访客都可以订阅公共频道，无需任何认证或授权；然而，要订阅私有频道，用户必须经过认证并被授权监听该频道。
+事件通过“频道”进行广播，频道可以指定为公共或私有。任何访问你应用程序的访客都可以订阅公共频道，无需任何认证或授权；然而，要订阅私有频道，用户必须经过认证并被授权监听该频道。
 
 <a name="using-example-application"></a>
 ### 使用示例应用程序
@@ -693,7 +693,7 @@ public function broadcastOn(): Channel
 }
 ```
 
-如果您希望事件在多个频道上广播，可以改为返回一个 `array`：
+如果你希望事件在多个频道上广播，可以改为返回一个 `array`：
 
 ```php
 use Illuminate\Broadcasting\PrivateChannel;
@@ -778,9 +778,9 @@ useEcho(
 <a name="defining-broadcast-events"></a>
 ## 定义广播事件
 
-要告知 Laravel 某个事件应被广播，您必须在事件类上实现 `Illuminate\Contracts\Broadcasting\ShouldBroadcast` 接口。该接口已被导入到框架生成的所有事件类中，因此您可以轻松地将其添加到任何事件中。
+要告知 Laravel 某个事件应被广播，你必须在事件类上实现 `Illuminate\Contracts\Broadcasting\ShouldBroadcast` 接口。该接口已被导入到框架生成的所有事件类中，因此你可以轻松地将其添加到任何事件中。
 
-`ShouldBroadcast` 接口要求您实现单个方法：`broadcastOn`。`broadcastOn` 方法应返回事件应广播到的一个频道或频道数组。这些频道应是 `Channel`、`PrivateChannel` 或 `PresenceChannel` 的实例。`Channel` 的实例表示任何用户都可以订阅的公共频道，而 `PrivateChannels` 和 `PresenceChannels` 表示需要[频道授权](#authorizing-channels)的私有频道：
+`ShouldBroadcast` 接口要求你实现单个方法：`broadcastOn`。`broadcastOn` 方法应返回事件应广播到的一个频道或频道数组。这些频道应是 `Channel`、`PrivateChannel` 或 `PresenceChannel` 的实例。`Channel` 的实例表示任何用户都可以订阅的公共频道，而 `PrivateChannels` 和 `PresenceChannels` 表示需要[频道授权](#authorizing-channels)的私有频道：
 
 ```php
 <?php
@@ -820,12 +820,12 @@ class ServerCreated implements ShouldBroadcast
 }
 ```
 
-实现 `ShouldBroadcast` 接口后，您只需像平常一样[触发事件](/docs/{{version}}/events)。事件触发后，一个[队列任务](/docs/{{version}}/queues)将使用您指定的广播驱动自动广播该事件。
+实现 `ShouldBroadcast` 接口后，你只需像平常一样[触发事件](/docs/{{version}}/events)。事件触发后，一个[队列任务](/docs/{{version}}/queues)将使用你指定的广播驱动自动广播该事件。
 
 <a name="broadcast-name"></a>
 ### 广播名称
 
-默认情况下，Laravel 将使用事件的类名广播该事件。不过，您可以通过在事件上定义 `broadcastAs` 方法来自定义广播名称：
+默认情况下，Laravel 将使用事件的类名广播该事件。不过，你可以通过在事件上定义 `broadcastAs` 方法来自定义广播名称：
 
 ```php
 /**
@@ -837,7 +837,7 @@ public function broadcastAs(): string
 }
 ```
 
-如果您使用 `broadcastAs` 方法自定义广播名称，请确保在注册监听器时加上前导 `.` 字符。这将指示 Echo 不要将应用程序的命名空间添加到事件名称前面：
+如果你使用 `broadcastAs` 方法自定义广播名称，请确保在注册监听器时加上前导 `.` 字符。这将指示 Echo 不要将应用程序的命名空间添加到事件名称前面：
 
 ```js
 .listen('.server.created', function (e) {
@@ -848,7 +848,7 @@ public function broadcastAs(): string
 <a name="broadcast-data"></a>
 ### 广播数据
 
-当事件被广播时，其所有 `public` 属性都会被自动序列化并作为事件的载荷广播，从而允许您从 JavaScript 应用程序访问其任何公共数据。因此，例如，如果您的事件有一个包含 Eloquent 模型的公共 `$user` 属性，该事件的广播载荷将是：
+当事件被广播时，其所有 `public` 属性都会被自动序列化并作为事件的载荷广播，从而允许你从 JavaScript 应用程序访问其任何公共数据。因此，例如，如果你的事件有一个包含 Eloquent 模型的公共 `$user` 属性，该事件的广播载荷将是：
 
 ```json
 {
@@ -860,7 +860,7 @@ public function broadcastAs(): string
 }
 ```
 
-然而，如果您希望对广播载荷进行更细粒度的控制，可以给事件添加一个 `broadcastWith` 方法。该方法应返回您希望作为事件载荷广播的数据数组：
+然而，如果你希望对广播载荷进行更细粒度的控制，可以给事件添加一个 `broadcastWith` 方法。该方法应返回你希望作为事件载荷广播的数据数组：
 
 ```php
 /**
@@ -877,7 +877,7 @@ public function broadcastWith(): array
 <a name="broadcast-queue"></a>
 ### 广播队列
 
-默认情况下，每个广播事件都会放入 `queue.php` 配置文件中指定的默认队列连接的默认队列中。您可以通过在事件类上使用 `Connection` 和 `Queue` 属性来自定义广播器使用的队列连接和名称：
+默认情况下，每个广播事件都会放入 `queue.php` 配置文件中指定的默认队列连接的默认队列中。你可以通过在事件类上使用 `Connection` 和 `Queue` 属性来自定义广播器使用的队列连接和名称：
 
 ```php
 use Illuminate\Queue\Attributes\Connection;
@@ -891,7 +891,7 @@ class ServerCreated implements ShouldBroadcast
 }
 ```
 
-或者，您可以通过在事件上定义 `broadcastQueue` 方法来自定义队列名称：
+或者，你可以通过在事件上定义 `broadcastQueue` 方法来自定义队列名称：
 
 ```php
 /**
@@ -903,9 +903,9 @@ public function broadcastQueue(): string
 }
 ```
 
-如果您希望所有广播事件都使用同一个队列而不必自定义每个事件类，可以改为[将 `ShouldBroadcast` 契约路由到某个队列](/docs/{{version}}/queues#queue-routing)。
+如果你希望所有广播事件都使用同一个队列而不必自定义每个事件类，可以改为[将 `ShouldBroadcast` 契约路由到某个队列](/docs/{{version}}/queues#queue-routing)。
 
-如果您希望改用 `sync` 队列而不是默认队列驱动来广播事件，可以实现 `ShouldBroadcastNow` 接口而不是 `ShouldBroadcast`：
+如果你希望改用 `sync` 队列而不是默认队列驱动来广播事件，可以实现 `ShouldBroadcastNow` 接口而不是 `ShouldBroadcast`：
 
 ```php
 <?php
@@ -923,7 +923,7 @@ class OrderShipmentStatusUpdated implements ShouldBroadcastNow
 <a name="broadcast-conditions"></a>
 ### 广播条件
 
-有时您只想在给定条件为真时才广播事件。您可以通过在事件类中添加 `broadcastWhen` 方法来定义这些条件：
+有时你只想在给定条件为真时才广播事件。你可以通过在事件类中添加 `broadcastWhen` 方法来定义这些条件：
 
 ```php
 /**
@@ -938,9 +938,9 @@ public function broadcastWhen(): bool
 <a name="broadcasting-and-database-transactions"></a>
 #### 广播与数据库事务
 
-当广播事件在数据库事务中分发时，它们可能会在数据库事务提交之前被队列处理。发生这种情况时，您在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映在数据库中。此外，在事务内创建的任何模型或数据库记录可能在数据库中尚不存在。如果您的事件依赖这些模型，则在处理广播该事件的任务时可能会发生意外错误。
+当广播事件在数据库事务中分发时，它们可能会在数据库事务提交之前被队列处理。发生这种情况时，你在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映在数据库中。此外，在事务内创建的任何模型或数据库记录可能在数据库中尚不存在。如果你的事件依赖这些模型，则在处理广播该事件的任务时可能会发生意外错误。
 
-如果队列连接的 `after_commit` 配置选项设置为 `false`，您仍然可以通过在事件类上实现 `ShouldDispatchAfterCommit` 接口，来表明某个特定广播事件应在所有打开的数据库事务提交后再分发：
+如果队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以通过在事件类上实现 `ShouldDispatchAfterCommit` 接口，来表明某个特定广播事件应在所有打开的数据库事务提交后再分发：
 
 ```php
 <?php
@@ -963,9 +963,9 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 <a name="authorizing-channels"></a>
 ## 频道授权
 
-私有频道要求您授权当前已认证的用户确实可以监听该频道。这通过向您的 Laravel 应用程序发送带有频道名称的 HTTP 请求来实现，让应用程序决定该用户是否可以监听该频道。使用 [Laravel Echo](#client-side-installation) 时，授权订阅私有频道的 HTTP 请求会自动发出。
+私有频道要求你授权当前已认证的用户确实可以监听该频道。这通过向你的 Laravel 应用程序发送带有频道名称的 HTTP 请求来实现，让应用程序决定该用户是否可以监听该频道。使用 [Laravel Echo](#client-side-installation) 时，授权订阅私有频道的 HTTP 请求会自动发出。
 
-安装广播时，Laravel 会尝试自动注册 `/broadcasting/auth` 路由以处理授权请求。如果 Laravel 未能自动注册这些路由，您可以在应用程序的 `/bootstrap/app.php` 文件中手动注册它们：
+安装广播时，Laravel 会尝试自动注册 `/broadcasting/auth` 路由以处理授权请求。如果 Laravel 未能自动注册这些路由，你可以在应用程序的 `/bootstrap/app.php` 文件中手动注册它们：
 
 ```php
 ->withRouting(
@@ -978,7 +978,7 @@ class ServerCreated implements ShouldBroadcast, ShouldDispatchAfterCommit
 <a name="defining-authorization-callbacks"></a>
 ### 定义授权回调
 
-接下来，我们需要定义用于实际判断当前已认证的用户是否可以监听给定频道的逻辑。这在由 `install:broadcasting` Artisan 命令创建的 `routes/channels.php` 文件中完成。在该文件中，您可以使用 `Broadcast::channel` 方法注册频道授权回调：
+接下来，我们需要定义用于实际判断当前已认证的用户是否可以监听给定频道的逻辑。这在由 `install:broadcasting` Artisan 命令创建的 `routes/channels.php` 文件中完成。在该文件中，你可以使用 `Broadcast::channel` 方法注册频道授权回调：
 
 ```php
 use App\Models\User;
@@ -992,7 +992,7 @@ Broadcast::channel('orders.{orderId}', function (User $user, int $orderId) {
 
 所有授权回调都以当前已认证的用户作为第一个参数，并以任何额外的通配符参数作为后续参数。在此示例中，我们使用 `{orderId}` 占位符来表示频道名称中的“ID”部分是通配符。
 
-您可以使用 `channel:list` Artisan 命令查看应用程序的广播授权回调列表：
+你可以使用 `channel:list` Artisan 命令查看应用程序的广播授权回调列表：
 
 ```shell
 php artisan channel:list
@@ -1001,7 +1001,7 @@ php artisan channel:list
 <a name="authorization-callback-model-binding"></a>
 #### 授权回调模型绑定
 
-与 HTTP 路由一样，频道路由也可以利用隐式和显式的[路由模型绑定](/docs/{{version}}/routing#route-model-binding)。例如，您可以请求一个实际的 `Order` 模型实例，而不是接收字符串或数字形式的订单 ID：
+与 HTTP 路由一样，频道路由也可以利用隐式和显式的[路由模型绑定](/docs/{{version}}/routing#route-model-binding)。例如，你可以请求一个实际的 `Order` 模型实例，而不是接收字符串或数字形式的订单 ID：
 
 ```php
 use App\Models\Order;
@@ -1018,7 +1018,7 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 <a name="authorization-callback-authentication"></a>
 #### 授权回调认证
 
-私有和存在广播频道通过应用程序的默认认证守卫对当前用户进行认证。如果用户未认证，频道授权会自动被拒绝，授权回调也绝不会执行。不过，如有必要，您可以指定多个应认证传入请求的自定义守卫：
+私有和存在广播频道通过应用程序的默认认证守卫对当前用户进行认证。如果用户未认证，频道授权会自动被拒绝，授权回调也绝不会执行。不过，如有必要，你可以指定多个应认证传入请求的自定义守卫：
 
 ```php
 Broadcast::channel('channel', function () {
@@ -1029,13 +1029,13 @@ Broadcast::channel('channel', function () {
 <a name="defining-channel-classes"></a>
 ### 定义频道类
 
-如果您的应用程序使用了许多不同的频道，`routes/channels.php` 文件可能会变得臃肿。因此，您可以改用频道类，而不是使用闭包来授权频道。要生成频道类，请使用 `make:channel` Artisan 命令。该命令会在 `App/Broadcasting` 目录中放置一个新的频道类。
+如果你的应用程序使用了许多不同的频道，`routes/channels.php` 文件可能会变得臃肿。因此，你可以改用频道类，而不是使用闭包来授权频道。要生成频道类，请使用 `make:channel` Artisan 命令。该命令会在 `App/Broadcasting` 目录中放置一个新的频道类。
 
 ```shell
 php artisan make:channel OrderChannel
 ```
 
-接下来，在 `routes/channels.php` 文件中注册您的频道：
+接下来，在 `routes/channels.php` 文件中注册你的频道：
 
 ```php
 use App\Broadcasting\OrderChannel;
@@ -1043,7 +1043,7 @@ use App\Broadcasting\OrderChannel;
 Broadcast::channel('orders.{order}', OrderChannel::class);
 ```
 
-最后，您可以将频道的授权逻辑放在该频道类的 `join` 方法中。这个 `join` 方法将容纳您通常放在频道授权闭包中的相同逻辑。您还可以利用频道模型绑定：
+最后，你可以将频道的授权逻辑放在该频道类的 `join` 方法中。这个 `join` 方法将容纳你通常放在频道授权闭包中的相同逻辑。你还可以利用频道模型绑定：
 
 ```php
 <?php
@@ -1071,12 +1071,12 @@ class OrderChannel
 ```
 
 > [!NOTE]
-> 与 Laravel 中的许多其他类一样，频道类会由[服务容器](/docs/{{version}}/container)自动解析。因此，您可以在频道类的构造函数中类型提示其所需的任何依赖。
+> 与 Laravel 中的许多其他类一样，频道类会由[服务容器](/docs/{{version}}/container)自动解析。因此，你可以在频道类的构造函数中类型提示其所需的任何依赖。
 
 <a name="broadcasting-events"></a>
 ## 广播事件
 
-一旦您定义了一个事件并用 `ShouldBroadcast` 接口标记它，只需使用事件的 dispatch 方法触发该事件即可。事件分发器会注意到该事件标记了 `ShouldBroadcast` 接口，并将该事件加入队列以进行广播：
+一旦你定义了一个事件并用 `ShouldBroadcast` 接口标记它，只需使用事件的 dispatch 方法触发该事件即可。事件分发器会注意到该事件标记了 `ShouldBroadcast` 接口，并将该事件加入队列以进行广播：
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1087,7 +1087,7 @@ OrderShipmentStatusUpdated::dispatch($order);
 <a name="only-to-others"></a>
 ### 仅广播给其他人
 
-在构建使用事件广播的应用程序时，您有时可能需要向给定频道的所有订阅者广播事件，但当前用户除外。您可以使用 `broadcast` 辅助函数和 `toOthers` 方法来实现：
+在构建使用事件广播的应用程序时，你有时可能需要向给定频道的所有订阅者广播事件，但当前用户除外。你可以使用 `broadcast` 辅助函数和 `toOthers` 方法来实现：
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1095,7 +1095,7 @@ use App\Events\OrderShipmentStatusUpdated;
 broadcast(new OrderShipmentStatusUpdated($update))->toOthers();
 ```
 
-为了更好地理解您何时可能想使用 `toOthers` 方法，让我们设想一个任务列表应用程序，用户可以通过输入任务名称来创建新任务。为了创建任务，您的应用程序可能会向 `/task` URL 发出请求，该 URL 会广播任务的创建并返回新任务的 JSON 表示。当您的 JavaScript 应用程序收到来自该端点的响应时，它可能会像下面这样直接将新任务插入任务列表：
+为了更好地理解你何时可能想使用 `toOthers` 方法，让我们设想一个任务列表应用程序，用户可以通过输入任务名称来创建新任务。为了创建任务，你的应用程序可能会向 `/task` URL 发出请求，该 URL 会广播任务的创建并返回新任务的 JSON 表示。当你的 JavaScript 应用程序收到来自该端点的响应时，它可能会像下面这样直接将新任务插入任务列表：
 
 ```js
 axios.post('/task', task)
@@ -1104,17 +1104,17 @@ axios.post('/task', task)
     });
 ```
 
-然而，请记住我们也广播了任务的创建。如果您的 JavaScript 应用程序也在监听该事件以便将任务添加到任务列表，您的列表中就会出现重复的任务：一个来自端点，一个来自广播。您可以通过使用 `toOthers` 方法指示广播器不要将事件广播给当前用户来解决此问题。
+然而，请记住我们也广播了任务的创建。如果你的 JavaScript 应用程序也在监听该事件以便将任务添加到任务列表，你的列表中就会出现重复的任务：一个来自端点，一个来自广播。你可以通过使用 `toOthers` 方法指示广播器不要将事件广播给当前用户来解决此问题。
 
 > [!WARNING]
-> 您的事件必须使用 `Illuminate\Broadcasting\InteractsWithSockets` trait 才能调用 `toOthers` 方法。
+> 你的事件必须使用 `Illuminate\Broadcasting\InteractsWithSockets` trait 才能调用 `toOthers` 方法。
 
 <a name="only-to-others-configuration"></a>
 #### 配置
 
-当您初始化 Laravel Echo 实例时，会为连接分配一个 socket ID。如果您使用全局 [Axios](https://github.com/axios/axios) 实例从 JavaScript 应用程序发出 HTTP 请求，socket ID 会自动作为 `X-Socket-ID` 标头附加到每个发出的请求上。然后，当您调用 `toOthers` 方法时，Laravel 会从标头中提取 socket ID，并指示广播器不要向具有该 socket ID 的任何连接广播。
+当你初始化 Laravel Echo 实例时，会为连接分配一个 socket ID。如果你使用全局 [Axios](https://github.com/axios/axios) 实例从 JavaScript 应用程序发出 HTTP 请求，socket ID 会自动作为 `X-Socket-ID` 标头附加到每个发出的请求上。然后，当你调用 `toOthers` 方法时，Laravel 会从标头中提取 socket ID，并指示广播器不要向具有该 socket ID 的任何连接广播。
 
-如果您没有使用全局 Axios 实例，则需要手动配置您的 JavaScript 应用程序，使其在所有发出的请求中都发送 `X-Socket-ID` 标头。您可以使用 `Echo.socketId` 方法获取 socket ID：
+如果你没有使用全局 Axios 实例，则需要手动配置你的 JavaScript 应用程序，使其在所有发出的请求中都发送 `X-Socket-ID` 标头。你可以使用 `Echo.socketId` 方法获取 socket ID：
 
 ```js
 var socketId = Echo.socketId();
@@ -1123,7 +1123,7 @@ var socketId = Echo.socketId();
 <a name="customizing-the-connection"></a>
 ### 自定义连接
 
-如果您的应用程序与多个广播连接交互，并且您想使用默认广播器之外的广播器来广播事件，可以使用 `via` 方法指定将事件推送到哪个连接：
+如果你的应用程序与多个广播连接交互，并且你想使用默认广播器之外的广播器来广播事件，可以使用 `via` 方法指定将事件推送到哪个连接：
 
 ```php
 use App\Events\OrderShipmentStatusUpdated;
@@ -1131,7 +1131,7 @@ use App\Events\OrderShipmentStatusUpdated;
 broadcast(new OrderShipmentStatusUpdated($update))->via('pusher');
 ```
 
-或者，您可以在事件的构造函数中调用 `broadcastVia` 方法来指定事件的广播连接。不过，在这样做之前，您应确保事件类使用了 `InteractsWithBroadcasting` trait：
+或者，你可以在事件的构造函数中调用 `broadcastVia` 方法来指定事件的广播连接。不过，在这样做之前，你应确保事件类使用了 `InteractsWithBroadcasting` trait：
 
 ```php
 <?php
@@ -1163,7 +1163,7 @@ class OrderShipmentStatusUpdated implements ShouldBroadcast
 <a name="anonymous-events"></a>
 ### 匿名事件
 
-有时，您可能希望向应用程序的前端广播一个简单的事件，而不创建专门的事件类。为满足这一需求，`Broadcast` 门面允许您广播“匿名事件”：
+有时，你可能希望向应用程序的前端广播一个简单的事件，而不创建专门的事件类。为满足这一需求，`Broadcast` 门面允许你广播“匿名事件”：
 
 ```php
 Broadcast::on('orders.'.$order->id)->send();
@@ -1179,7 +1179,7 @@ Broadcast::on('orders.'.$order->id)->send();
 }
 ```
 
-使用 `as` 和 `with` 方法，您可以自定义事件的名称和数据：
+使用 `as` 和 `with` 方法，你可以自定义事件的名称和数据：
 
 ```php
 Broadcast::on('orders.'.$order->id)
@@ -1198,14 +1198,14 @@ Broadcast::on('orders.'.$order->id)
 }
 ```
 
-如果您希望在私有频道或存在频道上广播匿名事件，可以使用 `private` 和 `presence` 方法：
+如果你希望在私有频道或存在频道上广播匿名事件，可以使用 `private` 和 `presence` 方法：
 
 ```php
 Broadcast::private('orders.'.$order->id)->send();
 Broadcast::presence('channels.'.$channel->id)->send();
 ```
 
-使用 `send` 方法广播匿名事件会将事件分发到应用程序的[队列](/docs/{{version}}/queues)进行处理。不过，如果您希望立即广播该事件，可以使用 `sendNow` 方法：
+使用 `send` 方法广播匿名事件会将事件分发到应用程序的[队列](/docs/{{version}}/queues)进行处理。不过，如果你希望立即广播该事件，可以使用 `sendNow` 方法：
 
 ```php
 Broadcast::on('orders.'.$order->id)->sendNow();
@@ -1222,7 +1222,7 @@ Broadcast::on('orders.'.$order->id)
 <a name="rescuing-broadcasts"></a>
 ### 挽救广播
 
-当应用程序的队列服务器不可用或 Laravel 在广播事件时遇到错误，会抛出异常，这通常会导致最终用户看到应用程序错误。由于事件广播通常是对应用程序核心功能的补充，您可以通过在事件上实现 `ShouldRescue` 接口来防止这些异常干扰用户体验。
+当应用程序的队列服务器不可用或 Laravel 在广播事件时遇到错误，会抛出异常，这通常会导致最终用户看到应用程序错误。由于事件广播通常是对应用程序核心功能的补充，你可以通过在事件上实现 `ShouldRescue` 接口来防止这些异常干扰用户体验。
 
 实现了 `ShouldRescue` 接口的事件在尝试广播时会自动使用 Laravel 的 [rescue 辅助函数](/docs/{{version}}/helpers#method-rescue)。该辅助函数会捕获任何异常，将其报告给应用程序的异常处理器以便记录，并允许应用程序继续正常执行而不中断用户的工作流程：
 
@@ -1246,7 +1246,7 @@ class ServerCreated implements ShouldBroadcast, ShouldRescue
 <a name="listening-for-events"></a>
 ### 监听事件
 
-在您[安装并实例化 Laravel Echo](#client-side-installation)之后，就可以开始监听从 Laravel 应用程序广播的事件了。首先，使用 `channel` 方法获取频道实例，然后调用 `listen` 方法监听指定的事件：
+在你[安装并实例化 Laravel Echo](#client-side-installation)之后，就可以开始监听从 Laravel 应用程序广播的事件了。首先，使用 `channel` 方法获取频道实例，然后调用 `listen` 方法监听指定的事件：
 
 ```js
 Echo.channel(`orders.${this.order.id}`)
@@ -1255,7 +1255,7 @@ Echo.channel(`orders.${this.order.id}`)
     });
 ```
 
-如果您希望在私有频道上监听事件，请改用 `private` 方法。您可以继续链式调用 `listen` 方法，以便在单个频道上监听多个事件：
+如果你希望在私有频道上监听事件，请改用 `private` 方法。你可以继续链式调用 `listen` 方法，以便在单个频道上监听多个事件：
 
 ```js
 Echo.private(`orders.${this.order.id}`)
@@ -1267,7 +1267,7 @@ Echo.private(`orders.${this.order.id}`)
 <a name="stop-listening-for-events"></a>
 #### 停止监听事件
 
-如果您希望在不[离开频道](#leaving-a-channel)的情况下停止监听某个给定事件，可以使用 `stopListening` 方法：
+如果你希望在不[离开频道](#leaving-a-channel)的情况下停止监听某个给定事件，可以使用 `stopListening` 方法：
 
 ```js
 Echo.private(`orders.${this.order.id}`)
@@ -1277,13 +1277,13 @@ Echo.private(`orders.${this.order.id}`)
 <a name="leaving-a-channel"></a>
 ### 离开频道
 
-要离开频道，您可以在 Echo 实例上调用 `leaveChannel` 方法：
+要离开频道，你可以在 Echo 实例上调用 `leaveChannel` 方法：
 
 ```js
 Echo.leaveChannel(`orders.${this.order.id}`);
 ```
 
-如果您希望离开频道以及其关联的私有和存在频道，可以调用 `leave` 方法：
+如果你希望离开频道以及其关联的私有和存在频道，可以调用 `leave` 方法：
 
 ```js
 Echo.leave(`orders.${this.order.id}`);
@@ -1291,7 +1291,7 @@ Echo.leave(`orders.${this.order.id}`);
 <a name="namespaces"></a>
 ### 命名空间
 
-您可能已经注意到，在上面的示例中我们没有为事件类指定完整的 `App\Events` 命名空间。这是因为 Echo 会自动假设事件位于 `App\Events` 命名空间中。不过，您可以在实例化 Echo 时通过传递 `namespace` 配置选项来配置根命名空间：
+你可能已经注意到，在上面的示例中我们没有为事件类指定完整的 `App\Events` 命名空间。这是因为 Echo 会自动假设事件位于 `App\Events` 命名空间中。不过，你可以在实例化 Echo 时通过传递 `namespace` 配置选项来配置根命名空间：
 
 ```js
 window.Echo = new Echo({
@@ -1301,7 +1301,7 @@ window.Echo = new Echo({
 });
 ```
 
-或者，在使用 Echo 订阅事件类时，可以在事件类名称前加上 `.`。这将允许您始终指定完全限定的类名：
+或者，在使用 Echo 订阅事件类时，可以在事件类名称前加上 `.`。这将允许你始终指定完全限定的类名：
 
 ```js
 Echo.channel('orders')
@@ -1355,7 +1355,7 @@ useEcho(
 </script>
 ```
 
-您可以通过向 `useEcho` 提供事件数组来监听多个事件：
+你可以通过向 `useEcho` 提供事件数组来监听多个事件：
 
 ```js
 useEcho(
@@ -1367,7 +1367,7 @@ useEcho(
 );
 ```
 
-您还可以指定广播事件载荷数据的形状，从而提供更好的类型安全性和编辑便利性：
+你还可以指定广播事件载荷数据的形状，从而提供更好的类型安全性和编辑便利性：
 
 ```ts
 type OrderData = {
@@ -1387,7 +1387,7 @@ useEcho<OrderData>(`orders.${orderId}`, "OrderShipmentStatusUpdated", (e) => {
 });
 ```
 
-`useEcho` hook 会在消费组件卸载时自动离开频道；不过，您可以在需要时利用返回的函数以编程方式手动停止/开始监听频道：
+`useEcho` hook 会在消费组件卸载时自动离开频道；不过，你可以在需要时利用返回的函数以编程方式手动停止/开始监听频道：
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1534,7 +1534,7 @@ useEchoPresence("posts", "PostPublished", (e) => {
 <a name="react-vue-connection-status"></a>
 #### 连接状态
 
-您可以使用 `useConnectionStatus` hook 获取当前的 WebSocket 连接状态，它提供响应式状态，在连接状态发生变化时会自动更新：
+你可以使用 `useConnectionStatus` hook 获取当前的 WebSocket 连接状态，它提供响应式状态，在连接状态发生变化时会自动更新：
 
 ```js tab=React
 import { useConnectionStatus } from "@laravel/echo-react";
@@ -1583,7 +1583,7 @@ const status = useConnectionStatus();
 <a name="react-vue-socket-id"></a>
 #### Socket ID
 
-您可以使用 `useSocketId` hook 获取当前的 WebSocket socket ID，它提供一个响应式值，当连接以新的 socket ID 重新连接时会自动更新：
+你可以使用 `useSocketId` hook 获取当前的 WebSocket socket ID，它提供一个响应式值，当连接以新的 socket ID 重新连接时会自动更新：
 
 ```js tab=React
 import { useSocketId } from "@laravel/echo-react";
@@ -1625,9 +1625,9 @@ const socketId = useSocketId();
 <a name="authorizing-presence-channels"></a>
 ### 授权存在频道
 
-所有存在频道同时也是私有频道；因此，用户必须[获得授权才能访问它们](#authorizing-channels)。然而，在为存在频道定义授权回调时，如果用户被授权加入频道，您不应返回 `true`。相反，您应返回一个包含该用户数据的数组。
+所有存在频道同时也是私有频道；因此，用户必须[获得授权才能访问它们](#authorizing-channels)。然而，在为存在频道定义授权回调时，如果用户被授权加入频道，你不应返回 `true`。相反，你应返回一个包含该用户数据的数组。
 
-授权回调返回的数据将可供 JavaScript 应用程序中的存在频道事件监听器使用。如果用户未被授权加入存在频道，您应返回 `false` 或 `null`：
+授权回调返回的数据将可供 JavaScript 应用程序中的存在频道事件监听器使用。如果用户未被授权加入存在频道，你应返回 `false` 或 `null`：
 
 ```php
 use App\Models\User;
@@ -1642,7 +1642,7 @@ Broadcast::channel('chat.{roomId}', function (User $user, int $roomId) {
 <a name="joining-presence-channels"></a>
 ### 加入存在频道
 
-要加入存在频道，可以使用 Echo 的 `join` 方法。`join` 方法会返回一个 `PresenceChannel` 实现，它除了暴露 `listen` 方法外，还允许您订阅 `here`、`joining` 和 `leaving` 事件。
+要加入存在频道，可以使用 Echo 的 `join` 方法。`join` 方法会返回一个 `PresenceChannel` 实现，它除了暴露 `listen` 方法外，还允许你订阅 `here`、`joining` 和 `leaving` 事件。
 
 ```js
 Echo.join(`chat.${roomId}`)
@@ -1681,7 +1681,7 @@ public function broadcastOn(): array
 }
 ```
 
-与其他事件一样，您可以使用 `broadcast` 辅助函数和 `toOthers` 方法将当前用户排除在接收广播之外：
+与其他事件一样，你可以使用 `broadcast` 辅助函数和 `toOthers` 方法将当前用户排除在接收广播之外：
 
 ```php
 broadcast(new NewMessage($message));
@@ -1689,7 +1689,7 @@ broadcast(new NewMessage($message));
 broadcast(new NewMessage($message))->toOthers();
 ```
 
-与其他类型的事件一样，您可以使用 Echo 的 `listen` 方法监听发送到存在频道的事件：
+与其他类型的事件一样，你可以使用 Echo 的 `listen` 方法监听发送到存在频道的事件：
 
 ```js
 Echo.join(`chat.${roomId}`)
@@ -1704,7 +1704,7 @@ Echo.join(`chat.${roomId}`)
 <a name="encrypted-private-channels"></a>
 ## 加密私有频道
 
-私有频道确保只有已授权的用户才能监听频道。然而，事件数据本身仍以明文形式通过您的广播服务传输。使用 Pusher Channels 或 Mercure 时，您可以使用端到端加密的私有频道，以便只有您的应用程序及其已授权的客户端能够读取事件数据。
+私有频道确保只有已授权的用户才能监听频道。然而，事件数据本身仍以明文形式通过你的广播服务传输。使用 Pusher Channels 或 Mercure 时，你可以使用端到端加密的私有频道，以便只有你的应用程序及其已授权的客户端能够读取事件数据。
 
 要开始使用，请为 [Pusher Channels](#pusher-manual-installation) 或 [Mercure](#mercure-manual-installation) 配置加密密钥。然后，从事件的 `broadcastOn` 方法返回一个 `EncryptedPrivateChannel` 实例：
 
@@ -1726,7 +1726,7 @@ public function broadcastOn(): array
 
 加密私有频道的授权方式与私有频道完全相同，因此应用程序 `routes/channels.php` 文件中的 `orders.{orderId}` 授权回调也会授权加密的 `orders.1` 频道。
 
-在 JavaScript 应用程序中，您可以使用 Echo 的 `encryptedPrivate` 方法订阅该频道：
+在 JavaScript 应用程序中，你可以使用 Echo 的 `encryptedPrivate` 方法订阅该频道：
 
 ```js
 Echo.encryptedPrivate(`orders.${orderId}`)
@@ -1735,7 +1735,7 @@ Echo.encryptedPrivate(`orders.${orderId}`)
     });
 ```
 
-使用 Pusher Channels 时，默认的 `pusher-js` 构建不包含解密消息所需的代码。相反，在[配置 Echo](#pusher-client-manual-installation) 时，您应导入 `with-encryption` 构建：
+使用 Pusher Channels 时，默认的 `pusher-js` 构建不包含解密消息所需的代码。相反，在[配置 Echo](#pusher-client-manual-installation) 时，你应导入 `with-encryption` 构建：
 
 ```js
 import Pusher from 'pusher-js/with-encryption';
@@ -1746,13 +1746,13 @@ window.Pusher = Pusher;
 ## 模型广播
 
 > [!NOTE]
-> 在阅读以下关于模型广播的文档之前，我们建议您熟悉 Laravel 模型广播服务的一般概念，以及如何手动创建和监听广播事件。
+> 在阅读以下关于模型广播的文档之前，我们建议你熟悉 Laravel 模型广播服务的一般概念，以及如何手动创建和监听广播事件。
 
 当应用程序的 [Eloquent 模型](/docs/{{version}}/eloquent)被创建、更新或删除时广播事件是很常见的。当然，这可以通过手动[为 Eloquent 模型状态变化定义自定义事件](/docs/{{version}}/eloquent#events)并用 `ShouldBroadcast` 接口标记这些事件来轻松实现。
 
-然而，如果您在应用程序中不将这些事件用于任何其他目的，仅为广播而创建事件类可能会显得繁琐。为解决此问题，Laravel 允许您指示某个 Eloquent 模型自动广播其状态变化。
+然而，如果你在应用程序中不将这些事件用于任何其他目的，仅为广播而创建事件类可能会显得繁琐。为解决此问题，Laravel 允许你指示某个 Eloquent 模型自动广播其状态变化。
 
-要开始使用，您的 Eloquent 模型应使用 `Illuminate\Database\Eloquent\BroadcastsEvents` trait。此外，模型还应定义一个 `broadcastOn` 方法，该方法将返回模型事件应广播到的频道数组：
+要开始使用，你的 Eloquent 模型应使用 `Illuminate\Database\Eloquent\BroadcastsEvents` trait。此外，模型还应定义一个 `broadcastOn` 方法，该方法将返回模型事件应广播到的频道数组：
 
 ```php
 <?php
@@ -1790,9 +1790,9 @@ class Post extends Model
 }
 ```
 
-一旦您的模型包含此 trait 并定义了其广播频道，它就会在模型实例被创建、更新、删除、移入回收站或恢复时开始自动广播事件。
+一旦你的模型包含此 trait 并定义了其广播频道，它就会在模型实例被创建、更新、删除、移入回收站或恢复时开始自动广播事件。
 
-此外，您可能已经注意到，`broadcastOn` 方法接收一个字符串 `$event` 参数。该参数包含模型上发生的事件类型，其值为 `created`、`updated`、`deleted`、`trashed` 或 `restored`。通过检查该变量的值，您可以确定模型针对特定事件应广播到哪些频道（如果有）：
+此外，你可能已经注意到，`broadcastOn` 方法接收一个字符串 `$event` 参数。该参数包含模型上发生的事件类型，其值为 `created`、`updated`、`deleted`、`trashed` 或 `restored`。通过检查该变量的值，你可以确定模型针对特定事件应广播到哪些频道（如果有）：
 
 ```php
 /**
@@ -1812,7 +1812,7 @@ public function broadcastOn(string $event): array
 <a name="customizing-model-broadcasting-event-creation"></a>
 #### 自定义模型广播事件创建
 
-有时，您可能希望自定义 Laravel 如何创建底层的模型广播事件。您可以通过在 Eloquent 模型上定义 `newBroadcastableEvent` 方法来实现。该方法应返回一个 `Illuminate\Database\Eloquent\BroadcastableModelEventOccurred` 实例：
+有时，你可能希望自定义 Laravel 如何创建底层的模型广播事件。你可以通过在 Eloquent 模型上定义 `newBroadcastableEvent` 方法来实现。该方法应返回一个 `Illuminate\Database\Eloquent\BroadcastableModelEventOccurred` 实例：
 
 ```php
 use Illuminate\Database\Eloquent\BroadcastableModelEventOccurred;
@@ -1834,9 +1834,9 @@ protected function newBroadcastableEvent(string $event): BroadcastableModelEvent
 <a name="model-broadcasting-channel-conventions"></a>
 #### 频道约定
 
-您可能已经注意到，上面模型示例中的 `broadcastOn` 方法并未返回 `Channel` 实例，而是直接返回了 Eloquent 模型。如果您的模型的 `broadcastOn` 方法返回了一个 Eloquent 模型实例（或该方法返回的数组中包含它），Laravel 会自动使用模型的类名和主键标识符作为频道名称，为该模型实例化一个私有频道实例。
+你可能已经注意到，上面模型示例中的 `broadcastOn` 方法并未返回 `Channel` 实例，而是直接返回了 Eloquent 模型。如果你的模型的 `broadcastOn` 方法返回了一个 Eloquent 模型实例（或该方法返回的数组中包含它），Laravel 会自动使用模型的类名和主键标识符作为频道名称，为该模型实例化一个私有频道实例。
 
-因此，`id` 为 `1` 的 `App\Models\User` 模型会被转换为名为 `App.Models.User.1` 的 `Illuminate\Broadcasting\PrivateChannel` 实例。当然，除了从模型的 `broadcastOn` 方法返回 Eloquent 模型实例外，您还可以返回完整的 `Channel` 实例，以便完全控制模型的频道名称：
+因此，`id` 为 `1` 的 `App\Models\User` 模型会被转换为名为 `App.Models.User.1` 的 `Illuminate\Broadcasting\PrivateChannel` 实例。当然，除了从模型的 `broadcastOn` 方法返回 Eloquent 模型实例外，你还可以返回完整的 `Channel` 实例，以便完全控制模型的频道名称：
 
 ```php
 use Illuminate\Broadcasting\PrivateChannel;
@@ -1854,13 +1854,13 @@ public function broadcastOn(string $event): array
 }
 ```
 
-如果您计划从模型的 `broadcastOn` 方法显式返回频道实例，可以将 Eloquent 模型实例传递给频道的构造函数。这样做时，Laravel 会使用上面讨论的模型频道约定将 Eloquent 模型转换为频道名称字符串：
+如果你计划从模型的 `broadcastOn` 方法显式返回频道实例，可以将 Eloquent 模型实例传递给频道的构造函数。这样做时，Laravel 会使用上面讨论的模型频道约定将 Eloquent 模型转换为频道名称字符串：
 
 ```php
 return [new Channel($this->user)];
 ```
 
-如果您需要确定模型的频道名称，可以在任何模型实例上调用 `broadcastChannel` 方法。例如，对于 `id` 为 `1` 的 `App\Models\User` 模型，该方法返回字符串 `App.Models.User.1`：
+如果你需要确定模型的频道名称，可以在任何模型实例上调用 `broadcastChannel` 方法。例如，对于 `id` 为 `1` 的 `App\Models\User` 模型，该方法返回字符串 `App.Models.User.1`：
 
 ```php
 $user->broadcastChannel();
@@ -1871,7 +1871,7 @@ $user->broadcastChannel();
 
 由于模型广播事件与应用程序 `App\Events` 目录中的“实际”事件不关联，它们会基于约定分配名称和载荷。Laravel 的约定是使用模型的类名（不包括命名空间）以及触发广播的模型事件名称来广播事件。
 
-因此，例如，对 `App\Models\Post` 模型的更新会以 `PostUpdated` 向您的客户端应用程序广播一个事件，其载荷如下：
+因此，例如，对 `App\Models\Post` 模型的更新会以 `PostUpdated` 向你的客户端应用程序广播一个事件，其载荷如下：
 
 ```json
 {
@@ -1887,7 +1887,7 @@ $user->broadcastChannel();
 
 删除 `App\Models\User` 模型将广播一个名为 `UserDeleted` 的事件。
 
-如果您愿意，可以通过向模型添加 `broadcastAs` 和 `broadcastWith` 方法来定义自定义广播名称和载荷。这些方法接收正在发生的模型事件/操作的名称，允许您为每个模型操作自定义事件的名称和载荷。如果 `broadcastAs` 方法返回 `null`，Laravel 在广播事件时将使用上面讨论的模型广播事件名称约定：
+如果你愿意，可以通过向模型添加 `broadcastAs` 和 `broadcastWith` 方法来定义自定义广播名称和载荷。这些方法接收正在发生的模型事件/操作的名称，允许你为每个模型操作自定义事件的名称和载荷。如果 `broadcastAs` 方法返回 `null`，Laravel 在广播事件时将使用上面讨论的模型广播事件名称约定：
 
 ```php
 /**
@@ -1918,11 +1918,11 @@ public function broadcastWith(string $event): array
 <a name="listening-for-model-broadcasts"></a>
 ### 监听模型广播
 
-在向模型添加了 `BroadcastsEvents` trait 并定义了模型的 `broadcastOn` 方法后，您就可以开始在客户端应用程序中监听广播的模型事件了。在开始之前，您可能希望查阅关于[监听事件](#listening-for-events)的完整文档。
+在向模型添加了 `BroadcastsEvents` trait 并定义了模型的 `broadcastOn` 方法后，你就可以开始在客户端应用程序中监听广播的模型事件了。在开始之前，你可能希望查阅关于[监听事件](#listening-for-events)的完整文档。
 
 首先，使用 `private` 方法获取频道实例，然后调用 `listen` 方法监听指定的事件。通常，传递给 `private` 方法的频道名称应与 Laravel 的[模型广播约定](#model-broadcasting-conventions)相对应。
 
-获得频道实例后，您可以使用 `listen` 方法监听特定事件。由于模型广播事件与应用程序 `App\Events` 目录中的“实际”事件不关联，[事件名称](#model-broadcasting-event-conventions)必须以 `.` 为前缀，以表明它不属于某个特定命名空间。每个模型广播事件都有一个 `model` 属性，其中包含模型的所有可广播属性：
+获得频道实例后，你可以使用 `listen` 方法监听特定事件。由于模型广播事件与应用程序 `App\Events` 目录中的“实际”事件不关联，[事件名称](#model-broadcasting-event-conventions)必须以 `.` 为前缀，以表明它不属于某个特定命名空间。每个模型广播事件都有一个 `model` 属性，其中包含模型的所有可广播属性：
 
 ```js
 Echo.private(`App.Models.User.${this.user.id}`)
@@ -1934,7 +1934,7 @@ Echo.private(`App.Models.User.${this.user.id}`)
 <a name="model-broadcasts-with-react-or-vue"></a>
 #### 使用 React、Vue 或 Svelte
 
-如果您使用的是 React、Vue 或 Svelte，可以使用 Laravel Echo 内置的 `useEchoModel` hook 来轻松监听模型广播：
+如果你使用的是 React、Vue 或 Svelte，可以使用 Laravel Echo 内置的 `useEchoModel` hook 来轻松监听模型广播：
 
 ```js tab=React
 import { useEchoModel } from "@laravel/echo-react";
@@ -1964,7 +1964,7 @@ useEchoModel("App.Models.User", userId, ["UserUpdated"], (e) => {
 </script>
 ```
 
-您还可以指定模型事件载荷数据的形状，从而提供更好的类型安全性和编辑便利性：
+你还可以指定模型事件载荷数据的形状，从而提供更好的类型安全性和编辑便利性：
 
 ```ts
 type User = {
@@ -1983,9 +1983,9 @@ useEchoModel<User, "App.Models.User">("App.Models.User", userId, ["UserUpdated"]
 ## 客户端事件
 
 > [!NOTE]
-> 使用 [Pusher Channels](https://pusher.com/channels) 时，您必须在[应用程序仪表板](https://dashboard.pusher.com/)的“App Settings”部分启用“Client Events”选项，才能发送客户端事件。
+> 使用 [Pusher Channels](https://pusher.com/channels) 时，你必须在[应用程序仪表板](https://dashboard.pusher.com/)的“App Settings”部分启用“Client Events”选项，才能发送客户端事件。
 
-有时，您可能希望向其他已连接的客户端广播事件，而完全不接触您的 Laravel 应用程序。这对于“正在输入”通知之类的情况特别有用，例如您想提醒应用程序的用户，另一位用户正在某个屏幕上输入消息。
+有时，你可能希望向其他已连接的客户端广播事件，而完全不接触你的 Laravel 应用程序。这对于“正在输入”通知之类的情况特别有用，例如你想提醒应用程序的用户，另一位用户正在某个屏幕上输入消息。
 
 要广播客户端事件，可以使用 Echo 的 `whisper` 方法：
 
@@ -2082,9 +2082,9 @@ channel().listenForWhisper('typing', (e) => {
 <a name="notifications"></a>
 ## 通知
 
-通过将事件广播与[通知](/docs/{{version}}/notifications)配对使用，您的 JavaScript 应用程序可以在新通知出现时立即接收它们，而无需刷新页面。在开始之前，请务必阅读有关使用[广播通知频道](/docs/{{version}}/notifications#broadcast-notifications)的文档。
+通过将事件广播与[通知](/docs/{{version}}/notifications)配对使用，你的 JavaScript 应用程序可以在新通知出现时立即接收它们，而无需刷新页面。在开始之前，请务必阅读有关使用[广播通知频道](/docs/{{version}}/notifications#broadcast-notifications)的文档。
 
-在配置通知使用广播频道后，您可以使用 Echo 的 `notification` 方法监听广播事件。请记住，频道名称应与接收通知的实体的类名匹配：
+在配置通知使用广播频道后，你可以使用 Echo 的 `notification` 方法监听广播事件。请记住，频道名称应与接收通知的实体的类名匹配：
 
 ```js tab=JavaScript
 Echo.private(`App.Models.User.${userId}`)
@@ -2132,7 +2132,7 @@ channel().notification((notification) => {
 <a name="stop-listening-for-notifications"></a>
 #### 停止监听通知
 
-如果您希望在不[离开频道](#leaving-a-channel)的情况下停止监听通知，可以使用 `stopListeningForNotification` 方法：
+如果你希望在不[离开频道](#leaving-a-channel)的情况下停止监听通知，可以使用 `stopListeningForNotification` 方法：
 
 ```js
 const callback = (notification) => {

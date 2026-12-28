@@ -60,7 +60,7 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-在 Laravel 中使用 Redis 会话之前，您需要通过 PECL 安装 PhpRedis PHP 扩展，或通过 Composer 安装 `predis/predis` 包。有关配置 Redis 的更多信息，请参阅 Laravel 的 [Redis 文档](/docs/{{version}}/redis#configuration)。
+在 Laravel 中使用 Redis 会话之前，你需要通过 PECL 安装 PhpRedis PHP 扩展，或通过 Composer 安装 `predis/predis` 包。有关配置 Redis 的更多信息，请参阅 Laravel 的 [Redis 文档](/docs/{{version}}/redis#configuration)。
 
 > [!NOTE]
 > `SESSION_CONNECTION` 环境变量，或 `connection` 选项（位于 `session.php` 配置文件中），可用于指定会话存储使用哪个 Redis 连接。
@@ -99,7 +99,7 @@ class UserController extends Controller
 }
 ```
 
-当您从会话中检索某项时，也可以将默认值作为第二个参数传递给 `get` 方法。如果指定键在会话中不存在，则将返回此默认值。如果将闭包作为默认值传递给 `get` 方法，且请求的键不存在，则该闭包将被执行并返回其结果：
+当你从会话中检索某项时，也可以将默认值作为第二个参数传递给 `get` 方法。如果指定键在会话中不存在，则将返回此默认值。如果将闭包作为默认值传递给 `get` 方法，且请求的键不存在，则该闭包将被执行并返回其结果：
 
 ```php
 $value = $request->session()->get('key', 'default');
@@ -112,7 +112,7 @@ $value = $request->session()->get('key', function () {
 <a name="the-global-session-helper"></a>
 #### 全局 Session 辅助函数
 
-您也可以使用全局 `session` PHP 函数来检索和存储会话中的数据。当 `session` 辅助函数以单个字符串参数调用时，它将返回该会话键的值。当以键 / 值对数组调用该辅助函数时，这些值将被存储到会话中：
+你也可以使用全局 `session` PHP 函数来检索和存储会话中的数据。当 `session` 辅助函数以单个字符串参数调用时，它将返回该会话键的值。当以键 / 值对数组调用该辅助函数时，这些值将被存储到会话中：
 
 ```php
 Route::get('/home', function () {
@@ -193,7 +193,7 @@ session(['key' => 'value']);
 <a name="pushing-to-array-session-values"></a>
 #### 推送到数组类型的会话值
 
-`push` 方法可用于将新值推送到数组类型的会话值上。例如，如果 `user.teams` 键包含一个团队名称数组，您可以像这样将新值推送到该数组：
+`push` 方法可用于将新值推送到数组类型的会话值上。例如，如果 `user.teams` 键包含一个团队名称数组，你可以像这样将新值推送到该数组：
 
 ```php
 $request->session()->push('user.teams', 'developers');
@@ -211,7 +211,7 @@ $value = $request->session()->pull('key', 'default');
 <a name="incrementing-and-decrementing-session-values"></a>
 #### 递增和递减会话值
 
-如果会话数据包含一个您希望递增或递减的整数，可以使用 `increment` 和 `decrement` 方法：
+如果会话数据包含一个你希望递增或递减的整数，可以使用 `increment` 和 `decrement` 方法：
 
 ```php
 $request->session()->increment('count');
@@ -226,13 +226,13 @@ $request->session()->decrement('count', $decrementBy = 2);
 <a name="flash-data"></a>
 ### 闪存数据
 
-有时您可能希望为下一次请求在会话中存储项目。您可以使用 `flash` 方法来实现。使用此方法存储在会话中的数据将立即可用，并在后续 HTTP 请求期间也可用。在后续 HTTP 请求之后，闪存的数据将被删除。闪存数据主要用于短期的状态消息：
+有时你可能希望为下一次请求在会话中存储项目。你可以使用 `flash` 方法来实现。使用此方法存储在会话中的数据将立即可用，并在后续 HTTP 请求期间也可用。在后续 HTTP 请求之后，闪存的数据将被删除。闪存数据主要用于短期的状态消息：
 
 ```php
 $request->session()->flash('status', 'Task was successful!');
 ```
 
-如果您需要将闪存数据保留多个请求，可以使用 `reflash` 方法，该方法会将所有闪存数据再保留一个请求。如果只需要保留特定的闪存数据，可以使用 `keep` 方法：
+如果你需要将闪存数据保留多个请求，可以使用 `reflash` 方法，该方法会将所有闪存数据再保留一个请求。如果只需要保留特定的闪存数据，可以使用 `keep` 方法：
 
 ```php
 $request->session()->reflash();
@@ -264,15 +264,15 @@ $request->session()->flush();
 <a name="regenerating-the-session-id"></a>
 ### 重新生成会话 ID
 
-重新生成会话 ID 通常是为了防止恶意用户对您的应用程序利用[会话固定](https://owasp.org/www-community/attacks/Session_fixation)攻击。
+重新生成会话 ID 通常是为了防止恶意用户对你的应用程序利用[会话固定](https://owasp.org/www-community/attacks/Session_fixation)攻击。
 
-如果您使用的是 Laravel [应用程序入门套件](/docs/{{version}}/starter-kits)或 [Laravel Fortify](/docs/{{version}}/fortify) 之一，Laravel 会在认证期间自动重新生成会话 ID；但是，如果您需要手动重新生成会话 ID，可以使用 `regenerate` 方法：
+如果你使用的是 Laravel [应用程序入门套件](/docs/{{version}}/starter-kits)或 [Laravel Fortify](/docs/{{version}}/fortify) 之一，Laravel 会在认证期间自动重新生成会话 ID；但是，如果你需要手动重新生成会话 ID，可以使用 `regenerate` 方法：
 
 ```php
 $request->session()->regenerate();
 ```
 
-如果您需要重新生成会话 ID 并在一条语句中删除会话中的所有数据，可以使用 `invalidate` 方法：
+如果你需要重新生成会话 ID 并在一条语句中删除会话中的所有数据，可以使用 `invalidate` 方法：
 
 ```php
 $request->session()->invalidate();
@@ -283,9 +283,9 @@ $request->session()->invalidate();
 
 Laravel 的会话缓存提供了一种便捷的方式来缓存限定于单个用户会话的数据。与全局应用程序缓存不同，会话缓存数据会自动按会话隔离，并在会话过期或销毁时被清理。会话缓存支持所有熟悉的 [Laravel 缓存方法](/docs/{{version}}/cache)，如 `get`、`put`、`remember`、`forget` 等，但作用域限定于当前会话。
 
-会话缓存非常适合存储临时的、特定于用户的数据，这些数据您希望在同一会话内的多个请求之间持久保存，但不需要永久存储。这包括表单数据、临时计算、API 响应，或任何其他应绑定到特定用户会话的临时数据。
+会话缓存非常适合存储临时的、特定于用户的数据，这些数据你希望在同一会话内的多个请求之间持久保存，但不需要永久存储。这包括表单数据、临时计算、API 响应，或任何其他应绑定到特定用户会话的临时数据。
 
-您可以通过会话上的 `cache` 方法访问会话缓存：
+你可以通过会话上的 `cache` 方法访问会话缓存：
 
 ```php
 $discount = $request->session()->cache()->get('discount');
@@ -301,11 +301,11 @@ $request->session()->cache()->put(
 ## 会话阻塞
 
 > [!WARNING]
-> 要使用会话阻塞，您的应用程序必须使用支持[原子锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动程序。目前，这些缓存驱动程序包括 `memcached`、`dynamodb`、`redis`、`mongodb`（包含在官方 `mongodb/laravel-mongodb` 包中）、`database`、`file` 和 `array` 驱动程序。此外，您不能使用 `cookie` 会话驱动程序。
+> 要使用会话阻塞，你的应用程序必须使用支持[原子锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动程序。目前，这些缓存驱动程序包括 `memcached`、`dynamodb`、`redis`、`mongodb`（包含在官方 `mongodb/laravel-mongodb` 包中）、`database`、`file` 和 `array` 驱动程序。此外，你不能使用 `cookie` 会话驱动程序。
 
-默认情况下，Laravel 允许使用相同会话的请求并发执行。因此，例如，如果您使用 JavaScript HTTP 库向您的应用程序发出两个 HTTP 请求，它们将同时执行。对许多应用程序来说这不是问题；但是，在少数向两个不同的应用程序端点发出并发请求且两者都写入会话的应用程序中，可能会发生会话数据丢失。
+默认情况下，Laravel 允许使用相同会话的请求并发执行。因此，例如，如果你使用 JavaScript HTTP 库向你的应用程序发出两个 HTTP 请求，它们将同时执行。对许多应用程序来说这不是问题；但是，在少数向两个不同的应用程序端点发出并发请求且两者都写入会话的应用程序中，可能会发生会话数据丢失。
 
-为了缓解此问题，Laravel 提供了限制给定会话并发请求的功能。要开始使用，您只需将 `block` 方法链式附加到路由定义上。在此示例中，传入的 `/profile` 端点请求将获取一个会话锁。在此锁被持有期间，任何共享相同会话 ID 的传入 `/profile` 或 `/order` 端点请求都将等待第一个请求执行完成后再继续执行：
+为了缓解此问题，Laravel 提供了限制给定会话并发请求的功能。要开始使用，你只需将 `block` 方法链式附加到路由定义上。在此示例中，传入的 `/profile` 端点请求将获取一个会话锁。在此锁被持有期间，任何共享相同会话 ID 的传入 `/profile` 或 `/order` 端点请求都将等待第一个请求执行完成后再继续执行：
 
 ```php
 Route::post('/profile', function () {
@@ -335,7 +335,7 @@ Route::post('/profile', function () {
 <a name="implementing-the-driver"></a>
 ### 实现驱动程序
 
-如果现有的会话驱动程序都不符合您的应用程序需求，Laravel 允许您编写自己的会话处理器。您的自定义会话驱动程序应实现 PHP 内置的 `SessionHandlerInterface`。此接口只包含几个简单的方法。一个存根的 MongoDB 实现如下所示：
+如果现有的会话驱动程序都不符合你的应用程序需求，Laravel 允许你编写自己的会话处理器。你的自定义会话驱动程序应实现 PHP 内置的 `SessionHandlerInterface`。此接口只包含几个简单的方法。一个存根的 MongoDB 实现如下所示：
 
 ```php
 <?php
@@ -353,16 +353,16 @@ class MongoSessionHandler implements \SessionHandlerInterface
 }
 ```
 
-由于 Laravel 没有包含用于存放您的扩展的默认目录，您可以将它们自由放置在任意位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `MongoSessionHandler`。
+由于 Laravel 没有包含用于存放你的扩展的默认目录，你可以将它们自由放置在任意位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `MongoSessionHandler`。
 
 由于这些方法的用途不太容易理解，以下是每个方法用途的概述：
 
 <div class="content-list" markdown="1">
 
-- `open` 方法通常用于基于文件的会话存储系统。由于 Laravel 附带了 `file` 会话驱动程序，您很少需要在此方法中放置任何内容。您只需将此方法留空即可。
+- `open` 方法通常用于基于文件的会话存储系统。由于 Laravel 附带了 `file` 会话驱动程序，你很少需要在此方法中放置任何内容。你只需将此方法留空即可。
 - `close` 方法与 `open` 方法一样，通常也可以忽略。对于大多数驱动程序，并不需要它。
-- `read` 方法应返回与给定 `$sessionId` 关联的会话数据的字符串版本。在您的驱动程序中检索或存储会话数据时，无需进行任何序列化或其他编码，因为 Laravel 会为您执行序列化。
-- `write` 方法应将给定的 `$data` 字符串写入与 `$sessionId` 关联的某个持久存储系统，例如 MongoDB 或您选择的其他存储系统。同样，您不应执行任何序列化 —— Laravel 已经为您处理好了。
+- `read` 方法应返回与给定 `$sessionId` 关联的会话数据的字符串版本。在你的驱动程序中检索或存储会话数据时，无需进行任何序列化或其他编码，因为 Laravel 会为你执行序列化。
+- `write` 方法应将给定的 `$data` 字符串写入与 `$sessionId` 关联的某个持久存储系统，例如 MongoDB 或你选择的其他存储系统。同样，你不应执行任何序列化 —— Laravel 已经为你处理好了。
 - `destroy` 方法应从持久存储中移除与 `$sessionId` 关联的数据。
 - `gc` 方法应销毁所有早于给定 `$lifetime`（一个秒数）的会话数据。对于像 Memcached 和 Redis 这样的自动过期系统，此方法可以留空。
 
@@ -371,7 +371,7 @@ class MongoSessionHandler implements \SessionHandlerInterface
 <a name="registering-the-driver"></a>
 ### 注册驱动程序
 
-驱动程序实现后，您就可以将其注册到 Laravel。要向 Laravel 的会话后端添加其他驱动程序，可以使用 `Session` [门面](/docs/{{version}}/facades)提供的 `extend` 方法。您应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法。您可以在现有的 `App\Providers\AppServiceProvider` 中执行此操作，也可以创建一个全新的提供者：
+驱动程序实现后，你就可以将其注册到 Laravel。要向 Laravel 的会话后端添加其他驱动程序，可以使用 `Session` [门面](/docs/{{version}}/facades)提供的 `extend` 方法。你应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法。你可以在现有的 `App\Providers\AppServiceProvider` 中执行此操作，也可以创建一个全新的提供者：
 
 ```php
 <?php
@@ -406,4 +406,4 @@ class SessionServiceProvider extends ServiceProvider
 }
 ```
 
-会话驱动程序注册后，您可以使用 `SESSION_DRIVER` 环境变量或在应用程序的 `config/session.php` 配置文件中，将 `mongo` 驱动程序指定为应用程序的会话驱动程序。
+会话驱动程序注册后，你可以使用 `SESSION_DRIVER` 环境变量或在应用程序的 `config/session.php` 配置文件中，将 `mongo` 驱动程序指定为应用程序的会话驱动程序。

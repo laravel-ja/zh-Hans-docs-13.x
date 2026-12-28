@@ -9,7 +9,7 @@
 
 Laravel 及其其他第一方软件包遵循 [语义化版本控制](https://semver.org)。框架的主要版本每年发布一次（约第一季度），而次要版本和补丁版本可能每周发布一次。次要版本和补丁版本**绝不应**包含破坏性变更。
 
-当在您的应用程序或软件包中引用 Laravel 框架或其组件时，您应始终使用诸如 `^13.0` 的版本约束，因为 Laravel 的主要版本确实包含破坏性变更。不过，我们始终致力于确保您能在一天或更短的时间内更新到新的主要版本。
+当在你的应用程序或软件包中引用 Laravel 框架或其组件时，你应始终使用诸如 `^13.0` 的版本约束，因为 Laravel 的主要版本确实包含破坏性变更。不过，我们始终致力于确保你能在一天或更短的时间内更新到新的主要版本。
 
 <a name="named-arguments"></a>
 #### 命名参数
@@ -67,7 +67,7 @@ Laravel 13.x 要求最低 PHP 版本为 8.3。
 
 Laravel 13 引入了第一方 [Laravel AI SDK](https://laravel.com/ai)，为文本生成、工具调用智能体、嵌入、音频、图像以及向量存储集成提供统一的 API。
 
-借助 AI SDK，您可以构建与提供商无关的 AI 功能，同时保持一致的、Laravel 原生的开发者体验。
+借助 AI SDK，你可以构建与提供商无关的 AI 功能，同时保持一致的、Laravel 原生的开发者体验。
 
 例如，只需一次调用即可为基本的智能体发送提示：
 
@@ -91,7 +91,7 @@ $image = Image::of('A donut sitting on the kitchen counter')->generate();
 $rawContent = (string) $image;
 ```
 
-对于语音体验，您可以由文本合成听起来自然的音频，用于助手、旁白和无障碍功能：
+对于语音体验，你可以由文本合成听起来自然的音频，用于助手、旁白和无障碍功能：
 
 ```php
 use Laravel\Ai\Audio;
@@ -101,7 +101,7 @@ $audio = Audio::of('I love coding with Laravel.')->generate();
 $rawContent = (string) $audio;
 ```
 
-而对于语义搜索和检索工作流，您可以直接从字符串生成嵌入：
+而对于语义搜索和检索工作流，你可以直接从字符串生成嵌入：
 
 ```php
 use Illuminate\Support\Str;
@@ -124,7 +124,7 @@ JSON:API 资源处理资源对象序列化、关系包含、稀疏字段集、�
 <a name="queue-routing"></a>
 ### 队列路由
 
-Laravel 13 通过 `Queue::route(...)` 新增了[按类进行队列路由](/docs/{{version}}/queues#queue-routing)，允许您在一个中心位置为特定任务定义默认的队列 / 连接路由规则：
+Laravel 13 通过 `Queue::route(...)` 新增了[按类进行队列路由](/docs/{{version}}/queues#queue-routing)，允许你在一个中心位置为特定任务定义默认的队列 / 连接路由规则：
 
 ```php
 Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
@@ -133,7 +133,7 @@ Queue::route(ProcessPodcast::class, connection: 'redis', queue: 'podcasts');
 <a name="php-attributes"></a>
 ### 扩展的 PHP 属性
 
-Laravel 13 继续在整个框架中扩展第一方 PHP 属性支持，使常见的配置和行为关注点更具声明性，并与您的类和方法就近放置。
+Laravel 13 继续在整个框架中扩展第一方 PHP 属性支持，使常见的配置和行为关注点更具声明性，并与你的类和方法就近放置。
 
 值得注意的新增内容包括控制器和授权属性，例如 [`#[Middleware]`](/docs/{{version}}/controllers#controller-middleware) 和 [`#[Authorize]`](/docs/{{version}}/controllers#authorization-attributes)，以及面向队列的任务控制，例如 [`#[Tries]`](/docs/{{version}}/queues#max-job-attempts-and-timeout)、[`#[Backoff]`](/docs/{{version}}/queues#dealing-with-failed-jobs)、[`#[Timeout]`](/docs/{{version}}/queues#max-job-attempts-and-timeout) 和 [`#[FailOnTimeout]`](/docs/{{version}}/queues#failing-on-timeout)。
 
@@ -161,12 +161,12 @@ class CommentController
 }
 ```
 
-此外，还在 Eloquent、事件、通知、验证、测试以及资源序列化 API 中引入了更多属性，从而在框架的更多领域为您提供一致的属性优先选项。
+此外，还在 Eloquent、事件、通知、验证、测试以及资源序列化 API 中引入了更多属性，从而在框架的更多领域为你提供一致的属性优先选项。
 
 <a name="cache-touch"></a>
 ### 缓存 TTL 扩展
 
-Laravel 现在包含 [`Cache::touch(...)`](/docs/{{version}}/cache)，它允许您延长现有缓存项的 TTL，而无需检索并重新存储其值。
+Laravel 现在包含 [`Cache::touch(...)`](/docs/{{version}}/cache)，它允许你延长现有缓存项的 TTL，而无需检索并重新存储其值。
 
 <a name="semantic-search"></a>
 ### 语义 / 向量搜索
@@ -175,7 +175,7 @@ Laravel 13 深化了它的语义搜索体系，提供原生向量查询支持、
 
 这些功能使构建使用 PostgreSQL + `pgvector` 的 AI 驱动搜索体验变得简单直接，包括对直接从字符串生成的嵌入进行相似度搜索。
 
-例如，您可以直接从查询构造器运行语义相似度搜索：
+例如，你可以直接从查询构造器运行语义相似度搜索：
 
 ```php
 $documents = DB::table('documents')

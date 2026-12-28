@@ -33,11 +33,11 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel Prompts](https://github.com/laravel/prompts) 是一个 PHP 包，用于为您的命令行应用程序添加美观且用户友好的表单，并提供类似浏览器的功能，包括占位符文本和验证。
+[Laravel Prompts](https://github.com/laravel/prompts) 是一个 PHP 包，用于为你的命令行应用程序添加美观且用户友好的表单，并提供类似浏览器的功能，包括占位符文本和验证。
 
 <img src="https://laravel.com/img/docs/prompts-example.png">
 
-Laravel Prompts 非常适合在您的 [Artisan 控制台命令](/docs/{{version}}/artisan#writing-commands)中接收用户输入，但它也可以用于任何命令行 PHP 项目。
+Laravel Prompts 非常适合在你的 [Artisan 控制台命令](/docs/{{version}}/artisan#writing-commands)中接收用户输入，但它也可以用于任何命令行 PHP 项目。
 
 > [!NOTE]
 > Laravel Prompts 支持 macOS、Linux 以及带 WSL 的 Windows。有关更多信息，请参阅我们关于[不受支持的环境与回退](#fallbacks)的文档。
@@ -47,7 +47,7 @@ Laravel Prompts 非常适合在您的 [Artisan 控制台命令](/docs/{{version}
 
 Laravel Prompts 已随 Laravel 的最新版本一同提供。
 
-您也可以使用 Composer 包管理器将 Laravel Prompts 安装到您的其他 PHP 项目中：
+你也可以使用 Composer 包管理器将 Laravel Prompts 安装到你的其他 PHP 项目中：
 
 ```shell
 composer require laravel/prompts
@@ -67,7 +67,7 @@ use function Laravel\Prompts\text;
 $name = text('What is your name?');
 ```
 
-您还可以包含占位符文本、默认值以及信息提示：
+你还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = text(
@@ -81,7 +81,7 @@ $name = text(
 <a name="text-required"></a>
 #### 必填值
 
-如果您要求必须输入值，可以传递 `required` 参数：
+如果你要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $name = text(
@@ -90,7 +90,7 @@ $name = text(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $name = text(
@@ -102,7 +102,7 @@ $name = text(
 <a name="text-validation"></a>
 #### 额外验证
 
-最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
+最后，如果你想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $name = text(
@@ -117,7 +117,7 @@ $name = text(
 
 该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
+或者，你可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $name = text(
@@ -137,7 +137,7 @@ use function Laravel\Prompts\textarea;
 $story = textarea('Tell me a story.');
 ```
 
-您还可以包含占位符文本、默认值以及信息提示：
+你还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $story = textarea(
@@ -150,7 +150,7 @@ $story = textarea(
 <a name="textarea-required"></a>
 #### 必填值
 
-如果您要求必须输入值，可以传递 `required` 参数：
+如果你要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $story = textarea(
@@ -159,7 +159,7 @@ $story = textarea(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $story = textarea(
@@ -171,7 +171,7 @@ $story = textarea(
 <a name="textarea-validation"></a>
 #### 额外验证
 
-最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
+最后，如果你想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $story = textarea(
@@ -186,7 +186,7 @@ $story = textarea(
 
 该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
+或者，你可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $story = textarea(
@@ -206,7 +206,7 @@ use function Laravel\Prompts\number;
 $number = number('How many copies would you like?');
 ```
 
-您还可以包含占位符文本、默认值以及信息提示：
+你还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = number(
@@ -220,7 +220,7 @@ $name = number(
 <a name="number-required"></a>
 #### 必填值
 
-如果您要求必须输入值，可以传递 `required` 参数：
+如果你要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $copies = number(
@@ -229,7 +229,7 @@ $copies = number(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $copies = number(
@@ -241,7 +241,7 @@ $copies = number(
 <a name="number-validation"></a>
 #### 额外验证
 
-最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
+最后，如果你想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $copies = number(
@@ -256,7 +256,7 @@ $copies = number(
 
 该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
+或者，你可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $copies = number(
@@ -276,7 +276,7 @@ use function Laravel\Prompts\password;
 $password = password('What is your password?');
 ```
 
-您还可以包含占位符文本和信息提示：
+你还可以包含占位符文本和信息提示：
 
 ```php
 $password = password(
@@ -289,7 +289,7 @@ $password = password(
 <a name="password-required"></a>
 #### 必填值
 
-如果您要求必须输入值，可以传递 `required` 参数：
+如果你要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $password = password(
@@ -298,7 +298,7 @@ $password = password(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $password = password(
@@ -310,7 +310,7 @@ $password = password(
 <a name="password-validation"></a>
 #### 额外验证
 
-最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
+最后，如果你想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $password = password(
@@ -324,7 +324,7 @@ $password = password(
 
 该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
+或者，你可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $password = password(
@@ -336,7 +336,7 @@ $password = password(
 <a name="confirm"></a>
 ### 确认
 
-如果您需要向用户请求“是或否”确认，可以使用 `confirm` 函数。用户可以使用方向键，或按 `y` 或 `n` 来选择其响应。该函数将返回 `true` 或 `false`。
+如果你需要向用户请求“是或否”确认，可以使用 `confirm` 函数。用户可以使用方向键，或按 `y` 或 `n` 来选择其响应。该函数将返回 `true` 或 `false`。
 
 ```php
 use function Laravel\Prompts\confirm;
@@ -344,7 +344,7 @@ use function Laravel\Prompts\confirm;
 $confirmed = confirm('Do you accept the terms?');
 ```
 
-您还可以包含默认值、为“是”和“否”标签自定义的措辞，以及信息提示：
+你还可以包含默认值、为“是”和“否”标签自定义的措辞，以及信息提示：
 
 ```php
 $confirmed = confirm(
@@ -359,7 +359,7 @@ $confirmed = confirm(
 <a name="confirm-required"></a>
 #### 要求选择“是”
 
-如有必要，您可以通过传递 `required` 参数来要求用户选择“是”：
+如有必要，你可以通过传递 `required` 参数来要求用户选择“是”：
 
 ```php
 $confirmed = confirm(
@@ -368,7 +368,7 @@ $confirmed = confirm(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $confirmed = confirm(
@@ -380,7 +380,7 @@ $confirmed = confirm(
 <a name="select"></a>
 ### 选择
 
-如果您需要用户从预定义的一组选项中进行选择，可以使用 `select` 函数：
+如果你需要用户从预定义的一组选项中进行选择，可以使用 `select` 函数：
 
 ```php
 use function Laravel\Prompts\select;
@@ -391,7 +391,7 @@ $role = select(
 );
 ```
 
-您还可以指定默认选项和信息提示：
+你还可以指定默认选项和信息提示：
 
 ```php
 $role = select(
@@ -402,7 +402,7 @@ $role = select(
 );
 ```
 
-您还可以向 `options` 参数传递关联数组，这样返回的将是所选选项的键而不是其值：
+你还可以向 `options` 参数传递关联数组，这样返回的将是所选选项的键而不是其值：
 
 ```php
 $role = select(
@@ -416,7 +416,7 @@ $role = select(
 );
 ```
 
-列表开始滚动之前最多显示五个选项。您可以通过传递 `scroll` 参数来自定义此行为：
+列表开始滚动之前最多显示五个选项。你可以通过传递 `scroll` 参数来自定义此行为：
 
 ```php
 $role = select(
@@ -448,7 +448,7 @@ $role = select(
 );
 ```
 
-如果信息不依赖于高亮选项，您也可以向 `info` 参数传递静态字符串：
+如果信息不依赖于高亮选项，你也可以向 `info` 参数传递静态字符串：
 
 ```php
 $role = select(
@@ -461,7 +461,7 @@ $role = select(
 <a name="select-validation"></a>
 #### 额外验证
 
-与其他提示函数不同，`select` 函数不接受 `required` 参数，因为不可能什么都不选。但是，如果您需要显示某个选项但阻止其被选中，可以向 `validate` 参数传递闭包：
+与其他提示函数不同，`select` 函数不接受 `required` 参数，因为不可能什么都不选。但是，如果你需要显示某个选项但阻止其被选中，可以向 `validate` 参数传递闭包：
 
 ```php
 $role = select(
@@ -483,7 +483,7 @@ $role = select(
 <a name="multiselect"></a>
 ### 多选
 
-如果您需要用户能够选择多个选项，可以使用 `multiselect` 函数：
+如果你需要用户能够选择多个选项，可以使用 `multiselect` 函数：
 
 ```php
 use function Laravel\Prompts\multiselect;
@@ -494,7 +494,7 @@ $permissions = multiselect(
 );
 ```
 
-您还可以指定默认选项和信息提示：
+你还可以指定默认选项和信息提示：
 
 ```php
 use function Laravel\Prompts\multiselect;
@@ -507,7 +507,7 @@ $permissions = multiselect(
 );
 ```
 
-您还可以向 `options` 参数传递关联数组，以返回所选选项的键而不是它们的值：
+你还可以向 `options` 参数传递关联数组，以返回所选选项的键而不是它们的值：
 
 ```php
 $permissions = multiselect(
@@ -522,7 +522,7 @@ $permissions = multiselect(
 );
 ```
 
-列表开始滚动之前最多显示五个选项。您可以通过传递 `scroll` 参数来自定义此行为：
+列表开始滚动之前最多显示五个选项。你可以通过传递 `scroll` 参数来自定义此行为：
 
 ```php
 $categories = multiselect(
@@ -559,7 +559,7 @@ $permissions = multiselect(
 <a name="multiselect-required"></a>
 #### 要求提供值
 
-默认情况下，用户可以选择零个或多个选项。您可以传递 `required` 参数来强制要求至少选择一个选项：
+默认情况下，用户可以选择零个或多个选项。你可以传递 `required` 参数来强制要求至少选择一个选项：
 
 ```php
 $categories = multiselect(
@@ -569,7 +569,7 @@ $categories = multiselect(
 );
 ```
 
-如果您想自定义验证消息，可以向 `required` 参数提供一个字符串：
+如果你想自定义验证消息，可以向 `required` 参数提供一个字符串：
 
 ```php
 $categories = multiselect(
@@ -582,7 +582,7 @@ $categories = multiselect(
 <a name="multiselect-validation"></a>
 #### 额外验证
 
-如果您需要显示某个选项但阻止其被选中，可以向 `validate` 参数传递闭包：
+如果你需要显示某个选项但阻止其被选中，可以向 `validate` 参数传递闭包：
 
 ```php
 $permissions = multiselect(
@@ -612,7 +612,7 @@ use function Laravel\Prompts\suggest;
 $name = suggest('What is your name?', ['Taylor', 'Dayle']);
 ```
 
-或者，您可以将闭包作为第二个参数传递给 `suggest` 函数。每次用户输入字符时都会调用该闭包。该闭包应接受一个包含用户目前输入内容的字符串参数，并返回一个用于自动补全的选项数组：
+或者，你可以将闭包作为第二个参数传递给 `suggest` 函数。每次用户输入字符时都会调用该闭包。该闭包应接受一个包含用户目前输入内容的字符串参数，并返回一个用于自动补全的选项数组：
 
 ```php
 $name = suggest(
@@ -622,7 +622,7 @@ $name = suggest(
 );
 ```
 
-您还可以包含占位符文本、默认值以及信息提示：
+你还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = suggest(
@@ -654,7 +654,7 @@ $name = suggest(
 <a name="suggest-required"></a>
 #### 必填值
 
-如果您要求必须输入值，可以传递 `required` 参数：
+如果你要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $name = suggest(
@@ -664,7 +664,7 @@ $name = suggest(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $name = suggest(
@@ -677,7 +677,7 @@ $name = suggest(
 <a name="suggest-validation"></a>
 #### 额外验证
 
-最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
+最后，如果你想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $name = suggest(
@@ -693,7 +693,7 @@ $name = suggest(
 
 该闭包将接收已输入的值，并且可以返回错误消息，或者在验证通过时返回 `null`。
 
-或者，您可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
+或者，你可以利用 Laravel [验证器](/docs/{{version}}/validation)的强大功能。为此，请向 `validate` 参数提供一个数组，其中包含属性名称和所需的验证规则：
 
 ```php
 $name = suggest(
@@ -706,7 +706,7 @@ $name = suggest(
 <a name="search"></a>
 ### 搜索
 
-如果您有很多选项供用户选择，`search` 函数允许用户输入搜索查询来筛选结果，然后使用方向键选择选项：
+如果你有很多选项供用户选择，`search` 函数允许用户输入搜索查询来筛选结果，然后使用方向键选择选项：
 
 ```php
 use function Laravel\Prompts\search;
@@ -719,9 +719,9 @@ $id = search(
 );
 ```
 
-该闭包将接收用户目前输入的文本，并且必须返回一个选项数组。如果您返回关联数组，则会返回所选选项的键，否则将返回其值。
+该闭包将接收用户目前输入的文本，并且必须返回一个选项数组。如果你返回关联数组，则会返回所选选项的键，否则将返回其值。
 
-当筛选数组并且打算返回值时，您应该使用 `array_values` 函数或 `values` Collection 方法，以确保数组不会变成关联数组：
+当筛选数组并且打算返回值时，你应该使用 `array_values` 函数或 `values` Collection 方法，以确保数组不会变成关联数组：
 
 ```php
 $names = collect(['Taylor', 'Abigail']);
@@ -735,7 +735,7 @@ $selected = search(
 );
 ```
 
-您还可以包含占位符文本和信息提示：
+你还可以包含占位符文本和信息提示：
 
 ```php
 $id = search(
@@ -748,7 +748,7 @@ $id = search(
 );
 ```
 
-列表开始滚动之前最多显示五个选项。您可以通过传递 `scroll` 参数来自定义此行为：
+列表开始滚动之前最多显示五个选项。你可以通过传递 `scroll` 参数来自定义此行为：
 
 ```php
 $id = search(
@@ -778,7 +778,7 @@ $id = search(
 <a name="search-validation"></a>
 #### 额外验证
 
-如果您想执行额外的验证逻辑，可以向 `validate` 参数传递闭包：
+如果你想执行额外的验证逻辑，可以向 `validate` 参数传递闭包：
 
 ```php
 $id = search(
@@ -801,7 +801,7 @@ $id = search(
 <a name="multisearch"></a>
 ### 多选搜索
 
-如果您有很多可搜索的选项，并且需要用户能够选择多个项目，`multisearch` 函数允许用户输入搜索查询来筛选结果，然后使用方向键和空格键选择选项：
+如果你有很多可搜索的选项，并且需要用户能够选择多个项目，`multisearch` 函数允许用户输入搜索查询来筛选结果，然后使用方向键和空格键选择选项：
 
 ```php
 use function Laravel\Prompts\multisearch;
@@ -814,9 +814,9 @@ $ids = multisearch(
 );
 ```
 
-该闭包将接收用户目前输入的文本，并且必须返回一个选项数组。如果您返回关联数组，则会返回所选选项的键；否则将返回它们的值。
+该闭包将接收用户目前输入的文本，并且必须返回一个选项数组。如果你返回关联数组，则会返回所选选项的键；否则将返回它们的值。
 
-当筛选数组并且打算返回值时，您应该使用 `array_values` 函数或 `values` Collection 方法，以确保数组不会变成关联数组：
+当筛选数组并且打算返回值时，你应该使用 `array_values` 函数或 `values` Collection 方法，以确保数组不会变成关联数组：
 
 ```php
 $names = collect(['Taylor', 'Abigail']);
@@ -830,7 +830,7 @@ $selected = multisearch(
 );
 ```
 
-您还可以包含占位符文本和信息提示：
+你还可以包含占位符文本和信息提示：
 
 ```php
 $ids = multisearch(
@@ -843,7 +843,7 @@ $ids = multisearch(
 );
 ```
 
-列表开始滚动之前最多显示五个选项。您可以通过提供 `scroll` 参数来自定义此行为：
+列表开始滚动之前最多显示五个选项。你可以通过提供 `scroll` 参数来自定义此行为：
 
 ```php
 $ids = multisearch(
@@ -873,7 +873,7 @@ $ids = multisearch(
 <a name="multisearch-required"></a>
 #### 要求提供值
 
-默认情况下，用户可以选择零个或多个选项。您可以传递 `required` 参数来强制要求至少选择一个选项：
+默认情况下，用户可以选择零个或多个选项。你可以传递 `required` 参数来强制要求至少选择一个选项：
 
 ```php
 $ids = multisearch(
@@ -885,7 +885,7 @@ $ids = multisearch(
 );
 ```
 
-如果您想自定义验证消息，也可以向 `required` 参数提供一个字符串：
+如果你想自定义验证消息，也可以向 `required` 参数提供一个字符串：
 
 ```php
 $ids = multisearch(
@@ -900,7 +900,7 @@ $ids = multisearch(
 <a name="multisearch-validation"></a>
 #### 额外验证
 
-如果您想执行额外的验证逻辑，可以向 `validate` 参数传递闭包：
+如果你想执行额外的验证逻辑，可以向 `validate` 参数传递闭包：
 
 ```php
 $ids = multisearch(
@@ -945,7 +945,7 @@ $name = autocomplete(
 );
 ```
 
-您还可以包含占位符文本、默认值以及信息提示：
+你还可以包含占位符文本、默认值以及信息提示：
 
 ```php
 $name = autocomplete(
@@ -960,7 +960,7 @@ $name = autocomplete(
 <a name="autocomplete-closure"></a>
 #### 动态选项
 
-您还可以传递闭包，根据用户的输入动态生成选项。每次用户输入字符时都会调用该闭包，它应返回一个用于自动补全的选项数组：
+你还可以传递闭包，根据用户的输入动态生成选项。每次用户输入字符时都会调用该闭包，它应返回一个用于自动补全的选项数组：
 
 ```php
 $file = autocomplete(
@@ -975,7 +975,7 @@ $file = autocomplete(
 <a name="autocomplete-required"></a>
 #### 必填值
 
-如果您要求必须输入值，可以传递 `required` 参数：
+如果你要求必须输入值，可以传递 `required` 参数：
 
 ```php
 $name = autocomplete(
@@ -985,7 +985,7 @@ $name = autocomplete(
 );
 ```
 
-如果您想自定义验证消息，也可以传递一个字符串：
+如果你想自定义验证消息，也可以传递一个字符串：
 
 ```php
 $name = autocomplete(
@@ -998,7 +998,7 @@ $name = autocomplete(
 <a name="autocomplete-validation"></a>
 #### 额外验证
 
-最后，如果您想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
+最后，如果你想执行额外的验证逻辑，可以向 `validate` 参数传递一个闭包：
 
 ```php
 $name = autocomplete(
@@ -1017,7 +1017,7 @@ $name = autocomplete(
 <a name="transforming-input-before-validation"></a>
 ## 在验证前转换输入
 
-有时您可能希望在验证发生之前转换提示输入。例如，您可能希望从提供的字符串中移除空白。为此，许多提示函数都提供了 `transform` 参数，它接受一个闭包：
+有时你可能希望在验证发生之前转换提示输入。例如，你可能希望从提供的字符串中移除空白。为此，许多提示函数都提供了 `transform` 参数，它接受一个闭包：
 
 ```php
 $name = text(
@@ -1034,7 +1034,7 @@ $name = text(
 <a name="forms"></a>
 ## 表单
 
-通常，您会有多个提示依次显示，以在执行其他操作之前收集信息。您可以使用 `form` 函数创建一组分组的提示供用户填写：
+通常，你会有多个提示依次显示，以在执行其他操作之前收集信息。你可以使用 `form` 函数创建一组分组的提示供用户填写：
 
 ```php
 use function Laravel\Prompts\form;
@@ -1046,7 +1046,7 @@ $responses = form()
     ->submit();
 ```
 
-`submit` 方法将返回一个以数字索引的数组，其中包含表单中所有提示的响应。但是，您可以通过 `name` 参数为每个提示提供一个名称。当提供了名称时，可以通过该名称访问指定提示的响应：
+`submit` 方法将返回一个以数字索引的数组，其中包含表单中所有提示的响应。但是，你可以通过 `name` 参数为每个提示提供一个名称。当提供了名称时，可以通过该名称访问指定提示的响应：
 
 ```php
 use App\Models\User;
@@ -1070,7 +1070,7 @@ User::create([
 
 使用 `form` 函数的主要好处是用户能够使用 `CTRL + U` 返回表单中的上一个提示。这使用户可以修正错误或更改选择，而无需取消并重新开始整个表单。
 
-如果您需要对表单中的提示进行更细粒度的控制，可以调用 `add` 方法，而不是直接调用某个提示函数。`add` 方法会接收用户提供的所有先前响应：
+如果你需要对表单中的提示进行更细粒度的控制，可以调用 `add` 方法，而不是直接调用某个提示函数。`add` 方法会接收用户提供的所有先前响应：
 
 ```php
 use function Laravel\Prompts\form;
@@ -1112,7 +1112,7 @@ callout(
 );
 ```
 
-您可以传递 `warning` 或 `error` 作为 `type` 参数来更改标注框的视觉样式：
+你可以传递 `warning` 或 `error` 作为 `type` 参数来更改标注框的视觉样式：
 
 ```php
 callout(
@@ -1141,7 +1141,7 @@ callout(
 <a name="callout-rich-content"></a>
 #### 富内容
 
-除了传递字符串，您还可以传递由字符串和元素组成的数组来构建丰富的结构化标注框。`Element` 类提供了用于创建标题、无序列表、有序列表、键值列表和链接的工厂方法：
+除了传递字符串，你还可以传递由字符串和元素组成的数组来构建丰富的结构化标注框。`Element` 类提供了用于创建标题、无序列表、有序列表、键值列表和链接的工厂方法：
 
 ```php
 use Laravel\Prompts\Elements\Element;
@@ -1165,7 +1165,7 @@ callout('Deployment Summary', [
 ]);
 ```
 
-您也可以使用 `Element::keyValueList` 来显示带标签的数据：
+你也可以使用 `Element::keyValueList` 来显示带标签的数据：
 
 ```php
 callout('Database Connection Failed', [
@@ -1179,7 +1179,7 @@ callout('Database Connection Failed', [
 ], type: 'error');
 ```
 
-`Element::link` 方法会在支持 [OSC 8](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda) 的终端中创建可点击的超链接。您可以只提供 URL，或提供带有自定义标签的 URL：
+`Element::link` 方法会在支持 [OSC 8](https://gist.github.com/egmontkob/eb114294efbcd5adb1944c9f3cb5feda) 的终端中创建可点击的超链接。你可以只提供 URL，或提供带有自定义标签的 URL：
 
 ```php
 callout('Server Health Check', [
@@ -1195,7 +1195,7 @@ callout('Server Health Check', [
 <a name="tables"></a>
 ## 表格
 
-`table` 函数使显示多行多列的数据变得简单。您只需提供表的列名和数据即可：
+`table` 函数使显示多行多列的数据变得简单。你只需提供表的列名和数据即可：
 
 ```php
 use function Laravel\Prompts\table;
@@ -1240,7 +1240,7 @@ $users = progress(
 
 `progress` 函数的作用类似于 map 函数，它将返回一个数组，其中包含回调每次迭代的返回值。
 
-回调也可以接受 `Laravel\Prompts\Progress` 实例，允许您在每次迭代时修改标签和提示：
+回调也可以接受 `Laravel\Prompts\Progress` 实例，允许你在每次迭代时修改标签和提示：
 
 ```php
 $users = progress(
@@ -1257,7 +1257,7 @@ $users = progress(
 );
 ```
 
-有时，您可能需要对进度条的推进方式进行更多手动控制。首先，定义进程将迭代的总步数。然后，在处理每个项目后通过 `advance` 方法推进进度条：
+有时，你可能需要对进度条的推进方式进行更多手动控制。首先，定义进程将迭代的总步数。然后，在处理每个项目后通过 `advance` 方法推进进度条：
 
 ```php
 $progress = progress(label: 'Updating users', steps: 10);
@@ -1291,7 +1291,7 @@ task(
 );
 ```
 
-该回调会接收一个 `Logger` 实例，您可以使用它在任务的输出区域中显示日志行、状态消息和流式文本。
+该回调会接收一个 `Logger` 实例，你可以使用它在任务的输出区域中显示日志行、状态消息和流式文本。
 
 > [!WARNING]
 > `task` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展来为旋转指示器制作动画。当此扩展不可用时，将改为显示任务的静态版本。
@@ -1316,7 +1316,7 @@ task(
 <a name="task-status-messages"></a>
 #### 状态消息
 
-您可以使用 `success`、`warning` 和 `error` 方法来显示状态消息。这些消息会作为稳定的高亮消息显示在滚动日志区域的上方：
+你可以使用 `success`、`warning` 和 `error` 方法来显示状态消息。这些消息会作为稳定的高亮消息显示在滚动日志区域的上方：
 
 ```php
 task(
@@ -1340,7 +1340,7 @@ task(
 <a name="task-label"></a>
 #### 更新标签
 
-`label` 方法允许您在任务运行时更新其标签：
+`label` 方法允许你在任务运行时更新其标签：
 
 ```php
 task(
@@ -1374,7 +1374,7 @@ task(
 );
 ```
 
-您也可以通过 `subLabel` 参数提供初始子标签：
+你也可以通过 `subLabel` 参数提供初始子标签：
 
 ```php
 task(
@@ -1389,7 +1389,7 @@ task(
 <a name="task-streaming"></a>
 #### 流式文本
 
-对于逐步产生输出的进程（例如 AI 生成的响应），`partial` 方法允许您逐词或逐块地流式传输文本。流完成后，调用 `commitPartial` 以完成输出：
+对于逐步产生输出的进程（例如 AI 生成的响应），`partial` 方法允许你逐词或逐块地流式传输文本。流完成后，调用 `commitPartial` 以完成输出：
 
 ```php
 task(
@@ -1407,7 +1407,7 @@ task(
 <a name="task-limit"></a>
 #### 自定义输出限制
 
-默认情况下，任务最多显示 10 行滚动输出。您可以通过 `limit` 参数自定义此设置：
+默认情况下，任务最多显示 10 行滚动输出。你可以通过 `limit` 参数自定义此设置：
 
 ```php
 task(
@@ -1422,7 +1422,7 @@ task(
 <a name="task-keep-summary"></a>
 #### 保留摘要
 
-默认情况下，回调完成后任务的输出会被擦除。如果您希望在任务完成后仍在屏幕上保留状态消息，可以传递 `keepSummary` 参数：
+默认情况下，回调完成后任务的输出会被擦除。如果你希望在任务完成后仍在屏幕上保留状态消息，可以传递 `keepSummary` 参数：
 
 ```php
 task(
@@ -1490,7 +1490,7 @@ clear();
 <a name="terminal-width"></a>
 #### 终端宽度
 
-如果任何标签、选项或验证消息的长度超过用户终端的“列”数，它将被自动截断以适应。如果您的用户可能使用较窄的终端，请考虑尽量减少这些字符串的长度。通常安全的最大长度为 74 个字符，以支持 80 个字符宽的终端。
+如果任何标签、选项或验证消息的长度超过用户终端的“列”数，它将被自动截断以适应。如果你的用户可能使用较窄的终端，请考虑尽量减少这些字符串的长度。通常安全的最大长度为 74 个字符，以支持 80 个字符宽的终端。
 
 <a name="terminal-height"></a>
 #### 终端高度
@@ -1505,12 +1505,12 @@ Laravel Prompts 支持 macOS、Linux 以及带 WSL 的 Windows。由于 Windows 
 因此，Laravel Prompts 支持回退到替代实现，例如 [Symfony Console Question Helper](https://symfony.com/doc/current/components/console/helpers/questionhelper.html)。
 
 > [!NOTE]
-> 在 Laravel 框架中使用 Laravel Prompts 时，每个提示的回退都已为您配置好，并将自动在不受支持的环境中启用。
+> 在 Laravel 框架中使用 Laravel Prompts 时，每个提示的回退都已为你配置好，并将自动在不受支持的环境中启用。
 
 <a name="fallback-conditions"></a>
 #### 回退条件
 
-如果您没有使用 Laravel，或者需要自定义何时使用回退行为，可以向 `Prompt` 类上的 `fallbackWhen` 静态方法传递一个布尔值：
+如果你没有使用 Laravel，或者需要自定义何时使用回退行为，可以向 `Prompt` 类上的 `fallbackWhen` 静态方法传递一个布尔值：
 
 ```php
 use Laravel\Prompts\Prompt;
@@ -1523,7 +1523,7 @@ Prompt::fallbackWhen(
 <a name="fallback-behavior"></a>
 #### 回退行为
 
-如果您没有使用 Laravel，或者需要自定义回退行为，可以向每个提示类上的 `fallbackUsing` 静态方法传递一个闭包：
+如果你没有使用 Laravel，或者需要自定义回退行为，可以向每个提示类上的 `fallbackUsing` 静态方法传递一个闭包：
 
 ```php
 use Laravel\Prompts\TextPrompt;
@@ -1560,7 +1560,7 @@ TextPrompt::fallbackUsing(function (TextPrompt $prompt) use ($input, $output) {
 <a name="testing"></a>
 ## 测试
 
-Laravel 提供了多种方法用于测试您的命令是否显示预期的提示消息：
+Laravel 提供了多种方法用于测试你的命令是否显示预期的提示消息：
 
 ```php tab=Pest
 test('report generation', function () {

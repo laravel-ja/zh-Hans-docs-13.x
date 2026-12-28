@@ -27,22 +27,22 @@
 <a name="introduction"></a>
 ## 简介
 
-迁移就像是数据库的版本控制，允许您的团队定义和共享应用程序的数据库 schema 定义。如果您曾经在从源代码控制中拉取更改后，不得不让队友手动向其本地数据库 schema 添加列，那么您就遇到了数据库迁移所解决的问题。
+迁移就像是数据库的版本控制，允许你的团队定义和共享应用程序的数据库 schema 定义。如果你曾经在从源代码控制中拉取更改后，不得不让队友手动向其本地数据库 schema 添加列，那么你就遇到了数据库迁移所解决的问题。
 
 Laravel 的 `Schema` [门面](/docs/{{version}}/facades)提供与数据库无关的支持，用于在 Laravel 支持的所有数据库系统上创建和操作表。通常，迁移会使用此门面来创建和修改数据库表和列。
 
 <a name="generating-migrations"></a>
 ## 生成迁移
 
-您可以使用 `make:migration` [Artisan 命令](/docs/{{version}}/artisan)来生成数据库迁移。新的迁移将放置在 `database/migrations` 目录中。每个迁移文件名都包含一个时间戳，使 Laravel 能够确定迁移的顺序：
+你可以使用 `make:migration` [Artisan 命令](/docs/{{version}}/artisan)来生成数据库迁移。新的迁移将放置在 `database/migrations` 目录中。每个迁移文件名都包含一个时间戳，使 Laravel 能够确定迁移的顺序：
 
 ```shell
 php artisan make:migration create_flights_table
 ```
 
-Laravel 将使用迁移的名称来尝试推测表名，以及该迁移是否将创建新表。如果 Laravel 能够从迁移名称中确定表名，Laravel 会在生成的迁移文件中预填充指定的表。否则，您只需在迁移文件中手动指定表。
+Laravel 将使用迁移的名称来尝试推测表名，以及该迁移是否将创建新表。如果 Laravel 能够从迁移名称中确定表名，Laravel 会在生成的迁移文件中预填充指定的表。否则，你只需在迁移文件中手动指定表。
 
-如果您想为生成的迁移指定自定义路径，可以在执行 `make:migration` 命令时使用 `--path` 选项。给定的路径应相对于应用程序的基础路径。
+如果你想为生成的迁移指定自定义路径，可以在执行 `make:migration` 命令时使用 `--path` 选项。给定的路径应相对于应用程序的基础路径。
 
 > [!NOTE]
 > 可以使用[存根发布](/docs/{{version}}/artisan#stub-customization)自定义迁移存根。
@@ -50,7 +50,7 @@ Laravel 将使用迁移的名称来尝试推测表名，以及该迁移是否将
 <a name="squashing-migrations"></a>
 ### 压缩迁移
 
-在构建应用程序时，您可能会随着时间的推移积累越来越多的迁移。这可能会导致您的 `database/migrations` 目录变得臃肿，其中可能包含数百个迁移。如果您愿意，可以将迁移“压缩”为一个 SQL 文件。要开始使用，请执行 `schema:dump` 命令：
+在构建应用程序时，你可能会随着时间的推移积累越来越多的迁移。这可能会导致你的 `database/migrations` 目录变得臃肿，其中可能包含数百个迁移。如果你愿意，可以将迁移“压缩”为一个 SQL 文件。要开始使用，请执行 `schema:dump` 命令：
 
 ```shell
 php artisan schema:dump
@@ -59,16 +59,16 @@ php artisan schema:dump
 php artisan schema:dump --prune
 ```
 
-当您执行此命令时，Laravel 会在应用程序的 `database/schema` 目录中写入一个“schema”文件。schema 文件的名称将对应于数据库连接。现在，当您尝试迁移数据库且尚未执行其他任何迁移时，Laravel 将首先执行您所使用的数据库连接的 schema 文件中的 SQL 语句。执行 schema 文件的 SQL 语句后，Laravel 将执行不属于 schema 转储的任何剩余迁移。
+当你执行此命令时，Laravel 会在应用程序的 `database/schema` 目录中写入一个“schema”文件。schema 文件的名称将对应于数据库连接。现在，当你尝试迁移数据库且尚未执行其他任何迁移时，Laravel 将首先执行你所使用的数据库连接的 schema 文件中的 SQL 语句。执行 schema 文件的 SQL 语句后，Laravel 将执行不属于 schema 转储的任何剩余迁移。
 
-如果应用程序的测试使用的数据库连接与您在本地开发期间通常使用的连接不同，则应确保使用该数据库连接转储了 schema 文件，以便测试能够构建数据库。您可能希望在转储您在本地开发期间通常使用的数据库连接之后执行此操作：
+如果应用程序的测试使用的数据库连接与你在本地开发期间通常使用的连接不同，则应确保使用该数据库连接转储了 schema 文件，以便测试能够构建数据库。你可能希望在转储你在本地开发期间通常使用的数据库连接之后执行此操作：
 
 ```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-您应该将数据库 schema 文件提交到源代码控制中，以便团队中的其他新开发者可以快速创建应用程序的初始数据库结构。
+你应该将数据库 schema 文件提交到源代码控制中，以便团队中的其他新开发者可以快速创建应用程序的初始数据库结构。
 
 > [!WARNING]
 > 迁移压缩仅适用于 MariaDB、MySQL、PostgreSQL 和 SQLite 数据库，并使用数据库的命令行客户端。
@@ -78,7 +78,7 @@ php artisan schema:dump --database=testing --prune
 
 迁移类包含两个方法：`up` 和 `down`。`up` 方法用于向数据库添加新表、列或索引，而 `down` 方法应反转 `up` 方法执行的操作。
 
-在这两个方法中，您都可以使用 Laravel schema 构建器来富有表现力地创建和修改表。要了解 `Schema` 构建器上可用的所有方法，[请查看其文档](#creating-tables)。例如，以下迁移会创建一个 `flights` 表：
+在这两个方法中，你都可以使用 Laravel schema 构建器来富有表现力地创建和修改表。要了解 `Schema` 构建器上可用的所有方法，[请查看其文档](#creating-tables)。例如，以下迁移会创建一个 `flights` 表：
 
 ```php
 <?php
@@ -115,7 +115,7 @@ return new class extends Migration
 <a name="setting-the-migration-connection"></a>
 #### 设置迁移连接
 
-如果您的迁移将与应用程序默认数据库连接之外的数据库连接进行交互，则应设置迁移的 `$connection` 属性：
+如果你的迁移将与应用程序默认数据库连接之外的数据库连接进行交互，则应设置迁移的 `$connection` 属性：
 
 ```php
 /**
@@ -137,7 +137,7 @@ public function up(): void
 <a name="skipping-migrations"></a>
 #### 跳过迁移
 
-有时，某个迁移可能旨在支持尚未启用的功能，而您希望它暂时不运行。在这种情况下，您可以在迁移上定义 `shouldRun` 方法。如果 `shouldRun` 方法返回 `false`，则会跳过该迁移：
+有时，某个迁移可能旨在支持尚未启用的功能，而你希望它暂时不运行。在这种情况下，你可以在迁移上定义 `shouldRun` 方法。如果 `shouldRun` 方法返回 `false`，则会跳过该迁移：
 
 ```php
 use App\Models\Flight;
@@ -161,19 +161,19 @@ public function shouldRun(): bool
 php artisan migrate
 ```
 
-如果您想查看哪些迁移已经运行、哪些仍处于待定状态，可以使用 `migrate:status` Artisan 命令：
+如果你想查看哪些迁移已经运行、哪些仍处于待定状态，可以使用 `migrate:status` Artisan 命令：
 
 ```shell
 php artisan migrate:status
 ```
 
-如果您为 `migrate` 命令提供 `--step` 选项，该命令会将每个迁移作为其自己的批次运行，从而允许您稍后使用 `migrate:rollback` 命令回滚单个迁移：
+如果你为 `migrate` 命令提供 `--step` 选项，该命令会将每个迁移作为其自己的批次运行，从而允许你稍后使用 `migrate:rollback` 命令回滚单个迁移：
 
 ```shell
 php artisan migrate --step
 ```
 
-如果您想查看迁移将执行的 SQL 语句而不实际运行它们，可以为 `migrate` 命令提供 `--pretend` 标志：
+如果你想查看迁移将执行的 SQL 语句而不实际运行它们，可以为 `migrate` 命令提供 `--pretend` 标志：
 
 ```shell
 php artisan migrate --pretend
@@ -182,7 +182,7 @@ php artisan migrate --pretend
 <a name="isolating-migration-execution"></a>
 #### 隔离迁移执行
 
-如果您将应用程序部署在多台服务器上，并在部署过程中运行迁移，您可能不希望两台服务器同时尝试迁移数据库。为避免这种情况，您可以在调用 `migrate` 命令时使用 `isolated` 选项。
+如果你将应用程序部署在多台服务器上，并在部署过程中运行迁移，你可能不希望两台服务器同时尝试迁移数据库。为避免这种情况，你可以在调用 `migrate` 命令时使用 `isolated` 选项。
 
 提供 `isolated` 选项后，Laravel 会在尝试运行迁移之前使用应用程序的缓存驱动获取原子锁。在该锁被持有时，所有其他运行 `migrate` 命令的尝试都将不会执行；但是，该命令仍将以成功的退出状态码退出：
 
@@ -196,7 +196,7 @@ php artisan migrate --isolated
 <a name="forcing-migrations-to-run-in-production"></a>
 #### 强制在生产环境运行迁移
 
-某些迁移操作具有破坏性，这意味着它们可能会导致您丢失数据。为了保护您不在生产数据库上运行这些命令，会在执行命令之前提示您进行确认。要强制命令在不提示的情况下运行，请使用 `--force` 标志：
+某些迁移操作具有破坏性，这意味着它们可能会导致你丢失数据。为了保护你不在生产数据库上运行这些命令，会在执行命令之前提示你进行确认。要强制命令在不提示的情况下运行，请使用 `--force` 标志：
 
 ```shell
 php artisan migrate --force
@@ -211,19 +211,19 @@ php artisan migrate --force
 php artisan migrate:rollback
 ```
 
-您可以通过向 `rollback` 命令提供 `step` 选项来回滚有限数量的迁移。例如，以下命令将回滚最后五个迁移：
+你可以通过向 `rollback` 命令提供 `step` 选项来回滚有限数量的迁移。例如，以下命令将回滚最后五个迁移：
 
 ```shell
 php artisan migrate:rollback --step=5
 ```
 
-您可以通过向 `rollback` 命令提供 `batch` 选项来回滚特定的“批次”迁移，其中 `batch` 选项对应于应用程序 `migrations` 数据库表中的批次值。例如，以下命令将回滚批次三中的所有迁移：
+你可以通过向 `rollback` 命令提供 `batch` 选项来回滚特定的“批次”迁移，其中 `batch` 选项对应于应用程序 `migrations` 数据库表中的批次值。例如，以下命令将回滚批次三中的所有迁移：
 
 ```shell
 php artisan migrate:rollback --batch=3
 ```
 
-如果您想查看迁移将执行的 SQL 语句而不实际运行它们，可以为 `migrate:rollback` 命令提供 `--pretend` 标志：
+如果你想查看迁移将执行的 SQL 语句而不实际运行它们，可以为 `migrate:rollback` 命令提供 `--pretend` 标志：
 
 ```shell
 php artisan migrate:rollback --pretend
@@ -247,7 +247,7 @@ php artisan migrate:refresh
 php artisan migrate:refresh --seed
 ```
 
-您可以通过向 `refresh` 命令提供 `step` 选项来回滚并重新迁移有限数量的迁移。例如，以下命令将回滚并重新迁移最后五个迁移：
+你可以通过向 `refresh` 命令提供 `step` 选项来回滚并重新迁移有限数量的迁移。例如，以下命令将回滚并重新迁移最后五个迁移：
 
 ```shell
 php artisan migrate:refresh --step=5
@@ -264,7 +264,7 @@ php artisan migrate:fresh
 php artisan migrate:fresh --seed
 ```
 
-默认情况下，`migrate:fresh` 命令只会删除默认数据库连接中的表。但是，您可以使用 `--database` 选项指定应迁移的数据库连接。数据库连接名称应与应用程序 `database` [配置文件](/docs/{{version}}/configuration)中定义的连接相对应：
+默认情况下，`migrate:fresh` 命令只会删除默认数据库连接中的表。但是，你可以使用 `--database` 选项指定应迁移的数据库连接。数据库连接名称应与应用程序 `database` [配置文件](/docs/{{version}}/configuration)中定义的连接相对应：
 
 ```shell
 php artisan migrate:fresh --database=admin
@@ -293,12 +293,12 @@ Schema::create('users', function (Blueprint $table) {
 });
 ```
 
-创建表时，您可以使用 schema 构建器的任何[列方法](#creating-columns)来定义表的列。
+创建表时，你可以使用 schema 构建器的任何[列方法](#creating-columns)来定义表的列。
 
 <a name="determining-table-column-existence"></a>
 #### 判断表 / 列是否存在
 
-您可以使用 `hasTable`、`hasColumn` 和 `hasIndex` 方法来判断表、列或索引是否存在：
+你可以使用 `hasTable`、`hasColumn` 和 `hasIndex` 方法来判断表、列或索引是否存在：
 
 ```php
 if (Schema::hasTable('users')) {
@@ -317,7 +317,7 @@ if (Schema::hasIndex('users', ['email'], 'unique')) {
 <a name="database-connection-table-options"></a>
 #### 数据库连接与表选项
 
-如果您想在不是应用程序默认连接的数据库连接上执行 schema 操作，请使用 `connection` 方法：
+如果你想在不是应用程序默认连接的数据库连接上执行 schema 操作，请使用 `connection` 方法：
 
 ```php
 Schema::connection('sqlite')->create('users', function (Blueprint $table) {
@@ -356,7 +356,7 @@ Schema::create('calculations', function (Blueprint $table) {
 });
 ```
 
-如果您想向数据库表添加“注释”，可以在表实例上调用 `comment` 方法。目前只有 MariaDB、MySQL 和 PostgreSQL 支持表注释：
+如果你想向数据库表添加“注释”，可以在表实例上调用 `comment` 方法。目前只有 MariaDB、MySQL 和 PostgreSQL 支持表注释：
 
 ```php
 Schema::create('calculations', function (Blueprint $table) {
@@ -369,7 +369,7 @@ Schema::create('calculations', function (Blueprint $table) {
 <a name="updating-tables"></a>
 ### 更新表
 
-`Schema` 门面上的 `table` 方法可用于更新现有的表。与 `create` 方法一样，`table` 方法接受两个参数：表名和接收 `Blueprint` 实例的闭包，您可以使用该实例向表添加列或索引：
+`Schema` 门面上的 `table` 方法可用于更新现有的表。与 `create` 方法一样，`table` 方法接受两个参数：表名和接收 `Blueprint` 实例的闭包，你可以使用该实例向表添加列或索引：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -402,7 +402,7 @@ Schema::dropIfExists('users');
 <a name="renaming-tables-with-foreign-keys"></a>
 #### 重命名带有外键的表
 
-在重命名表之前，您应验证表中的任何外键约束在迁移文件中都具有显式名称，而不是让 Laravel 分配基于约定的名称。否则，外键约束名称将引用旧表名。
+在重命名表之前，你应验证表中的任何外键约束在迁移文件中都具有显式名称，而不是让 Laravel 分配基于约定的名称。否则，外键约束名称将引用旧表名。
 
 <a name="columns"></a>
 ## 列
@@ -410,7 +410,7 @@ Schema::dropIfExists('users');
 <a name="creating-columns"></a>
 ### 创建列
 
-`Schema` 门面上的 `table` 方法可用于更新现有的表。与 `create` 方法一样，`table` 方法接受两个参数：表名和接收 `Illuminate\Database\Schema\Blueprint` 实例的闭包，您可以使用该实例向表添加列：
+`Schema` 门面上的 `table` 方法可用于更新现有的表。与 `create` 方法一样，`table` 方法接受两个参数：表名和接收 `Illuminate\Database\Schema\Blueprint` 实例的闭包，你可以使用该实例向表添加列：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -424,7 +424,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="available-column-types"></a>
 ### 可用的列类型
 
-schema 构建器的 Blueprint 提供了多种方法，对应于您可以添加到数据库表中的不同类型的列。所有可用的方法都列在下表中：
+schema 构建器的 Blueprint 提供了多种方法，对应于你可以添加到数据库表中的不同类型的列。所有可用的方法都列在下表中：
 
 <style>
     .collection-method-list > p {
@@ -615,7 +615,7 @@ $table->bigInteger('votes');
 $table->binary('photo');
 ```
 
-在使用 MySQL、MariaDB 或 SQL Server 时，您可以传递 `length` 和 `fixed` 参数来创建 `VARBINARY` 或 `BINARY` 等效列：
+在使用 MySQL、MariaDB 或 SQL Server 时，你可以传递 `length` 和 `fixed` 参数来创建 `VARBINARY` 或 `BINARY` 等效列：
 
 ```php
 $table->binary('data', length: 16); // VARBINARY(16)
@@ -695,7 +695,7 @@ $table->double('amount');
 $table->enum('difficulty', ['easy', 'hard']);
 ```
 
-当然，您也可以使用 `Enum::cases()` 方法，而不是手动定义允许值的数组：
+当然，你也可以使用 `Enum::cases()` 方法，而不是手动定义允许值的数组：
 
 ```php
 use App\Enums\Difficulty;
@@ -767,7 +767,7 @@ $table->geography('coordinates', subtype: 'point', srid: 4326);
 ```
 
 > [!NOTE]
-> 空间类型的支持取决于您的数据库驱动。请参阅您的数据库文档。如果您的应用程序使用 PostgreSQL 数据库，则必须先安装 [PostGIS](https://postgis.net) 扩展，才能使用 `geography` 方法。
+> 空间类型的支持取决于你的数据库驱动。请参阅你的数据库文档。如果你的应用程序使用 PostgreSQL 数据库，则必须先安装 [PostGIS](https://postgis.net) 扩展，才能使用 `geography` 方法。
 
 <a name="column-method-geometry"></a>
 #### `geometry()` {.collection-method}
@@ -779,12 +779,12 @@ $table->geometry('positions', subtype: 'point', srid: 0);
 ```
 
 > [!NOTE]
-> 空间类型的支持取决于您的数据库驱动。请参阅您的数据库文档。如果您的应用程序使用 PostgreSQL 数据库，则必须先安装 [PostGIS](https://postgis.net) 扩展，才能使用 `geometry` 方法。
+> 空间类型的支持取决于你的数据库驱动。请参阅你的数据库文档。如果你的应用程序使用 PostgreSQL 数据库，则必须先安装 [PostGIS](https://postgis.net) 扩展，才能使用 `geometry` 方法。
 
 <a name="column-method-id"></a>
 #### `id()` {.collection-method}
 
-`id` 方法是 `bigIncrements` 方法的别名。默认情况下，该方法将创建一个 `id` 列；但是，如果您想为列分配不同的名称，可以传递列名：
+`id` 方法是 `bigIncrements` 方法的别名。默认情况下，该方法将创建一个 `id` 列；但是，如果你想为列分配不同的名称，可以传递列名：
 
 ```php
 $table->id();
@@ -850,7 +850,7 @@ $table->jsonb('options');
 $table->longText('description');
 ```
 
-在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `LONGBLOB` 等效列：
+在使用 MySQL 或 MariaDB 时，你可以对列应用 `binary` 字符集，以创建 `LONGBLOB` 等效列：
 
 ```php
 $table->longText('data')->charset('binary'); // LONGBLOB
@@ -892,7 +892,7 @@ $table->mediumInteger('votes');
 $table->mediumText('description');
 ```
 
-在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `MEDIUMBLOB` 等效列：
+在使用 MySQL 或 MariaDB 时，你可以对列应用 `binary` 字符集，以创建 `MEDIUMBLOB` 等效列：
 
 ```php
 $table->mediumText('data')->charset('binary'); // MEDIUMBLOB
@@ -1008,7 +1008,7 @@ $table->string('name', length: 100);
 $table->text('description');
 ```
 
-在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `BLOB` 等效列：
+在使用 MySQL 或 MariaDB 时，你可以对列应用 `binary` 字符集，以创建 `BLOB` 等效列：
 
 ```php
 $table->text('data')->charset('binary'); // BLOB
@@ -1095,7 +1095,7 @@ $table->tinyInteger('votes');
 $table->tinyText('notes');
 ```
 
-在使用 MySQL 或 MariaDB 时，您可以对列应用 `binary` 字符集，以创建 `TINYBLOB` 等效列：
+在使用 MySQL 或 MariaDB 时，你可以对列应用 `binary` 字符集，以创建 `TINYBLOB` 等效列：
 
 ```php
 $table->tinyText('data')->charset('binary'); // TINYBLOB
@@ -1201,7 +1201,7 @@ PostgreSQL 连接在使用 `pgvector` 扩展时支持向量列，MariaDB 11.7 �
 Schema::ensureVectorExtensionExists();
 ```
 
-为了加速[向量相似度查询](/docs/{{version}}/queries#vector-similarity-clauses)，您可以为列添加向量索引。在 `vector` 列上调用 `index` 方法会创建一个使用余弦距离的向量索引：
+为了加速[向量相似度查询](/docs/{{version}}/queries#vector-similarity-clauses)，你可以为列添加向量索引。在 `vector` 列上调用 `index` 方法会创建一个使用余弦距离的向量索引：
 
 ```php
 $table->vector('embedding', dimensions: 1536)->index();
@@ -1219,7 +1219,7 @@ $table->year('birth_year');
 <a name="column-modifiers"></a>
 ### 列修饰符
 
-除了上面列出的列类型之外，在向数据库表添加列时，您还可以使用几个列“修饰符”。例如，要使列“可为 null”，可以使用 `nullable` 方法：
+除了上面列出的列类型之外，在向数据库表添加列时，你还可以使用几个列“修饰符”。例如，要使列“可为 null”，可以使用 `nullable` 方法：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1262,7 +1262,7 @@ Schema::table('users', function (Blueprint $table) {
 <a name="default-expressions"></a>
 #### 默认表达式
 
-`default` 修饰符接受一个值或 `Illuminate\Database\Query\Expression` 实例。使用 `Expression` 实例将阻止 Laravel 将值包裹在引号中，并允许您使用数据库特定的函数。当您需要为 JSON 列分配默认值时，这特别有用：
+`default` 修饰符接受一个值或 `Illuminate\Database\Query\Expression` 实例。使用 `Expression` 实例将阻止 Laravel 将值包裹在引号中，并允许你使用数据库特定的函数。当你需要为 JSON 列分配默认值时，这特别有用：
 
 ```php
 <?php
@@ -1289,7 +1289,7 @@ return new class extends Migration
 ```
 
 > [!NOTE]
-> 默认表达式的支持取决于您的数据库驱动、数据库版本和字段类型。请参阅您的数据库文档。
+> 默认表达式的支持取决于你的数据库驱动、数据库版本和字段类型。请参阅你的数据库文档。
 
 <a name="column-order"></a>
 #### 列顺序
@@ -1307,7 +1307,7 @@ $table->after('password', function (Blueprint $table) {
 <a name="instant-column-operations"></a>
 #### 即时列操作
 
-使用 MySQL 时，您可以将 `instant` 修饰符链式调用到列定义上，以指示应使用 MySQL 的“instant”算法添加或修改该列。该算法允许在不完全重建表的情况下执行某些 schema 更改，无论表大小如何，都几乎瞬时完成：
+使用 MySQL 时，你可以将 `instant` 修饰符链式调用到列定义上，以指示应使用 MySQL 的“instant”算法添加或修改该列。该算法允许在不完全重建表的情况下执行某些 schema 更改，无论表大小如何，都几乎瞬时完成：
 
 ```php
 $table->string('name')->nullable()->instant();
@@ -1320,7 +1320,7 @@ $table->string('name')->nullable()->instant();
 <a name="ddl-locking"></a>
 #### DDL 锁定
 
-使用 MySQL 时，您可以将 `lock` 修饰符链式调用到列、索引或外键定义上，以控制在 schema 操作期间的表锁定。MySQL 支持多种锁模式：`none` 允许并发读写，`shared` 允许并发读取但阻止写入，`exclusive` 阻止所有并发访问，而 `default` 让 MySQL 选择最合适的模式：
+使用 MySQL 时，你可以将 `lock` 修饰符链式调用到列、索引或外键定义上，以控制在 schema 操作期间的表锁定。MySQL 支持多种锁模式：`none` 允许并发读写，`shared` 允许并发读取但阻止写入，`exclusive` 阻止所有并发访问，而 `default` 让 MySQL 选择最合适的模式：
 
 ```php
 $table->string('name')->lock('none');
@@ -1337,7 +1337,7 @@ $table->string('name')->instant()->lock('none');
 <a name="modifying-columns"></a>
 ### 修改列
 
-`change` 方法允许您修改现有列的类型和属性。例如，您可能希望增加 `string` 列的大小。为了看看 `change` 方法的实际效果，让我们将 `name` 列的大小从 25 增加到 50。为此，我们只需定义列的新状态，然后调用 `change` 方法：
+`change` 方法允许你修改现有列的类型和属性。例如，你可能希望增加 `string` 列的大小。为了看看 `change` 方法的实际效果，让我们将 `name` 列的大小从 25 增加到 50。为此，我们只需定义列的新状态，然后调用 `change` 方法：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1345,7 +1345,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-修改列时，必须显式包含您想保留在列定义中的所有修饰符——任何缺失的属性都将被丢弃。例如，要保留 `unsigned`、`default` 和 `comment` 属性，在更改列时必须显式调用每个修饰符：
+修改列时，必须显式包含你想保留在列定义中的所有修饰符——任何缺失的属性都将被丢弃。例如，要保留 `unsigned`、`default` 和 `comment` 属性，在更改列时必须显式调用每个修饰符：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1353,7 +1353,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-`change` 方法不会更改列的索引。因此，在修改列时，您可以使用索引修饰符来显式添加或删除索引：
+`change` 方法不会更改列的索引。因此，在修改列时，你可以使用索引修饰符来显式添加或删除索引：
 
 ```php
 // Add an index...
@@ -1366,7 +1366,7 @@ $table->char('postal_code', 10)->unique(false)->change();
 <a name="postgresql-column-modifications"></a>
 #### PostgreSQL 列修改
 
-在 PostgreSQL 上更改列类型时，您可以使用 `using` 修饰符来指定用于转换现有值的表达式：
+在 PostgreSQL 上更改列类型时，你可以使用 `using` 修饰符来指定用于转换现有值的表达式：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1396,7 +1396,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-您可以通过向 `dropColumn` 方法传递列名数组来从表中删除多个列：
+你可以通过向 `dropColumn` 方法传递列名数组来从表中删除多个列：
 
 ```php
 Schema::table('users', function (Blueprint $table) {
@@ -1439,19 +1439,19 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-或者，您也可以在定义列之后创建索引。为此，应在 schema 构建器的 blueprint 上调用 `unique` 方法。该方法接受应接收唯一索引的列名：
+或者，你也可以在定义列之后创建索引。为此，应在 schema 构建器的 blueprint 上调用 `unique` 方法。该方法接受应接收唯一索引的列名：
 
 ```php
 $table->unique('email');
 ```
 
-您甚至可以向索引方法传递列数组来创建复合（或组合）索引：
+你甚至可以向索引方法传递列数组来创建复合（或组合）索引：
 
 ```php
 $table->index(['account_id', 'created_at']);
 ```
 
-创建索引时，Laravel 会根据表、列名和索引类型自动生成索引名称，但您可以向该方法传递第二个参数来自己指定索引名称：
+创建索引时，Laravel 会根据表、列名和索引类型自动生成索引名称，但你可以向该方法传递第二个参数来自己指定索引名称：
 
 ```php
 $table->unique('email', 'unique_email');
@@ -1480,7 +1480,7 @@ Laravel 的 schema 构建器 Blueprint 类提供了用于创建 Laravel 支持�
 <a name="online-index-creation"></a>
 #### 在线创建索引
 
-默认情况下，在大型表上创建索引可能会锁定表，并在构建索引期间阻止读写。使用 PostgreSQL 或 SQL Server 时，您可以将 `online` 方法链式调用到索引定义上，以在不锁定表的情况下创建索引，从而允许应用程序在创建索引期间继续读写数据：
+默认情况下，在大型表上创建索引可能会锁定表，并在构建索引期间阻止读写。使用 PostgreSQL 或 SQL Server 时，你可以将 `online` 方法链式调用到索引定义上，以在不锁定表的情况下创建索引，从而允许应用程序在创建索引期间继续读写数据：
 
 ```php
 $table->unique('email')->online();
@@ -1488,7 +1488,7 @@ $table->unique('email')->online();
 
 使用 PostgreSQL 时，这会在索引创建语句中添加 `CONCURRENTLY` 选项。使用 SQL Server 时，这会添加 `WITH (online = on)` 选项。
 
-使用 MySQL 时，您可以将 `inplace` 修饰符链式调用到索引或外键定义上，以指定该操作应使用 `INPLACE` 算法：
+使用 MySQL 时，你可以将 `inplace` 修饰符链式调用到索引或外键定义上，以指定该操作应使用 `INPLACE` 算法：
 
 ```php
 $table->index('email')->inplace();
@@ -1533,7 +1533,7 @@ $table->renameIndex('from', 'to');
 
 </div>
 
-如果您将列数组传递给删除索引的方法，则将根据表名、列和索引类型生成约定的索引名称：
+如果你将列数组传递给删除索引的方法，则将根据表名、列和索引类型生成约定的索引名称：
 
 ```php
 Schema::table('geo', function (Blueprint $table) {
@@ -1565,7 +1565,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-`foreignId` 方法创建一个 `UNSIGNED BIGINT` 等效列，而 `constrained` 方法将使用约定来确定被引用的表和列。如果您的表名不符合 Laravel 的约定，可以手动将其提供给 `constrained` 方法。此外，还可以指定应分配给生成索引的名称：
+`foreignId` 方法创建一个 `UNSIGNED BIGINT` 等效列，而 `constrained` 方法将使用约定来确定被引用的表和列。如果你的表名不符合 Laravel 的约定，可以手动将其提供给 `constrained` 方法。此外，还可以指定应分配给生成索引的名称：
 
 ```php
 Schema::table('posts', function (Blueprint $table) {
@@ -1575,7 +1575,7 @@ Schema::table('posts', function (Blueprint $table) {
 });
 ```
 
-您还可以为约束的“on delete”和“on update”属性指定所需的操作：
+你还可以为约束的“on delete”和“on update”属性指定所需的操作：
 
 ```php
 $table->foreignId('user_id')
@@ -1618,7 +1618,7 @@ $table->foreignId('user_id')
 $table->dropForeign('posts_user_id_foreign');
 ```
 
-或者，您可以将包含外键列名的数组传递给 `dropForeign` 方法。该数组将使用 Laravel 的约束命名约定转换为外键约束名称：
+或者，你可以将包含外键列名的数组传递给 `dropForeign` 方法。该数组将使用 Laravel 的约束命名约定转换为外键约束名称：
 
 ```php
 $table->dropForeign(['user_id']);
@@ -1627,7 +1627,7 @@ $table->dropForeign(['user_id']);
 <a name="toggling-foreign-key-constraints"></a>
 #### 切换外键约束
 
-您可以在迁移中使用以下方法启用或禁用外键约束：
+你可以在迁移中使用以下方法启用或禁用外键约束：
 
 ```php
 Schema::enableForeignKeyConstraints();

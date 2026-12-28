@@ -6,7 +6,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 包含多种用于操作字符串值的函数。其中许多函数由框架本身使用；不过，如果您觉得它们用起来方便，也可以在自己的应用程序中使用它们。
+Laravel 包含多种用于操作字符串值的函数。其中许多函数由框架本身使用；不过，如果你觉得它们用起来方便，也可以在自己的应用程序中使用它们。
 
 <a name="available-methods"></a>
 ## 可用方法
@@ -264,7 +264,7 @@ Laravel 包含多种用于操作字符串值的函数。其中许多函数由框
 <a name="method-__"></a>
 #### `__()` {.collection-method}
 
-`__` 函数使用您的[语言文件](/docs/{{version}}/localization)翻译给定的翻译字符串或翻译键：
+`__` 函数使用你的[语言文件](/docs/{{version}}/localization)翻译给定的翻译字符串或翻译键：
 
 ```php
 echo __('Welcome to our application');
@@ -452,7 +452,7 @@ $url = Str::chopStart('https://laravel.com', 'https://');
 // 'laravel.com'
 ```
 
-您也可以将数组作为第二个参数传入。如果字符串以数组中的任何值开头，则该值将从字符串中移除：
+你也可以将数组作为第二个参数传入。如果字符串以数组中的任何值开头，则该值将从字符串中移除：
 
 ```php
 use Illuminate\Support\Str;
@@ -475,7 +475,7 @@ $url = Str::chopEnd('app/Models/Photograph.php', '.php');
 // 'app/Models/Photograph'
 ```
 
-您也可以将数组作为第二个参数传入。如果字符串以数组中的任何值结尾，则该值将从字符串中移除：
+你也可以将数组作为第二个参数传入。如果字符串以数组中的任何值结尾，则该值将从字符串中移除：
 
 ```php
 use Illuminate\Support\Str;
@@ -498,7 +498,7 @@ $contains = Str::contains('This is my name', 'my');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否包含数组中的任何值：
+你也可以传入一个值数组，以判断给定字符串是否包含数组中的任何值：
 
 ```php
 use Illuminate\Support\Str;
@@ -508,7 +508,7 @@ $contains = Str::contains('This is my name', ['my', 'foo']);
 // true
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -531,7 +531,7 @@ $containsAll = Str::containsAll('This is my name', ['my', 'name']);
 // true
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -554,7 +554,7 @@ $doesntContain = Str::doesntContain('This is name', 'my');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否不包含数组中的任何值：
+你也可以传入一个值数组，以判断给定字符串是否不包含数组中的任何值：
 
 ```php
 use Illuminate\Support\Str;
@@ -564,7 +564,7 @@ $doesntContain = Str::doesntContain('This is name', ['my', 'framework']);
 // true
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -587,7 +587,7 @@ $result = Str::deduplicate('The   Laravel   Framework');
 // The Laravel Framework
 ```
 
-您可以将其他字符作为该方法的第二个参数传入，以指定要去重的字符：
+你可以将其他字符作为该方法的第二个参数传入，以指定要去重的字符：
 
 ```php
 use Illuminate\Support\Str;
@@ -610,7 +610,7 @@ $result = Str::doesntEndWith('This is my name', 'dog');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否不以数组中的任何值结尾：
+你也可以传入一个值数组，以判断给定字符串是否不以数组中的任何值结尾：
 
 ```php
 use Illuminate\Support\Str;
@@ -658,7 +658,7 @@ $result = Str::endsWith('This is my name', 'name');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否以数组中的任何值结尾：
+你也可以传入一个值数组，以判断给定字符串是否以数组中的任何值结尾：
 
 ```php
 use Illuminate\Support\Str;
@@ -687,9 +687,9 @@ $excerpt = Str::excerpt('This is my name', 'my', [
 // '...is my na...'
 ```
 
-`radius` 选项默认为 `100`，允许您定义截断字符串两侧应显示的字符数。
+`radius` 选项默认为 `100`，允许你定义截断字符串两侧应显示的字符数。
 
-此外，您可以使用 `omission` 选项定义将添加到截断字符串前后的字符串：
+此外，你可以使用 `omission` 选项定义将添加到截断字符串前后的字符串：
 
 ```php
 use Illuminate\Support\Str;
@@ -781,7 +781,7 @@ $html = Str::inlineMarkdown('**Laravel**');
 
 #### Markdown 安全
 
-默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果您需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
+默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，你可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果你需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
 
 ```php
 use Illuminate\Support\Str;
@@ -811,7 +811,7 @@ $matches = Str::is('baz*', 'foobar');
 // false
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -876,7 +876,7 @@ $isUrl = Str::isUrl('laravel');
 // false
 ```
 
-`isUrl` 方法认为多种协议都是有效的。不过，您可以通过向 `isUrl` 方法提供协议来指定应视为有效的协议：
+`isUrl` 方法认为多种协议都是有效的。不过，你可以通过向 `isUrl` 方法提供协议来指定应视为有效的协议：
 
 ```php
 $isUrl = Str::isUrl('http://example.com', ['http', 'https']);
@@ -916,7 +916,7 @@ $isUuid = Str::isUuid('laravel');
 // false
 ```
 
-您还可以验证给定 UUID 是否匹配某个版本的 UUID 规范（1、3、4、5、6、7 或 8）：
+你还可以验证给定 UUID 是否匹配某个版本的 UUID 规范（1、3、4、5、6、7 或 8）：
 
 ```php
 use Illuminate\Support\Str;
@@ -982,7 +982,7 @@ $truncated = Str::limit('The quick brown fox jumps over the lazy dog', 20);
 // The quick brown fox...
 ```
 
-您可以向该方法传递第三个参数，以更改将追加到截断字符串末尾的字符串：
+你可以向该方法传递第三个参数，以更改将追加到截断字符串末尾的字符串：
 
 ```php
 $truncated = Str::limit('The quick brown fox jumps over the lazy dog', 20, ' (...)');
@@ -990,7 +990,7 @@ $truncated = Str::limit('The quick brown fox jumps over the lazy dog', 20, ' (..
 // The quick brown fox (...)
 ```
 
-如果您希望在截断字符串时保留完整单词，可以使用 `preserveWords` 参数。当此参数为 `true` 时，字符串将截断到最近的完整单词边界：
+如果你希望在截断字符串时保留完整单词，可以使用 `preserveWords` 参数。当此参数为 `true` 时，字符串将截断到最近的完整单词边界：
 
 ```php
 $truncated = Str::limit('The quick brown fox', 12, preserveWords: true);
@@ -1032,7 +1032,7 @@ $html = Str::markdown('# Taylor <b>Otwell</b>', [
 
 #### Markdown 安全
 
-默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果您需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
+默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，你可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果你需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
 
 ```php
 use Illuminate\Support\Str;
@@ -1058,7 +1058,7 @@ $string = Str::mask('taylor@example.com', '*', 3);
 // tay***************
 ```
 
-如有需要，您可以向 `mask` 方法提供负数作为第三个参数，这将指示该方法从字符串末尾的给定距离处开始屏蔽：
+如有需要，你可以向 `mask` 方法提供负数作为第三个参数，这将指示该方法从字符串末尾的给定距离处开始屏蔽：
 
 ```php
 $string = Str::mask('taylor@example.com', '*', -15, 3);
@@ -1096,7 +1096,7 @@ $result = Str::matchAll('/bar/', 'bar foo bar');
 // collect(['bar', 'bar'])
 ```
 
-如果您在表达式中指定了匹配组，Laravel 将返回一个集合，其中包含第一个匹配组的匹配结果：
+如果你在表达式中指定了匹配组，Laravel 将返回一个集合，其中包含第一个匹配组的匹配结果：
 
 ```php
 use Illuminate\Support\Str;
@@ -1238,7 +1238,7 @@ $plural = Str::plural('child');
 // children
 ```
 
-您可以向该函数提供整数作为第二个参数，以获取字符串的单数或复数形式：
+你可以向该函数提供整数作为第二个参数，以获取字符串的单数或复数形式：
 
 ```php
 use Illuminate\Support\Str;
@@ -1279,7 +1279,7 @@ $plural = Str::pluralStudly('UserFeedback');
 // UserFeedback
 ```
 
-您可以向该函数提供整数作为第二个参数，以获取字符串的单数或复数形式：
+你可以向该函数提供整数作为第二个参数，以获取字符串的单数或复数形式：
 
 ```php
 use Illuminate\Support\Str;
@@ -1321,7 +1321,7 @@ use Illuminate\Support\Str;
 $random = Str::random(40);
 ```
 
-在测试期间，“伪造” `Str::random` 方法返回的值可能会很有用。为此，您可以使用 `createRandomStringsUsing` 方法：
+在测试期间，“伪造” `Str::random` 方法返回的值可能会很有用。为此，你可以使用 `createRandomStringsUsing` 方法：
 
 ```php
 Str::createRandomStringsUsing(function () {
@@ -1350,7 +1350,7 @@ $removed = Str::remove('e', $string);
 // Ptr Pipr pickd a pck of pickld ppprs.
 ```
 
-您还可以向 `remove` 方法传递 `false` 作为第三个参数，以在移除字符串时忽略大小写。
+你还可以向 `remove` 方法传递 `false` 作为第三个参数，以在移除字符串时忽略大小写。
 
 <a name="method-str-repeat"></a>
 #### `Str::repeat()` {.collection-method}
@@ -1453,7 +1453,7 @@ $replaced = Str::replaceMatches(
 // '15015551000'
 ```
 
-`replaceMatches` 方法还接受一个闭包，该闭包将以字符串中与给定模式匹配的每个部分作为参数被调用，允许您在闭包内执行替换逻辑并返回替换后的值：
+`replaceMatches` 方法还接受一个闭包，该闭包将以字符串中与给定模式匹配的每个部分作为参数被调用，允许你在闭包内执行替换逻辑并返回替换后的值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1836,7 +1836,7 @@ return (string) Str::ulid();
 // 01gd6r360bp37zj17nxb55yv40
 ```
 
-如果您想获取表示给定 ULID 创建日期和时间的 `Illuminate\Support\Carbon` 日期实例，可以使用 Laravel 的 Carbon 集成提供的 `createFromId` 方法：
+如果你想获取表示给定 ULID 创建日期和时间的 `Illuminate\Support\Carbon` 日期实例，可以使用 Laravel 的 Carbon 集成提供的 `createFromId` 方法：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1845,7 +1845,7 @@ use Illuminate\Support\Str;
 $date = Carbon::createFromId((string) Str::ulid());
 ```
 
-在测试期间，“伪造” `Str::ulid` 方法返回的值可能会很有用。为此，您可以使用 `createUlidsUsing` 方法：
+在测试期间，“伪造” `Str::ulid` 方法返回的值可能会很有用。为此，你可以使用 `createUlidsUsing` 方法：
 
 ```php
 use Symfony\Component\Uid\Ulid;
@@ -1889,7 +1889,7 @@ use Illuminate\Support\Str;
 return (string) Str::uuid();
 ```
 
-在测试期间，“伪造” `Str::uuid` 方法返回的值可能会很有用。为此，您可以使用 `createUuidsUsing` 方法：
+在测试期间，“伪造” `Str::uuid` 方法返回的值可能会很有用。为此，你可以使用 `createUuidsUsing` 方法：
 
 ```php
 use Ramsey\Uuid\Uuid;
@@ -2004,7 +2004,7 @@ $snake = str()->snake('FooBar');
 <a name="method-trans"></a>
 #### `trans()` {.collection-method}
 
-`trans` 函数使用您的[语言文件](/docs/{{version}}/localization)翻译给定的翻译键：
+`trans` 函数使用你的[语言文件](/docs/{{version}}/localization)翻译给定的翻译键：
 
 ```php
 echo trans('messages.welcome');
@@ -2026,7 +2026,7 @@ echo trans_choice('messages.notifications', $unreadCount);
 <a name="fluent-strings"></a>
 ## 流畅字符串
 
-流畅字符串提供了更流畅、面向对象的接口来处理字符串值，与传统的字符串操作相比，允许您使用更可读的语法将多个字符串操作链接在一起。
+流畅字符串提供了更流畅、面向对象的接口来处理字符串值，与传统的字符串操作相比，允许你使用更可读的语法将多个字符串操作链接在一起。
 
 <a name="method-fluent-str-after"></a>
 #### `after` {.collection-method}
@@ -2106,7 +2106,7 @@ $string = Str::of('/foo/bar/baz')->basename();
 // 'baz'
 ```
 
-如有需要，您可以提供一个将从尾部组件中移除的“扩展名”：
+如有需要，你可以提供一个将从尾部组件中移除的“扩展名”：
 
 ```php
 use Illuminate\Support\Str;
@@ -2220,7 +2220,7 @@ $url = Str::of('https://laravel.com')->chopStart('https://');
 // 'laravel.com'
 ```
 
-您也可以传入数组。如果字符串以数组中的任何值开头，则该值将从字符串中移除：
+你也可以传入数组。如果字符串以数组中的任何值开头，则该值将从字符串中移除：
 
 ```php
 use Illuminate\Support\Str;
@@ -2243,7 +2243,7 @@ $url = Str::of('https://laravel.com')->chopEnd('.com');
 // 'https://laravel'
 ```
 
-您也可以传入数组。如果字符串以数组中的任何值结尾，则该值将从字符串中移除：
+你也可以传入数组。如果字符串以数组中的任何值结尾，则该值将从字符串中移除：
 
 ```php
 use Illuminate\Support\Str;
@@ -2266,7 +2266,7 @@ $contains = Str::of('This is my name')->contains('my');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否包含数组中的任何值：
+你也可以传入一个值数组，以判断给定字符串是否包含数组中的任何值：
 
 ```php
 use Illuminate\Support\Str;
@@ -2276,7 +2276,7 @@ $contains = Str::of('This is my name')->contains(['my', 'foo']);
 // true
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -2299,7 +2299,7 @@ $containsAll = Str::of('This is my name')->containsAll(['my', 'name']);
 // true
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -2337,7 +2337,7 @@ $result = Str::of('The   Laravel   Framework')->deduplicate();
 // The Laravel Framework
 ```
 
-您可以将其他字符作为该方法的第一个参数传入，以指定要去重的字符：
+你可以将其他字符作为该方法的第一个参数传入，以指定要去重的字符：
 
 ```php
 use Illuminate\Support\Str;
@@ -2360,7 +2360,7 @@ $string = Str::of('/foo/bar/baz')->dirname();
 // '/foo/bar'
 ```
 
-如有必要，您可以指定要从字符串中修剪的目录层数：
+如有必要，你可以指定要从字符串中修剪的目录层数：
 
 ```php
 use Illuminate\Support\Str;
@@ -2383,7 +2383,7 @@ $doesntContain = Str::of('This is name')->doesntContain('my');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否不包含数组中的任何值：
+你也可以传入一个值数组，以判断给定字符串是否不包含数组中的任何值：
 
 ```php
 use Illuminate\Support\Str;
@@ -2393,7 +2393,7 @@ $doesntContain = Str::of('This is name')->doesntContain(['my', 'framework']);
 // true
 ```
 
-您可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
+你可以通过将 `ignoreCase` 参数设置为 `true` 来忽略大小写：
 
 ```php
 use Illuminate\Support\Str;
@@ -2416,7 +2416,7 @@ $result = Str::of('This is my name')->doesntEndWith('dog');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否不以数组中的任何值结尾：
+你也可以传入一个值数组，以判断给定字符串是否不以数组中的任何值结尾：
 
 ```php
 use Illuminate\Support\Str;
@@ -2443,7 +2443,7 @@ $result = Str::of('This is my name')->doesntStartWith('That');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否不以数组中的任何值开头：
+你也可以传入一个值数组，以判断给定字符串是否不以数组中的任何值开头：
 
 ```php
 use Illuminate\Support\Str;
@@ -2479,7 +2479,7 @@ $result = Str::of('This is my name')->endsWith('name');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否以数组中的任何值结尾：
+你也可以传入一个值数组，以判断给定字符串是否以数组中的任何值结尾：
 
 ```php
 use Illuminate\Support\Str;
@@ -2521,9 +2521,9 @@ $excerpt = Str::of('This is my name')->excerpt('my', [
 // '...is my na...'
 ```
 
-`radius` 选项默认为 `100`，允许您定义截断字符串两侧应显示的字符数。
+`radius` 选项默认为 `100`，允许你定义截断字符串两侧应显示的字符数。
 
-此外，您可以使用 `omission` 选项更改将添加到截断字符串前后的字符串：
+此外，你可以使用 `omission` 选项更改将添加到截断字符串前后的字符串：
 
 ```php
 use Illuminate\Support\Str;
@@ -2637,7 +2637,7 @@ $html = Str::of('**Laravel**')->inlineMarkdown();
 
 #### Markdown 安全
 
-默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果您需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
+默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，你可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果你需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
 
 ```php
 use Illuminate\Support\Str;
@@ -2811,7 +2811,7 @@ $result = Str::of('Taylor')->isUrl();
 // false
 ```
 
-`isUrl` 方法认为多种协议都是有效的。不过，您可以通过向 `isUrl` 方法提供协议来指定应视为有效的协议：
+`isUrl` 方法认为多种协议都是有效的。不过，你可以通过向 `isUrl` 方法提供协议来指定应视为有效的协议：
 
 ```php
 $result = Str::of('http://example.com')->isUrl(['http', 'https']);
@@ -2834,7 +2834,7 @@ $result = Str::of('Taylor')->isUuid();
 // false
 ```
 
-您还可以验证给定 UUID 是否匹配某个版本的 UUID 规范（1、3、4、5、6、7 或 8）：
+你还可以验证给定 UUID 是否匹配某个版本的 UUID 规范（1、3、4、5、6、7 或 8）：
 
 ```php
 use Illuminate\Support\Str;
@@ -2900,7 +2900,7 @@ $truncated = Str::of('The quick brown fox jumps over the lazy dog')->limit(20);
 // The quick brown fox...
 ```
 
-您也可以传递第二个参数，以更改将追加到截断字符串末尾的字符串：
+你也可以传递第二个参数，以更改将追加到截断字符串末尾的字符串：
 
 ```php
 $truncated = Str::of('The quick brown fox jumps over the lazy dog')->limit(20, ' (...)');
@@ -2908,7 +2908,7 @@ $truncated = Str::of('The quick brown fox jumps over the lazy dog')->limit(20, '
 // The quick brown fox (...)
 ```
 
-如果您希望在截断字符串时保留完整单词，可以使用 `preserveWords` 参数。当此参数为 `true` 时，字符串将截断到最近的完整单词边界：
+如果你希望在截断字符串时保留完整单词，可以使用 `preserveWords` 参数。当此参数为 `true` 时，字符串将截断到最近的完整单词边界：
 
 ```php
 $truncated = Str::of('The quick brown fox')->limit(12, preserveWords: true);
@@ -2950,7 +2950,7 @@ $html = Str::of('# Taylor <b>Otwell</b>')->markdown([
 
 #### Markdown 安全
 
-默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，您可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果您需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
+默认情况下，Markdown 支持原始 HTML，当与原始用户输入一起使用时会暴露跨站脚本（XSS）漏洞。根据 [CommonMark 安全文档](https://commonmark.thephpleague.com/security/)，你可以使用 `html_input` 选项来转义或剥离原始 HTML，并使用 `allow_unsafe_links` 选项来指定是否允许不安全的链接。如果你需要允许某些原始 HTML，则应通过 HTML Purifier 处理编译后的 Markdown：
 
 ```php
 use Illuminate\Support\Str;
@@ -2976,7 +2976,7 @@ $string = Str::of('taylor@example.com')->mask('*', 3);
 // tay***************
 ```
 
-如有需要，您可以向 `mask` 方法提供负数作为第二个或第三个参数，这将指示该方法从字符串末尾的给定距离处开始屏蔽：
+如有需要，你可以向 `mask` 方法提供负数作为第二个或第三个参数，这将指示该方法从字符串末尾的给定距离处开始屏蔽：
 
 ```php
 $string = Str::of('taylor@example.com')->mask('*', -15, 3);
@@ -3018,7 +3018,7 @@ $result = Str::of('bar foo bar')->matchAll('/bar/');
 // collect(['bar', 'bar'])
 ```
 
-如果您在表达式中指定了匹配组，Laravel 将返回一个集合，其中包含第一个匹配组的匹配结果：
+如果你在表达式中指定了匹配组，Laravel 将返回一个集合，其中包含第一个匹配组的匹配结果：
 
 ```php
 use Illuminate\Support\Str;
@@ -3115,7 +3115,7 @@ $padded = Str::of('James')->padRight(10);
 <a name="method-fluent-str-pipe"></a>
 #### `pipe` {.collection-method}
 
-`pipe` 方法允许您通过将字符串的当前值传递给给定的可调用对象来转换字符串：
+`pipe` 方法允许你通过将字符串的当前值传递给给定的可调用对象来转换字符串：
 
 ```php
 use Illuminate\Support\Str;
@@ -3166,7 +3166,7 @@ $plural = Str::of('child')->plural();
 // children
 ```
 
-您可以向该函数提供整数参数，以获取字符串的单数或复数形式：
+你可以向该函数提供整数参数，以获取字符串的单数或复数形式：
 
 ```php
 use Illuminate\Support\Str;
@@ -3180,7 +3180,7 @@ $plural = Str::of('child')->plural(1);
 // child
 ```
 
-您可以提供 `prependCount` 参数，以在复数形式的字符串前加上格式化后的 `$count`：
+你可以提供 `prependCount` 参数，以在复数形式的字符串前加上格式化后的 `$count`：
 
 ```php
 use Illuminate\Support\Str;
@@ -3233,7 +3233,7 @@ $string = Str::of('Arkansas is quite beautiful!')->remove('quite ');
 // Arkansas is beautiful!
 ```
 
-您还可以传递 `false` 作为第二个参数，以在移除字符串时忽略大小写。
+你还可以传递 `false` 作为第二个参数，以在移除字符串时忽略大小写。
 
 <a name="method-fluent-str-repeat"></a>
 #### `repeat` {.collection-method}
@@ -3323,7 +3323,7 @@ $replaced = Str::of('(+1) 501-555-1000')->replaceMatches('/[^A-Za-z0-9]++/', '')
 // '15015551000'
 ```
 
-`replaceMatches` 方法还接受一个闭包，该闭包将以字符串中与给定模式匹配的每个部分作为参数被调用，允许您在闭包内执行替换逻辑并返回替换后的值：
+`replaceMatches` 方法还接受一个闭包，该闭包将以字符串中与给定模式匹配的每个部分作为参数被调用，允许你在闭包内执行替换逻辑并返回替换后的值：
 
 ```php
 use Illuminate\Support\Str;
@@ -3481,7 +3481,7 @@ $result = Str::of('This is my name')->startsWith('This');
 // true
 ```
 
-您也可以传入一个值数组，以判断给定字符串是否以数组中的任何值开头：
+你也可以传入一个值数组，以判断给定字符串是否以数组中的任何值开头：
 
 ```php
 use Illuminate\Support\Str;
@@ -3588,7 +3588,7 @@ $taken = Str::of('Build something amazing!')->take(5);
 <a name="method-fluent-str-tap"></a>
 #### `tap` {.collection-method}
 
-`tap` 方法将字符串传递给给定的闭包，允许您检查并操作该字符串，而不影响字符串本身。无论闭包返回什么，`tap` 方法都会返回原始字符串：
+`tap` 方法将字符串传递给给定的闭包，允许你检查并操作该字符串，而不影响字符串本身。无论闭包返回什么，`tap` 方法都会返回原始字符串：
 
 ```php
 use Illuminate\Support\Str;
@@ -3815,7 +3815,7 @@ $string = Str::of('Taylor')
 // 'Taylor Otwell'
 ```
 
-如有必要，您可以将另一个闭包作为 `when` 方法的第三个参数传入。如果条件参数的计算结果为 `false`，则将执行该闭包。
+如有必要，你可以将另一个闭包作为 `when` 方法的第三个参数传入。如果条件参数的计算结果为 `false`，则将执行该闭包。
 
 <a name="method-fluent-str-when-contains"></a>
 #### `whenContains` {.collection-method}
@@ -3834,9 +3834,9 @@ $string = Str::of('tony stark')
 // 'Tony Stark'
 ```
 
-如有必要，您可以传入另一个闭包作为第三个参数。如果字符串不包含给定值，则将调用该闭包。
+如有必要，你可以传入另一个闭包作为第三个参数。如果字符串不包含给定值，则将调用该闭包。
 
-您也可以传入一个值数组，以判断给定字符串是否包含数组中的任何值：
+你也可以传入一个值数组，以判断给定字符串是否包含数组中的任何值：
 
 ```php
 use Illuminate\Support\Str;
@@ -3867,7 +3867,7 @@ $string = Str::of('tony stark')
 // 'Tony Stark'
 ```
 
-如有必要，您可以将另一个闭包作为第三个参数传入。如果条件参数的计算结果为 `false`，则将调用该闭包。
+如有必要，你可以将另一个闭包作为第三个参数传入。如果条件参数的计算结果为 `false`，则将调用该闭包。
 
 <a name="method-fluent-str-when-doesnt-end-with"></a>
 #### `whenDoesntEndWith` {.collection-method}
@@ -4090,7 +4090,7 @@ Str::of('Hello, world!')->wordCount(); // 2
 <a name="method-fluent-str-words"></a>
 #### `words` {.collection-method}
 
-`words` 方法限制字符串中的单词数。如有必要，您可以指定一个将追加到截断字符串末尾的额外字符串：
+`words` 方法限制字符串中的单词数。如有必要，你可以指定一个将追加到截断字符串末尾的额外字符串：
 
 ```php
 use Illuminate\Support\Str;

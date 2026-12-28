@@ -23,7 +23,7 @@
 <a name="introduction"></a>
 ## 简介
 
-访问器、修改器和属性转换让您能够在检索或设置模型实例上的 Eloquent 属性值时对这些值进行转换。例如，您可能希望使用 [Laravel 加密器](/docs/{{version}}/encryption)在值存储到数据库时对其进行加密，然后在 Eloquent 模型上访问该属性时自动解密。或者，您可能希望将存储在数据库中的 JSON 字符串，在通过 Eloquent 模型访问时转换为数组。
+访问器、修改器和属性转换让你能够在检索或设置模型实例上的 Eloquent 属性值时对这些值进行转换。例如，你可能希望使用 [Laravel 加密器](/docs/{{version}}/encryption)在值存储到数据库时对其进行加密，然后在 Eloquent 模型上访问该属性时自动解密。或者，你可能希望将存储在数据库中的 JSON 字符串，在通过 Eloquent 模型访问时转换为数组。
 
 <a name="accessors-and-mutators"></a>
 ## 访问器与修改器
@@ -59,7 +59,7 @@ class User extends Model
 
 所有访问器方法都返回一个 `Attribute` 实例，该实例定义了属性将如何被访问，以及（可选地）如何被修改。在本例中，我们只定义了属性如何被访问。为此，我们将 `get` 参数提供给 `Attribute` 类的构造函数。
 
-如您所见，列的原始值会传递给访问器，使您能够操作并返回该值。要访问访问器的值，您只需在模型实例上访问 `first_name` 属性：
+如你所见，列的原始值会传递给访问器，使你能够操作并返回该值。要访问访问器的值，你只需在模型实例上访问 `first_name` 属性：
 
 ```php
 use App\Models\User;
@@ -70,12 +70,12 @@ $firstName = $user->first_name;
 ```
 
 > [!NOTE]
-> 如果您希望将这些计算值添加到模型的数组 / JSON 表示中，[您需要将它们追加](/docs/{{version}}/eloquent-serialization#appending-values-to-json)。
+> 如果你希望将这些计算值添加到模型的数组 / JSON 表示中，[你需要将它们追加](/docs/{{version}}/eloquent-serialization#appending-values-to-json)。
 
 <a name="building-value-objects-from-multiple-attributes"></a>
 #### 从多个属性构建值对象
 
-有时，您的访问器可能需要将多个模型属性转换为单个“值对象”。为此，您的 `get` 闭包可以接受第二个参数 `$attributes`，该参数会自动提供给该闭包，并包含模型当前所有属性的数组：
+有时，你的访问器可能需要将多个模型属性转换为单个“值对象”。为此，你的 `get` 闭包可以接受第二个参数 `$attributes`，该参数会自动提供给该闭包，并包含模型当前所有属性的数组：
 
 ```php
 use App\Support\Address;
@@ -111,7 +111,7 @@ $user->address->lineTwo = 'Updated Address Line 2 Value';
 $user->save();
 ```
 
-不过，您有时可能希望为字符串和布尔值之类的原语值启用缓存，特别是在计算开销较大的情况下。为此，您可以在定义访问器时调用 `shouldCache` 方法：
+不过，你有时可能希望为字符串和布尔值之类的原语值启用缓存，特别是在计算开销较大的情况下。为此，你可以在定义访问器时调用 `shouldCache` 方法：
 
 ```php
 protected function hash(): Attribute
@@ -122,7 +122,7 @@ protected function hash(): Attribute
 }
 ```
 
-如果您希望禁用属性的对象缓存行为，可以在定义属性时调用 `withoutObjectCaching` 方法：
+如果你希望禁用属性的对象缓存行为，可以在定义属性时调用 `withoutObjectCaching` 方法：
 
 ```php
 /**
@@ -142,7 +142,7 @@ protected function address(): Attribute
 <a name="defining-a-mutator"></a>
 ### 定义修改器
 
-修改器在设置 Eloquent 属性值时对该值进行转换。要定义修改器，您可以在定义属性时提供 `set` 参数。让我们为 `first_name` 属性定义一个修改器。当我们尝试在模型上设置 `first_name` 属性的值时，会自动调用该修改器：
+修改器在设置 Eloquent 属性值时对该值进行转换。要定义修改器，你可以在定义属性时提供 `set` 参数。让我们为 `first_name` 属性定义一个修改器。当我们尝试在模型上设置 `first_name` 属性的值时，会自动调用该修改器：
 
 ```php
 <?php
@@ -167,7 +167,7 @@ class User extends Model
 }
 ```
 
-修改器闭包会接收正在设置到属性上的值，使您能够操作该值并返回处理后的值。要使用我们的修改器，我们只需在 Eloquent 模型上设置 `first_name` 属性：
+修改器闭包会接收正在设置到属性上的值，使你能够操作该值并返回处理后的值。要使用我们的修改器，我们只需在 Eloquent 模型上设置 `first_name` 属性：
 
 ```php
 use App\Models\User;
@@ -182,7 +182,7 @@ $user->first_name = 'Sally';
 <a name="mutating-multiple-attributes"></a>
 #### 修改多个属性
 
-有时，您的修改器可能需要在底层模型上设置多个属性。为此，您可以从 `set` 闭包返回一个数组。数组中的每个键都应与模型关联的底层属性 / 数据库列相对应：
+有时，你的修改器可能需要在底层模型上设置多个属性。为此，你可以从 `set` 闭包返回一个数组。数组中的每个键都应与模型关联的底层属性 / 数据库列相对应：
 
 ```php
 use App\Support\Address;
@@ -211,7 +211,7 @@ protected function address(): Attribute
 
 属性转换提供了与访问器和修改器类似的功能，而无需在模型上定义任何额外的方法。相反，模型的 `casts` 方法提供了一种将属性转换为常见数据类型的便捷方式。
 
-`casts` 方法应返回一个数组，其中键是要转换的属性名称，值是您希望将该列转换成的类型。支持的转换类型如下：
+`casts` 方法应返回一个数组，其中键是要转换的属性名称，值是你希望将该列转换成的类型。支持的转换类型如下：
 
 <div class="content-list" markdown="1">
 
@@ -267,7 +267,7 @@ class User extends Model
 }
 ```
 
-定义转换后，当您访问 `is_admin` 属性时，它始终会被转换为布尔值，即使底层值在数据库中以整数形式存储：
+定义转换后，当你访问 `is_admin` 属性时，它始终会被转换为布尔值，即使底层值在数据库中以整数形式存储：
 
 ```php
 $user = App\Models\User::find(1);
@@ -277,7 +277,7 @@ if ($user->is_admin) {
 }
 ```
 
-如果您需要在运行时添加新的临时转换，可以使用 `mergeCasts` 方法。这些转换定义将被添加到模型上已定义的任何转换中：
+如果你需要在运行时添加新的临时转换，可以使用 `mergeCasts` 方法。这些转换定义将被添加到模型上已定义的任何转换中：
 
 ```php
 $user->mergeCasts([
@@ -292,7 +292,7 @@ $user->mergeCasts([
 <a name="stringable-casting"></a>
 #### Stringable 转换
 
-您可以使用 `Illuminate\Database\Eloquent\Casts\AsStringable` 转换类，将模型属性转换为[流畅的 Illuminate\Support\Stringable 对象](/docs/{{version}}/strings#fluent-strings-method-list)：
+你可以使用 `Illuminate\Database\Eloquent\Casts\AsStringable` 转换类，将模型属性转换为[流畅的 Illuminate\Support\Stringable 对象](/docs/{{version}}/strings#fluent-strings-method-list)：
 
 ```php
 <?php
@@ -321,7 +321,7 @@ class User extends Model
 <a name="array-and-json-casting"></a>
 ### 数组与 JSON 转换
 
-`array` 转换在处理以序列化 JSON 存储的列时特别有用。例如，如果您的数据库有一个 `JSON` 或 `TEXT` 字段类型，其中包含序列化 JSON，则为该属性添加 `array` 转换后，当您在 Eloquent 模型上访问该属性时，它会自动将属性反序列化为 PHP 数组：
+`array` 转换在处理以序列化 JSON 存储的列时特别有用。例如，如果你的数据库有一个 `JSON` 或 `TEXT` 字段类型，其中包含序列化 JSON，则为该属性添加 `array` 转换后，当你在 Eloquent 模型上访问该属性时，它会自动将属性反序列化为 PHP 数组：
 
 ```php
 <?php
@@ -346,7 +346,7 @@ class User extends Model
 }
 ```
 
-定义转换后，您可以访问 `options` 属性，它将自动从 JSON 反序列化为 PHP 数组。当您设置 `options` 属性的值时，给定的数组将自动序列化回 JSON 以便存储：
+定义转换后，你可以访问 `options` 属性，它将自动从 JSON 反序列化为 PHP 数组。当你设置 `options` 属性的值时，给定的数组将自动序列化回 JSON 以便存储：
 
 ```php
 use App\Models\User;
@@ -362,7 +362,7 @@ $user->options = $options;
 $user->save();
 ```
 
-要以更简洁的语法更新 JSON 属性的单个字段，您可以[使该属性可批量赋值](/docs/{{version}}/eloquent#mass-assignment-json-columns)，并在调用 `update` 方法时使用 `->` 运算符：
+要以更简洁的语法更新 JSON 属性的单个字段，你可以[使该属性可批量赋值](/docs/{{version}}/eloquent#mass-assignment-json-columns)，并在调用 `update` 方法时使用 `->` 运算符：
 
 ```php
 $user = User::find(1);
@@ -373,7 +373,7 @@ $user->update(['options->key' => 'value']);
 <a name="json-and-unicode"></a>
 #### JSON 与 Unicode
 
-如果您希望将数组属性存储为包含未转义 Unicode 字符的 JSON，可以使用 `json:unicode` 转换：
+如果你希望将数组属性存储为包含未转义 Unicode 字符的 JSON，可以使用 `json:unicode` 转换：
 
 ```php
 /**
@@ -400,7 +400,7 @@ $user = User::find(1);
 $user->options['key'] = $value;
 ```
 
-为解决此问题，Laravel 提供了 `AsArrayObject` 转换，它可以将您的 JSON 属性转换为 [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) 类。此功能是使用 Laravel 的[自定义转换](#custom-casts)实现来完成的，它允许 Laravel 智能地缓存和转换被修改的对象，从而可以修改单个偏移量而不会触发 PHP 错误。要使用 `AsArrayObject` 转换，只需将其分配给属性：
+为解决此问题，Laravel 提供了 `AsArrayObject` 转换，它可以将你的 JSON 属性转换为 [ArrayObject](https://www.php.net/manual/en/class.arrayobject.php) 类。此功能是使用 Laravel 的[自定义转换](#custom-casts)实现来完成的，它允许 Laravel 智能地缓存和转换被修改的对象，从而可以修改单个偏移量而不会触发 PHP 错误。要使用 `AsArrayObject` 转换，只需将其分配给属性：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsArrayObject;
@@ -418,7 +418,7 @@ protected function casts(): array
 }
 ```
 
-同样，Laravel 提供了 `AsCollection` 转换，它可以将您的 JSON 属性转换为 Laravel 的 [Collection](/docs/{{version}}/collections) 实例：
+同样，Laravel 提供了 `AsCollection` 转换，它可以将你的 JSON 属性转换为 Laravel 的 [Collection](/docs/{{version}}/collections) 实例：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -436,7 +436,7 @@ protected function casts(): array
 }
 ```
 
-默认情况下，为使用 `AsArrayObject` 或 `AsCollection` 转换的属性分配 `null` 时，会在数据库中存储 JSON 的 `null` 值。如果您希望将 `null` 值存储为本机 SQL 的 `NULL` 值，可以在定义转换时调用 `nullable` 方法：
+默认情况下，为使用 `AsArrayObject` 或 `AsCollection` 转换的属性分配 `null` 时，会在数据库中存储 JSON 的 `null` 值。如果你希望将 `null` 值存储为本机 SQL 的 `NULL` 值，可以在定义转换时调用 `nullable` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -462,7 +462,7 @@ protected function casts(): array
 
 `AsArrayObject` 转换也提供了具有相同行为的 `nullable` 方法。
 
-如果您希望 `AsCollection` 转换实例化自定义集合类而不是 Laravel 的基础集合类，可以将集合类名作为转换参数提供：
+如果你希望 `AsCollection` 转换实例化自定义集合类而不是 Laravel 的基础集合类，可以将集合类名作为转换参数提供：
 
 ```php
 use App\Collections\OptionCollection;
@@ -555,7 +555,7 @@ class Option implements Arrayable, JsonSerializable
 <a name="vector-casting"></a>
 ### 向量转换
 
-您可以使用 `Illuminate\Database\Eloquent\Casts\AsVector` 转换类，在数据库向量列与 PHP 数组之间进行转换：
+你可以使用 `Illuminate\Database\Eloquent\Casts\AsVector` 转换类，在数据库向量列与 PHP 数组之间进行转换：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsVector;
@@ -578,7 +578,7 @@ protected function casts(): array
 <a name="binary-casting"></a>
 ### 二进制转换
 
-如果您的 Eloquent 模型除自增 ID 列之外，还有一个[二进制类型](/docs/{{version}}/migrations#column-method-binary)的 `uuid` 或 `ulid` 列，您可以使用 `AsBinary` 转换，在值与其二进制表示之间自动转换：
+如果你的 Eloquent 模型除自增 ID 列之外，还有一个[二进制类型](/docs/{{version}}/migrations#column-method-binary)的 `uuid` 或 `ulid` 列，你可以使用 `AsBinary` 转换，在值与其二进制表示之间自动转换：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsBinary;
@@ -597,7 +597,7 @@ protected function casts(): array
 }
 ```
 
-在模型上定义转换后，您可以将 UUID / ULID 属性值设置为对象实例或字符串。Eloquent 会自动将该值转换为其二进制表示。检索属性值时，您始终会收到纯文本字符串值：
+在模型上定义转换后，你可以将 UUID / ULID 属性值设置为对象实例或字符串。Eloquent 会自动将该值转换为其二进制表示。检索属性值时，你始终会收到纯文本字符串值：
 
 ```php
 use Illuminate\Support\Str;
@@ -612,9 +612,9 @@ return $user->uuid;
 <a name="date-casting"></a>
 ### 日期转换
 
-默认情况下，Eloquent 会将 `created_at` 和 `updated_at` 列转换为 [Carbon](https://github.com/briannesbitt/Carbon) 实例，Carbon 扩展了 PHP 的 `DateTime` 类并提供了各种实用的方法。您可以在模型的 `casts` 方法中定义额外的日期转换，以转换其他日期属性。通常，日期应使用 `datetime` 或 `immutable_datetime` 转换类型进行转换。
+默认情况下，Eloquent 会将 `created_at` 和 `updated_at` 列转换为 [Carbon](https://github.com/briannesbitt/Carbon) 实例，Carbon 扩展了 PHP 的 `DateTime` 类并提供了各种实用的方法。你可以在模型的 `casts` 方法中定义额外的日期转换，以转换其他日期属性。通常，日期应使用 `datetime` 或 `immutable_datetime` 转换类型进行转换。
 
-定义 `date` 或 `datetime` 转换时，您还可以指定日期格式。该格式将在[模型序列化为数组或 JSON](/docs/{{version}}/eloquent-serialization)时使用：
+定义 `date` 或 `datetime` 转换时，你还可以指定日期格式。该格式将在[模型序列化为数组或 JSON](/docs/{{version}}/eloquent-serialization)时使用：
 
 ```php
 /**
@@ -630,9 +630,9 @@ protected function casts(): array
 }
 ```
 
-当某一列被转换为日期时，您可以将对应的模型属性值设置为 UNIX 时间戳、日期字符串（`Y-m-d`）、日期时间字符串，或 `DateTime` / `Carbon` 实例。日期的值将被正确转换并存储到数据库中。
+当某一列被转换为日期时，你可以将对应的模型属性值设置为 UNIX 时间戳、日期字符串（`Y-m-d`）、日期时间字符串，或 `DateTime` / `Carbon` 实例。日期的值将被正确转换并存储到数据库中。
 
-您可以通过在模型上定义 `serializeDate` 方法，自定义模型所有日期的默认序列化格式。该方法不会影响日期格式化后存储到数据库的方式：
+你可以通过在模型上定义 `serializeDate` 方法，自定义模型所有日期的默认序列化格式。该方法不会影响日期格式化后存储到数据库的方式：
 
 ```php
 /**
@@ -644,7 +644,7 @@ protected function serializeDate(DateTimeInterface $date): string
 }
 ```
 
-要指定实际将模型日期存储到数据库时应使用的格式，您应使用模型 `Table` 属性上的 `dateFormat` 参数：
+要指定实际将模型日期存储到数据库时应使用的格式，你应使用模型 `Table` 属性上的 `dateFormat` 参数：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -659,14 +659,14 @@ class Flight extends Model
 <a name="date-casting-and-timezones"></a>
 #### 日期转换、序列化与时区
 
-默认情况下，`date` 和 `datetime` 转换会将日期序列化为 UTC ISO-8601 日期字符串（`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`），而不管应用程序的 `timezone` 配置选项中指定的是什么时区。强烈建议您始终使用此序列化格式，并通过不更改应用程序 `timezone` 配置选项的默认值 `UTC`，将应用程序的日期存储在 UTC 时区中。在整个应用程序中一致地使用 UTC 时区，将最大限度地提高与用 PHP 和 JavaScript 编写的其他日期操作库的互操作性。
+默认情况下，`date` 和 `datetime` 转换会将日期序列化为 UTC ISO-8601 日期字符串（`YYYY-MM-DDTHH:MM:SS.uuuuuuZ`），而不管应用程序的 `timezone` 配置选项中指定的是什么时区。强烈建议你始终使用此序列化格式，并通过不更改应用程序 `timezone` 配置选项的默认值 `UTC`，将应用程序的日期存储在 UTC 时区中。在整个应用程序中一致地使用 UTC 时区，将最大限度地提高与用 PHP 和 JavaScript 编写的其他日期操作库的互操作性。
 
 如果为 `date` 或 `datetime` 转换应用了自定义格式，例如 `datetime:Y-m-d H:i:s`，则在日期序列化期间将使用 Carbon 实例的内部时区。通常，这将是应用程序 `timezone` 配置选项中指定的时区。但是，需要注意的是，`created_at` 和 `updated_at` 之类的 `timestamp` 列不受此行为影响，无论应用程序的时区设置如何，它们始终以 UTC 格式化。
 
 <a name="enum-casting"></a>
 ### 枚举转换
 
-Eloquent 还允许您将属性值转换为 PHP [枚举（Enums）](https://www.php.net/manual/en/language.enumerations.backed.php)。为此，您可以在模型的 `casts` 方法中指定要转换的属性和枚举：
+Eloquent 还允许你将属性值转换为 PHP [枚举（Enums）](https://www.php.net/manual/en/language.enumerations.backed.php)。为此，你可以在模型的 `casts` 方法中指定要转换的属性和枚举：
 
 ```php
 use App\Enums\ServerStatus;
@@ -684,7 +684,7 @@ protected function casts(): array
 }
 ```
 
-在模型上定义转换后，当您与该属性交互时，指定属性将自动在枚举与属性值之间转换：
+在模型上定义转换后，当你与该属性交互时，指定属性将自动在枚举与属性值之间转换：
 
 ```php
 if ($server->status == ServerStatus::Provisioned) {
@@ -697,7 +697,7 @@ if ($server->status == ServerStatus::Provisioned) {
 <a name="casting-arrays-of-enums"></a>
 #### 转换枚举数组
 
-有时您可能需要让模型在单个列中存储枚举值数组。为此，您可以利用 Laravel 提供的 `AsEnumArrayObject` 或 `AsEnumCollection` 转换：
+有时你可能需要让模型在单个列中存储枚举值数组。为此，你可以利用 Laravel 提供的 `AsEnumArrayObject` 或 `AsEnumCollection` 转换：
 
 ```php
 use App\Enums\ServerStatus;
@@ -719,19 +719,19 @@ protected function casts(): array
 <a name="encrypted-casting"></a>
 ### 加密转换
 
-`encrypted` 转换会使用 Laravel 内置的[加密](/docs/{{version}}/encryption)功能来加密模型的属性值。此外，`encrypted:array`、`encrypted:collection`、`encrypted:object`、`AsEncryptedArrayObject` 和 `AsEncryptedCollection` 转换的工作方式与其未加密的对应项相同；不过，正如您所料，底层值在存储到数据库时是加密的。
+`encrypted` 转换会使用 Laravel 内置的[加密](/docs/{{version}}/encryption)功能来加密模型的属性值。此外，`encrypted:array`、`encrypted:collection`、`encrypted:object`、`AsEncryptedArrayObject` 和 `AsEncryptedCollection` 转换的工作方式与其未加密的对应项相同；不过，正如你所料，底层值在存储到数据库时是加密的。
 
-由于加密文本的最终长度不可预测，且比其明文更长，请确保相关的数据库列为 `TEXT` 类型或更大。此外，由于这些值在数据库中是加密的，您将无法查询或搜索加密的属性值。
+由于加密文本的最终长度不可预测，且比其明文更长，请确保相关的数据库列为 `TEXT` 类型或更大。此外，由于这些值在数据库中是加密的，你将无法查询或搜索加密的属性值。
 
 <a name="key-rotation"></a>
 #### 密钥轮换
 
-您可能知道，Laravel 使用应用程序 `app` 配置文件中指定的 `key` 配置值来加密字符串。通常，该值对应于 `APP_KEY` 环境变量。如果您需要轮换应用程序的加密密钥，可以[平稳地完成](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys)。
+你可能知道，Laravel 使用应用程序 `app` 配置文件中指定的 `key` 配置值来加密字符串。通常，该值对应于 `APP_KEY` 环境变量。如果你需要轮换应用程序的加密密钥，可以[平稳地完成](/docs/{{version}}/encryption#gracefully-rotating-encryption-keys)。
 
 <a name="query-time-casting"></a>
 ### 查询时转换
 
-有时您可能需要在执行查询时应用转换，例如从表中选择原始值时。例如，考虑以下查询：
+有时你可能需要在执行查询时应用转换，例如从表中选择原始值时。例如，考虑以下查询：
 
 ```php
 use App\Models\Post;
@@ -759,7 +759,7 @@ $users = User::select([
 <a name="custom-casts"></a>
 ## 自定义转换
 
-Laravel 提供了各种内置的实用转换类型；不过，您有时可能需要定义自己的转换类型。要创建转换，请执行 `make:cast` Artisan 命令。新的转换类将放置在您的 `app/Casts` 目录中：
+Laravel 提供了各种内置的实用转换类型；不过，你有时可能需要定义自己的转换类型。要创建转换，请执行 `make:cast` Artisan 命令。新的转换类将放置在你的 `app/Casts` 目录中：
 
 ```shell
 php artisan make:cast AsJson
@@ -808,7 +808,7 @@ class AsJson implements CastsAttributes
 }
 ```
 
-定义自定义转换类型后，您可以使用其类名将其附加到模型属性：
+定义自定义转换类型后，你可以使用其类名将其附加到模型属性：
 
 ```php
 <?php
@@ -837,7 +837,7 @@ class User extends Model
 <a name="value-object-casting"></a>
 ### 值对象转换
 
-您并不局限于将值转换为原语类型。您还可以将值转换为对象。定义将值转换为对象的自定义转换与转换为原语类型非常相似；但是，如果您的值对象涵盖多个数据库列，则 `set` 方法必须返回一个键 / 值对数组，用于在模型上设置原始的、可存储的值。如果您的值对象只影响单个列，您只需返回可存储的值即可。
+你并不局限于将值转换为原语类型。你还可以将值转换为对象。定义将值转换为对象的自定义转换与转换为原语类型非常相似；但是，如果你的值对象涵盖多个数据库列，则 `set` 方法必须返回一个键 / 值对数组，用于在模型上设置原始的、可存储的值。如果你的值对象只影响单个列，你只需返回可存储的值即可。
 
 作为示例，我们将定义一个自定义转换类，将多个模型值转换为单个 `Address` 值对象。我们假设 `Address` 值对象有两个公共属性：`lineOne` 和 `lineTwo`：
 
@@ -907,14 +907,14 @@ $user->save();
 ```
 
 > [!NOTE]
-> 如果您计划将包含值对象的 Eloquent 模型序列化为 JSON 或数组，您应在值对象上实现 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口。
+> 如果你计划将包含值对象的 Eloquent 模型序列化为 JSON 或数组，你应在值对象上实现 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口。
 
 <a name="value-object-caching"></a>
 #### 值对象缓存
 
 当被转换为值对象的属性被解析时，它们会被 Eloquent 缓存。因此，如果再次访问该属性，将返回同一个对象实例。
 
-如果您希望禁用自定义转换类的对象缓存行为，可以在自定义转换类上声明一个公共的 `withoutObjectCaching` 属性：
+如果你希望禁用自定义转换类的对象缓存行为，可以在自定义转换类上声明一个公共的 `withoutObjectCaching` 属性：
 
 ```php
 class AsAddress implements CastsAttributes
@@ -928,9 +928,9 @@ class AsAddress implements CastsAttributes
 <a name="array-json-serialization"></a>
 ### 数组 / JSON 序列化
 
-当使用 `toArray` 和 `toJson` 方法将 Eloquent 模型转换为数组或 JSON 时，只要自定义转换的值对象实现了 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口，它们通常也会被序列化。但是，当使用第三方库提供的值对象时，您可能无法向该对象添加这些接口。
+当使用 `toArray` 和 `toJson` 方法将 Eloquent 模型转换为数组或 JSON 时，只要自定义转换的值对象实现了 `Illuminate\Contracts\Support\Arrayable` 和 `JsonSerializable` 接口，它们通常也会被序列化。但是，当使用第三方库提供的值对象时，你可能无法向该对象添加这些接口。
 
-因此，您可以指定由自定义转换类负责序列化该值对象。为此，您的自定义转换类应实现 `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes` 接口。该接口要求您的类包含一个 `serialize` 方法，该方法应返回值对象的序列化形式：
+因此，你可以指定由自定义转换类负责序列化该值对象。为此，你的自定义转换类应实现 `Illuminate\Contracts\Database\Eloquent\SerializesCastableAttributes` 接口。该接口要求你的类包含一个 `serialize` 方法，该方法应返回值对象的序列化形式：
 
 ```php
 /**
@@ -951,7 +951,7 @@ public function serialize(
 <a name="inbound-casting"></a>
 ### 入站转换
 
-有时，您可能需要编写一个自定义转换类，它只转换正在设置到模型上的值，而在从模型检索属性时不执行任何操作。
+有时，你可能需要编写一个自定义转换类，它只转换正在设置到模型上的值，而在从模型检索属性时不执行任何操作。
 
 仅入站的自定义转换应实现 `CastsInboundAttributes` 接口，该接口只要求定义 `set` 方法。可以使用 `--inbound` 选项调用 `make:cast` Artisan 命令来生成仅入站的转换类：
 
@@ -1018,9 +1018,9 @@ protected function casts(): array
 <a name="comparing-cast-values"></a>
 ### 比较转换值
 
-如果您希望定义如何比较两个给定的转换值以确定它们是否已更改，您的自定义转换类可以实现 `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` 接口。这使您能够精细地控制 Eloquent 认为哪些值已更改，从而在模型更新时将其保存到数据库。
+如果你希望定义如何比较两个给定的转换值以确定它们是否已更改，你的自定义转换类可以实现 `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` 接口。这使你能够精细地控制 Eloquent 认为哪些值已更改，从而在模型更新时将其保存到数据库。
 
-该接口要求您的类包含一个 `compare` 方法，如果给定的值被视为相等，该方法应返回 `true`：
+该接口要求你的类包含一个 `compare` 方法，如果给定的值被视为相等，该方法应返回 `true`：
 
 ```php
 /**
@@ -1045,7 +1045,7 @@ public function compare(
 <a name="castables"></a>
 ### Castables
 
-您可能希望允许应用程序的值对象定义自己的自定义转换类。您可以改为附加一个实现 `Illuminate\Contracts\Database\Eloquent\Castable` 接口的值对象类，而不是将自定义转换类附加到模型：
+你可能希望允许应用程序的值对象定义自己的自定义转换类。你可以改为附加一个实现 `Illuminate\Contracts\Database\Eloquent\Castable` 接口的值对象类，而不是将自定义转换类附加到模型：
 
 ```php
 use App\ValueObjects\Address;
@@ -1082,7 +1082,7 @@ class Address implements Castable
 }
 ```
 
-使用 `Castable` 类时，您仍然可以在 `casts` 方法定义中提供参数。这些参数将传递给 `castUsing` 方法：
+使用 `Castable` 类时，你仍然可以在 `casts` 方法定义中提供参数。这些参数将传递给 `castUsing` 方法：
 
 ```php
 use App\ValueObjects\Address;
@@ -1098,7 +1098,7 @@ protected function casts(): array
 <a name="anonymous-cast-classes"></a>
 #### Castables 与匿名转换类
 
-通过将“castables”与 PHP 的[匿名类](https://www.php.net/manual/en/language.oop5.anonymous.php)结合，您可以将值对象及其转换逻辑定义为单个可转换对象。为此，请从值对象的 `castUsing` 方法返回一个匿名类。该匿名类应实现 `CastsAttributes` 接口：
+通过将“castables”与 PHP 的[匿名类](https://www.php.net/manual/en/language.oop5.anonymous.php)结合，你可以将值对象及其转换逻辑定义为单个可转换对象。为此，请从值对象的 `castUsing` 方法返回一个匿名类。该匿名类应实现 `CastsAttributes` 接口：
 
 ```php
 <?php

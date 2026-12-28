@@ -24,7 +24,7 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 });
 ```
 
-如您所见，`Collection` 类允许您链式调用其方法，对底层数组执行流畅的映射和归约。一般来说，集合是不可变的，这意味着每个 `Collection` 方法都会返回一个全新的 `Collection` 实例。
+如你所见，`Collection` 类允许你链式调用其方法，对底层数组执行流畅的映射和归约。一般来说，集合是不可变的，这意味着每个 `Collection` 方法都会返回一个全新的 `Collection` 实例。
 
 <a name="creating-collections"></a>
 ### 创建集合
@@ -35,7 +35,7 @@ $collection = collect(['Taylor', 'Abigail', null])->map(function (?string $name)
 $collection = collect([1, 2, 3]);
 ```
 
-您也可以使用 [make](#method-make) 和 [fromJson](#method-fromjson) 方法创建集合。
+你也可以使用 [make](#method-make) 和 [fromJson](#method-fromjson) 方法创建集合。
 
 > [!NOTE]
 > [Eloquent](/docs/{{version}}/eloquent) 查询的结果始终以 `Collection` 实例的形式返回。
@@ -43,7 +43,7 @@ $collection = collect([1, 2, 3]);
 <a name="extending-collections"></a>
 ### 扩展集合
 
-集合是“可宏扩展的”（macroable），这使您可以在运行时向 `Collection` 类添加额外的方法。`Illuminate\Support\Collection` 类的 `macro` 方法接受一个闭包，当调用您的宏时，该闭包将被执行。宏闭包可以通过 `$this` 访问集合的其他方法，就像它是集合类的一个真实方法一样。例如，以下代码向 `Collection` 类添加了一个 `toUpper` 方法：
+集合是“可宏扩展的”（macroable），这使你可以在运行时向 `Collection` 类添加额外的方法。`Illuminate\Support\Collection` 类的 `macro` 方法接受一个闭包，当调用你的宏时，该闭包将被执行。宏闭包可以通过 `$this` 访问集合的其他方法，就像它是集合类的一个真实方法一样。例如，以下代码向 `Collection` 类添加了一个 `toUpper` 方法：
 
 ```php
 use Illuminate\Support\Collection;
@@ -62,12 +62,12 @@ $upper = $collection->toUpper();
 // ['FIRST', 'SECOND']
 ```
 
-通常，您应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中声明集合宏。
+通常，你应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中声明集合宏。
 
 <a name="macro-arguments"></a>
 #### 宏参数
 
-如有必要，您可以定义接受额外参数的宏：
+如有必要，你可以定义接受额外参数的宏：
 
 ```php
 use Illuminate\Support\Collection;
@@ -89,7 +89,7 @@ $translated = $collection->toLocale('es');
 <a name="available-methods"></a>
 ## 可用方法
 
-在剩余的集合文档中，我们将讨论 `Collection` 类上可用的每个方法。请记住，所有这些方法都可以链式调用，以便流畅地操作底层数组。此外，几乎所有方法都会返回一个新的 `Collection` 实例，允许您在需要时保留集合的原始副本：
+在剩余的集合文档中，我们将讨论 `Collection` 类上可用的每个方法。请记住，所有这些方法都可以链式调用，以便流畅地操作底层数组。此外，几乎所有方法都会返回一个新的 `Collection` 实例，允许你在需要时保留集合的原始副本：
 
 <style>
     .collection-method-list > p {
@@ -296,7 +296,7 @@ $collection->after(5);
 // null
 ```
 
-此方法使用“宽松”比较来搜索给定项，这意味着包含整数值的字符串将被视为与相同值的整数相等。要使用“严格”比较，您可以向该方法提供 `strict` 参数：
+此方法使用“宽松”比较来搜索给定项，这意味着包含整数值的字符串将被视为与相同值的整数相等。要使用“严格”比较，你可以向该方法提供 `strict` 参数：
 
 ```php
 collect([2, 4, 6, 8])->after('4', strict: true);
@@ -304,7 +304,7 @@ collect([2, 4, 6, 8])->after('4', strict: true);
 // null
 ```
 
-或者，您可以提供自己的闭包来搜索第一个通过给定真值测试的项：
+或者，你可以提供自己的闭包来搜索第一个通过给定真值测试的项：
 
 ```php
 collect([2, 4, 6, 8])->after(function (int $item, int $key) {
@@ -392,7 +392,7 @@ $chunks->all();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-当使用 [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/) 之类的网格系统在[视图](/docs/{{version}}/views)中工作时，此方法特别有用。例如，假设您有一个想要在网格中显示的 [Eloquent](/docs/{{version}}/eloquent) 模型集合：
+当使用 [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/) 之类的网格系统在[视图](/docs/{{version}}/views)中工作时，此方法特别有用。例如，假设你有一个想要在网格中显示的 [Eloquent](/docs/{{version}}/eloquent) 模型集合：
 
 ```blade
 @foreach ($products->chunk(3) as $chunk)
@@ -407,7 +407,7 @@ $chunks->all();
 <a name="method-chunkby"></a>
 #### `chunkBy()` {.collection-method}
 
-`chunkBy` 方法通过将给定键或回调具有相同值的相邻项分组，将集合拆分成多个较小的集合。例如，您可以对共享同一父级的相邻产品进行分组：
+`chunkBy` 方法通过将给定键或回调具有相同值的相邻项分组，将集合拆分成多个较小的集合。例如，你可以对共享同一父级的相邻产品进行分组：
 
 ```php
 $chunks = $products->chunkBy('parent');
@@ -520,7 +520,7 @@ $collection->all();
 ```
 
 > [!NOTE]
-> 当您拥有 `Enumerable` 的实例并且需要一个非延迟的集合实例时，`collect` 方法特别有用。由于 `collect()` 是 `Enumerable` 契约的一部分，您可以安全地使用它来获取 `Collection` 实例。
+> 当你拥有 `Enumerable` 的实例并且需要一个非延迟的集合实例时，`collect` 方法特别有用。由于 `collect()` 是 `Enumerable` 契约的一部分，你可以安全地使用它来获取 `Collection` 实例。
 
 <a name="method-combine"></a>
 #### `combine()` {.collection-method}
@@ -557,7 +557,7 @@ $concatenated->all();
 <a name="method-contains"></a>
 #### `contains()` {.collection-method}
 
-`contains` 方法确定集合是否包含给定项。您可以向 `contains` 方法传递一个闭包，以确定集合中是否存在匹配给定真值测试的元素：
+`contains` 方法确定集合是否包含给定项。你可以向 `contains` 方法传递一个闭包，以确定集合中是否存在匹配给定真值测试的元素：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -569,7 +569,7 @@ $collection->contains(function (int $value, int $key) {
 // false
 ```
 
-或者，您可以向 `contains` 方法传递一个字符串，以确定集合是否包含给定的项值：
+或者，你可以向 `contains` 方法传递一个字符串，以确定集合是否包含给定的项值：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -583,7 +583,7 @@ $collection->contains('New York');
 // false
 ```
 
-您还可以向 `contains` 方法传递一个键 / 值对，它将确定给定对是否存在于集合中：
+你还可以向 `contains` 方法传递一个键 / 值对，它将确定给定对是否存在于集合中：
 
 ```php
 $collection = collect([
@@ -624,7 +624,7 @@ $collection->count();
 <a name="method-countBy"></a>
 #### `countBy()` {.collection-method}
 
-`countBy` 方法统计集合中值出现的次数。默认情况下，该方法统计每个元素的出现次数，这使您可以统计集合中某些“类型”的元素：
+`countBy` 方法统计集合中值出现的次数。默认情况下，该方法统计每个元素的出现次数，这使你可以统计集合中某些“类型”的元素：
 
 ```php
 $collection = collect([1, 2, 2, 2, 3]);
@@ -636,7 +636,7 @@ $counted->all();
 // [1 => 1, 2 => 3, 3 => 1]
 ```
 
-您可以向 `countBy` 方法传递一个闭包，以根据自定义值统计所有项：
+你可以向 `countBy` 方法传递一个闭包，以根据自定义值统计所有项：
 
 ```php
 $collection = collect(['alice@gmail.com', 'bob@yahoo.com', 'carlos@gmail.com']);
@@ -709,7 +709,7 @@ $collection->dd();
 */
 ```
 
-如果您不想停止脚本的执行，请改用 [dump](#method-dump) 方法。
+如果你不想停止脚本的执行，请改用 [dump](#method-dump) 方法。
 
 <a name="method-diff"></a>
 #### `diff()` {.collection-method}
@@ -807,7 +807,7 @@ $diff->all();
 <a name="method-doesntcontain"></a>
 #### `doesntContain()` {.collection-method}
 
-`doesntContain` 方法确定集合是否不包含给定项。您可以向 `doesntContain` 方法传递一个闭包，以确定集合中是否不存在匹配给定真值测试的元素：
+`doesntContain` 方法确定集合是否不包含给定项。你可以向 `doesntContain` 方法传递一个闭包，以确定集合中是否不存在匹配给定真值测试的元素：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -819,7 +819,7 @@ $collection->doesntContain(function (int $value, int $key) {
 // false
 ```
 
-或者，您可以向 `doesntContain` 方法传递一个字符串，以确定集合是否不包含给定的项值：
+或者，你可以向 `doesntContain` 方法传递一个字符串，以确定集合是否不包含给定的项值：
 
 ```php
 $collection = collect(['name' => 'Desk', 'price' => 100]);
@@ -833,7 +833,7 @@ $collection->doesntContain('Desk');
 // false
 ```
 
-您还可以向 `doesntContain` 方法传递一个键 / 值对，它将确定给定对是否不存在于集合中：
+你还可以向 `doesntContain` 方法传递一个键 / 值对，它将确定给定对是否不存在于集合中：
 
 ```php
 $collection = collect([
@@ -886,7 +886,7 @@ $collection->dump();
 */
 ```
 
-如果您想在打印集合后停止脚本的执行，请改用 [dd](#method-dd) 方法。
+如果你想在打印集合后停止脚本的执行，请改用 [dd](#method-dd) 方法。
 
 <a name="method-duplicates"></a>
 #### `duplicates()` {.collection-method}
@@ -901,7 +901,7 @@ $collection->duplicates();
 // [2 => 'a', 4 => 'b']
 ```
 
-如果集合包含数组或对象，您可以传递您希望检查重复值的属性的键：
+如果集合包含数组或对象，你可以传递你希望检查重复值的属性的键：
 
 ```php
 $employees = collect([
@@ -933,7 +933,7 @@ $collection->each(function (int $item, int $key) {
 });
 ```
 
-如果您想停止遍历这些项，可以从闭包中返回 `false`：
+如果你想停止遍历这些项，可以从闭包中返回 `false`：
 
 ```php
 $collection->each(function (int $item, int $key) {
@@ -956,7 +956,7 @@ $collection->eachSpread(function (string $name, int $age) {
 });
 ```
 
-您可以通过从回调返回 `false` 来停止遍历这些项：
+你可以通过从回调返回 `false` 来停止遍历这些项：
 
 ```php
 $collection->eachSpread(function (string $name, int $age) {
@@ -1071,7 +1071,7 @@ collect([1, 2, 3, 4])->first(function (int $value, int $key) {
 // 3
 ```
 
-您也可以在不带参数的情况下调用 `first` 方法，以获取集合中的第一个元素。如果集合为空，则返回 `null`：
+你也可以在不带参数的情况下调用 `first` 方法，以获取集合中的第一个元素。如果集合为空，则返回 `null`：
 
 ```php
 collect([1, 2, 3, 4])->first();
@@ -1092,7 +1092,7 @@ collect([1, 2, 3, 4])->firstOrFail(function (int $value, int $key) {
 // Throws ItemNotFoundException...
 ```
 
-您也可以在不带参数的情况下调用 `firstOrFail` 方法，以获取集合中的第一个元素。如果集合为空，将抛出 `Illuminate\Support\ItemNotFoundException` 异常：
+你也可以在不带参数的情况下调用 `firstOrFail` 方法，以获取集合中的第一个元素。如果集合为空，将抛出 `Illuminate\Support\ItemNotFoundException` 异常：
 
 ```php
 collect([])->firstOrFail();
@@ -1118,7 +1118,7 @@ $collection->firstWhere('name', 'Linda');
 // ['name' => 'Linda', 'age' => 14]
 ```
 
-您还可以使用比较运算符调用 `firstWhere` 方法：
+你还可以使用比较运算符调用 `firstWhere` 方法：
 
 ```php
 $collection->firstWhere('age', '>=', 18);
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-与 [where](#method-where) 方法类似，您可以向 `firstWhere` 方法传递一个参数。在这种情况下，`firstWhere` 方法将返回给定项键的值为“真值”的第一个项：
+与 [where](#method-where) 方法类似，你可以向 `firstWhere` 方法传递一个参数。在这种情况下，`firstWhere` 方法将返回给定项键的值为“真值”的第一个项：
 
 ```php
 $collection->firstWhere('age');
@@ -1175,7 +1175,7 @@ $flattened->all();
 // ['Taylor', 'PHP', 'JavaScript'];
 ```
 
-如有必要，您可以向 `flatten` 方法传递一个“深度”参数：
+如有必要，你可以向 `flatten` 方法传递一个“深度”参数：
 
 ```php
 $collection = collect([
@@ -1205,7 +1205,7 @@ $products->values()->all();
 */
 ```
 
-在此示例中，如果不提供深度就调用 `flatten`，也会展平嵌套数组，结果为 `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`。提供深度允许您指定嵌套数组将被展平的层数。
+在此示例中，如果不提供深度就调用 `flatten`，也会展平嵌套数组，结果为 `['iPhone 6S', 'Apple', 'Galaxy S7', 'Samsung']`。提供深度允许你指定嵌套数组将被展平的层数。
 
 <a name="method-flip"></a>
 #### `flip()` {.collection-method}
@@ -1289,7 +1289,7 @@ $value = $collection->get('name');
 // Taylor
 ```
 
-您可以选择性地传递默认值作为第二个参数：
+你可以选择性地传递默认值作为第二个参数：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1299,7 +1299,7 @@ $value = $collection->get('age', 34);
 // 34
 ```
 
-您甚至可以传递回调作为该方法的默认值。如果指定的键不存在，将返回回调的结果：
+你甚至可以传递回调作为该方法的默认值。如果指定的键不存在，将返回回调的结果：
 
 ```php
 $collection->get('email', function () {
@@ -1338,7 +1338,7 @@ $grouped->all();
 */
 ```
 
-除了传递字符串 `key` 之外，您还可以传递回调。回调应返回您希望用于分组键的值：
+除了传递字符串 `key` 之外，你还可以传递回调。回调应返回你希望用于分组键的值：
 
 ```php
 $grouped = $collection->groupBy(function (array $item, int $key) {
@@ -1486,7 +1486,7 @@ collect([1, 2, 3])->hasSole(fn (int $item) => $item === 2);
 <a name="method-implode"></a>
 #### `implode()` {.collection-method}
 
-`implode` 方法连接集合中的项。其参数取决于集合中项的类型。如果集合包含数组或对象，您应该传递您希望连接的属性的键，以及您希望在值之间放置的“粘合”字符串：
+`implode` 方法连接集合中的项。其参数取决于集合中项的类型。如果集合包含数组或对象，你应该传递你希望连接的属性的键，以及你希望在值之间放置的“粘合”字符串：
 
 ```php
 $collection = collect([
@@ -1499,7 +1499,7 @@ $collection->implode('product', ', ');
 // 'Desk, Chair'
 ```
 
-如果集合包含简单的字符串或数值，您应该将“粘合”字符串作为该方法的唯一参数传递：
+如果集合包含简单的字符串或数值，你应该将“粘合”字符串作为该方法的唯一参数传递：
 
 ```php
 collect([1, 2, 3, 4, 5])->implode('-');
@@ -1507,7 +1507,7 @@ collect([1, 2, 3, 4, 5])->implode('-');
 // '1-2-3-4-5'
 ```
 
-如果您希望格式化被连接的项的值，可以向 `implode` 方法传递一个闭包：
+如果你希望格式化被连接的项的值，可以向 `implode` 方法传递一个闭包：
 
 ```php
 $collection->implode(function (array $item, int $key) {
@@ -1644,7 +1644,7 @@ collect([])->isNotEmpty();
 <a name="method-join"></a>
 #### `join()` {.collection-method}
 
-`join` 方法用字符串连接集合的值。使用该方法的第二个参数，您还可以指定如何将最后一个元素追加到字符串中：
+`join` 方法用字符串连接集合的值。使用该方法的第二个参数，你还可以指定如何将最后一个元素追加到字符串中：
 
 ```php
 collect(['a', 'b', 'c'])->join(', '); // 'a, b, c'
@@ -1677,7 +1677,7 @@ $keyed->all();
 */
 ```
 
-您也可以向该方法传递回调。回调应返回用于为集合建立键的值：
+你也可以向该方法传递回调。回调应返回用于为集合建立键的值：
 
 ```php
 $keyed = $collection->keyBy(function (array $item, int $key) {
@@ -1725,7 +1725,7 @@ collect([1, 2, 3, 4])->last(function (int $value, int $key) {
 // 2
 ```
 
-您也可以在不带参数的情况下调用 `last` 方法，以获取集合中的最后一个元素。如果集合为空，则返回 `null`：
+你也可以在不带参数的情况下调用 `last` 方法，以获取集合中的最后一个元素。如果集合为空，则返回 `null`：
 
 ```php
 collect([1, 2, 3, 4])->last();
@@ -1750,7 +1750,7 @@ $lazyCollection->all();
 // [1, 2, 3, 4]
 ```
 
-当您需要对包含许多项的庞大 `Collection` 执行转换时，这尤其有用：
+当你需要对包含许多项的庞大 `Collection` 执行转换时，这尤其有用：
 
 ```php
 $count = $hugeCollection
@@ -1765,7 +1765,7 @@ $count = $hugeCollection
 <a name="method-macro"></a>
 #### `macro()` {.collection-method}
 
-静态 `macro` 方法允许您在运行时向 `Collection` 类添加方法。有关更多信息，请参阅[扩展集合](#extending-collections)的文档。
+静态 `macro` 方法允许你在运行时向 `Collection` 类添加方法。有关更多信息，请参阅[扩展集合](#extending-collections)的文档。
 
 <a name="method-make"></a>
 #### `make()` {.collection-method}
@@ -1796,7 +1796,7 @@ $multiplied->all();
 ```
 
 > [!NOTE]
-> 与大多数其他集合方法一样，`map` 返回一个新的集合实例；它不会修改调用它的集合。如果您想转换原始集合，请使用 [transform](#method-transform) 方法。
+> 与大多数其他集合方法一样，`map` 返回一个新的集合实例；它不会修改调用它的集合。如果你想转换原始集合，请使用 [transform](#method-transform) 方法。
 
 <a name="method-mapinto"></a>
 #### `mapInto()` {.collection-method}
@@ -2076,7 +2076,7 @@ $collection->nth(4);
 // ['a', 'e']
 ```
 
-您可以选择性地传递起始偏移量作为第二个参数：
+你可以选择性地传递起始偏移量作为第二个参数：
 
 ```php
 $collection->nth(4, 1);
@@ -2114,7 +2114,7 @@ $filtered->all();
 
 `pad` 方法将用给定值填充数组，直到数组达到指定大小。此方法的行为类似于 PHP 的 [array_pad](https://secure.php.net/manual/en/function.array-pad.php) 函数。
 
-要向左填充，您应指定负数的大小。如果给定大小的绝对值小于或等于数组的长度，则不会进行填充：
+要向左填充，你应指定负数的大小。如果给定大小的绝对值小于或等于数组的长度，则不会进行填充：
 
 ```php
 $collection = collect(['A', 'B', 'C']);
@@ -2169,7 +2169,7 @@ $percentage = $collection->percentage(fn (int $value) => $value === 1);
 // 33.33
 ```
 
-默认情况下，百分比将四舍五入到两位小数。但是，您可以通过向该方法提供第二个参数来自定义此行为：
+默认情况下，百分比将四舍五入到两位小数。但是，你可以通过向该方法提供第二个参数来自定义此行为：
 
 ```php
 $percentage = $collection->percentage(fn (int $value) => $value === 1, precision: 3);
@@ -2257,7 +2257,7 @@ $plucked->all();
 // ['Desk', 'Chair']
 ```
 
-您还可以指定希望结果集合如何建立键：
+你还可以指定希望结果集合如何建立键：
 
 ```php
 $plucked = $collection->pluck('name', 'product_id');
@@ -2326,7 +2326,7 @@ $collection->all();
 // [1, 2, 3, 4]
 ```
 
-您可以向 `pop` 方法传递一个整数，以从集合末尾移除并返回多个项：
+你可以向 `pop` 方法传递一个整数，以从集合末尾移除并返回多个项：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2355,7 +2355,7 @@ $collection->all();
 // [0, 1, 2, 3, 4, 5]
 ```
 
-您还可以传递第二个参数来指定前置项的键：
+你还可以传递第二个参数来指定前置项的键：
 
 ```php
 $collection = collect(['one' => 1, 'two' => 2]);
@@ -2399,7 +2399,7 @@ $collection->all();
 // [1, 2, 3, 4, 5]
 ```
 
-您还可以提供多个项以追加到集合的末尾：
+你还可以提供多个项以追加到集合的末尾：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2439,7 +2439,7 @@ $collection->random();
 // 4 - (retrieved randomly)
 ```
 
-您可以向 `random` 传递一个整数，以指定您希望随机检索多少个项。当明确传递您希望接收的项数时，始终会返回一个项集合：
+你可以向 `random` 传递一个整数，以指定你希望随机检索多少个项。当明确传递你希望接收的项数时，始终会返回一个项集合：
 
 ```php
 $random = $collection->random(3);
@@ -2491,7 +2491,7 @@ $total = $collection->reduce(function (?int $carry, int $item) {
 // 6
 ```
 
-在第一次迭代中 `$carry` 的值为 `null`；但是，您可以通过向 `reduce` 传递第二个参数来指定其初始值：
+在第一次迭代中 `$carry` 的值为 `null`；但是，你可以通过向 `reduce` 传递第二个参数来指定其初始值：
 
 ```php
 $collection->reduce(function (int $carry, int $item) {
@@ -2552,7 +2552,7 @@ $stats->total;
 // 400
 ```
 
-当归约到标量或数组时，您应该在回调中通过引用接受它，以便您的修改应用于原始值：
+当归约到标量或数组时，你应该在回调中通过引用接受它，以便你的修改应用于原始值：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2689,7 +2689,7 @@ collect([2, 4, 6, 8])->search('4', strict: true);
 // false
 ```
 
-或者，您可以提供自己的闭包来搜索第一个通过给定真值测试的项：
+或者，你可以提供自己的闭包来搜索第一个通过给定真值测试的项：
 
 ```php
 collect([2, 4, 6, 8])->search(function (int $item, int $key) {
@@ -2737,7 +2737,7 @@ $collection->all();
 // [2, 3, 4, 5]
 ```
 
-您可以向 `shift` 方法传递一个整数，以从集合开头移除并返回多个项：
+你可以向 `shift` 方法传递一个整数，以从集合开头移除并返回多个项：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2798,7 +2798,7 @@ $subset->all();
 // [3, 4]
 ```
 
-您还可以向 `skipUntil` 方法传递一个简单值，以跳过所有项，直到找到给定值：
+你还可以向 `skipUntil` 方法传递一个简单值，以跳过所有项，直到找到给定值：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -2848,7 +2848,7 @@ $slice->all();
 // [5, 6, 7, 8, 9, 10]
 ```
 
-如果您想限制返回切片的大小，请将所需的大小作为第二个参数传递给该方法：
+如果你想限制返回切片的大小，请将所需的大小作为第二个参数传递给该方法：
 
 ```php
 $slice = $collection->slice(4, 2);
@@ -2858,7 +2858,7 @@ $slice->all();
 // [5, 6]
 ```
 
-默认情况下，返回的切片将保留键。如果您不希望保留原始键，可以使用 [values](#method-values) 方法重新索引它们。
+默认情况下，返回的切片将保留键。如果你不希望保留原始键，可以使用 [values](#method-values) 方法重新索引它们。
 
 <a name="method-sliding"></a>
 #### `sliding()` {.collection-method}
@@ -2883,7 +2883,7 @@ $transactions->sliding(2)->eachSpread(function ($previous, $current) {
 });
 ```
 
-您可以选择性地传递第二个“步长”值，它决定每个块的第一项之间的距离：
+你可以选择性地传递第二个“步长”值，它决定每个块的第一项之间的距离：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -2908,7 +2908,7 @@ collect([1, 2, 3, 4])->sole(function (int $value, int $key) {
 // 2
 ```
 
-您还可以向 `sole` 方法传递一个键 / 值对，它将返回集合中匹配给定对的第一个元素，但仅当恰好匹配一个元素时：
+你还可以向 `sole` 方法传递一个键 / 值对，它将返回集合中匹配给定对的第一个元素，但仅当恰好匹配一个元素时：
 
 ```php
 $collection = collect([
@@ -2921,7 +2921,7 @@ $collection->sole('product', 'Chair');
 // ['product' => 'Chair', 'price' => 100]
 ```
 
-或者，您也可以在不带参数的情况下调用 `sole` 方法，如果集合中只有一个元素，则获取该元素：
+或者，你也可以在不带参数的情况下调用 `sole` 方法，如果集合中只有一个元素，则获取该元素：
 
 ```php
 $collection = collect([
@@ -2955,10 +2955,10 @@ $sorted->values()->all();
 // [1, 2, 3, 4, 5]
 ```
 
-如果您的排序需求更复杂，可以向 `sort` 传递一个带有您自己算法的回调。请参阅 PHP 文档中关于 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的内容，集合的 `sort` 方法内部使用的就是它。
+如果你的排序需求更复杂，可以向 `sort` 传递一个带有你自己算法的回调。请参阅 PHP 文档中关于 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的内容，集合的 `sort` 方法内部使用的就是它。
 
 > [!NOTE]
-> 如果您需要对嵌套数组或对象的集合进行排序，请参阅 [sortBy](#method-sortby) 和 [sortByDesc](#method-sortbydesc) 方法。
+> 如果你需要对嵌套数组或对象的集合进行排序，请参阅 [sortBy](#method-sortby) 和 [sortByDesc](#method-sortbydesc) 方法。
 
 <a name="method-sortby"></a>
 #### `sortBy()` {.collection-method}
@@ -3007,7 +3007,7 @@ $sorted->values()->all();
 */
 ```
 
-或者，您可以传递自己的闭包来确定如何对集合的值进行排序：
+或者，你可以传递自己的闭包来确定如何对集合的值进行排序：
 
 ```php
 $collection = collect([
@@ -3031,7 +3031,7 @@ $sorted->values()->all();
 */
 ```
 
-如果您想按多个属性对集合进行排序，可以向 `sortBy` 方法传递一个排序操作数组。每个排序操作都应是一个数组，由您希望排序的属性和所需排序的方向组成：
+如果你想按多个属性对集合进行排序，可以向 `sortBy` 方法传递一个排序操作数组。每个排序操作都应是一个数组，由你希望排序的属性和所需排序的方向组成：
 
 ```php
 $collection = collect([
@@ -3058,7 +3058,7 @@ $sorted->values()->all();
 */
 ```
 
-按多个属性对集合进行排序时，您还可以提供定义每个排序操作的闭包：
+按多个属性对集合进行排序时，你还可以提供定义每个排序操作的闭包：
 
 ```php
 $collection = collect([
@@ -3105,7 +3105,7 @@ $sorted->values()->all();
 // [5, 4, 3, 2, 1]
 ```
 
-与 `sort` 不同，您不能向 `sortDesc` 传递闭包。相反，您应该使用 [sort](#method-sort) 方法并反转您的比较。
+与 `sort` 不同，你不能向 `sortDesc` 传递闭包。相反，你应该使用 [sort](#method-sort) 方法并反转你的比较。
 
 <a name="method-sortkeys"></a>
 #### `sortKeys()` {.collection-method}
@@ -3183,7 +3183,7 @@ $collection->all();
 // [1, 2]
 ```
 
-您可以传递第二个参数来限制结果集合的大小：
+你可以传递第二个参数来限制结果集合的大小：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3199,7 +3199,7 @@ $collection->all();
 // [1, 2, 4, 5]
 ```
 
-此外，您还可以传递第三个参数，其中包含用于替换从集合中移除的项的新项：
+此外，你还可以传递第三个参数，其中包含用于替换从集合中移除的项的新项：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3256,7 +3256,7 @@ collect([1, 2, 3, 4, 5])->sum();
 // 15
 ```
 
-如果集合包含嵌套数组或对象，您应该传递一个键，用于确定要对哪些值求和：
+如果集合包含嵌套数组或对象，你应该传递一个键，用于确定要对哪些值求和：
 
 ```php
 $collection = collect([
@@ -3269,7 +3269,7 @@ $collection->sum('pages');
 // 1272
 ```
 
-此外，您可以传递自己的闭包来确定要对集合中的哪些值求和：
+此外，你可以传递自己的闭包来确定要对集合中的哪些值求和：
 
 ```php
 $collection = collect([
@@ -3300,7 +3300,7 @@ $chunk->all();
 // [0, 1, 2]
 ```
 
-您也可以传递一个负整数，以从集合末尾获取指定数量的项：
+你也可以传递一个负整数，以从集合末尾获取指定数量的项：
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5]);
@@ -3329,7 +3329,7 @@ $subset->all();
 // [1, 2]
 ```
 
-您也可以向 `takeUntil` 方法传递一个简单值，以获取项，直到找到给定值：
+你也可以向 `takeUntil` 方法传递一个简单值，以获取项，直到找到给定值：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3367,7 +3367,7 @@ $subset->all();
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-`tap` 方法将集合传递给给定的回调，允许您在特定点“轻点”集合，对项执行某些操作而不影响集合本身。然后，集合由 `tap` 方法返回：
+`tap` 方法将集合传递给给定的回调，允许你在特定点“轻点”集合，对项执行某些操作而不影响集合本身。然后，集合由 `tap` 方法返回：
 
 ```php
 collect([2, 4, 3, 1, 5])
@@ -3409,7 +3409,7 @@ $collection->toArray();
 ```
 
 > [!WARNING]
-> `toArray` 还会将集合中所有作为 `Arrayable` 实例的嵌套对象转换为数组。如果您想获取集合底层的原始数组，请改用 [all](#method-all) 方法。
+> `toArray` 还会将集合中所有作为 `Arrayable` 实例的嵌套对象转换为数组。如果你想获取集合底层的原始数组，请改用 [all](#method-all) 方法。
 
 <a name="method-tojson"></a>
 #### `toJson()` {.collection-method}
@@ -3453,7 +3453,7 @@ $collection->all();
 ```
 
 > [!WARNING]
-> 与大多数其他集合方法不同，`transform` 会修改集合本身。如果您希望改为创建新集合，请使用 [map](#method-map) 方法。
+> 与大多数其他集合方法不同，`transform` 会修改集合本身。如果你希望改为创建新集合，请使用 [map](#method-map) 方法。
 
 <a name="method-undot"></a>
 #### `undot()` {.collection-method}
@@ -3522,7 +3522,7 @@ $unique->values()->all();
 // [1, 2, 3, 4]
 ```
 
-处理嵌套数组或对象时，您可以指定用于确定唯一性的键：
+处理嵌套数组或对象时，你可以指定用于确定唯一性的键：
 
 ```php
 $collection = collect([
@@ -3545,7 +3545,7 @@ $unique->values()->all();
 */
 ```
 
-最后，您还可以向 `unique` 方法传递自己的闭包，以指定哪个值应决定项的唯一性：
+最后，你还可以向 `unique` 方法传递自己的闭包，以指定哪个值应决定项的唯一性：
 
 ```php
 $unique = $collection->unique(function (array $item) {
@@ -3837,7 +3837,7 @@ $filtered->all();
 
 `where` 方法在检查项值时使用“宽松”比较，这意味着包含整数值的字符串将被视为与相同值的整数相等。使用 [whereStrict](#method-wherestrict) 方法以“严格”比较进行过滤，或使用 [whereNull](#method-wherenull) 和 [whereNotNull](#method-wherenotnull) 方法过滤 `null` 值。
 
-或者，您可以传递比较运算符作为第二个参数。支持的运算符有：'===', '!==', '!=', '==', '=', '<>', '>', '<', '>=', 以及 '<='：
+或者，你可以传递比较运算符作为第二个参数。支持的运算符有：'===', '!==', '!=', '==', '=', '<>', '>', '<', '>=', 以及 '<='：
 
 ```php
 $collection = collect([
@@ -4129,9 +4129,9 @@ return $users->sum->votes;
 > [!NOTE]
 > 在进一步了解 Laravel 的延迟集合之前，请先花一些时间熟悉 [PHP 生成器](https://www.php.net/manual/en/language.generators.overview.php)。
 
-为了补充已经非常强大的 `Collection` 类，`LazyCollection` 类利用了 PHP 的[生成器](https://www.php.net/manual/en/language.generators.overview.php)，允许您在处理非常大的数据集时保持较低的内存占用。
+为了补充已经非常强大的 `Collection` 类，`LazyCollection` 类利用了 PHP 的[生成器](https://www.php.net/manual/en/language.generators.overview.php)，允许你在处理非常大的数据集时保持较低的内存占用。
 
-例如，假设您的应用需要处理一个数 GB 的日志文件，同时利用 Laravel 的集合方法来解析日志。延迟集合可以只在给定时间将文件的一小部分保留在内存中，而不是一次性将整个文件读入内存：
+例如，假设你的应用需要处理一个数 GB 的日志文件，同时利用 Laravel 的集合方法来解析日志。延迟集合可以只在给定时间将文件的一小部分保留在内存中，而不是一次性将整个文件读入内存：
 
 ```php
 use App\Models\LogEntry;
@@ -4152,7 +4152,7 @@ LazyCollection::make(function () {
 });
 ```
 
-或者，假设您需要遍历 10,000 个 Eloquent 模型。使用传统的 Laravel 集合时，所有 10,000 个 Eloquent 模型必须同时加载到内存中：
+或者，假设你需要遍历 10,000 个 Eloquent 模型。使用传统的 Laravel 集合时，所有 10,000 个 Eloquent 模型必须同时加载到内存中：
 
 ```php
 use App\Models\User;
@@ -4162,7 +4162,7 @@ $users = User::all()->filter(function (User $user) {
 });
 ```
 
-但是，查询构建器的 `cursor` 方法返回一个 `LazyCollection` 实例。这使您仍然只需对数据库运行单个查询，同时一次只将一个 Eloquent 模型保留在内存中。在此示例中，`filter` 回调直到我们实际逐个遍历每个用户时才会执行，从而大幅减少内存占用：
+但是，查询构建器的 `cursor` 方法返回一个 `LazyCollection` 实例。这使你仍然只需对数据库运行单个查询，同时一次只将一个 Eloquent 模型保留在内存中。在此示例中，`filter` 回调直到我们实际逐个遍历每个用户时才会执行，从而大幅减少内存占用：
 
 ```php
 use App\Models\User;
@@ -4179,7 +4179,7 @@ foreach ($users as $user) {
 <a name="creating-lazy-collections"></a>
 ### 创建延迟集合
 
-要创建一个延迟集合实例，您应该将 PHP 生成器函数传递给集合的 `make` 方法：
+要创建一个延迟集合实例，你应该将 PHP 生成器函数传递给集合的 `make` 方法：
 
 ```php
 use Illuminate\Support\LazyCollection;
@@ -4386,7 +4386,7 @@ $lazyCollection->each(function (int $number) {
 // 59
 ```
 
-为了说明此方法的用法，假设一个应用使用游标从数据库提交发票。您可以定义一个[调度任务](/docs/{{version}}/scheduling)，每 15 分钟运行一次，并且最多只处理 14 分钟的发票：
+为了说明此方法的用法，假设一个应用使用游标从数据库提交发票。你可以定义一个[调度任务](/docs/{{version}}/scheduling)，每 15 分钟运行一次，并且最多只处理 14 分钟的发票：
 
 ```php
 use App\Models\Invoice;
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-`throttle` 方法将对延迟集合进行节流，使每个值在指定的秒数后返回。当您需要与会对传入请求进行限流的外部 API 交互时，此方法特别有用：
+`throttle` 方法将对延迟集合进行节流，使每个值在指定的秒数后返回。当你需要与会对传入请求进行限流的外部 API 交互时，此方法特别有用：
 
 ```php
 use App\Models\User;
@@ -4455,7 +4455,7 @@ $users->take(20)->all();
 <a name="method-with-heartbeat"></a>
 #### `withHeartbeat()` {.collection-method}
 
-`withHeartbeat` 方法允许您在枚举延迟集合时以固定时间间隔执行回调。这对于需要定期维护任务（例如延长锁或发送进度更新）的长时间运行操作特别有用：
+`withHeartbeat` 方法允许你在枚举延迟集合时以固定时间间隔执行回调。这对于需要定期维护任务（例如延长锁或发送进度更新）的长时间运行操作特别有用：
 
 ```php
 use Carbon\CarbonInterval;

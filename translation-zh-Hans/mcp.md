@@ -62,12 +62,12 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel MCP](https://github.com/laravel/mcp) 提供了一种简单而优雅的方式，让 AI 客户端可以通过 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) 与您的 Laravel 应用交互。它提供了一套富有表现力且流畅的接口，用于定义服务器、工具、资源和提示，从而实现由 AI 驱动的应用交互。
+[Laravel MCP](https://github.com/laravel/mcp) 提供了一种简单而优雅的方式，让 AI 客户端可以通过 [Model Context Protocol](https://modelcontextprotocol.io/docs/getting-started/intro) 与你的 Laravel 应用交互。它提供了一套富有表现力且流畅的接口，用于定义服务器、工具、资源和提示，从而实现由 AI 驱动的应用交互。
 
 <a name="installation"></a>
 ## 安装
 
-首先，使用 Composer 包管理器将 Laravel MCP 安装到您的项目中：
+首先，使用 Composer 包管理器将 Laravel MCP 安装到你的项目中：
 
 ```shell
 composer require laravel/mcp
@@ -76,18 +76,18 @@ composer require laravel/mcp
 <a name="publishing-routes"></a>
 ### 发布路由
 
-安装 Laravel MCP 后，执行 `vendor:publish` Artisan 命令来发布 `routes/ai.php` 文件，您将在其中定义 MCP 服务器：
+安装 Laravel MCP 后，执行 `vendor:publish` Artisan 命令来发布 `routes/ai.php` 文件，你将在其中定义 MCP 服务器：
 
 ```shell
 php artisan vendor:publish --tag=ai-routes
 ```
 
-该命令会在应用程序的 `routes` 目录中创建 `routes/ai.php` 文件，您将使用它来注册 MCP 服务器。
+该命令会在应用程序的 `routes` 目录中创建 `routes/ai.php` 文件，你将使用它来注册 MCP 服务器。
 
 <a name="creating-servers"></a>
 ## 创建服务器
 
-您可以使用 `make:mcp-server` Artisan 命令创建 MCP 服务器。服务器充当核心通信点，向 AI 客户端公开工具、资源、提示等 MCP 能力：
+你可以使用 `make:mcp-server` Artisan 命令创建 MCP 服务器。服务器充当核心通信点，向 AI 客户端公开工具、资源、提示等 MCP 能力：
 
 ```shell
 php artisan make:mcp-server WeatherServer
@@ -142,7 +142,7 @@ class WeatherServer extends Server
 <a name="server-registration"></a>
 ### 服务器注册
 
-创建服务器后，您必须在 `routes/ai.php` 文件中注册它才能使其可访问。Laravel MCP 提供了两种注册服务器的方法：`web` 用于可通过 HTTP 访问的服务器，`local` 用于命令行服务器。
+创建服务器后，你必须在 `routes/ai.php` 文件中注册它才能使其可访问。Laravel MCP 提供了两种注册服务器的方法：`web` 用于可通过 HTTP 访问的服务器，`local` 用于命令行服务器。
 
 <a name="web-servers"></a>
 ### Web 服务器
@@ -156,7 +156,7 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::web('/mcp/weather', WeatherServer::class);
 ```
 
-就像普通路由一样，您可以应用中间件来保护 Web 服务器：
+就像普通路由一样，你可以应用中间件来保护 Web 服务器：
 
 ```php
 Mcp::web('/mcp/weather', WeatherServer::class)
@@ -175,14 +175,14 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::local('weather', WeatherServer::class);
 ```
 
-注册后，通常不需要您手动运行 `mcp:start` Artisan 命令。相反，请配置您的 MCP 客户端（AI 智能体）来启动服务器，或使用 [MCP Inspector](#mcp-inspector)。
+注册后，通常不需要你手动运行 `mcp:start` Artisan 命令。相反，请配置你的 MCP 客户端（AI 智能体）来启动服务器，或使用 [MCP Inspector](#mcp-inspector)。
 
 <a name="cache-hints"></a>
 ### 缓存提示
 
 Laravel MCP 会在可能被缓存的响应中包含缓存提示，例如服务器发现、原语列表和资源读取。默认情况下，这些响应被标记为私有，存活时间为零毫秒。
 
-您可以使用 `Cacheable` 属性自定义服务器的默认缓存提示：
+你可以使用 `Cacheable` 属性自定义服务器的默认缓存提示：
 
 ```php
 use Laravel\Mcp\Enums\CacheScope;
@@ -207,7 +207,7 @@ class WeatherServer extends Server
 
 `CacheScope::Private` 作用域将缓存的响应限制在同一授权上下文中，而 `CacheScope::Public` 允许在用户之间共享响应。缓存提示仅供参考；实际是否缓存响应由 MCP 客户端或宿主决定。`cacheHints` 返回的特定于方法的提示优先于服务器的 `Cacheable` 属性。
 
-您可以通过将 `Cacheable` 属性应用于资源类来覆盖单个资源的服务器缓存提示：
+你可以通过将 `Cacheable` 属性应用于资源类来覆盖单个资源的服务器缓存提示：
 
 ```php
 #[Cacheable(ttlMs: 300_000, scope: CacheScope::Public)]
@@ -222,7 +222,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="tools"></a>
 ## 工具
 
-工具使您的服务器能够公开 AI 客户端可以调用的功能。它们允许语言模型执行操作、运行代码或与外部系统交互：
+工具使你的服务器能够公开 AI 客户端可以调用的功能。它们允许语言模型执行操作、运行代码或与外部系统交互：
 
 ```php
 <?php
@@ -341,7 +341,7 @@ class WeatherServer extends Server
 <a name="tool-name-title-description"></a>
 #### 工具名称、标题与描述
 
-默认情况下，工具的名称和标题派生自类名。例如，`CurrentWeatherTool` 的名称为 `current-weather-tool`，标题为 `Current Weather Tool`。您可以使用 `Name` 和 `Title` 属性自定义这些值：
+默认情况下，工具的名称和标题派生自类名。例如，`CurrentWeatherTool` 的名称为 `current-weather-tool`，标题为 `Current Weather Tool`。你可以使用 `Name` 和 `Title` 属性自定义这些值：
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -355,7 +355,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-工具描述不会自动生成。您应始终使用 `Description` 属性提供有意义的描述：
+工具描述不会自动生成。你应始终使用 `Description` 属性提供有意义的描述：
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -448,9 +448,9 @@ class CurrentWeatherTool extends Tool
 <a name="validating-tool-arguments"></a>
 ### 验证工具参数
 
-JSON Schema 定义为工具参数提供了基本结构，但您可能还希望强制执行更复杂的验证规则。
+JSON Schema 定义为工具参数提供了基本结构，但你可能还希望强制执行更复杂的验证规则。
 
-Laravel MCP 与 Laravel 的[验证功能](/docs/{{version}}/validation)无缝集成。您可以在工具的 `handle` 方法中验证传入的工具参数：
+Laravel MCP 与 Laravel 的[验证功能](/docs/{{version}}/validation)无缝集成。你可以在工具的 `handle` 方法中验证传入的工具参数：
 
 ```php
 <?php
@@ -478,7 +478,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-验证失败时，AI 客户端将根据您提供的错误消息采取行动。因此，提供清晰且可操作的错误消息至关重要：
+验证失败时，AI 客户端将根据你提供的错误消息采取行动。因此，提供清晰且可操作的错误消息至关重要：
 
 ```php
 $validated = $request->validate([
@@ -493,7 +493,7 @@ $validated = $request->validate([
 <a name="tool-dependency-injection"></a>
 #### 工具依赖注入
 
-Laravel 的[服务容器](/docs/{{version}}/container)用于解析所有工具。因此，您可以在工具的构造函数中对工具可能需要的任何依赖进行类型提示。声明的依赖将自动解析并注入到工具实例中：
+Laravel 的[服务容器](/docs/{{version}}/container)用于解析所有工具。因此，你可以在工具的构造函数中对工具可能需要的任何依赖进行类型提示。声明的依赖将自动解析并注入到工具实例中：
 
 ```php
 <?php
@@ -516,7 +516,7 @@ class CurrentWeatherTool extends Tool
 }
 ```
 
-除了构造函数注入之外，您还可以在工具的 `handle()` 方法中对依赖进行类型提示。调用该方法时，服务容器会自动解析并注入这些依赖：
+除了构造函数注入之外，你还可以在工具的 `handle()` 方法中对依赖进行类型提示。调用该方法时，服务容器会自动解析并注入这些依赖：
 
 ```php
 <?php
@@ -547,7 +547,7 @@ class CurrentWeatherTool extends Tool
 <a name="tool-annotations"></a>
 ### 工具注解
 
-您可以使用[注解](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations)增强工具，向 AI 客户端提供额外的元数据。这些注解有助于 AI 模型理解工具的行为和能力。注解通过属性添加到工具：
+你可以使用[注解](https://modelcontextprotocol.io/specification/2026-07-28/schema#toolannotations)增强工具，向 AI 客户端提供额外的元数据。这些注解有助于 AI 模型理解工具的行为和能力。注解通过属性添加到工具：
 
 ```php
 <?php
@@ -601,7 +601,7 @@ class CurrentWeatherTool extends Tool
 <a name="conditional-tool-registration"></a>
 ### 条件工具注册
 
-您可以通过在工具类中实现 `shouldRegister` 方法，在运行时按条件注册工具。该方法允许您根据应用状态、配置或请求参数来确定工具是否应该可用：
+你可以通过在工具类中实现 `shouldRegister` 方法，在运行时按条件注册工具。该方法允许你根据应用状态、配置或请求参数来确定工具是否应该可用：
 
 ```php
 <?php
@@ -661,13 +661,13 @@ return Response::image(file_get_contents(storage_path('weather/radar.png')), 'im
 return Response::audio(file_get_contents(storage_path('weather/alert.mp3')), 'audio/mp3');
 ```
 
-您还可以使用 `fromStorage` 方法直接从 Laravel 文件系统磁盘加载图像和音频内容。MIME 类型将根据文件自动检测：
+你还可以使用 `fromStorage` 方法直接从 Laravel 文件系统磁盘加载图像和音频内容。MIME 类型将根据文件自动检测：
 
 ```php
 return Response::fromStorage('weather/radar.png');
 ```
 
-如有需要，您可以指定特定的磁盘或覆盖 MIME 类型：
+如有需要，你可以指定特定的磁盘或覆盖 MIME 类型：
 
 ```php
 return Response::fromStorage('weather/radar.png', disk: 's3');
@@ -709,7 +709,7 @@ public function handle(Request $request): array
 return Response::embeddedResource(WeatherGuidelinesResource::class);
 ```
 
-嵌入[资源模板](#resource-templates)时，请将模板的变量作为第二个参数传入。您还可以使用 `annotations` 参数覆盖资源的注解：
+嵌入[资源模板](#resource-templates)时，请将模板的变量作为第二个参数传入。你还可以使用 `annotations` 参数覆盖资源的注解：
 
 ```php
 return Response::embeddedResource(UserFileResource::class, ['userId' => 42, 'fileId' => 'notes.md']);
@@ -738,7 +738,7 @@ return Response::structured([
 ]);
 ```
 
-如果您需要在结构化内容之外提供自定义文本，请使用响应工厂上的 `withStructuredContent` 方法：
+如果你需要在结构化内容之外提供自定义文本，请使用响应工厂上的 `withStructuredContent` 方法：
 
 ```php
 return Response::make(
@@ -790,7 +790,7 @@ class CurrentWeatherTool extends Tool
 
 使用基于 Web 的服务器时，流式响应会自动打开 SSE（Server-Sent Events，服务器发送事件）流，将产出的每条消息作为事件发送给客户端。
 
-要发出标准的 MCP 进度通知（`notifications/progress`），请在生成器中产出 `Response::progress`。您可以提供当前进度值，以及可选的 `total` 和 `message` 参数：
+要发出标准的 MCP 进度通知（`notifications/progress`），请在生成器中产出 `Response::progress`。你可以提供当前进度值，以及可选的 `total` 和 `message` 参数：
 
 ```php
 <?php
@@ -833,7 +833,7 @@ class ImportFilesTool extends Tool
 <a name="prompts"></a>
 ## 提示
 
-[提示](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts)使您的服务器能够共享可复用的提示模板，AI 客户端可以使用这些模板与语言模型交互。它们提供了一种标准化方式来组织常见查询和交互。
+[提示](https://modelcontextprotocol.io/specification/2026-07-28/server/prompts)使你的服务器能够共享可复用的提示模板，AI 客户端可以使用这些模板与语言模型交互。它们提供了一种标准化方式来组织常见查询和交互。
 
 <a name="creating-prompts"></a>
 ### 创建提示
@@ -870,7 +870,7 @@ class WeatherServer extends Server
 <a name="prompt-name-title-and-description"></a>
 #### 提示名称、标题与描述
 
-默认情况下，提示的名称和标题派生自类名。例如，`DescribeWeatherPrompt` 的名称为 `describe-weather-prompt`，标题为 `Describe Weather Prompt`。您可以使用 `Name` 和 `Title` 属性自定义这些值：
+默认情况下，提示的名称和标题派生自类名。例如，`DescribeWeatherPrompt` 的名称为 `describe-weather-prompt`，标题为 `Describe Weather Prompt`。你可以使用 `Name` 和 `Title` 属性自定义这些值：
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -884,7 +884,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-提示描述不会自动生成。您应始终使用 `Description` 属性提供有意义的描述：
+提示描述不会自动生成。你应始终使用 `Description` 属性提供有意义的描述：
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -935,9 +935,9 @@ class DescribeWeatherPrompt extends Prompt
 <a name="validating-prompt-arguments"></a>
 ### 验证提示参数
 
-提示参数会根据其定义自动验证，但您可能还希望强制执行更复杂的验证规则。
+提示参数会根据其定义自动验证，但你可能还希望强制执行更复杂的验证规则。
 
-Laravel MCP 与 Laravel 的[验证功能](/docs/{{version}}/validation)无缝集成。您可以在提示的 `handle` 方法中验证传入的提示参数：
+Laravel MCP 与 Laravel 的[验证功能](/docs/{{version}}/validation)无缝集成。你可以在提示的 `handle` 方法中验证传入的提示参数：
 
 ```php
 <?php
@@ -966,7 +966,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-验证失败时，AI 客户端将根据您提供的错误消息采取行动。因此，提供清晰且可操作的错误消息至关重要：
+验证失败时，AI 客户端将根据你提供的错误消息采取行动。因此，提供清晰且可操作的错误消息至关重要：
 
 ```php
 $validated = $request->validate([
@@ -979,7 +979,7 @@ $validated = $request->validate([
 <a name="prompt-dependency-injection"></a>
 ### 提示依赖注入
 
-Laravel 的[服务容器](/docs/{{version}}/container)用于解析所有提示。因此，您可以在提示的构造函数中对提示可能需要的任何依赖进行类型提示。声明的依赖将自动解析并注入到提示实例中：
+Laravel 的[服务容器](/docs/{{version}}/container)用于解析所有提示。因此，你可以在提示的构造函数中对提示可能需要的任何依赖进行类型提示。声明的依赖将自动解析并注入到提示实例中：
 
 ```php
 <?php
@@ -1002,7 +1002,7 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-除了构造函数注入之外，您还可以在提示的 `handle` 方法中对依赖进行类型提示。调用该方法时，服务容器会自动解析并注入这些依赖：
+除了构造函数注入之外，你还可以在提示的 `handle` 方法中对依赖进行类型提示。调用该方法时，服务容器会自动解析并注入这些依赖：
 
 ```php
 <?php
@@ -1031,7 +1031,7 @@ class DescribeWeatherPrompt extends Prompt
 <a name="conditional-prompt-registration"></a>
 ### 条件提示注册
 
-您可以通过在提示类中实现 `shouldRegister` 方法，在运行时按条件注册提示。该方法允许您根据应用状态、配置或请求参数来确定提示是否应该可用：
+你可以通过在提示类中实现 `shouldRegister` 方法，在运行时按条件注册提示。该方法允许你根据应用状态、配置或请求参数来确定提示是否应该可用：
 
 ```php
 <?php
@@ -1092,12 +1092,12 @@ class DescribeWeatherPrompt extends Prompt
 }
 ```
 
-您可以使用 `asAssistant()` 方法指示某条响应消息应被视为来自 AI 助手，而普通消息则被视为用户输入。
+你可以使用 `asAssistant()` 方法指示某条响应消息应被视为来自 AI 助手，而普通消息则被视为用户输入。
 
 <a name="resources"></a>
 ## 资源
 
-[资源](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)使您的服务器能够公开 AI 客户端可以读取并在与语言模型交互时用作上下文的数据和内容。它们提供了一种共享静态或动态信息（如文档、配置或任何有助于为 AI 响应提供信息的数据）的方式。
+[资源](https://modelcontextprotocol.io/specification/2026-07-28/server/resources)使你的服务器能够公开 AI 客户端可以读取并在与语言模型交互时用作上下文的数据和内容。它们提供了一种共享静态或动态信息（如文档、配置或任何有助于为 AI 响应提供信息的数据）的方式。
 
 <a name="creating-resources"></a>
 ## 创建资源
@@ -1134,7 +1134,7 @@ class WeatherServer extends Server
 <a name="resource-name-title-and-description"></a>
 #### 资源名称、标题与描述
 
-默认情况下，资源的名称和标题派生自类名。例如，`WeatherGuidelinesResource` 的名称为 `weather-guidelines-resource`，标题为 `Weather Guidelines Resource`。您可以使用 `Name` 和 `Title` 属性自定义这些值：
+默认情况下，资源的名称和标题派生自类名。例如，`WeatherGuidelinesResource` 的名称为 `weather-guidelines-resource`，标题为 `Weather Guidelines Resource`。你可以使用 `Name` 和 `Title` 属性自定义这些值：
 
 ```php
 use Laravel\Mcp\Server\Attributes\Name;
@@ -1148,7 +1148,7 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-资源描述不会自动生成。您应始终使用 `Description` 属性提供有意义的描述：
+资源描述不会自动生成。你应始终使用 `Description` 属性提供有意义的描述：
 
 ```php
 use Laravel\Mcp\Server\Attributes\Description;
@@ -1166,7 +1166,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-templates"></a>
 ### 资源模板
 
-[资源模板](https://modelcontextprotocol.io/specification/2026-07-28/server/resources#resource-templates)使您的服务器能够公开与带变量的 URI 模式匹配的动态资源。您无需为每个资源定义静态 URI，而是可以创建单个资源来处理基于模板模式的多个 URI。
+[资源模板](https://modelcontextprotocol.io/specification/2026-07-28/server/resources#resource-templates)使你的服务器能够公开与带变量的 URI 模式匹配的动态资源。你无需为每个资源定义静态 URI，而是可以创建单个资源来处理基于模板模式的多个 URI。
 
 <a name="creating-resource-templates"></a>
 #### 创建资源模板
@@ -1229,7 +1229,7 @@ new UriTemplate('https://api.example.com/{version}/{resource}/{id}');
 <a name="accessing-template-variables"></a>
 #### 访问模板变量
 
-当 URI 与您的资源模板匹配时，提取的变量会自动合并到请求中，并可以使用 `get` 方法访问：
+当 URI 与你的资源模板匹配时，提取的变量会自动合并到请求中，并可以使用 `get` 方法访问：
 
 ```php
 <?php
@@ -1264,7 +1264,7 @@ class UserProfileResource extends Resource implements HasUriTemplate
 }
 ```
 
-`Request` 对象同时提供提取的变量和所请求的原始 URI，为您处理资源请求提供了完整的上下文。
+`Request` 对象同时提供提取的变量和所请求的原始 URI，为你处理资源请求提供了完整的上下文。
 
 <a name="resource-uri-and-mime-type"></a>
 ### 资源 URI 与 MIME 类型
@@ -1273,7 +1273,7 @@ class UserProfileResource extends Resource implements HasUriTemplate
 
 默认情况下，资源的 URI 基于资源名称生成，因此 `WeatherGuidelinesResource` 的 URI 为 `file://resources/weather-guidelines-resource`。默认 MIME 类型为 `text/plain`。
 
-您可以使用 `Uri` 和 `MimeType` 属性自定义这些值：
+你可以使用 `Uri` 和 `MimeType` 属性自定义这些值：
 
 ```php
 <?php
@@ -1296,7 +1296,7 @@ URI 和 MIME 类型帮助 AI 客户端确定如何适当地处理和解释资源
 <a name="resource-request"></a>
 ### 资源请求
 
-与工具和提示不同，资源不能定义输入 schema 或参数。但是，您仍然可以在资源的 `handle` 方法中与请求对象交互：
+与工具和提示不同，资源不能定义输入 schema 或参数。但是，你仍然可以在资源的 `handle` 方法中与请求对象交互：
 
 ```php
 <?php
@@ -1322,7 +1322,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-dependency-injection"></a>
 ### 资源依赖注入
 
-Laravel 的[服务容器](/docs/{{version}}/container)用于解析所有资源。因此，您可以在资源的构造函数中对资源可能需要的任何依赖进行类型提示。声明的依赖将自动解析并注入到资源实例中：
+Laravel 的[服务容器](/docs/{{version}}/container)用于解析所有资源。因此，你可以在资源的构造函数中对资源可能需要的任何依赖进行类型提示。声明的依赖将自动解析并注入到资源实例中：
 
 ```php
 <?php
@@ -1345,7 +1345,7 @@ class WeatherGuidelinesResource extends Resource
 }
 ```
 
-除了构造函数注入之外，您还可以在资源的 `handle` 方法中对依赖进行类型提示。调用该方法时，服务容器会自动解析并注入这些依赖：
+除了构造函数注入之外，你还可以在资源的 `handle` 方法中对依赖进行类型提示。调用该方法时，服务容器会自动解析并注入这些依赖：
 
 ```php
 <?php
@@ -1374,7 +1374,7 @@ class WeatherGuidelinesResource extends Resource
 <a name="resource-annotations"></a>
 ### 资源注解
 
-您可以使用[注解](https://modelcontextprotocol.io/specification/2026-07-28/schema#annotations)增强资源，向 AI 客户端提供额外的元数据。注解通过属性添加到资源：
+你可以使用[注解](https://modelcontextprotocol.io/specification/2026-07-28/schema#annotations)增强资源，向 AI 客户端提供额外的元数据。注解通过属性添加到资源：
 
 ```php
 <?php
@@ -1411,7 +1411,7 @@ class UserDashboardResource extends Resource
 <a name="conditional-resource-registration"></a>
 ### 条件资源注册
 
-您可以通过在资源类中实现 `shouldRegister` 方法，在运行时按条件注册资源。该方法允许您根据应用状态、配置或请求参数来确定资源是否应该可用：
+你可以通过在资源类中实现 `shouldRegister` 方法，在运行时按条件注册资源。该方法允许你根据应用状态、配置或请求参数来确定资源是否应该可用：
 
 ```php
 <?php
@@ -1470,7 +1470,7 @@ return Response::resourceLink(
 );
 ```
 
-您还可以传入已注册的资源类或实例，它将自动继承资源的 URI、名称、标题、描述和 MIME 类型：
+你还可以传入已注册的资源类或实例，它将自动继承资源的 URI、名称、标题、描述和 MIME 类型：
 
 ```php
 return Response::resourceLink(new WeatherForecastResource);
@@ -1485,7 +1485,7 @@ return Response::resourceLink(new WeatherForecastResource);
 return Response::blob(file_get_contents(storage_path('weather/radar.png')));
 ```
 
-返回 blob 内容时，MIME 类型将由您为资源配置的 MIME 类型决定：
+返回 blob 内容时，MIME 类型将由你为资源配置的 MIME 类型决定：
 
 ```php
 <?php
@@ -1514,7 +1514,7 @@ return Response::error('Unable to fetch weather data for the specified location.
 <a name="apps"></a>
 ## 应用
 
-Laravel MCP 支持 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)，这是 Model Context Protocol 的扩展，允许工具在受支持的宿主中于沙盒 iframe 内渲染交互式 HTML 应用。这使您能够构建仪表板、表单、可视化以及其他超出纯文本响应的丰富体验。
+Laravel MCP 支持 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/overview)，这是 Model Context Protocol 的扩展，允许工具在受支持的宿主中于沙盒 iframe 内渲染交互式 HTML 应用。这使你能够构建仪表板、表单、可视化以及其他超出纯文本响应的丰富体验。
 
 一个 MCP 应用由两个协同工作的部分组成：
 
@@ -1524,7 +1524,7 @@ Laravel MCP 支持 [MCP Apps](https://modelcontextprotocol.io/extensions/apps/ov
 <a name="creating-app-resources"></a>
 ### 创建应用资源
 
-您可以使用 `make:mcp-app-resource` Artisan 命令创建应用资源：
+你可以使用 `make:mcp-app-resource` Artisan 命令创建应用资源：
 
 ```shell
 php artisan make:mcp-app-resource WeatherDashboardApp
@@ -1559,7 +1559,7 @@ class WeatherDashboardApp extends AppResource
 }
 ```
 
-`AppResource` 继承基础 `Resource` 类，并自动配置 MCP Apps 规范所需的 `ui://` URI 方案和 `text/html;profile=mcp-app` MIME 类型。与其他资源一样，您必须在服务器的 `$resources` 数组中注册它。
+`AppResource` 继承基础 `Resource` 类，并自动配置 MCP Apps 规范所需的 `ui://` URI 方案和 `text/html;profile=mcp-app` MIME 类型。与其他资源一样，你必须在服务器的 `$resources` 数组中注册它。
 
 生成的 Blade 视图使用 `<x-mcp::app>` 组件，该组件渲染完整的 HTML 文档，并捆绑了客户端 MCP SDK，随时可以使用：
 
@@ -1662,7 +1662,7 @@ class WeatherDashboardApp extends AppResource
 <a name="building-apps-with-boost"></a>
 ### 使用 Boost 构建应用
 
-Laravel MCP 包含一份用于构建 MCP 应用的专用 [Boost](/docs/{{version}}/boost) 技能参考。如果您安装了 [Laravel Boost](/docs/{{version}}/boost)，您的 AI 编码智能体可以调用 `mcp-development` 技能，并要求它为您搭建应用资源、Blade 视图和链接工具。
+Laravel MCP 包含一份用于构建 MCP 应用的专用 [Boost](/docs/{{version}}/boost) 技能参考。如果你安装了 [Laravel Boost](/docs/{{version}}/boost)，你的 AI 编码智能体可以调用 `mcp-development` 技能，并要求它为你搭建应用资源、Blade 视图和链接工具。
 
 有关完整的协议参考，包括完整的客户端 API 和 schema 细节，请参阅官方 [MCP Apps 文档](https://modelcontextprotocol.io/extensions/apps/overview)。
 
@@ -1684,7 +1684,7 @@ description: Prepare a release using the bundled checklist.
 Read [the checklist](references/checklist.md) before preparing a release.
 ```
 
-您可以使用 `$skills` 属性直接在服务器上注册技能目录。相对路径从 `resource_path()` 解析，定义 `$skills` 会自动声明技能扩展和 `resources` 能力：
+你可以使用 `$skills` 属性直接在服务器上注册技能目录。相对路径从 `resource_path()` 解析，定义 `$skills` 会自动声明技能扩展和 `resources` 能力：
 
 ```php
 use App\Mcp\Skills\ReleaseChecklist;
@@ -1705,7 +1705,7 @@ class ProjectServer extends Server
 php artisan make:mcp-skill ReleaseChecklist
 ```
 
-您可以定义 `shouldRegister` 方法（通过容器解析），在其返回 `false` 时从所有技能和资源端点中隐藏该技能，并使用 `#[Uri]` 属性自定义其 URI（默认为 `skill://{name}/SKILL.md`）：
+你可以定义 `shouldRegister` 方法（通过容器解析），在其返回 `false` 时从所有技能和资源端点中隐藏该技能，并使用 `#[Uri]` 属性自定义其 URI（默认为 `skill://{name}/SKILL.md`）：
 
 ```php
 <?php
@@ -1733,7 +1733,7 @@ class ReleaseChecklist extends Skill
 
 只有 `SKILL.md` 会出现在 `resources/list` 中，而目录中的所有支持文件都可以通过 `resources/read` 读取。点文件和符号链接会被跳过，每个技能最多限制为 512 个文件和 16 MiB。
 
-如果技能未存储在磁盘上，例如存储在数据库中的技能，您可以使用 `Skill::make` 方法根据其内容定义技能。`SKILL.md` 的 frontmatter 根据给定的名称和描述生成，`files` 数组的键是技能内支持文件的路径。由于 `$skills` 属性在服务器的 `boot` 方法运行后读取，您可以为每个请求构建列表：
+如果技能未存储在磁盘上，例如存储在数据库中的技能，你可以使用 `Skill::make` 方法根据其内容定义技能。`SKILL.md` 的 frontmatter 根据给定的名称和描述生成，`files` 数组的键是技能内支持文件的路径。由于 `$skills` 属性在服务器的 `boot` 方法运行后读取，你可以为每个请求构建列表：
 
 ```php
 use App\Models\SkillRecord;
@@ -1768,7 +1768,7 @@ class ProjectServer extends Server
 
 Laravel MCP 还支持 [MCP 规范](https://modelcontextprotocol.io/specification/2026-07-28/basic#_meta)中定义的 `_meta` 字段，某些 MCP 客户端或集成需要该字段。元数据可以应用于所有 MCP 原语，包括工具、资源和提示，以及它们的响应。
 
-您可以使用 `withMeta` 方法将元数据附加到单个响应内容：
+你可以使用 `withMeta` 方法将元数据附加到单个响应内容：
 
 ```php
 use Laravel\Mcp\Request;
@@ -1823,7 +1823,7 @@ class CurrentWeatherTool extends Tool
 <a name="icons"></a>
 ## 图标
 
-MCP 客户端可以为您的服务器及其原语显示图标。您可以使用 `Icon` 属性在服务器、工具、资源或提示上声明图标：
+MCP 客户端可以为你的服务器及其原语显示图标。你可以使用 `Icon` 属性在服务器、工具、资源或提示上声明图标：
 
 ```php
 use Laravel\Mcp\Enums\IconTheme;
@@ -1837,9 +1837,9 @@ class WeatherServer extends Server
 }
 ```
 
-`Icon` 属性可重复使用，因此您可以声明多个图标，以提供不同尺寸或浅色和深色主题变体。
+`Icon` 属性可重复使用，因此你可以声明多个图标，以提供不同尺寸或浅色和深色主题变体。
 
-或者，您可以通过覆盖 `icons` 方法以编程方式定义图标，当图标取决于运行时条件时这很有用：
+或者，你可以通过覆盖 `icons` 方法以编程方式定义图标，当图标取决于运行时条件时这很有用：
 
 ```php
 use Laravel\Mcp\Schema\Icon;
@@ -1872,7 +1872,7 @@ class CurrentWeatherTool extends Tool
 <a name="client-capabilities"></a>
 ## 客户端能力
 
-MCP 客户端在初始化期间声明其能力，并将其包含在请求中。在任何工具、提示或资源处理器中，您可以使用 `Laravel\Mcp\Request` 实例上的 `clientSupports` 方法检查连接的客户端是否声明了某项能力，对嵌套能力使用“点”表示法：
+MCP 客户端在初始化期间声明其能力，并将其包含在请求中。在任何工具、提示或资源处理器中，你可以使用 `Laravel\Mcp\Request` 实例上的 `clientSupports` 方法检查连接的客户端是否声明了某项能力，对嵌套能力使用“点”表示法：
 
 ```php
 use Laravel\Mcp\Request;
@@ -1893,7 +1893,7 @@ public function handle(Request $request): Response
 
 声明为数组的能力对象（包括 `['sampling' => ['tools' => []]]` 这样的空对象）求值为 `true`。布尔能力标志按声明返回，因此 `['roots' => ['listChanged' => true]]` 对 `roots.listChanged` 返回 `true`，而 `['sampling' => ['enabled' => false]]` 对 `sampling.enabled` 返回 `false`。
 
-由于诸如 `io.modelcontextprotocol/ui` 之类的扩展标识符包含点，您应使用 `clientSupportsExtension` 方法来确定客户端是否声明了某个扩展。该方法接受 `Laravel\Mcp\Enums\Extension` 枚举值或扩展标识符字符串：
+由于诸如 `io.modelcontextprotocol/ui` 之类的扩展标识符包含点，你应使用 `clientSupportsExtension` 方法来确定客户端是否声明了某个扩展。该方法接受 `Laravel\Mcp\Enums\Extension` 枚举值或扩展标识符字符串：
 
 ```php
 use Laravel\Mcp\Enums\Extension;
@@ -1910,11 +1910,11 @@ if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
 <a name="authentication"></a>
 ## 认证
 
-就像路由一样，您可以使用中间件对 Web MCP 服务器进行认证。为 MCP 服务器添加认证将要求用户在使用服务器的任何能力之前先进行认证。
+就像路由一样，你可以使用中间件对 Web MCP 服务器进行认证。为 MCP 服务器添加认证将要求用户在使用服务器的任何能力之前先进行认证。
 
-本节介绍外部 AI 客户端访问**您的应用的 MCP 服务器**。要使用用户的凭据将您的应用连接到其他服务的 MCP 服务器，请参阅[客户端认证](#client-authentication)。
+本节介绍外部 AI 客户端访问**你的应用的 MCP 服务器**。要使用用户的凭据将你的应用连接到其他服务的 MCP 服务器，请参阅[客户端认证](#client-authentication)。
 
-有两种方式可以认证对 MCP 服务器的访问：通过 [Laravel Sanctum](/docs/{{version}}/sanctum) 进行简单的基于令牌的认证，或使用通过 `Authorization` HTTP 标头传递的任何令牌。或者，您可以使用 [Laravel Passport](/docs/{{version}}/passport) 通过 OAuth 进行认证。
+有两种方式可以认证对 MCP 服务器的访问：通过 [Laravel Sanctum](/docs/{{version}}/sanctum) 进行简单的基于令牌的认证，或使用通过 `Authorization` HTTP 标头传递的任何令牌。或者，你可以使用 [Laravel Passport](/docs/{{version}}/passport) 通过 OAuth 进行认证。
 
 <a name="oauth"></a>
 ### OAuth 2.1
@@ -1936,9 +1936,9 @@ Mcp::web('/mcp/weather', WeatherExample::class)
 <a name="new-passport-installation"></a>
 #### 全新安装 Passport
 
-如果您的应用尚未使用 Laravel Passport，请按照 Passport 的[安装与部署指南](/docs/{{version}}/passport#installation)将 Passport 添加到您的应用。在继续之前，您应该拥有一个 `OAuthenticatable` 模型、新的认证守卫和 Passport 密钥。
+如果你的应用尚未使用 Laravel Passport，请按照 Passport 的[安装与部署指南](/docs/{{version}}/passport#installation)将 Passport 添加到你的应用。在继续之前，你应该拥有一个 `OAuthenticatable` 模型、新的认证守卫和 Passport 密钥。
 
-接下来，您应该发布 Laravel MCP 提供的 Passport 授权视图：
+接下来，你应该发布 Laravel MCP 提供的 Passport 授权视图：
 
 ```shell
 php artisan vendor:publish --tag=mcp-views
@@ -1969,7 +1969,7 @@ public function boot(): void
 
 #### 使用现有的 Passport 安装
 
-如果您的应用已经使用 Laravel Passport，Laravel MCP 应能在您现有的 Passport 安装中无缝运行，但目前不支持自定义作用域，因为 OAuth 主要用作底层可认证模型的转换层。
+如果你的应用已经使用 Laravel Passport，Laravel MCP 应能在你现有的 Passport 安装中无缝运行，但目前不支持自定义作用域，因为 OAuth 主要用作底层可认证模型的转换层。
 
 Laravel MCP 通过上述 `Mcp::oauthRoutes` 方法添加、声明并使用单个 `mcp:use` 作用域。
 
@@ -1977,12 +1977,12 @@ Laravel MCP 通过上述 `Mcp::oauthRoutes` 方法添加、声明并使用单个
 
 OAuth2.1 是 Model Context Protocol 规范中记录在案的认证机制，也是 MCP 客户端中支持最广泛的。因此，我们建议尽可能使用 Passport。
 
-如果您的应用已经在使用 [Sanctum](/docs/{{version}}/sanctum)，那么添加 Passport 可能会比较麻烦。在这种情况下，我们建议使用不带 Passport 的 Sanctum，直到您有明确且必要的需求要使用仅支持 OAuth 的 MCP 客户端。
+如果你的应用已经在使用 [Sanctum](/docs/{{version}}/sanctum)，那么添加 Passport 可能会比较麻烦。在这种情况下，我们建议使用不带 Passport 的 Sanctum，直到你有明确且必要的需求要使用仅支持 OAuth 的 MCP 客户端。
 
 <a name="rate-limiting-oauth-routes"></a>
 #### 对 OAuth 路由进行速率限制
 
-正如 MCP 规范和 RFC 7591 所预期的那样，由 `Mcp::oauthRoutes` 注册的动态客户端注册路由是公开可访问的，允许任何 MCP 客户端在没有认证的情况下注册自己。由于每次注册都会在数据库中创建一个新的 OAuth 客户端，您应该使用适合应用流量的速率限制来保护这些路由。您可以通过在应用 Laravel `throttle` 中间件的路由组中注册这些路由来实现：
+正如 MCP 规范和 RFC 7591 所预期的那样，由 `Mcp::oauthRoutes` 注册的动态客户端注册路由是公开可访问的，允许任何 MCP 客户端在没有认证的情况下注册自己。由于每次注册都会在数据库中创建一个新的 OAuth 客户端，你应该使用适合应用流量的速率限制来保护这些路由。你可以通过在应用 Laravel `throttle` 中间件的路由组中注册这些路由来实现：
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -1993,7 +1993,7 @@ Route::middleware('throttle:10,1')->group(function () {
 });
 ```
 
-如果您的 MCP 客户端不需要动态注册自身，您可以通过向 `registration` 参数传递 `false` 来完全禁用客户端注册路由：
+如果你的 MCP 客户端不需要动态注册自身，你可以通过向 `registration` 参数传递 `false` 来完全禁用客户端注册路由：
 
 ```php
 Mcp::oauthRoutes(registration: false);
@@ -2002,7 +2002,7 @@ Mcp::oauthRoutes(registration: false);
 <a name="sanctum"></a>
 ### Sanctum
 
-如果您想使用 [Sanctum](/docs/{{version}}/sanctum) 保护 MCP 服务器，只需在 `routes/ai.php` 文件中将 Sanctum 的认证中间件添加到服务器。然后，确保您的 MCP 客户端提供 `Authorization: Bearer <token>` 标头以确保认证成功：
+如果你想使用 [Sanctum](/docs/{{version}}/sanctum) 保护 MCP 服务器，只需在 `routes/ai.php` 文件中将 Sanctum 的认证中间件添加到服务器。然后，确保你的 MCP 客户端提供 `Authorization: Bearer <token>` 标头以确保认证成功：
 
 ```php
 use App\Mcp\Servers\WeatherExample;
@@ -2015,12 +2015,12 @@ Mcp::web('/mcp/demo', WeatherExample::class)
 <a name="custom-mcp-authentication"></a>
 #### 自定义 MCP 认证
 
-如果您的应用颁发自己的自定义 API 令牌，您可以通过为 `Mcp::web` 路由分配任意中间件来认证 MCP 服务器。您的自定义中间件可以手动检查 `Authorization` 标头来认证传入的 MCP 请求。
+如果你的应用颁发自己的自定义 API 令牌，你可以通过为 `Mcp::web` 路由分配任意中间件来认证 MCP 服务器。你的自定义中间件可以手动检查 `Authorization` 标头来认证传入的 MCP 请求。
 
 <a name="authorization"></a>
 ## 授权
 
-您可以通过 `$request->user()` 方法访问当前已认证的用户，从而允许您在 MCP 工具和资源中执行[授权检查](/docs/{{version}}/authorization)：
+你可以通过 `$request->user()` 方法访问当前已认证的用户，从而允许你在 MCP 工具和资源中执行[授权检查](/docs/{{version}}/authorization)：
 
 ```php
 use Laravel\Mcp\Request;
@@ -2044,14 +2044,14 @@ public function handle(Request $request): Response
 <a name="client"></a>
 ## MCP 客户端
 
-除了构建服务器之外，Laravel MCP 还包含一个客户端，用于连接到其他 MCP 服务器（无论是第一方还是第三方）。该客户端让您的应用能够发现并调用 MCP 服务器公开的工具，这对于让您的 [AI 智能体](/docs/{{version}}/ai-sdk#mcp-tools)访问外部 MCP 服务器提供的能力特别有用。
+除了构建服务器之外，Laravel MCP 还包含一个客户端，用于连接到其他 MCP 服务器（无论是第一方还是第三方）。该客户端让你的应用能够发现并调用 MCP 服务器公开的工具，这对于让你的 [AI 智能体](/docs/{{version}}/ai-sdk#mcp-tools)访问外部 MCP 服务器提供的能力特别有用。
 
-例如，聊天应用可以使用每个用户的 GitHub 令牌连接到 GitHub 的 MCP 服务器，使其智能体能够回答有关该用户仓库的问题。在此场景中，您的应用是 MCP 客户端；您无需创建 MCP 服务器或注册 `Mcp::web` 路由。
+例如，聊天应用可以使用每个用户的 GitHub 令牌连接到 GitHub 的 MCP 服务器，使其智能体能够回答有关该用户仓库的问题。在此场景中，你的应用是 MCP 客户端；你无需创建 MCP 服务器或注册 `Mcp::web` 路由。
 
 <a name="client-connecting"></a>
 ### 连接到服务器
 
-您可以使用 `Client::web` 方法连接到可通过 HTTP 访问的 MCP 服务器，并传入服务器的 URL：
+你可以使用 `Client::web` 方法连接到可通过 HTTP 访问的 MCP 服务器，并传入服务器的 URL：
 
 ```php
 use Laravel\Mcp\Client;
@@ -2067,7 +2067,7 @@ use Laravel\Mcp\Client;
 $client = Client::local('php', ['artisan', 'mcp:start']);
 ```
 
-客户端采用惰性连接，在您首次列出或调用工具时自动建立连接。如果您需要手动管理连接，可以使用 `connect`、`connected` 和 `disconnect` 方法：
+客户端采用惰性连接，在你首次列出或调用工具时自动建立连接。如果你需要手动管理连接，可以使用 `connect`、`connected` 和 `disconnect` 方法：
 
 ```php
 $client->connect();
@@ -2080,7 +2080,7 @@ if ($client->connected()) {
 $client->disconnect();
 ```
 
-您可以使用 `withTimeout` 方法自定义请求超时：
+你可以使用 `withTimeout` 方法自定义请求超时：
 
 ```php
 $client = Client::web('https://api.githubcopilot.com/mcp/')->withTimeout(30);
@@ -2089,7 +2089,7 @@ $client = Client::web('https://api.githubcopilot.com/mcp/')->withTimeout(30);
 <a name="named-clients"></a>
 ### 命名客户端
 
-您不必每次需要时都构造客户端，可以选择注册可复用的命名客户端。`registerClient` 方法为传出连接命名；它不会公开 MCP 服务器或授权用户。注册通常在服务提供者的 `boot` 方法中使用 `Mcp` 门面完成：
+你不必每次需要时都构造客户端，可以选择注册可复用的命名客户端。`registerClient` 方法为传出连接命名；它不会公开 MCP 服务器或授权用户。注册通常在服务提供者的 `boot` 方法中使用 `Mcp` 门面完成：
 
 ```php
 use Laravel\Mcp\Client;
@@ -2098,7 +2098,7 @@ use Laravel\Mcp\Facades\Mcp;
 Mcp::registerClient('github', fn () => Client::web('https://api.githubcopilot.com/mcp/'));
 ```
 
-注册后，您可以在应用的任何位置按名称解析客户端：
+注册后，你可以在应用的任何位置按名称解析客户端：
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2114,7 +2114,7 @@ $client = Mcp::client('github');
 <a name="client-bearer-tokens"></a>
 #### Bearer 令牌
 
-要连接到由 Bearer 令牌保护的 Web MCP 服务器，请使用 `withToken` 方法。您可以传递令牌字符串或惰性解析令牌的闭包：
+要连接到由 Bearer 令牌保护的 Web MCP 服务器，请使用 `withToken` 方法。你可以传递令牌字符串或惰性解析令牌的闭包：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2129,14 +2129,14 @@ $client = Client::web('https://api.githubcopilot.com/mcp/')->withToken(
 );
 ```
 
-如果您已经通过 [Socialite](/docs/{{version}}/socialite) 或其他账户关联流程获得了合适的令牌，请将该令牌传递给 `withToken`；您无需注册 MCP OAuth 路由。
+如果你已经通过 [Socialite](/docs/{{version}}/socialite) 或其他账户关联流程获得了合适的令牌，请将该令牌传递给 `withToken`；你无需注册 MCP OAuth 路由。
 
 <a name="client-oauth"></a>
 #### 使用 OAuth 关联用户账户
 
-设想一个聊天应用，用户连接了项目管理服务，然后向智能体提问“我的哪些任务已经逾期？”之类的问题。外部项目管理服务公开了一个受 OAuth 保护的 MCP 服务器。您的应用必须将每个用户重定向到服务的授权同意页面，将其批准换取令牌，并存储该令牌以供将来的工具调用使用。
+设想一个聊天应用，用户连接了项目管理服务，然后向智能体提问“我的哪些任务已经逾期？”之类的问题。外部项目管理服务公开了一个受 OAuth 保护的 MCP 服务器。你的应用必须将每个用户重定向到服务的授权同意页面，将其批准换取令牌，并存储该令牌以供将来的工具调用使用。
 
-Laravel MCP 使用 `withOAuth` 和 `Mcp::oAuthRoutesFor` 处理此账户关联流程。首先，在服务提供者中注册一个命名客户端。OAuth 客户端凭据用于向服务标识您的应用，而 `withToken` 在调用工具时提供已连接用户保存的访问令牌：
+Laravel MCP 使用 `withOAuth` 和 `Mcp::oAuthRoutesFor` 处理此账户关联流程。首先，在服务提供者中注册一个命名客户端。OAuth 客户端凭据用于向服务标识你的应用，而 `withToken` 在调用工具时提供已连接用户保存的访问令牌：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2156,7 +2156,7 @@ Mcp::registerClient('projects', fn () => Client::web('https://projects.example.c
 
 授权服务器必须在其授权服务器元数据中声明支持 `S256` PKCE 代码质询方法。如果未声明 PKCE 支持，Laravel 将拒绝授权尝试。
 
-接下来，在 `routes/ai.php` 文件中注册账户关联路由。回调接收客户端名称和生成的 `TokenSet`，允许您为已登录用户保存令牌：
+接下来，在 `routes/ai.php` 文件中注册账户关联路由。回调接收客户端名称和生成的 `TokenSet`，允许你为已登录用户保存令牌：
 
 ```php
 use Illuminate\Support\Facades\Auth;
@@ -2176,13 +2176,13 @@ Mcp::oAuthRoutesFor('projects', function (string $client, TokenSet $token) {
 
 连接路由和回调路由默认使用 `web` 中间件组；上面的账户关联示例添加了 `auth` 以要求用户已登录。元数据路由不使用此中间件，因为授权服务器必须能够检索它。
 
-您的“连接项目服务”按钮应将用户发送到连接路由：
+你的“连接项目服务”按钮应将用户发送到连接路由：
 
 ```php
 return redirect()->route('mcp.oauth.projects.connect');
 ```
 
-Laravel 将用户重定向到服务以批准访问，在用户返回时交换授权码，并调用您的回调。在后续的聊天请求中，命名客户端使用保存的令牌。例如，[AI SDK 智能体](/docs/{{version}}/ai-sdk#mcp-tools)可以公开该服务的工具：
+Laravel 将用户重定向到服务以批准访问，在用户返回时交换授权码，并调用你的回调。在后续的聊天请求中，命名客户端使用保存的令牌。例如，[AI SDK 智能体](/docs/{{version}}/ai-sdk#mcp-tools)可以公开该服务的工具：
 
 ```php
 public function tools(): iterable
@@ -2196,12 +2196,12 @@ public function tools(): iterable
 使用[加密转换](/docs/{{version}}/eloquent-mutators#encrypted-casting)存储令牌，并将其从模型序列化中隐藏。如果服务颁发会过期的令牌，还应持久化 `TokenSet` 中的刷新令牌和过期信息，并在进行工具调用之前处理续期。对于队列中的智能体，请从显式提供的用户而不是 `Auth::user()` 解析凭据。
 
 > [!NOTE]
-> `Mcp::oAuthRoutesFor` 将用户连接到外部服务。相反，`Mcp::oauthRoutes` 允许外部 AI 客户端使用 Passport 对您自己的 MCP 服务器进行认证。对于上面的账户关联流程，您不需要 Passport 或 `Mcp::oauthRoutes`。
+> `Mcp::oAuthRoutesFor` 将用户连接到外部服务。相反，`Mcp::oauthRoutes` 允许外部 AI 客户端使用 Passport 对你自己的 MCP 服务器进行认证。对于上面的账户关联流程，你不需要 Passport 或 `Mcp::oauthRoutes`。
 
 <a name="client-metadata"></a>
 #### 客户端元数据
 
-元数据文档将您的应用描述为公共 OAuth 客户端，并使用应用的 `APP_URL` 生成客户端 ID 和回调 URL。因此，您应确保在生产环境中正确设置 `APP_URL` 环境变量。您可以使用 `clientMetadataUri` 和 `clientMetadata` 参数自定义元数据路由并提供额外的元数据：
+元数据文档将你的应用描述为公共 OAuth 客户端，并使用应用的 `APP_URL` 生成客户端 ID 和回调 URL。因此，你应确保在生产环境中正确设置 `APP_URL` 环境变量。你可以使用 `clientMetadataUri` 和 `clientMetadata` 参数自定义元数据路由并提供额外的元数据：
 
 ```php
 use Laravel\Mcp\Client\OAuth\TokenSet;
@@ -2225,7 +2225,7 @@ Mcp::oAuthRoutesFor(
 <a name="client-tools"></a>
 ### 工具
 
-您可以使用 `tools` 方法检索 MCP 服务器公开的工具，该方法返回按名称键控的工具集合：
+你可以使用 `tools` 方法检索 MCP 服务器公开的工具，该方法返回按名称键控的工具集合：
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2240,7 +2240,7 @@ foreach ($tools as $tool) {
 }
 ```
 
-客户端会自动对所有可用工具进行分页。您可以使用 `limit` 参数限制返回的工具数量：
+客户端会自动对所有可用工具进行分页。你可以使用 `limit` 参数限制返回的工具数量：
 
 ```php
 $tools = Mcp::client('github')->tools(limit: 10);
@@ -2262,7 +2262,7 @@ $result->isError; // Whether the tool reported an error...
 $result->structuredContent;  // Structured content, if any...
 ```
 
-或者，您可以直接从列出的工具实例调用工具：
+或者，你可以直接从列出的工具实例调用工具：
 
 ```php
 $tools = Mcp::client('github')->tools();
@@ -2273,12 +2273,12 @@ $result = $tools['list_issues']->call([
 ]);
 ```
 
-如果您正在使用 [Laravel AI SDK](/docs/{{version}}/ai-sdk)构建智能体，还可以将 MCP 客户端提供的工具直接提供给智能体，允许模型在响应提示时调用它们。有关更多信息，请参阅 AI SDK 文档中的 [MCP 工具](/docs/{{version}}/ai-sdk#mcp-tools)章节。
+如果你正在使用 [Laravel AI SDK](/docs/{{version}}/ai-sdk)构建智能体，还可以将 MCP 客户端提供的工具直接提供给智能体，允许模型在响应提示时调用它们。有关更多信息，请参阅 AI SDK 文档中的 [MCP 工具](/docs/{{version}}/ai-sdk#mcp-tools)章节。
 
 <a name="client-prompts"></a>
 ### 提示
 
-您可以使用 `prompts` 方法检索 MCP 服务器公开的提示，该方法返回按名称键控的提示集合：
+你可以使用 `prompts` 方法检索 MCP 服务器公开的提示，该方法返回按名称键控的提示集合：
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2293,7 +2293,7 @@ foreach ($prompts as $prompt) {
 }
 ```
 
-客户端会自动对所有可用提示进行分页。您可以使用 `limit` 参数限制返回的提示数量：
+客户端会自动对所有可用提示进行分页。你可以使用 `limit` 参数限制返回的提示数量：
 
 ```php
 $prompts = Mcp::client('github')->prompts(limit: 10);
@@ -2320,7 +2320,7 @@ $result->description; // The prompt description, if any...
 <a name="client-resources"></a>
 ### 资源
 
-您可以使用 `resources` 方法检索 MCP 服务器公开的资源，该方法返回按 URI 键控的资源集合：
+你可以使用 `resources` 方法检索 MCP 服务器公开的资源，该方法返回按 URI 键控的资源集合：
 
 ```php
 use Laravel\Mcp\Facades\Mcp;
@@ -2337,7 +2337,7 @@ foreach ($resources as $resource) {
 }
 ```
 
-客户端会自动对所有可用资源进行分页。您可以使用 `limit` 参数限制返回的资源数量：
+客户端会自动对所有可用资源进行分页。你可以使用 `limit` 参数限制返回的资源数量：
 
 ```php
 $resources = Mcp::client('github')->resources(limit: 10);
@@ -2359,14 +2359,14 @@ $result->contents; // The raw contents returned by the resource...
 <a name="testing-servers"></a>
 ## 测试服务器
 
-您可以使用内置的 MCP Inspector 或编写单元测试来测试 MCP 服务器。
+你可以使用内置的 MCP Inspector 或编写单元测试来测试 MCP 服务器。
 
 <a name="mcp-inspector"></a>
 ### MCP Inspector
 
 [MCP Inspector](https://modelcontextprotocol.io/docs/tools/inspector) 是一个用于测试和调试 MCP 服务器的交互式工具。使用它连接到服务器、验证认证，并试用工具、资源和提示。
 
-您可以对任何已注册的服务器运行 inspector：
+你可以对任何已注册的服务器运行 inspector：
 
 ```shell
 # Web server...
@@ -2376,12 +2376,12 @@ php artisan mcp:inspector mcp/weather
 php artisan mcp:inspector weather
 ```
 
-该命令启动 MCP Inspector 并提供客户端设置，您可以将其复制到 MCP 客户端中以确保一切配置正确。如果您的 Web 服务器受认证中间件保护，请确保在连接时包含所需的标头，例如 `Authorization` Bearer 令牌。
+该命令启动 MCP Inspector 并提供客户端设置，你可以将其复制到 MCP 客户端中以确保一切配置正确。如果你的 Web 服务器受认证中间件保护，请确保在连接时包含所需的标头，例如 `Authorization` Bearer 令牌。
 
 <a name="unit-tests"></a>
 ### 单元测试
 
-您可以为 MCP 服务器、工具、资源和提示编写单元测试。
+你可以为 MCP 服务器、工具、资源和提示编写单元测试。
 
 首先，创建一个新的测试用例，并在注册该原语的服务器上调用所需原语。例如，要测试 `WeatherServer` 上的工具：
 
@@ -2415,14 +2415,14 @@ public function test_tool(): void
 }
 ```
 
-同样，您也可以测试提示和资源：
+同样，你也可以测试提示和资源：
 
 ```php
 $response = WeatherServer::prompt(...);
 $response = WeatherServer::resource(...);
 ```
 
-您还可以通过在调用原语之前链式调用 `actingAs` 方法来充当已认证的用户：
+你还可以通过在调用原语之前链式调用 `actingAs` 方法来充当已认证的用户：
 
 ```php
 $response = WeatherServer::actingAs($user)->tool(...);
@@ -2436,21 +2436,21 @@ $response = WeatherServer::withClientCapabilities([
 ])->tool(CurrentWeatherTool::class);
 ```
 
-收到响应后，您可以使用各种断言方法来验证响应的内容和状态。
+收到响应后，你可以使用各种断言方法来验证响应的内容和状态。
 
-您可以使用 `assertOk` 方法断言响应成功。这会检查响应不包含任何错误：
+你可以使用 `assertOk` 方法断言响应成功。这会检查响应不包含任何错误：
 
 ```php
 $response->assertOk();
 ```
 
-您可以使用 `assertSee` 方法断言响应包含特定文本：
+你可以使用 `assertSee` 方法断言响应包含特定文本：
 
 ```php
 $response->assertSee('The current weather in New York City is 72°F and sunny.');
 ```
 
-对于返回[结构化内容](#structured-responses)的工具，您可以断言计数、特定路径上的值以及响应的结构：
+对于返回[结构化内容](#structured-responses)的工具，你可以断言计数、特定路径上的值以及响应的结构：
 
 ```php
 $response
@@ -2495,7 +2495,7 @@ $response->assertStructuredContentPath('data.0.temperature', fn (int $temperatur
 | `assertStructuredContentIsArray($key = null)` | 断言结构化内容（可选地针对给定键）是 JSON 数组。 |
 | `assertStructuredContentIsObject($key = null)` | 断言结构化内容（可选地针对给定键）是 JSON 对象。 |
 
-您可以使用 `assertHasErrors` 方法断言响应包含错误：
+你可以使用 `assertHasErrors` 方法断言响应包含错误：
 
 ```php
 $response->assertHasErrors();
@@ -2505,7 +2505,7 @@ $response->assertHasErrors([
 ]);
 ```
 
-您可以使用 `assertHasNoErrors` 方法断言响应不包含错误：
+你可以使用 `assertHasNoErrors` 方法断言响应不包含错误：
 
 ```php
 $response->assertHasNoErrors();
@@ -2521,7 +2521,7 @@ $response->assertErrorCode(-32021, [
 ]);
 ```
 
-您可以使用 `assertName()`、`assertTitle()` 和 `assertDescription()` 方法断言响应包含特定的元数据：
+你可以使用 `assertName()`、`assertTitle()` 和 `assertDescription()` 方法断言响应包含特定的元数据：
 
 ```php
 $response->assertName('current-weather-tool');
@@ -2529,7 +2529,7 @@ $response->assertTitle('Current Weather Tool');
 $response->assertDescription('Fetches the current weather forecast for a specified location.');
 ```
 
-您可以使用 `assertSentNotification` 和 `assertNotificationCount` 方法断言已发送通知：
+你可以使用 `assertSentNotification` 和 `assertNotificationCount` 方法断言已发送通知：
 
 ```php
 $response->assertSentNotification('processing/progress', [
@@ -2545,7 +2545,7 @@ $response->assertSentNotification('processing/progress', [
 $response->assertNotificationCount(5);
 ```
 
-对于产出 `Response::progress` 的流式工具，您可以使用 `assertSentProgress` 方法断言发出的进度通知：
+对于产出 `Response::progress` 的流式工具，你可以使用 `assertSentProgress` 方法断言发出的进度通知：
 
 ```php
 $response
@@ -2553,7 +2553,7 @@ $response
     ->assertSentProgress(2, total: 2);
 ```
 
-最后，如果您希望检查原始响应内容，可以使用 `dd` 或 `dump` 方法输出响应以便调试：
+最后，如果你希望检查原始响应内容，可以使用 `dd` 或 `dump` 方法输出响应以便调试：
 
 ```php
 $response->dd();

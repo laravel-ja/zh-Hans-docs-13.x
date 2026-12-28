@@ -63,7 +63,7 @@ class PodcastController extends Controller
 <a name="zero-configuration-resolution"></a>
 ### 零配置解析
 
-如果一个类没有依赖，或者只依赖其他具体类（而非接口），则容器无需被指示如何解析该类。例如，您可以将以下代码放入 `routes/web.php` 文件中：
+如果一个类没有依赖，或者只依赖其他具体类（而非接口），则容器无需被指示如何解析该类。例如，你可以将以下代码放入 `routes/web.php` 文件中：
 
 ```php
 <?php
@@ -78,14 +78,14 @@ Route::get('/', function (Service $service) {
 });
 ```
 
-在这个例子中，访问应用程序的 `/` 路由会自动解析 `Service` 类并将其注入到路由的处理器中。这具有变革意义。它意味着您可以开发应用程序并利用依赖注入，而无需担心臃肿的配置文件。
+在这个例子中，访问应用程序的 `/` 路由会自动解析 `Service` 类并将其注入到路由的处理器中。这具有变革意义。它意味着你可以开发应用程序并利用依赖注入，而无需担心臃肿的配置文件。
 
-所幸，在构建 Laravel 应用程序时您编写的许多类都会自动通过容器接收其依赖，包括[控制器](/docs/{{version}}/controllers)、[事件监听器](/docs/{{version}}/events)、[中间件](/docs/{{version}}/middleware)等。此外，您还可以在[队列任务](/docs/{{version}}/queues)的 `handle` 方法中类型提示依赖。一旦您体验过自动且零配置的依赖注入的强大，就会觉得离开它无法开发。
+所幸，在构建 Laravel 应用程序时你编写的许多类都会自动通过容器接收其依赖，包括[控制器](/docs/{{version}}/controllers)、[事件监听器](/docs/{{version}}/events)、[中间件](/docs/{{version}}/middleware)等。此外，你还可以在[队列任务](/docs/{{version}}/queues)的 `handle` 方法中类型提示依赖。一旦你体验过自动且零配置的依赖注入的强大，就会觉得离开它无法开发。
 
 <a name="when-to-use-the-container"></a>
 ### 何时使用容器
 
-得益于零配置解析，您通常会在路由、控制器、事件监听器和其他地方类型提示依赖，而无需手动与容器交互。例如，您可以在路由定义中类型提示 `Illuminate\Http\Request` 对象，以便轻松访问当前请求。尽管编写这段代码时我们从未与容器交互，但容器仍在幕后管理着这些依赖的注入：
+得益于零配置解析，你通常会在路由、控制器、事件监听器和其他地方类型提示依赖，而无需手动与容器交互。例如，你可以在路由定义中类型提示 `Illuminate\Http\Request` 对象，以便轻松访问当前请求。尽管编写这段代码时我们从未与容器交互，但容器仍在幕后管理着这些依赖的注入：
 
 ```php
 use Illuminate\Http\Request;
@@ -95,9 +95,9 @@ Route::get('/', function (Request $request) {
 });
 ```
 
-在许多情况下，得益于自动依赖注入和[门面](/docs/{{version}}/facades)，您可以构建 Laravel 应用程序而**从不**手动从容器中绑定或解析任何内容。**那么，什么时候您需要手动与容器交互呢？** 让我们考察两种情况。
+在许多情况下，得益于自动依赖注入和[门面](/docs/{{version}}/facades)，你可以构建 Laravel 应用程序而**从不**手动从容器中绑定或解析任何内容。**那么，什么时候你需要手动与容器交互呢？** 让我们考察两种情况。
 
-首先，如果您编写了一个实现某接口的类，并希望在路由或类构造函数上类型提示该接口，您必须[告诉容器如何解析该接口](#binding-interfaces-to-implementations)。其次，如果您正在[编写 Laravel 包](/docs/{{version}}/packages)并计划与其他 Laravel 开发者分享，您可能需要将您的包的服务绑定到容器中。
+首先，如果你编写了一个实现某接口的类，并希望在路由或类构造函数上类型提示该接口，你必须[告诉容器如何解析该接口](#binding-interfaces-to-implementations)。其次，如果你正在[编写 Laravel 包](/docs/{{version}}/packages)并计划与其他 Laravel 开发者分享，你可能需要将你的包的服务绑定到容器中。
 
 <a name="binding"></a>
 ## 绑定
@@ -110,7 +110,7 @@ Route::get('/', function (Request $request) {
 
 几乎所有的服务容器绑定都会在[服务提供者](/docs/{{version}}/providers)中注册，因此这些示例大多会演示在该上下文中使用容器。
 
-在服务提供者中，您始终可以通过 `$this->app` 属性访问容器。我们可以使用 `bind` 方法注册绑定，传入我们希望注册的类或接口名称，以及一个返回该类实例的闭包：
+在服务提供者中，你始终可以通过 `$this->app` 属性访问容器。我们可以使用 `bind` 方法注册绑定，传入我们希望注册的类或接口名称，以及一个返回该类实例的闭包：
 
 ```php
 use App\Services\Transistor;
@@ -124,7 +124,7 @@ $this->app->bind(Transistor::class, function (Application $app) {
 
 请注意，我们接收容器本身作为解析器的参数。然后我们可以使用该容器来解析正在构建的对象的子依赖。
 
-如前所述，您通常会在服务提供者中与容器交互；不过，如果您希望在服务提供者之外与容器交互，可以通过 `App` [门面](/docs/{{version}}/facades)来实现：
+如前所述，你通常会在服务提供者中与容器交互；不过，如果你希望在服务提供者之外与容器交互，可以通过 `App` [门面](/docs/{{version}}/facades)来实现：
 
 ```php
 use App\Services\Transistor;
@@ -136,7 +136,7 @@ App::bind(Transistor::class, function (Application $app) {
 });
 ```
 
-您可以使用 `bindIf` 方法仅当给定类型尚未注册绑定时才注册容器绑定：
+你可以使用 `bindIf` 方法仅当给定类型尚未注册绑定时才注册容器绑定：
 
 ```php
 $this->app->bindIf(Transistor::class, function (Application $app) {
@@ -144,7 +144,7 @@ $this->app->bindIf(Transistor::class, function (Application $app) {
 });
 ```
 
-为方便起见，您可以省略将希望注册的类或接口名称作为单独参数传入，而让 Laravel 从您提供给 `bind` 方法的闭包的返回类型中推断类型：
+为方便起见，你可以省略将希望注册的类或接口名称作为单独参数传入，而让 Laravel 从你提供给 `bind` 方法的闭包的返回类型中推断类型：
 
 ```php
 App::bind(function (Application $app): Transistor {
@@ -170,7 +170,7 @@ $this->app->singleton(Transistor::class, function (Application $app) {
 });
 ```
 
-您可以使用 `singletonIf` 方法仅当给定类型尚未注册绑定时才注册单例容器绑定：
+你可以使用 `singletonIf` 方法仅当给定类型尚未注册绑定时才注册单例容器绑定：
 
 ```php
 $this->app->singletonIf(Transistor::class, function (Application $app) {
@@ -181,7 +181,7 @@ $this->app->singletonIf(Transistor::class, function (Application $app) {
 <a name="singleton-attribute"></a>
 #### 单例属性
 
-或者，您可以使用 `#[Singleton]` 属性标记接口或类，向容器表明它应只被解析一次：
+或者，你可以使用 `#[Singleton]` 属性标记接口或类，向容器表明它应只被解析一次：
 
 ```php
 <?php
@@ -212,7 +212,7 @@ $this->app->scoped(Transistor::class, function (Application $app) {
 });
 ```
 
-您可以使用 `scopedIf` 方法仅当给定类型尚未注册绑定时才注册作用域容器绑定：
+你可以使用 `scopedIf` 方法仅当给定类型尚未注册绑定时才注册作用域容器绑定：
 
 ```php
 $this->app->scopedIf(Transistor::class, function (Application $app) {
@@ -223,7 +223,7 @@ $this->app->scopedIf(Transistor::class, function (Application $app) {
 <a name="scoped-attribute"></a>
 #### 作用域属性
 
-或者，您可以使用 `#[Scoped]` 属性标记接口或类，向容器表明它应在给定的 Laravel 请求 / 任务生命周期内只被解析一次：
+或者，你可以使用 `#[Scoped]` 属性标记接口或类，向容器表明它应在给定的 Laravel 请求 / 任务生命周期内只被解析一次：
 
 ```php
 <?php
@@ -242,7 +242,7 @@ class Transistor
 <a name="binding-instances"></a>
 #### 绑定实例
 
-您还可以使用 `instance` 方法将现有的对象实例绑定到容器中。后续对容器的调用将始终返回该给定实例：
+你还可以使用 `instance` 方法将现有的对象实例绑定到容器中。后续对容器的调用将始终返回该给定实例：
 
 ```php
 use App\Services\Transistor;
@@ -281,7 +281,7 @@ public function __construct(
 <a name="bind-attribute"></a>
 #### Bind 属性
 
-Laravel 还提供了 `Bind` 属性以提供额外便利。您可以将此属性应用于任何接口，告诉 Laravel 每当请求该接口时应自动注入哪个实现。使用 `Bind` 属性时，无需在应用程序的服务提供者中执行任何额外的服务注册。
+Laravel 还提供了 `Bind` 属性以提供额外便利。你可以将此属性应用于任何接口，告诉 Laravel 每当请求该接口时应自动注入哪个实现。使用 `Bind` 属性时，无需在应用程序的服务提供者中执行任何额外的服务注册。
 
 此外，可以在一个接口上放置多个 `Bind` 属性，以便为给定的一组环境配置应注入的不同实现：
 
@@ -317,7 +317,7 @@ interface EventPusher
 }
 ```
 
-对于依赖任意条件的绑定，您可以使用 `BindWhen` 属性。该闭包可以接收容器，并应在绑定应被应用时返回 `true`。`Bind` 和 `BindWhen` 属性按其声明的顺序进行求值：
+对于依赖任意条件的绑定，你可以使用 `BindWhen` 属性。该闭包可以接收容器，并应在绑定应被应用时返回 `true`。`Bind` 和 `BindWhen` 属性按其声明的顺序进行求值：
 
 ```php
 use App\Services\BetaEventPusher;
@@ -337,7 +337,7 @@ interface EventPusher
 <a name="contextual-binding"></a>
 ### 上下文绑定
 
-有时您可能有两个类使用同一个接口，但希望向每个类注入不同的实现。例如，两个控制器可能依赖 `Illuminate\Contracts\Filesystem\Filesystem` [契约](/docs/{{version}}/contracts)的不同实现。Laravel 提供了一个简单、流畅的接口来定义这种行为：
+有时你可能有两个类使用同一个接口，但希望向每个类注入不同的实现。例如，两个控制器可能依赖 `Illuminate\Contracts\Filesystem\Filesystem` [契约](/docs/{{version}}/contracts)的不同实现。Laravel 提供了一个简单、流畅的接口来定义这种行为：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -362,7 +362,7 @@ $this->app->when([VideoController::class, UploadController::class])
 <a name="contextual-attributes"></a>
 ### 上下文属性
 
-由于上下文绑定常用于注入驱动器的实现或配置值，Laravel 提供了多种上下文绑定属性，允许您注入这些类型的值，而无需在服务提供者中手动定义上下文绑定。
+由于上下文绑定常用于注入驱动器的实现或配置值，Laravel 提供了多种上下文绑定属性，允许你注入这些类型的值，而无需在服务提供者中手动定义上下文绑定。
 
 例如，`Storage` 属性可用于注入特定的[存储磁盘](/docs/{{version}}/filesystem)：
 
@@ -430,7 +430,7 @@ class PhotoController extends Controller
 }
 ```
 
-`RouteParameter` 属性将解析与变量名匹配的路由参数。如有需要，您可以显式指定路由参数名称：`#[RouteParameter('photo')]`。
+`RouteParameter` 属性将解析与变量名匹配的路由参数。如有需要，你可以显式指定路由参数名称：`#[RouteParameter('photo')]`。
 
 `RequestAttribute` 属性将解析当前请求的[属性包](https://symfony.com/doc/current/components/http_foundation.html#accessing-request-data)中指定键下存储的值：`#[RequestAttribute('organization')]`。
 
@@ -448,7 +448,7 @@ Route::get('/user', function (#[CurrentUser] User $user) {
 <a name="defining-custom-attributes"></a>
 #### 定义自定义属性
 
-您可以通过实现 `Illuminate\Contracts\Container\ContextualAttribute` 契约来创建自己的上下文属性。容器将调用您属性的 `resolve` 方法，该方法应解析出应注入到使用该属性的类中的值。在下面的示例中，我们将重新实现 Laravel 内置的 `Config` 属性：
+你可以通过实现 `Illuminate\Contracts\Container\ContextualAttribute` 契约来创建自己的上下文属性。容器将调用你属性的 `resolve` 方法，该方法应解析出应注入到使用该属性的类中的值。在下面的示例中，我们将重新实现 Laravel 内置的 `Config` 属性：
 
 ```php
 <?php
@@ -488,7 +488,7 @@ class Config implements ContextualAttribute
 <a name="binding-primitives"></a>
 ### 绑定原语
 
-有时您可能有一个类接收一些注入的类，但也需要一个注入的原语值，例如整数。您可以轻松地使用上下文绑定来注入您的类可能需要的任何值：
+有时你可能有一个类接收一些注入的类，但也需要一个注入的原语值，例如整数。你可以轻松地使用上下文绑定来注入你的类可能需要的任何值：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -498,7 +498,7 @@ $this->app->when(UserController::class)
     ->give($value);
 ```
 
-有时一个类可能依赖一个[已标记](#tagging)实例的数组。使用 `giveTagged` 方法，您可以轻松注入具有该标记的所有容器绑定：
+有时一个类可能依赖一个[已标记](#tagging)实例的数组。使用 `giveTagged` 方法，你可以轻松注入具有该标记的所有容器绑定：
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -506,7 +506,7 @@ $this->app->when(ReportAggregator::class)
     ->giveTagged('reports');
 ```
 
-如果您需要从应用程序的某个配置文件中注入值，可以使用 `giveConfig` 方法：
+如果你需要从应用程序的某个配置文件中注入值，可以使用 `giveConfig` 方法：
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -517,7 +517,7 @@ $this->app->when(ReportAggregator::class)
 <a name="binding-typed-variadics"></a>
 ### 绑定带类型的可变参数
 
-有时，您可能有一个类使用可变构造函数参数接收一个带类型对象的数组：
+有时，你可能有一个类使用可变构造函数参数接收一个带类型对象的数组：
 
 ```php
 <?php
@@ -546,7 +546,7 @@ class Firewall
 }
 ```
 
-使用上下文绑定，您可以通过为 `give` 方法提供一个返回已解析 `Filter` 实例数组的闭包来解析此依赖：
+使用上下文绑定，你可以通过为 `give` 方法提供一个返回已解析 `Filter` 实例数组的闭包来解析此依赖：
 
 ```php
 $this->app->when(Firewall::class)
@@ -560,7 +560,7 @@ $this->app->when(Firewall::class)
     });
 ```
 
-为方便起见，您也可以只提供一个类名数组，以便每当 `Firewall` 需要 `Filter` 实例时由容器解析：
+为方便起见，你也可以只提供一个类名数组，以便每当 `Firewall` 需要 `Filter` 实例时由容器解析：
 
 ```php
 $this->app->when(Firewall::class)
@@ -575,7 +575,7 @@ $this->app->when(Firewall::class)
 <a name="variadic-tag-dependencies"></a>
 #### 可变参数标记依赖
 
-有时一个类可能有一个被类型提示为给定类的可变参数依赖（`Report ...$reports`）。使用 `needs` 和 `giveTagged` 方法，您可以轻松地为给定依赖注入带有该[标记](#tagging)的所有容器绑定：
+有时一个类可能有一个被类型提示为给定类的可变参数依赖（`Report ...$reports`）。使用 `needs` 和 `giveTagged` 方法，你可以轻松地为给定依赖注入带有该[标记](#tagging)的所有容器绑定：
 
 ```php
 $this->app->when(ReportAggregator::class)
@@ -586,7 +586,7 @@ $this->app->when(ReportAggregator::class)
 <a name="tagging"></a>
 ### 标记
 
-有时，您可能需要解析某个"类别"的所有绑定。例如，也许您正在构建一个报表分析器，它接收许多不同 `Report` 接口实现的数组。注册 `Report` 实现后，您可以使用 `tag` 方法为它们分配一个标记：
+有时，你可能需要解析某个"类别"的所有绑定。例如，也许你正在构建一个报表分析器，它接收许多不同 `Report` 接口实现的数组。注册 `Report` 实现后，你可以使用 `tag` 方法为它们分配一个标记：
 
 ```php
 $this->app->bind(CpuReport::class, function () {
@@ -600,7 +600,7 @@ $this->app->bind(MemoryReport::class, function () {
 $this->app->tag([CpuReport::class, MemoryReport::class], 'reports');
 ```
 
-一旦服务被标记，您就可以通过容器的 `tagged` 方法轻松解析它们全部：
+一旦服务被标记，你就可以通过容器的 `tagged` 方法轻松解析它们全部：
 
 ```php
 $this->app->bind(ReportAnalyzer::class, function (Application $app) {
@@ -611,7 +611,7 @@ $this->app->bind(ReportAnalyzer::class, function (Application $app) {
 <a name="extending-bindings"></a>
 ### 扩展绑定
 
-`extend` 方法允许修改已解析的服务。例如，当服务被解析时，您可以运行额外的代码来装饰或配置该服务。`extend` 方法接受两个参数：您正在扩展的服务类，以及一个应返回修改后服务的闭包。该闭包接收正在解析的服务和容器实例：
+`extend` 方法允许修改已解析的服务。例如，当服务被解析时，你可以运行额外的代码来装饰或配置该服务。`extend` 方法接受两个参数：你正在扩展的服务类，以及一个应返回修改后服务的闭包。该闭包接收正在解析的服务和容器实例：
 
 ```php
 $this->app->extend(Service::class, function (Service $service, Application $app) {
@@ -625,7 +625,7 @@ $this->app->extend(Service::class, function (Service $service, Application $app)
 <a name="the-make-method"></a>
 ### `make` 方法
 
-您可以使用 `make` 方法从容器中解析类实例。`make` 方法接受您希望解析的类或接口的名称：
+你可以使用 `make` 方法从容器中解析类实例。`make` 方法接受你希望解析的类或接口的名称：
 
 ```php
 use App\Services\Transistor;
@@ -633,7 +633,7 @@ use App\Services\Transistor;
 $transistor = $this->app->make(Transistor::class);
 ```
 
-如果您类的某些依赖无法通过容器解析，您可以将它们作为关联数组传递给 `makeWith` 方法来注入。例如，我们可以手动传递 `Transistor` 服务所需的 `$id` 构造函数参数：
+如果你类的某些依赖无法通过容器解析，你可以将它们作为关联数组传递给 `makeWith` 方法来注入。例如，我们可以手动传递 `Transistor` 服务所需的 `$id` 构造函数参数：
 
 ```php
 use App\Services\Transistor;
@@ -649,7 +649,7 @@ if ($this->app->bound(Transistor::class)) {
 }
 ```
 
-如果您在服务提供者之外，代码中的某个位置无法访问 `$app` 变量，您可以使用 `App` [门面](/docs/{{version}}/facades)或 `app` [辅助函数](/docs/{{version}}/helpers#method-app)从容器中解析类实例：
+如果你在服务提供者之外，代码中的某个位置无法访问 `$app` 变量，你可以使用 `App` [门面](/docs/{{version}}/facades)或 `app` [辅助函数](/docs/{{version}}/helpers#method-app)从容器中解析类实例：
 
 ```php
 use App\Services\Transistor;
@@ -660,7 +660,7 @@ $transistor = App::make(Transistor::class);
 $transistor = app(Transistor::class);
 ```
 
-如果您希望将 Laravel 容器实例本身注入到由容器解析的类中，您可以在该类的构造函数上类型提示 `Illuminate\Container\Container` 类：
+如果你希望将 Laravel 容器实例本身注入到由容器解析的类中，你可以在该类的构造函数上类型提示 `Illuminate\Container\Container` 类：
 
 ```php
 use Illuminate\Container\Container;
@@ -676,9 +676,9 @@ public function __construct(
 <a name="automatic-injection"></a>
 ### 自动注入
 
-或者，而且重要的是，您可以在由容器解析的类的构造函数中类型提示依赖，包括[控制器](/docs/{{version}}/controllers)、[事件监听器](/docs/{{version}}/events)、[中间件](/docs/{{version}}/middleware)等。此外，您还可以在[队列任务](/docs/{{version}}/queues)的 `handle` 方法中类型提示依赖。在实践中，您的大多数对象都应该以这种方式由容器解析。
+或者，而且重要的是，你可以在由容器解析的类的构造函数中类型提示依赖，包括[控制器](/docs/{{version}}/controllers)、[事件监听器](/docs/{{version}}/events)、[中间件](/docs/{{version}}/middleware)等。此外，你还可以在[队列任务](/docs/{{version}}/queues)的 `handle` 方法中类型提示依赖。在实践中，你的大多数对象都应该以这种方式由容器解析。
 
-例如，您可以在控制器的构造函数中类型提示由您的应用程序定义的服务。该服务将被自动解析并注入到类中：
+例如，你可以在控制器的构造函数中类型提示由你的应用程序定义的服务。该服务将被自动解析并注入到类中：
 
 ```php
 <?php
@@ -709,7 +709,7 @@ class PodcastController extends Controller
 <a name="method-invocation-and-injection"></a>
 ## 方法调用与注入
 
-有时您可能希望在对象实例上调用方法，同时允许容器自动注入该方法的依赖。例如，给定以下类：
+有时你可能希望在对象实例上调用方法，同时允许容器自动注入该方法的依赖。例如，给定以下类：
 
 ```php
 <?php
@@ -732,7 +732,7 @@ class PodcastStats
 }
 ```
 
-您可以像这样通过容器调用 `generate` 方法：
+你可以像这样通过容器调用 `generate` 方法：
 
 ```php
 use App\PodcastStats;
@@ -755,7 +755,7 @@ $result = App::call(function (AppleMusic $apple) {
 <a name="container-events"></a>
 ## 容器事件
 
-服务容器每次解析对象时都会触发一个事件。您可以使用 `resolving` 方法监听该事件：
+服务容器每次解析对象时都会触发一个事件。你可以使用 `resolving` 方法监听该事件：
 
 ```php
 use App\Services\Transistor;
@@ -770,12 +770,12 @@ $this->app->resolving(function (mixed $object, Application $app) {
 });
 ```
 
-正如您所看到的，正在解析的对象将被传递给回调，允许您在对象交给其使用者之前在该对象上设置任何额外的属性。
+正如你所看到的，正在解析的对象将被传递给回调，允许你在对象交给其使用者之前在该对象上设置任何额外的属性。
 
 <a name="rebinding"></a>
 ### 重新绑定
 
-`rebinding` 方法允许您监听服务何时被重新绑定到容器，即在其初始绑定之后再次注册或被覆盖。当您需要在每次特定绑定更新时更新依赖或修改行为时，这很有用：
+`rebinding` 方法允许你监听服务何时被重新绑定到容器，即在其初始绑定之后再次注册或被覆盖。当你需要在每次特定绑定更新时更新依赖或修改行为时，这很有用：
 
 ```php
 use App\Contracts\PodcastPublisher;
@@ -799,7 +799,7 @@ $this->app->bind(PodcastPublisher::class, TransistorPublisher::class);
 <a name="psr-11"></a>
 ## PSR-11
 
-Laravel 的服务容器实现了 [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md) 接口。因此，您可以类型提示 PSR-11 容器接口以获取 Laravel 容器的实例：
+Laravel 的服务容器实现了 [PSR-11](https://github.com/php-fig/fig-standards/blob/master/accepted/PSR-11-container.md) 接口。因此，你可以类型提示 PSR-11 容器接口以获取 Laravel 容器的实例：
 
 ```php
 use App\Services\Transistor;

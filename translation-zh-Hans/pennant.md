@@ -35,24 +35,24 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel Pennant](https://github.com/laravel/pennant) 是一个简单、轻量的功能标志包——没有多余的累赘。功能标志使您能够自信地逐步推出新的应用程序功能，对新界面设计进行 A/B 测试，补充基于主干的开发策略，等等。
+[Laravel Pennant](https://github.com/laravel/pennant) 是一个简单、轻量的功能标志包——没有多余的累赘。功能标志使你能够自信地逐步推出新的应用程序功能，对新界面设计进行 A/B 测试，补充基于主干的开发策略，等等。
 
 <a name="installation"></a>
 ## 安装
 
-首先，使用 Composer 包管理器将 Pennant 安装到您的项目中：
+首先，使用 Composer 包管理器将 Pennant 安装到你的项目中：
 
 ```shell
 composer require laravel/pennant
 ```
 
-接下来，您应该使用 `vendor:publish` Artisan 命令发布 Pennant 的配置和迁移文件：
+接下来，你应该使用 `vendor:publish` Artisan 命令发布 Pennant 的配置和迁移文件：
 
 ```shell
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-最后，您应该运行应用程序的数据库迁移。这将创建一个 `features` 表，Pennant 使用该表来驱动其 `database` 驱动程序：
+最后，你应该运行应用程序的数据库迁移。这将创建一个 `features` 表，Pennant 使用该表来驱动其 `database` 驱动程序：
 
 ```shell
 php artisan migrate
@@ -61,14 +61,14 @@ php artisan migrate
 <a name="configuration"></a>
 ## 配置
 
-发布 Pennant 的资源后，其配置文件将位于 `config/pennant.php`。该配置文件允许您指定 Pennant 用来存储已解析功能标志值的默认存储机制。
+发布 Pennant 的资源后，其配置文件将位于 `config/pennant.php`。该配置文件允许你指定 Pennant 用来存储已解析功能标志值的默认存储机制。
 
 Pennant 支持通过 `array` 驱动程序将已解析的功能标志值存储在内存数组中。或者，Pennant 可以通过 `database` 驱动程序将已解析的功能标志值持久存储在关系数据库中，这是 Pennant 使用的默认存储机制。
 
 <a name="defining-features"></a>
 ## 定义功能
 
-要定义功能，您可以使用 `Feature` 门面提供的 `define` 方法。您需要提供功能的名称，以及一个将被调用来解析该功能初始值的闭包。
+要定义功能，你可以使用 `Feature` 门面提供的 `define` 方法。你需要提供功能的名称，以及一个将被调用来解析该功能初始值的闭包。
 
 通常，功能在服务提供者中使用 `Feature` 门面来定义。闭包将接收用于功能检查的“作用域”。最常见的情况下，作用域是当前已认证的用户。在这个示例中，我们将定义一个功能，用于逐步向应用程序的用户推出新的 API：
 
@@ -98,7 +98,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-如您所见，我们为该功能定义了以下规则：
+如你所见，我们为该功能定义了以下规则：
 
 - 所有内部团队成员都应该使用新的 API。
 - 任何高流量客户都不应使用新的 API。
@@ -106,20 +106,20 @@ class AppServiceProvider extends ServiceProvider
 
 首次针对给定用户检查 `new-api` 功能时，闭包的结果将由存储驱动程序存储。下一次针对同一用户检查该功能时，将从存储中检索该值，而不会调用闭包。
 
-为了方便起见，如果功能定义只返回一个抽奖结果，您可以完全省略闭包：
+为了方便起见，如果功能定义只返回一个抽奖结果，你可以完全省略闭包：
 
     Feature::define('site-redesign', Lottery::odds(1, 1000));
 
 <a name="class-based-features"></a>
 ### 基于类的功能
 
-Pennant 还允许您定义基于类的功能。与基于闭包的功能定义不同，基于类的功能无需在服务提供者中注册。要创建基于类的功能，您可以调用 `pennant:feature` Artisan 命令。默认情况下，功能类将放置在应用程序的 `app/Features` 目录中：
+Pennant 还允许你定义基于类的功能。与基于闭包的功能定义不同，基于类的功能无需在服务提供者中注册。要创建基于类的功能，你可以调用 `pennant:feature` Artisan 命令。默认情况下，功能类将放置在应用程序的 `app/Features` 目录中：
 
 ```shell
 php artisan pennant:feature NewApi
 ```
 
-编写功能类时，您只需要定义一个 `resolve` 方法，该方法将被调用来解析给定作用域下该功能的初始值。同样，作用域通常是当前已认证的用户：
+编写功能类时，你只需要定义一个 `resolve` 方法，该方法将被调用来解析给定作用域下该功能的初始值。同样，作用域通常是当前已认证的用户：
 
 ```php
 <?php
@@ -145,7 +145,7 @@ class NewApi
 }
 ```
 
-如果您想手动解析基于类功能的实例，可以调用 `Feature` 门面上的 `instance` 方法：
+如果你想手动解析基于类功能的实例，可以调用 `Feature` 门面上的 `instance` 方法：
 
 ```php
 use App\Features\NewApi;
@@ -155,11 +155,11 @@ $instance = Feature::instance(NewApi::class);
 ```
 
 > [!NOTE]
-> 功能类通过[容器](/docs/{{version}}/container)解析，因此您可以在需要时向功能类的构造函数注入依赖项。
+> 功能类通过[容器](/docs/{{version}}/container)解析，因此你可以在需要时向功能类的构造函数注入依赖项。
 
 #### 自定义存储的功能名称
 
-默认情况下，Pennant 将存储功能类的完全限定类名。如果您希望将存储的功能名称与应用程序的内部结构解耦，可以在功能类上添加 `Name` 属性。该属性的值将代替类名被存储：
+默认情况下，Pennant 将存储功能类的完全限定类名。如果你希望将存储的功能名称与应用程序的内部结构解耦，可以在功能类上添加 `Name` 属性。该属性的值将代替类名被存储：
 
 ```php
 <?php
@@ -178,7 +178,7 @@ class NewApi
 <a name="checking-features"></a>
 ## 检查功能
 
-要确定功能是否处于激活状态，您可以使用 `Feature` 门面上的 `active` 方法。默认情况下，功能是针对当前已认证的用户进行检查的：
+要确定功能是否处于激活状态，你可以使用 `Feature` 门面上的 `active` 方法。默认情况下，功能是针对当前已认证的用户进行检查的：
 
 ```php
 <?php
@@ -205,7 +205,7 @@ class PodcastController
 }
 ```
 
-尽管默认情况下功能是针对当前已认证的用户进行检查的，但您可以轻松地针对其他用户或[作用域](#scope)检查功能。为此，请使用 `Feature` 门面提供的 `for` 方法：
+尽管默认情况下功能是针对当前已认证的用户进行检查的，但你可以轻松地针对其他用户或[作用域](#scope)检查功能。为此，请使用 `Feature` 门面提供的 `for` 方法：
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -233,12 +233,12 @@ Feature::someAreInactive(['new-api', 'site-redesign']);
 ```
 
 > [!NOTE]
-> 在 HTTP 上下文之外使用 Pennant 时（例如在 Artisan 命令或队列任务中），您通常应该[显式指定功能的作用域](#specifying-the-scope)。或者，您可以定义一个[默认作用域](#default-scope)，同时兼顾已认证的 HTTP 上下文和未认证的上下文。
+> 在 HTTP 上下文之外使用 Pennant 时（例如在 Artisan 命令或队列任务中），你通常应该[显式指定功能的作用域](#specifying-the-scope)。或者，你可以定义一个[默认作用域](#default-scope)，同时兼顾已认证的 HTTP 上下文和未认证的上下文。
 
 <a name="checking-class-based-features"></a>
 #### 检查基于类的功能
 
-对于基于类的功能，您在检查功能时应提供类名：
+对于基于类的功能，你在检查功能时应提供类名：
 
 ```php
 <?php
@@ -328,7 +328,7 @@ class User extends Authenticatable
 }
 ```
 
-将 trait 添加到模型后，您可以通过调用 `features` 方法轻松地检查功能：
+将 trait 添加到模型后，你可以通过调用 `features` 方法轻松地检查功能：
 
 ```php
 if ($user->features()->active('new-api')) {
@@ -384,7 +384,7 @@ $user->features()->unless('new-api',
 <a name="middleware"></a>
 ### 中间件
 
-Pennant 还包含一个[中间件](/docs/{{version}}/middleware)，可用于在路由甚至还未被调用之前，验证当前已认证的用户是否有权访问某个功能。您可以将该中间件分配给路由，并指定访问该路由所需的功能。如果指定的任何功能对当前已认证的用户未激活，该路由将返回 `400 Bad Request` HTTP 响应。可以将多个功能传递给静态的 `using` 方法。
+Pennant 还包含一个[中间件](/docs/{{version}}/middleware)，可用于在路由甚至还未被调用之前，验证当前已认证的用户是否有权访问某个功能。你可以将该中间件分配给路由，并指定访问该路由所需的功能。如果指定的任何功能对当前已认证的用户未激活，该路由将返回 `400 Bad Request` HTTP 响应。可以将多个功能传递给静态的 `using` 方法。
 
 ```php
 use Illuminate\Support\Facades\Route;
@@ -398,7 +398,7 @@ Route::get('/api/servers', function () {
 <a name="customizing-the-response"></a>
 #### 自定义响应
 
-如果您想自定义当列出的某个功能未激活时中间件返回的响应，可以使用 `EnsureFeaturesAreActive` 中间件提供的 `whenInactive` 方法。通常，该方法应在应用程序的某个服务提供者的 `boot` 方法中调用：
+如果你想自定义当列出的某个功能未激活时中间件返回的响应，可以使用 `EnsureFeaturesAreActive` 中间件提供的 `whenInactive` 方法。通常，该方法应在应用程序的某个服务提供者的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Http\Request;
@@ -423,9 +423,9 @@ public function boot(): void
 <a name="intercepting-feature-checks"></a>
 ### 拦截功能检查
 
-有时，在检索给定功能的存储值之前执行一些内存检查会很有用。设想您正在一个功能标志后面开发新的 API，并希望能够在不清除存储中任何已解析功能值的情况下禁用新 API。如果您发现新 API 中存在缺陷，可以轻松地对除内部团队成员之外的所有人禁用该 API，修复缺陷，然后为之前有权访问该功能的用户重新启用新 API。
+有时，在检索给定功能的存储值之前执行一些内存检查会很有用。设想你正在一个功能标志后面开发新的 API，并希望能够在不清除存储中任何已解析功能值的情况下禁用新 API。如果你发现新 API 中存在缺陷，可以轻松地对除内部团队成员之外的所有人禁用该 API，修复缺陷，然后为之前有权访问该功能的用户重新启用新 API。
 
-您可以通过[基于类的功能](#class-based-features)的 `before` 方法来实现这一点。如果存在 `before` 方法，它会在从存储中检索值之前始终在内存中运行。如果该方法返回非 `null` 值，则会在该请求期间使用它来代替功能的存储值：
+你可以通过[基于类的功能](#class-based-features)的 `before` 方法来实现这一点。如果存在 `before` 方法，它会在从存储中检索值之前始终在内存中运行。如果该方法返回非 `null` 值，则会在该请求期间使用它来代替功能的存储值：
 
 ```php
 <?php
@@ -462,7 +462,7 @@ class NewApi
 }
 ```
 
-您也可以利用这一特性来安排某个此前处于功能标志之后的功能的全局推出：
+你也可以利用这一特性来安排某个此前处于功能标志之后的功能的全局推出：
 
 ```php
 <?php
@@ -495,9 +495,9 @@ class NewApi
 <a name="in-memory-cache"></a>
 ### 内存缓存
 
-检查功能时，Pennant 会在内存中缓存结果。如果您使用的是 `database` 驱动程序，这意味着在单个请求内重复检查同一功能标志不会触发额外的数据库查询。这还确保了该功能在请求期间具有一致的结果。
+检查功能时，Pennant 会在内存中缓存结果。如果你使用的是 `database` 驱动程序，这意味着在单个请求内重复检查同一功能标志不会触发额外的数据库查询。这还确保了该功能在请求期间具有一致的结果。
 
-如果您需要手动刷新内存缓存，可以使用 `Feature` 门面提供的 `flushCache` 方法：
+如果你需要手动刷新内存缓存，可以使用 `Feature` 门面提供的 `flushCache` 方法：
 
 ```php
 Feature::flushCache();
@@ -509,7 +509,7 @@ Feature::flushCache();
 <a name="specifying-the-scope"></a>
 ### 指定作用域
 
-如前所述，功能通常是针对当前已认证的用户进行检查的。但是，这可能并不总是符合您的需求。因此，您可以通过 `Feature` 门面的 `for` 方法指定您希望针对其检查给定功能的作用域：
+如前所述，功能通常是针对当前已认证的用户进行检查的。但是，这可能并不总是符合你的需求。因此，你可以通过 `Feature` 门面的 `for` 方法指定你希望针对其检查给定功能的作用域：
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -517,7 +517,7 @@ return Feature::for($user)->active('new-api')
     : $this->resolveLegacyApiResponse($request);
 ```
 
-当然，功能作用域并不限于“用户”。设想您构建了一个新的计费体验，并正在将其推出给整个团队而不是单个用户。也许您希望最早创建的团队比新团队推出得更慢。您的功能解析闭包可能如下所示：
+当然，功能作用域并不限于“用户”。设想你构建了一个新的计费体验，并正在将其推出给整个团队而不是单个用户。也许你希望最早创建的团队比新团队推出得更慢。你的功能解析闭包可能如下所示：
 
 ```php
 use App\Models\Team;
@@ -538,7 +538,7 @@ Feature::define('billing-v2', function (Team $team) {
 });
 ```
 
-您会注意到，我们定义的闭包期望的不是 `User`，而是 `Team` 模型。要确定该功能对用户所属团队是否激活，您应该将团队传递给 `Feature` 门面提供的 `for` 方法：
+你会注意到，我们定义的闭包期望的不是 `User`，而是 `Team` 模型。要确定该功能对用户所属团队是否激活，你应该将团队传递给 `Feature` 门面提供的 `for` 方法：
 
 ```php
 if (Feature::for($user->team)->active('billing-v2')) {
@@ -562,7 +562,7 @@ Feature::globally()->activate('new-api');
 <a name="default-scope"></a>
 ### 默认作用域
 
-您也可以自定义 Pennant 用于检查功能的默认作用域。例如，也许您所有的功能都是针对当前已认证用户所属的团队而不是用户进行检查的。您不必每次检查功能时都调用 `Feature::for($user->team)`，而是可以将团队指定为默认作用域。通常，这应在应用程序的某个服务提供者中完成：
+你也可以自定义 Pennant 用于检查功能的默认作用域。例如，也许你所有的功能都是针对当前已认证用户所属的团队而不是用户进行检查的。你不必每次检查功能时都调用 `Feature::for($user->team)`，而是可以将团队指定为默认作用域。通常，这应在应用程序的某个服务提供者中完成：
 
 ```php
 <?php
@@ -600,11 +600,11 @@ Feature::for($user->team)->active('billing-v2');
 <a name="nullable-scope"></a>
 ### 可空作用域
 
-如果您在检查功能时提供的作用域为 `null`，而该功能的定义既没有通过可空类型支持 `null`，也没有在联合类型中包含 `null`，那么 Pennant 将自动返回 `false` 作为该功能的结果值。
+如果你在检查功能时提供的作用域为 `null`，而该功能的定义既没有通过可空类型支持 `null`，也没有在联合类型中包含 `null`，那么 Pennant 将自动返回 `false` 作为该功能的结果值。
 
-因此，如果您传递给功能的作用域可能为 `null`，并且您希望调用功能的值解析器，则应在功能定义中考虑这种情况。在 Artisan 命令、队列任务或未认证的路由中检查功能时，作用域可能为 `null`。由于这些上下文中通常没有已认证的用户，因此默认作用域将为 `null`。
+因此，如果你传递给功能的作用域可能为 `null`，并且你希望调用功能的值解析器，则应在功能定义中考虑这种情况。在 Artisan 命令、队列任务或未认证的路由中检查功能时，作用域可能为 `null`。由于这些上下文中通常没有已认证的用户，因此默认作用域将为 `null`。
 
-如果您不总是[显式指定功能作用域](#specifying-the-scope)，那么您应该确保作用域的类型为“可空”，并在功能定义逻辑中处理 `null` 作用域值：
+如果你不总是[显式指定功能作用域](#specifying-the-scope)，那么你应该确保作用域的类型为“可空”，并在功能定义逻辑中处理 `null` 作用域值：
 
 ```php
 use App\Models\User;
@@ -623,11 +623,11 @@ Feature::define('new-api', fn (User|null $user) => match (true) {// [tl! add]
 <a name="identifying-scope"></a>
 ### 识别作用域
 
-Pennant 内置的 `array` 和 `database` 存储驱动程序知道如何为所有 PHP 数据类型以及 Eloquent 模型正确存储作用域标识符。但是，如果您的应用程序使用了第三方 Pennant 驱动程序，该驱动程序可能不知道如何正确存储 Eloquent 模型或应用程序中其他自定义类型的标识符。
+Pennant 内置的 `array` 和 `database` 存储驱动程序知道如何为所有 PHP 数据类型以及 Eloquent 模型正确存储作用域标识符。但是，如果你的应用程序使用了第三方 Pennant 驱动程序，该驱动程序可能不知道如何正确存储 Eloquent 模型或应用程序中其他自定义类型的标识符。
 
-有鉴于此，Pennant 允许您通过在应用程序中用作 Pennant 作用域的对象上实现 `FeatureScopeable` 契约，来格式化要存储的作用域值。
+有鉴于此，Pennant 允许你通过在应用程序中用作 Pennant 作用域的对象上实现 `FeatureScopeable` 契约，来格式化要存储的作用域值。
 
-例如，设想您在单个应用程序中使用了两种不同的功能驱动程序：内置的 `database` 驱动程序和第三方的“Flag Rocket”驱动程序。“Flag Rocket”驱动程序不知道如何正确存储 Eloquent 模型，而是需要一个 `FlagRocketUser` 实例。通过实现 `FeatureScopeable` 契约定义的 `toFeatureIdentifier`，我们可以为应用程序使用的每个驱动程序自定义提供的可存储作用域值：
+例如，设想你在单个应用程序中使用了两种不同的功能驱动程序：内置的 `database` 驱动程序和第三方的“Flag Rocket”驱动程序。“Flag Rocket”驱动程序不知道如何正确存储 Eloquent 模型，而是需要一个 `FlagRocketUser` 实例。通过实现 `FeatureScopeable` 契约定义的 `toFeatureIdentifier`，我们可以为应用程序使用的每个驱动程序自定义提供的可存储作用域值：
 
 ```php
 <?php
@@ -656,9 +656,9 @@ class User extends Model implements FeatureScopeable
 <a name="serializing-scope"></a>
 ### 序列化作用域
 
-默认情况下，Pennant 在存储与 Eloquent 模型关联的功能时将使用完全限定类名。如果您已经在使用 [Eloquent 多态映射](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types)，您也可以选择让 Pennant 使用该多态映射，以将存储的功能与应用程序结构解耦。
+默认情况下，Pennant 在存储与 Eloquent 模型关联的功能时将使用完全限定类名。如果你已经在使用 [Eloquent 多态映射](/docs/{{version}}/eloquent-relationships#custom-polymorphic-types)，你也可以选择让 Pennant 使用该多态映射，以将存储的功能与应用程序结构解耦。
 
-为此，在服务提供者中定义 Eloquent 多态映射之后，您可以调用 `Feature` 门面的 `useMorphMap` 方法：
+为此，在服务提供者中定义 Eloquent 多态映射之后，你可以调用 `Feature` 门面的 `useMorphMap` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -675,9 +675,9 @@ Feature::useMorphMap();
 <a name="rich-feature-values"></a>
 ## 丰富的功能值
 
-到目前为止，我们主要展示的功能都处于二元状态，即要么“激活”要么“未激活”，但 Pennant 也允许您存储丰富的值。
+到目前为止，我们主要展示的功能都处于二元状态，即要么“激活”要么“未激活”，但 Pennant 也允许你存储丰富的值。
 
-例如，设想您正在为应用程序的“立即购买”按钮测试三种新颜色。您可以从功能定义中返回一个字符串，而不必返回 `true` 或 `false`：
+例如，设想你正在为应用程序的“立即购买”按钮测试三种新颜色。你可以从功能定义中返回一个字符串，而不必返回 `true` 或 `false`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -690,7 +690,7 @@ Feature::define('purchase-button', fn (User $user) => Arr::random([
 ]));
 ```
 
-您可以使用 `value` 方法检索 `purchase-button` 功能的值：
+你可以使用 `value` 方法检索 `purchase-button` 功能的值：
 
 ```php
 $color = Feature::value('purchase-button');
@@ -743,7 +743,7 @@ Feature::values(['billing-v2', 'purchase-button']);
 // ]
 ```
 
-或者，您可以使用 `all` 方法检索给定作用域下所有已定义功能的值：
+或者，你可以使用 `all` 方法检索给定作用域下所有已定义功能的值：
 
 ```php
 Feature::all();
@@ -757,7 +757,7 @@ Feature::all();
 
 但是，基于类的功能是动态注册的，在显式检查之前 Pennant 并不知道它们。这意味着，如果应用程序中基于类的功能在当前请求期间尚未被检查过，它们可能不会出现在 `all` 方法返回的结果中。
 
-如果您希望确保在使用 `all` 方法时始终包含功能类，可以使用 Pennant 的功能发现能力。要开始使用，请在应用程序的某个服务提供者中调用 `discover` 方法：
+如果你希望确保在使用 `all` 方法时始终包含功能类，可以使用 Pennant 的功能发现能力。要开始使用，请在应用程序的某个服务提供者中调用 `discover` 方法：
 
 ```php
 <?php
@@ -823,7 +823,7 @@ foreach ($users as $user) {
 }
 ```
 
-如果您只想在功能值尚未加载时才加载它们，可以使用 `loadMissing` 方法：
+如果你只想在功能值尚未加载时才加载它们，可以使用 `loadMissing` 方法：
 
 ```php
 Feature::for($users)->loadMissing([
@@ -833,7 +833,7 @@ Feature::for($users)->loadMissing([
 ]);
 ```
 
-您可以使用 `loadAll` 方法加载所有已定义的功能：
+你可以使用 `loadAll` 方法加载所有已定义的功能：
 
 ```php
 Feature::for($users)->loadAll();
@@ -842,9 +842,9 @@ Feature::for($users)->loadAll();
 <a name="updating-values"></a>
 ## 更新值
 
-首次解析功能的值时，底层驱动程序会将结果存储到存储中。这通常是必要的，以确保您的用户在不同请求之间获得一致的体验。但是，有时您可能希望手动更新功能的存储值。
+首次解析功能的值时，底层驱动程序会将结果存储到存储中。这通常是必要的，以确保你的用户在不同请求之间获得一致的体验。但是，有时你可能希望手动更新功能的存储值。
 
-要实现这一点，您可以使用 `activate` 和 `deactivate` 方法将功能切换为“开”或“关”：
+要实现这一点，你可以使用 `activate` 和 `deactivate` 方法将功能切换为“开”或“关”：
 
 ```php
 use Laravel\Pennant\Feature;
@@ -856,7 +856,7 @@ Feature::activate('new-api');
 Feature::for($user->team)->deactivate('billing-v2');
 ```
 
-您也可以通过向 `activate` 方法提供第二个参数来手动为功能设置丰富的值：
+你也可以通过向 `activate` 方法提供第二个参数来手动为功能设置丰富的值：
 
 ```php
 Feature::activate('purchase-button', 'seafoam-green');
@@ -873,7 +873,7 @@ Feature::forget('purchase-button');
 
 要批量更新存储的功能值，可以使用 `activateForEveryone` 和 `deactivateForEveryone` 方法。
 
-例如，设想您现在对 `new-api` 功能的稳定性充满信心，并且已经为结账流程确定了最佳的 `'purchase-button'` 颜色——您可以相应地更新所有用户的存储值：
+例如，设想你现在对 `new-api` 功能的稳定性充满信心，并且已经为结账流程确定了最佳的 `'purchase-button'` 颜色——你可以相应地更新所有用户的存储值：
 
 ```php
 use Laravel\Pennant\Feature;
@@ -883,21 +883,21 @@ Feature::activateForEveryone('new-api');
 Feature::activateForEveryone('purchase-button', 'seafoam-green');
 ```
 
-或者，您可以为所有用户停用该功能：
+或者，你可以为所有用户停用该功能：
 
 ```php
 Feature::deactivateForEveryone('new-api');
 ```
 
 > [!NOTE]
-> 这只会更新已由 Pennant 的存储驱动程序存储的已解析功能值。您还需要更新应用程序中的功能定义。
+> 这只会更新已由 Pennant 的存储驱动程序存储的已解析功能值。你还需要更新应用程序中的功能定义。
 
 <a name="purging-features"></a>
 ### 清除功能
 
-有时，从存储中清除整个功能会很有用。如果您已从应用程序中移除该功能，或者对功能定义做出了调整并希望将其推出给所有用户，通常就需要这样做。
+有时，从存储中清除整个功能会很有用。如果你已从应用程序中移除该功能，或者对功能定义做出了调整并希望将其推出给所有用户，通常就需要这样做。
 
-您可以使用 `purge` 方法移除某个功能的所有存储值：
+你可以使用 `purge` 方法移除某个功能的所有存储值：
 
 ```php
 // Purging a single feature...
@@ -907,7 +907,7 @@ Feature::purge('new-api');
 Feature::purge(['new-api', 'purchase-button']);
 ```
 
-如果您想从存储中清除_所有_功能，可以在不传任何参数的情况下调用 `purge` 方法：
+如果你想从存储中清除_所有_功能，可以在不传任何参数的情况下调用 `purge` 方法：
 
 ```php
 Feature::purge();
@@ -921,7 +921,7 @@ php artisan pennant:purge new-api
 php artisan pennant:purge new-api purchase-button
 ```
 
-也可以清除_除了_给定功能列表中的功能之外的所有功能。例如，设想您想清除所有功能，但保留存储中“new-api”和“purchase-button”功能的值。为此，您可以将这些功能名称传递给 `--except` 选项：
+也可以清除_除了_给定功能列表中的功能之外的所有功能。例如，设想你想清除所有功能，但保留存储中“new-api”和“purchase-button”功能的值。为此，你可以将这些功能名称传递给 `--except` 选项：
 
 ```shell
 php artisan pennant:purge --except=new-api --except=purchase-button
@@ -936,7 +936,7 @@ php artisan pennant:purge --except-registered
 <a name="testing"></a>
 ## 测试
 
-在测试与功能标志交互的代码时，在测试中控制功能标志返回值最简单的方法就是重新定义该功能。例如，设想您在应用程序的某个服务提供者中定义了以下功能：
+在测试与功能标志交互的代码时，在测试中控制功能标志返回值最简单的方法就是重新定义该功能。例如，设想你在应用程序的某个服务提供者中定义了以下功能：
 
 ```php
 use Illuminate\Support\Arr;
@@ -949,7 +949,7 @@ Feature::define('purchase-button', fn () => Arr::random([
 ]));
 ```
 
-要在测试中修改功能的返回值，您可以在测试开始时重新定义该功能。即使服务提供者中仍然存在 `Arr::random()` 实现，以下测试也始终会通过：
+要在测试中修改功能的返回值，你可以在测试开始时重新定义该功能。即使服务提供者中仍然存在 `Arr::random()` 实现，以下测试也始终会通过：
 
 ```php tab=Pest
 use Laravel\Pennant\Feature;
@@ -996,12 +996,12 @@ public function test_it_can_control_feature_values()
 }
 ```
 
-如果您的功能返回 `Lottery` 实例，可以使用一些有用的[测试辅助方法](/docs/{{version}}/helpers#testing-lotteries)。
+如果你的功能返回 `Lottery` 实例，可以使用一些有用的[测试辅助方法](/docs/{{version}}/helpers#testing-lotteries)。
 
 <a name="store-configuration"></a>
 #### 存储配置
 
-您可以通过在应用程序的 `phpunit.xml` 文件中定义 `PENNANT_STORE` 环境变量，来配置 Pennant 在测试期间使用的存储：
+你可以通过在应用程序的 `phpunit.xml` 文件中定义 `PENNANT_STORE` 环境变量，来配置 Pennant 在测试期间使用的存储：
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -1020,7 +1020,7 @@ public function test_it_can_control_feature_values()
 <a name="implementing-the-driver"></a>
 #### 实现驱动程序
 
-如果 Pennant 现有的存储驱动程序都不符合您应用程序的需求，您可以编写自己的存储驱动程序。您的自定义驱动程序应实现 `Laravel\Pennant\Contracts\Driver` 接口：
+如果 Pennant 现有的存储驱动程序都不符合你应用程序的需求，你可以编写自己的存储驱动程序。你的自定义驱动程序应实现 `Laravel\Pennant\Contracts\Driver` 接口：
 
 ```php
 <?php
@@ -1045,12 +1045,12 @@ class RedisFeatureDriver implements Driver
 现在，我们只需要使用 Redis 连接实现这些方法即可。有关如何实现每个方法的示例，请查看[Pennant 源代码](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)中的 `Laravel\Pennant\Drivers\DatabaseDriver`
 
 > [!NOTE]
-> Laravel 并未附带用于存放扩展的目录。您可以将它们放在任何喜欢的位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `RedisFeatureDriver`。
+> Laravel 并未附带用于存放扩展的目录。你可以将它们放在任何喜欢的位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `RedisFeatureDriver`。
 
 <a name="registering-the-driver"></a>
 #### 注册驱动程序
 
-实现驱动程序后，您就可以将其注册到 Laravel 中了。要向 Pennant 添加额外的驱动程序，可以使用 `Feature` 门面提供的 `extend` 方法。您应该在应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法：
+实现驱动程序后，你就可以将其注册到 Laravel 中了。要向 Pennant 添加额外的驱动程序，可以使用 `Feature` 门面提供的 `extend` 方法。你应该在应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法：
 
 ```php
 <?php
@@ -1084,7 +1084,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-驱动程序注册后，您可以在应用程序的 `config/pennant.php` 配置文件中使用 `redis` 驱动程序：
+驱动程序注册后，你可以在应用程序的 `config/pennant.php` 配置文件中使用 `redis` 驱动程序：
 
 ```php
 'stores' => [
@@ -1102,7 +1102,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="defining-features-externally"></a>
 ### 在外部定义功能
 
-如果您的驱动程序是对第三方功能标志平台的封装，您很可能是在该平台上定义功能，而不是使用 Pennant 的 `Feature::define` 方法。如果是这种情况，您的自定义驱动程序还应实现 `Laravel\Pennant\Contracts\DefinesFeaturesExternally` 接口：
+如果你的驱动程序是对第三方功能标志平台的封装，你很可能是在该平台上定义功能，而不是使用 Pennant 的 `Feature::define` 方法。如果是这种情况，你的自定义驱动程序还应实现 `Laravel\Pennant\Contracts\DefinesFeaturesExternally` 接口：
 
 ```php
 <?php
@@ -1140,7 +1140,7 @@ Pennant 会分发各种事件，这些事件在跟踪整个应用程序中的功
 
 ### `Laravel\Pennant\Events\UnknownFeatureResolved`
 
-首次为特定作用域解析未知功能时，会分发此事件。如果您打算移除某个功能标志，却不小心在整个应用程序中留下了对它的零散引用，那么监听此事件可能会很有用：
+首次为特定作用域解析未知功能时，会分发此事件。如果你打算移除某个功能标志，却不小心在整个应用程序中留下了对它的零散引用，那么监听此事件可能会很有用：
 
 ```php
 <?php
@@ -1174,7 +1174,7 @@ class AppServiceProvider extends ServiceProvider
 
 当向[不支持 null](#nullable-scope) 的功能定义传递 `null` 作用域时，会分发此事件。
 
-这种情况会被优雅地处理，功能将返回 `false`。但是，如果您想退出此功能的默认优雅行为，可以在应用程序 `AppServiceProvider` 的 `boot` 方法中为此事件注册一个监听器：
+这种情况会被优雅地处理，功能将返回 `false`。但是，如果你想退出此功能的默认优雅行为，可以在应用程序 `AppServiceProvider` 的 `boot` 方法中为此事件注册一个监听器：
 
 ```php
 use Illuminate\Support\Facades\Log;

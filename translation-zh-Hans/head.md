@@ -33,7 +33,7 @@
 <a name="installation"></a>
 ## 安装
 
-您可以使用 Composer 包管理器安装 Laravel Head：
+你可以使用 Composer 包管理器安装 Laravel Head：
 
 ```shell
 composer require laravel/head
@@ -84,7 +84,7 @@ Head::title($post->title)
 <a name="defining-metadata"></a>
 ## 定义元数据
 
-Laravel Head 允许您使用站点级默认值、路由元数据、运行时调用和错误页面定义来定义元数据。
+Laravel Head 允许你使用站点级默认值、路由元数据、运行时调用和错误页面定义来定义元数据。
 
 <a name="defaults"></a>
 ### 默认值
@@ -118,7 +118,7 @@ robots 指令可以作为原始字符串、`RobotsRule` 枚举项，或混合两
 <a name="route-metadata"></a>
 ### 路由元数据
 
-您可以直接在路由上定义元数据，这对于元数据可预先确定的半静态页面尤为有用。
+你可以直接在路由上定义元数据，这对于元数据可预先确定的半静态页面尤为有用。
 
 <a name="routes-and-groups"></a>
 #### 路由与路由组
@@ -145,7 +145,7 @@ Route::withHead(robots: 'noindex, nofollow')
     });
 ```
 
-您还可以为资源路由和单例路由定义元数据：
+你还可以为资源路由和单例路由定义元数据：
 
 ```php
 Route::resource('posts', PostController::class)->withHead(
@@ -190,7 +190,7 @@ Route::get('/article', ArticleController::class)->withHead(
 <a name="runtime-metadata"></a>
 ### 运行时元数据
 
-当某个值直到请求到达时才确定（例如正在查看的文章的标题）时，您可以在运行时设置它：
+当某个值直到请求到达时才确定（例如正在查看的文章的标题）时，你可以在运行时设置它：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -237,7 +237,7 @@ Head::ogImage('/images/cover.jpg', alt: 'Draft cover')
 
 从默认值继承的 Open Graph 媒体充当回退项。当路由、运行时或错误元数据定义了相同类型的媒体时，默认媒体会被替换而不是合并，因此页面的 `og:image` 优先于站点范围的默认图像。
 
-您可以使用 `when` 和 `unless` 方法以流畅方式定义条件元数据：
+你可以使用 `when` 和 `unless` 方法以流畅方式定义条件元数据：
 
 ```php
 Head::title($post->title)
@@ -247,7 +247,7 @@ Head::title($post->title)
 <a name="error-pages"></a>
 ### 错误页面
 
-通常，您应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中注册错误元数据：
+通常，你应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中注册错误元数据：
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -286,12 +286,12 @@ Head::errors(function (ErrorPages $errors) {
 
 当为已注册的错误状态渲染响应时，该元数据的优先级高于所有其他层。
 
-当渲染错误视图或执行响应阶段的钩子（例如 Inertia 的 `handleExceptionsUsing()` 方法）时，Laravel 会自动检测响应状态。如果您在 `$exceptions->render()` 回调内渲染错误响应，请在渲染前调用 `Head::status(404)`，以便应用错误元数据。
+当渲染错误视图或执行响应阶段的钩子（例如 Inertia 的 `handleExceptionsUsing()` 方法）时，Laravel 会自动检测响应状态。如果你在 `$exceptions->render()` 回调内渲染错误响应，请在渲染前调用 `Head::status(404)`，以便应用错误元数据。
 
 <a name="open-graph"></a>
 ## Open Graph
 
-您可以使用 `og` 方法设置 Open Graph 属性。可重复的媒体可以使用顶层方法添加，这些方法直接接受命名参数：
+你可以使用 `og` 方法设置 Open Graph 属性。可重复的媒体可以使用顶层方法添加，这些方法直接接受命名参数：
 
 ```php
 use Laravel\Head\Enums\ImageType;
@@ -310,9 +310,9 @@ Head::og(type: OgType::Article, title: $post->title)
 
 `ogImage`、`ogVideo` 和 `ogAudio` 方法接受 URL 作为第一个参数，以及可选命名参数（例如 `alt`、`width`、`height`、`type` 和 `secureUrl`），前提是 Open Graph 规范支持这些参数。
 
-在 API 接受图像 `type` 的任何位置，您都可以将图像 MIME 类型作为 `ImageType` 枚举项传递，例如 `ImageType::Svg`、`ImageType::Png`、`ImageType::Jpeg` 和 `ImageType::Webp`。
+在 API 接受图像 `type` 的任何位置，你都可以将图像 MIME 类型作为 `ImageType` 枚举项传递，例如 `ImageType::Svg`、`ImageType::Png`、`ImageType::Jpeg` 和 `ImageType::Webp`。
 
-对于没有其他属性的单个 Open Graph 图像，您可以将 `image` 命名参数传递给 `og` 方法：
+对于没有其他属性的单个 Open Graph 图像，你可以将 `image` 命名参数传递给 `og` 方法：
 
 ```php
 Head::og(
@@ -323,12 +323,12 @@ Head::og(
 );
 ```
 
-`og(image: ...)` 和 `ogImage(...)` 调用会写入相同的底层图像列表，因此您可以使用在调用处更具表现力的任一种形式。对于自定义 Open Graph 扩展（例如产品或文章属性），您可以使用 [`meta`](#custom-tags) 方法。
+`og(image: ...)` 和 `ogImage(...)` 调用会写入相同的底层图像列表，因此你可以使用在调用处更具表现力的任一种形式。对于自定义 Open Graph 扩展（例如产品或文章属性），你可以使用 [`meta`](#custom-tags) 方法。
 
 > [!NOTE]
 > 文档 `title` 和 `description` 会自动填充缺失的 `og:title` 和 `og:description` 值。
 
-当页面渲染的 Open Graph 标签没有 `url` 时，Laravel Head 会使用页面的[规范 URL](#defaults) 作为 `og:url` 值。由于规范 URL 是为每个请求解析的，您可以在默认值中同时注册两者：
+当页面渲染的 Open Graph 标签没有 `url` 时，Laravel Head 会使用页面的[规范 URL](#defaults) 作为 `og:url` 值。由于规范 URL 是为每个请求解析的，你可以在默认值中同时注册两者：
 
 ```php
 use Laravel\Head\Enums\OgType;
@@ -384,7 +384,7 @@ Head::title('Introducing Laravel Head')
 <meta name="twitter:image:alt" content="Introducing Laravel Head">
 ```
 
-您可以使用显式的 Twitter 值自定义单个页面：
+你可以使用显式的 Twitter 值自定义单个页面：
 
 ```php
 Head::twitter(title: $post->social_title)
@@ -396,13 +396,13 @@ Head::twitter(title: $post->social_title)
 <a name="theme-colors"></a>
 ## 主题颜色
 
-您可以全局、按路由或在运行时设置主题颜色：
+你可以全局、按路由或在运行时设置主题颜色：
 
 ```php
 Head::themeColor('#0f172a');
 ```
 
-这会渲染 `<meta name="theme-color">` 标签。对于媒体特定的主题颜色，您可以使用 `Media` 枚举：
+这会渲染 `<meta name="theme-color">` 标签。对于媒体特定的主题颜色，你可以使用 `Media` 枚举：
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -484,9 +484,9 @@ Head::pwa(
 );
 ```
 
-这会渲染应用程序名称、Web 应用清单链接和 iOS 独立模式元数据。如果提供了主题颜色、Apple 状态栏样式和 Apple 触摸图标，也会一并渲染。创建 Web 应用清单并注册 service worker 仍是您应用程序的责任。
+这会渲染应用程序名称、Web 应用清单链接和 iOS 独立模式元数据。如果提供了主题颜色、Apple 状态栏样式和 Apple 触摸图标，也会一并渲染。创建 Web 应用清单并注册 service worker 仍是你应用程序的责任。
 
-您可以在默认值或运行时元数据中使用 `pwa` 方法。路由元数据支持上面显示的各个属性。
+你可以在默认值或运行时元数据中使用 `pwa` 方法。路由元数据支持上面显示的各个属性。
 
 <a name="performance-and-discovery"></a>
 ## 性能与发现
@@ -520,7 +520,7 @@ Head::preloadAsset('fonts/inter.woff2')
 <link rel="prefetch" href="https://example.com/images/next.webp" as="image">
 ```
 
-您可以显式传递 `as` 以覆盖检测结果。当无法从扩展名检测到 `as` 属性时，`preloadAsset` 方法会抛出异常，因为浏览器会忽略没有该属性的预加载；而 `prefetchAsset` 方法则会简单地省略它。
+你可以显式传递 `as` 以覆盖检测结果。当无法从扩展名检测到 `as` 属性时，`preloadAsset` 方法会抛出异常，因为浏览器会忽略没有该属性的预加载；而 `prefetchAsset` 方法则会简单地省略它。
 
 <a name="custom-tags"></a>
 ## 自定义标签
@@ -537,7 +537,7 @@ Head::meta('format-detection', 'telephone=no')
     ->link('me', 'https://social.example.com/@laravel');
 ```
 
-当浏览器只应在匹配条件时才应用 meta 标签时，您可以在该 meta 标签上包含媒体查询：
+当浏览器只应在匹配条件时才应用 meta 标签时，你可以在该 meta 标签上包含媒体查询：
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -558,7 +558,7 @@ Head::meta('description', 'About Laravel')
 <meta property="og:title" content="About Laravel">
 ```
 
-您可以传递 `property: true` 或 `property: false` 来显式选择任一属性。
+你可以传递 `property: true` 或 `property: false` 来显式选择任一属性。
 
 <a name="schemas"></a>
 ## Schemas
@@ -581,7 +581,7 @@ Head::schema(
 );
 ```
 
-内置的工厂方法有 `article`、`blogPosting`、`product`、`offer`、`brand`、`breadcrumbs`、`faq`、`organization`、`person`、`webPage` 和 `webSite`。未知的工厂方法会创建一个通用 schema 对象，因此您仍可以表达自定义的 schema.org 类型。
+内置的工厂方法有 `article`、`blogPosting`、`product`、`offer`、`brand`、`breadcrumbs`、`faq`、`organization`、`person`、`webPage` 和 `webSite`。未知的工厂方法会创建一个通用 schema 对象，因此你仍可以表达自定义的 schema.org 类型。
 
 当 JSON-LD schema 数据无效时，Laravel Head 在非生产环境中抛出异常，并在生产环境中记录警告。
 
@@ -600,7 +600,7 @@ Head::schema(
 );
 ```
 
-您可以使用 `item` 方法追加单个面包屑条目：
+你可以使用 `item` 方法追加单个面包屑条目：
 
 ```php
 Schema::breadcrumbs()
@@ -611,7 +611,7 @@ Schema::breadcrumbs()
 <a name="faqs"></a>
 ### 常见问题
 
-常见问题条目遵循相同的模式。您可以使用 `question` 方法逐个添加，或使用 `questions` 方法批量添加：
+常见问题条目遵循相同的模式。你可以使用 `question` 方法逐个添加，或使用 `questions` 方法批量添加：
 
 ```php
 Head::schema(
@@ -625,7 +625,7 @@ Head::schema(
 <a name="custom-schemas"></a>
 ### 自定义 Schemas
 
-您可以显式注册自定义 schema 类型：
+你可以显式注册自定义 schema 类型：
 
 ```php
 use DateTimeInterface;
@@ -659,7 +659,7 @@ Head::schema(
 <a name="rendering"></a>
 ## 渲染
 
-Laravel Head 会将页面元数据解析为当前响应的标签。这些标签的渲染方式取决于您的应用程序技术栈。
+Laravel Head 会将页面元数据解析为当前响应的标签。这些标签的渲染方式取决于你的应用程序技术栈。
 
 HTML 渲染器为 `@head` 指令以及 Laravel Head 通过 `head` prop 与 Inertia 共享的已渲染元素提供支持。数组渲染器为需要将解析后元数据作为结构化数据的应用程序提供 `Head::toArray()` 支持。
 
@@ -675,7 +675,7 @@ HTML 渲染器为 `@head` 指令以及 Laravel Head 通过 `head` prop 与 Inert
 </head>
 ```
 
-`@head` 指令是同步渲染的，因此您应在布局渲染之前定义页面元数据。
+`@head` 指令是同步渲染的，因此你应在布局渲染之前定义页面元数据。
 
 <a name="livewire"></a>
 ### Livewire
@@ -730,7 +730,7 @@ Livewire 应用程序在其文档布局中使用相同的 `@head` 指令：
 }
 ```
 
-在您的应用程序调用 `createInertiaApp()` 的地方启用 Inertia 的 `serverHead` 选项。该选项在 Inertia 3.5 及更高版本中可用：
+在你的应用程序调用 `createInertiaApp()` 的地方启用 Inertia 的 `serverHead` 选项。该选项在 Inertia 3.5 及更高版本中可用：
 
 ```js
 createInertiaApp({
@@ -741,12 +741,12 @@ createInertiaApp({
 
 每个页面管理的元素都有一个稳定的 `data-inertia` 键。`@head` 指令渲染初始文档，之后 Inertia 会接管这些元素，并在标准访问、[即时访问](https://inertiajs.com/docs/v3/the-basics/instant-visits) 以及后退和前进导航期间保持它们同步。这些元素存在于初始 HTML 响应中，因此爬虫和链接预览机器人无需执行 JavaScript 即可读取它们。无需客户端 `<Head>` 组件。
 
-无论是否使用[服务器端渲染（SSR）](https://inertiajs.com/docs/v3/advanced/server-side-rendering)，这都适用。如果您的应用程序有单独的 SSR 入口点，请在那里也启用 `serverHead`。Laravel Head 会自动在 `@head` 和 `<x-inertia::head />` 之间对页面管理的元素去重（无论它们的顺序如何），同时保留由 JavaScript SSR 生成的其他 head 元素。
+无论是否使用[服务器端渲染（SSR）](https://inertiajs.com/docs/v3/advanced/server-side-rendering)，这都适用。如果你的应用程序有单独的 SSR 入口点，请在那里也启用 `serverHead`。Laravel Head 会自动在 `@head` 和 `<x-inertia::head />` 之间对页面管理的元素去重（无论它们的顺序如何），同时保留由 JavaScript SSR 生成的其他 head 元素。
 
 > [!NOTE]
 > 将 Laravel Head 添加到现有 Inertia 应用程序时，请从 `resources/js/app.tsx` 和 `resources/js/ssr.tsx` 中移除任何标题回调，以便 Laravel Head 可以管理最终的文档标题，并将由 Inertia 的 [`<Head>` 组件](https://inertiajs.com/docs/v3/the-basics/title-and-meta) 管理的标签迁移到 Laravel Head，以免两者定义同一个元素。
 
-`head` prop 会从部分重新加载响应中省略，因此 Inertia 会保留上一次完整页面的 head。即时访问同样会保留当前的 head，直到后台响应到达。如果您的应用程序已经使用 `head` prop，请在服务提供者中更改其名称：
+`head` prop 会从部分重新加载响应中省略，因此 Inertia 会保留上一次完整页面的 head。即时访问同样会保留当前的 head，直到后台响应到达。如果你的应用程序已经使用 `head` prop，请在服务提供者中更改其名称：
 
 ```php
 use Laravel\Head\Facades\Head;

@@ -36,7 +36,7 @@ Route::get('/', function () {
 });
 ```
 
-除了从路由和控制器返回字符串之外，您还可以返回数组。框架会自动将该数组转换为 JSON 响应：
+除了从路由和控制器返回字符串之外，你还可以返回数组。框架会自动将该数组转换为 JSON 响应：
 
 ```php
 Route::get('/', function () {
@@ -45,14 +45,14 @@ Route::get('/', function () {
 ```
 
 > [!NOTE]
-> 您知道还可以从路由或控制器返回 [Eloquent 集合](/docs/{{version}}/eloquent-collections)吗？它们会自动被转换为 JSON。不妨试一试！
+> 你知道还可以从路由或控制器返回 [Eloquent 集合](/docs/{{version}}/eloquent-collections)吗？它们会自动被转换为 JSON。不妨试一试！
 
 <a name="response-objects"></a>
 #### 响应对象
 
-通常，您不会只是从路由动作返回简单的字符串或数组。相反，您将返回完整的 `Illuminate\Http\Response` 实例或[视图](/docs/{{version}}/views)。
+通常，你不会只是从路由动作返回简单的字符串或数组。相反，你将返回完整的 `Illuminate\Http\Response` 实例或[视图](/docs/{{version}}/views)。
 
-返回完整的 `Response` 实例允许您自定义响应的 HTTP 状态码和标头。`Response` 实例继承自 `Symfony\Component\HttpFoundation\Response` 类，该类提供了多种用于构建 HTTP 响应的方法：
+返回完整的 `Response` 实例允许你自定义响应的 HTTP 状态码和标头。`Response` 实例继承自 `Symfony\Component\HttpFoundation\Response` 类，该类提供了多种用于构建 HTTP 响应的方法：
 
 ```php
 Route::get('/home', function () {
@@ -64,7 +64,7 @@ Route::get('/home', function () {
 <a name="eloquent-models-and-collections"></a>
 #### Eloquent 模型与集合
 
-您还可以直接从路由和控制器返回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型和集合。这样做时，Laravel 会自动将模型和集合转换为 JSON 响应，同时尊重模型的[隐藏属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
+你还可以直接从路由和控制器返回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型和集合。这样做时，Laravel 会自动将模型和集合转换为 JSON 响应，同时尊重模型的[隐藏属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
 
 ```php
 use App\Models\User;
@@ -77,7 +77,7 @@ Route::get('/user/{user}', function (User $user) {
 <a name="attaching-headers-to-responses"></a>
 ### 向响应附加标头
 
-请记住，大多数响应方法都是可链式调用的，从而允许流畅地构建响应实例。例如，您可以使用 `header` 方法在将响应发送回用户之前向其添加一系列标头：
+请记住，大多数响应方法都是可链式调用的，从而允许流畅地构建响应实例。例如，你可以使用 `header` 方法在将响应发送回用户之前向其添加一系列标头：
 
 ```php
 return response($content)
@@ -86,7 +86,7 @@ return response($content)
     ->header('X-Header-Two', 'Header Value');
 ```
 
-或者，您可以使用 `withHeaders` 方法指定要添加到响应的标头数组：
+或者，你可以使用 `withHeaders` 方法指定要添加到响应的标头数组：
 
 ```php
 return response($content)
@@ -97,7 +97,7 @@ return response($content)
     ]);
 ```
 
-您可以使用 `withoutHeader` 方法从发出的响应中移除特定的标头：
+你可以使用 `withoutHeader` 方法从发出的响应中移除特定的标头：
 
 ```php
 return response($content)->withoutHeader('X-Debug');
@@ -125,7 +125,7 @@ Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_reva
 <a name="attaching-cookies-to-responses"></a>
 ### 向响应附加 Cookie
 
-您可以使用 `cookie` 方法将 Cookie 附加到发出的 `Illuminate\Http\Response` 实例。您应该向该方法传递名称、值以及该 Cookie 被视为有效的分钟数：
+你可以使用 `cookie` 方法将 Cookie 附加到发出的 `Illuminate\Http\Response` 实例。你应该向该方法传递名称、值以及该 Cookie 被视为有效的分钟数：
 
 ```php
 return response('Hello World')->cookie(
@@ -141,7 +141,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-如果您希望确保 Cookie 随发出的响应一起发送，但您还没有该响应的实例，您可以使用 `Cookie` 门面来“排队” Cookie，以便在响应发送时将其附加。`queue` 方法接受创建 Cookie 实例所需的参数。这些 Cookie 将在响应发送到浏览器之前附加到发出的响应：
+如果你希望确保 Cookie 随发出的响应一起发送，但你还没有该响应的实例，你可以使用 `Cookie` 门面来“排队” Cookie，以便在响应发送时将其附加。`queue` 方法接受创建 Cookie 实例所需的参数。这些 Cookie 将在响应发送到浏览器之前附加到发出的响应：
 
 ```php
 use Illuminate\Support\Facades\Cookie;
@@ -152,7 +152,7 @@ Cookie::queue('name', 'value', $minutes);
 <a name="generating-cookie-instances"></a>
 #### 生成 Cookie 实例
 
-如果您希望生成一个可以在稍后附加到响应实例的 `Symfony\Component\HttpFoundation\Cookie` 实例，您可以使用全局 `cookie` 辅助函数。除非该 Cookie 被附加到响应实例，否则它不会被发送回客户端：
+如果你希望生成一个可以在稍后附加到响应实例的 `Symfony\Component\HttpFoundation\Cookie` 实例，你可以使用全局 `cookie` 辅助函数。除非该 Cookie 被附加到响应实例，否则它不会被发送回客户端：
 
 ```php
 $cookie = cookie('name', 'value', $minutes);
@@ -163,7 +163,7 @@ return response('Hello World')->cookie($cookie);
 <a name="expiring-cookies-early"></a>
 #### 提前使 Cookie 过期
 
-您可以通过发出响应的 `withoutCookie` 或 `withoutCookies` 方法使 Cookie 过期来移除它：
+你可以通过发出响应的 `withoutCookie` 或 `withoutCookies` 方法使 Cookie 过期来移除它：
 
 ```php
 return response('Hello World')->withoutCookie('name');
@@ -175,7 +175,7 @@ return response('Hello World')->withoutCookies([
 ]);
 ```
 
-如果您还没有发出响应的实例，您可以使用 `Cookie` 门面的 `expire` 方法使 Cookie 过期：
+如果你还没有发出响应的实例，你可以使用 `Cookie` 门面的 `expire` 方法使 Cookie 过期：
 
 ```php
 Cookie::expire('name');
@@ -184,7 +184,7 @@ Cookie::expire('name');
 <a name="cookies-and-encryption"></a>
 ### Cookie 与加密
 
-默认情况下，得益于 `Illuminate\Cookie\Middleware\EncryptCookies` 中间件，Laravel 生成的所有 Cookie 都会经过加密和签名，因此客户端无法修改或读取它们。如果您希望为应用程序生成的某一部分 Cookie 禁用加密，您可以在应用程序的 `bootstrap/app.php` 文件中使用 `encryptCookies` 方法：
+默认情况下，得益于 `Illuminate\Cookie\Middleware\EncryptCookies` 中间件，Laravel 生成的所有 Cookie 都会经过加密和签名，因此客户端无法修改或读取它们。如果你希望为应用程序生成的某一部分 Cookie 禁用加密，你可以在应用程序的 `bootstrap/app.php` 文件中使用 `encryptCookies` 方法：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -195,7 +195,7 @@ Cookie::expire('name');
 ```
 
 > [!NOTE]
-> 通常情况下，绝不应禁用 Cookie 加密，因为这会使得您的 Cookie 面临潜在的客户端数据泄露和篡改风险。
+> 通常情况下，绝不应禁用 Cookie 加密，因为这会使得你的 Cookie 面临潜在的客户端数据泄露和篡改风险。
 
 <a name="redirects"></a>
 ## 重定向
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-有时您可能希望将用户重定向到他们之前的位置，例如当提交的表单无效时。您可以使用全局 `back` 辅助函数来实现。由于此功能利用了[会话](/docs/{{version}}/session)，请确保调用 `back` 函数的路由使用了 `web` 中间件组：
+有时你可能希望将用户重定向到他们之前的位置，例如当提交的表单无效时。你可以使用全局 `back` 辅助函数来实现。由于此功能利用了[会话](/docs/{{version}}/session)，请确保调用 `back` 函数的路由使用了 `web` 中间件组：
 
 ```php
 Route::post('/user/profile', function () {
@@ -221,13 +221,13 @@ Route::post('/user/profile', function () {
 <a name="redirecting-named-routes"></a>
 ### 重定向到命名路由
 
-当您不带参数调用 `redirect` 辅助函数时，会返回一个 `Illuminate\Routing\Redirector` 实例，允许您在该 `Redirector` 实例上调用任何方法。例如，要生成指向命名路由的 `RedirectResponse`，您可以使用 `route` 方法：
+当你不带参数调用 `redirect` 辅助函数时，会返回一个 `Illuminate\Routing\Redirector` 实例，允许你在该 `Redirector` 实例上调用任何方法。例如，要生成指向命名路由的 `RedirectResponse`，你可以使用 `route` 方法：
 
 ```php
 return redirect()->route('login');
 ```
 
-如果您的路由带有参数，您可以将其作为第二个参数传递给 `route` 方法：
+如果你的路由带有参数，你可以将其作为第二个参数传递给 `route` 方法：
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -238,7 +238,7 @@ return redirect()->route('profile', ['id' => 1]);
 <a name="populating-parameters-via-eloquent-models"></a>
 #### 通过 Eloquent 模型填充参数
 
-如果您要重定向到带有“ID”参数且该参数由 Eloquent 模型填充的路由，您可以直接传递该模型。ID 将被自动提取：
+如果你要重定向到带有“ID”参数且该参数由 Eloquent 模型填充的路由，你可以直接传递该模型。ID 将被自动提取：
 
 ```php
 // For a route with the following URI: /profile/{id}
@@ -246,7 +246,7 @@ return redirect()->route('profile', ['id' => 1]);
 return redirect()->route('profile', [$user]);
 ```
 
-如果您希望自定义放置到路由参数中的值，您可以在路由参数定义中指定列（`/profile/{id:slug}`），或者覆盖 Eloquent 模型上的 `getRouteKey` 方法：
+如果你希望自定义放置到路由参数中的值，你可以在路由参数定义中指定列（`/profile/{id:slug}`），或者覆盖 Eloquent 模型上的 `getRouteKey` 方法：
 
 ```php
 /**
@@ -261,7 +261,7 @@ public function getRouteKey(): mixed
 <a name="redirecting-controller-actions"></a>
 ### 重定向到控制器动作
 
-您还可以生成到[控制器动作](/docs/{{version}}/controllers)的重定向。为此，请将控制器和动作名称传递给 `action` 方法：
+你还可以生成到[控制器动作](/docs/{{version}}/controllers)的重定向。为此，请将控制器和动作名称传递给 `action` 方法：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -269,7 +269,7 @@ use App\Http\Controllers\UserController;
 return redirect()->action([UserController::class, 'index']);
 ```
 
-如果您的控制器路由需要参数，您可以将其作为第二个参数传递给 `action` 方法：
+如果你的控制器路由需要参数，你可以将其作为第二个参数传递给 `action` 方法：
 
 ```php
 return redirect()->action(
@@ -280,7 +280,7 @@ return redirect()->action(
 <a name="redirecting-external-domains"></a>
 ### 重定向到外部域名
 
-有时您可能需要重定向到应用程序之外的域名。您可以通过调用 `away` 方法来实现，该方法会创建一个 `RedirectResponse`，而不会进行任何额外的 URL 编码、验证或校验：
+有时你可能需要重定向到应用程序之外的域名。你可以通过调用 `away` 方法来实现，该方法会创建一个 `RedirectResponse`，而不会进行任何额外的 URL 编码、验证或校验：
 
 ```php
 return redirect()->away('https://www.google.com');
@@ -289,7 +289,7 @@ return redirect()->away('https://www.google.com');
 <a name="redirecting-with-flashed-session-data"></a>
 ### 携带闪存会话数据进行重定向
 
-重定向到新 URL 和[将数据闪存到会话](/docs/{{version}}/session#flash-data)通常同时进行。通常，这是在成功执行某个动作后将成功消息闪存到会话时完成的。为了方便，您可以在单个流畅的方法链中创建 `RedirectResponse` 实例并将数据闪存到会话：
+重定向到新 URL 和[将数据闪存到会话](/docs/{{version}}/session#flash-data)通常同时进行。通常，这是在成功执行某个动作后将成功消息闪存到会话时完成的。为了方便，你可以在单个流畅的方法链中创建 `RedirectResponse` 实例并将数据闪存到会话：
 
 ```php
 Route::post('/user/profile', function () {
@@ -299,7 +299,7 @@ Route::post('/user/profile', function () {
 });
 ```
 
-用户被重定向后，您可以显示来自[会话](/docs/{{version}}/session)的闪存消息。例如，使用 [Blade 语法](/docs/{{version}}/blade)：
+用户被重定向后，你可以显示来自[会话](/docs/{{version}}/session)的闪存消息。例如，使用 [Blade 语法](/docs/{{version}}/blade)：
 
 ```blade
 @if (session('status'))
@@ -312,7 +312,7 @@ Route::post('/user/profile', function () {
 <a name="redirecting-with-input"></a>
 #### 携带输入进行重定向
 
-您可以使用 `RedirectResponse` 实例提供的 `withInput` 方法，在将用户重定向到新位置之前将当前请求的输入数据闪存到会话。如果用户遇到了验证错误，通常会这样做。一旦输入被闪存到会话，您就可以在下一个请求期间轻松地[检索它](/docs/{{version}}/requests#retrieving-old-input)以重新填充表单：
+你可以使用 `RedirectResponse` 实例提供的 `withInput` 方法，在将用户重定向到新位置之前将当前请求的输入数据闪存到会话。如果用户遇到了验证错误，通常会这样做。一旦输入被闪存到会话，你就可以在下一个请求期间轻松地[检索它](/docs/{{version}}/requests#retrieving-old-input)以重新填充表单：
 
 ```php
 return back()->withInput();
@@ -326,7 +326,7 @@ return back()->withInput();
 <a name="view-responses"></a>
 ### 视图响应
 
-如果您需要控制响应的状态和标头，同时也需要返回一个[视图](/docs/{{version}}/views)作为响应的内容，您应该使用 `view` 方法：
+如果你需要控制响应的状态和标头，同时也需要返回一个[视图](/docs/{{version}}/views)作为响应的内容，你应该使用 `view` 方法：
 
 ```php
 return response()
@@ -334,7 +334,7 @@ return response()
     ->header('Content-Type', $type);
 ```
 
-当然，如果您不需要传递自定义的 HTTP 状态码或自定义标头，您可以使用全局 `view` 辅助函数。
+当然，如果你不需要传递自定义的 HTTP 状态码或自定义标头，你可以使用全局 `view` 辅助函数。
 
 <a name="json-responses"></a>
 ### JSON 响应
@@ -348,7 +348,7 @@ return response()->json([
 ]);
 ```
 
-如果您想创建 JSONP 响应，您可以将 `json` 方法与 `withCallback` 方法结合使用：
+如果你想创建 JSONP 响应，你可以将 `json` 方法与 `withCallback` 方法结合使用：
 
 ```php
 return response()
@@ -365,7 +365,7 @@ return response()
 return response()->markdown("# Hello\n\nWorld");
 ```
 
-您可以将自定义的 HTTP 状态码和额外标头数组作为第二个和第三个参数传递：
+你可以将自定义的 HTTP 状态码和额外标头数组作为第二个和第三个参数传递：
 
 ```php
 return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
@@ -374,7 +374,7 @@ return response()->markdown('# Not Found', 404, ['X-Custom-Header' => 'Value']);
 <a name="file-downloads"></a>
 ### 文件下载
 
-`download` 方法可用于生成一个响应，强制用户的浏览器下载给定路径下的文件。`download` 方法接受一个文件名作为该方法的第二个参数，它将决定用户下载文件时看到的文件名。最后，您可以将 HTTP 标头数组作为该方法的第三个参数传递：
+`download` 方法可用于生成一个响应，强制用户的浏览器下载给定路径下的文件。`download` 方法接受一个文件名作为该方法的第二个参数，它将决定用户下载文件时看到的文件名。最后，你可以将 HTTP 标头数组作为该方法的第三个参数传递：
 
 ```php
 return response()->download($pathToFile);
@@ -399,7 +399,7 @@ return response()->file($pathToFile, $headers);
 <a name="streamed-responses"></a>
 ## 流式响应
 
-通过在数据生成时将其流式传输到客户端，您可以显著减少内存使用并提高性能，尤其是对于非常大的响应。流式响应允许客户端在服务器完成发送之前就开始处理数据：
+通过在数据生成时将其流式传输到客户端，你可以显著减少内存使用并提高性能，尤其是对于非常大的响应。流式响应允许客户端在服务器完成发送之前就开始处理数据：
 
 ```php
 Route::get('/stream', function () {
@@ -414,7 +414,7 @@ Route::get('/stream', function () {
 });
 ```
 
-为了方便，如果您提供给 `stream` 方法的闭包返回一个 [Generator](https://www.php.net/manual/en/language.generators.overview.php)，Laravel 会自动在生成器返回的字符串之间刷新输出缓冲区，并禁用 Nginx 的输出缓冲：
+为了方便，如果你提供给 `stream` 方法的闭包返回一个 [Generator](https://www.php.net/manual/en/language.generators.overview.php)，Laravel 会自动在生成器返回的字符串之间刷新输出缓冲区，并禁用 Nginx 的输出缓冲：
 
 ```php
 Route::post('/chat', function () {
@@ -445,7 +445,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-然后，可以使用 `useStream` 来消费事件流。提供流 URL 后，当您的 Laravel 应用程序返回内容时，该钩子会自动用拼接后的响应更新 `data`：
+然后，可以使用 `useStream` 来消费事件流。提供流 URL 后，当你的 Laravel 应用程序返回内容时，该钩子会自动用拼接后的响应更新 `data`：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -521,9 +521,9 @@ const sendMessage = () => {
 通过 `send` 向流发送数据时，会在发送新数据之前取消与流的活动连接。所有请求都以 JSON `POST` 请求的形式发送。
 
 > [!WARNING]
-> 由于 `useStream` 钩子会向您的应用程序发出 `POST` 请求，因此需要一个有效的 CSRF 令牌。提供 CSRF 令牌的最简单方法是[通过应用程序布局的 head 中的 meta 标签包含它](/docs/{{version}}/csrf#csrf-x-csrf-token)。
+> 由于 `useStream` 钩子会向你的应用程序发出 `POST` 请求，因此需要一个有效的 CSRF 令牌。提供 CSRF 令牌的最简单方法是[通过应用程序布局的 head 中的 meta 标签包含它](/docs/{{version}}/csrf#csrf-x-csrf-token)。
 
-传递给 `useStream` 的第二个参数是一个选项对象，您可以用它来自定义流的消费行为。该对象的默认值如下所示：
+传递给 `useStream` 的第二个参数是一个选项对象，你可以用它来自定义流的消费行为。该对象的默认值如下所示：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -589,7 +589,7 @@ const stream = useStream("chat", {
 
 `onResponse` 在流成功返回初始响应后触发，原始 [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) 会被传递给回调。`onData` 在接收到每个块时调用——当前块会被传递给回调。`onFinish` 在流完成时以及 fetch / 读取周期中抛出错误时调用。
 
-默认情况下，初始化时不会向流发出请求。您可以使用 `initialInput` 选项向流传递初始载荷：
+默认情况下，初始化时不会向流发出请求。你可以使用 `initialInput` 选项向流传递初始载荷：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -635,7 +635,7 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-要手动取消流，您可以使用钩子返回的 `cancel` 方法：
+要手动取消流，你可以使用钩子返回的 `cancel` 方法：
 
 ```tsx tab=React
 import { useStream } from "@laravel/stream-react";
@@ -680,7 +680,7 @@ const stream = useStream("chat");
 </div>
 ```
 
-每次使用 `useStream` 钩子时，都会生成一个随机 `id` 来标识该流。它会在每次请求中通过 `X-STREAM-ID` 标头发送回服务器。当从多个组件消费同一个流时，您可以通过提供自己的 `id` 来读写该流：
+每次使用 `useStream` 钩子时，都会生成一个随机 `id` 来标识该流。它会在每次请求中通过 `X-STREAM-ID` 标头发送回服务器。当从多个组件消费同一个流时，你可以通过提供自己的 `id` 来读写该流：
 
 ```tsx tab=React
 // App.tsx
@@ -783,7 +783,7 @@ const stream = useStream("chat", { id });
 <a name="streamed-json-responses"></a>
 ### 流式 JSON 响应
 
-如果您需要增量地流式传输 JSON 数据，可以使用 `streamJson` 方法。该方法特别适用于需要以 JavaScript 易于解析的格式逐步发送到浏览器的大型数据集：
+如果你需要增量地流式传输 JSON 数据，可以使用 `streamJson` 方法。该方法特别适用于需要以 JavaScript 易于解析的格式逐步发送到浏览器的大型数据集：
 
 ```php
 use App\Models\User;
@@ -903,7 +903,7 @@ Route::get('/chat', function () {
 });
 ```
 
-如果您想自定义事件的名称，可以 yield 一个 `StreamedEvent` 类的实例：
+如果你想自定义事件的名称，可以 yield 一个 `StreamedEvent` 类的实例：
 
 ```php
 use Illuminate\Http\StreamedEvent;
@@ -931,7 +931,7 @@ npm install @laravel/stream-vue
 npm install @laravel/stream-svelte
 ```
 
-然后，可以使用 `useEventStream` 来消费事件流。提供流 URL 后，当您的 Laravel 应用程序返回消息时，该钩子会自动用拼接后的响应更新 `message`：
+然后，可以使用 `useEventStream` 来消费事件流。提供流 URL 后，当你的 Laravel 应用程序返回消息时，该钩子会自动用拼接后的响应更新 `message`：
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -965,7 +965,7 @@ const eventStream = useEventStream("/chat");
 <div>{$eventStream.message}</div>
 ```
 
-传递给 `useEventStream` 的第二个参数是一个选项对象，您可以用它来自定义流的消费行为。该对象的默认值如下所示：
+传递给 `useEventStream` 的第二个参数是一个选项对象，你可以用它来自定义流的消费行为。该对象的默认值如下所示：
 
 ```jsx tab=React
 import { useEventStream } from "@laravel/stream-react";
@@ -1049,7 +1049,7 @@ source.addEventListener('update', (event) => {
 });
 ```
 
-要自定义发送到事件流的最终事件，您可以向 `eventStream` 方法的 `endStreamWith` 参数提供一个 `StreamedEvent` 实例：
+要自定义发送到事件流的最终事件，你可以向 `eventStream` 方法的 `endStreamWith` 参数提供一个 `StreamedEvent` 实例：
 
 ```php
 return response()->eventStream(function () {
@@ -1060,7 +1060,7 @@ return response()->eventStream(function () {
 <a name="streamed-downloads"></a>
 ### 流式下载
 
-有时您可能希望将给定操作的字符串响应转换为可下载的响应，而无需将该操作的内容写入磁盘。在这种情况下，您可以使用 `streamDownload` 方法。该方法接受回调、文件名和可选的标头数组作为参数：
+有时你可能希望将给定操作的字符串响应转换为可下载的响应，而无需将该操作的内容写入磁盘。在这种情况下，你可以使用 `streamDownload` 方法。该方法接受回调、文件名和可选的标头数组作为参数：
 
 ```php
 use App\Services\GitHub;
@@ -1075,7 +1075,7 @@ return response()->streamDownload(function () {
 <a name="response-macros"></a>
 ## 响应宏
 
-如果您希望定义一个可以在各种路由和控制器中复用的自定义响应，您可以在 `Response` 门面上使用 `macro` 方法。通常，您应该从应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法，例如 `App\Providers\AppServiceProvider` 服务提供者：
+如果你希望定义一个可以在各种路由和控制器中复用的自定义响应，你可以在 `Response` 门面上使用 `macro` 方法。通常，你应该从应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法，例如 `App\Providers\AppServiceProvider` 服务提供者：
 
 ```php
 <?php

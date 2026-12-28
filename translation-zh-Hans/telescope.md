@@ -35,20 +35,20 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel Telescope](https://github.com/laravel/telescope) 是您本地 Laravel 开发环境的绝佳伙伴。Telescope 可以让您深入了解进入应用程序的请求、异常、日志条目、数据库查询、队列任务、邮件、通知、缓存操作、计划任务、变量打印等等。
+[Laravel Telescope](https://github.com/laravel/telescope) 是你本地 Laravel 开发环境的绝佳伙伴。Telescope 可以让你深入了解进入应用程序的请求、异常、日志条目、数据库查询、队列任务、邮件、通知、缓存操作、计划任务、变量打印等等。
 
 <img src="https://laravel.com/img/docs/telescope-example.png">
 
 <a name="installation"></a>
 ## 安装
 
-您可以使用 Composer 包管理器将 Telescope 安装到您的 Laravel 项目中：
+你可以使用 Composer 包管理器将 Telescope 安装到你的 Laravel 项目中：
 
 ```shell
 composer require laravel/telescope
 ```
 
-安装 Telescope 后，请使用 `telescope:install` Artisan 命令发布其资源和迁移。安装 Telescope 后，您还应运行 `migrate` 命令，以创建存储 Telescope 数据所需的表：
+安装 Telescope 后，请使用 `telescope:install` Artisan 命令发布其资源和迁移。安装 Telescope 后，你还应运行 `migrate` 命令，以创建存储 Telescope 数据所需的表：
 
 ```shell
 php artisan telescope:install
@@ -56,12 +56,12 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-最后，您可以通过 `/telescope` 路由访问 Telescope 仪表板。
+最后，你可以通过 `/telescope` 路由访问 Telescope 仪表板。
 
 <a name="local-only-installation"></a>
 ### 仅本地安装
 
-如果您只打算使用 Telescope 来辅助本地开发，可以使用 `--dev` 标志安装 Telescope：
+如果你只打算使用 Telescope 来辅助本地开发，可以使用 `--dev` 标志安装 Telescope：
 
 ```shell
 composer require laravel/telescope --dev
@@ -71,7 +71,7 @@ php artisan telescope:install
 php artisan migrate
 ```
 
-运行 `telescope:install` 后，您应从应用程序的 `bootstrap/providers.php` 配置文件中移除 `TelescopeServiceProvider` 服务提供者的注册。取而代之的是，在 `App\Providers\AppServiceProvider` 类的 `register` 方法中手动注册 Telescope 的服务提供者。在注册这些提供者之前，我们会确保当前环境为 `local`：
+运行 `telescope:install` 后，你应从应用程序的 `bootstrap/providers.php` 配置文件中移除 `TelescopeServiceProvider` 服务提供者的注册。取而代之的是，在 `App\Providers\AppServiceProvider` 类的 `register` 方法中手动注册 Telescope 的服务提供者。在注册这些提供者之前，我们会确保当前环境为 `local`：
 
 ```php
 /**
@@ -86,7 +86,7 @@ public function register(): void
 }
 ```
 
-最后，您还应通过将以下内容添加到 `composer.json` 文件来阻止 Telescope 包被[自动发现](/docs/{{version}}/packages#package-discovery)：
+最后，你还应通过将以下内容添加到 `composer.json` 文件来阻止 Telescope 包被[自动发现](/docs/{{version}}/packages#package-discovery)：
 
 ```json
 "extra": {
@@ -101,9 +101,9 @@ public function register(): void
 <a name="configuration"></a>
 ### 配置
 
-发布 Telescope 的资源后，其主配置文件将位于 `config/telescope.php`。该配置文件允许您配置[监视器选项](#available-watchers)。每个配置选项都包含对其用途的说明，因此请务必仔细阅读此文件。
+发布 Telescope 的资源后，其主配置文件将位于 `config/telescope.php`。该配置文件允许你配置[监视器选项](#available-watchers)。每个配置选项都包含对其用途的说明，因此请务必仔细阅读此文件。
 
-如果需要，您可以使用 `enabled` 配置选项完全禁用 Telescope 的数据收集：
+如果需要，你可以使用 `enabled` 配置选项完全禁用 Telescope 的数据收集：
 
 ```php
 'enabled' => env('TELESCOPE_ENABLED', true),
@@ -112,7 +112,7 @@ public function register(): void
 <a name="content-security-policy-csp-nonce"></a>
 #### 内容安全策略 (CSP) Nonce
 
-如果您希望在 Telescope 视图使用的脚本和样式标签上使用 [nonce 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，作为您的[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的一部分，则可以使用 `Telescope::cspNonce` 方法指定要使用的 nonce。通常应在中间件中调用此方法，以便为每个请求分配新的 nonce：
+如果你希望在 Telescope 视图使用的脚本和样式标签上使用 [nonce 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，作为你的[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的一部分，则可以使用 `Telescope::cspNonce` 方法指定要使用的 nonce。通常应在中间件中调用此方法，以便为每个请求分配新的 nonce：
 
 ```php
 use Closure;
@@ -128,7 +128,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-您可以将此中间件添加到应用程序 `config/telescope.php` 配置文件的 `middleware` 选项中：
+你可以将此中间件添加到应用程序 `config/telescope.php` 配置文件的 `middleware` 选项中：
 
 ```php
 'middleware' => [
@@ -141,7 +141,7 @@ public function handle(Request $request, Closure $next): Response
 <a name="data-pruning"></a>
 ### 数据修剪
 
-如果不进行修剪，`telescope_entries` 表可能会非常迅速地积累记录。为缓解此问题，您应[调度](/docs/{{version}}/scheduling) `telescope:prune` Artisan 命令每天运行：
+如果不进行修剪，`telescope_entries` 表可能会非常迅速地积累记录。为缓解此问题，你应[调度](/docs/{{version}}/scheduling) `telescope:prune` Artisan 命令每天运行：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -149,7 +149,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('telescope:prune')->daily();
 ```
 
-默认情况下，所有超过 24 小时的条目都会被修剪。您可以在调用命令时使用 `hours` 选项来确定保留 Telescope 数据的时长。例如，以下命令将删除所有超过 48 小时前创建的记录：
+默认情况下，所有超过 24 小时的条目都会被修剪。你可以在调用命令时使用 `hours` 选项来确定保留 Telescope 数据的时长。例如，以下命令将删除所有超过 48 小时前创建的记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -160,7 +160,7 @@ Schedule::command('telescope:prune --hours=48')->daily();
 <a name="dashboard-authorization"></a>
 ### 仪表板授权
 
-Telescope 仪表板可以通过 `/telescope` 路由访问。默认情况下，您只能在 `local` 环境中访问该仪表板。在您的 `app/Providers/TelescopeServiceProvider.php` 文件中，有一个[授权门禁](/docs/{{version}}/authorization#gates)定义。该授权门禁控制着**非本地**环境中对 Telescope 的访问。您可以按需自由修改此门禁，以限制对 Telescope 安装的访问：
+Telescope 仪表板可以通过 `/telescope` 路由访问。默认情况下，你只能在 `local` 环境中访问该仪表板。在你的 `app/Providers/TelescopeServiceProvider.php` 文件中，有一个[授权门禁](/docs/{{version}}/authorization#gates)定义。该授权门禁控制着**非本地**环境中对 Telescope 的访问。你可以按需自由修改此门禁，以限制对 Telescope 安装的访问：
 
 ```php
 use App\Models\User;
@@ -181,20 +181,20 @@ protected function gate(): void
 ```
 
 > [!WARNING]
-> 您应确保在生产环境中将 `APP_ENV` 环境变量更改为 `production`。否则，您的 Telescope 安装将公开可用。
+> 你应确保在生产环境中将 `APP_ENV` 环境变量更改为 `production`。否则，你的 Telescope 安装将公开可用。
 
 <a name="upgrading-telescope"></a>
 ## 升级 Telescope
 
 升级到新的 Telescope 主版本时，务必仔细阅读[升级指南](https://github.com/laravel/telescope/blob/master/UPGRADE.md)。
 
-此外，升级到任何新的 Telescope 版本时，您都应重新发布 Telescope 的资源：
+此外，升级到任何新的 Telescope 版本时，你都应重新发布 Telescope 的资源：
 
 ```shell
 php artisan telescope:publish
 ```
 
-为保持资源最新并避免未来更新时出现问题，您可以将 `vendor:publish --tag=laravel-assets` 命令添加到应用程序 `composer.json` 文件的 `post-update-cmd` 脚本中：
+为保持资源最新并避免未来更新时出现问题，你可以将 `vendor:publish --tag=laravel-assets` 命令添加到应用程序 `composer.json` 文件的 `post-update-cmd` 脚本中：
 
 ```json
 {
@@ -212,7 +212,7 @@ php artisan telescope:publish
 <a name="filtering-entries"></a>
 ### 条目
 
-您可以通过在 `App\Providers\TelescopeServiceProvider` 类中定义的 `filter` 闭包来过滤 Telescope 记录的数据。默认情况下，此闭包会记录 `local` 环境中的所有数据，以及所有其他环境中的异常、失败任务、计划任务和带有受监控标签的数据：
+你可以通过在 `App\Providers\TelescopeServiceProvider` 类中定义的 `filter` 闭包来过滤 Telescope 记录的数据。默认情况下，此闭包会记录 `local` 环境中的所有数据，以及所有其他环境中的异常、失败任务、计划任务和带有受监控标签的数据：
 
 ```php
 use Laravel\Telescope\IncomingEntry;
@@ -242,7 +242,7 @@ public function register(): void
 <a name="filtering-batches"></a>
 ### 批次
 
-`filter` 闭包过滤单个条目的数据，而您可以使用 `filterBatch` 方法注册一个闭包，用于过滤给定请求或控制台命令的所有数据。如果该闭包返回 `true`，则所有条目都会被 Telescope 记录：
+`filter` 闭包过滤单个条目的数据，而你可以使用 `filterBatch` 方法注册一个闭包，用于过滤给定请求或控制台命令的所有数据。如果该闭包返回 `true`，则所有条目都会被 Telescope 记录：
 
 ```php
 use Illuminate\Support\Collection;
@@ -275,7 +275,7 @@ public function register(): void
 <a name="tagging"></a>
 ## 标签
 
-Telescope 允许您按“标签”搜索条目。通常，标签是 Telescope 自动添加到条目的 Eloquent 模型类名或已认证用户 ID。有时，您可能希望将自己的自定义标签附加到条目。为此，您可以使用 `Telescope::tag` 方法。`tag` 方法接受一个应返回标签数组的闭包。该闭包返回的标签将与 Telescope 自动附加到条目的任何标签合并。通常，您应在 `App\Providers\TelescopeServiceProvider` 类的 `register` 方法中调用 `tag` 方法：
+Telescope 允许你按“标签”搜索条目。通常，标签是 Telescope 自动添加到条目的 Eloquent 模型类名或已认证用户 ID。有时，你可能希望将自己的自定义标签附加到条目。为此，你可以使用 `Telescope::tag` 方法。`tag` 方法接受一个应返回标签数组的闭包。该闭包返回的标签将与 Telescope 自动附加到条目的任何标签合并。通常，你应在 `App\Providers\TelescopeServiceProvider` 类的 `register` 方法中调用 `tag` 方法：
 
 ```php
 use Laravel\Telescope\EntryType;
@@ -300,7 +300,7 @@ public function register(): void
 <a name="available-watchers"></a>
 ## 可用的监视器
 
-Telescope 的“监视器”会在请求或控制台命令执行时收集应用程序数据。您可以在 `config/telescope.php` 配置文件中自定义希望启用的监视器列表：
+Telescope 的“监视器”会在请求或控制台命令执行时收集应用程序数据。你可以在 `config/telescope.php` 配置文件中自定义希望启用的监视器列表：
 
 ```php
 'watchers' => [
@@ -310,7 +310,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 ],
 ```
 
-某些监视器还允许您提供额外的自定义选项：
+某些监视器还允许你提供额外的自定义选项：
 
 ```php
 'watchers' => [
@@ -335,7 +335,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 <a name="command-watcher"></a>
 ### 命令监视器
 
-命令监视器会在每次执行 Artisan 命令时记录参数、选项、退出代码和输出。如果您希望将某些命令排除在监视器记录之外，可以在 `config/telescope.php` 文件的 `ignore` 选项中指定该命令：
+命令监视器会在每次执行 Artisan 命令时记录参数、选项、退出代码和输出。如果你希望将某些命令排除在监视器记录之外，可以在 `config/telescope.php` 文件的 `ignore` 选项中指定该命令：
 
 ```php
 'watchers' => [
@@ -350,7 +350,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 <a name="dump-watcher"></a>
 ### 打印监视器
 
-打印监视器会记录并显示您在 Telescope 中的变量打印。使用 Laravel 时，可以使用全局 `dump` 函数打印变量。必须在浏览器中打开打印监视器标签页才能记录打印内容，否则监视器将忽略这些打印内容。
+打印监视器会记录并显示你在 Telescope 中的变量打印。使用 Laravel 时，可以使用全局 `dump` 函数打印变量。必须在浏览器中打开打印监视器标签页才能记录打印内容，否则监视器将忽略这些打印内容。
 
 <a name="event-watcher"></a>
 ### 事件监视器
@@ -365,7 +365,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 <a name="gate-watcher"></a>
 ### 门禁监视器
 
-门禁监视器记录应用程序的[门禁与策略](/docs/{{version}}/authorization)检查的数据和结果。如果您希望将某些能力排除在监视器记录之外，可以在 `config/telescope.php` 文件的 `ignore_abilities` 选项中指定它们：
+门禁监视器记录应用程序的[门禁与策略](/docs/{{version}}/authorization)检查的数据和结果。如果你希望将某些能力排除在监视器记录之外，可以在 `config/telescope.php` 文件的 `ignore_abilities` 选项中指定它们：
 
 ```php
 'watchers' => [
@@ -392,7 +392,7 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
 
 日志监视器记录应用程序写入的任何日志的[日志数据](/docs/{{version}}/logging)。
 
-默认情况下，Telescope 仅记录 `error` 级别及以上的日志。不过，您可以修改应用程序 `config/telescope.php` 配置文件中的 `level` 选项来更改此行为：
+默认情况下，Telescope 仅记录 `error` 级别及以上的日志。不过，你可以修改应用程序 `config/telescope.php` 配置文件中的 `level` 选项来更改此行为：
 
 ```php
 'watchers' => [
@@ -408,12 +408,12 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
 <a name="mail-watcher"></a>
 ### 邮件监视器
 
-邮件监视器允许您在浏览器中预览应用程序发送的[电子邮件](/docs/{{version}}/mail)及其相关数据。您还可以将邮件下载为 `.eml` 文件。
+邮件监视器允许你在浏览器中预览应用程序发送的[电子邮件](/docs/{{version}}/mail)及其相关数据。你还可以将邮件下载为 `.eml` 文件。
 
 <a name="model-watcher"></a>
 ### 模型监视器
 
-模型监视器会在分发 Eloquent [模型事件](/docs/{{version}}/eloquent#events)时记录模型变更。您可以通过监视器的 `events` 选项指定应记录哪些模型事件：
+模型监视器会在分发 Eloquent [模型事件](/docs/{{version}}/eloquent#events)时记录模型变更。你可以通过监视器的 `events` 选项指定应记录哪些模型事件：
 
 ```php
 'watchers' => [
@@ -425,7 +425,7 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
 ],
 ```
 
-如果您希望记录在给定请求期间水合的模型数量，请启用 `hydrations` 选项：
+如果你希望记录在给定请求期间水合的模型数量，请启用 `hydrations` 选项：
 
 ```php
 'watchers' => [
@@ -441,12 +441,12 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
 <a name="notification-watcher"></a>
 ### 通知监视器
 
-通知监视器记录应用程序发送的所有[通知](/docs/{{version}}/notifications)。如果通知触发了电子邮件且您启用了邮件监视器，该邮件也可在邮件监视器屏幕上进行预览。
+通知监视器记录应用程序发送的所有[通知](/docs/{{version}}/notifications)。如果通知触发了电子邮件且你启用了邮件监视器，该邮件也可在邮件监视器屏幕上进行预览。
 
 <a name="query-watcher"></a>
 ### 查询监视器
 
-查询监视器记录应用程序执行的所有查询的原始 SQL、绑定和执行时间。监视器还会将任何慢于 100 毫秒的查询标记为 `slow`。您可以使用监视器的 `slow` 选项自定义慢查询阈值：
+查询监视器记录应用程序执行的所有查询的原始 SQL、绑定和执行时间。监视器还会将任何慢于 100 毫秒的查询标记为 `slow`。你可以使用监视器的 `slow` 选项自定义慢查询阈值：
 
 ```php
 'watchers' => [
@@ -461,12 +461,12 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
 <a name="redis-watcher"></a>
 ### Redis 监视器
 
-Redis 监视器记录应用程序执行的所有 [Redis](/docs/{{version}}/redis) 命令。如果您使用 Redis 进行缓存，缓存命令也会被 Redis 监视器记录。
+Redis 监视器记录应用程序执行的所有 [Redis](/docs/{{version}}/redis) 命令。如果你使用 Redis 进行缓存，缓存命令也会被 Redis 监视器记录。
 
 <a name="request-watcher"></a>
 ### 请求监视器
 
-请求监视器记录与应用程序处理的任何请求相关的请求、标头、会话和响应数据。您可以通过 `size_limit`（以千字节为单位）选项限制记录的响应数据：
+请求监视器记录与应用程序处理的任何请求相关的请求、标头、会话和响应数据。你可以通过 `size_limit`（以千字节为单位）选项限制记录的响应数据：
 
 ```php
 'watchers' => [
@@ -491,7 +491,7 @@ Redis 监视器记录应用程序执行的所有 [Redis](/docs/{{version}}/redis
 <a name="displaying-user-avatars"></a>
 ## 显示用户头像
 
-Telescope 仪表板会显示保存给定条目时已认证用户的用户头像。默认情况下，Telescope 会使用 Gravatar Web 服务检索头像。不过，您可以通过在 `App\Providers\TelescopeServiceProvider` 类中注册回调来自定义头像 URL。该回调将接收用户的 ID 和电子邮件地址，并应返回用户的头像图片 URL：
+Telescope 仪表板会显示保存给定条目时已认证用户的用户头像。默认情况下，Telescope 会使用 Gravatar Web 服务检索头像。不过，你可以通过在 `App\Providers\TelescopeServiceProvider` 类中注册回调来自定义头像 URL。该回调将接收用户的 ID 和电子邮件地址，并应返回用户的头像图片 URL：
 
 ```php
 use App\Models\User;

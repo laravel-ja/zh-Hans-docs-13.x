@@ -31,14 +31,14 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 的事件提供了一个简单的观察者模式实现，允许您订阅并监听应用程序中发生的各种事件。事件类通常存储在 `app/Events` 目录中，而它们的监听器存储在 `app/Listeners` 中。如果您的应用程序中没有看到这些目录，也不用担心，因为当您使用 Artisan 控制台命令生成事件和监听器时，它们会为您自动创建。
+Laravel 的事件提供了一个简单的观察者模式实现，允许你订阅并监听应用程序中发生的各种事件。事件类通常存储在 `app/Events` 目录中，而它们的监听器存储在 `app/Listeners` 中。如果你的应用程序中没有看到这些目录，也不用担心，因为当你使用 Artisan 控制台命令生成事件和监听器时，它们会为你自动创建。
 
-事件是解耦应用程序各个方面的一种极佳方式，因为单个事件可以有多个互不依赖的监听器。例如，您可能希望在每次订单发货时向用户发送 Slack 通知。您不必将订单处理代码与 Slack 通知代码耦合在一起，而是可以触发一个 `App\Events\OrderShipped` 事件，监听器可以接收该事件并用它来发送 Slack 通知。
+事件是解耦应用程序各个方面的一种极佳方式，因为单个事件可以有多个互不依赖的监听器。例如，你可能希望在每次订单发货时向用户发送 Slack 通知。你不必将订单处理代码与 Slack 通知代码耦合在一起，而是可以触发一个 `App\Events\OrderShipped` 事件，监听器可以接收该事件并用它来发送 Slack 通知。
 
 <a name="generating-events-and-listeners"></a>
 ## 生成事件和监听器
 
-要快速生成事件和监听器，您可以使用 `make:event` 和 `make:listener` Artisan 命令：
+要快速生成事件和监听器，你可以使用 `make:event` 和 `make:listener` Artisan 命令：
 
 ```shell
 php artisan make:event PodcastProcessed
@@ -46,7 +46,7 @@ php artisan make:event PodcastProcessed
 php artisan make:listener SendPodcastNotification --event=PodcastProcessed
 ```
 
-为方便起见，您也可以不带任何额外参数调用 `make:event` 和 `make:listener` Artisan 命令。这样做时，Laravel 会自动提示您输入类名，并在创建监听器时提示该监听器应监听的事件：
+为方便起见，你也可以不带任何额外参数调用 `make:event` 和 `make:listener` Artisan 命令。这样做时，Laravel 会自动提示你输入类名，并在创建监听器时提示该监听器应监听的事件：
 
 ```shell
 php artisan make:event
@@ -60,7 +60,7 @@ php artisan make:listener
 <a name="event-discovery"></a>
 ### 事件发现
 
-默认情况下，Laravel 会通过扫描应用程序的 `Listeners` 目录来自动查找并注册您的事件监听器。当 Laravel 找到任何以 `handle` 或 `__invoke` 开头的监听器类方法时，Laravel 会将这些方法注册为事件监听器，用于方法签名中类型提示所声明的事件：
+默认情况下，Laravel 会通过扫描应用程序的 `Listeners` 目录来自动查找并注册你的事件监听器。当 Laravel 找到任何以 `handle` 或 `__invoke` 开头的监听器类方法时，Laravel 会将这些方法注册为事件监听器，用于方法签名中类型提示所声明的事件：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -77,7 +77,7 @@ class SendPodcastNotification
 }
 ```
 
-您可以使用 PHP 的联合类型监听多个事件：
+你可以使用 PHP 的联合类型监听多个事件：
 
 ```php
 /**
@@ -89,7 +89,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 }
 ```
 
-如果您计划将监听器存储在其他目录或多个目录中，您可以使用应用程序的 `bootstrap/app.php` 文件中的 `withEvents` 方法指示 Laravel 扫描这些目录：
+如果你计划将监听器存储在其他目录或多个目录中，你可以使用应用程序的 `bootstrap/app.php` 文件中的 `withEvents` 方法指示 Laravel 扫描这些目录：
 
 ```php
 ->withEvents(discover: [
@@ -97,7 +97,7 @@ public function handle(PodcastProcessed|PodcastPublished $event): void
 ])
 ```
 
-您可以使用 `*` 字符作为通配符来扫描多个相似目录中的监听器：
+你可以使用 `*` 字符作为通配符来扫描多个相似目录中的监听器：
 
 ```php
 ->withEvents(discover: [
@@ -114,12 +114,12 @@ php artisan event:list
 <a name="event-discovery-in-production"></a>
 #### 生产环境中的事件发现
 
-为了给应用程序提速，您应该使用 `optimize` 或 `event:cache` Artisan 命令缓存应用程序所有监听器的清单。通常，此命令应作为应用程序[部署流程](/docs/{{version}}/deployment#optimization)的一部分运行。框架将使用此清单来加速事件注册过程。`event:clear` 命令可用于清除事件缓存。
+为了给应用程序提速，你应该使用 `optimize` 或 `event:cache` Artisan 命令缓存应用程序所有监听器的清单。通常，此命令应作为应用程序[部署流程](/docs/{{version}}/deployment#optimization)的一部分运行。框架将使用此清单来加速事件注册过程。`event:clear` 命令可用于清除事件缓存。
 
 <a name="dynamic-event-discovery"></a>
 #### 动态事件发现
 
-要动态控制是否发现某个监听器，您可以在监听器类上实现 `ShouldBeDiscovered` 接口，并定义一个返回布尔值的 `shouldBeDiscovered` 方法。如果该方法返回 `false`，则该监听器在事件发现期间不会被注册：
+要动态控制是否发现某个监听器，你可以在监听器类上实现 `ShouldBeDiscovered` 接口，并定义一个返回布尔值的 `shouldBeDiscovered` 方法。如果该方法返回 `false`，则该监听器在事件发现期间不会被注册：
 
 ```php
 use Illuminate\Contracts\Events\ShouldBeDiscovered;
@@ -147,7 +147,7 @@ class SendPodcastNotification implements ShouldBeDiscovered
 <a name="manually-registering-events"></a>
 ### 手动注册事件
 
-使用 `Event` 门面，您可以在应用程序的 `AppServiceProvider` 的 `boot` 方法中手动注册事件及其对应的监听器：
+使用 `Event` 门面，你可以在应用程序的 `AppServiceProvider` 的 `boot` 方法中手动注册事件及其对应的监听器：
 
 ```php
 use App\Domain\Orders\Events\PodcastProcessed;
@@ -175,7 +175,7 @@ php artisan event:list
 <a name="closure-listeners"></a>
 ### 闭包监听器
 
-通常，监听器定义为类；不过，您也可以在应用程序的 `AppServiceProvider` 的 `boot` 方法中手动注册基于闭包的事件监听器：
+通常，监听器定义为类；不过，你也可以在应用程序的 `AppServiceProvider` 的 `boot` 方法中手动注册基于闭包的事件监听器：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -195,7 +195,7 @@ public function boot(): void
 <a name="queueable-anonymous-event-listeners"></a>
 #### 可队列化的匿名事件监听器
 
-在注册基于闭包的事件监听器时，您可以将监听器闭包包装在 `Illuminate\Events\queueable` 函数中，以指示 Laravel 使用[队列](/docs/{{version}}/queues)执行该监听器：
+在注册基于闭包的事件监听器时，你可以将监听器闭包包装在 `Illuminate\Events\queueable` 函数中，以指示 Laravel 使用[队列](/docs/{{version}}/queues)执行该监听器：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -213,7 +213,7 @@ public function boot(): void
 }
 ```
 
-与队列任务类似，您可以使用 `onConnection`、`onQueue` 和 `delay` 方法来定制队列化监听器的执行：
+与队列任务类似，你可以使用 `onConnection`、`onQueue` 和 `delay` 方法来定制队列化监听器的执行：
 
 ```php
 Event::listen(queueable(function (PodcastProcessed $event) {
@@ -221,7 +221,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 })->onConnection('redis')->onQueue('podcasts')->delay(now()->plus(seconds: 10)));
 ```
 
-如果您想处理匿名队列化监听器的失败，可以在定义 `queueable` 监听器时向 `catch` 方法提供一个闭包。该闭包将接收事件实例以及导致监听器失败的 `Throwable` 实例：
+如果你想处理匿名队列化监听器的失败，可以在定义 `queueable` 监听器时向 `catch` 方法提供一个闭包。该闭包将接收事件实例以及导致监听器失败的 `Throwable` 实例：
 
 ```php
 use App\Events\PodcastProcessed;
@@ -239,7 +239,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 <a name="wildcard-event-listeners"></a>
 #### 通配符事件监听器
 
-您还可以使用 `*` 字符作为通配符参数来注册监听器，从而在同一个监听器上捕获多个事件。通配符监听器将事件名称作为第一个参数，将整个事件数据数组作为第二个参数：
+你还可以使用 `*` 字符作为通配符参数来注册监听器，从而在同一个监听器上捕获多个事件。通配符监听器将事件名称作为第一个参数，将整个事件数据数组作为第二个参数：
 
 ```php
 Event::listen('event.*', function (string $eventName, array $data) {
@@ -275,12 +275,12 @@ class OrderShipped
 }
 ```
 
-如您所见，这个事件类不包含任何逻辑。它是所购买 `App\Models\Order` 实例的容器。当事件对象使用 PHP 的 `serialize` 函数进行序列化时（例如在使用[队列化监听器](#queued-event-listeners)时），该事件使用的 `SerializesModels` trait 会优雅地序列化任何 Eloquent 模型。
+如你所见，这个事件类不包含任何逻辑。它是所购买 `App\Models\Order` 实例的容器。当事件对象使用 PHP 的 `serialize` 函数进行序列化时（例如在使用[队列化监听器](#queued-event-listeners)时），该事件使用的 `SerializesModels` trait 会优雅地序列化任何 Eloquent 模型。
 
 <a name="defining-listeners"></a>
 ## 定义监听器
 
-接下来，让我们看一下示例事件的监听器。事件监听器在其 `handle` 方法中接收事件实例。当带 `--event` 选项调用 `make:listener` Artisan 命令时，它会自动导入正确的事件类，并在 `handle` 方法中对事件进行类型提示。在 `handle` 方法内，您可以执行响应事件所需的任何操作：
+接下来，让我们看一下示例事件的监听器。事件监听器在其 `handle` 方法中接收事件实例。当带 `--event` 选项调用 `make:listener` Artisan 命令时，它会自动导入正确的事件类，并在 `handle` 方法中对事件进行类型提示。在 `handle` 方法内，你可以执行响应事件所需的任何操作：
 
 ```php
 <?php
@@ -307,19 +307,19 @@ class SendShipmentNotification
 ```
 
 > [!NOTE]
-> 您的事件监听器还可以在其构造函数中对所需的任何依赖进行类型提示。所有事件监听器都通过 Laravel [服务容器](/docs/{{version}}/container)解析，因此依赖项会被自动注入。
+> 你的事件监听器还可以在其构造函数中对所需的任何依赖进行类型提示。所有事件监听器都通过 Laravel [服务容器](/docs/{{version}}/container)解析，因此依赖项会被自动注入。
 
 <a name="stopping-the-propagation-of-an-event"></a>
 #### 停止事件的传播
 
-有时，您可能希望停止将事件传播给其他监听器。您可以通过从监听器的 `handle` 方法返回 `false` 来实现这一点。
+有时，你可能希望停止将事件传播给其他监听器。你可以通过从监听器的 `handle` 方法返回 `false` 来实现这一点。
 
 <a name="queued-event-listeners"></a>
 ## 队列化的事件监听器
 
-如果您的监听器要执行缓慢的任务（例如发送电子邮件或发起 HTTP 请求），那么将监听器加入队列可能会很有好处。在使用队列化监听器之前，请确保[配置好您的队列](/docs/{{version}}/queues)，并在您的服务器或本地开发环境中启动队列 worker。
+如果你的监听器要执行缓慢的任务（例如发送电子邮件或发起 HTTP 请求），那么将监听器加入队列可能会很有好处。在使用队列化监听器之前，请确保[配置好你的队列](/docs/{{version}}/queues)，并在你的服务器或本地开发环境中启动队列 worker。
 
-要指定某个监听器应被加入队列，请在监听器类中添加 `ShouldQueue` 接口。由 `make:listener` Artisan 命令生成的监听器已经将此接口导入当前命名空间，因此您可以立即使用它：
+要指定某个监听器应被加入队列，请在监听器类中添加 `ShouldQueue` 接口。由 `make:listener` Artisan 命令生成的监听器已经将此接口导入当前命名空间，因此你可以立即使用它：
 
 ```php
 <?php
@@ -340,7 +340,7 @@ class SendShipmentNotification implements ShouldQueue
 <a name="customizing-the-queue-connection-queue-name"></a>
 #### 自定义队列连接、名称和延迟
 
-如果您想自定义事件监听器的队列连接、队列名称或队列延迟时间，可以在监听器类上使用 `Connection`、`Queue` 和 `Delay` 属性：
+如果你想自定义事件监听器的队列连接、队列名称或队列延迟时间，可以在监听器类上使用 `Connection`、`Queue` 和 `Delay` 属性：
 
 ```php
 <?php
@@ -361,7 +361,7 @@ class SendShipmentNotification implements ShouldQueue
     // ...
 }
 ```
-如果您想在运行时定义监听器的队列连接、队列名称或延迟，可以在监听器上定义 `viaConnection`、`viaQueue` 或 `withDelay` 方法：
+如果你想在运行时定义监听器的队列连接、队列名称或延迟，可以在监听器上定义 `viaConnection`、`viaQueue` 或 `withDelay` 方法：
 
 ```php
 /**
@@ -389,12 +389,12 @@ public function withDelay(OrderShipped $event): int
 }
 ```
 
-如果您希望所有队列化监听器都使用同一个队列，而不必逐一自定义每个监听器类，您可以改为[将 `ShouldQueue` 契约路由到某个队列](/docs/{{version}}/queues#queue-routing)。
+如果你希望所有队列化监听器都使用同一个队列，而不必逐一自定义每个监听器类，你可以改为[将 `ShouldQueue` 契约路由到某个队列](/docs/{{version}}/queues#queue-routing)。
 
 <a name="conditionally-queueing-listeners"></a>
 #### 有条件地将监听器加入队列
 
-有时，您可能需要根据仅在运行时才可获得的数据来确定是否应将监听器加入队列。为此，可以在监听器中添加 `shouldQueue` 方法来确定是否应将监听器加入队列。如果 `shouldQueue` 方法返回 `false`，则该监听器不会被加入队列：
+有时，你可能需要根据仅在运行时才可获得的数据来确定是否应将监听器加入队列。为此，可以在监听器中添加 `shouldQueue` 方法来确定是否应将监听器加入队列。如果 `shouldQueue` 方法返回 `false`，则该监听器不会被加入队列：
 
 ```php
 <?php
@@ -427,7 +427,7 @@ class RewardGiftCard implements ShouldQueue
 <a name="manually-interacting-with-the-queue"></a>
 ### 手动与队列交互
 
-如果您需要手动访问监听器底层队列任务的 `delete` 和 `release` 方法，可以使用 `Illuminate\Queue\InteractsWithQueue` trait 来实现。生成的监听器默认已导入此 trait，它提供了对这些方法的访问：
+如果你需要手动访问监听器底层队列任务的 `delete` 和 `release` 方法，可以使用 `Illuminate\Queue\InteractsWithQueue` trait 来实现。生成的监听器默认已导入此 trait，它提供了对这些方法的访问：
 
 ```php
 <?php
@@ -457,9 +457,9 @@ class SendShipmentNotification implements ShouldQueue
 <a name="queued-event-listeners-and-database-transactions"></a>
 ### 队列化的事件监听器与数据库事务
 
-当在数据库事务中分发队列化监听器时，它们可能会在数据库事务提交之前就被队列处理。发生这种情况时，您在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务中创建的任何模型或数据库记录在数据库中可能并不存在。如果您的监听器依赖于这些模型，那么在处理分发该队列化监听器的任务时可能会发生意外错误。
+当在数据库事务中分发队列化监听器时，它们可能会在数据库事务提交之前就被队列处理。发生这种情况时，你在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务中创建的任何模型或数据库记录在数据库中可能并不存在。如果你的监听器依赖于这些模型，那么在处理分发该队列化监听器的任务时可能会发生意外错误。
 
-如果您的队列连接的 `after_commit` 配置选项设置为 `false`，您仍然可以通过在监听器类上实现 `ShouldQueueAfterCommit` 接口来表明某个特定的队列化监听器应在所有打开的数据库事务提交后才被分发：
+如果你的队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以通过在监听器类上实现 `ShouldQueueAfterCommit` 接口来表明某个特定的队列化监听器应在所有打开的数据库事务提交后才被分发：
 
 ```php
 <?php
@@ -481,7 +481,7 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 <a name="queued-listener-middleware"></a>
 ### 队列化监听器中间件
 
-队列化监听器还可以利用[任务中间件](/docs/{{version}}/queues#job-middleware)。任务中间件允许您在队列化监听器的执行周围包装自定义逻辑，从而减少监听器本身的样板代码。创建任务中间件后，可以通过从监听器的 `middleware` 方法返回它们来将其附加到监听器：
+队列化监听器还可以利用[任务中间件](/docs/{{version}}/queues#job-middleware)。任务中间件允许你在队列化监听器的执行周围包装自定义逻辑，从而减少监听器本身的样板代码。创建任务中间件后，可以通过从监听器的 `middleware` 方法返回它们来将其附加到监听器：
 
 ```php
 <?php
@@ -517,7 +517,7 @@ class SendShipmentNotification implements ShouldQueue
 <a name="encrypted-queued-listeners"></a>
 #### 加密的队列化监听器
 
-Laravel 允许您通过[加密](/docs/{{version}}/encryption)来确保队列化监听器数据的隐私性和完整性。要开始使用，只需将 `ShouldBeEncrypted` 接口添加到监听器类。一旦将该接口添加到类中，Laravel 会在将监听器推送到队列之前自动对其进行加密：
+Laravel 允许你通过[加密](/docs/{{version}}/encryption)来确保队列化监听器数据的隐私性和完整性。要开始使用，只需将 `ShouldBeEncrypted` 接口添加到监听器类。一旦将该接口添加到类中，Laravel 会在将监听器推送到队列之前自动对其进行加密：
 
 ```php
 <?php
@@ -540,7 +540,7 @@ class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 > [!WARNING]
 > 唯一监听器需要支持[锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动。目前，`memcached`、`redis`、`dynamodb`、`database`、`file` 和 `array` 缓存驱动支持原子锁。
 
-有时，您可能希望确保在任意时刻队列中只有一个特定监听器的实例。您可以通过在监听器类上实现 `ShouldBeUnique` 接口来做到这一点：
+有时，你可能希望确保在任意时刻队列中只有一个特定监听器的实例。你可以通过在监听器类上实现 `ShouldBeUnique` 接口来做到这一点：
 
 ```php
 <?php
@@ -562,7 +562,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 
 在上面的示例中，`AcquireProductKey` 监听器是唯一的。因此，如果队列中已有该监听器的另一个实例且尚未完成处理，则该监听器不会被加入队列。这确保了每个许可证只会获取一个产品密钥，即使在短时间内多次保存该许可证也是如此。
 
-在某些情况下，您可能想定义一个特定的“键”来使监听器唯一，或者想指定一个超时时间，超过该时间后监听器不再保持唯一。为此，可以在监听器类上定义 `uniqueId` 和 `uniqueFor` 属性或方法。这些方法会接收事件实例，允许您使用事件数据来构造返回值：
+在某些情况下，你可能想定义一个特定的“键”来使监听器唯一，或者想指定一个超时时间，超过该时间后监听器不再保持唯一。为此，可以在监听器类上定义 `uniqueId` 和 `uniqueFor` 属性或方法。这些方法会接收事件实例，允许你使用事件数据来构造返回值：
 
 ```php
 <?php
@@ -600,12 +600,12 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 在上面的示例中，`AcquireProductKey` 监听器按许可证 ID 保持唯一。因此，针对同一个许可证对该监听器的任何新分发都将被忽略，直到现有监听器完成处理。这可以防止为同一个许可证获取重复的产品密钥。此外，如果现有监听器在一小时内未被处理，唯一锁将被释放，另一个具有相同唯一键的监听器就可以被加入队列。
 
 > [!WARNING]
-> 如果您的应用程序从多个 Web 服务器或容器分发事件，您应确保所有服务器都与同一个中央缓存服务器通信，以便 Laravel 能够准确判断监听器是否唯一。
+> 如果你的应用程序从多个 Web 服务器或容器分发事件，你应确保所有服务器都与同一个中央缓存服务器通信，以便 Laravel 能够准确判断监听器是否唯一。
 
 <a name="keeping-listeners-unique-until-processing-begins"></a>
 #### 保持监听器唯一直到开始处理
 
-默认情况下，唯一监听器在监听器完成处理或失败所有重试尝试后才会“解锁”。不过，有些情况下您可能希望监听器在处理之前立即解锁。为此，您的监听器应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
+默认情况下，唯一监听器在监听器完成处理或失败所有重试尝试后才会“解锁”。不过，有些情况下你可能希望监听器在处理之前立即解锁。为此，你的监听器应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
 
 ```php
 <?php
@@ -625,7 +625,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 <a name="unique-listener-locks"></a>
 #### 唯一监听器锁
 
-在幕后，当分发一个 `ShouldBeUnique` 监听器时，Laravel 会尝试使用 `uniqueId` 键获取一个[锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则监听器不会被分发。该锁在监听器完成处理或失败所有重试尝试时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果您希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
+在幕后，当分发一个 `ShouldBeUnique` 监听器时，Laravel 会尝试使用 `uniqueId` 键获取一个[锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则监听器不会被分发。该锁在监听器完成处理或失败所有重试尝试时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果你希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
 
 ```php
 <?php
@@ -651,12 +651,12 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 ```
 
 > [!NOTE]
-> 如果您只需要限制监听器的并发处理，请改用 [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) 任务中间件。
+> 如果你只需要限制监听器的并发处理，请改用 [WithoutOverlapping](/docs/{{version}}/queues#preventing-job-overlaps) 任务中间件。
 
 <a name="debounced-event-listeners"></a>
 ### 防抖事件监听器
 
-有时，您可能只想处理在短时间内被重复分发的某个事件的最新实例。您可以通过向队列化监听器添加 `DebounceFor` 属性来实现：
+有时，你可能只想处理在短时间内被重复分发的某个事件的最新实例。你可以通过向队列化监听器添加 `DebounceFor` 属性来实现：
 
 ```php
 <?php
@@ -690,7 +690,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 
 在上面的示例中，在 `30` 秒内为同一产品重复分发 `ProductUpdated` 事件会对该监听器进行防抖，从而只处理最新的事件。不同的防抖 ID 会被独立处理。
 
-如果您想限制频繁分发的事件可以将监听器推迟多久，可以向 `DebounceFor` 属性提供 `maxWait` 参数：
+如果你想限制频繁分发的事件可以将监听器推迟多久，可以向 `DebounceFor` 属性提供 `maxWait` 参数：
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -700,7 +700,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-您可以通过在监听器上定义 `debounceVia` 方法来自定义用于防抖跟踪的缓存存储。该方法接收事件实例，并应返回一个缓存仓库：
+你可以通过在监听器上定义 `debounceVia` 方法来自定义用于防抖跟踪的缓存存储。该方法接收事件实例，并应返回一个缓存仓库：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -715,12 +715,12 @@ public function debounceVia(ProductUpdated $event): Repository
 防抖监听器和唯一监听器是互斥的。使用 `DebounceFor` 属性的监听器不应实现 `ShouldBeUnique`。
 
 > [!WARNING]
-> 如果您的应用程序从多个 Web 服务器或容器分发事件，您应确保所有服务器都与同一个中央缓存服务器通信。
+> 如果你的应用程序从多个 Web 服务器或容器分发事件，你应确保所有服务器都与同一个中央缓存服务器通信。
 
 <a name="handling-failed-jobs"></a>
 ### 处理失败任务
 
-有时，您队列化的事件监听器可能会失败。如果队列化监听器超过了队列 worker 定义的最大尝试次数，则会在您的监听器上调用 `failed` 方法。`failed` 方法接收事件实例以及导致失败的 `Throwable`：
+有时，你队列化的事件监听器可能会失败。如果队列化监听器超过了队列 worker 定义的最大尝试次数，则会在你的监听器上调用 `failed` 方法。`failed` 方法接收事件实例以及导致失败的 `Throwable`：
 
 ```php
 <?php
@@ -757,9 +757,9 @@ class SendShipmentNotification implements ShouldQueue
 <a name="specifying-queued-listener-maximum-attempts"></a>
 #### 指定队列化监听器的最大尝试次数
 
-如果您的某个队列化监听器遇到错误，您可能不希望它无限期地重试。因此，Laravel 提供了多种方式来指定监听器可以被尝试多少次或多长时间。
+如果你的某个队列化监听器遇到错误，你可能不希望它无限期地重试。因此，Laravel 提供了多种方式来指定监听器可以被尝试多少次或多长时间。
 
-您可以使用监听器类上的 `Tries` 属性来指定监听器在被视为失败之前可以被尝试多少次：
+你可以使用监听器类上的 `Tries` 属性来指定监听器在被视为失败之前可以被尝试多少次：
 
 ```php
 <?php
@@ -780,7 +780,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-除了定义监听器在失败前可以被尝试多少次之外，您还可以定义一个时间，超过该时间后监听器不再被尝试。这允许监听器在给定的时间范围内被尝试任意次数。要定义监听器不再被尝试的时间，请在监听器类中添加 `retryUntil` 方法。该方法应返回 `DateTimeInterface` 实例：
+除了定义监听器在失败前可以被尝试多少次之外，你还可以定义一个时间，超过该时间后监听器不再被尝试。这允许监听器在给定的时间范围内被尝试任意次数。要定义监听器不再被尝试的时间，请在监听器类中添加 `retryUntil` 方法。该方法应返回 `DateTimeInterface` 实例：
 
 ```php
 use DateTimeInterface;
@@ -796,7 +796,7 @@ public function retryUntil(): DateTimeInterface
 
 如果同时定义了 `retryUntil` 和 `tries`，Laravel 会优先使用 `retryUntil` 方法。
 
-或者，您可以使用监听器类上的 `RetryFor` 属性来定义一个相对的重试窗口：
+或者，你可以使用监听器类上的 `RetryFor` 属性来定义一个相对的重试窗口：
 
 ```php
 use Illuminate\Queue\Attributes\RetryFor;
@@ -811,7 +811,7 @@ class SendShipmentNotification implements ShouldQueue
 <a name="specifying-queued-listener-backoff"></a>
 #### 指定队列化监听器的退避
 
-如果您想配置 Laravel 在重试遇到异常的监听器之前应等待多少秒，可以使用监听器类上的 `Backoff` 属性：
+如果你想配置 Laravel 在重试遇到异常的监听器之前应等待多少秒，可以使用监听器类上的 `Backoff` 属性：
 
 ```php
 <?php
@@ -828,7 +828,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-如果您需要更复杂的逻辑来确定监听器的退避时间，可以在监听器类上定义 `backoff` 方法：
+如果你需要更复杂的逻辑来确定监听器的退避时间，可以在监听器类上定义 `backoff` 方法：
 
 ```php
 /**
@@ -840,7 +840,7 @@ public function backoff(OrderShipped $event): int
 }
 ```
 
-通过从 `backoff` 方法返回一个退避值数组，您可以轻松配置“指数”退避。在这个示例中，第一次重试的重试延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，如果还有剩余的尝试次数，之后每次重试都为 10 秒：
+通过从 `backoff` 方法返回一个退避值数组，你可以轻松配置“指数”退避。在这个示例中，第一次重试的重试延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，如果还有剩余的尝试次数，之后每次重试都为 10 秒：
 
 ```php
 /**
@@ -857,7 +857,7 @@ public function backoff(OrderShipped $event): array
 <a name="specifying-queued-listener-max-exceptions"></a>
 #### 指定队列化监听器的最大异常数
 
-有时您可能希望指定某个队列化监听器可以被尝试多次，但如果重试是由给定数量的未处理异常触发的（而不是直接通过 `release` 方法释放的），则应失败。为此，您可以使用监听器类上的 `Tries` 和 `MaxExceptions` 属性：
+有时你可能希望指定某个队列化监听器可以被尝试多次，但如果重试是由给定数量的未处理异常触发的（而不是直接通过 `release` 方法释放的），则应失败。为此，你可以使用监听器类上的 `Tries` 和 `MaxExceptions` 属性：
 
 ```php
 <?php
@@ -891,7 +891,7 @@ class SendShipmentNotification implements ShouldQueue
 <a name="specifying-queued-listener-timeout"></a>
 #### 指定队列化监听器的超时时间
 
-通常，您大致知道自己期望队列化监听器花费多长时间。因此，Laravel 允许您指定一个“超时”值。如果监听器处理的时间超过超时值所指定的秒数，则处理该监听器的 worker 会以错误退出。您可以使用监听器类上的 `Timeout` 属性来定义监听器允许运行的最大秒数：
+通常，你大致知道自己期望队列化监听器花费多长时间。因此，Laravel 允许你指定一个“超时”值。如果监听器处理的时间超过超时值所指定的秒数，则处理该监听器的 worker 会以错误退出。你可以使用监听器类上的 `Timeout` 属性来定义监听器允许运行的最大秒数：
 
 ```php
 <?php
@@ -909,7 +909,7 @@ class SendShipmentNotification implements ShouldQueue
 }
 ```
 
-如果您想表明监听器在超时时应被标记为失败，可以使用监听器类上的 `FailOnTimeout` 属性：
+如果你想表明监听器在超时时应被标记为失败，可以使用监听器类上的 `FailOnTimeout` 属性：
 
 ```php
 <?php
@@ -930,7 +930,7 @@ class SendShipmentNotification implements ShouldQueue
 <a name="dispatching-events"></a>
 ## 分发事件
 
-要分发事件，您可以调用事件上的静态 `dispatch` 方法。该方法由 `Illuminate\Foundation\Events\Dispatchable` trait 提供。传递给 `dispatch` 方法的任何参数都将传递给事件的构造函数：
+要分发事件，你可以调用事件上的静态 `dispatch` 方法。该方法由 `Illuminate\Foundation\Events\Dispatchable` trait 提供。传递给 `dispatch` 方法的任何参数都将传递给事件的构造函数：
 
 ```php
 <?php
@@ -960,7 +960,7 @@ class OrderShipmentController extends Controller
 }
 ```
 
-如果您想有条件地分发事件，可以使用 `dispatchIf` 和 `dispatchUnless` 方法：
+如果你想有条件地分发事件，可以使用 `dispatchIf` 和 `dispatchUnless` 方法：
 
 ```php
 OrderShipped::dispatchIf($condition, $order);
@@ -974,7 +974,7 @@ OrderShipped::dispatchUnless($condition, $order);
 <a name="dispatching-events-after-database-transactions"></a>
 ### 在数据库事务之后分发事件
 
-有时，您可能想指示 Laravel 只在当前活动的数据库事务提交后才分发事件。为此，您可以在事件类上实现 `ShouldDispatchAfterCommit` 接口。
+有时，你可能想指示 Laravel 只在当前活动的数据库事务提交后才分发事件。为此，你可以在事件类上实现 `ShouldDispatchAfterCommit` 接口。
 
 该接口指示 Laravel 在当前数据库事务提交之前不分发事件。如果事务失败，该事件将被丢弃。如果在分发事件时没有正在进行的数据库事务，则事件会立即被分发：
 
@@ -1005,7 +1005,7 @@ class OrderShipped implements ShouldDispatchAfterCommit
 <a name="deferring-events"></a>
 ### 延迟事件
 
-延迟事件允许您将模型事件的分发和事件监听器的执行推迟到特定代码块完成之后。当您需要确保所有相关记录都已创建后再触发事件监听器时，这尤其有用。
+延迟事件允许你将模型事件的分发和事件监听器的执行推迟到特定代码块完成之后。当你需要确保所有相关记录都已创建后再触发事件监听器时，这尤其有用。
 
 要延迟事件，请向 `Event::defer()` 方法提供一个闭包：
 
@@ -1041,7 +1041,7 @@ Event::defer(function () {
 <a name="writing-event-subscribers"></a>
 ### 编写事件订阅者
 
-事件订阅者是可以从订阅者类自身内部订阅多个事件的类，允许您在单个类中定义多个事件处理器。订阅者应定义一个 `subscribe` 方法，该方法接收一个事件分发器实例。您可以在给定的分发器上调用 `listen` 方法来注册事件监听器：
+事件订阅者是可以从订阅者类自身内部订阅多个事件的类，允许你在单个类中定义多个事件处理器。订阅者应定义一个 `subscribe` 方法，该方法接收一个事件分发器实例。你可以在给定的分发器上调用 `listen` 方法来注册事件监听器：
 
 ```php
 <?php
@@ -1082,7 +1082,7 @@ class UserEventSubscriber
 }
 ```
 
-如果您的事件监听器方法就定义在订阅者本身内部，那么从订阅者的 `subscribe` 方法返回一个事件与方法名称的数组可能会更方便。在注册事件监听器时，Laravel 会自动确定订阅者的类名：
+如果你的事件监听器方法就定义在订阅者本身内部，那么从订阅者的 `subscribe` 方法返回一个事件与方法名称的数组可能会更方便。在注册事件监听器时，Laravel 会自动确定订阅者的类名：
 
 ```php
 <?php
@@ -1123,7 +1123,7 @@ class UserEventSubscriber
 <a name="registering-event-subscribers"></a>
 ### 注册事件订阅者
 
-编写订阅者之后，如果订阅者内的处理器方法遵循 Laravel 的[事件发现约定](#event-discovery)，Laravel 会自动注册它们。否则，您可以使用 `Event` 门面的 `subscribe` 方法手动注册您的订阅者。通常，这应在应用程序的 `AppServiceProvider` 的 `boot` 方法中完成：
+编写订阅者之后，如果订阅者内的处理器方法遵循 Laravel 的[事件发现约定](#event-discovery)，Laravel 会自动注册它们。否则，你可以使用 `Event` 门面的 `subscribe` 方法手动注册你的订阅者。通常，这应在应用程序的 `AppServiceProvider` 的 `boot` 方法中完成：
 
 ```php
 <?php
@@ -1149,9 +1149,9 @@ class AppServiceProvider extends ServiceProvider
 <a name="testing"></a>
 ## 测试
 
-在测试分发事件的代码时，您可能希望指示 Laravel 不要实际执行该事件的监听器，因为监听器的代码可以独立于分发相应事件的代码直接进行测试。当然，要测试监听器本身，您可以在测试中实例化一个监听器实例并直接调用 `handle` 方法。
+在测试分发事件的代码时，你可能希望指示 Laravel 不要实际执行该事件的监听器，因为监听器的代码可以独立于分发相应事件的代码直接进行测试。当然，要测试监听器本身，你可以在测试中实例化一个监听器实例并直接调用 `handle` 方法。
 
-使用 `Event` 门面的 `fake` 方法，您可以阻止监听器执行，执行被测代码，然后使用 `assertDispatched`、`assertNotDispatched` 和 `assertNothingDispatched` 方法断言您的应用程序分发了哪些事件：
+使用 `Event` 门面的 `fake` 方法，你可以阻止监听器执行，执行被测代码，然后使用 `assertDispatched`、`assertNotDispatched` 和 `assertNothingDispatched` 方法断言你的应用程序分发了哪些事件：
 
 ```php tab=Pest
 <?php
@@ -1221,7 +1221,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-您可以向 `assertDispatched` 或 `assertNotDispatched` 方法传递一个闭包，以断言某个已分发的事件通过了给定的“真值测试”。如果至少有一个已分发的事件通过了给定的真值测试，则该断言就会成功：
+你可以向 `assertDispatched` 或 `assertNotDispatched` 方法传递一个闭包，以断言某个已分发的事件通过了给定的“真值测试”。如果至少有一个已分发的事件通过了给定的真值测试，则该断言就会成功：
 
 ```php
 Event::assertDispatched(function (OrderShipped $event) use ($order) {
@@ -1229,7 +1229,7 @@ Event::assertDispatched(function (OrderShipped $event) use ($order) {
 });
 ```
 
-或者，您可以将一个期望的属性值数组作为第二个参数传递给 `assertDispatched` 或 `assertNotDispatched`：
+或者，你可以将一个期望的属性值数组作为第二个参数传递给 `assertDispatched` 或 `assertNotDispatched`：
 
 ```php
 Event::assertDispatched(OrderShipped::class, ['order' => $order]);
@@ -1237,7 +1237,7 @@ Event::assertDispatched(OrderShipped::class, ['order' => $order]);
 
 所有指定的属性都必须匹配。值使用严格相等进行比较，而 Eloquent 模型则使用其 `is` 方法进行比较。
 
-如果您只想断言某个事件监听器正在监听给定的事件，可以使用 `assertListening` 方法：
+如果你只想断言某个事件监听器正在监听给定的事件，可以使用 `assertListening` 方法：
 
 ```php
 Event::assertListening(
@@ -1247,12 +1247,12 @@ Event::assertListening(
 ```
 
 > [!WARNING]
-> 调用 `Event::fake()` 之后，不会执行任何事件监听器。因此，如果您的测试使用了依赖事件的模型工厂（例如在模型的 `creating` 事件期间创建 UUID），则应在使用工厂**之后**再调用 `Event::fake()`。
+> 调用 `Event::fake()` 之后，不会执行任何事件监听器。因此，如果你的测试使用了依赖事件的模型工厂（例如在模型的 `creating` 事件期间创建 UUID），则应在使用工厂**之后**再调用 `Event::fake()`。
 
 <a name="faking-a-subset-of-events"></a>
 ### 伪造部分事件
 
-如果您只想为特定的一组事件伪造事件监听器，可以将它们传递给 `fake` 或 `fakeFor` 方法：
+如果你只想为特定的一组事件伪造事件监听器，可以将它们传递给 `fake` 或 `fakeFor` 方法：
 
 ```php tab=Pest
 test('orders can be processed', function () {
@@ -1292,7 +1292,7 @@ public function test_orders_can_be_processed(): void
 }
 ```
 
-您可以使用 `except` 方法伪造除指定事件之外的所有事件：
+你可以使用 `except` 方法伪造除指定事件之外的所有事件：
 
 ```php
 Event::fake()->except([
@@ -1303,7 +1303,7 @@ Event::fake()->except([
 <a name="scoped-event-fakes"></a>
 ### 作用域事件伪造
 
-如果您只想为测试的一部分伪造事件监听器，可以使用 `fakeFor` 方法：
+如果你只想为测试的一部分伪造事件监听器，可以使用 `fakeFor` 方法：
 
 ```php tab=Pest
 <?php

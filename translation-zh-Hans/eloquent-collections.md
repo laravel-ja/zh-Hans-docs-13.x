@@ -9,7 +9,7 @@
 
 所有返回多个模型结果的 Eloquent 方法都会返回 `Illuminate\Database\Eloquent\Collection` 类的实例，包括通过 `get` 方法检索的结果以及通过关系访问的结果。Eloquent 集合对象扩展了 Laravel 的[基础集合](/docs/{{version}}/collections)，因此它自然地继承了数十个方法，用于流畅地处理底层的 Eloquent 模型数组。请务必查阅 Laravel 集合文档，了解所有这些有用方法的全部内容！
 
-所有集合也充当迭代器，允许您像遍历简单的 PHP 数组一样遍历它们：
+所有集合也充当迭代器，允许你像遍历简单的 PHP 数组一样遍历它们：
 
 ```php
 use App\Models\User;
@@ -41,7 +41,7 @@ $names = User::all()->reject(function (User $user) {
 
 所有 Eloquent 集合都扩展了基础的 [Laravel 集合](/docs/{{version}}/collections#available-methods)对象；因此，它们继承了基础集合类提供的所有强大方法。
 
-此外，`Illuminate\Database\Eloquent\Collection` 类提供了超集的方法来帮助您管理模型集合。大多数方法返回 `Illuminate\Database\Eloquent\Collection` 实例；但是，某些方法（如 `pluck`）返回 `Illuminate\Support\Collection` 实例。
+此外，`Illuminate\Database\Eloquent\Collection` 类提供了超集的方法来帮助你管理模型集合。大多数方法返回 `Illuminate\Database\Eloquent\Collection` 实例；但是，某些方法（如 `pluck`）返回 `Illuminate\Support\Collection` 实例。
 
 <style>
     .collection-method-list > p {
@@ -336,7 +336,7 @@ $users = $users->withoutAppends();
 <a name="custom-collections"></a>
 ## 自定义集合
 
-如果您希望在与给定模型交互时使用自定义的 `Collection` 对象，可以在模型上添加 `CollectedBy` 属性：
+如果你希望在与给定模型交互时使用自定义的 `Collection` 对象，可以在模型上添加 `CollectedBy` 属性：
 
 ```php
 <?php
@@ -354,7 +354,7 @@ class User extends Model
 }
 ```
 
-或者，您也可以在模型上定义一个 `newCollection` 方法：
+或者，你也可以在模型上定义一个 `newCollection` 方法：
 
 ```php
 <?php
@@ -386,6 +386,6 @@ class User extends Model
 }
 ```
 
-一旦您在模型上定义了 `newCollection` 方法或添加了 `CollectedBy` 属性，每当 Eloquent 通常会返回 `Illuminate\Database\Eloquent\Collection` 实例时，您都将收到自定义集合的实例。
+一旦你在模型上定义了 `newCollection` 方法或添加了 `CollectedBy` 属性，每当 Eloquent 通常会返回 `Illuminate\Database\Eloquent\Collection` 实例时，你都将收到自定义集合的实例。
 
-如果您想为应用程序中的每个模型使用自定义集合，您应该在一个基模型类上定义 `newCollection` 方法，并让应用程序的所有模型都扩展该类。
+如果你想为应用程序中的每个模型使用自定义集合，你应该在一个基模型类上定义 `newCollection` 方法，并让应用程序的所有模型都扩展该类。

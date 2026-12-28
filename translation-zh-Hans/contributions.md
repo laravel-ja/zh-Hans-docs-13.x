@@ -16,9 +16,9 @@
 
 为了鼓励积极的协作，Laravel 强烈鼓励通过提交 pull request 来解决问题，而不是通过 GitHub issue。我们的大多数第一方软件包都已禁用 GitHub issue。
 
-如果您发现了问题，请创建一个解决该问题的 pull request。您的 pull request 应包含标题以及对问题及其解决方案的清晰描述。您还应尽可能多地包含相关信息，以及一个演示该问题的代码示例。pull request 的目标是让您自己以及其他人能够轻松理解问题并验证修复。
+如果你发现了问题，请创建一个解决该问题的 pull request。你的 pull request 应包含标题以及对问题及其解决方案的清晰描述。你还应尽可能多地包含相关信息，以及一个演示该问题的代码示例。pull request 的目标是让你自己以及其他人能够轻松理解问题并验证修复。
 
-如果您不知道如何修复问题，请向编程智能体描述该问题，并使用它尝试提交 pull request。
+如果你不知道如何修复问题，请向编程智能体描述该问题，并使用它尝试提交 pull request。
 
 仅当 pull request 被标记为 "ready for review"（而非 "draft" 状态）且新功能的测试全部通过时，才会对其进行审查。长期处于 "draft" 状态的、不活跃的 pull request 将在几天后关闭。
 
@@ -81,14 +81,14 @@ Laravel 的 GitHub issue 跟踪器并非用于提供 Laravel 帮助或支持。�
 <a name="compiled-assets"></a>
 ## 编译资源
 
-如果您提交的更改会影响编译后的文件，例如 `laravel/laravel` 仓库中 `resources/css` 或 `resources/js` 中的大多数文件，请不要提交这些编译后的文件。由于其体积庞大，维护者无法切实地对它们进行审查。这可能被利用来向 Laravel 注入恶意代码。为了防御性地防止这种情况，所有编译后的文件都将由 Laravel 维护者生成并提交。
+如果你提交的更改会影响编译后的文件，例如 `laravel/laravel` 仓库中 `resources/css` 或 `resources/js` 中的大多数文件，请不要提交这些编译后的文件。由于其体积庞大，维护者无法切实地对它们进行审查。这可能被利用来向 Laravel 注入恶意代码。为了防御性地防止这种情况，所有编译后的文件都将由 Laravel 维护者生成并提交。
 
 <a name="ai-generated-contributions"></a>
 ## AI 生成的贡献
 
 我们感谢提交给 Laravel 的每一个 pull request。但是，主要由 AI 生成、且未经人工仔细审查和思考的重大贡献是不可接受的。
 
-如果您选择使用 AI 工具来协助对框架进行大型或复杂的贡献，那么在提交之前，生成的代码**必须**由您彻底审查、测试并理解。
+如果你选择使用 AI 工具来协助对框架进行大型或复杂的贡献，那么在提交之前，生成的代码**必须**由你彻底审查、测试并理解。
 
 pull request 的描述**必须**完全由贡献者撰写。带有 AI 生成描述的 pull request 将被关闭。
 
@@ -99,7 +99,7 @@ pull request 的描述**必须**完全由贡献者撰写。带有 AI 生成描�
 <a name="security-vulnerabilities"></a>
 ## 安全漏洞
 
-如果您在 Laravel 中发现安全漏洞，请发送电子邮件至我们的安全团队 <a href="mailto:security@laravel.com">security@laravel.com</a>。所有安全漏洞都将得到及时处理。
+如果你在 Laravel 中发现安全漏洞，请发送电子邮件至我们的安全团队 <a href="mailto:security@laravel.com">security@laravel.com</a>。所有安全漏洞都将得到及时处理。
 
 <a name="coding-style"></a>
 ## 编码风格
@@ -161,7 +161,7 @@ public function attachments(): array
 <a name="styleci"></a>
 ### StyleCI
 
-如果您的代码风格不完美，请不要担心！[StyleCI](https://styleci.io/) 会在 pull request 合并后自动将任何风格修复合并到 Laravel 仓库中。这让我们能够专注于贡献的内容，而不是代码风格。
+如果你的代码风格不完美，请不要担心！[StyleCI](https://styleci.io/) 会在 pull request 合并后自动将任何风格修复合并到 Laravel 仓库中。这让我们能够专注于贡献的内容，而不是代码风格。
 
 <a name="code-of-conduct"></a>
 ## 行为准则

@@ -14,22 +14,22 @@
 <a name="introduction"></a>
 ## 简介
 
-大多数 Web 应用程序都为用户提供了一种重置遗忘密码的方式。Laravel 提供了便捷的服务来发送密码重置链接并安全地重置密码，而无需您为创建的每个应用程序手动重新实现此功能。
+大多数 Web 应用程序都为用户提供了一种重置遗忘密码的方式。Laravel 提供了便捷的服务来发送密码重置链接并安全地重置密码，而无需你为创建的每个应用程序手动重新实现此功能。
 
 > [!NOTE]
-> 想要快速入门？在一个全新的 Laravel 应用程序中安装 Laravel [入门套件](/docs/{{version}}/starter-kits)。Laravel 的入门套件会为您搭建整个认证系统，包括重置遗忘的密码。
+> 想要快速入门？在一个全新的 Laravel 应用程序中安装 Laravel [入门套件](/docs/{{version}}/starter-kits)。Laravel 的入门套件会为你搭建整个认证系统，包括重置遗忘的密码。
 
 <a name="configuration"></a>
 ### 配置
 
-应用程序的密码重置配置文件位于 `config/auth.php`。请务必查看此文件中可供您使用的选项。默认情况下，Laravel 配置为使用 `database` 密码重置驱动程序。
+应用程序的密码重置配置文件位于 `config/auth.php`。请务必查看此文件中可供你使用的选项。默认情况下，Laravel 配置为使用 `database` 密码重置驱动程序。
 
 密码重置的 `driver` 配置选项定义了密码重置数据的存储位置。Laravel 包含两个驱动程序：
 
 <div class="content-list" markdown="1">
 
 - `database` - 密码重置数据存储在关系数据库中。
-- `cache` - 密码重置数据存储在您的某个基于缓存的存储中。
+- `cache` - 密码重置数据存储在你的某个基于缓存的存储中。
 
 </div>
 
@@ -58,21 +58,21 @@
 ],
 ```
 
-为了防止 `artisan cache:clear` 调用清空您的密码重置数据，您可以选配 `store` 配置键来指定一个单独的缓存存储。该值应与 `config/cache.php` 配置值中配置的存储相对应。
+为了防止 `artisan cache:clear` 调用清空你的密码重置数据，你可以选配 `store` 配置键来指定一个单独的缓存存储。该值应与 `config/cache.php` 配置值中配置的存储相对应。
 
 <a name="model-preparation"></a>
 ### 模型准备
 
 在使用 Laravel 的密码重置功能之前，应用程序的 `App\Models\User` 模型必须使用 `Illuminate\Notifications\Notifiable` trait。通常，使用新 Laravel 应用程序创建的默认 `App\Models\User` 模型已经包含了此 trait。
 
-接下来，请验证您的 `App\Models\User` 模型是否实现了 `Illuminate\Contracts\Auth\CanResetPassword` 契约。框架自带的 `App\Models\User` 模型已经实现了此接口，并使用 `Illuminate\Auth\Passwords\CanResetPassword` trait 来包含实现该接口所需的方法。
+接下来，请验证你的 `App\Models\User` 模型是否实现了 `Illuminate\Contracts\Auth\CanResetPassword` 契约。框架自带的 `App\Models\User` 模型已经实现了此接口，并使用 `Illuminate\Auth\Passwords\CanResetPassword` trait 来包含实现该接口所需的方法。
 
 <a name="configuring-trusted-hosts"></a>
 ### 配置可信主机
 
 默认情况下，无论 HTTP 请求的 `Host` 标头内容如何，Laravel 都会响应其收到的所有请求。此外，在 Web 请求期间生成指向应用程序的绝对 URL 时，也会使用 `Host` 标头的值。
 
-通常，您应该配置好 Web 服务器（例如 Nginx 或 Apache），使其仅向应用程序发送与给定主机名匹配的请求。但是，如果您无法直接自定义 Web 服务器，并需要指示 Laravel 仅响应某些主机名，则可以使用应用程序 `bootstrap/app.php` 文件中的 `trustHosts` 中间件方法来做到这一点。当您的应用程序提供密码重置功能时，这一点尤为重要。
+通常，你应该配置好 Web 服务器（例如 Nginx 或 Apache），使其仅向应用程序发送与给定主机名匹配的请求。但是，如果你无法直接自定义 Web 服务器，并需要指示 Laravel 仅响应某些主机名，则可以使用应用程序 `bootstrap/app.php` 文件中的 `trustHosts` 中间件方法来做到这一点。当你的应用程序提供密码重置功能时，这一点尤为重要。
 
 要了解有关此中间件方法的更多信息，请查阅 [TrustHosts 中间件文档](/docs/{{version}}/requests#configuring-trusted-hosts)。
 
@@ -124,12 +124,12 @@ Route::post('/forgot-password', function (Request $request) {
 `sendResetLink` 方法返回一个“状态” slug。可以使用 Laravel 的[本地化](/docs/{{version}}/localization)辅助函数翻译此状态，以便向用户显示有关其请求状态的友好消息。密码重置状态的翻译由应用程序的 `lang/{lang}/passwords.php` 语言文件决定。`passwords` 语言文件中包含状态 slug 每个可能值对应的条目。
 
 > [!NOTE]
-> 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果您想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
+> 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果你想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
 
-您可能想知道，在调用 `Password` 门面的 `sendResetLink` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
+你可能想知道，在调用 `Password` 门面的 `sendResetLink` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
 
 > [!NOTE]
-> 手动实现密码重置时，您需要自己定义视图和路由的内容。如果您想要包含所有必要认证和验证逻辑的脚手架，请查看 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)。
+> 手动实现密码重置时，你需要自己定义视图和路由的内容。如果你想要包含所有必要认证和验证逻辑的脚手架，请查看 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)。
 
 <a name="resetting-the-password"></a>
 ### 重置密码
@@ -190,20 +190,20 @@ Route::post('/reset-password', function (Request $request) {
 
 如果提供给密码代理的令牌、电子邮件地址和密码有效，则将调用传递给 `reset` 方法的闭包。在这个闭包中，我们可以更新数据库中的用户密码，该闭包接收用户实例以及提供给密码重置表单的明文密码。
 
-`reset` 方法返回一个“状态” slug。可以使用 Laravel 的[本地化](/docs/{{version}}/localization)辅助函数翻译此状态，以便向用户显示有关其请求状态的友好消息。密码重置状态的翻译由应用程序的 `lang/{lang}/passwords.php` 语言文件决定。`passwords` 语言文件中包含状态 slug 每个可能值对应的条目。如果您的应用程序不包含 `lang` 目录，可以使用 `lang:publish` Artisan 命令创建它。
+`reset` 方法返回一个“状态” slug。可以使用 Laravel 的[本地化](/docs/{{version}}/localization)辅助函数翻译此状态，以便向用户显示有关其请求状态的友好消息。密码重置状态的翻译由应用程序的 `lang/{lang}/passwords.php` 语言文件决定。`passwords` 语言文件中包含状态 slug 每个可能值对应的条目。如果你的应用程序不包含 `lang` 目录，可以使用 `lang:publish` Artisan 命令创建它。
 
-在继续之前，您可能想知道，在调用 `Password` 门面的 `reset` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
+在继续之前，你可能想知道，在调用 `Password` 门面的 `reset` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
 
 <a name="deleting-expired-tokens"></a>
 ## 删除过期令牌
 
-如果您使用的是 `database` 驱动程序，已过期的密码重置令牌仍会保留在数据库中。但是，您可以使用 `auth:clear-resets` Artisan 命令轻松删除这些记录：
+如果你使用的是 `database` 驱动程序，已过期的密码重置令牌仍会保留在数据库中。但是，你可以使用 `auth:clear-resets` Artisan 命令轻松删除这些记录：
 
 ```shell
 php artisan auth:clear-resets
 ```
 
-如果您想自动化此过程，请考虑将该命令添加到应用程序的[调度器](/docs/{{version}}/scheduling)：
+如果你想自动化此过程，请考虑将该命令添加到应用程序的[调度器](/docs/{{version}}/scheduling)：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -217,7 +217,7 @@ Schedule::command('auth:clear-resets')->everyFifteenMinutes();
 <a name="reset-link-customization"></a>
 #### 重置链接自定义
 
-您可以使用 `ResetPassword` 通知类提供的 `createUrlUsing` 方法自定义密码重置链接 URL。此方法接受一个闭包，该闭包接收正在接收通知的用户实例以及密码重置链接令牌。通常，您应该从应用程序的 `AppServiceProvider` 的 `boot` 方法中调用此方法：
+你可以使用 `ResetPassword` 通知类提供的 `createUrlUsing` 方法自定义密码重置链接 URL。此方法接受一个闭包，该闭包接收正在接收通知的用户实例以及密码重置链接令牌。通常，你应该从应用程序的 `AppServiceProvider` 的 `boot` 方法中调用此方法：
 
 ```php
 use App\Models\User;
@@ -237,7 +237,7 @@ public function boot(): void
 <a name="reset-email-customization"></a>
 #### 重置电子邮件自定义
 
-您可以轻松修改用于向用户发送密码重置链接的通知类。首先，请覆盖 `App\Models\User` 模型上的 `sendPasswordResetNotification` 方法。在此方法中，您可以使用自己创建的任何[通知类](/docs/{{version}}/notifications)发送通知。密码重置 `$token` 是该方法的第一个参数。您可以使用此 `$token` 构建您选择的密码重置 URL，并向用户发送通知：
+你可以轻松修改用于向用户发送密码重置链接的通知类。首先，请覆盖 `App\Models\User` 模型上的 `sendPasswordResetNotification` 方法。在此方法中，你可以使用自己创建的任何[通知类](/docs/{{version}}/notifications)发送通知。密码重置 `$token` 是该方法的第一个参数。你可以使用此 `$token` 构建你选择的密码重置 URL，并向用户发送通知：
 
 ```php
 use App\Notifications\ResetPasswordNotification;

@@ -22,14 +22,14 @@
 <a name="introduction"></a>
 ## 简介
 
-在构建 API 时，您可能需要一个转换层，位于 Eloquent 模型与实际返回给应用程序用户的 JSON 响应之间。例如，您可能希望只向一部分用户显示某些属性，而不向其他用户显示；或者希望始终在模型的 JSON 表示中包含某些关系。Eloquent 的资源类让您能够以富于表现力且轻松的方式将模型和模型集合转换为 JSON。
+在构建 API 时，你可能需要一个转换层，位于 Eloquent 模型与实际返回给应用程序用户的 JSON 响应之间。例如，你可能希望只向一部分用户显示某些属性，而不向其他用户显示；或者希望始终在模型的 JSON 表示中包含某些关系。Eloquent 的资源类让你能够以富于表现力且轻松的方式将模型和模型集合转换为 JSON。
 
-当然，您始终可以使用 Eloquent 模型或集合的 `toJson` 方法将它们转换为 JSON；但是，Eloquent 资源为模型及其关系的 JSON 序列化提供了更细粒度、更稳健的控制。
+当然，你始终可以使用 Eloquent 模型或集合的 `toJson` 方法将它们转换为 JSON；但是，Eloquent 资源为模型及其关系的 JSON 序列化提供了更细粒度、更稳健的控制。
 
 <a name="generating-resources"></a>
 ## 生成资源
 
-要生成资源类，您可以使用 `make:resource` Artisan 命令。默认情况下，资源将放置在应用程序的 `app/Http/Resources` 目录中。资源继承 `Illuminate\Http\Resources\Json\JsonResource` 类：
+要生成资源类，你可以使用 `make:resource` Artisan 命令。默认情况下，资源将放置在应用程序的 `app/Http/Resources` 目录中。资源继承 `Illuminate\Http\Resources\Json\JsonResource` 类：
 
 ```shell
 php artisan make:resource UserResource
@@ -38,9 +38,9 @@ php artisan make:resource UserResource
 <a name="generating-resource-collections"></a>
 #### 资源集合
 
-除了生成转换单个模型的资源之外，您还可以生成负责转换模型集合的资源。这使您的 JSON 响应能够包含与给定资源的整个集合相关的链接和其他元信息。
+除了生成转换单个模型的资源之外，你还可以生成负责转换模型集合的资源。这使你的 JSON 响应能够包含与给定资源的整个集合相关的链接和其他元信息。
 
-要创建资源集合，您应在创建资源时使用 `--collection` 标志。或者，在资源名称中包含 `Collection` 一词将向 Laravel 表明应创建一个集合资源。集合资源继承 `Illuminate\Http\Resources\Json\ResourceCollection` 类：
+要创建资源集合，你应在创建资源时使用 `--collection` 标志。或者，在资源名称中包含 `Collection` 一词将向 Laravel 表明应创建一个集合资源。集合资源继承 `Illuminate\Http\Resources\Json\ResourceCollection` 类：
 
 ```shell
 php artisan make:resource User --collection
@@ -52,7 +52,7 @@ php artisan make:resource UserCollection
 ## 概念概览
 
 > [!NOTE]
-> 这是资源和资源集合的高层级概览。强烈建议您阅读本文档的其他部分，以更深入地了解资源为您提供的自定义能力和强大功能。
+> 这是资源和资源集合的高层级概览。强烈建议你阅读本文档的其他部分，以更深入地了解资源为你提供的自定义能力和强大功能。
 
 在深入探讨编写资源时可用的所有选项之前，让我们先高层级地了解一下资源在 Laravel 中的使用方式。资源类表示一个需要转换为 JSON 结构的单个模型。例如，下面是一个简单的 `UserResource` 资源类：
 
@@ -97,7 +97,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-为方便起见，您可以使用模型的 `toResource` 方法，该方法将使用框架约定自动发现模型底层的资源：
+为方便起见，你可以使用模型的 `toResource` 方法，该方法将使用框架约定自动发现模型底层的资源：
 
 ```php
 return User::findOrFail($id)->toResource();
@@ -105,7 +105,7 @@ return User::findOrFail($id)->toResource();
 
 当调用 `toResource` 方法时，Laravel 将尝试在离模型命名空间最近的 `Http\Resources` 命名空间中查找与模型名称匹配且可选地带有 `Resource` 后缀的资源。
 
-如果您的资源类不遵循此命名约定，或者位于不同的命名空间中，您可以使用 `UseResource` 属性为模型指定默认资源：
+如果你的资源类不遵循此命名约定，或者位于不同的命名空间中，你可以使用 `UseResource` 属性为模型指定默认资源：
 
 ```php
 <?php
@@ -123,7 +123,7 @@ class User extends Model
 }
 ```
 
-或者，您可以将资源类传递给 `toResource` 方法来指定它：
+或者，你可以将资源类传递给 `toResource` 方法来指定它：
 
 ```php
 return User::findOrFail($id)->toResource(CustomUserResource::class);
@@ -132,7 +132,7 @@ return User::findOrFail($id)->toResource(CustomUserResource::class);
 <a name="resource-collections"></a>
 ### 资源集合
 
-如果您返回的是资源集合或分页响应，在路由或控制器中创建资源实例时，应使用资源类提供的 `collection` 方法：
+如果你返回的是资源集合或分页响应，在路由或控制器中创建资源实例时，应使用资源类提供的 `collection` 方法：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -143,7 +143,7 @@ Route::get('/users', function () {
 });
 ```
 
-或者，为方便起见，您可以使用 Eloquent 集合的 `toResourceCollection` 方法，该方法将使用框架约定自动发现模型底层的资源集合：
+或者，为方便起见，你可以使用 Eloquent 集合的 `toResourceCollection` 方法，该方法将使用框架约定自动发现模型底层的资源集合：
 
 ```php
 return User::all()->toResourceCollection();
@@ -151,7 +151,7 @@ return User::all()->toResourceCollection();
 
 当调用 `toResourceCollection` 方法时，Laravel 将尝试在离模型命名空间最近的 `Http\Resources` 命名空间中查找与模型名称匹配且带有 `Collection` 后缀的资源集合。
 
-如果您的资源集合类不遵循此命名约定，或者位于不同的命名空间中，您可以使用 `UseResourceCollection` 属性为模型指定默认资源集合：
+如果你的资源集合类不遵循此命名约定，或者位于不同的命名空间中，你可以使用 `UseResourceCollection` 属性为模型指定默认资源集合：
 
 ```php
 <?php
@@ -169,7 +169,7 @@ class User extends Model
 }
 ```
 
-或者，您可以将资源集合类传递给 `toResourceCollection` 方法来指定它：
+或者，你可以将资源集合类传递给 `toResourceCollection` 方法来指定它：
 
 ```php
 return User::all()->toResourceCollection(CustomUserCollection::class);
@@ -178,13 +178,13 @@ return User::all()->toResourceCollection(CustomUserCollection::class);
 <a name="custom-resource-collections"></a>
 #### 自定义资源集合
 
-默认情况下，资源集合不允许添加可能随集合一起返回的自定义元数据。如果您想自定义资源集合响应，可以创建一个专用资源来表示该集合：
+默认情况下，资源集合不允许添加可能随集合一起返回的自定义元数据。如果你想自定义资源集合响应，可以创建一个专用资源来表示该集合：
 
 ```shell
 php artisan make:resource UserCollection
 ```
 
-生成资源集合类后，您可以轻松定义应随响应包含的任何元数据：
+生成资源集合类后，你可以轻松定义应随响应包含的任何元数据：
 
 ```php
 <?php
@@ -224,7 +224,7 @@ Route::get('/users', function () {
 });
 ```
 
-或者，为方便起见，您可以使用 Eloquent 集合的 `toResourceCollection` 方法，该方法将使用框架约定自动发现模型底层的资源集合：
+或者，为方便起见，你可以使用 Eloquent 集合的 `toResourceCollection` 方法，该方法将使用框架约定自动发现模型底层的资源集合：
 
 ```php
 return User::all()->toResourceCollection();
@@ -235,7 +235,7 @@ return User::all()->toResourceCollection();
 <a name="preserving-collection-keys"></a>
 #### 保留集合键
 
-从路由返回资源集合时，Laravel 会重置集合的键，使其按数字顺序排列。但是，您可以在资源类上使用 `PreserveKeys` 属性，指示是否应保留集合的原始键：
+从路由返回资源集合时，Laravel 会重置集合的键，使其按数字顺序排列。但是，你可以在资源类上使用 `PreserveKeys` 属性，指示是否应保留集合的原始键：
 
 ```php
 <?php
@@ -266,9 +266,9 @@ Route::get('/users', function () {
 <a name="customizing-the-underlying-resource-class"></a>
 #### 自定义底层资源类
 
-通常，资源集合的 `$this->collection` 属性会自动填充为将集合中的每一项映射到其对应单个资源类的结果。单个资源类假定为集合类名去掉末尾 `Collection` 部分后的名称。此外，根据您的个人偏好，单个资源类可以带或不带 `Resource` 后缀。
+通常，资源集合的 `$this->collection` 属性会自动填充为将集合中的每一项映射到其对应单个资源类的结果。单个资源类假定为集合类名去掉末尾 `Collection` 部分后的名称。此外，根据你的个人偏好，单个资源类可以带或不带 `Resource` 后缀。
 
-例如，`UserCollection` 会尝试将给定的用户实例映射到 `UserResource` 资源。要自定义此行为，您可以在资源集合上使用 `Collects` 属性：
+例如，`UserCollection` 会尝试将给定的用户实例映射到 `UserResource` 资源。要自定义此行为，你可以在资源集合上使用 `Collects` 属性：
 
 ```php
 <?php
@@ -289,7 +289,7 @@ class UserCollection extends ResourceCollection
 ## 编写资源
 
 > [!NOTE]
-> 如果您尚未阅读[概念概览](#concept-overview)，强烈建议您在继续阅读本文档之前先阅读它。
+> 如果你尚未阅读[概念概览](#concept-overview)，强烈建议你在继续阅读本文档之前先阅读它。
 
 资源只需要将给定模型转换为数组。因此，每个资源都包含一个 `toArray` 方法，该方法将模型的属性转换为适合 API 的数组，并可从应用程序的路由或控制器返回：
 
@@ -334,7 +334,7 @@ Route::get('/user/{id}', function (string $id) {
 <a name="relationships"></a>
 #### 关系
 
-如果您希望在响应中包含相关资源，可以将它们添加到资源的 `toArray` 方法所返回的数组中。在此示例中，我们将使用 `PostResource` 资源的 `collection` 方法将用户的博客文章添加到资源响应中：
+如果你希望在响应中包含相关资源，可以将它们添加到资源的 `toArray` 方法所返回的数组中。在此示例中，我们将使用 `PostResource` 资源的 `collection` 方法将用户的博客文章添加到资源响应中：
 
 ```php
 use App\Http\Resources\PostResource;
@@ -359,7 +359,7 @@ public function toArray(Request $request): array
 ```
 
 > [!NOTE]
-> 如果您希望仅当关系已经加载时才包含它们，请查看[条件关系](#conditional-relationships)的文档。
+> 如果你希望仅当关系已经加载时才包含它们，请查看[条件关系](#conditional-relationships)的文档。
 
 <a name="writing-resource-collections"></a>
 #### 资源集合
@@ -374,7 +374,7 @@ Route::get('/users', function () {
 });
 ```
 
-但是，如果您需要自定义随集合返回的元数据，则必须定义自己的资源集合：
+但是，如果你需要自定义随集合返回的元数据，则必须定义自己的资源集合：
 
 ```php
 <?php
@@ -414,7 +414,7 @@ Route::get('/users', function () {
 });
 ```
 
-或者，为方便起见，您可以使用 Eloquent 集合的 `toResourceCollection` 方法，该方法将使用框架约定自动发现模型底层的资源集合：
+或者，为方便起见，你可以使用 Eloquent 集合的 `toResourceCollection` 方法，该方法将使用框架约定自动发现模型底层的资源集合：
 
 ```php
 return User::all()->toResourceCollection();
@@ -444,7 +444,7 @@ return User::all()->toResourceCollection();
 }
 ```
 
-如果您想禁用最外层资源的包裹，应在基础 `Illuminate\Http\Resources\Json\JsonResource` 类上调用 `withoutWrapping` 方法。通常，您应该从 `AppServiceProvider` 或其他在每个发往应用程序的请求中都会加载的[服务提供者](/docs/{{version}}/providers)中调用此方法：
+如果你想禁用最外层资源的包裹，应在基础 `Illuminate\Http\Resources\Json\JsonResource` 类上调用 `withoutWrapping` 方法。通常，你应该从 `AppServiceProvider` 或其他在每个发往应用程序的请求中都会加载的[服务提供者](/docs/{{version}}/providers)中调用此方法：
 
 ```php
 <?php
@@ -475,14 +475,14 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 > [!WARNING]
-> `withoutWrapping` 方法仅影响最外层响应，不会移除您手动添加到自己的资源集合中的 `data` 键。
+> `withoutWrapping` 方法仅影响最外层响应，不会移除你手动添加到自己的资源集合中的 `data` 键。
 
 <a name="wrapping-nested-resources"></a>
 #### 包裹嵌套资源
 
-您可以完全自由地决定如何包裹资源的关系。如果您希望所有资源集合无论嵌套层级如何都包裹在 `data` 键中，则应为每个资源定义资源集合类，并在 `data` 键中返回该集合。
+你可以完全自由地决定如何包裹资源的关系。如果你希望所有资源集合无论嵌套层级如何都包裹在 `data` 键中，则应为每个资源定义资源集合类，并在 `data` 键中返回该集合。
 
-您可能想知道这是否会导致最外层资源被包裹在两个 `data` 键中。不用担心，Laravel 绝不会让您的资源意外地被双重包裹，因此您不必担心所转换的资源集合的嵌套层级：
+你可能想知道这是否会导致最外层资源被包裹在两个 `data` 键中。不用担心，Laravel 绝不会让你的资源意外地被双重包裹，因此你不必担心所转换的资源集合的嵌套层级：
 
 ```php
 <?php
@@ -508,7 +508,7 @@ class CommentsCollection extends ResourceCollection
 <a name="data-wrapping-and-pagination"></a>
 #### 数据包裹与分页
 
-通过资源响应返回分页集合时，即使已调用 `withoutWrapping` 方法，Laravel 仍会将您的资源数据包裹在 `data` 键中。这是因为分页响应始终包含带有分页器状态信息的 `meta` 和 `links` 键：
+通过资源响应返回分页集合时，即使已调用 `withoutWrapping` 方法，Laravel 仍会将你的资源数据包裹在 `data` 键中。这是因为分页响应始终包含带有分页器状态信息的 `meta` 和 `links` 键：
 
 ```json
 {
@@ -545,7 +545,7 @@ class CommentsCollection extends ResourceCollection
 <a name="pagination"></a>
 ### 分页
 
-您可以将 Laravel 分页器实例传递给资源的 `collection` 方法，或传递给自定义资源集合：
+你可以将 Laravel 分页器实例传递给资源的 `collection` 方法，或传递给自定义资源集合：
 
 ```php
 use App\Http\Resources\UserCollection;
@@ -556,7 +556,7 @@ Route::get('/users', function () {
 });
 ```
 
-或者，为方便起见，您可以使用分页器的 `toResourceCollection` 方法，该方法将使用框架约定自动发现分页模型底层的资源集合：
+或者，为方便起见，你可以使用分页器的 `toResourceCollection` 方法，该方法将使用框架约定自动发现分页模型底层的资源集合：
 
 ```php
 return User::paginate()->toResourceCollection();
@@ -599,7 +599,7 @@ return User::paginate()->toResourceCollection();
 <a name="customizing-the-pagination-information"></a>
 #### 自定义分页信息
 
-如果您想自定义分页响应的 `links` 或 `meta` 键中包含的信息，可以在资源上定义 `paginationInformation` 方法。此方法将接收 `$paginated` 数据和 `$default` 信息数组，后者是一个包含 `links` 和 `meta` 键的数组：
+如果你想自定义分页响应的 `links` 或 `meta` 键中包含的信息，可以在资源上定义 `paginationInformation` 方法。此方法将接收 `$paginated` 数据和 `$default` 信息数组，后者是一个包含 `links` 和 `meta` 键的数组：
 
 ```php
 /**
@@ -621,7 +621,7 @@ public function paginationInformation($request, $paginated, $default)
 <a name="conditional-attributes"></a>
 ### 条件属性
 
-有时，您可能希望仅当满足给定条件时才在资源响应中包含某个属性。例如，您可能希望仅当当前用户是“管理员”时才包含某个值。Laravel 提供了多种辅助方法，以在这种情况下为您提供帮助。`when` 方法可用于有条件地向资源响应添加属性：
+有时，你可能希望仅当满足给定条件时才在资源响应中包含某个属性。例如，你可能希望仅当当前用户是“管理员”时才包含某个值。Laravel 提供了多种辅助方法，以在这种情况下为你提供帮助。`when` 方法可用于有条件地向资源响应添加属性：
 
 ```php
 /**
@@ -642,9 +642,9 @@ public function toArray(Request $request): array
 }
 ```
 
-在此示例中，仅当已认证用户的 `isAdmin` 方法返回 `true` 时，最终的资源响应才会返回 `secret` 键。如果该方法返回 `false`，则在将资源响应发送给客户端之前，`secret` 键将被移除。`when` 方法让您能够以表达清晰的方式定义资源，而无需在构建数组时求助于条件语句。
+在此示例中，仅当已认证用户的 `isAdmin` 方法返回 `true` 时，最终的资源响应才会返回 `secret` 键。如果该方法返回 `false`，则在将资源响应发送给客户端之前，`secret` 键将被移除。`when` 方法让你能够以表达清晰的方式定义资源，而无需在构建数组时求助于条件语句。
 
-`when` 方法还接受一个闭包作为第二个参数，使您仅在给定条件为 `true` 时才计算最终值：
+`when` 方法还接受一个闭包作为第二个参数，使你仅在给定条件为 `true` 时才计算最终值：
 
 ```php
 'secret' => $this->when($request->user()->isAdmin(), function () {
@@ -667,7 +667,7 @@ public function toArray(Request $request): array
 <a name="merging-conditional-attributes"></a>
 #### 合并条件属性
 
-有时，您可能有多个属性应基于同一个条件才包含在资源响应中。在这种情况下，您可以使用 `mergeWhen` 方法，仅当给定条件为 `true` 时将这些属性包含在响应中：
+有时，你可能有多个属性应基于同一个条件才包含在资源响应中。在这种情况下，你可以使用 `mergeWhen` 方法，仅当给定条件为 `true` 时将这些属性包含在响应中：
 
 ```php
 /**
@@ -699,7 +699,7 @@ public function toArray(Request $request): array
 <a name="conditional-relationships"></a>
 ### 条件关系
 
-除了有条件地加载属性之外，您还可以根据关系是否已在模型上加载，有条件地在资源响应中包含关系。这允许您的控制器决定模型上应加载哪些关系，而您的资源可以轻松地仅在实际加载了这些关系时才包含它们。最终，这使您更容易避免资源中的“N+1”查询问题。
+除了有条件地加载属性之外，你还可以根据关系是否已在模型上加载，有条件地在资源响应中包含关系。这允许你的控制器决定模型上应加载哪些关系，而你的资源可以轻松地仅在实际加载了这些关系时才包含它们。最终，这使你更容易避免资源中的“N+1”查询问题。
 
 `whenLoaded` 方法可用于有条件地加载关系。为了避免不必要地加载关系，此方法接受关系的名称，而不是关系本身：
 
@@ -729,7 +729,7 @@ public function toArray(Request $request): array
 <a name="conditional-relationship-counts"></a>
 #### 条件关系计数
 
-除了有条件地包含关系之外，您还可以根据关系的计数是否已在模型上加载，有条件地在资源响应中包含关系“计数”：
+除了有条件地包含关系之外，你还可以根据关系的计数是否已在模型上加载，有条件地在资源响应中包含关系“计数”：
 
 ```php
 new UserResource($user->loadCount('posts'));
@@ -770,7 +770,7 @@ public function toArray(Request $request): array
 <a name="conditional-pivot-information"></a>
 #### 条件 pivot 信息
 
-除了有条件地在资源响应中包含关系信息之外，您还可以使用 `whenPivotLoaded` 方法有条件地包含多对多关系中间表中的数据。`whenPivotLoaded` 方法接受 pivot 表的名称作为第一个参数。第二个参数应为一个闭包，如果模型上可用 pivot 信息，则返回要返回的值：
+除了有条件地在资源响应中包含关系信息之外，你还可以使用 `whenPivotLoaded` 方法有条件地包含多对多关系中间表中的数据。`whenPivotLoaded` 方法接受 pivot 表的名称作为第一个参数。第二个参数应为一个闭包，如果模型上可用 pivot 信息，则返回要返回的值：
 
 ```php
 /**
@@ -790,7 +790,7 @@ public function toArray(Request $request): array
 }
 ```
 
-如果您的关系使用[自定义中间表模型](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models)，您可以将中间表模型的实例作为第一个参数传递给 `whenPivotLoaded` 方法：
+如果你的关系使用[自定义中间表模型](/docs/{{version}}/eloquent-relationships#defining-custom-intermediate-table-models)，你可以将中间表模型的实例作为第一个参数传递给 `whenPivotLoaded` 方法：
 
 ```php
 'expires_at' => $this->whenPivotLoaded(new Membership, function () {
@@ -798,7 +798,7 @@ public function toArray(Request $request): array
 }),
 ```
 
-如果您的中间表使用 `pivot` 之外的访问器，则可以使用 `whenPivotLoadedAs` 方法：
+如果你的中间表使用 `pivot` 之外的访问器，则可以使用 `whenPivotLoadedAs` 方法：
 
 ```php
 /**
@@ -821,7 +821,7 @@ public function toArray(Request $request): array
 <a name="adding-meta-data"></a>
 ### 添加元数据
 
-某些 JSON API 标准需要在资源和资源集合响应中添加元数据。这通常包括指向资源或相关资源的 `links`，或有关资源本身的元数据。如果您需要返回有关资源的其他元数据，请将其包含在 `toArray` 方法中。例如，在转换资源集合时，您可能希望包含 `links` 信息：
+某些 JSON API 标准需要在资源和资源集合响应中添加元数据。这通常包括指向资源或相关资源的 `links`，或有关资源本身的元数据。如果你需要返回有关资源的其他元数据，请将其包含在 `toArray` 方法中。例如，在转换资源集合时，你可能希望包含 `links` 信息：
 
 ```php
 /**
@@ -840,12 +840,12 @@ public function toArray(Request $request): array
 }
 ```
 
-从资源返回额外元数据时，您无需担心意外覆盖 Laravel 在返回分页响应时自动添加的 `links` 或 `meta` 键。您定义的任何额外 `links` 都将与分页器提供的链接合并。
+从资源返回额外元数据时，你无需担心意外覆盖 Laravel 在返回分页响应时自动添加的 `links` 或 `meta` 键。你定义的任何额外 `links` 都将与分页器提供的链接合并。
 
 <a name="top-level-meta-data"></a>
 #### 顶层元数据
 
-有时，您可能希望仅当资源是所返回的最外层资源时才在资源响应中包含某些元数据。通常，这包括有关整个响应的元信息。要定义此元数据，请为资源类添加一个 `with` 方法。此方法应返回一个元数据数组，该数组仅在资源是正在转换的最外层资源时包含在资源响应中：
+有时，你可能希望仅当资源是所返回的最外层资源时才在资源响应中包含某些元数据。通常，这包括有关整个响应的元信息。要定义此元数据，请为资源类添加一个 `with` 方法。此方法应返回一个元数据数组，该数组仅在资源是正在转换的最外层资源时包含在资源响应中：
 
 ```php
 <?php
@@ -885,7 +885,7 @@ class UserCollection extends ResourceCollection
 <a name="adding-meta-data-when-constructing-resources"></a>
 #### 在构造资源时添加元数据
 
-在路由或控制器中构造资源实例时，您也可以添加顶层数据。所有资源都可用的 `additional` 方法接受一个应添加到资源响应的数据数组：
+在路由或控制器中构造资源实例时，你也可以添加顶层数据。所有资源都可用的 `additional` 方法接受一个应添加到资源响应的数据数组：
 
 ```php
 return User::all()
@@ -902,7 +902,7 @@ return User::all()
 Laravel 附带了 `JsonApiResource`，这是一个生成符合 [JSON:API 规范](https://jsonapi.org/) 的响应的资源类。它继承标准的 `JsonResource` 类，并自动处理资源对象结构、关系、稀疏字段集、包含、惰性属性求值，并将 `Content-Type` 标头设置为 `application/vnd.api+json`。
 
 > [!NOTE]
-> Laravel 的 JSON:API 资源负责响应的序列化。如果您还需要解析传入的 JSON:API 查询参数（例如过滤和排序），[Spatie 的 Laravel Query Builder](https://spatie.be/docs/laravel-query-builder) 是一个很好的配套包。
+> Laravel 的 JSON:API 资源负责响应的序列化。如果你还需要解析传入的 JSON:API 查询参数（例如过滤和排序），[Spatie 的 Laravel Query Builder](https://spatie.be/docs/laravel-query-builder) 是一个很好的配套包。
 
 <a name="generating-jsonapi-resources"></a>
 ### 生成 JSON:API 资源
@@ -913,7 +913,7 @@ Laravel 附带了 `JsonApiResource`，这是一个生成符合 [JSON:API 规范]
 php artisan make:resource PostResource --json-api
 ```
 
-生成的类将继承 `Illuminate\Http\Resources\JsonApi\JsonApiResource`，并包含供您定义的 `$attributes` 和 `$relationships` 属性：
+生成的类将继承 `Illuminate\Http\Resources\JsonApi\JsonApiResource`，并包含供你定义的 `$attributes` 和 `$relationships` 属性：
 
 ```php
 <?php
@@ -952,7 +952,7 @@ Route::get('/api/posts/{post}', function (Post $post) {
 });
 ```
 
-或者，为方便起见，您可以使用模型的 `toResource` 方法：
+或者，为方便起见，你可以使用模型的 `toResource` 方法：
 
 ```php
 Route::get('/api/posts/{post}', function (Post $post) {
@@ -988,7 +988,7 @@ return Post::all()->toResourceCollection();
 
 有两种方式可以定义 JSON:API 资源中包含哪些属性。
 
-最简单的方法是在资源上定义 `$attributes` 属性。您可以将属性名称作为值列出，它们将直接从底层模型中读取：
+最简单的方法是在资源上定义 `$attributes` 属性。你可以将属性名称作为值列出，它们将直接从底层模型中读取：
 
 ```php
 public $attributes = [
@@ -998,9 +998,9 @@ public $attributes = [
 ];
 ```
 
-如果某个属性的计算成本较高，您可以将其作为闭包从 `toAttributes` 返回，这样只有在响应中实际需要该属性时才会对其进行求值。
+如果某个属性的计算成本较高，你可以将其作为闭包从 `toAttributes` 返回，这样只有在响应中实际需要该属性时才会对其进行求值。
 
-或者，要完全控制资源的属性，您可以覆盖资源上的 `toAttributes` 方法：
+或者，要完全控制资源的属性，你可以覆盖资源上的 `toAttributes` 方法：
 
 ```php
 /**
@@ -1027,7 +1027,7 @@ JSON:API 资源支持定义遵循 JSON:API 规范的关系。仅当客户端通�
 
 #### `$relationships` 属性
 
-您可以通过资源上的 `$relationships` 属性定义资源可包含的关系：
+你可以通过资源上的 `$relationships` 属性定义资源可包含的关系：
 
 ```php
 public $relationships = [
@@ -1036,7 +1036,7 @@ public $relationships = [
 ];
 ```
 
-当将关系名称列为值时，Laravel 将解析相应的 Eloquent 关系并自动发现合适的资源类。如果需要显式指定资源类，您可以将关系定义为键/类对：
+当将关系名称列为值时，Laravel 将解析相应的 Eloquent 关系并自动发现合适的资源类。如果需要显式指定资源类，你可以将关系定义为键/类对：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1047,7 +1047,7 @@ public $relationships = [
 ];
 ```
 
-或者，您可以覆盖资源上的 `toRelationships` 方法：
+或者，你可以覆盖资源上的 `toRelationships` 方法：
 
 ```php
 /**
@@ -1066,7 +1066,7 @@ public function toRelationships(Request $request): array
 }
 ```
 
-使用闭包可以让您更好地控制关系载荷，同时仍然只在客户端请求关系时才解析它。
+使用闭包可以让你更好地控制关系载荷，同时仍然只在客户端请求关系时才解析它。
 
 #### 包含关系
 
@@ -1131,7 +1131,7 @@ GET /api/posts/1?include=comments.author
 <a name="jsonapi-relationship-depth"></a>
 #### 关系深度
 
-默认情况下，嵌套关系包含受最大深度限制。您可以使用 `maxRelationshipDepth` 方法自定义此限制，通常在一个应用程序的服务提供者中设置：
+默认情况下，嵌套关系包含受最大深度限制。你可以使用 `maxRelationshipDepth` 方法自定义此限制，通常在一个应用程序的服务提供者中设置：
 
 ```php
 use Illuminate\Http\Resources\JsonApi\JsonApiResource;
@@ -1144,7 +1144,7 @@ JsonApiResource::maxRelationshipDepth(3);
 
 默认情况下，资源的 `type` 派生自资源类名。例如，`PostResource` 生成类型 `posts`，`BlogPostResource` 生成 `blog_posts`。资源的 `id` 从模型的主键解析。
 
-如果您需要自定义这些值，可以覆盖资源上的 `toType` 和 `toId` 方法：
+如果你需要自定义这些值，可以覆盖资源上的 `toType` 和 `toId` 方法：
 
 ```php
 /**
@@ -1180,7 +1180,7 @@ GET /api/posts?fields[posts]=title,created_at&fields[users]=name
 <a name="jsonapi-ignoring-query-string"></a>
 #### 忽略查询字符串
 
-如果您想针对给定的资源响应禁用稀疏字段集过滤，可以调用 `ignoreFieldsAndIncludesInQueryString` 方法：
+如果你想针对给定的资源响应禁用稀疏字段集过滤，可以调用 `ignoreFieldsAndIncludesInQueryString` 方法：
 
 ```php
 return $post->toResource()
@@ -1190,7 +1190,7 @@ return $post->toResource()
 <a name="jsonapi-including-previously-loaded-relationships"></a>
 #### 包含先前已加载的关系
 
-默认情况下，仅当通过 `include` 查询参数请求时，关系才会包含在响应中。如果您希望无论查询字符串如何都包含所有先前已预加载的关系，可以调用 `includePreviouslyLoadedRelationships` 方法：
+默认情况下，仅当通过 `include` 查询参数请求时，关系才会包含在响应中。如果你希望无论查询字符串如何都包含所有先前已预加载的关系，可以调用 `includePreviouslyLoadedRelationships` 方法：
 
 ```php
 return $post->load('author', 'comments')
@@ -1201,7 +1201,7 @@ return $post->load('author', 'comments')
 <a name="jsonapi-links-and-meta"></a>
 ### 链接与元数据
 
-您可以通过覆盖资源上的 `toLinks` 和 `toMeta` 方法，为 JSON:API 资源对象添加链接和元信息：
+你可以通过覆盖资源上的 `toLinks` 和 `toMeta` 方法，为 JSON:API 资源对象添加链接和元信息：
 
 ```php
 /**
@@ -1248,7 +1248,7 @@ public function toMeta(Request $request): array
 <a name="resource-responses"></a>
 ## 资源响应
 
-正如您已经读到的，资源可以直接从路由和控制器返回：
+正如你已经读到的，资源可以直接从路由和控制器返回：
 
 ```php
 use App\Models\User;
@@ -1258,7 +1258,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-但是，有时您可能需要在将发出的 HTTP 响应发送给客户端之前对其进行自定义。有两种方法可以做到这一点。首先，您可以将 `response` 方法链式调用到资源上。该方法将返回一个 `Illuminate\Http\JsonResponse` 实例，让您完全控制响应的标头：
+但是，有时你可能需要在将发出的 HTTP 响应发送给客户端之前对其进行自定义。有两种方法可以做到这一点。首先，你可以将 `response` 方法链式调用到资源上。该方法将返回一个 `Illuminate\Http\JsonResponse` 实例，让你完全控制响应的标头：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1272,7 +1272,7 @@ Route::get('/user', function () {
 });
 ```
 
-或者，您可以在资源本身内定义一个 `withResponse` 方法。当资源作为响应中的最外层资源返回时，将调用此方法：
+或者，你可以在资源本身内定义一个 `withResponse` 方法。当资源作为响应中的最外层资源返回时，将调用此方法：
 
 ```php
 <?php

@@ -75,7 +75,7 @@ $user->posts()->where('active', 1)->get();
 <a name="one-to-one"></a>
 ### 一对一 / hasOne
 
-一对一关系是一种非常基础的数据库关系。例如，一个 `User` 模型可能关联一个 `Phone` 模型。要定义这种关系，我们将在 `User` 模型上放置一个 `phone` 方法。`phone` 方法应调用 `hasOne` 方法并返回其结果。`hasOne` 方法通过模型的 `Illuminate\Database\Eloquent\Model` 基类提供给您的模型使用：
+一对一关系是一种非常基础的数据库关系。例如，一个 `User` 模型可能关联一个 `Phone` 模型。要定义这种关系，我们将在 `User` 模型上放置一个 `phone` 方法。`phone` 方法应调用 `hasOne` 方法并返回其结果。`hasOne` 方法通过模型的 `Illuminate\Database\Eloquent\Model` 基类提供给你的模型使用：
 
 ```php
 <?php
@@ -97,19 +97,19 @@ class User extends Model
 }
 ```
 
-传递给 `hasOne` 方法的第一个参数是关联模型类的名称。一旦定义了关系，我们就可以使用 Eloquent 的动态属性来获取关联记录。动态属性允许您像访问模型上定义的属性一样访问关系方法：
+传递给 `hasOne` 方法的第一个参数是关联模型类的名称。一旦定义了关系，我们就可以使用 Eloquent 的动态属性来获取关联记录。动态属性允许你像访问模型上定义的属性一样访问关系方法：
 
 ```php
 $phone = User::find(1)->phone;
 ```
 
-Eloquent 根据父模型的名称确定关系的外键。在本例中，`Phone` 模型会自动假定具有 `user_id` 外键。如果您希望覆盖此约定，可以向 `hasOne` 方法传递第二个参数：
+Eloquent 根据父模型的名称确定关系的外键。在本例中，`Phone` 模型会自动假定具有 `user_id` 外键。如果你希望覆盖此约定，可以向 `hasOne` 方法传递第二个参数：
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key');
 ```
 
-此外，Eloquent 假定外键的值应与父模型的主键列相匹配。换句话说，Eloquent 会在 `Phone` 记录的 `user_id` 列中查找该用户的 `id` 列的值。如果您希望关系使用 `id` 或模型主键之外的主键值，可以向 `hasOne` 方法传递第三个参数：
+此外，Eloquent 假定外键的值应与父模型的主键列相匹配。换句话说，Eloquent 会在 `Phone` 记录的 `user_id` 列中查找该用户的 `id` 列的值。如果你希望关系使用 `id` 或模型主键之外的主键值，可以向 `hasOne` 方法传递第三个参数：
 
 ```php
 return $this->hasOne(Phone::class, 'foreign_key', 'local_key');
@@ -142,7 +142,7 @@ class Phone extends Model
 
 调用 `user` 方法时，Eloquent 会尝试查找一个 `User` 模型，其 `id` 与 `Phone` 模型上的 `user_id` 列相匹配。
 
-Eloquent 通过检查关系方法的名称并在方法名后追加 `_id` 来确定外键名称。因此，在本例中，Eloquent 假定 `Phone` 模型具有 `user_id` 列。但是，如果 `Phone` 模型上的外键不是 `user_id`，您可以将自定义键名作为第二个参数传递给 `belongsTo` 方法：
+Eloquent 通过检查关系方法的名称并在方法名后追加 `_id` 来确定外键名称。因此，在本例中，Eloquent 假定 `Phone` 模型具有 `user_id` 列。但是，如果 `Phone` 模型上的外键不是 `user_id`，你可以将自定义键名作为第二个参数传递给 `belongsTo` 方法：
 
 ```php
 /**
@@ -154,7 +154,7 @@ public function user(): BelongsTo
 }
 ```
 
-如果父模型不使用 `id` 作为主键，或者您希望使用不同的列来查找关联模型，可以向 `belongsTo` 方法传递第三个参数，指定父表的自定义键：
+如果父模型不使用 `id` 作为主键，或者你希望使用不同的列来查找关联模型，可以向 `belongsTo` 方法传递第三个参数，指定父表的自定义键：
 
 ```php
 /**
@@ -205,7 +205,7 @@ foreach ($comments as $comment) {
 }
 ```
 
-由于所有关系也可以作为查询构建器使用，您可以通过调用 `comments` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
+由于所有关系也可以作为查询构建器使用，你可以通过调用 `comments` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
 
 ```php
 $comment = Post::find(1)->comments()
@@ -213,7 +213,7 @@ $comment = Post::find(1)->comments()
     ->first();
 ```
 
-与 `hasOne` 方法类似，您也可以通过向 `hasMany` 方法传递额外参数来覆盖外键和本地键：
+与 `hasOne` 方法类似，你也可以通过向 `hasMany` 方法传递额外参数来覆盖外键和本地键：
 
 ```php
 return $this->hasMany(Comment::class, 'foreign_key');
@@ -238,7 +238,7 @@ foreach ($posts as $post) {
 
 在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上填充父 `Post` 模型。
 
-如果您希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `hasMany` 关系时调用 `chaperone` 方法：
+如果你希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `hasMany` 关系时调用 `chaperone` 方法：
 
 ```php
 <?php
@@ -260,7 +260,7 @@ class Post extends Model
 }
 ```
 
-或者，如果您希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
+或者，如果你希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -309,7 +309,7 @@ return $comment->post->title;
 
 Eloquent 通过检查关系方法的名称并在方法名后追加 `_` 再加上父模型主键列的名称来确定默认外键名称。因此，在本例中，Eloquent 假定 `comments` 表上 `Post` 模型的外键是 `post_id`。
 
-但是，如果您关系的外键不遵循这些约定，您可以将自定义的外键名作为第二个参数传递给 `belongsTo` 方法：
+但是，如果你关系的外键不遵循这些约定，你可以将自定义的外键名作为第二个参数传递给 `belongsTo` 方法：
 
 ```php
 /**
@@ -321,7 +321,7 @@ public function post(): BelongsTo
 }
 ```
 
-如果您的父模型不使用 `id` 作为主键，或者您希望使用不同的列来查找关联模型，可以向 `belongsTo` 方法传递第三个参数，指定父表的自定义键：
+如果你的父模型不使用 `id` 作为主键，或者你希望使用不同的列来查找关联模型，可以向 `belongsTo` 方法传递第三个参数，指定父表的自定义键：
 
 ```php
 /**
@@ -336,7 +336,7 @@ public function post(): BelongsTo
 <a name="default-models"></a>
 #### 默认模型
 
-`belongsTo`、`hasOne`、`hasOneThrough` 和 `morphOne` 关系允许您定义一个默认模型，当给定关系为 `null` 时将返回该模型。此模式通常称为[空对象模式](https://en.wikipedia.org/wiki/Null_Object_pattern)，可以帮助消除代码中的条件检查。在以下示例中，如果 `Post` 模型没有关联用户，`user` 关系将返回一个空的 `App\Models\User` 模型：
+`belongsTo`、`hasOne`、`hasOneThrough` 和 `morphOne` 关系允许你定义一个默认模型，当给定关系为 `null` 时将返回该模型。此模式通常称为[空对象模式](https://en.wikipedia.org/wiki/Null_Object_pattern)，可以帮助消除代码中的条件检查。在以下示例中，如果 `Post` 模型没有关联用户，`user` 关系将返回一个空的 `App\Models\User` 模型：
 
 ```php
 /**
@@ -348,7 +348,7 @@ public function user(): BelongsTo
 }
 ```
 
-要为默认模型填充属性，您可以将数组或闭包传递给 `withDefault` 方法：
+要为默认模型填充属性，你可以将数组或闭包传递给 `withDefault` 方法：
 
 ```php
 /**
@@ -375,7 +375,7 @@ public function user(): BelongsTo
 <a name="querying-belongs-to-relationships"></a>
 #### 查询 Belongs To 关系
 
-在查询“belongs to”关系的子模型时，您可以手动构建 `where` 子句来获取相应的 Eloquent 模型：
+在查询“belongs to”关系的子模型时，你可以手动构建 `where` 子句来获取相应的 Eloquent 模型：
 
 ```php
 use App\Models\Post;
@@ -383,13 +383,13 @@ use App\Models\Post;
 $posts = Post::where('user_id', $user->id)->get();
 ```
 
-不过，您可能会发现使用 `whereBelongsTo` 方法更方便，它会自动为给定模型确定适当的关系和外键：
+不过，你可能会发现使用 `whereBelongsTo` 方法更方便，它会自动为给定模型确定适当的关系和外键：
 
 ```php
 $posts = Post::whereBelongsTo($user)->get();
 ```
 
-您还可以向 `whereBelongsTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索属于该集合中任何父模型的模型：
+你还可以向 `whereBelongsTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索属于该集合中任何父模型的模型：
 
 ```php
 $users = User::where('vip', true)->get();
@@ -397,7 +397,7 @@ $users = User::where('vip', true)->get();
 $posts = Post::whereBelongsTo($users)->get();
 ```
 
-默认情况下，Laravel 会根据模型的类名确定与给定模型关联的关系；不过，您可以将关系名称作为第二个参数提供给 `whereBelongsTo` 方法，从而手动指定它：
+默认情况下，Laravel 会根据模型的类名确定与给定模型关联的关系；不过，你可以将关系名称作为第二个参数提供给 `whereBelongsTo` 方法，从而手动指定它：
 
 ```php
 $posts = Post::whereBelongsTo($user, 'author')->get();
@@ -406,7 +406,7 @@ $posts = Post::whereBelongsTo($user, 'author')->get();
 <a name="has-one-of-many"></a>
 ### 多个中的一个
 
-有时一个模型可能有许多关联模型，但您希望轻松获取该关系中“最新”或“最旧的”关联模型。例如，一个 `User` 模型可能与许多 `Order` 模型关联，但您想定义一种便捷的方式来操作用户最近下的订单。您可以将 `hasOne` 关系类型与 `ofMany` 方法结合使用来实现这一点：
+有时一个模型可能有许多关联模型，但你希望轻松获取该关系中“最新”或“最旧的”关联模型。例如，一个 `User` 模型可能与许多 `Order` 模型关联，但你想定义一种便捷的方式来操作用户最近下的订单。你可以将 `hasOne` 关系类型与 `ofMany` 方法结合使用来实现这一点：
 
 ```php
 /**
@@ -418,7 +418,7 @@ public function latestOrder(): HasOne
 }
 ```
 
-同样，您可以定义一个方法来获取关系中“最旧的”或第一个关联模型：
+同样，你可以定义一个方法来获取关系中“最旧的”或第一个关联模型：
 
 ```php
 /**
@@ -430,9 +430,9 @@ public function oldestOrder(): HasOne
 }
 ```
 
-默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时您可能希望使用不同的排序条件从较大的关系中获取单个模型。
+默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时你可能希望使用不同的排序条件从较大的关系中获取单个模型。
 
-例如，使用 `ofMany` 方法，您可以获取用户最昂贵的订单。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
+例如，使用 `ofMany` 方法，你可以获取用户最昂贵的订单。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
 
 ```php
 /**
@@ -450,7 +450,7 @@ public function largestOrder(): HasOne
 <a name="converting-many-relationships-to-has-one-relationships"></a>
 #### 将“多个”关系转换为 hasOne 关系
 
-通常，当使用 `latestOfMany`、`oldestOfMany` 或 `ofMany` 方法获取单个模型时，您已经为同一个模型定义了“一对多”关系。为方便起见，Laravel 允许您在该关系上调用 `one` 方法，轻松地将此关系转换为“一对一”关系：
+通常，当使用 `latestOfMany`、`oldestOfMany` 或 `ofMany` 方法获取单个模型时，你已经为同一个模型定义了“一对多”关系。为方便起见，Laravel 允许你在该关系上调用 `one` 方法，轻松地将此关系转换为“一对一”关系：
 
 ```php
 /**
@@ -470,7 +470,7 @@ public function largestOrder(): HasOne
 }
 ```
 
-您还可以使用 `one` 方法将 `HasManyThrough` 关系转换为 `HasOneThrough` 关系：
+你还可以使用 `one` 方法将 `HasManyThrough` 关系转换为 `HasOneThrough` 关系：
 
 ```php
 public function latestDeployment(): HasOneThrough
@@ -548,7 +548,7 @@ class Mechanic extends Model
 
 传递给 `hasOneThrough` 方法的第一个参数是我们希望访问的最终模型名称，而第二个参数是中间模型的名称。
 
-或者，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。例如，如果 `Mechanic` 模型有一个 `cars` 关系，而 `Car` 模型有一个 `owner` 关系，您可以这样定义连接技工和车主的“远程一对一”关系：
+或者，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。例如，如果 `Mechanic` 模型有一个 `cars` 关系，而 `Car` 模型有一个 `owner` 关系，你可以这样定义连接技工和车主的“远程一对一”关系：
 
 ```php
 // String based syntax...
@@ -561,7 +561,7 @@ return $this->throughCars()->hasOwner();
 <a name="has-one-through-key-conventions"></a>
 #### 键约定
 
-执行关系查询时将使用 Eloquent 的典型外键约定。如果您想自定义关系的键，可以将其作为第三个和第四个参数传递给 `hasOneThrough` 方法。第三个参数是中间模型上的外键名称。第四个参数是最终模型上的外键名称。第五个参数是本地键，而第六个参数是中间模型的本地键：
+执行关系查询时将使用 Eloquent 的典型外键约定。如果你想自定义关系的键，可以将其作为第三个和第四个参数传递给 `hasOneThrough` 方法。第三个参数是中间模型上的外键名称。第四个参数是最终模型上的外键名称。第五个参数是本地键，而第六个参数是中间模型的本地键：
 
 ```php
 class Mechanic extends Model
@@ -583,7 +583,7 @@ class Mechanic extends Model
 }
 ```
 
-或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
+或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
 
 ```php
 // String based syntax...
@@ -596,7 +596,7 @@ return $this->throughCars()->hasOwner();
 <a name="has-many-through"></a>
 ### 远程一对多
 
-“远程一对多”关系提供了一种便捷的方式来通过中间关系访问较远的关系。例如，假设我们正在构建一个类似 [Laravel Cloud](https://cloud.laravel.com) 的部署平台。一个 `Application` 模型可能通过中间 `Environment` 模型访问许多 `Deployment` 模型。使用这个示例，您可以轻松收集给定应用程序的所有部署。让我们看一下定义此关系所需的表：
+“远程一对多”关系提供了一种便捷的方式来通过中间关系访问较远的关系。例如，假设我们正在构建一个类似 [Laravel Cloud](https://cloud.laravel.com) 的部署平台。一个 `Application` 模型可能通过中间 `Environment` 模型访问许多 `Deployment` 模型。使用这个示例，你可以轻松收集给定应用程序的所有部署。让我们看一下定义此关系所需的表：
 
 ```text
 applications
@@ -638,7 +638,7 @@ class Application extends Model
 
 传递给 `hasManyThrough` 方法的第一个参数是我们希望访问的最终模型名称，而第二个参数是中间模型的名称。
 
-或者，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。例如，如果 `Application` 模型有一个 `environments` 关系，而 `Environment` 模型有一个 `deployments` 关系，您可以这样定义连接应用程序和部署的“远程一对多”关系：
+或者，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。例如，如果 `Application` 模型有一个 `environments` 关系，而 `Environment` 模型有一个 `deployments` 关系，你可以这样定义连接应用程序和部署的“远程一对多”关系：
 
 ```php
 // String based syntax...
@@ -653,7 +653,7 @@ return $this->throughEnvironments()->hasDeployments();
 <a name="has-many-through-key-conventions"></a>
 #### 键约定
 
-执行关系查询时将使用 Eloquent 的典型外键约定。如果您想自定义关系的键，可以将其作为第三个和第四个参数传递给 `hasManyThrough` 方法。第三个参数是中间模型上的外键名称。第四个参数是最终模型上的外键名称。第五个参数是本地键，而第六个参数是中间模型的本地键：
+执行关系查询时将使用 Eloquent 的典型外键约定。如果你想自定义关系的键，可以将其作为第三个和第四个参数传递给 `hasManyThrough` 方法。第三个参数是中间模型上的外键名称。第四个参数是最终模型上的外键名称。第五个参数是本地键，而第六个参数是中间模型的本地键：
 
 ```php
 class Application extends Model
@@ -672,7 +672,7 @@ class Application extends Model
 }
 ```
 
-或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，您可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
+或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
 
 ```php
 // String based syntax...
@@ -685,7 +685,7 @@ return $this->throughEnvironments()->hasDeployments();
 <a name="scoped-relationships"></a>
 ### 作用域关系
 
-为模型添加约束关系的额外方法很常见。例如，您可能向 `User` 模型添加一个 `featuredPosts` 方法，它使用额外的 `where` 约束来限定更宽泛的 `posts` 关系：
+为模型添加约束关系的额外方法很常见。例如，你可能向 `User` 模型添加一个 `featuredPosts` 方法，它使用额外的 `where` 约束来限定更宽泛的 `posts` 关系：
 
 ```php
 <?php
@@ -715,7 +715,7 @@ class User extends Model
 }
 ```
 
-但是，如果您尝试通过 `featuredPosts` 方法创建模型，其 `featured` 属性将不会被设置为 `true`。如果您希望通过关系方法创建模型，并且还指定应添加到通过该关系创建的所有模型的属性，可以在构建关系查询时使用 `withAttributes` 方法：
+但是，如果你尝试通过 `featuredPosts` 方法创建模型，其 `featured` 属性将不会被设置为 `true`。如果你希望通过关系方法创建模型，并且还指定应添加到通过该关系创建的所有模型的属性，可以在构建关系查询时使用 `withAttributes` 方法：
 
 ```php
 /**
@@ -735,7 +735,7 @@ $post = $user->featuredPosts()->create(['title' => 'Featured Post']);
 $post->featured; // true
 ```
 
-要指示 `withAttributes` 方法不向查询添加 `where` 条件，您可以将 `asConditions` 参数设置为 `false`：
+要指示 `withAttributes` 方法不向查询添加 `where` 条件，你可以将 `asConditions` 参数设置为 `false`：
 
 ```php
 return $this->posts()->withAttributes(['featured' => true], asConditions: false);
@@ -792,7 +792,7 @@ class User extends Model
 }
 ```
 
-一旦定义了关系，您就可以使用 `roles` 动态关系属性访问用户的角色：
+一旦定义了关系，你就可以使用 `roles` 动态关系属性访问用户的角色：
 
 ```php
 use App\Models\User;
@@ -804,19 +804,19 @@ foreach ($user->roles as $role) {
 }
 ```
 
-由于所有关系也可以作为查询构建器使用，您可以通过调用 `roles` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
+由于所有关系也可以作为查询构建器使用，你可以通过调用 `roles` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
 
 ```php
 $roles = User::find(1)->roles()->orderBy('name')->get();
 ```
 
-为了确定关系中间表的表名，Eloquent 会按字母顺序连接两个关联模型的名称。但是，您可以自由覆盖此约定。您可以通过向 `belongsToMany` 方法传递第二个参数来实现：
+为了确定关系中间表的表名，Eloquent 会按字母顺序连接两个关联模型的名称。但是，你可以自由覆盖此约定。你可以通过向 `belongsToMany` 方法传递第二个参数来实现：
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user');
 ```
 
-除了自定义中间表的名称之外，您还可以通过向 `belongsToMany` 方法传递额外参数来自定义表上键的列名。第三个参数是您定义关系的模型的外键名称，而第四个参数是要连接的模型的外键名称：
+除了自定义中间表的名称之外，你还可以通过向 `belongsToMany` 方法传递额外参数来自定义表上键的列名。第三个参数是你定义关系的模型的外键名称，而第四个参数是要连接的模型的外键名称：
 
 ```php
 return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
@@ -825,7 +825,7 @@ return $this->belongsToMany(Role::class, 'role_user', 'user_id', 'role_id');
 <a name="many-to-many-defining-the-inverse-of-the-relationship"></a>
 #### 定义关系的反向
 
-要定义多对多关系的“反向”，您应该在关联模型上定义一个同样返回 `belongsToMany` 方法结果的方法。为了完成我们的用户 / 角色示例，让我们在 `Role` 模型上定义 `users` 方法：
+要定义多对多关系的“反向”，你应该在关联模型上定义一个同样返回 `belongsToMany` 方法结果的方法。为了完成我们的用户 / 角色示例，让我们在 `Role` 模型上定义 `users` 方法：
 
 ```php
 <?php
@@ -847,12 +847,12 @@ class Role extends Model
 }
 ```
 
-如您所见，该关系的定义与 `User` 模型中的对应关系完全相同，区别仅在于引用的是 `App\Models\User` 模型。由于我们重用了 `belongsToMany` 方法，因此定义多对多关系的“反向”时，所有常用的表和键自定义选项都可用。
+如你所见，该关系的定义与 `User` 模型中的对应关系完全相同，区别仅在于引用的是 `App\Models\User` 模型。由于我们重用了 `belongsToMany` 方法，因此定义多对多关系的“反向”时，所有常用的表和键自定义选项都可用。
 
 <a name="retrieving-intermediate-table-columns"></a>
 ### 获取中间表列
 
-正如您已经了解的，处理多对多关系需要存在中间表。Eloquent 提供了一些非常有用的方式来与这个表进行交互。例如，假设我们的 `User` 模型关联了许多 `Role` 模型。访问此关系后，我们可以使用模型上的 `pivot` 属性访问中间表：
+正如你已经了解的，处理多对多关系需要存在中间表。Eloquent 提供了一些非常有用的方式来与这个表进行交互。例如，假设我们的 `User` 模型关联了许多 `Role` 模型。访问此关系后，我们可以使用模型上的 `pivot` 属性访问中间表：
 
 ```php
 use App\Models\User;
@@ -866,13 +866,13 @@ foreach ($user->roles as $role) {
 
 请注意，我们获取的每个 `Role` 模型都会自动分配一个 `pivot` 属性。该属性包含一个表示中间表的模型。
 
-默认情况下，`pivot` 模型上只有模型键。如果您的中间表包含额外属性，则必须在定义关系时指定它们：
+默认情况下，`pivot` 模型上只有模型键。如果你的中间表包含额外属性，则必须在定义关系时指定它们：
 
 ```php
 return $this->belongsToMany(Role::class)->withPivot('active', 'created_by');
 ```
 
-如果您希望中间表具有由 Eloquent 自动维护的 `created_at` 和 `updated_at` 时间戳，请在定义关系时调用 `withTimestamps` 方法：
+如果你希望中间表具有由 Eloquent 自动维护的 `created_at` 和 `updated_at` 时间戳，请在定义关系时调用 `withTimestamps` 方法：
 
 ```php
 return $this->belongsToMany(Role::class)->withTimestamps();
@@ -884,9 +884,9 @@ return $this->belongsToMany(Role::class)->withTimestamps();
 <a name="customizing-the-pivot-attribute-name"></a>
 #### 自定义 `pivot` 属性名称
 
-如前所述，可以通过 `pivot` 属性在模型上访问中间表的属性。但是，您可以自由自定义此属性的名称，以更好地反映其在应用程序中的用途。
+如前所述，可以通过 `pivot` 属性在模型上访问中间表的属性。但是，你可以自由自定义此属性的名称，以更好地反映其在应用程序中的用途。
 
-例如，如果您的应用程序包含可以订阅播客的用户，那么用户和播客之间很可能存在多对多关系。如果是这种情况，您可能希望将中间表属性重命名为 `subscription` 而不是 `pivot`。这可以在定义关系时使用 `as` 方法来完成：
+例如，如果你的应用程序包含可以订阅播客的用户，那么用户和播客之间很可能存在多对多关系。如果是这种情况，你可能希望将中间表属性重命名为 `subscription` 而不是 `pivot`。这可以在定义关系时使用 `as` 方法来完成：
 
 ```php
 return $this->belongsToMany(Podcast::class)
@@ -894,7 +894,7 @@ return $this->belongsToMany(Podcast::class)
     ->withTimestamps();
 ```
 
-一旦指定了自定义中间表属性，您就可以使用自定义名称访问中间表数据：
+一旦指定了自定义中间表属性，你就可以使用自定义名称访问中间表数据：
 
 ```php
 $users = User::with('podcasts')->get();
@@ -907,7 +907,7 @@ foreach ($users->flatMap->podcasts as $podcast) {
 <a name="filtering-queries-via-intermediate-table-columns"></a>
 ### 通过中间表列过滤查询
 
-在定义关系时，您还可以使用 `wherePivot`、`wherePivotIn`、`wherePivotNotIn`、`wherePivotBetween`、`wherePivotNotBetween`、`wherePivotNull` 和 `wherePivotNotNull` 方法过滤 `belongsToMany` 关系查询返回的结果：
+在定义关系时，你还可以使用 `wherePivot`、`wherePivotIn`、`wherePivotNotIn`、`wherePivotBetween`、`wherePivotNotBetween`、`wherePivotNull` 和 `wherePivotNotNull` 方法过滤 `belongsToMany` 关系查询返回的结果：
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -937,9 +937,9 @@ return $this->belongsToMany(Podcast::class)
 ```
 
 > [!NOTE]
-> 当按来自用户输入的 pivot 值进行过滤时，您应始终显式指定运算符：`->wherePivot('invite_code', '=', $code)`。
+> 当按来自用户输入的 pivot 值进行过滤时，你应始终显式指定运算符：`->wherePivot('invite_code', '=', $code)`。
 
-`wherePivot` 会向查询添加 where 子句约束，但在通过定义的关系创建新模型时不会添加指定的值。如果您既需要使用特定 pivot 值查询，又需要使用该值创建关系，可以使用 `withPivotValue` 方法：
+`wherePivot` 会向查询添加 where 子句约束，但在通过定义的关系创建新模型时不会添加指定的值。如果你既需要使用特定 pivot 值查询，又需要使用该值创建关系，可以使用 `withPivotValue` 方法：
 
 ```php
 return $this->belongsToMany(Role::class)
@@ -949,7 +949,7 @@ return $this->belongsToMany(Role::class)
 <a name="ordering-queries-via-intermediate-table-columns"></a>
 ### 通过中间表列排序查询
 
-您可以使用 `orderByPivot` 和 `orderByPivotDesc` 方法对 `belongsToMany` 关系查询返回的结果进行排序。在以下示例中，我们将获取该用户的所有最新徽章：
+你可以使用 `orderByPivot` 和 `orderByPivotDesc` 方法对 `belongsToMany` 关系查询返回的结果进行排序。在以下示例中，我们将获取该用户的所有最新徽章：
 
 ```php
 return $this->belongsToMany(Badge::class)
@@ -960,7 +960,7 @@ return $this->belongsToMany(Badge::class)
 <a name="defining-custom-intermediate-table-models"></a>
 ### 定义自定义中间表模型
 
-如果您希望定义一个自定义模型来表示多对多关系的中间表，可以在定义关系时调用 `using` 方法。自定义 pivot 模型使您能够在 pivot 模型上定义额外的行为，例如方法和类型转换。
+如果你希望定义一个自定义模型来表示多对多关系的中间表，可以在定义关系时调用 `using` 方法。自定义 pivot 模型使你能够在 pivot 模型上定义额外的行为，例如方法和类型转换。
 
 自定义多对多 pivot 模型应扩展 `Illuminate\Database\Eloquent\Relations\Pivot` 类，而自定义多态多对多 pivot 模型应扩展 `Illuminate\Database\Eloquent\Relations\MorphPivot` 类。例如，我们可以定义一个使用自定义 `RoleUser` pivot 模型的 `Role` 模型：
 
@@ -984,7 +984,7 @@ class Role extends Model
 }
 ```
 
-定义 `RoleUser` 模型时，您应扩展 `Illuminate\Database\Eloquent\Relations\Pivot` 类：
+定义 `RoleUser` 模型时，你应扩展 `Illuminate\Database\Eloquent\Relations\Pivot` 类：
 
 ```php
 <?php
@@ -1000,12 +1000,12 @@ class RoleUser extends Pivot
 ```
 
 > [!WARNING]
-> Pivot 模型不能使用 `SoftDeletes` trait。如果您需要对 pivot 记录进行软删除，请考虑将 pivot 模型转换为实际的 Eloquent 模型。
+> Pivot 模型不能使用 `SoftDeletes` trait。如果你需要对 pivot 记录进行软删除，请考虑将 pivot 模型转换为实际的 Eloquent 模型。
 
 <a name="custom-pivot-models-and-incrementing-ids"></a>
 #### 自定义 Pivot 模型和自增 ID
 
-如果您定义了一个使用自定义 pivot 模型的多对多关系，并且该 pivot 模型具有自增主键，您应确保自定义 pivot 模型类使用 `Table` 属性并将 `incrementing` 设置为 `true`：
+如果你定义了一个使用自定义 pivot 模型的多对多关系，并且该 pivot 模型具有自增主键，你应确保自定义 pivot 模型类使用 `Table` 属性并将 `incrementing` 设置为 `true`：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Table;
@@ -1021,7 +1021,7 @@ class RoleUser extends Pivot
 <a name="automatically-hydrating-pivot-relationships"></a>
 #### 自动填充 pivot 关系
 
-当自定义 pivot 模型为声明模型和关联模型定义 `belongsTo` 关系时，您可以调用 `chaperone` 来自动在每个 pivot 模型上填充这些关系。这避免了通过 pivot 访问模型时的额外查询：
+当自定义 pivot 模型为声明模型和关联模型定义 `belongsTo` 关系时，你可以调用 `chaperone` 来自动在每个 pivot 模型上填充这些关系。这避免了通过 pivot 访问模型时的额外查询：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1053,7 +1053,7 @@ class Role extends Model
 }
 ```
 
-Eloquent 会尝试推断 pivot 关系名称。如果您的 pivot 模型使用非标准名称，请将声明关系和关联关系的名称传递给 `chaperone`：
+Eloquent 会尝试推断 pivot 关系名称。如果你的 pivot 模型使用非标准名称，请将声明关系和关联关系的名称传递给 `chaperone`：
 
 ```php
 return $this->belongsToMany(User::class)
@@ -1064,7 +1064,7 @@ return $this->belongsToMany(User::class)
 <a name="polymorphic-relationships"></a>
 ## 多态关系
 
-多态关系允许子模型使用单个关联属于多种类型的模型。例如，假设您正在构建一个允许用户分享博客文章和视频的应用程序。在这样的应用程序中，一个 `Comment` 模型可能同时属于 `Post` 和 `Video` 模型。
+多态关系允许子模型使用单个关联属于多种类型的模型。例如，假设你正在构建一个允许用户分享博客文章和视频的应用程序。在这样的应用程序中，一个 `Comment` 模型可能同时属于 `Post` 和 `Video` 模型。
 
 <a name="one-to-one-polymorphic-relations"></a>
 ### 一对一（多态）
@@ -1072,7 +1072,7 @@ return $this->belongsToMany(User::class)
 <a name="one-to-one-polymorphic-table-structure"></a>
 #### 表结构
 
-一对一多态关系与典型的一对一关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，一篇博客 `Post` 和一个 `User` 可以共享与 `Image` 模型的多态关系。使用一对一多态关系，您可以让一个唯一的图片表同时与文章和用户关联。首先，让我们检查表结构：
+一对一多态关系与典型的一对一关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，一篇博客 `Post` 和一个 `User` 可以共享与 `Image` 模型的多态关系。使用一对一多态关系，你可以让一个唯一的图片表同时与文章和用户关联。首先，让我们检查表结构：
 
 ```text
 posts
@@ -1148,7 +1148,7 @@ class User extends Model
 <a name="one-to-one-polymorphic-retrieving-the-relationship"></a>
 #### 获取关系
 
-定义好数据库表和模型后，您可以通过模型访问关系。例如，要获取文章的图片，我们可以访问 `image` 动态关系属性：
+定义好数据库表和模型后，你可以通过模型访问关系。例如，要获取文章的图片，我们可以访问 `image` 动态关系属性：
 
 ```php
 use App\Models\Post;
@@ -1158,7 +1158,7 @@ $post = Post::find(1);
 $image = $post->image;
 ```
 
-您可以通过访问执行 `morphTo` 调用的方法名称来获取多态模型的父模型。在本例中，就是 `Image` 模型上的 `imageable` 方法。因此，我们将该方法作为动态关系属性来访问：
+你可以通过访问执行 `morphTo` 调用的方法名称来获取多态模型的父模型。在本例中，就是 `Image` 模型上的 `imageable` 方法。因此，我们将该方法作为动态关系属性来访问：
 
 ```php
 use App\Models\Image;
@@ -1173,7 +1173,7 @@ $imageable = $image->imageable;
 <a name="morph-one-to-one-key-conventions"></a>
 #### 键约定
 
-如有必要，您可以指定多态子模型使用的 "id" 和 "type" 列的名称。如果这样做，请确保始终将关系的名称作为第一个参数传递给 `morphTo` 方法。通常，此值应与方法名匹配，因此您可以使用 PHP 的 `__FUNCTION__` 常量：
+如有必要，你可以指定多态子模型使用的 "id" 和 "type" 列的名称。如果这样做，请确保始终将关系的名称作为第一个参数传递给 `morphTo` 方法。通常，此值应与方法名匹配，因此你可以使用 PHP 的 `__FUNCTION__` 常量：
 
 ```php
 /**
@@ -1191,7 +1191,7 @@ public function imageable(): MorphTo
 <a name="one-to-many-polymorphic-table-structure"></a>
 #### 表结构
 
-一对多多态关系与典型的一对多关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，假设您应用程序的用户可以在文章和视频上“评论”。使用多态关系，您可以使用单个 `comments` 表来包含文章和视频的评论。首先，让我们检查构建此关系所需的表结构：
+一对多多态关系与典型的一对多关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，假设你应用程序的用户可以在文章和视频上“评论”。使用多态关系，你可以使用单个 `comments` 表来包含文章和视频的评论。首先，让我们检查构建此关系所需的表结构：
 
 ```text
 posts
@@ -1267,7 +1267,7 @@ class Video extends Model
 <a name="one-to-many-polymorphic-retrieving-the-relationship"></a>
 #### 获取关系
 
-定义好数据库表和模型后，您可以通过模型的动态关系属性访问关系。例如，要访问文章的所有评论，我们可以使用 `comments` 动态属性：
+定义好数据库表和模型后，你可以通过模型的动态关系属性访问关系。例如，要访问文章的所有评论，我们可以使用 `comments` 动态属性：
 
 ```php
 use App\Models\Post;
@@ -1279,7 +1279,7 @@ foreach ($post->comments as $comment) {
 }
 ```
 
-您还可以通过访问执行 `morphTo` 调用的方法名称来获取多态子模型的父模型。在本例中，就是 `Comment` 模型上的 `commentable` 方法。因此，我们将该方法作为动态关系属性来访问，以访问评论的父模型：
+你还可以通过访问执行 `morphTo` 调用的方法名称来获取多态子模型的父模型。在本例中，就是 `Comment` 模型上的 `commentable` 方法。因此，我们将该方法作为动态关系属性来访问，以访问评论的父模型：
 
 ```php
 use App\Models\Comment;
@@ -1308,7 +1308,7 @@ foreach ($posts as $post) {
 
 在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上填充父 `Post` 模型。
 
-如果您希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `morphMany` 关系时调用 `chaperone` 方法：
+如果你希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `morphMany` 关系时调用 `chaperone` 方法：
 
 ```php
 class Post extends Model
@@ -1323,7 +1323,7 @@ class Post extends Model
 }
 ```
 
-或者，如果您希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
+或者，如果你希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -1336,7 +1336,7 @@ $posts = Post::with([
 <a name="one-of-many-polymorphic-relations"></a>
 ### 多个中的一个（多态）
 
-有时一个模型可能有许多关联模型，但您希望轻松获取该关系中“最新”或“最旧的”关联模型。例如，一个 `User` 模型可能与许多 `Image` 模型关联，但您想定义一种便捷的方式来操作用户最近上传的图片。您可以将 `morphOne` 关系类型与 `ofMany` 方法结合使用来实现这一点：
+有时一个模型可能有许多关联模型，但你希望轻松获取该关系中“最新”或“最旧的”关联模型。例如，一个 `User` 模型可能与许多 `Image` 模型关联，但你想定义一种便捷的方式来操作用户最近上传的图片。你可以将 `morphOne` 关系类型与 `ofMany` 方法结合使用来实现这一点：
 
 ```php
 /**
@@ -1348,7 +1348,7 @@ public function latestImage(): MorphOne
 }
 ```
 
-同样，您可以定义一个方法来获取关系中“最旧的”或第一个关联模型：
+同样，你可以定义一个方法来获取关系中“最旧的”或第一个关联模型：
 
 ```php
 /**
@@ -1360,9 +1360,9 @@ public function oldestImage(): MorphOne
 }
 ```
 
-默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时您可能希望使用不同的排序条件从较大的关系中获取单个模型。
+默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时你可能希望使用不同的排序条件从较大的关系中获取单个模型。
 
-例如，使用 `ofMany` 方法，您可以获取用户“最喜欢”的图片。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
+例如，使用 `ofMany` 方法，你可以获取用户“最喜欢”的图片。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
 
 ```php
 /**
@@ -1383,7 +1383,7 @@ public function bestImage(): MorphOne
 <a name="many-to-many-polymorphic-table-structure"></a>
 #### 表结构
 
-多对多多态关系比“morph one”和“morph many”关系稍复杂一些。例如，一个 `Post` 模型和一个 `Video` 模型可以共享与 `Tag` 模型的多态关系。在这种情况下使用多对多多态关系，您的应用程序可以拥有一个唯一的标签表，该表可以与文章或视频关联。首先，让我们检查构建此关系所需的表结构：
+多对多多态关系比“morph one”和“morph many”关系稍复杂一些。例如，一个 `Post` 模型和一个 `Video` 模型可以共享与 `Tag` 模型的多态关系。在这种情况下使用多对多多态关系，你的应用程序可以拥有一个唯一的标签表，该表可以与文章或视频关联。首先，让我们检查构建此关系所需的表结构：
 
 ```text
 posts
@@ -1405,7 +1405,7 @@ taggables
 ```
 
 > [!NOTE]
-> 在深入了解多态多对多关系之前，您不妨先阅读典型的[多对多关系](#many-to-many)文档。
+> 在深入了解多态多对多关系之前，你不妨先阅读典型的[多对多关系](#many-to-many)文档。
 
 <a name="many-to-many-polymorphic-model-structure"></a>
 #### 模型结构
@@ -1437,7 +1437,7 @@ class Post extends Model
 <a name="many-to-many-polymorphic-defining-the-inverse-of-the-relationship"></a>
 #### 定义关系的反向
 
-接下来，在 `Tag` 模型上，您应该为其可能的每个父模型定义一个方法。因此，在本例中，我们将定义一个 `posts` 方法和一个 `videos` 方法。这两个方法都应返回 `morphedByMany` 方法的结果。
+接下来，在 `Tag` 模型上，你应该为其可能的每个父模型定义一个方法。因此，在本例中，我们将定义一个 `posts` 方法和一个 `videos` 方法。这两个方法都应返回 `morphedByMany` 方法的结果。
 
 `morphedByMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表名称分配的命名及其包含的键，我们将该关系称为“taggable”：
 
@@ -1472,7 +1472,7 @@ class Tag extends Model
 <a name="many-to-many-polymorphic-retrieving-the-relationship"></a>
 #### 获取关系
 
-定义好数据库表和模型后，您可以通过模型访问关系。例如，要访问文章的所有标签，您可以使用 `tags` 动态关系属性：
+定义好数据库表和模型后，你可以通过模型访问关系。例如，要访问文章的所有标签，你可以使用 `tags` 动态关系属性：
 
 ```php
 use App\Models\Post;
@@ -1484,7 +1484,7 @@ foreach ($post->tags as $tag) {
 }
 ```
 
-您可以通过访问执行 `morphedByMany` 调用的方法名称来从多态子模型获取多态关系的父模型。在本例中，就是 `Tag` 模型上的 `posts` 或 `videos` 方法：
+你可以通过访问执行 `morphedByMany` 调用的方法名称来从多态子模型获取多态关系的父模型。在本例中，就是 `Tag` 模型上的 `posts` 或 `videos` 方法：
 
 ```php
 use App\Models\Tag;
@@ -1503,7 +1503,7 @@ foreach ($tag->videos as $video) {
 <a name="custom-polymorphic-types"></a>
 ### 自定义多态类型
 
-默认情况下，Laravel 将使用完全限定的类名来存储关联模型的“类型”。例如，对于上面的一对多关系示例，其中 `Comment` 模型可能属于 `Post` 或 `Video` 模型，则默认的 `commentable_type` 将分别是 `App\Models\Post` 或 `App\Models\Video`。但是，您可能希望将这些值与应用程序的内部结构解耦。
+默认情况下，Laravel 将使用完全限定的类名来存储关联模型的“类型”。例如，对于上面的一对多关系示例，其中 `Comment` 模型可能属于 `Post` 或 `Video` 模型，则默认的 `commentable_type` 将分别是 `App\Models\Post` 或 `App\Models\Video`。但是，你可能希望将这些值与应用程序的内部结构解耦。
 
 例如，不使用模型名称作为“类型”，我们可以使用简单的字符串，如 `post` 和 `video`。这样，即使模型被重命名，数据库中的多态“类型”列值仍将保持有效：
 
@@ -1516,9 +1516,9 @@ Relation::enforceMorphMap([
 ]);
 ```
 
-您可以在 `App\Providers\AppServiceProvider` 类的 `boot` 方法中调用 `enforceMorphMap` 方法，或者根据需要创建一个单独的服务提供者。
+你可以在 `App\Providers\AppServiceProvider` 类的 `boot` 方法中调用 `enforceMorphMap` 方法，或者根据需要创建一个单独的服务提供者。
 
-您可以使用模型的 `getMorphClass` 方法在运行时确定给定模型的 morph 别名。反过来，您可以使用 `Relation::getMorphedModel` 方法确定与 morph 别名关联的完全限定类名：
+你可以使用模型的 `getMorphClass` 方法在运行时确定给定模型的 morph 别名。反过来，你可以使用 `Relation::getMorphedModel` 方法确定与 morph 别名关联的完全限定类名：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\Relation;
@@ -1534,9 +1534,9 @@ $class = Relation::getMorphedModel($alias);
 <a name="dynamic-relationships"></a>
 ### 动态关系
 
-您可以使用 `resolveRelationUsing` 方法在运行时定义 Eloquent 模型之间的关系。虽然通常不建议在常规应用程序开发中使用，但在开发 Laravel 包时偶尔会很有用。
+你可以使用 `resolveRelationUsing` 方法在运行时定义 Eloquent 模型之间的关系。虽然通常不建议在常规应用程序开发中使用，但在开发 Laravel 包时偶尔会很有用。
 
-`resolveRelationUsing` 方法接受所需的关系名称作为其第一个参数。传递给该方法的第二个参数应该是一个闭包，它接受模型实例并返回有效的 Eloquent 关系定义。通常，您应该在[服务提供者](/docs/{{version}}/providers)的 boot 方法中配置动态关系：
+`resolveRelationUsing` 方法接受所需的关系名称作为其第一个参数。传递给该方法的第二个参数应该是一个闭包，它接受模型实例并返回有效的 Eloquent 关系定义。通常，你应该在[服务提供者](/docs/{{version}}/providers)的 boot 方法中配置动态关系：
 
 ```php
 use App\Models\Order;
@@ -1553,7 +1553,7 @@ Order::resolveRelationUsing('customer', function (Order $orderModel) {
 <a name="querying-relations"></a>
 ## 查询关系
 
-由于所有 Eloquent 关系都是通过方法定义的，您可以调用这些方法来获取关系的实例，而无需实际执行查询来加载关联模型。此外，所有类型的 Eloquent 关系也可以作为[查询构建器](/docs/{{version}}/queries)使用，允许您继续将约束链式添加到关系查询上，然后再对数据库执行 SQL 查询。
+由于所有 Eloquent 关系都是通过方法定义的，你可以调用这些方法来获取关系的实例，而无需实际执行查询来加载关联模型。此外，所有类型的 Eloquent 关系也可以作为[查询构建器](/docs/{{version}}/queries)使用，允许你继续将约束链式添加到关系查询上，然后再对数据库执行 SQL 查询。
 
 例如，假设有一个博客应用程序，其中 `User` 模型关联了许多 `Post` 模型：
 
@@ -1577,7 +1577,7 @@ class User extends Model
 }
 ```
 
-您可以查询 `posts` 关系并向关系添加额外约束，如下所示：
+你可以查询 `posts` 关系并向关系添加额外约束，如下所示：
 
 ```php
 use App\Models\User;
@@ -1587,12 +1587,12 @@ $user = User::find(1);
 $user->posts()->where('active', 1)->get();
 ```
 
-您可以在关系上使用 Laravel [查询构建器](/docs/{{version}}/queries)的任何方法，因此请务必浏览查询构建器文档，了解所有可用的方法。
+你可以在关系上使用 Laravel [查询构建器](/docs/{{version}}/queries)的任何方法，因此请务必浏览查询构建器文档，了解所有可用的方法。
 
 <a name="chaining-orwhere-clauses-after-relationships"></a>
 #### 在关系后链式添加 `orWhere` 子句
 
-如上面的示例所示，您在查询关系时可以自由地向关系添加额外约束。但是，在向关系链式添加 `orWhere` 子句时要小心，因为 `orWhere` 子句将与关系约束在逻辑上分组在同一层级：
+如上面的示例所示，你在查询关系时可以自由地向关系添加额外约束。但是，在向关系链式添加 `orWhere` 子句时要小心，因为 `orWhere` 子句将与关系约束在逻辑上分组在同一层级：
 
 ```php
 $user->posts()
@@ -1601,7 +1601,7 @@ $user->posts()
     ->get();
 ```
 
-上面的示例将生成以下 SQL。如您所见，`or` 子句指示查询返回_任何_票数大于 100 的文章。该查询不再仅限于特定用户：
+上面的示例将生成以下 SQL。如你所见，`or` 子句指示查询返回_任何_票数大于 100 的文章。该查询不再仅限于特定用户：
 
 ```sql
 select *
@@ -1609,7 +1609,7 @@ from posts
 where user_id = ? and active = 1 or votes >= 100
 ```
 
-在大多数情况下，您应该使用[逻辑分组](/docs/{{version}}/queries#logical-grouping)将条件检查括在括号中：
+在大多数情况下，你应该使用[逻辑分组](/docs/{{version}}/queries#logical-grouping)将条件检查括在括号中：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1633,7 +1633,7 @@ where user_id = ? and (active = 1 or votes >= 100)
 <a name="relationship-methods-vs-dynamic-properties"></a>
 ### 关系方法与动态属性
 
-如果您不需要向 Eloquent 关系查询添加额外约束，可以像访问属性一样访问关系。例如，继续使用我们的 `User` 和 `Post` 示例模型，我们可以这样访问用户的所有文章：
+如果你不需要向 Eloquent 关系查询添加额外约束，可以像访问属性一样访问关系。例如，继续使用我们的 `User` 和 `Post` 示例模型，我们可以这样访问用户的所有文章：
 
 ```php
 use App\Models\User;
@@ -1645,12 +1645,12 @@ foreach ($user->posts as $post) {
 }
 ```
 
-动态关系属性执行“延迟加载”，这意味着它们仅在您实际访问它们时才加载其关系数据。因此，开发者经常使用[预加载](#eager-loading)来预加载他们知道在加载模型后会被访问的关系。预加载可以显著减少为加载模型关系而必须执行的 SQL 查询数量。
+动态关系属性执行“延迟加载”，这意味着它们仅在你实际访问它们时才加载其关系数据。因此，开发者经常使用[预加载](#eager-loading)来预加载他们知道在加载模型后会被访问的关系。预加载可以显著减少为加载模型关系而必须执行的 SQL 查询数量。
 
 <a name="querying-relationship-existence"></a>
 ### 查询关系是否存在
 
-在获取模型记录时，您可能希望根据关系是否存在来限制结果。例如，假设您想获取所有至少有一条评论的博客文章。为此，您可以将关系名称传递给 `has` 和 `orHas` 方法：
+在获取模型记录时，你可能希望根据关系是否存在来限制结果。例如，假设你想获取所有至少有一条评论的博客文章。为此，你可以将关系名称传递给 `has` 和 `orHas` 方法：
 
 ```php
 use App\Models\Post;
@@ -1659,21 +1659,21 @@ use App\Models\Post;
 $posts = Post::has('comments')->get();
 ```
 
-您还可以指定运算符和计数值来进一步自定义查询：
+你还可以指定运算符和计数值来进一步自定义查询：
 
 ```php
 // Retrieve all posts that have three or more comments...
 $posts = Post::has('comments', '>=', 3)->get();
 ```
 
-可以使用“点”表示法构造嵌套的 `has` 语句。例如，您可以获取所有至少有一条评论且该评论至少有一张图片的文章：
+可以使用“点”表示法构造嵌套的 `has` 语句。例如，你可以获取所有至少有一条评论且该评论至少有一张图片的文章：
 
 ```php
 // Retrieve posts that have at least one comment with images...
 $posts = Post::has('comments.images')->get();
 ```
 
-如果您需要更强大的功能，可以使用 `whereHas` 和 `orWhereHas` 方法为您的 `has` 查询定义额外的查询约束，例如检查评论的内容：
+如果你需要更强大的功能，可以使用 `whereHas` 和 `orWhereHas` 方法为你的 `has` 查询定义额外的查询约束，例如检查评论的内容：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1701,7 +1701,7 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 $users = User::whereAttachedTo($role)->get();
 ```
 
-您还可以向 `whereAttachedTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索与集合中任何模型附加的模型：
+你还可以向 `whereAttachedTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索与集合中任何模型附加的模型：
 
 ```php
 $tags = Tag::whereLike('name', '%laravel%')->get();
@@ -1712,7 +1712,7 @@ $posts = Post::whereAttachedTo($tags)->get();
 <a name="inline-relationship-existence-queries"></a>
 #### 内联关系存在性查询
 
-如果您希望使用附加到关系查询的单个简单 where 条件来查询关系是否存在，您可能会发现使用 `whereRelation`、`orWhereRelation`、`whereMorphRelation` 和 `orWhereMorphRelation` 方法更方便。例如，我们可以查询所有有未批准评论的文章：
+如果你希望使用附加到关系查询的单个简单 where 条件来查询关系是否存在，你可能会发现使用 `whereRelation`、`orWhereRelation`、`whereMorphRelation` 和 `orWhereMorphRelation` 方法更方便。例如，我们可以查询所有有未批准评论的文章：
 
 ```php
 use App\Models\Post;
@@ -1720,7 +1720,7 @@ use App\Models\Post;
 $posts = Post::whereRelation('comments', 'is_approved', false)->get();
 ```
 
-您还可以指定运算符：
+你还可以指定运算符：
 
 ```php
 $posts = Post::whereRelation(
@@ -1728,7 +1728,7 @@ $posts = Post::whereRelation(
 )->get();
 ```
 
-与查询构建器的 `where` 方法不同，当省略运算符时，`whereRelation`、`orWhereRelation`、`whereDoesntHaveRelation`、`orWhereDoesntHaveRelation`、`whereMorphRelation`、`orWhereMorphRelation`、`whereMorphDoesntHaveRelation` 和 `orWhereMorphDoesntHaveRelation` 方法可能会将诸如 `<>` 之类的值解释为运算符。当值来自用户输入时，您应始终显式指定运算符：
+与查询构建器的 `where` 方法不同，当省略运算符时，`whereRelation`、`orWhereRelation`、`whereDoesntHaveRelation`、`orWhereDoesntHaveRelation`、`whereMorphRelation`、`orWhereMorphRelation`、`whereMorphDoesntHaveRelation` 和 `orWhereMorphDoesntHaveRelation` 方法可能会将诸如 `<>` 之类的值解释为运算符。当值来自用户输入时，你应始终显式指定运算符：
 
 ```php
 $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('author'))->get();
@@ -1737,7 +1737,7 @@ $posts = Post::whereRelation('comments', 'author_id', '=', $request->input('auth
 <a name="querying-relationship-absence"></a>
 ### 查询关系是否不存在
 
-在获取模型记录时，您可能希望根据关系不存在来限制结果。例如，假设您想获取所有**没有**任何评论的博客文章。为此，您可以将关系名称传递给 `doesntHave` 和 `orDoesntHave` 方法：
+在获取模型记录时，你可能希望根据关系不存在来限制结果。例如，假设你想获取所有**没有**任何评论的博客文章。为此，你可以将关系名称传递给 `doesntHave` 和 `orDoesntHave` 方法：
 
 ```php
 use App\Models\Post;
@@ -1745,7 +1745,7 @@ use App\Models\Post;
 $posts = Post::doesntHave('comments')->get();
 ```
 
-如果您需要更强大的功能，可以使用 `whereDoesntHave` 和 `orWhereDoesntHave` 方法为您的 `doesntHave` 查询添加额外的查询约束，例如检查评论的内容：
+如果你需要更强大的功能，可以使用 `whereDoesntHave` 和 `orWhereDoesntHave` 方法为你的 `doesntHave` 查询添加额外的查询约束，例如检查评论的内容：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1755,7 +1755,7 @@ $posts = Post::whereDoesntHave('comments', function (Builder $query) {
 })->get();
 ```
 
-您可以使用“点”表示法针对嵌套关系执行查询。例如，以下查询将获取所有没有评论的文章，以及有评论但其评论中没有来自被封禁用户的文章：
+你可以使用“点”表示法针对嵌套关系执行查询。例如，以下查询将获取所有没有评论的文章，以及有评论但其评论中没有来自被封禁用户的文章：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1768,7 +1768,7 @@ $posts = Post::whereDoesntHave('comments.author', function (Builder $query) {
 <a name="querying-morph-to-relationships"></a>
 ### 查询 Morph To 关系
 
-要查询“morph to”关系是否存在，您可以使用 `whereHasMorph` 和 `whereDoesntHaveMorph` 方法。这些方法接受关系名称作为其第一个参数。接下来，这些方法接受您希望包含在查询中的关联模型名称。最后，您可以提供一个闭包来自定义关系查询：
+要查询“morph to”关系是否存在，你可以使用 `whereHasMorph` 和 `whereDoesntHaveMorph` 方法。这些方法接受关系名称作为其第一个参数。接下来，这些方法接受你希望包含在查询中的关联模型名称。最后，你可以提供一个闭包来自定义关系查询：
 
 ```php
 use App\Models\Comment;
@@ -1795,7 +1795,7 @@ $comments = Comment::whereDoesntHaveMorph(
 )->get();
 ```
 
-有时您可能需要根据关联多态模型的“类型”添加查询约束。传递给 `whereHasMorph` 方法的闭包可以作为其第二个参数接收 `$type` 值。此参数允许您检查正在构建的查询的“类型”：
+有时你可能需要根据关联多态模型的“类型”添加查询约束。传递给 `whereHasMorph` 方法的闭包可以作为其第二个参数接收 `$type` 值。此参数允许你检查正在构建的查询的“类型”：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1811,7 +1811,7 @@ $comments = Comment::whereHasMorph(
 )->get();
 ```
 
-有时您可能想查询“morph to”关系的父模型的子模型。您可以使用 `whereMorphedTo` 和 `whereNotMorphedTo` 方法来实现这一点，它们会自动为给定模型确定正确的 morph 类型映射。这些方法接受 `morphTo` 关系的名称作为第一个参数，关联的父模型作为第二个参数：
+有时你可能想查询“morph to”关系的父模型的子模型。你可以使用 `whereMorphedTo` 和 `whereNotMorphedTo` 方法来实现这一点，它们会自动为给定模型确定正确的 morph 类型映射。这些方法接受 `morphTo` 关系的名称作为第一个参数，关联的父模型作为第二个参数：
 
 ```php
 $comments = Comment::whereMorphedTo('commentable', $post)
@@ -1822,7 +1822,7 @@ $comments = Comment::whereMorphedTo('commentable', $post)
 <a name="querying-all-morph-to-related-models"></a>
 #### 查询所有关联模型
 
-除了传递可能的多态模型数组之外，您还可以提供 `*` 作为通配符值。这将指示 Laravel 从数据库中检索所有可能的多态类型。Laravel 将执行一个额外的查询来完成此操作：
+除了传递可能的多态模型数组之外，你还可以提供 `*` 作为通配符值。这将指示 Laravel 从数据库中检索所有可能的多态类型。Laravel 将执行一个额外的查询来完成此操作：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1838,7 +1838,7 @@ $comments = Comment::whereHasMorph('commentable', '*', function (Builder $query)
 <a name="counting-related-models"></a>
 ### 统计关联模型数量
 
-有时您可能想统计给定关系的关联模型数量，而不实际加载这些模型。为此，您可以使用 `withCount` 方法。`withCount` 方法将在结果模型上放置一个 `{relation}_count` 属性：
+有时你可能想统计给定关系的关联模型数量，而不实际加载这些模型。为此，你可以使用 `withCount` 方法。`withCount` 方法将在结果模型上放置一个 `{relation}_count` 属性：
 
 ```php
 use App\Models\Post;
@@ -1850,7 +1850,7 @@ foreach ($posts as $post) {
 }
 ```
 
-通过向 `withCount` 方法传递数组，您可以添加多个关系的“计数”，并向查询添加额外约束：
+通过向 `withCount` 方法传递数组，你可以添加多个关系的“计数”，并向查询添加额外约束：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1863,7 +1863,7 @@ echo $posts[0]->votes_count;
 echo $posts[0]->comments_count;
 ```
 
-您还可以为关系计数结果设置别名，从而允许对同一关系进行多次计数：
+你还可以为关系计数结果设置别名，从而允许对同一关系进行多次计数：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1882,7 +1882,7 @@ echo $posts[0]->pending_comments_count;
 <a name="deferred-count-loading"></a>
 #### 延迟计数加载
 
-使用 `loadCount` 方法，您可以在父模型已经被获取后加载关系计数：
+使用 `loadCount` 方法，你可以在父模型已经被获取后加载关系计数：
 
 ```php
 $book = Book::first();
@@ -1890,7 +1890,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-如果您需要为计数查询设置额外的查询约束，可以传递一个以您希望计数的关系为键的数组。数组值应该是接收查询构建器实例的闭包：
+如果你需要为计数查询设置额外的查询约束，可以传递一个以你希望计数的关系为键的数组。数组值应该是接收查询构建器实例的闭包：
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -1901,7 +1901,7 @@ $book->loadCount(['reviews' => function (Builder $query) {
 <a name="relationship-counting-and-custom-select-statements"></a>
 #### 关系计数和自定义 Select 语句
 
-如果您将 `withCount` 与 `select` 语句结合使用，请确保在 `select` 方法之后调用 `withCount`：
+如果你将 `withCount` 与 `select` 语句结合使用，请确保在 `select` 方法之后调用 `withCount`：
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1924,7 +1924,7 @@ foreach ($posts as $post) {
 }
 ```
 
-如果您希望使用其他名称访问聚合函数的结果，可以指定自己的别名：
+如果你希望使用其他名称访问聚合函数的结果，可以指定自己的别名：
 
 ```php
 $posts = Post::withSum('comments as total_comments', 'votes')->get();
@@ -1942,7 +1942,7 @@ $post = Post::first();
 $post->loadSum('comments', 'votes');
 ```
 
-如果您将这些聚合方法与 `select` 语句结合使用，请确保在 `select` 方法之后调用聚合方法：
+如果你将这些聚合方法与 `select` 语句结合使用，请确保在 `select` 方法之后调用聚合方法：
 
 ```php
 $posts = Post::select(['title', 'body'])
@@ -1953,7 +1953,7 @@ $posts = Post::select(['title', 'body'])
 <a name="counting-related-models-on-morph-to-relationships"></a>
 ### 统计 Morph To 关系上的关联模型数量
 
-如果您希望预加载“morph to”关系，以及该关系可能返回的各种实体的关联模型计数，您可以将 `with` 方法与 `morphTo` 关系的 `morphWithCount` 方法结合使用。
+如果你希望预加载“morph to”关系，以及该关系可能返回的各种实体的关联模型计数，你可以将 `with` 方法与 `morphTo` 关系的 `morphWithCount` 方法结合使用。
 
 在本例中，假设 `Photo` 和 `Post` 模型可以创建 `ActivityFeed` 模型。我们将假设 `ActivityFeed` 模型定义了一个名为 `parentable` 的“morph to”关系，使我们能够为给定的 `ActivityFeed` 实例获取父 `Photo` 或 `Post` 模型。此外，假设 `Photo` 模型“拥有许多” `Tag` 模型，而 `Post` 模型“拥有许多” `Comment` 模型。
 
@@ -1974,7 +1974,7 @@ $activities = ActivityFeed::with([
 <a name="morph-to-deferred-count-loading"></a>
 #### 延迟计数加载
 
-假设我们已经获取了一组 `ActivityFeed` 模型，现在想为与活动馈送关联的各种 `parentable` 模型加载嵌套关系计数。您可以使用 `loadMorphCount` 方法来实现这一点：
+假设我们已经获取了一组 `ActivityFeed` 模型，现在想为与活动馈送关联的各种 `parentable` 模型加载嵌套关系计数。你可以使用 `loadMorphCount` 方法来实现这一点：
 
 ```php
 $activities = ActivityFeed::with('parentable')->get();
@@ -1988,7 +1988,7 @@ $activities->loadMorphCount('parentable', [
 <a name="eager-loading"></a>
 ## 预加载
 
-当将 Eloquent 关系作为属性访问时，关联模型是“延迟加载”的。这意味着关系数据实际上直到您第一次访问该属性时才会加载。但是，Eloquent 可以在您查询父模型时“预加载”关系。预加载缓解了“N + 1”查询问题。为了说明 N + 1 查询问题，考虑一个“属于” `Author` 模型的 `Book` 模型：
+当将 Eloquent 关系作为属性访问时，关联模型是“延迟加载”的。这意味着关系数据实际上直到你第一次访问该属性时才会加载。但是，Eloquent 可以在你查询父模型时“预加载”关系。预加载缓解了“N + 1”查询问题。为了说明 N + 1 查询问题，考虑一个“属于” `Author` 模型的 `Book` 模型：
 
 ```php
 <?php
@@ -2024,7 +2024,7 @@ foreach ($books as $book) {
 
 此循环将执行一次查询以获取数据库表中的所有书籍，然后为每本书执行另一次查询以获取该书的作者。因此，如果我们有 25 本书，上面的代码将运行 26 次查询：一次用于原始书籍，另外 25 次查询用于获取每本书的作者。
 
-幸运的是，我们可以使用预加载将此操作减少到仅两次查询。在构建查询时，您可以使用 `with` 方法指定应预加载哪些关系：
+幸运的是，我们可以使用预加载将此操作减少到仅两次查询。在构建查询时，你可以使用 `with` 方法指定应预加载哪些关系：
 
 ```php
 $books = Book::with('author')->get();
@@ -2045,7 +2045,7 @@ select * from authors where id in (1, 2, 3, 4, 5, ...)
 <a name="eager-loading-multiple-relationships"></a>
 #### 预加载多个关系
 
-有时您可能需要预加载几个不同的关系。为此，只需将关系数组传递给 `with` 方法：
+有时你可能需要预加载几个不同的关系。为此，只需将关系数组传递给 `with` 方法：
 
 ```php
 $books = Book::with(['author', 'publisher'])->get();
@@ -2054,13 +2054,13 @@ $books = Book::with(['author', 'publisher'])->get();
 <a name="nested-eager-loading"></a>
 #### 嵌套预加载
 
-要预加载关系的关系，您可以使用“点”语法。例如，让我们预加载所有书籍的作者以及作者的所有个人联系人：
+要预加载关系的关系，你可以使用“点”语法。例如，让我们预加载所有书籍的作者以及作者的所有个人联系人：
 
 ```php
 $books = Book::with('author.contacts')->get();
 ```
 
-或者，您可以通过向 `with` 方法提供嵌套数组来指定嵌套预加载的关系，这在预加载多个嵌套关系时很方便：
+或者，你可以通过向 `with` 方法提供嵌套数组来指定嵌套预加载的关系，这在预加载多个嵌套关系时很方便：
 
 ```php
 $books = Book::with([
@@ -2074,7 +2074,7 @@ $books = Book::with([
 <a name="nested-eager-loading-morphto-relationships"></a>
 #### 嵌套预加载 `morphTo` 关系
 
-如果您希望预加载一个 `morphTo` 关系，以及该关系可能返回的各种实体上的嵌套关系，您可以将 `with` 方法与 `morphTo` 关系的 `morphWith` 方法结合使用。为了帮助说明此方法，让我们考虑以下模型：
+如果你希望预加载一个 `morphTo` 关系，以及该关系可能返回的各种实体上的嵌套关系，你可以将 `with` 方法与 `morphTo` 关系的 `morphWith` 方法结合使用。为了帮助说明此方法，让我们考虑以下模型：
 
 ```php
 <?php
@@ -2114,19 +2114,19 @@ $activities = ActivityFeed::query()
 <a name="eager-loading-specific-columns"></a>
 #### 预加载特定列
 
-您可能并不总是需要所获取的关系中的每一列。因此，Eloquent 允许您指定希望获取关系的哪些列：
+你可能并不总是需要所获取的关系中的每一列。因此，Eloquent 允许你指定希望获取关系的哪些列：
 
 ```php
 $books = Book::with('author:id,name,book_id')->get();
 ```
 
 > [!WARNING]
-> 使用此功能时，您应始终在希望获取的列列表中包含 `id` 列以及任何相关的外键列。
+> 使用此功能时，你应始终在希望获取的列列表中包含 `id` 列以及任何相关的外键列。
 
 <a name="eager-loading-by-default"></a>
 #### 默认预加载
 
-有时您可能希望始终在获取模型时加载某些关系。要做到这一点，您可以在模型中定义一个 `$with` 属性：
+有时你可能希望始终在获取模型时加载某些关系。要做到这一点，你可以在模型中定义一个 `$with` 属性：
 
 ```php
 <?php
@@ -2163,13 +2163,13 @@ class Book extends Model
 }
 ```
 
-如果您想为单次查询从 `$with` 属性中移除某一项，可以使用 `without` 方法：
+如果你想为单次查询从 `$with` 属性中移除某一项，可以使用 `without` 方法：
 
 ```php
 $books = Book::without('author')->get();
 ```
 
-如果您想为单次查询覆盖 `$with` 属性中的所有项，可以使用 `withOnly` 方法：
+如果你想为单次查询覆盖 `$with` 属性中的所有项，可以使用 `withOnly` 方法：
 
 ```php
 $books = Book::withOnly('genre')->get();
@@ -2178,7 +2178,7 @@ $books = Book::withOnly('genre')->get();
 <a name="constraining-eager-loads"></a>
 ### 约束预加载
 
-有时您可能希望预加载一个关系，但同时为预加载查询指定额外的查询条件。您可以将关系数组传递给 `with` 方法来实现这一点，其中数组键是关系名称，数组值是向预加载查询添加额外约束的闭包：
+有时你可能希望预加载一个关系，但同时为预加载查询指定额外的查询条件。你可以将关系数组传递给 `with` 方法来实现这一点，其中数组键是关系名称，数组值是向预加载查询添加额外约束的闭包：
 
 ```php
 use App\Models\User;
@@ -2188,7 +2188,7 @@ $users = User::with(['posts' => function ($query) {
 }])->get();
 ```
 
-在本例中，Eloquent 只会预加载 `title` 列包含单词 `code` 的文章。您可以调用其他[查询构建器](/docs/{{version}}/queries)方法进一步自定义预加载操作：
+在本例中，Eloquent 只会预加载 `title` 列包含单词 `code` 的文章。你可以调用其他[查询构建器](/docs/{{version}}/queries)方法进一步自定义预加载操作：
 
 ```php
 $users = User::with(['posts' => function ($query) {
@@ -2199,7 +2199,7 @@ $users = User::with(['posts' => function ($query) {
 <a name="constraining-eager-loading-of-morph-to-relationships"></a>
 #### 约束 `morphTo` 关系的预加载
 
-如果您正在预加载 `morphTo` 关系，Eloquent 将运行多个查询来获取每种类型的关联模型。您可以使用 `MorphTo` 关系的 `constrain` 方法为每个查询添加额外约束：
+如果你正在预加载 `morphTo` 关系，Eloquent 将运行多个查询来获取每种类型的关联模型。你可以使用 `MorphTo` 关系的 `constrain` 方法为每个查询添加额外约束：
 
 ```php
 use Illuminate\Database\Eloquent\Relations\MorphTo;
@@ -2221,7 +2221,7 @@ $comments = Comment::with(['commentable' => function (MorphTo $morphTo) {
 <a name="constraining-eager-loads-with-relationship-existence"></a>
 #### 结合关系存在性约束预加载
 
-有时您可能会发现自己需要在检查关系是否存在的同时，基于相同条件加载该关系。例如，您可能希望只获取具有匹配给定查询条件的子 `Post` 模型的 `User` 模型，同时预加载匹配的文章。您可以使用 `withWhereHas` 方法来实现这一点：
+有时你可能会发现自己需要在检查关系是否存在的同时，基于相同条件加载该关系。例如，你可能希望只获取具有匹配给定查询条件的子 `Post` 模型的 `User` 模型，同时预加载匹配的文章。你可以使用 `withWhereHas` 方法来实现这一点：
 
 ```php
 use App\Models\User;
@@ -2234,7 +2234,7 @@ $users = User::withWhereHas('posts', function ($query) {
 <a name="lazy-eager-loading"></a>
 ### 延迟预加载
 
-有时您可能需要在父模型已经被获取之后预加载关系。例如，如果您需要动态决定是否加载关联模型，这可能很有用：
+有时你可能需要在父模型已经被获取之后预加载关系。例如，如果你需要动态决定是否加载关联模型，这可能很有用：
 
 ```php
 use App\Models\Book;
@@ -2246,7 +2246,7 @@ if ($condition) {
 }
 ```
 
-如果您需要为预加载查询设置额外的查询约束，可以传递一个以您希望加载的关系为键的数组。数组值应该是接收查询实例的闭包实例：
+如果你需要为预加载查询设置额外的查询约束，可以传递一个以你希望加载的关系为键的数组。数组值应该是接收查询实例的闭包实例：
 
 ```php
 $author->load(['books' => function ($query) {
@@ -2263,7 +2263,7 @@ $book->loadMissing('author');
 <a name="nested-lazy-eager-loading-morphto"></a>
 #### 嵌套延迟预加载和 `morphTo`
 
-如果您希望预加载一个 `morphTo` 关系，以及该关系可能返回的各种实体上的嵌套关系，您可以使用 `loadMorph` 方法。
+如果你希望预加载一个 `morphTo` 关系，以及该关系可能返回的各种实体上的嵌套关系，你可以使用 `loadMorph` 方法。
 
 此方法接受 `morphTo` 关系的名称作为其第一个参数，以及模型 / 关系对的数组作为其第二个参数。为了帮助说明此方法，让我们考虑以下模型：
 
@@ -2302,7 +2302,7 @@ $activities = ActivityFeed::with('parentable')
 <a name="automatic-eager-loading"></a>
 ### 自动预加载
 
-在许多情况下，Laravel 可以自动预加载您访问的关系。要启用自动预加载，您应该在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用 `Model::automaticallyEagerLoadRelationships` 方法：
+在许多情况下，Laravel 可以自动预加载你访问的关系。要启用自动预加载，你应该在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用 `Model::automaticallyEagerLoadRelationships` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2316,7 +2316,7 @@ public function boot(): void
 }
 ```
 
-启用此功能后，Laravel 将尝试自动加载您访问的任何尚未加载的关系。例如，考虑以下场景：
+启用此功能后，Laravel 将尝试自动加载你访问的任何尚未加载的关系。例如，考虑以下场景：
 
 ```php
 use App\Models\User;
@@ -2332,9 +2332,9 @@ foreach ($users as $user) {
 }
 ```
 
-通常，上面的代码将为每个用户执行一次查询以获取其文章，并为每篇文章执行一次查询以获取其评论。但是，当启用了 `automaticallyEagerLoadRelationships` 功能时，当您尝试访问任何已获取用户的文章时，Laravel 将自动[延迟预加载](#lazy-eager-loading)用户集合中所有用户的文章。同样，当您尝试访问任何已获取文章的评论时，所有最初获取的文章的评论都将被延迟预加载。
+通常，上面的代码将为每个用户执行一次查询以获取其文章，并为每篇文章执行一次查询以获取其评论。但是，当启用了 `automaticallyEagerLoadRelationships` 功能时，当你尝试访问任何已获取用户的文章时，Laravel 将自动[延迟预加载](#lazy-eager-loading)用户集合中所有用户的文章。同样，当你尝试访问任何已获取文章的评论时，所有最初获取的文章的评论都将被延迟预加载。
 
-如果您不想全局启用自动预加载，您仍然可以通过在集合上调用 `withRelationshipAutoloading` 方法来为单个 Eloquent 集合实例启用此功能：
+如果你不想全局启用自动预加载，你仍然可以通过在集合上调用 `withRelationshipAutoloading` 方法来为单个 Eloquent 集合实例启用此功能：
 
 ```php
 $users = User::where('vip', true)->get();
@@ -2345,9 +2345,9 @@ return $users->withRelationshipAutoloading();
 <a name="preventing-lazy-loading"></a>
 ### 防止延迟加载
 
-如前所述，预加载关系通常可以为您的应用程序带来显著的性能优势。因此，如果您愿意，可以指示 Laravel 始终阻止关系的延迟加载。要实现这一点，您可以调用 Eloquent 模型基类提供的 `preventLazyLoading` 方法。通常，您应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用此方法。
+如前所述，预加载关系通常可以为你的应用程序带来显著的性能优势。因此，如果你愿意，可以指示 Laravel 始终阻止关系的延迟加载。要实现这一点，你可以调用 Eloquent 模型基类提供的 `preventLazyLoading` 方法。通常，你应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用此方法。
 
-`preventLazyLoading` 方法接受一个可选的布尔参数，指示是否应阻止延迟加载。例如，您可能希望仅在非生产环境中禁用延迟加载，以便即使生产代码中意外存在延迟加载的关系，生产环境也能继续正常运行：
+`preventLazyLoading` 方法接受一个可选的布尔参数，指示是否应阻止延迟加载。例如，你可能希望仅在非生产环境中禁用延迟加载，以便即使生产代码中意外存在延迟加载的关系，生产环境也能继续正常运行：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -2361,9 +2361,9 @@ public function boot(): void
 }
 ```
 
-阻止延迟加载后，当您的应用程序尝试延迟加载任何 Eloquent 关系时，Eloquent 将抛出 `Illuminate\Database\LazyLoadingViolationException` 异常。
+阻止延迟加载后，当你的应用程序尝试延迟加载任何 Eloquent 关系时，Eloquent 将抛出 `Illuminate\Database\LazyLoadingViolationException` 异常。
 
-您可以使用 `handleLazyLoadingViolationUsing` 方法自定义延迟加载违规的行为。例如，使用此方法，您可以指示延迟加载违规仅记录日志，而不是通过异常中断应用程序的执行：
+你可以使用 `handleLazyLoadingViolationUsing` 方法自定义延迟加载违规的行为。例如，使用此方法，你可以指示延迟加载违规仅记录日志，而不是通过异常中断应用程序的执行：
 
 ```php
 Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation) {
@@ -2379,7 +2379,7 @@ Model::handleLazyLoadingViolationUsing(function (Model $model, string $relation)
 <a name="the-save-method"></a>
 ### `save` 方法
 
-Eloquent 提供了便捷的方法来向关系添加新模型。例如，您可能需要向文章添加一条新评论。您不必在 `Comment` 模型上手动设置 `post_id` 属性，而是可以使用关系的 `save` 方法插入评论：
+Eloquent 提供了便捷的方法来向关系添加新模型。例如，你可能需要向文章添加一条新评论。你不必在 `Comment` 模型上手动设置 `post_id` 属性，而是可以使用关系的 `save` 方法插入评论：
 
 ```php
 use App\Models\Comment;
@@ -2394,7 +2394,7 @@ $post->comments()->save($comment);
 
 请注意，我们没有将 `comments` 关系作为动态属性访问。相反，我们调用了 `comments` 方法来获取关系的实例。`save` 方法将自动向新的 `Comment` 模型添加适当的 `post_id` 值。
 
-如果您需要保存多个关联模型，可以使用 `saveMany` 方法：
+如果你需要保存多个关联模型，可以使用 `saveMany` 方法：
 
 ```php
 $post = Post::find(1);
@@ -2405,7 +2405,7 @@ $post->comments()->saveMany([
 ]);
 ```
 
-`save` 和 `saveMany` 方法将持久化给定的模型实例，但不会将新持久化的模型添加到父模型上已加载的任何内存关系。如果您计划在使用 `save` 或 `saveMany` 方法后访问关系，您可能希望使用 `refresh` 方法重新加载模型及其关系：
+`save` 和 `saveMany` 方法将持久化给定的模型实例，但不会将新持久化的模型添加到父模型上已加载的任何内存关系。如果你计划在使用 `save` 或 `saveMany` 方法后访问关系，你可能希望使用 `refresh` 方法重新加载模型及其关系：
 
 ```php
 $post->comments()->save($comment);
@@ -2419,7 +2419,7 @@ $post->comments;
 <a name="the-push-method"></a>
 #### 递归保存模型和关系
 
-如果您希望 `save` 模型及其所有关联关系，可以使用 `push` 方法。在此示例中，`Post` 模型将被保存，其评论和评论的作者也将被保存：
+如果你希望 `save` 模型及其所有关联关系，可以使用 `push` 方法。在此示例中，`Post` 模型将被保存，其评论和评论的作者也将被保存：
 
 ```php
 $post = Post::find(1);
@@ -2439,7 +2439,7 @@ $post->pushQuietly();
 <a name="the-create-method"></a>
 ### `create` 方法
 
-除了 `save` 和 `saveMany` 方法之外，您还可以使用 `create` 方法，它接受属性数组、创建模型并将其插入数据库。`save` 和 `create` 的区别在于 `save` 接受完整的 Eloquent 模型实例，而 `create` 接受纯 PHP `array`。新创建的模型将由 `create` 方法返回：
+除了 `save` 和 `saveMany` 方法之外，你还可以使用 `create` 方法，它接受属性数组、创建模型并将其插入数据库。`save` 和 `create` 的区别在于 `save` 接受完整的 Eloquent 模型实例，而 `create` 接受纯 PHP `array`。新创建的模型将由 `create` 方法返回：
 
 ```php
 use App\Models\Post;
@@ -2451,7 +2451,7 @@ $comment = $post->comments()->create([
 ]);
 ```
 
-您可以使用 `createMany` 方法创建多个关联模型：
+你可以使用 `createMany` 方法创建多个关联模型：
 
 ```php
 $post = Post::find(1);
@@ -2477,7 +2477,7 @@ $user->posts()->createManyQuietly([
 ]);
 ```
 
-您还可以使用 `findOrNew`、`firstOrNew`、`firstOrCreate` 和 `updateOrCreate` 方法来[在关系上创建和更新模型](/docs/{{version}}/eloquent#upserts)。
+你还可以使用 `findOrNew`、`firstOrNew`、`firstOrCreate` 和 `updateOrCreate` 方法来[在关系上创建和更新模型](/docs/{{version}}/eloquent#upserts)。
 
 > [!NOTE]
 > 在使用 `create` 方法之前，请务必查看[批量赋值](/docs/{{version}}/eloquent#mass-assignment)文档。
@@ -2485,7 +2485,7 @@ $user->posts()->createManyQuietly([
 <a name="updating-belongs-to-relationships"></a>
 ### Belongs To 关系
 
-如果您希望将子模型分配给新的父模型，可以使用 `associate` 方法。在此示例中，`User` 模型定义了一个指向 `Account` 模型的 `belongsTo` 关系。`associate` 方法将在子模型上设置外键：
+如果你希望将子模型分配给新的父模型，可以使用 `associate` 方法。在此示例中，`User` 模型定义了一个指向 `Account` 模型的 `belongsTo` 关系。`associate` 方法将在子模型上设置外键：
 
 ```php
 use App\Models\Account;
@@ -2511,7 +2511,7 @@ $user->save();
 <a name="attaching-detaching"></a>
 #### 附加 / 分离
 
-Eloquent 还提供了使处理多对多关系更加便捷的方法。例如，假设一个用户可以拥有许多角色，而一个角色也可以拥有许多用户。您可以使用 `attach` 方法通过在关系的中间表中插入一条记录来将角色附加到用户：
+Eloquent 还提供了使处理多对多关系更加便捷的方法。例如，假设一个用户可以拥有许多角色，而一个角色也可以拥有许多用户。你可以使用 `attach` 方法通过在关系的中间表中插入一条记录来将角色附加到用户：
 
 ```php
 use App\Models\User;
@@ -2521,7 +2521,7 @@ $user = User::find(1);
 $user->roles()->attach($roleId);
 ```
 
-将关系附加到模型时，您还可以传递要插入中间表的额外数据数组：
+将关系附加到模型时，你还可以传递要插入中间表的额外数据数组：
 
 ```php
 $user->roles()->attach($roleId, ['expires' => $expires]);
@@ -2553,25 +2553,25 @@ $user->roles()->attach([
 <a name="syncing-associations"></a>
 #### 同步关联
 
-您还可以使用 `sync` 方法构建多对多关联。`sync` 方法接受要放置在中间表中的 ID 数组。不在给定数组中的任何 ID 都将从中间表中移除。因此，此操作完成后，中间表中将只存在给定数组中的 ID：
+你还可以使用 `sync` 方法构建多对多关联。`sync` 方法接受要放置在中间表中的 ID 数组。不在给定数组中的任何 ID 都将从中间表中移除。因此，此操作完成后，中间表中将只存在给定数组中的 ID：
 
 ```php
 $user->roles()->sync([1, 2, 3]);
 ```
 
-您还可以随 ID 一起传递额外的中间表值：
+你还可以随 ID 一起传递额外的中间表值：
 
 ```php
 $user->roles()->sync([1 => ['expires' => true], 2, 3]);
 ```
 
-如果您希望为每个同步的模型 ID 插入相同的中间表值，可以使用 `syncWithPivotValues` 方法：
+如果你希望为每个同步的模型 ID 插入相同的中间表值，可以使用 `syncWithPivotValues` 方法：
 
 ```php
 $user->roles()->syncWithPivotValues([1, 2, 3], ['active' => true]);
 ```
 
-如果您不想分离给定数组中缺失的现有 ID，可以使用 `syncWithoutDetaching` 方法：
+如果你不想分离给定数组中缺失的现有 ID，可以使用 `syncWithoutDetaching` 方法：
 
 ```php
 $user->roles()->syncWithoutDetaching([1, 2, 3]);
@@ -2586,7 +2586,7 @@ $user->roles()->syncWithoutDetaching([1, 2, 3]);
 $user->roles()->toggle([1, 2, 3]);
 ```
 
-您还可以随 ID 一起传递额外的中间表值：
+你还可以随 ID 一起传递额外的中间表值：
 
 ```php
 $user->roles()->toggle([
@@ -2609,7 +2609,7 @@ $user->roles()->syncOrFail([1, 2, 3]);
 <a name="updating-a-record-on-the-intermediate-table"></a>
 #### 更新中间表上的记录
 
-如果您需要更新关系的中间表中的现有行，可以使用 `updateExistingPivot` 方法。此方法接受中间记录外键和要更新的属性数组：
+如果你需要更新关系的中间表中的现有行，可以使用 `updateExistingPivot` 方法。此方法接受中间记录外键和要更新的属性数组：
 
 ```php
 $user = User::find(1);
@@ -2624,7 +2624,7 @@ $user->roles()->updateExistingPivot($roleId, [
 
 当模型定义了到另一个模型的 `belongsTo` 或 `belongsToMany` 关系（例如属于 `Post` 的 `Comment`）时，有时在子模型更新时更新父模型的时间戳会很有帮助。
 
-例如，当 `Comment` 模型更新时，您可能希望自动“触碰”所属 `Post` 的 `updated_at` 时间戳，使其设置为当前日期和时间。要实现这一点，您可以在子模型上使用 `Touches` 属性，其中包含在子模型更新时应更新其 `updated_at` 时间戳的关系名称：
+例如，当 `Comment` 模型更新时，你可能希望自动“触碰”所属 `Post` 的 `updated_at` 时间戳，使其设置为当前日期和时间。要实现这一点，你可以在子模型上使用 `Touches` 属性，其中包含在子模型更新时应更新其 `updated_at` 时间戳的关系名称：
 
 ```php
 <?php

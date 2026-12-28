@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 提供了一个流畅的图像处理 API，让您可以使用框架中通用的同样富有表现力的约定来调整、裁剪、编码和存储图像。Laravel 的图像功能由 [Intervention Image](https://image.intervention.io/) 驱动，并支持 GD 和 Imagick PHP 扩展。
+Laravel 提供了一个流畅的图像处理 API，让你可以使用框架中通用的同样富有表现力的约定来调整、裁剪、编码和存储图像。Laravel 的图像功能由 [Intervention Image](https://image.intervention.io/) 驱动，并支持 GD 和 Imagick PHP 扩展。
 
 图像 API 在处理上传的文件、存储在 Laravel [文件系统磁盘](/docs/{{version}}/filesystem) 上的文件、本地文件、远程 URL 或原始图像字节时非常有用：
 
@@ -46,18 +46,18 @@ $path = Image::fromStorage('avatars/photo.jpg', 'public')
 composer require intervention/image:^4.0
 ```
 
-您还应确保您的 PHP 安装已安装 GD 或 Imagick 扩展，具体取决于您的应用程序将使用哪个驱动程序。
+你还应确保你的 PHP 安装已安装 GD 或 Imagick 扩展，具体取决于你的应用程序将使用哪个驱动程序。
 
 <a name="configuration"></a>
 ### 配置
 
-Laravel 的图像配置文件位于 `config/images.php`。如果您的应用程序没有 `images` 配置文件，您可以使用 `config:publish` Artisan 命令发布它：
+Laravel 的图像配置文件位于 `config/images.php`。如果你的应用程序没有 `images` 配置文件，你可以使用 `config:publish` Artisan 命令发布它：
 
 ```shell
 php artisan config:publish images
 ```
 
-图像配置文件允许您指定应用程序的默认图像驱动程序。您还可以使用 `IMAGE_DRIVER` 环境变量指定默认驱动程序。支持的驱动程序有 `gd` 和 `imagick`：
+图像配置文件允许你指定应用程序的默认图像驱动程序。你还可以使用 `IMAGE_DRIVER` 环境变量指定默认驱动程序。支持的驱动程序有 `gd` 和 `imagick`：
 
 ```ini
 IMAGE_DRIVER=imagick
@@ -71,7 +71,7 @@ IMAGE_DRIVER=imagick
 <a name="uploaded-files"></a>
 ### 上传的文件
 
-您可以使用 `image` 方法从传入的请求中检索上传的图像。该方法为上传的文件返回 `Illuminate\Image\Image` 实例，如果文件不存在则返回 `null`：
+你可以使用 `image` 方法从传入的请求中检索上传的图像。该方法为上传的文件返回 `Illuminate\Image\Image` 实例，如果文件不存在则返回 `null`：
 
 ```php
 use Illuminate\Http\Request;
@@ -88,7 +88,7 @@ Route::post('/avatar', function (Request $request) {
 });
 ```
 
-或者，您可以使用 `fromUpload` 方法从 `Illuminate\Http\UploadedFile` 实例创建图像实例：
+或者，你可以使用 `fromUpload` 方法从 `Illuminate\Http\UploadedFile` 实例创建图像实例：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -96,7 +96,7 @@ use Illuminate\Support\Facades\Image;
 $image = Image::fromUpload($request->file('avatar'));
 ```
 
-当从上传的文件创建图像时，您可以使用 `file` 方法检索底层的上传文件：
+当从上传的文件创建图像时，你可以使用 `file` 方法检索底层的上传文件：
 
 ```php
 $file = $image->file();
@@ -105,7 +105,7 @@ $file = $image->file();
 <a name="storage-files"></a>
 ### 存储文件
 
-您可以使用 `fromStorage` 方法从存储在应用程序某个[文件系统磁盘](/docs/{{version}}/filesystem)上的文件创建图像实例。第一个参数是文件的路径，第二个参数是磁盘名称：
+你可以使用 `fromStorage` 方法从存储在应用程序某个[文件系统磁盘](/docs/{{version}}/filesystem)上的文件创建图像实例。第一个参数是文件的路径，第二个参数是磁盘名称：
 
 ```php
 use Illuminate\Support\Facades\Image;
@@ -113,7 +113,7 @@ use Illuminate\Support\Facades\Image;
 $image = Image::fromStorage('avatars/photo.jpg', disk: 'public');
 ```
 
-您还可以使用 `image` 方法直接从文件系统磁盘实例创建图像实例：
+你还可以使用 `image` 方法直接从文件系统磁盘实例创建图像实例：
 
 ```php
 use Illuminate\Support\Facades\Storage;
@@ -152,7 +152,7 @@ $image = $request->image('avatar')
 <a name="resizing-images"></a>
 ### 调整图像尺寸
 
-`resize` 方法将图像调整为给定的尺寸。您可以同时提供宽度和高度，也可以使用命名参数只提供其中一个尺寸：
+`resize` 方法将图像调整为给定的尺寸。你可以同时提供宽度和高度，也可以使用命名参数只提供其中一个尺寸：
 
 ```php
 $image = $image->resize(800, 600);
@@ -182,9 +182,9 @@ $image = $image->contain(400, 400, '#ffffff');
 $image = $image->contain(400, 400, 'dominant');
 ```
 
-您可以指定 `dominant` 作为背景色，以使用图像的主色调填充空白区域。
+你可以指定 `dominant` 作为背景色，以使用图像的主色调填充空白区域。
 
-您可以使用 `crop` 方法裁剪图像。前两个参数是所需的宽度和高度，可选的第三个和第四个参数指定裁剪的 `x` 和 `y` 坐标：
+你可以使用 `crop` 方法裁剪图像。前两个参数是所需的宽度和高度，可选的第三个和第四个参数指定裁剪的 `x` 和 `y` 坐标：
 
 ```php
 $image = $image->crop(300, 200);
@@ -213,7 +213,7 @@ $image = $image->flipHorizontally();
 <a name="conditional-transformations"></a>
 #### 条件转换
 
-图像实例支持 Laravel 的 `Conditionable` trait，允许您使用 `when` 和 `unless` 方法有条件地应用转换：
+图像实例支持 Laravel 的 `Conditionable` trait，允许你使用 `when` 和 `unless` 方法有条件地应用转换：
 
 ```php
 $image = $request->image('avatar')
@@ -224,7 +224,7 @@ $image = $request->image('avatar')
 <a name="encoding-images"></a>
 ## 编码图像
 
-默认情况下，处理后的图像使用其原始格式编码。但是，您可以在检索或存储图像之前将其转换为其他受支持的格式：
+默认情况下，处理后的图像使用其原始格式编码。但是，你可以在检索或存储图像之前将其转换为其他受支持的格式：
 
 ```php
 $image = $image->toWebp();
@@ -236,7 +236,7 @@ $image = $image->toAvif();
 $image = $image->toBmp();
 ```
 
-您可以使用 `quality` 方法设置输出质量。质量将被限制在 `1` 到 `100` 之间：
+你可以使用 `quality` 方法设置输出质量。质量将被限制在 `1` 到 `100` 之间：
 
 ```php
 $image = $image->toWebp()->quality(80);
@@ -250,7 +250,7 @@ $image = $image->optimize();
 $image = $image->optimize(format: 'jpg', quality: 85);
 ```
 
-您可以以字节字符串、base64 编码字符串或 data URI 的形式检索处理后的图像内容：
+你可以以字节字符串、base64 编码字符串或 data URI 的形式检索处理后的图像内容：
 
 ```php
 $bytes = $image->toBytes();
@@ -279,7 +279,7 @@ $path = $request->image('avatar')
     ->store(path: 'avatars', disk: 's3');
 ```
 
-您可以使用 `storeAs` 方法指定存储的文件名：
+你可以使用 `storeAs` 方法指定存储的文件名：
 
 ```php
 $path = $request->image('avatar')
@@ -304,7 +304,7 @@ $path = $request->image('avatar')
 <a name="inspecting-images"></a>
 ## 检查图像
 
-您可以使用以下方法检索图像的 MIME 类型、扩展名、尺寸、宽度、高度和主色调：
+你可以使用以下方法检索图像的 MIME 类型、扩展名、尺寸、宽度、高度和主色调：
 
 ```php
 $mimeType = $image->mimeType();
@@ -325,7 +325,7 @@ $dominantColor = $image->dominantColor();
 <a name="custom-image-drivers"></a>
 ### 自定义图像驱动程序
 
-Laravel 的图像管理器继承自 Laravel 的基础 `Illuminate\Support\Manager` 类。这意味着您可以使用图像管理器和 `Image` 门面上可用的 `extend` 方法来注册自定义图像驱动程序。
+Laravel 的图像管理器继承自 Laravel 的基础 `Illuminate\Support\Manager` 类。这意味着你可以使用图像管理器和 `Image` 门面上可用的 `extend` 方法来注册自定义图像驱动程序。
 
 自定义图像驱动程序应实现 `Illuminate\Contracts\Image\Driver` 接口。`process` 方法接收原始图像内容和应应用于图像的按顺序排列的 `Illuminate\Image\ImagePipeline`，并应返回处理后的图像字节。`dimensions` 方法应返回图像的宽度和高度，而 `dominantColor` 方法应以十六进制字符串返回图像的平均颜色：
 
@@ -381,7 +381,7 @@ class VipsDriver implements Driver
 }
 ```
 
-实现自定义驱动程序后，您可以使用 `Image` 门面的 `extend` 方法注册它。通常，这应在服务提供者的 `boot` 方法中完成。如果您的应用程序使用队列 worker，请使用 `Image::resolved()` 注册自定义驱动程序，以便在任务之间刷新作用域实例后重新应用它们：
+实现自定义驱动程序后，你可以使用 `Image` 门面的 `extend` 方法注册它。通常，这应在服务提供者的 `boot` 方法中完成。如果你的应用程序使用队列 worker，请使用 `Image::resolved()` 注册自定义驱动程序，以便在任务之间刷新作用域实例后重新应用它们：
 
 
 ```php
@@ -403,7 +403,7 @@ public function boot(): void
 }
 ```
 
-注册驱动程序后，您可以使用 `using` 方法为特定图像使用它：
+注册驱动程序后，你可以使用 `using` 方法为特定图像使用它：
 
 ```php
 $image = $request->image('avatar')
@@ -411,7 +411,7 @@ $image = $request->image('avatar')
     ->cover(400, 400);
 ```
 
-您还可以使用应用程序的 `config/images.php` 配置文件中的 `default` 选项或 `IMAGE_DRIVER` 环境变量，将自定义驱动程序配置为应用程序的默认图像驱动程序：
+你还可以使用应用程序的 `config/images.php` 配置文件中的 `default` 选项或 `IMAGE_DRIVER` 环境变量，将自定义驱动程序配置为应用程序的默认图像驱动程序：
 
 ```ini
 IMAGE_DRIVER=vips
@@ -439,7 +439,7 @@ class Pixelate implements Transformation
 }
 ```
 
-接下来，使用 `Image` 门面的 `transformUsing` 方法为转换和驱动程序注册处理器。通常，这应在服务提供者的 `boot` 方法中完成。如果您的应用程序使用队列 worker，请使用 `Image::resolved()` 注册转换处理器，以便在任务之间刷新作用域实例后重新应用它们：
+接下来，使用 `Image` 门面的 `transformUsing` 方法为转换和驱动程序注册处理器。通常，这应在服务提供者的 `boot` 方法中完成。如果你的应用程序使用队列 worker，请使用 `Image::resolved()` 注册转换处理器，以便在任务之间刷新作用域实例后重新应用它们：
 
 ```php
 use App\Images\Transformations\Pixelate;
@@ -454,7 +454,7 @@ Image::resolved(function (ImageManager $images) {
 });
 ```
 
-注册转换处理器后，您可以将该转换应用于图像：
+注册转换处理器后，你可以将该转换应用于图像：
 
 ```php
 use App\Images\Transformations\Pixelate;

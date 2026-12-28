@@ -32,7 +32,7 @@ Laravel 的 `Illuminate\Http\Request` 类提供了一种面向对象的方式来
 <a name="accessing-the-request"></a>
 ### 访问请求
 
-要通过依赖注入获取当前 HTTP 请求的实例，您应该在路由闭包或控制器方法上类型提示 `Illuminate\Http\Request` 类。传入的请求实例将由 Laravel [服务容器](/docs/{{version}}/container)自动注入：
+要通过依赖注入获取当前 HTTP 请求的实例，你应该在路由闭包或控制器方法上类型提示 `Illuminate\Http\Request` 类。传入的请求实例将由 Laravel [服务容器](/docs/{{version}}/container)自动注入：
 
 ```php
 <?php
@@ -58,7 +58,7 @@ class UserController extends Controller
 }
 ```
 
-如前所述，您也可以在路由闭包上类型提示 `Illuminate\Http\Request` 类。当闭包执行时，服务容器会自动将传入的请求注入到闭包中：
+如前所述，你也可以在路由闭包上类型提示 `Illuminate\Http\Request` 类。当闭包执行时，服务容器会自动将传入的请求注入到闭包中：
 
 ```php
 use Illuminate\Http\Request;
@@ -71,7 +71,7 @@ Route::get('/', function (Request $request) {
 <a name="dependency-injection-route-parameters"></a>
 #### 依赖注入与路由参数
 
-如果您的控制器方法还期望从路由参数获取输入，您应该将路由参数列在其他依赖项之后。例如，如果您的路由定义如下：
+如果你的控制器方法还期望从路由参数获取输入，你应该将路由参数列在其他依赖项之后。例如，如果你的路由定义如下：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -79,7 +79,7 @@ use App\Http\Controllers\UserController;
 Route::put('/user/{id}', [UserController::class, 'update']);
 ```
 
-您仍然可以通过如下方式定义控制器方法来类型提示 `Illuminate\Http\Request` 并访问 `id` 路由参数：
+你仍然可以通过如下方式定义控制器方法来类型提示 `Illuminate\Http\Request` 并访问 `id` 路由参数：
 
 ```php
 <?php
@@ -120,7 +120,7 @@ $uri = $request->path();
 <a name="inspecting-the-request-path"></a>
 #### 检查请求路径 / 路由
 
-`is` 方法允许您验证传入的请求路径是否匹配给定的模式。使用此方法时，您可以使用 `*` 字符作为通配符：
+`is` 方法允许你验证传入的请求路径是否匹配给定的模式。使用此方法时，你可以使用 `*` 字符作为通配符：
 
 ```php
 if ($request->is('admin/*')) {
@@ -128,7 +128,7 @@ if ($request->is('admin/*')) {
 }
 ```
 
-使用 `routeIs` 方法，您可以确定传入请求是否匹配了[命名路由](/docs/{{version}}/routing#named-routes)：
+使用 `routeIs` 方法，你可以确定传入请求是否匹配了[命名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 if ($request->routeIs('admin.*')) {
@@ -139,7 +139,7 @@ if ($request->routeIs('admin.*')) {
 <a name="retrieving-the-request-url"></a>
 #### 获取请求 URL
 
-要获取传入请求的完整 URL，您可以使用 `url` 或 `fullUrl` 方法。`url` 方法将返回不带查询字符串的 URL，而 `fullUrl` 方法则包含查询字符串：
+要获取传入请求的完整 URL，你可以使用 `url` 或 `fullUrl` 方法。`url` 方法将返回不带查询字符串的 URL，而 `fullUrl` 方法则包含查询字符串：
 
 ```php
 $url = $request->url();
@@ -147,13 +147,13 @@ $url = $request->url();
 $urlWithQueryString = $request->fullUrl();
 ```
 
-如果您想将查询字符串数据追加到当前 URL，可以调用 `fullUrlWithQuery` 方法。此方法将给定的查询字符串变量数组与当前查询字符串合并：
+如果你想将查询字符串数据追加到当前 URL，可以调用 `fullUrlWithQuery` 方法。此方法将给定的查询字符串变量数组与当前查询字符串合并：
 
 ```php
 $request->fullUrlWithQuery(['type' => 'phone']);
 ```
 
-如果您想获取不包含给定查询字符串参数的当前 URL，可以使用 `fullUrlWithoutQuery` 方法：
+如果你想获取不包含给定查询字符串参数的当前 URL，可以使用 `fullUrlWithoutQuery` 方法：
 
 ```php
 $request->fullUrlWithoutQuery(['type']);
@@ -162,7 +162,7 @@ $request->fullUrlWithoutQuery(['type']);
 <a name="retrieving-the-request-host"></a>
 #### 获取请求主机
 
-您可以通过 `host`、`httpHost` 和 `schemeAndHttpHost` 方法获取传入请求的“主机”：
+你可以通过 `host`、`httpHost` 和 `schemeAndHttpHost` 方法获取传入请求的“主机”：
 
 ```php
 // http://localhost:8000
@@ -174,7 +174,7 @@ $request->schemeAndHttpHost(); // http://localhost:8000
 <a name="retrieving-the-request-method"></a>
 #### 获取请求方法
 
-`method` 方法将返回请求的 HTTP 动词。您可以使用 `isMethod` 方法验证 HTTP 动词是否匹配给定字符串：
+`method` 方法将返回请求的 HTTP 动词。你可以使用 `isMethod` 方法验证 HTTP 动词是否匹配给定字符串：
 
 ```php
 $method = $request->method();
@@ -187,7 +187,7 @@ if ($request->isMethod('post')) {
 <a name="request-headers"></a>
 ### 请求标头
 
-您可以使用 `header` 方法从 `Illuminate\Http\Request` 实例获取请求标头。如果请求中不存在该标头，将返回 `null`。不过，`header` 方法接受一个可选的第二参数，当请求中不存在该标头时将返回该参数：
+你可以使用 `header` 方法从 `Illuminate\Http\Request` 实例获取请求标头。如果请求中不存在该标头，将返回 `null`。不过，`header` 方法接受一个可选的第二参数，当请求中不存在该标头时将返回该参数：
 
 ```php
 $value = $request->header('X-Header-Name');
@@ -212,13 +212,13 @@ $token = $request->bearerToken();
 <a name="request-ip-address"></a>
 ### 请求 IP 地址
 
-`ip` 方法可用于获取向您的应用程序发出请求的客户端的 IP 地址：
+`ip` 方法可用于获取向你的应用程序发出请求的客户端的 IP 地址：
 
 ```php
 $ipAddress = $request->ip();
 ```
 
-如果您想获取 IP 地址数组（包括由代理转发的所有客户端 IP 地址），可以使用 `ips` 方法。“原始”客户端 IP 地址将位于数组末尾：
+如果你想获取 IP 地址数组（包括由代理转发的所有客户端 IP 地址），可以使用 `ips` 方法。“原始”客户端 IP 地址将位于数组末尾：
 
 ```php
 $ipAddresses = $request->ips();
@@ -243,13 +243,13 @@ if ($request->accepts(['text/html', 'application/json'])) {
 }
 ```
 
-您可以使用 `prefers` 方法来确定给定内容类型数组中请求最偏好哪一种内容类型。如果请求不接受提供的任何内容类型，将返回 `null`：
+你可以使用 `prefers` 方法来确定给定内容类型数组中请求最偏好哪一种内容类型。如果请求不接受提供的任何内容类型，将返回 `null`：
 
 ```php
 $preferred = $request->prefers(['text/html', 'application/json']);
 ```
 
-由于许多应用程序只提供 HTML 或 JSON，您可以使用 `expectsJson` 方法快速确定传入请求是否期望 JSON 响应：
+由于许多应用程序只提供 HTML 或 JSON，你可以使用 `expectsJson` 方法快速确定传入请求是否期望 JSON 响应：
 
 ```php
 if ($request->expectsJson()) {
@@ -257,7 +257,7 @@ if ($request->expectsJson()) {
 }
 ```
 
-如果您需要确定请求是特别偏好 Markdown，还是在其他内容类型中接受 Markdown（例如在为 AI 智能体或其他消费 Markdown 响应的客户端提供服务时），您可以使用 `wantsMarkdown` 和 `acceptsMarkdown` 方法：
+如果你需要确定请求是特别偏好 Markdown，还是在其他内容类型中接受 Markdown（例如在为 AI 智能体或其他消费 Markdown 响应的客户端提供服务时），你可以使用 `wantsMarkdown` 和 `acceptsMarkdown` 方法：
 
 ```php
 if ($request->wantsMarkdown()) {
@@ -272,14 +272,14 @@ if ($request->acceptsMarkdown()) {
 <a name="psr7-requests"></a>
 ### PSR-7 请求
 
-[PSR-7 标准](https://www.php-fig.org/psr/psr-7/) 规定了 HTTP 消息（包括请求和响应）的接口。如果您想获取 PSR-7 请求的实例而不是 Laravel 请求，您首先需要安装几个库。Laravel 使用 *Symfony HTTP Message Bridge* 组件将典型的 Laravel 请求和响应转换为与 PSR-7 兼容的实现：
+[PSR-7 标准](https://www.php-fig.org/psr/psr-7/) 规定了 HTTP 消息（包括请求和响应）的接口。如果你想获取 PSR-7 请求的实例而不是 Laravel 请求，你首先需要安装几个库。Laravel 使用 *Symfony HTTP Message Bridge* 组件将典型的 Laravel 请求和响应转换为与 PSR-7 兼容的实现：
 
 ```shell
 composer require symfony/psr-http-message-bridge
 composer require nyholm/psr7
 ```
 
-安装这些库后，您可以通过在路由闭包或控制器方法上类型提示请求接口来获取 PSR-7 请求：
+安装这些库后，你可以通过在路由闭包或控制器方法上类型提示请求接口来获取 PSR-7 请求：
 
 ```php
 use Psr\Http\Message\ServerRequestInterface;
@@ -290,7 +290,7 @@ Route::get('/', function (ServerRequestInterface $request) {
 ```
 
 > [!NOTE]
-> 如果您从路由或控制器返回 PSR-7 响应实例，它将被自动转换回 Laravel 响应实例并由框架显示。
+> 如果你从路由或控制器返回 PSR-7 响应实例，它将被自动转换回 Laravel 响应实例并由框架显示。
 
 <a name="input"></a>
 ## 输入
@@ -301,19 +301,19 @@ Route::get('/', function (ServerRequestInterface $request) {
 <a name="retrieving-all-input-data"></a>
 #### 获取所有输入数据
 
-您可以使用 `all` 方法将传入请求的所有输入数据作为 `array` 获取。无论传入请求来自 HTML 表单还是 XHR 请求，都可以使用此方法：
+你可以使用 `all` 方法将传入请求的所有输入数据作为 `array` 获取。无论传入请求来自 HTML 表单还是 XHR 请求，都可以使用此方法：
 
 ```php
 $input = $request->all();
 ```
 
-使用 `collect` 方法，您可以将传入请求的所有输入数据作为[集合](/docs/{{version}}/collections)获取：
+使用 `collect` 方法，你可以将传入请求的所有输入数据作为[集合](/docs/{{version}}/collections)获取：
 
 ```php
 $input = $request->collect();
 ```
 
-`collect` 方法还允许您将传入请求输入的子集作为集合获取：
+`collect` 方法还允许你将传入请求输入的子集作为集合获取：
 
 ```php
 $request->collect('users')->each(function (string $user) {
@@ -324,13 +324,13 @@ $request->collect('users')->each(function (string $user) {
 <a name="retrieving-an-input-value"></a>
 #### 获取单个输入值
 
-使用几个简单的方法，您可以从 `Illuminate\Http\Request` 实例访问所有用户输入，而无需担心请求使用了哪种 HTTP 动词。无论 HTTP 动词是什么，都可以使用 `input` 方法获取用户输入：
+使用几个简单的方法，你可以从 `Illuminate\Http\Request` 实例访问所有用户输入，而无需担心请求使用了哪种 HTTP 动词。无论 HTTP 动词是什么，都可以使用 `input` 方法获取用户输入：
 
 ```php
 $name = $request->input('name');
 ```
 
-您可以将默认值作为第二个参数传递给 `input` 方法。如果请求中不存在所请求的输入值，将返回该值：
+你可以将默认值作为第二个参数传递给 `input` 方法。如果请求中不存在所请求的输入值，将返回该值：
 
 ```php
 $name = $request->input('name', 'Sally');
@@ -344,7 +344,7 @@ $name = $request->input('products.0.name');
 $names = $request->input('products.*.name');
 ```
 
-您可以不带任何参数调用 `input` 方法，以获取所有输入值作为关联数组：
+你可以不带任何参数调用 `input` 方法，以获取所有输入值作为关联数组：
 
 ```php
 $input = $request->input();
@@ -365,7 +365,7 @@ $name = $request->query('name');
 $name = $request->query('name', 'Helen');
 ```
 
-您可以不带任何参数调用 `query` 方法，以获取所有查询字符串值作为关联数组：
+你可以不带任何参数调用 `query` 方法，以获取所有查询字符串值作为关联数组：
 
 ```php
 $query = $request->query();
@@ -374,7 +374,7 @@ $query = $request->query();
 <a name="retrieving-json-input-values"></a>
 #### 获取 JSON 输入值
 
-当向您的应用程序发送 JSON 请求时，只要请求的 `Content-Type` 标头正确设置为 `application/json`，您就可以通过 `input` 方法访问 JSON 数据。您甚至可以使用“点”语法获取嵌套在 JSON 数组 / 对象中的值：
+当向你的应用程序发送 JSON 请求时，只要请求的 `Content-Type` 标头正确设置为 `application/json`，你就可以通过 `input` 方法访问 JSON 数据。你甚至可以使用“点”语法获取嵌套在 JSON 数组 / 对象中的值：
 
 ```php
 $name = $request->input('user.name');
@@ -383,7 +383,7 @@ $name = $request->input('user.name');
 <a name="retrieving-stringable-input-values"></a>
 #### 获取 Stringable 输入值
 
-与其将请求的输入数据作为原语 `string` 获取，您可以使用 `string` 方法将请求数据作为 [Illuminate\Support\Stringable](/docs/{{version}}/strings) 实例获取：
+与其将请求的输入数据作为原语 `string` 获取，你可以使用 `string` 方法将请求数据作为 [Illuminate\Support\Stringable](/docs/{{version}}/strings) 实例获取：
 
 ```php
 $name = $request->string('name')->trim();
@@ -392,7 +392,7 @@ $name = $request->string('name')->trim();
 <a name="retrieving-integer-input-values"></a>
 #### 获取整数输入值
 
-要获取整数形式的输入值，您可以使用 `integer` 方法。此方法将尝试将输入值转换为整数。如果输入不存在，将返回您指定的默认值。这对于分页或其他数值输入特别有用：
+要获取整数形式的输入值，你可以使用 `integer` 方法。此方法将尝试将输入值转换为整数。如果输入不存在，将返回你指定的默认值。这对于分页或其他数值输入特别有用：
 
 ```php
 $perPage = $request->integer('per_page');
@@ -401,7 +401,7 @@ $perPage = $request->integer('per_page');
 <a name="retrieving-boolean-input-values"></a>
 #### 获取布尔输入值
 
-当处理复选框等 HTML 元素时，您的应用程序可能会收到实际上是字符串的“真值”。例如，"true" 或 "on"。为方便起见，您可以使用 `boolean` 方法将这些值作为布尔值获取。`boolean` 方法对 1、"1"、true、"true"、"on" 和 "yes" 返回 `true`。所有其他值将返回 `false`：
+当处理复选框等 HTML 元素时，你的应用程序可能会收到实际上是字符串的“真值”。例如，"true" 或 "on"。为方便起见，你可以使用 `boolean` 方法将这些值作为布尔值获取。`boolean` 方法对 1、"1"、true、"true"、"on" 和 "yes" 返回 `true`。所有其他值将返回 `false`：
 
 ```php
 $archived = $request->boolean('archived');
@@ -410,7 +410,7 @@ $archived = $request->boolean('archived');
 <a name="retrieving-input-values-strictly"></a>
 #### 严格获取输入值
 
-`string`、`integer`、`float` 和 `boolean` 方法会转换它们收到的任何输入。例如，`?count=abc` 会被 `integer` 方法转换为 `0`，而 `?name[]=taylor` 会导致 `string` 方法触发 "Array to string conversion" 错误。如果您希望在输入不具有预期类型时收到默认值，可以将 `strict: true` 传递给这些方法：
+`string`、`integer`、`float` 和 `boolean` 方法会转换它们收到的任何输入。例如，`?count=abc` 会被 `integer` 方法转换为 `0`，而 `?name[]=taylor` 会导致 `string` 方法触发 "Array to string conversion" 错误。如果你希望在输入不具有预期类型时收到默认值，可以将 `strict: true` 传递给这些方法：
 
 ```php
 $count = $request->integer('count', 5, strict: true);
@@ -459,7 +459,7 @@ $elapsed = $request->date('elapsed', '!H:i', 'Europe/Madrid');
 $duration = $request->interval('duration');
 ```
 
-如果输入值是数字，您可以提供单位作为第二个参数。单位可以是诸如 `second`、`minute` 或 `day` 的字符串，也可以是 `Carbon\Unit` 枚举实例：
+如果输入值是数字，你可以提供单位作为第二个参数。单位可以是诸如 `second`、`minute` 或 `day` 的字符串，也可以是 `Carbon\Unit` 枚举实例：
 
 ```php
 use Carbon\Unit;
@@ -495,13 +495,13 @@ use App\Enums\Status;
 $status = $request->enum('status', Status::class);
 ```
 
-您还可以提供默认值，当值缺失或无效时将返回该默认值：
+你还可以提供默认值，当值缺失或无效时将返回该默认值：
 
 ```php
 $status = $request->enum('status', Status::class, Status::Pending);
 ```
 
-如果输入值是对应于 PHP 枚举的值数组，您可以使用 `enums` 方法将该值数组作为枚举实例获取：
+如果输入值是对应于 PHP 枚举的值数组，你可以使用 `enums` 方法将该值数组作为枚举实例获取：
 
 ```php
 use App\Enums\Product;
@@ -512,7 +512,7 @@ $products = $request->enums('products', Product::class);
 <a name="retrieving-model-input-values"></a>
 #### 获取模型输入值
 
-在使用[表单请求](/docs/{{version}}/validation#form-request-validation)时，您可以使用请求输入中存在的标识符获取 Eloquent 模型。如果输入为空或不存在匹配的记录，`model` 方法返回 `null`，而 `modelOrFail` 方法抛出 `Illuminate\Database\Eloquent\ModelNotFoundException`。如果输入值是标识符数组，您可以使用 `models` 方法获取匹配记录的 Eloquent 集合：
+在使用[表单请求](/docs/{{version}}/validation#form-request-validation)时，你可以使用请求输入中存在的标识符获取 Eloquent 模型。如果输入为空或不存在匹配的记录，`model` 方法返回 `null`，而 `modelOrFail` 方法抛出 `Illuminate\Database\Eloquent\ModelNotFoundException`。如果输入值是标识符数组，你可以使用 `models` 方法获取匹配记录的 Eloquent 集合：
 
 ```php
 use App\Models\User;
@@ -524,7 +524,7 @@ $user = $request->modelOrFail('user_id', User::class);
 $users = $request->models('user_ids', User::class);
 ```
 
-如果省略模型类，Laravel 将通过移除 `_id` 或 `_ids` 后缀并将剩余名称转换为单数“驼峰”形式来从输入键猜测模型。模型从您的应用程序的 `Models` 命名空间解析，如果不存在这样的模型，则回退到应用程序的根命名空间：
+如果省略模型类，Laravel 将通过移除 `_id` 或 `_ids` 后缀并将剩余名称转换为单数“驼峰”形式来从输入键猜测模型。模型从你的应用程序的 `Models` 命名空间解析，如果不存在这样的模型，则回退到应用程序的根命名空间：
 
 ```php
 $user = $request->model('user_id'); // App\Models\User
@@ -532,7 +532,7 @@ $user = $request->model('user_id'); // App\Models\User
 $users = $request->models('user_ids'); // Collection<App\Models\User>
 ```
 
-您还可以传递一个闭包来约束用于获取模型的查询。闭包接收一个 Eloquent 查询构造器实例，其条件会先组合在一起，然后再应用来自请求输入的标识符。闭包可以作为第二个参数提供，也可以在显式模型类之后作为第三个参数提供：
+你还可以传递一个闭包来约束用于获取模型的查询。闭包接收一个 Eloquent 查询构造器实例，其条件会先组合在一起，然后再应用来自请求输入的标识符。闭包可以作为第二个参数提供，也可以在显式模型类之后作为第三个参数提供：
 
 ```php
 use App\Models\User;
@@ -550,7 +550,7 @@ $author = $request->modelOrFail('author_id', User::class, function (Builder $que
 <a name="retrieving-input-via-dynamic-properties"></a>
 #### 通过动态属性获取输入
 
-您还可以使用 `Illuminate\Http\Request` 实例上的动态属性访问用户输入。例如，如果您的应用程序的某个表单包含 `name` 字段，您可以这样访问该字段的值：
+你还可以使用 `Illuminate\Http\Request` 实例上的动态属性访问用户输入。例如，如果你的应用程序的某个表单包含 `name` 字段，你可以这样访问该字段的值：
 
 ```php
 $name = $request->name;
@@ -561,7 +561,7 @@ $name = $request->name;
 <a name="retrieving-a-portion-of-the-input-data"></a>
 #### 获取部分输入数据
 
-如果您需要获取输入数据的子集，可以使用 `only` 和 `except` 方法。这两个方法都接受单个 `array` 或动态参数列表：
+如果你需要获取输入数据的子集，可以使用 `only` 和 `except` 方法。这两个方法都接受单个 `array` 或动态参数列表：
 
 ```php
 $input = $request->only(['username', 'password']);
@@ -574,12 +574,12 @@ $input = $request->except('credit_card');
 ```
 
 > [!WARNING]
-> `only` 方法返回您请求的所有键 / 值对；然而，它不会返回请求中不存在的键 / 值对。
+> `only` 方法返回你请求的所有键 / 值对；然而，它不会返回请求中不存在的键 / 值对。
 
 <a name="input-presence"></a>
 ### 输入存在性
 
-您可以使用 `has` 方法确定请求中是否存在某个值。如果请求中存在该值，`has` 方法返回 `true`：
+你可以使用 `has` 方法确定请求中是否存在某个值。如果请求中存在该值，`has` 方法返回 `true`：
 
 ```php
 if ($request->has('name')) {
@@ -621,7 +621,7 @@ $request->whenHas('name', function (string $input) {
 });
 ```
 
-如果您想确定请求中是否存在某个值且该值不是空字符串，可以使用 `filled` 方法：
+如果你想确定请求中是否存在某个值且该值不是空字符串，可以使用 `filled` 方法：
 
 ```php
 if ($request->filled('name')) {
@@ -629,7 +629,7 @@ if ($request->filled('name')) {
 }
 ```
 
-如果您想确定请求中是否缺少某个值或该值为空字符串，可以使用 `isNotFilled` 方法：
+如果你想确定请求中是否缺少某个值或该值为空字符串，可以使用 `isNotFilled` 方法：
 
 ```php
 if ($request->isNotFilled('name')) {
@@ -688,7 +688,7 @@ $request->whenMissing('name', function () {
 <a name="merging-additional-input"></a>
 ### 合并额外输入
 
-有时您可能需要手动将额外的输入合并到请求的现有输入数据中。为此，您可以使用 `merge` 方法。如果请求中已存在给定的输入键，它将被传递给 `merge` 方法的数据覆盖：
+有时你可能需要手动将额外的输入合并到请求的现有输入数据中。为此，你可以使用 `merge` 方法。如果请求中已存在给定的输入键，它将被传递给 `merge` 方法的数据覆盖：
 
 ```php
 $request->merge(['votes' => 0]);
@@ -703,7 +703,7 @@ $request->mergeIfMissing(['votes' => 0]);
 <a name="old-input"></a>
 ### 旧输入
 
-Laravel 允许您在下一次请求期间保留一次请求的输入。此功能对于在检测到验证错误后重新填充表单特别有用。然而，如果您使用 Laravel 包含的[验证功能](/docs/{{version}}/validation)，您可能不需要直接手动使用这些会话输入闪存方法，因为 Laravel 的一些内置验证设施会自动调用它们。
+Laravel 允许你在下一次请求期间保留一次请求的输入。此功能对于在检测到验证错误后重新填充表单特别有用。然而，如果你使用 Laravel 包含的[验证功能](/docs/{{version}}/validation)，你可能不需要直接手动使用这些会话输入闪存方法，因为 Laravel 的一些内置验证设施会自动调用它们。
 
 <a name="flashing-input-to-the-session"></a>
 #### 将输入闪存到会话
@@ -714,7 +714,7 @@ Laravel 允许您在下一次请求期间保留一次请求的输入。此功能
 $request->flash();
 ```
 
-您还可以使用 `flashOnly` 和 `flashExcept` 方法将请求数据的子集闪存到会话。这些方法对于将密码等敏感信息排除在会话之外很有用：
+你还可以使用 `flashOnly` 和 `flashExcept` 方法将请求数据的子集闪存到会话。这些方法对于将密码等敏感信息排除在会话之外很有用：
 
 ```php
 $request->flashOnly(['username', 'email']);
@@ -725,7 +725,7 @@ $request->flashExcept('password');
 <a name="flashing-input-then-redirecting"></a>
 #### 闪存输入后重定向
 
-由于您经常希望将输入闪存到会话然后重定向到上一页，您可以使用 `withInput` 方法轻松地将输入闪存链接到重定向：
+由于你经常希望将输入闪存到会话然后重定向到上一页，你可以使用 `withInput` 方法轻松地将输入闪存链接到重定向：
 
 ```php
 return redirect('/form')->withInput();
@@ -746,7 +746,7 @@ return redirect('/form')->withInput(
 $username = $request->old('username');
 ```
 
-Laravel 还提供了一个全局的 `old` 辅助函数。如果您在 [Blade 模板](/docs/{{version}}/blade)中显示旧输入，使用 `old` 辅助函数重新填充表单会更方便。如果给定字段没有旧输入，将返回 `null`：
+Laravel 还提供了一个全局的 `old` 辅助函数。如果你在 [Blade 模板](/docs/{{version}}/blade)中显示旧输入，使用 `old` 辅助函数重新填充表单会更方便。如果给定字段没有旧输入，将返回 `null`：
 
 ```blade
 <input type="text" name="username" value="{{ old('username') }}">
@@ -767,11 +767,11 @@ $value = $request->cookie('name');
 <a name="input-trimming-and-normalization"></a>
 ## 输入修剪与规范化
 
-默认情况下，Laravel 会在应用程序的全局中间件栈中包含 `Illuminate\Foundation\Http\Middleware\TrimStrings` 和 `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` 中间件。这些中间件会自动修剪请求上所有传入的字符串字段，并将任何空字符串字段转换为 `null`。这使您不必在路由和控制器中担心这些规范化问题。
+默认情况下，Laravel 会在应用程序的全局中间件栈中包含 `Illuminate\Foundation\Http\Middleware\TrimStrings` 和 `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` 中间件。这些中间件会自动修剪请求上所有传入的字符串字段，并将任何空字符串字段转换为 `null`。这使你不必在路由和控制器中担心这些规范化问题。
 
 #### 禁用输入规范化
 
-如果您想对所有请求禁用此行为，可以通过在应用程序的 `bootstrap/app.php` 文件中调用 `$middleware->remove` 方法从应用程序的中间件栈中移除这两个中间件：
+如果你想对所有请求禁用此行为，可以通过在应用程序的 `bootstrap/app.php` 文件中调用 `$middleware->remove` 方法从应用程序的中间件栈中移除这两个中间件：
 
 ```php
 use Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull;
@@ -785,7 +785,7 @@ use Illuminate\Foundation\Http\Middleware\TrimStrings;
 })
 ```
 
-如果您想对应用程序的部分请求禁用字符串修剪和空字符串转换，可以在应用程序的 `bootstrap/app.php` 文件中使用 `trimStrings` 和 `convertEmptyStringsToNull` 中间件方法。两个方法都接受一个闭包数组，闭包应返回 `true` 或 `false` 以指示是否应跳过输入规范化：
+如果你想对应用程序的部分请求禁用字符串修剪和空字符串转换，可以在应用程序的 `bootstrap/app.php` 文件中使用 `trimStrings` 和 `convertEmptyStringsToNull` 中间件方法。两个方法都接受一个闭包数组，闭包应返回 `true` 或 `false` 以指示是否应跳过输入规范化：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -805,7 +805,7 @@ use Illuminate\Foundation\Http\Middleware\TrimStrings;
 <a name="retrieving-uploaded-files"></a>
 ### 获取上传的文件
 
-您可以使用 `file` 方法或使用动态属性从 `Illuminate\Http\Request` 实例获取上传的文件。`file` 方法返回 `Illuminate\Http\UploadedFile` 类的实例，该类扩展了 PHP 的 `SplFileInfo` 类，并提供多种与文件交互的方法：
+你可以使用 `file` 方法或使用动态属性从 `Illuminate\Http\Request` 实例获取上传的文件。`file` 方法返回 `Illuminate\Http\UploadedFile` 类的实例，该类扩展了 PHP 的 `SplFileInfo` 类，并提供多种与文件交互的方法：
 
 ```php
 $file = $request->file('photo');
@@ -813,7 +813,7 @@ $file = $request->file('photo');
 $file = $request->photo;
 ```
 
-您可以使用 `hasFile` 方法确定请求中是否存在文件：
+你可以使用 `hasFile` 方法确定请求中是否存在文件：
 
 ```php
 if ($request->hasFile('photo')) {
@@ -821,7 +821,7 @@ if ($request->hasFile('photo')) {
 }
 ```
 
-如果上传的文件是您需要在存储前处理的图像，您可以使用 `image` 方法获取 `Illuminate\Image\Image` 实例，如果文件不存在则获取 `null`：
+如果上传的文件是你需要在存储前处理的图像，你可以使用 `image` 方法获取 `Illuminate\Image\Image` 实例，如果文件不存在则获取 `null`：
 
 ```php
 $image = $request->image('photo');
@@ -832,7 +832,7 @@ $image = $request->image('photo');
 <a name="validating-successful-uploads"></a>
 #### 验证上传成功
 
-除了检查文件是否存在之外，您还可以通过 `isValid` 方法验证文件上传过程中没有出现问题：
+除了检查文件是否存在之外，你还可以通过 `isValid` 方法验证文件上传过程中没有出现问题：
 
 ```php
 if ($request->file('photo')->isValid()) {
@@ -859,7 +859,7 @@ $extension = $request->photo->extension();
 <a name="storing-uploaded-files"></a>
 ### 存储上传的文件
 
-要存储上传的文件，您通常会使用已配置的[文件系统](/docs/{{version}}/filesystem)之一。`UploadedFile` 类有一个 `store` 方法，可将上传的文件移动到您的某个磁盘，该磁盘可以是本地文件系统上的位置，也可以是 Amazon S3 等云存储位置。
+要存储上传的文件，你通常会使用已配置的[文件系统](/docs/{{version}}/filesystem)之一。`UploadedFile` 类有一个 `store` 方法，可将上传的文件移动到你的某个磁盘，该磁盘可以是本地文件系统上的位置，也可以是 Amazon S3 等云存储位置。
 
 `store` 方法接受文件相对于文件系统配置的根目录应存储的路径。此路径不应包含文件名，因为会自动生成唯一 ID 作为文件名。
 
@@ -871,7 +871,7 @@ $path = $request->photo->store('images');
 $path = $request->photo->store('images', 's3');
 ```
 
-如果您不希望自动生成文件名，可以使用 `storeAs` 方法，它接受路径、文件名和磁盘名称作为参数：
+如果你不希望自动生成文件名，可以使用 `storeAs` 方法，它接受路径、文件名和磁盘名称作为参数：
 
 ```php
 $path = $request->photo->storeAs('images', 'filename.jpg');
@@ -885,9 +885,9 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 <a name="configuring-trusted-proxies"></a>
 ## 配置可信代理
 
-当您的应用程序运行在终止 TLS / SSL 证书的负载均衡器后面时，您可能会注意到应用程序在使用 `url` 辅助函数时有时不会生成 HTTPS 链接。通常这是因为您的应用程序正从负载均衡器的 80 端口接收转发的流量，但不知道应该生成安全链接。
+当你的应用程序运行在终止 TLS / SSL 证书的负载均衡器后面时，你可能会注意到应用程序在使用 `url` 辅助函数时有时不会生成 HTTPS 链接。通常这是因为你的应用程序正从负载均衡器的 80 端口接收转发的流量，但不知道应该生成安全链接。
 
-要解决此问题，您可以启用 Laravel 应用程序中包含的 `Illuminate\Http\Middleware\TrustProxies` 中间件，它允许您快速自定义应用程序应信任的负载均衡器或代理。应使用应用程序的 `bootstrap/app.php` 文件中的 `trustProxies` 中间件方法指定可信代理：
+要解决此问题，你可以启用 Laravel 应用程序中包含的 `Illuminate\Http\Middleware\TrustProxies` 中间件，它允许你快速自定义应用程序应信任的负载均衡器或代理。应使用应用程序的 `bootstrap/app.php` 文件中的 `trustProxies` 中间件方法指定可信代理：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -898,7 +898,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 })
 ```
 
-除了配置可信代理之外，您还可以配置应信任的代理标头：
+除了配置可信代理之外，你还可以配置应信任的代理标头：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -912,12 +912,12 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 ```
 
 > [!NOTE]
-> 如果您使用 AWS Elastic Load Balancing，`headers` 值应为 `Request::HEADER_X_FORWARDED_AWS_ELB`。如果您的负载均衡器使用来自 [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4) 的标准 `Forwarded` 标头，则 `headers` 值应为 `Request::HEADER_FORWARDED`。有关 `headers` 值中可使用的常量的更多信息，请查阅 Symfony 关于[信任代理](https://symfony.com/doc/current/deployment/proxies.html)的文档。
+> 如果你使用 AWS Elastic Load Balancing，`headers` 值应为 `Request::HEADER_X_FORWARDED_AWS_ELB`。如果你的负载均衡器使用来自 [RFC 7239](https://www.rfc-editor.org/rfc/rfc7239#section-4) 的标准 `Forwarded` 标头，则 `headers` 值应为 `Request::HEADER_FORWARDED`。有关 `headers` 值中可使用的常量的更多信息，请查阅 Symfony 关于[信任代理](https://symfony.com/doc/current/deployment/proxies.html)的文档。
 
 <a name="trusting-all-proxies"></a>
 #### 信任所有代理
 
-如果您使用 Amazon AWS 或其他“云”负载均衡器提供商，您可能不知道实际均衡器的 IP 地址。在这种情况下，您可以使用 `*` 信任所有代理：
+如果你使用 Amazon AWS 或其他“云”负载均衡器提供商，你可能不知道实际均衡器的 IP 地址。在这种情况下，你可以使用 `*` 信任所有代理：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -930,9 +930,9 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 
 默认情况下，Laravel 会响应它收到的所有请求，无论 HTTP 请求的 `Host` 标头内容如何。此外，在 Web 请求期间生成应用程序的绝对 URL 时，将使用 `Host` 标头的值。
 
-通常，您应该配置 Web 服务器（如 Nginx 或 Apache），使其仅向您的应用程序发送与给定主机名匹配的请求。然而，如果您无法直接自定义 Web 服务器，并且需要指示 Laravel 仅响应某些主机名，您可以为应用程序启用 `Illuminate\Http\Middleware\TrustHosts` 中间件。
+通常，你应该配置 Web 服务器（如 Nginx 或 Apache），使其仅向你的应用程序发送与给定主机名匹配的请求。然而，如果你无法直接自定义 Web 服务器，并且需要指示 Laravel 仅响应某些主机名，你可以为应用程序启用 `Illuminate\Http\Middleware\TrustHosts` 中间件。
 
-要启用 `TrustHosts` 中间件，您应在应用程序的 `bootstrap/app.php` 文件中调用 `trustHosts` 中间件方法。使用此方法的 `at` 参数，您可以指定应用程序应响应的主机名。主机名字符串被视为正则表达式。带有其他 `Host` 标头的传入请求将被拒绝：
+要启用 `TrustHosts` 中间件，你应在应用程序的 `bootstrap/app.php` 文件中调用 `trustHosts` 中间件方法。使用此方法的 `at` 参数，你可以指定应用程序应响应的主机名。主机名字符串被视为正则表达式。带有其他 `Host` 标头的传入请求将被拒绝：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -940,7 +940,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 })
 ```
 
-默认情况下，来自应用程序 URL 的子域的请求也会被自动信任。如果您想禁用此行为，可以使用 `subdomains` 参数：
+默认情况下，来自应用程序 URL 的子域的请求也会被自动信任。如果你想禁用此行为，可以使用 `subdomains` 参数：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -948,7 +948,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 })
 ```
 
-如果您需要访问应用程序的配置文件或数据库以确定可信主机，可以向 `at` 参数提供一个闭包：
+如果你需要访问应用程序的配置文件或数据库以确定可信主机，可以向 `at` 参数提供一个闭包：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -956,7 +956,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 })
 ```
 
-如果您只需要信任应用程序自己的主机，可以省略 `at` 参数。然后 Laravel 将信任由应用程序的 `app.url` 配置值定义的主机，以及其所有子域：
+如果你只需要信任应用程序自己的主机，可以省略 `at` 参数。然后 Laravel 将信任由应用程序的 `app.url` 配置值定义的主机，以及其所有子域：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -964,7 +964,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 })
 ```
 
-如果您想仅信任由应用程序的 `app.url` 配置值定义的主机而不信任其任何子域，可以将 `false` 传递给 `subdomains` 参数：
+如果你想仅信任由应用程序的 `app.url` 配置值定义的主机而不信任其任何子域，可以将 `false` 传递给 `subdomains` 参数：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

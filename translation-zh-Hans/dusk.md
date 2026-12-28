@@ -56,35 +56,35 @@
 > [!WARNING]
 > [Pest 4](https://pestphp.com/) 现已包含自动化浏览器测试功能，与 Laravel Dusk 相比，它在性能和易用性方面有显著提升。对于新项目，我们建议使用 Pest 进行浏览器测试。
 
-[Laravel Dusk](https://github.com/laravel/dusk) 提供了一个富有表现力且易于使用的浏览器自动化与测试 API。默认情况下，Dusk 不需要您在本地计算机上安装 JDK 或 Selenium。相反，Dusk 使用独立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安装。不过，您可以自由使用任何其他与 Selenium 兼容的驱动程序。
+[Laravel Dusk](https://github.com/laravel/dusk) 提供了一个富有表现力且易于使用的浏览器自动化与测试 API。默认情况下，Dusk 不需要你在本地计算机上安装 JDK 或 Selenium。相反，Dusk 使用独立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安装。不过，你可以自由使用任何其他与 Selenium 兼容的驱动程序。
 
 <a name="installation"></a>
 ## 安装
 
-要开始使用，您应该安装 [Google Chrome](https://www.google.com/chrome) 并将 `laravel/dusk` Composer 依赖项添加到您的项目中：
+要开始使用，你应该安装 [Google Chrome](https://www.google.com/chrome) 并将 `laravel/dusk` Composer 依赖项添加到你的项目中：
 
 ```shell
 composer require laravel/dusk --dev
 ```
 
 > [!WARNING]
-> 如果您手动注册 Dusk 的服务提供者，则**绝对不要**在生产环境中注册它，因为这样做可能导致任意用户能够通过您的应用程序进行身份验证。
+> 如果你手动注册 Dusk 的服务提供者，则**绝对不要**在生产环境中注册它，因为这样做可能导致任意用户能够通过你的应用程序进行身份验证。
 
-安装 Dusk 包后，请执行 `dusk:install` Artisan 命令。`dusk:install` 命令将创建 `tests/Browser` 目录、一个示例 Dusk 测试，并为您的操作系统安装 Chrome Driver 二进制文件：
+安装 Dusk 包后，请执行 `dusk:install` Artisan 命令。`dusk:install` 命令将创建 `tests/Browser` 目录、一个示例 Dusk 测试，并为你的操作系统安装 Chrome Driver 二进制文件：
 
 ```shell
 php artisan dusk:install
 ```
 
-接下来，在应用程序的 `.env` 文件中设置 `APP_URL` 环境变量。此值应与您在浏览器中访问应用程序时使用的 URL 相匹配。
+接下来，在应用程序的 `.env` 文件中设置 `APP_URL` 环境变量。此值应与你在浏览器中访问应用程序时使用的 URL 相匹配。
 
 > [!NOTE]
-> 如果您使用 [Laravel Sail](/docs/{{version}}/sail) 管理本地开发环境，请同时查阅 Sail 文档中关于[配置和运行 Dusk 测试](/docs/{{version}}/sail#laravel-dusk)的内容。
+> 如果你使用 [Laravel Sail](/docs/{{version}}/sail) 管理本地开发环境，请同时查阅 Sail 文档中关于[配置和运行 Dusk 测试](/docs/{{version}}/sail#laravel-dusk)的内容。
 
 <a name="managing-chromedriver-installations"></a>
 ### 管理 ChromeDriver 安装
 
-如果您想安装与 Laravel Dusk 通过 `dusk:install` 命令安装的版本不同的 ChromeDriver 版本，可以使用 `dusk:chrome-driver` 命令：
+如果你想安装与 Laravel Dusk 通过 `dusk:install` 命令安装的版本不同的 ChromeDriver 版本，可以使用 `dusk:chrome-driver` 命令：
 
 ```shell
 # Install the latest version of ChromeDriver for your OS...
@@ -101,14 +101,14 @@ php artisan dusk:chrome-driver --detect
 ```
 
 > [!WARNING]
-> Dusk 要求 `chromedriver` 二进制文件可执行。如果您在运行 Dusk 时遇到问题，应使用以下命令确保二进制文件可执行：`chmod -R 0755 vendor/laravel/dusk/bin/`。
+> Dusk 要求 `chromedriver` 二进制文件可执行。如果你在运行 Dusk 时遇到问题，应使用以下命令确保二进制文件可执行：`chmod -R 0755 vendor/laravel/dusk/bin/`。
 
 <a name="using-other-browsers"></a>
 ### 使用其他浏览器
 
-默认情况下，Dusk 使用 Google Chrome 和独立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安装来运行浏览器测试。不过，您可以启动自己的 Selenium 服务器，并针对任何您想要的浏览器运行测试。
+默认情况下，Dusk 使用 Google Chrome 和独立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安装来运行浏览器测试。不过，你可以启动自己的 Selenium 服务器，并针对任何你想要的浏览器运行测试。
 
-要开始使用，请打开 `tests/DuskTestCase.php` 文件，这是您的应用程序的基础 Dusk 测试用例。在此文件中，您可以移除对 `startChromeDriver` 方法的调用。这将阻止 Dusk 自动启动 ChromeDriver：
+要开始使用，请打开 `tests/DuskTestCase.php` 文件，这是你的应用程序的基础 Dusk 测试用例。在此文件中，你可以移除对 `startChromeDriver` 方法的调用。这将阻止 Dusk 自动启动 ChromeDriver：
 
 ```php
 /**
@@ -122,7 +122,7 @@ public static function prepare(): void
 }
 ```
 
-接下来，您可以修改 `driver` 方法以连接到您选择的 URL 和端口。此外，您还可以修改应传递给 WebDriver 的“desired capabilities”：
+接下来，你可以修改 `driver` 方法以连接到你选择的 URL 和端口。此外，你还可以修改应传递给 WebDriver 的“desired capabilities”：
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -153,12 +153,12 @@ php artisan dusk:make LoginTest
 <a name="resetting-the-database-after-each-test"></a>
 ### 在每个测试后重置数据库
 
-您编写的大多数测试都会与从应用程序数据库检索数据的页面交互；然而，您的 Dusk 测试绝不应使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用数据库事务，这些事务在跨 HTTP 请求时并不适用或不可用。相反，您有两个选项：`DatabaseMigrations` trait 和 `DatabaseTruncation` trait。
+你编写的大多数测试都会与从应用程序数据库检索数据的页面交互；然而，你的 Dusk 测试绝不应使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用数据库事务，这些事务在跨 HTTP 请求时并不适用或不可用。相反，你有两个选项：`DatabaseMigrations` trait 和 `DatabaseTruncation` trait。
 
 <a name="reset-migrations"></a>
 #### 使用数据库迁移
 
-`DatabaseMigrations` trait 将在每个测试之前运行您的数据库迁移。然而，为每个测试删除并重新创建数据库表通常比截断表更慢：
+`DatabaseMigrations` trait 将在每个测试之前运行你的数据库迁移。然而，为每个测试删除并重新创建数据库表通常比截断表更慢：
 
 ```php tab=Pest
 <?php
@@ -193,7 +193,7 @@ class ExampleTest extends DuskTestCase
 <a name="reset-truncation"></a>
 #### 使用数据库截断
 
-`DatabaseTruncation` trait 将在第一个测试时迁移您的数据库，以确保您的数据库表已正确创建。然而，在后续测试中，数据库的表将被直接截断——相比重新运行所有数据库迁移，这能带来速度提升：
+`DatabaseTruncation` trait 将在第一个测试时迁移你的数据库，以确保你的数据库表已正确创建。然而，在后续测试中，数据库的表将被直接截断——相比重新运行所有数据库迁移，这能带来速度提升：
 
 ```php tab=Pest
 <?php
@@ -223,10 +223,10 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-默认情况下，此 trait 将截断除 `migrations` 表之外的所有表。如果您想自定义应被截断的表，可以在测试类上定义 `$tablesToTruncate` 属性：
+默认情况下，此 trait 将截断除 `migrations` 表之外的所有表。如果你想自定义应被截断的表，可以在测试类上定义 `$tablesToTruncate` 属性：
 
 > [!NOTE]
-> 如果您使用 Pest，您应该在基础 `DuskTestCase` 类或测试文件所继承的任何类上定义属性或方法。
+> 如果你使用 Pest，你应该在基础 `DuskTestCase` 类或测试文件所继承的任何类上定义属性或方法。
 
 ```php
 /**
@@ -237,7 +237,7 @@ class ExampleTest extends DuskTestCase
 protected $tablesToTruncate = ['users'];
 ```
 
-或者，您可以在测试类上定义 `$exceptTables` 属性，以指定应从截断中排除的表：
+或者，你可以在测试类上定义 `$exceptTables` 属性，以指定应从截断中排除的表：
 
 ```php
 /**
@@ -259,7 +259,7 @@ protected $exceptTables = ['users'];
 protected $connectionsToTruncate = ['mysql'];
 ```
 
-如果您希望在执行数据库截断之前或之后执行代码，可以在测试类上定义 `beforeTruncatingDatabase` 或 `afterTruncatingDatabase` 方法：
+如果你希望在执行数据库截断之前或之后执行代码，可以在测试类上定义 `beforeTruncatingDatabase` 或 `afterTruncatingDatabase` 方法：
 
 ```php
 /**
@@ -288,25 +288,25 @@ protected function afterTruncatingDatabase(): void
 php artisan dusk
 ```
 
-如果您上次运行 `dusk` 命令时出现了测试失败，可以先使用 `dusk:fails` 命令重新运行失败的测试以节省时间：
+如果你上次运行 `dusk` 命令时出现了测试失败，可以先使用 `dusk:fails` 命令重新运行失败的测试以节省时间：
 
 ```shell
 php artisan dusk:fails
 ```
 
-`dusk` 命令接受 Pest / PHPUnit 测试运行器通常接受的任何参数，例如允许您仅运行给定[组](https://docs.phpunit.de/en/10.5/annotations.html#group)的测试：
+`dusk` 命令接受 Pest / PHPUnit 测试运行器通常接受的任何参数，例如允许你仅运行给定[组](https://docs.phpunit.de/en/10.5/annotations.html#group)的测试：
 
 ```shell
 php artisan dusk --group=foo
 ```
 
 > [!NOTE]
-> 如果您使用 [Laravel Sail](/docs/{{version}}/sail) 管理本地开发环境，请查阅 Sail 文档中关于[配置和运行 Dusk 测试](/docs/{{version}}/sail#laravel-dusk)的内容。
+> 如果你使用 [Laravel Sail](/docs/{{version}}/sail) 管理本地开发环境，请查阅 Sail 文档中关于[配置和运行 Dusk 测试](/docs/{{version}}/sail#laravel-dusk)的内容。
 
 <a name="manually-starting-chromedriver"></a>
 #### 手动启动 ChromeDriver
 
-默认情况下，Dusk 会自动尝试启动 ChromeDriver。如果这对您的特定系统不起作用，您可以在运行 `dusk` 命令之前手动启动 ChromeDriver。如果您选择手动启动 ChromeDriver，应注释掉 `tests/DuskTestCase.php` 文件中的以下行：
+默认情况下，Dusk 会自动尝试启动 ChromeDriver。如果这对你的特定系统不起作用，你可以在运行 `dusk` 命令之前手动启动 ChromeDriver。如果你选择手动启动 ChromeDriver，应注释掉 `tests/DuskTestCase.php` 文件中的以下行：
 
 ```php
 /**
@@ -320,7 +320,7 @@ public static function prepare(): void
 }
 ```
 
-此外，如果您在 9515 以外的端口上启动 ChromeDriver，则应修改同一类的 `driver` 方法以反映正确的端口：
+此外，如果你在 9515 以外的端口上启动 ChromeDriver，则应修改同一类的 `driver` 方法以反映正确的端口：
 
 ```php
 use Facebook\WebDriver\Remote\RemoteWebDriver;
@@ -339,9 +339,9 @@ protected function driver(): RemoteWebDriver
 <a name="environment-handling"></a>
 ### 环境处理
 
-要强制 Dusk 在运行测试时使用它自己的环境文件，请在项目根目录中创建一个 `.env.dusk.{environment}` 文件。例如，如果您将从 `local` 环境启动 `dusk` 命令，则应创建一个 `.env.dusk.local` 文件。
+要强制 Dusk 在运行测试时使用它自己的环境文件，请在项目根目录中创建一个 `.env.dusk.{environment}` 文件。例如，如果你将从 `local` 环境启动 `dusk` 命令，则应创建一个 `.env.dusk.local` 文件。
 
-运行测试时，Dusk 将备份您的 `.env` 文件，并将您的 Dusk 环境文件重命名为 `.env`。测试完成后，您的 `.env` 文件将被恢复。
+运行测试时，Dusk 将备份你的 `.env` 文件，并将你的 Dusk 环境文件重命名为 `.env`。测试完成后，你的 `.env` 文件将被恢复。
 
 <a name="browser-basics"></a>
 ## 浏览器基础
@@ -349,7 +349,7 @@ protected function driver(): RemoteWebDriver
 <a name="creating-browsers"></a>
 ### 创建浏览器
 
-要开始使用，让我们编写一个测试来验证我们能够登录到应用程序。生成测试后，我们可以修改它以导航到登录页面、输入一些凭据并点击“登录”按钮。要创建浏览器实例，您可以在 Dusk 测试中调用 `browse` 方法：
+要开始使用，让我们编写一个测试来验证我们能够登录到应用程序。生成测试后，我们可以修改它以导航到登录页面、输入一些凭据并点击“登录”按钮。要创建浏览器实例，你可以在 Dusk 测试中调用 `browse` 方法：
 
 ```php tab=Pest
 <?php
@@ -408,12 +408,12 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-正如您在上面的示例中所看到的，`browse` 方法接受一个闭包。Dusk 会自动将浏览器实例传递给此闭包，它是用于与应用程序交互并对其执行断言的主要对象。
+正如你在上面的示例中所看到的，`browse` 方法接受一个闭包。Dusk 会自动将浏览器实例传递给此闭包，它是用于与应用程序交互并对其执行断言的主要对象。
 
 <a name="creating-multiple-browsers"></a>
 #### 创建多个浏览器
 
-有时您可能需要多个浏览器才能正确执行测试。例如，测试与 websocket 交互的聊天界面可能需要多个浏览器。要创建多个浏览器，只需向 `browse` 方法给出的闭包签名中添加更多浏览器参数：
+有时你可能需要多个浏览器才能正确执行测试。例如，测试与 websocket 交互的聊天界面可能需要多个浏览器。要创建多个浏览器，只需向 `browse` 方法给出的闭包签名中添加更多浏览器参数：
 
 ```php
 $this->browse(function (Browser $first, Browser $second) {
@@ -441,13 +441,13 @@ $this->browse(function (Browser $first, Browser $second) {
 $browser->visit('/login');
 ```
 
-您可以使用 `visitRoute` 方法导航到[命名路由](/docs/{{version}}/routing#named-routes)：
+你可以使用 `visitRoute` 方法导航到[命名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 $browser->visitRoute($routeName, $parameters);
 ```
 
-您可以使用 `back` 和 `forward` 方法导航“后退”和“前进”：
+你可以使用 `back` 和 `forward` 方法导航“后退”和“前进”：
 
 ```php
 $browser->back();
@@ -455,7 +455,7 @@ $browser->back();
 $browser->forward();
 ```
 
-您可以使用 `refresh` 方法刷新页面：
+你可以使用 `refresh` 方法刷新页面：
 
 ```php
 $browser->refresh();
@@ -464,7 +464,7 @@ $browser->refresh();
 <a name="resizing-browser-windows"></a>
 ### 调整浏览器窗口大小
 
-您可以使用 `resize` 方法调整浏览器窗口的大小：
+你可以使用 `resize` 方法调整浏览器窗口的大小：
 
 ```php
 $browser->resize(1920, 1080);
@@ -482,13 +482,13 @@ $browser->maximize();
 $browser->fitContent();
 ```
 
-当测试失败时，Dusk 会在截取屏幕截图之前自动调整浏览器大小以适合内容。您可以在测试中调用 `disableFitOnFailure` 方法禁用此功能：
+当测试失败时，Dusk 会在截取屏幕截图之前自动调整浏览器大小以适合内容。你可以在测试中调用 `disableFitOnFailure` 方法禁用此功能：
 
 ```php
 $browser->disableFitOnFailure();
 ```
 
-您可以使用 `move` 方法将浏览器窗口移动到屏幕上的其他位置：
+你可以使用 `move` 方法将浏览器窗口移动到屏幕上的其他位置：
 
 ```php
 $browser->move($x = 100, $y = 100);
@@ -497,7 +497,7 @@ $browser->move($x = 100, $y = 100);
 <a name="browser-macros"></a>
 ### 浏览器宏
 
-如果您想定义一个可以在各种测试中重复使用的自定义浏览器方法，可以在 `Browser` 类上使用 `macro` 方法。通常，您应该从[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法：
+如果你想定义一个可以在各种测试中重复使用的自定义浏览器方法，可以在 `Browser` 类上使用 `macro` 方法。通常，你应该从[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法：
 
 ```php
 <?php
@@ -536,7 +536,7 @@ $this->browse(function (Browser $browser) use ($user) {
 <a name="authentication"></a>
 ### 认证
 
-通常，您会测试需要认证的页面。您可以使用 Dusk 的 `loginAs` 方法，以避免在每个测试中与应用程序的登录界面交互。`loginAs` 方法接受与可认证模型关联的主键或可认证模型实例：
+通常，你会测试需要认证的页面。你可以使用 Dusk 的 `loginAs` 方法，以避免在每个测试中与应用程序的登录界面交互。`loginAs` 方法接受与可认证模型关联的主键或可认证模型实例：
 
 ```php
 use App\Models\User;
@@ -554,7 +554,7 @@ $this->browse(function (Browser $browser) {
 <a name="cookies"></a>
 ### Cookie
 
-您可以使用 `cookie` 方法获取或设置加密 cookie 的值。默认情况下，Laravel 创建的所有 cookie 都是加密的：
+你可以使用 `cookie` 方法获取或设置加密 cookie 的值。默认情况下，Laravel 创建的所有 cookie 都是加密的：
 
 ```php
 $browser->cookie('name');
@@ -562,7 +562,7 @@ $browser->cookie('name');
 $browser->cookie('name', 'Taylor');
 ```
 
-您可以使用 `plainCookie` 方法获取或设置未加密 cookie 的值：
+你可以使用 `plainCookie` 方法获取或设置未加密 cookie 的值：
 
 ```php
 $browser->plainCookie('name');
@@ -570,7 +570,7 @@ $browser->plainCookie('name');
 $browser->plainCookie('name', 'Taylor');
 ```
 
-您可以使用 `deleteCookie` 方法删除给定的 cookie：
+你可以使用 `deleteCookie` 方法删除给定的 cookie：
 
 ```php
 $browser->deleteCookie('name');
@@ -579,7 +579,7 @@ $browser->deleteCookie('name');
 <a name="executing-javascript"></a>
 ### 执行 JavaScript
 
-您可以使用 `script` 方法在浏览器中执行任意 JavaScript 语句：
+你可以使用 `script` 方法在浏览器中执行任意 JavaScript 语句：
 
 ```php
 $browser->script('document.documentElement.scrollTop = 0');
@@ -595,7 +595,7 @@ $output = $browser->script('return window.location.pathname');
 <a name="taking-a-screenshot"></a>
 ### 截取屏幕截图
 
-您可以使用 `screenshot` 方法截取屏幕截图并使用给定的文件名保存。所有屏幕截图都将存储在 `tests/Browser/screenshots` 目录中：
+你可以使用 `screenshot` 方法截取屏幕截图并使用给定的文件名保存。所有屏幕截图都将存储在 `tests/Browser/screenshots` 目录中：
 
 ```php
 $browser->screenshot('filename');
@@ -616,7 +616,7 @@ $browser->screenshotElement('#selector', 'filename');
 <a name="storing-console-output-to-disk"></a>
 ### 将控制台输出存储到磁盘
 
-您可以使用 `storeConsoleLog` 方法将当前浏览器的控制台输出以给定的文件名写入磁盘。控制台输出将存储在 `tests/Browser/console` 目录中：
+你可以使用 `storeConsoleLog` 方法将当前浏览器的控制台输出以给定的文件名写入磁盘。控制台输出将存储在 `tests/Browser/console` 目录中：
 
 ```php
 $browser->storeConsoleLog('filename');
@@ -625,7 +625,7 @@ $browser->storeConsoleLog('filename');
 <a name="storing-page-source-to-disk"></a>
 ### 将页面源代码存储到磁盘
 
-您可以使用 `storeSource` 方法将当前页面的源代码以给定的文件名写入磁盘。页面源代码将存储在 `tests/Browser/source` 目录中：
+你可以使用 `storeSource` 方法将当前页面的源代码以给定的文件名写入磁盘。页面源代码将存储在 `tests/Browser/source` 目录中：
 
 ```php
 $browser->storeSource('filename');
@@ -637,7 +637,7 @@ $browser->storeSource('filename');
 <a name="dusk-selectors"></a>
 ### Dusk 选择器
 
-为与元素交互选择好的 CSS 选择器是编写 Dusk 测试最难的部分之一。随着时间的推移，前端更改可能导致如下所示的 CSS 选择器破坏您的测试：
+为与元素交互选择好的 CSS 选择器是编写 Dusk 测试最难的部分之一。随着时间的推移，前端更改可能导致如下所示的 CSS 选择器破坏你的测试：
 
 ```html
 // HTML...
@@ -651,7 +651,7 @@ $browser->storeSource('filename');
 $browser->click('.login-page .container div > button');
 ```
 
-Dusk 选择器让您能够专注于编写有效的测试，而不必记住 CSS 选择器。要定义选择器，请为 HTML 元素添加 `dusk` 属性。然后，在与 Dusk 浏览器交互时，为选择器添加 `@` 前缀以在测试中操作附加的元素：
+Dusk 选择器让你能够专注于编写有效的测试，而不必记住 CSS 选择器。要定义选择器，请为 HTML 元素添加 `dusk` 属性。然后，在与 Dusk 浏览器交互时，为选择器添加 `@` 前缀以在测试中操作附加的元素：
 
 ```html
 // HTML...
@@ -665,7 +665,7 @@ Dusk 选择器让您能够专注于编写有效的测试，而不必记住 CSS �
 $browser->click('@login-button');
 ```
 
-如有需要，您可以通过 `selectorHtmlAttribute` 方法自定义 Dusk 选择器所使用的 HTML 属性。通常，此方法应在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用：
+如有需要，你可以通过 `selectorHtmlAttribute` 方法自定义 Dusk 选择器所使用的 HTML 属性。通常，此方法应在应用程序的 `AppServiceProvider` 的 `boot` 方法中调用：
 
 ```php
 use Laravel\Dusk\Dusk;
@@ -689,7 +689,7 @@ $value = $browser->value('selector');
 $browser->value('selector', 'value');
 ```
 
-您可以使用 `inputValue` 方法获取具有给定字段名的输入元素的“值”：
+你可以使用 `inputValue` 方法获取具有给定字段名的输入元素的“值”：
 
 ```php
 $value = $browser->inputValue('field');
@@ -734,13 +734,13 @@ $browser->type('tags', 'foo')
     ->append('tags', ', bar, baz');
 ```
 
-您可以使用 `clear` 方法清除输入的值：
+你可以使用 `clear` 方法清除输入的值：
 
 ```php
 $browser->clear('email');
 ```
 
-您可以使用 `typeSlowly` 方法指示 Dusk 缓慢输入。默认情况下，Dusk 在按键之间暂停 100 毫秒。要自定义按键之间的时间量，可以将适当的毫秒数作为方法的第三个参数传入：
+你可以使用 `typeSlowly` 方法指示 Dusk 缓慢输入。默认情况下，Dusk 在按键之间暂停 100 毫秒。要自定义按键之间的时间量，可以将适当的毫秒数作为方法的第三个参数传入：
 
 ```php
 $browser->typeSlowly('mobile', '+1 (202) 555-5555');
@@ -748,7 +748,7 @@ $browser->typeSlowly('mobile', '+1 (202) 555-5555');
 $browser->typeSlowly('mobile', '+1 (202) 555-5555', 300);
 ```
 
-您可以使用 `appendSlowly` 方法缓慢追加文本：
+你可以使用 `appendSlowly` 方法缓慢追加文本：
 
 ```php
 $browser->type('tags', 'foo')
@@ -758,19 +758,19 @@ $browser->type('tags', 'foo')
 <a name="dropdowns"></a>
 #### 下拉列表
 
-要选择 `select` 元素上可用的值，可以使用 `select` 方法。与 `type` 方法一样，`select` 方法不需要完整的 CSS 选择器。向 `select` 方法传递值时，您应传递底层的选项值而不是显示文本：
+要选择 `select` 元素上可用的值，可以使用 `select` 方法。与 `type` 方法一样，`select` 方法不需要完整的 CSS 选择器。向 `select` 方法传递值时，你应传递底层的选项值而不是显示文本：
 
 ```php
 $browser->select('size', 'Large');
 ```
 
-您可以通过省略第二个参数来选择随机选项：
+你可以通过省略第二个参数来选择随机选项：
 
 ```php
 $browser->select('size');
 ```
 
-通过将数组作为第二个参数提供给 `select` 方法，您可以指示该方法选择多个选项：
+通过将数组作为第二个参数提供给 `select` 方法，你可以指示该方法选择多个选项：
 
 ```php
 $browser->select('categories', ['Art', 'Music']);
@@ -810,7 +810,7 @@ $browser->attach('photo', __DIR__.'/photos/mountains.png');
 ```
 
 > [!WARNING]
-> attach 函数要求在您的服务器上安装并启用 `Zip` PHP 扩展。
+> attach 函数要求在你的服务器上安装并启用 `Zip` PHP 扩展。
 
 <a name="pressing-buttons"></a>
 ### 按下按钮
@@ -840,7 +840,7 @@ $browser->pressAndWaitFor('Save', 1);
 $browser->clickLink($linkText);
 ```
 
-您可以使用 `seeLink` 方法确定具有给定显示文本的链接是否在页面上可见：
+你可以使用 `seeLink` 方法确定具有给定显示文本的链接是否在页面上可见：
 
 ```php
 if ($browser->seeLink($linkText)) {
@@ -854,7 +854,7 @@ if ($browser->seeLink($linkText)) {
 <a name="using-the-keyboard"></a>
 ### 使用键盘
 
-`keys` 方法允许您向给定元素提供比 `type` 方法通常允许的更复杂的输入序列。例如，您可以指示 Dusk 在输入值时按住修饰键。在此示例中，当将 `taylor` 输入到与给定选择器匹配的元素时，将按住 `shift` 键。输入 `taylor` 后，将在不按任何修饰键的情况下输入 `swift`：
+`keys` 方法允许你向给定元素提供比 `type` 方法通常允许的更复杂的输入序列。例如，你可以指示 Dusk 在输入值时按住修饰键。在此示例中，当将 `taylor` 输入到与给定选择器匹配的元素时，将按住 `shift` 键。输入 `taylor` 后，将在不按任何修饰键的情况下输入 `swift`：
 
 ```php
 $browser->keys('selector', ['{shift}', 'taylor'], 'swift');
@@ -872,7 +872,7 @@ $browser->keys('.app', ['{command}', 'j']);
 <a name="fluent-keyboard-interactions"></a>
 #### 流畅的键盘交互
 
-Dusk 还提供了 `withKeyboard` 方法，允许您通过 `Laravel\Dusk\Keyboard` 类流畅地执行复杂的键盘交互。`Keyboard` 类提供了 `press`、`release`、`type` 和 `pause` 方法：
+Dusk 还提供了 `withKeyboard` 方法，允许你通过 `Laravel\Dusk\Keyboard` 类流畅地执行复杂的键盘交互。`Keyboard` 类提供了 `press`、`release`、`type` 和 `pause` 方法：
 
 ```php
 use Laravel\Dusk\Keyboard;
@@ -888,7 +888,7 @@ $browser->withKeyboard(function (Keyboard $keyboard) {
 <a name="keyboard-macros"></a>
 #### 键盘宏
 
-如果您想定义能在整个测试套件中轻松重复使用的自定义键盘交互，可以使用 `Keyboard` 类提供的 `macro` 方法。通常，您应该从[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法：
+如果你想定义能在整个测试套件中轻松重复使用的自定义键盘交互，可以使用 `Keyboard` 类提供的 `macro` 方法。通常，你应该从[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用此方法：
 
 ```php
 <?php
@@ -1018,7 +1018,7 @@ $browser->mouseover('.selector');
 $browser->drag('.from-selector', '.to-selector');
 ```
 
-或者，您可以沿单一方向拖动元素：
+或者，你可以沿单一方向拖动元素：
 
 ```php
 $browser->dragLeft('.selector', $pixels = 10);
@@ -1027,7 +1027,7 @@ $browser->dragUp('.selector', $pixels = 10);
 $browser->dragDown('.selector', $pixels = 10);
 ```
 
-最后，您可以按给定偏移量拖动元素：
+最后，你可以按给定偏移量拖动元素：
 
 ```php
 $browser->dragOffset('.selector', $x = 10, $y = 10);
@@ -1036,7 +1036,7 @@ $browser->dragOffset('.selector', $x = 10, $y = 10);
 <a name="javascript-dialogs"></a>
 ### JavaScript 对话框
 
-Dusk 提供了多种与 JavaScript 对话框交互的方法。例如，您可以使用 `waitForDialog` 方法等待 JavaScript 对话框出现。该方法接受一个可选参数，指示等待对话框出现所需的秒数：
+Dusk 提供了多种与 JavaScript 对话框交互的方法。例如，你可以使用 `waitForDialog` 方法等待 JavaScript 对话框出现。该方法接受一个可选参数，指示等待对话框出现所需的秒数：
 
 ```php
 $browser->waitForDialog($seconds = null);
@@ -1048,7 +1048,7 @@ $browser->waitForDialog($seconds = null);
 $browser->assertDialogOpened('Dialog message');
 ```
 
-如果 JavaScript 对话框包含提示框，您可以使用 `typeInDialog` 方法向提示框中输入值：
+如果 JavaScript 对话框包含提示框，你可以使用 `typeInDialog` 方法向提示框中输入值：
 
 ```php
 $browser->typeInDialog('Hello World');
@@ -1069,7 +1069,7 @@ $browser->dismissDialog();
 <a name="interacting-with-iframes"></a>
 ### 与内联框架交互
 
-如果您需要与 iframe 内的元素交互，可以使用 `withinFrame` 方法。在提供给 `withinFrame` 方法的闭包内发生的所有元素交互都将限定在指定 iframe 的上下文中：
+如果你需要与 iframe 内的元素交互，可以使用 `withinFrame` 方法。在提供给 `withinFrame` 方法的闭包内发生的所有元素交互都将限定在指定 iframe 的上下文中：
 
 ```php
 $browser->withinFrame('#credit-card-details', function ($browser) {
@@ -1083,7 +1083,7 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 <a name="scoping-selectors"></a>
 ### 限定选择器作用域
 
-有时您可能希望在将操作限定在给定选择器内的同时执行多个操作。例如，您可能希望断言某些文本仅存在于表格内，然后点击该表格内的按钮。您可以使用 `with` 方法实现这一点。在提供给 `with` 方法的闭包内执行的所有操作都将限定在原始选择器：
+有时你可能希望在将操作限定在给定选择器内的同时执行多个操作。例如，你可能希望断言某些文本仅存在于表格内，然后点击该表格内的按钮。你可以使用 `with` 方法实现这一点。在提供给 `with` 方法的闭包内执行的所有操作都将限定在原始选择器：
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1092,7 +1092,7 @@ $browser->with('.table', function (Browser $table) {
 });
 ```
 
-您有时可能需要在当前作用域之外执行断言。您可以使用 `elsewhere` 和 `elsewhereWhenAvailable` 方法实现：
+你有时可能需要在当前作用域之外执行断言。你可以使用 `elsewhere` 和 `elsewhereWhenAvailable` 方法实现：
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1113,24 +1113,24 @@ $browser->with('.table', function (Browser $table) {
 <a name="waiting-for-elements"></a>
 ### 等待元素
 
-在测试大量使用 JavaScript 的应用程序时，通常需要在继续测试之前“等待”某些元素或数据可用。Dusk 让这变得轻而易举。使用各种方法，您可以等待元素在页面上变为可见，甚至等待给定 JavaScript 表达式求值为 `true`。
+在测试大量使用 JavaScript 的应用程序时，通常需要在继续测试之前“等待”某些元素或数据可用。Dusk 让这变得轻而易举。使用各种方法，你可以等待元素在页面上变为可见，甚至等待给定 JavaScript 表达式求值为 `true`。
 
 <a name="waiting"></a>
 #### 等待
 
-如果您只需要将测试暂停给定的毫秒数，请使用 `pause` 方法：
+如果你只需要将测试暂停给定的毫秒数，请使用 `pause` 方法：
 
 ```php
 $browser->pause(1000);
 ```
 
-如果您只需要在给定条件为 `true` 时暂停测试，请使用 `pauseIf` 方法：
+如果你只需要在给定条件为 `true` 时暂停测试，请使用 `pauseIf` 方法：
 
 ```php
 $browser->pauseIf(App::environment('production'), 1000);
 ```
 
-同样，如果您需要在给定条件不为 `true` 时暂停测试，可以使用 `pauseUnless` 方法：
+同样，如果你需要在给定条件不为 `true` 时暂停测试，可以使用 `pauseUnless` 方法：
 
 ```php
 $browser->pauseUnless(App::environment('testing'), 1000);
@@ -1139,7 +1139,7 @@ $browser->pauseUnless(App::environment('testing'), 1000);
 <a name="waiting-for-selectors"></a>
 #### 等待选择器
 
-`waitFor` 方法可用于暂停测试的执行，直到与给定 CSS 或 Dusk 选择器匹配的元素显示在页面上。默认情况下，这会将测试最多暂停五秒，然后抛出异常。如有必要，您可以将自定义超时阈值作为第二个参数传递给该方法：
+`waitFor` 方法可用于暂停测试的执行，直到与给定 CSS 或 Dusk 选择器匹配的元素显示在页面上。默认情况下，这会将测试最多暂停五秒，然后抛出异常。如有必要，你可以将自定义超时阈值作为第二个参数传递给该方法：
 
 ```php
 // Wait a maximum of five seconds for the selector...
@@ -1149,7 +1149,7 @@ $browser->waitFor('.selector');
 $browser->waitFor('.selector', 1);
 ```
 
-您还可以等待直到与给定选择器匹配的元素包含给定文本：
+你还可以等待直到与给定选择器匹配的元素包含给定文本：
 
 ```php
 // Wait a maximum of five seconds for the selector to contain the given text...
@@ -1159,7 +1159,7 @@ $browser->waitForTextIn('.selector', 'Hello World');
 $browser->waitForTextIn('.selector', 'Hello World', 1);
 ```
 
-您还可以等待直到与给定选择器匹配的元素从页面上消失：
+你还可以等待直到与给定选择器匹配的元素从页面上消失：
 
 ```php
 // Wait a maximum of five seconds until the selector is missing...
@@ -1169,7 +1169,7 @@ $browser->waitUntilMissing('.selector');
 $browser->waitUntilMissing('.selector', 1);
 ```
 
-或者，您可以等待直到与给定选择器匹配的元素被启用或禁用：
+或者，你可以等待直到与给定选择器匹配的元素被启用或禁用：
 
 ```php
 // Wait a maximum of five seconds until the selector is enabled...
@@ -1188,7 +1188,7 @@ $browser->waitUntilDisabled('.selector', 1);
 <a name="scoping-selectors-when-available"></a>
 #### 在可用时限定选择器作用域
 
-有时您可能希望等待与给定选择器匹配的元素出现，然后与该元素交互。例如，您可能希望等待模态窗口可用，然后按下模态窗口内的“确定”按钮。`whenAvailable` 方法可用于实现这一点。在给定闭包内执行的所有元素操作都将限定在原始选择器：
+有时你可能希望等待与给定选择器匹配的元素出现，然后与该元素交互。例如，你可能希望等待模态窗口可用，然后按下模态窗口内的“确定”按钮。`whenAvailable` 方法可用于实现这一点。在给定闭包内执行的所有元素操作都将限定在原始选择器：
 
 ```php
 $browser->whenAvailable('.modal', function (Browser $modal) {
@@ -1210,7 +1210,7 @@ $browser->waitForText('Hello World');
 $browser->waitForText('Hello World', 1);
 ```
 
-您可以使用 `waitUntilMissingText` 方法等待直到显示的文本从页面上移除：
+你可以使用 `waitUntilMissingText` 方法等待直到显示的文本从页面上移除：
 
 ```php
 // Wait a maximum of five seconds for the text to be removed...
@@ -1249,7 +1249,7 @@ $browser->waitForInput($field, 1);
 <a name="waiting-on-the-page-location"></a>
 #### 等待页面位置
 
-在进行诸如 `$browser->assertPathIs('/home')` 之类的路径断言时，如果 `window.location.pathname` 正在异步更新，则断言可能会失败。您可以使用 `waitForLocation` 方法等待位置变为给定值：
+在进行诸如 `$browser->assertPathIs('/home')` 之类的路径断言时，如果 `window.location.pathname` 正在异步更新，则断言可能会失败。你可以使用 `waitForLocation` 方法等待位置变为给定值：
 
 ```php
 $browser->waitForLocation('/secret');
@@ -1261,7 +1261,7 @@ $browser->waitForLocation('/secret');
 $browser->waitForLocation('https://example.com/path');
 ```
 
-您还可以等待[命名路由](/docs/{{version}}/routing#named-routes)的位置：
+你还可以等待[命名路由](/docs/{{version}}/routing#named-routes)的位置：
 
 ```php
 $browser->waitForRoute($routeName, $parameters);
@@ -1270,7 +1270,7 @@ $browser->waitForRoute($routeName, $parameters);
 <a name="waiting-for-page-reloads"></a>
 #### 等待页面重新加载
 
-如果您需要在执行操作后等待页面重新加载，请使用 `waitForReload` 方法：
+如果你需要在执行操作后等待页面重新加载，请使用 `waitForReload` 方法：
 
 ```php
 use Laravel\Dusk\Browser;
@@ -1281,7 +1281,7 @@ $browser->waitForReload(function (Browser $browser) {
 ->assertSee('Success!');
 ```
 
-由于等待页面重新加载通常发生在点击按钮之后，为方便起见，您可以使用 `clickAndWaitForReload` 方法：
+由于等待页面重新加载通常发生在点击按钮之后，为方便起见，你可以使用 `clickAndWaitForReload` 方法：
 
 ```php
 $browser->clickAndWaitForReload('.selector')
@@ -1291,7 +1291,7 @@ $browser->clickAndWaitForReload('.selector')
 <a name="waiting-on-javascript-expressions"></a>
 #### 等待 JavaScript 表达式
 
-有时您可能希望暂停测试的执行，直到给定 JavaScript 表达式求值为 `true`。您可以使用 `waitUntil` 方法轻松实现这一点。向此方法传递表达式时，不需要包含 `return` 关键字或结尾分号：
+有时你可能希望暂停测试的执行，直到给定 JavaScript 表达式求值为 `true`。你可以使用 `waitUntil` 方法轻松实现这一点。向此方法传递表达式时，不需要包含 `return` 关键字或结尾分号：
 
 ```php
 // Wait a maximum of five seconds for the expression to be true...
@@ -1332,13 +1332,13 @@ $browser->with('iframe', function (Browser $iframe) {
 });
 ```
 
-您还可以提供选择器作为 `waitForEvent` 方法的第二个参数，以将事件监听器附加到特定元素：
+你还可以提供选择器作为 `waitForEvent` 方法的第二个参数，以将事件监听器附加到特定元素：
 
 ```php
 $browser->waitForEvent('load', '.selector');
 ```
 
-您还可以等待 `document` 和 `window` 对象上的事件：
+你还可以等待 `document` 和 `window` 对象上的事件：
 
 ```php
 // Wait until the document is scrolled...
@@ -1351,7 +1351,7 @@ $browser->waitForEvent('resize', 'window', 5);
 <a name="waiting-with-a-callback"></a>
 #### 使用回调等待
 
-Dusk 中的许多“等待”方法都依赖于底层的 `waitUsing` 方法。您可以直接使用此方法等待给定闭包返回 `true`。`waitUsing` 方法接受等待的最大秒数、评估闭包的间隔、闭包以及可选的失败消息：
+Dusk 中的许多“等待”方法都依赖于底层的 `waitUsing` 方法。你可以直接使用此方法等待给定闭包返回 `true`。`waitUsing` 方法接受等待的最大秒数、评估闭包的间隔、闭包以及可选的失败消息：
 
 ```php
 $browser->waitUsing(10, 1, function () use ($something) {
@@ -1362,7 +1362,7 @@ $browser->waitUsing(10, 1, function () use ($something) {
 <a name="scrolling-an-element-into-view"></a>
 ### 将元素滚动到可见区域
 
-有时您可能无法点击某个元素，因为它不在浏览器的可见区域内。`scrollIntoView` 方法将滚动浏览器窗口，直到给定选择器处的元素位于视图内：
+有时你可能无法点击某个元素，因为它不在浏览器的可见区域内。`scrollIntoView` 方法将滚动浏览器窗口，直到给定选择器处的元素位于视图内：
 
 ```php
 $browser->scrollIntoView('.selector')
@@ -1372,7 +1372,7 @@ $browser->scrollIntoView('.selector')
 <a name="available-assertions"></a>
 ## 可用断言
 
-Dusk 提供了多种您可以针对应用程序进行的断言。所有可用断言都记录在下面的列表中：
+Dusk 提供了多种你可以针对应用程序进行的断言。所有可用断言都记录在下面的列表中：
 
 <style>
     .collection-method-list > p {
@@ -2000,7 +2000,7 @@ $browser->assertAttributeDoesntContain($selector, $attribute, $value);
 $browser->assertAriaAttribute($selector, $attribute, $value);
 ```
 
-例如，给定标记 `<button aria-label="Add"></button>`，您可以像这样对 `aria-label` 属性进行断言：
+例如，给定标记 `<button aria-label="Add"></button>`，你可以像这样对 `aria-label` 属性进行断言：
 
 ```php
 $browser->assertAriaAttribute('button', 'label', 'Add');
@@ -2015,7 +2015,7 @@ $browser->assertAriaAttribute('button', 'label', 'Add');
 $browser->assertDataAttribute($selector, $attribute, $value);
 ```
 
-例如，给定标记 `<tr id="row-1" data-content="attendees"></tr>`，您可以像这样对 `data-content` 属性进行断言：
+例如，给定标记 `<tr id="row-1" data-content="attendees"></tr>`，你可以像这样对 `data-content` 属性进行断言：
 
 ```php
 $browser->assertDataAttribute('#row-1', 'content', 'attendees');
@@ -2168,7 +2168,7 @@ $browser->assertAuthenticatedAs($user);
 <a name="assert-vue"></a>
 #### assertVue
 
-Dusk 甚至允许您对 [Vue 组件](https://vuejs.org)数据的状态进行断言。例如，假设您的应用程序包含以下 Vue 组件：
+Dusk 甚至允许你对 [Vue 组件](https://vuejs.org)数据的状态进行断言。例如，假设你的应用程序包含以下 Vue 组件：
 
     // HTML...
 
@@ -2188,7 +2188,7 @@ Dusk 甚至允许您对 [Vue 组件](https://vuejs.org)数据的状态进行断�
         }
     });
 
-您可以像这样对 Vue 组件的状态进行断言：
+你可以像这样对 Vue 组件的状态进行断言：
 
 ```php tab=Pest
 test('vue', function () {
@@ -2242,7 +2242,7 @@ $browser->assertVueDoesntContain($property, $value, $componentSelector = null);
 <a name="pages"></a>
 ## 页面
 
-有时，测试需要按顺序执行多个复杂的操作。这会使您的测试更难阅读和理解。Dusk 页面允许您定义富有表现力的操作，然后可以通过单个方法在给定页面上执行。页面还允许您为应用程序或单个页面定义常用选择器的快捷方式。
+有时，测试需要按顺序执行多个复杂的操作。这会使你的测试更难阅读和理解。Dusk 页面允许你定义富有表现力的操作，然后可以通过单个方法在给定页面上执行。页面还允许你为应用程序或单个页面定义常用选择器的快捷方式。
 
 <a name="generating-pages"></a>
 ### 生成页面
@@ -2276,7 +2276,7 @@ public function url(): string
 <a name="the-assert-method"></a>
 #### `assert` 方法
 
-`assert` 方法可以进行任何必要的断言，以验证浏览器确实位于给定页面上。实际上不需要在此方法中放置任何内容；但是，如果您愿意，可以自由地进行这些断言。这些断言将在导航到页面时自动运行：
+`assert` 方法可以进行任何必要的断言，以验证浏览器确实位于给定页面上。实际上不需要在此方法中放置任何内容；但是，如果你愿意，可以自由地进行这些断言。这些断言将在导航到页面时自动运行：
 
 ```php
 /**
@@ -2299,7 +2299,7 @@ use Tests\Browser\Pages\Login;
 $browser->visit(new Login);
 ```
 
-有时您可能已经在给定页面上，并需要将该页面的选择器和方法“加载”到当前测试上下文中。这通常发生在点击按钮并被重定向到给定页面而没有显式导航到它时。在这种情况下，您可以使用 `on` 方法加载页面：
+有时你可能已经在给定页面上，并需要将该页面的选择器和方法“加载”到当前测试上下文中。这通常发生在点击按钮并被重定向到给定页面而没有显式导航到它时。在这种情况下，你可以使用 `on` 方法加载页面：
 
 ```php
 use Tests\Browser\Pages\CreatePlaylist;
@@ -2313,7 +2313,7 @@ $browser->visit('/dashboard')
 <a name="shorthand-selectors"></a>
 ### 简写选择器
 
-页面类中的 `elements` 方法允许您为页面上的任何 CSS 选择器定义快速、易于记忆的快捷方式。例如，让我们为应用程序登录页面的“email”输入字段定义一个快捷方式：
+页面类中的 `elements` 方法允许你为页面上的任何 CSS 选择器定义快速、易于记忆的快捷方式。例如，让我们为应用程序登录页面的“email”输入字段定义一个快捷方式：
 
 ```php
 /**
@@ -2329,7 +2329,7 @@ public function elements(): array
 }
 ```
 
-定义快捷方式后，您可以在通常使用完整 CSS 选择器的任何地方使用简写选择器：
+定义快捷方式后，你可以在通常使用完整 CSS 选择器的任何地方使用简写选择器：
 
 ```php
 $browser->type('@email', 'taylor@laravel.com');
@@ -2338,7 +2338,7 @@ $browser->type('@email', 'taylor@laravel.com');
 <a name="global-shorthand-selectors"></a>
 #### 全局简写选择器
 
-安装 Dusk 后，基础 `Page` 类将放置在您的 `tests/Browser/Pages` 目录中。此类包含一个 `siteElements` 方法，可用于定义应在整个应用程序的每个页面上都可用的全局简写选择器：
+安装 Dusk 后，基础 `Page` 类将放置在你的 `tests/Browser/Pages` 目录中。此类包含一个 `siteElements` 方法，可用于定义应在整个应用程序的每个页面上都可用的全局简写选择器：
 
 ```php
 /**
@@ -2357,7 +2357,7 @@ public static function siteElements(): array
 <a name="page-methods"></a>
 ### 页面方法
 
-除了页面上定义的默认方法之外，您还可以定义可在整个测试中使用的额外方法。例如，假设我们正在构建一个音乐管理应用程序。应用程序某个页面的一项常见操作可能是创建播放列表。您可以在页面类上定义 `createPlaylist` 方法，而不是在每个测试中重写创建播放列表的逻辑：
+除了页面上定义的默认方法之外，你还可以定义可在整个测试中使用的额外方法。例如，假设我们正在构建一个音乐管理应用程序。应用程序某个页面的一项常见操作可能是创建播放列表。你可以在页面类上定义 `createPlaylist` 方法，而不是在每个测试中重写创建播放列表的逻辑：
 
 ```php
 <?php
@@ -2383,7 +2383,7 @@ class Dashboard extends Page
 }
 ```
 
-定义方法后，您可以在任何使用该页面的测试中使用它。浏览器实例将自动作为第一个参数传递给自定义页面方法：
+定义方法后，你可以在任何使用该页面的测试中使用它。浏览器实例将自动作为第一个参数传递给自定义页面方法：
 
 ```php
 use Tests\Browser\Pages\Dashboard;
@@ -2535,12 +2535,12 @@ $datePicker->assertSee('January');
 ## 持续集成
 
 > [!WARNING]
-> 大多数 Dusk 持续集成配置期望您的 Laravel 应用程序使用端口 8000 上的内置 PHP 开发服务器提供服务。因此，在继续之前，您应确保持续集成环境中的 `APP_URL` 环境变量值为 `http://127.0.0.1:8000`。
+> 大多数 Dusk 持续集成配置期望你的 Laravel 应用程序使用端口 8000 上的内置 PHP 开发服务器提供服务。因此，在继续之前，你应确保持续集成环境中的 `APP_URL` 环境变量值为 `http://127.0.0.1:8000`。
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI
 
-要在 [Heroku CI](https://www.heroku.com/continuous-integration) 上运行 Dusk 测试，请将以下 Google Chrome buildpack 和脚本添加到您的 Heroku `app.json` 文件中：
+要在 [Heroku CI](https://www.heroku.com/continuous-integration) 上运行 Dusk 测试，请将以下 Google Chrome buildpack 和脚本添加到你的 Heroku `app.json` 文件中：
 
 ```json
 {
@@ -2590,7 +2590,7 @@ script:
 <a name="running-tests-on-github-actions"></a>
 ### GitHub Actions
 
-如果您使用 [GitHub Actions](https://github.com/features/actions) 运行 Dusk 测试，可以使用以下配置文件作为起点。与 TravisCI 一样，我们将使用 `php artisan serve` 命令启动 PHP 的内置 Web 服务器：
+如果你使用 [GitHub Actions](https://github.com/features/actions) 运行 Dusk 测试，可以使用以下配置文件作为起点。与 TravisCI 一样，我们将使用 `php artisan serve` 命令启动 PHP 的内置 Web 服务器：
 
 ```yaml
 name: CI
@@ -2641,7 +2641,7 @@ jobs:
 <a name="running-tests-on-chipper-ci"></a>
 ### Chipper CI
 
-如果您使用 [Chipper CI](https://chipperci.com) 运行 Dusk 测试，可以使用以下配置文件作为起点。我们将使用 PHP 的内置服务器运行 Laravel，以便我们可以监听请求：
+如果你使用 [Chipper CI](https://chipperci.com) 运行 Dusk 测试，可以使用以下配置文件作为起点。我们将使用 PHP 的内置服务器运行 Laravel，以便我们可以监听请求：
 
 ```yaml
 # file .chipperci.yml

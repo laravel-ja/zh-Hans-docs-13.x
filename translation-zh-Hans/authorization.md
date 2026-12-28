@@ -27,11 +27,11 @@
 <a name="introduction"></a>
 ## 简介
 
-除了提供内置的[认证](/docs/{{version}}/authentication)服务之外，Laravel 还提供了一种简单的方式来针对给定资源对用户操作进行授权。例如，即使用户已经通过认证，他们也未必被授权更新或删除由您的应用程序管理的某些 Eloquent 模型或数据库记录。Laravel 的授权功能提供了一种简单而有序的方式来管理这些类型的授权检查。
+除了提供内置的[认证](/docs/{{version}}/authentication)服务之外，Laravel 还提供了一种简单的方式来针对给定资源对用户操作进行授权。例如，即使用户已经通过认证，他们也未必被授权更新或删除由你的应用程序管理的某些 Eloquent 模型或数据库记录。Laravel 的授权功能提供了一种简单而有序的方式来管理这些类型的授权检查。
 
-Laravel 提供了两种主要的授权操作方式：[门禁](#gates)和[策略](#creating-policies)。您可以将门禁和策略类比为路由和控制器。门禁提供了一种基于闭包的简单授权方式，而策略则像控制器一样，将逻辑围绕特定模型或资源组织起来。在本文档中，我们将首先探索门禁，然后研究策略。
+Laravel 提供了两种主要的授权操作方式：[门禁](#gates)和[策略](#creating-policies)。你可以将门禁和策略类比为路由和控制器。门禁提供了一种基于闭包的简单授权方式，而策略则像控制器一样，将逻辑围绕特定模型或资源组织起来。在本文档中，我们将首先探索门禁，然后研究策略。
 
-在构建应用程序时，您不必在只使用门禁或只使用策略之间做出选择。大多数应用程序很可能都会混合使用门禁和策略，这完全没问题！门禁最适合用于与任何模型或资源无关的操作，例如查看管理员仪表板。相反，当您希望为特定模型或资源授权某个操作时，应该使用策略。
+在构建应用程序时，你不必在只使用门禁或只使用策略之间做出选择。大多数应用程序很可能都会混合使用门禁和策略，这完全没问题！门禁最适合用于与任何模型或资源无关的操作，例如查看管理员仪表板。相反，当你希望为特定模型或资源授权某个操作时，应该使用策略。
 
 <a name="gates"></a>
 ## 门禁
@@ -40,7 +40,7 @@ Laravel 提供了两种主要的授权操作方式：[门禁](#gates)和[策略]
 ### 编写门禁
 
 > [!WARNING]
-> 门禁是学习 Laravel 授权功能基础知识的好方法；但是，在构建健壮的 Laravel 应用程序时，您应该考虑使用[策略](#creating-policies)来组织您的授权规则。
+> 门禁是学习 Laravel 授权功能基础知识的好方法；但是，在构建健壮的 Laravel 应用程序时，你应该考虑使用[策略](#creating-policies)来组织你的授权规则。
 
 门禁本质上是用于判断用户是否被授权执行给定操作的闭包。通常，门禁在 `App\Providers\AppServiceProvider` 类的 `boot` 方法中使用 `Gate` 门面进行定义。门禁始终将用户实例作为第一个参数接收，并且可以选择性地接收其他参数，例如相关的 Eloquent 模型。
 
@@ -80,7 +80,7 @@ public function boot(): void
 <a name="authorizing-actions-via-gates"></a>
 ### 授权操作
 
-要使用门禁授权操作，您应该使用 `Gate` 门面提供的 `allows` 或 `denies` 方法。请注意，您不需要将当前已认证的用户传递给这些方法。Laravel 会自动负责将用户传入门禁闭包。通常的做法是在应用程序的控制器中，在执行需要授权的操作之前调用门禁授权方法：
+要使用门禁授权操作，你应该使用 `Gate` 门面提供的 `allows` 或 `denies` 方法。请注意，你不需要将当前已认证的用户传递给这些方法。Laravel 会自动负责将用户传入门禁闭包。通常的做法是在应用程序的控制器中，在执行需要授权的操作之前调用门禁授权方法：
 
 ```php
 <?php
@@ -110,7 +110,7 @@ class PostController extends Controller
 }
 ```
 
-如果您想确定当前已认证用户以外的某个用户是否被授权执行某个操作，可以使用 `Gate` 门面上的 `forUser` 方法：
+如果你想确定当前已认证用户以外的某个用户是否被授权执行某个操作，可以使用 `Gate` 门面上的 `forUser` 方法：
 
 ```php
 if (Gate::forUser($user)->allows('update-post', $post)) {
@@ -122,7 +122,7 @@ if (Gate::forUser($user)->denies('update-post', $post)) {
 }
 ```
 
-您可以使用 `any` 或 `none` 方法一次授权多个操作：
+你可以使用 `any` 或 `none` 方法一次授权多个操作：
 
 ```php
 if (Gate::any(['update-post', 'delete-post'], $post)) {
@@ -137,7 +137,7 @@ if (Gate::none(['update-post', 'delete-post'], $post)) {
 <a name="authorizing-or-throwing-exceptions"></a>
 #### 授权或抛出异常
 
-如果您想尝试授权某个操作，并在用户不被允许执行给定操作时自动抛出 `Illuminate\Auth\Access\AuthorizationException`，可以使用 `Gate` 门面的 `authorize` 方法。`AuthorizationException` 的实例会被 Laravel 自动转换为 403 HTTP 响应：
+如果你想尝试授权某个操作，并在用户不被允许执行给定操作时自动抛出 `Illuminate\Auth\Access\AuthorizationException`，可以使用 `Gate` 门面的 `authorize` 方法。`AuthorizationException` 的实例会被 Laravel 自动转换为 403 HTTP 响应：
 
 ```php
 Gate::authorize('update-post', $post);
@@ -173,7 +173,7 @@ if (Gate::check('create-post', [$category, $pinned])) {
 <a name="gate-responses"></a>
 ### 门禁响应
 
-到目前为止，我们只研究了返回简单布尔值的门禁。但是，有时您可能希望返回更详细的响应，包括错误消息。为此，您可以从门禁返回一个 `Illuminate\Auth\Access\Response`：
+到目前为止，我们只研究了返回简单布尔值的门禁。但是，有时你可能希望返回更详细的响应，包括错误消息。为此，你可以从门禁返回一个 `Illuminate\Auth\Access\Response`：
 
 ```php
 use App\Models\User;
@@ -187,7 +187,7 @@ Gate::define('edit-settings', function (User $user) {
 });
 ```
 
-即使您的门禁返回了授权响应，`Gate::allows` 方法仍然只返回一个简单的布尔值；但是，您可以使用 `Gate::inspect` 方法获取门禁返回的完整授权响应：
+即使你的门禁返回了授权响应，`Gate::allows` 方法仍然只返回一个简单的布尔值；但是，你可以使用 `Gate::inspect` 方法获取门禁返回的完整授权响应：
 
 ```php
 $response = Gate::inspect('edit-settings');
@@ -210,7 +210,7 @@ Gate::authorize('edit-settings');
 <a name="customizing-gate-response-status"></a>
 #### 自定义 HTTP 响应状态
 
-当通过门禁拒绝某个操作时，将返回 `403` HTTP 响应；但是，有时返回其他 HTTP 状态码会很有用。您可以使用 `Illuminate\Auth\Access\Response` 类上的 `denyWithStatus` 静态构造函数来自定义授权检查失败时返回的 HTTP 状态码：
+当通过门禁拒绝某个操作时，将返回 `403` HTTP 响应；但是，有时返回其他 HTTP 状态码会很有用。你可以使用 `Illuminate\Auth\Access\Response` 类上的 `denyWithStatus` 静态构造函数来自定义授权检查失败时返回的 HTTP 状态码：
 
 ```php
 use App\Models\User;
@@ -241,7 +241,7 @@ Gate::define('edit-settings', function (User $user) {
 <a name="intercepting-gate-checks"></a>
 ### 拦截门禁检查
 
-有时，您可能希望将所有权能授予某个特定用户。您可以使用 `before` 方法定义一个在所有其他授权检查之前运行的闭包：
+有时，你可能希望将所有权能授予某个特定用户。你可以使用 `before` 方法定义一个在所有其他授权检查之前运行的闭包：
 
 ```php
 use App\Models\User;
@@ -256,7 +256,7 @@ Gate::before(function (User $user, string $ability) {
 
 如果 `before` 闭包返回非 null 的结果，该结果将被视为授权检查的结果。
 
-您可以使用 `after` 方法定义一个在所有其他授权检查之后执行的闭包：
+你可以使用 `after` 方法定义一个在所有其他授权检查之后执行的闭包：
 
 ```php
 use App\Models\User;
@@ -273,7 +273,7 @@ Gate::after(function (User $user, string $ability, bool|null $result, mixed $arg
 <a name="inline-authorization"></a>
 ### 内联授权
 
-有时，您可能希望在不编写与某个操作相对应的专用门禁的情况下，判断当前已认证的用户是否被授权执行给定操作。Laravel 允许您通过 `Gate::allowIf` 和 `Gate::denyIf` 方法执行这些类型的“内联”授权检查。内联授权不会执行任何已定义的[“before”或“after”授权钩子](#intercepting-gate-checks)：
+有时，你可能希望在不编写与某个操作相对应的专用门禁的情况下，判断当前已认证的用户是否被授权执行给定操作。Laravel 允许你通过 `Gate::allowIf` 和 `Gate::denyIf` 方法执行这些类型的“内联”授权检查。内联授权不会执行任何已定义的[“before”或“after”授权钩子](#intercepting-gate-checks)：
 
 ```php
 use App\Models\User;
@@ -292,15 +292,15 @@ Gate::denyIf(fn (User $user) => $user->banned());
 <a name="generating-policies"></a>
 ### 生成策略
 
-策略是围绕特定模型或资源组织授权逻辑的类。例如，如果您的应用程序是一个博客，您可能有一个 `App\Models\Post` 模型以及一个对应的 `App\Policies\PostPolicy`，用来授权诸如创建或更新帖子之类的用户操作。
+策略是围绕特定模型或资源组织授权逻辑的类。例如，如果你的应用程序是一个博客，你可能有一个 `App\Models\Post` 模型以及一个对应的 `App\Policies\PostPolicy`，用来授权诸如创建或更新帖子之类的用户操作。
 
-您可以使用 `make:policy` Artisan 命令生成策略。生成的策略将放置在 `app/Policies` 目录中。如果您的应用程序中不存在该目录，Laravel 会为您创建它：
+你可以使用 `make:policy` Artisan 命令生成策略。生成的策略将放置在 `app/Policies` 目录中。如果你的应用程序中不存在该目录，Laravel 会为你创建它：
 
 ```shell
 php artisan make:policy PostPolicy
 ```
 
-`make:policy` 命令将生成一个空的策略类。如果您希望生成一个包含与查看、创建、更新和删除资源相关的示例策略方法的类，可以在执行该命令时提供 `--model` 选项：
+`make:policy` 命令将生成一个空的策略类。如果你希望生成一个包含与查看、创建、更新和删除资源相关的示例策略方法的类，可以在执行该命令时提供 `--model` 选项：
 
 ```shell
 php artisan make:policy PostPolicy --model=Post
@@ -314,7 +314,7 @@ php artisan make:policy PostPolicy --model=Post
 
 默认情况下，只要模型和策略遵循标准的 Laravel 命名约定，Laravel 就会自动发现策略。具体而言，策略必须位于包含模型的目录或其上级目录中的 `Policies` 目录内。因此，例如，模型可以放在 `app/Models` 目录中，而策略可以放在 `app/Policies` 目录中。在这种情况下，Laravel 会先在 `app/Models/Policies` 中查找策略，然后再在 `app/Policies` 中查找。此外，策略名称必须与模型名称匹配，并带有 `Policy` 后缀。因此，`User` 模型将对应一个 `UserPolicy` 策略类。
 
-如果您想定义自己的策略发现逻辑，可以使用 `Gate::guessPolicyNamesUsing` 方法注册一个自定义的策略发现回调。通常，该方法应在应用程序 `AppServiceProvider` 的 `boot` 方法中调用：
+如果你想定义自己的策略发现逻辑，可以使用 `Gate::guessPolicyNamesUsing` 方法注册一个自定义的策略发现回调。通常，该方法应在应用程序 `AppServiceProvider` 的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -327,7 +327,7 @@ Gate::guessPolicyNamesUsing(function (string $modelClass) {
 <a name="manually-registering-policies"></a>
 #### 手动注册策略
 
-使用 `Gate` 门面，您可以在应用程序 `AppServiceProvider` 的 `boot` 方法中手动注册策略及其对应的模型：
+使用 `Gate` 门面，你可以在应用程序 `AppServiceProvider` 的 `boot` 方法中手动注册策略及其对应的模型：
 
 ```php
 use App\Models\Order;
@@ -343,7 +343,7 @@ public function boot(): void
 }
 ```
 
-或者，您可以在模型类上放置 `UsePolicy` 属性来告知 Laravel 该模型对应的策略：
+或者，你可以在模型类上放置 `UsePolicy` 属性来告知 Laravel 该模型对应的策略：
 
 ```php
 <?php
@@ -367,7 +367,7 @@ class Order extends Model
 <a name="policy-methods"></a>
 ### 策略方法
 
-一旦策略类注册完成，您就可以为其授权的每个操作添加方法。例如，让我们在 `PostPolicy` 上定义一个 `update` 方法，用于判断给定的 `App\Models\User` 是否可以更新给定的 `App\Models\Post` 实例。
+一旦策略类注册完成，你就可以为其授权的每个操作添加方法。例如，让我们在 `PostPolicy` 上定义一个 `update` 方法，用于判断给定的 `App\Models\User` 是否可以更新给定的 `App\Models\Post` 实例。
 
 `update` 方法将接收 `User` 和 `Post` 实例作为参数，并应返回 `true` 或 `false`，以指示该用户是否被授权更新给定的 `Post`。因此，在这个示例中，我们将验证用户的 `id` 是否与帖子上的 `user_id` 匹配：
 
@@ -391,17 +391,17 @@ class PostPolicy
 }
 ```
 
-您可以根据需要继续在策略上定义其他方法，以应对它授权的各种操作。例如，您可以定义 `view` 或 `delete` 方法来授权各种与 `Post` 相关的操作，但请记住，您可以随意为策略方法命名。
+你可以根据需要继续在策略上定义其他方法，以应对它授权的各种操作。例如，你可以定义 `view` 或 `delete` 方法来授权各种与 `Post` 相关的操作，但请记住，你可以随意为策略方法命名。
 
-如果您通过 Artisan 控制台生成策略时使用了 `--model` 选项，该策略将已经包含针对 `viewAny`、`view`、`create`、`update`、`delete`、`restore` 和 `forceDelete` 操作的方法。
+如果你通过 Artisan 控制台生成策略时使用了 `--model` 选项，该策略将已经包含针对 `viewAny`、`view`、`create`、`update`、`delete`、`restore` 和 `forceDelete` 操作的方法。
 
 > [!NOTE]
-> 所有策略都通过 Laravel [服务容器](/docs/{{version}}/container)解析，因此您可以在策略的构造函数中类型提示任何需要的依赖项，使其自动注入。
+> 所有策略都通过 Laravel [服务容器](/docs/{{version}}/container)解析，因此你可以在策略的构造函数中类型提示任何需要的依赖项，使其自动注入。
 
 <a name="policy-responses"></a>
 ### 策略响应
 
-到目前为止，我们只研究了返回简单布尔值的策略方法。但是，有时您可能希望返回更详细的响应，包括错误消息。为此，您可以从策略方法返回一个 `Illuminate\Auth\Access\Response` 实例：
+到目前为止，我们只研究了返回简单布尔值的策略方法。但是，有时你可能希望返回更详细的响应，包括错误消息。为此，你可以从策略方法返回一个 `Illuminate\Auth\Access\Response` 实例：
 
 ```php
 use App\Models\Post;
@@ -419,7 +419,7 @@ public function update(User $user, Post $post): Response
 }
 ```
 
-当您的策略返回授权响应时，`Gate::allows` 方法仍然只返回一个简单的布尔值；但是，您可以使用 `Gate::inspect` 方法获取门禁返回的完整授权响应：
+当你的策略返回授权响应时，`Gate::allows` 方法仍然只返回一个简单的布尔值；但是，你可以使用 `Gate::inspect` 方法获取门禁返回的完整授权响应：
 
 ```php
 use Illuminate\Support\Facades\Gate;
@@ -444,7 +444,7 @@ Gate::authorize('update', $post);
 <a name="customizing-policy-response-status"></a>
 #### 自定义 HTTP 响应状态
 
-当通过策略方法拒绝某个操作时，将返回 `403` HTTP 响应；但是，有时返回其他 HTTP 状态码会很有用。您可以使用 `Illuminate\Auth\Access\Response` 类上的 `denyWithStatus` 静态构造函数来自定义授权检查失败时返回的 HTTP 状态码：
+当通过策略方法拒绝某个操作时，将返回 `403` HTTP 响应；但是，有时返回其他 HTTP 状态码会很有用。你可以使用 `Illuminate\Auth\Access\Response` 类上的 `denyWithStatus` 静态构造函数来自定义授权检查失败时返回的 HTTP 状态码：
 
 ```php
 use App\Models\Post;
@@ -483,7 +483,7 @@ public function update(User $user, Post $post): Response
 <a name="methods-without-models"></a>
 ### 不需要模型的方法
 
-某些策略方法只接收当前已认证用户的实例。这种情况在授权 `create` 操作时最为常见。例如，如果您正在创建一个博客，您可能希望判断某个用户是否被授权创建任何帖子。在这些情况下，您的策略方法应该只期望接收一个用户实例：
+某些策略方法只接收当前已认证用户的实例。这种情况在授权 `create` 操作时最为常见。例如，如果你正在创建一个博客，你可能希望判断某个用户是否被授权创建任何帖子。在这些情况下，你的策略方法应该只期望接收一个用户实例：
 
 ```php
 /**
@@ -498,7 +498,7 @@ public function create(User $user): bool
 <a name="guest-users"></a>
 ### 访客用户
 
-默认情况下，如果传入的 HTTP 请求不是由已认证用户发起的，所有门禁和策略都会自动返回 `false`。但是，您可以通过声明“可选”类型提示或为用户参数定义提供 `null` 默认值，允许这些授权检查传递到您的门禁和策略：
+默认情况下，如果传入的 HTTP 请求不是由已认证用户发起的，所有门禁和策略都会自动返回 `false`。但是，你可以通过声明“可选”类型提示或为用户参数定义提供 `null` 默认值，允许这些授权检查传递到你的门禁和策略：
 
 ```php
 <?php
@@ -523,7 +523,7 @@ class PostPolicy
 <a name="policy-filters"></a>
 ### 策略过滤器
 
-对于某些用户，您可能希望授权给定策略中的所有操作。要实现这一点，请在策略上定义一个 `before` 方法。`before` 方法将在策略上的任何其他方法之前执行，使您有机会在实际调用预期的策略方法之前授权该操作。此功能最常用于授权应用程序管理员执行任何操作：
+对于某些用户，你可能希望授权给定策略中的所有操作。要实现这一点，请在策略上定义一个 `before` 方法。`before` 方法将在策略上的任何其他方法之前执行，使你有机会在实际调用预期的策略方法之前授权该操作。此功能最常用于授权应用程序管理员执行任何操作：
 
 ```php
 use App\Models\User;
@@ -541,7 +541,7 @@ public function before(User $user, string $ability): bool|null
 }
 ```
 
-如果您想拒绝某种特定类型用户的所有授权检查，可以从 `before` 方法返回 `false`。如果返回 `null`，授权检查将传递到策略方法。
+如果你想拒绝某种特定类型用户的所有授权检查，可以从 `before` 方法返回 `false`。如果返回 `null`，授权检查将传递到策略方法。
 
 > [!WARNING]
 > 如果策略类不包含与被检查能力名称匹配的方法，则不会调用策略类的 `before` 方法。
@@ -552,7 +552,7 @@ public function before(User $user, string $ability): bool|null
 <a name="via-the-user-model"></a>
 ### 通过用户模型
 
-随 Laravel 应用程序一起提供的 `App\Models\User` 模型包含两个用于授权操作的实用方法：`can` 和 `cannot`。`can` 和 `cannot` 方法接收您希望授权的操作名称以及相关模型。例如，让我们判断某个用户是否被授权更新给定的 `App\Models\Post` 模型。通常，这会在控制器方法中完成：
+随 Laravel 应用程序一起提供的 `App\Models\User` 模型包含两个用于授权操作的实用方法：`can` 和 `cannot`。`can` 和 `cannot` 方法接收你希望授权的操作名称以及相关模型。例如，让我们判断某个用户是否被授权更新给定的 `App\Models\Post` 模型。通常，这会在控制器方法中完成：
 
 ```php
 <?php
@@ -586,7 +586,7 @@ class PostController extends Controller
 <a name="user-model-actions-that-dont-require-models"></a>
 #### 不需要模型的操作
 
-请记住，某些操作可能对应于像 `create` 这样不需要模型实例的策略方法。在这些情况下，您可以将类名传递给 `can` 方法。该类名将用于确定授权操作时使用哪个策略：
+请记住，某些操作可能对应于像 `create` 这样不需要模型实例的策略方法。在这些情况下，你可以将类名传递给 `can` 方法。该类名将用于确定授权操作时使用哪个策略：
 
 ```php
 <?php
@@ -618,9 +618,9 @@ class PostController extends Controller
 <a name="via-the-gate-facade"></a>
 ### 通过 `Gate` 门面
 
-除了 `App\Models\User` 模型提供的实用方法之外，您始终可以通过 `Gate` 门面的 `authorize` 方法授权操作。
+除了 `App\Models\User` 模型提供的实用方法之外，你始终可以通过 `Gate` 门面的 `authorize` 方法授权操作。
 
-与 `can` 方法一样，此方法接受您希望授权的操作名称以及相关模型。如果操作未被授权，`authorize` 方法将抛出 `Illuminate\Auth\Access\AuthorizationException` 异常，Laravel 异常处理器会自动将其转换为状态码为 403 的 HTTP 响应：
+与 `can` 方法一样，此方法接受你希望授权的操作名称以及相关模型。如果操作未被授权，`authorize` 方法将抛出 `Illuminate\Auth\Access\AuthorizationException` 异常，Laravel 异常处理器会自动将其转换为状态码为 403 的 HTTP 响应：
 
 ```php
 <?php
@@ -653,7 +653,7 @@ class PostController extends Controller
 <a name="controller-actions-that-dont-require-models"></a>
 #### 不需要模型的操作
 
-如前所述，某些像 `create` 这样的策略方法不需要模型实例。在这些情况下，您应该将类名传递给 `authorize` 方法。该类名将用于确定授权操作时使用哪个策略：
+如前所述，某些像 `create` 这样的策略方法不需要模型实例。在这些情况下，你应该将类名传递给 `authorize` 方法。该类名将用于确定授权操作时使用哪个策略：
 
 ```php
 use App\Models\Post;
@@ -679,7 +679,7 @@ public function create(Request $request): RedirectResponse
 <a name="via-middleware"></a>
 ### 通过中间件
 
-Laravel 包含一个中间件，它可以在传入请求到达您的路由或控制器之前授权操作。默认情况下，`Illuminate\Auth\Middleware\Authorize` 中间件可以使用 `can` [中间件别名](/docs/{{version}}/middleware#middleware-aliases)附加到路由上，该别名由 Laravel 自动注册。让我们探索一个使用 `can` 中间件授权用户更新帖子的示例：
+Laravel 包含一个中间件，它可以在传入请求到达你的路由或控制器之前授权操作。默认情况下，`Illuminate\Auth\Middleware\Authorize` 中间件可以使用 `can` [中间件别名](/docs/{{version}}/middleware#middleware-aliases)附加到路由上，该别名由 Laravel 自动注册。让我们探索一个使用 `can` 中间件授权用户更新帖子的示例：
 
 ```php
 use App\Models\Post;
@@ -691,7 +691,7 @@ Route::put('/post/{post}', function (Post $post) {
 
 在这个示例中，我们向 `can` 中间件传递了两个参数。第一个是我们希望授权的操作名称，第二个是我们希望传递给策略方法的路由参数。在这种情况下，由于我们使用了[隐式模型绑定](/docs/{{version}}/routing#implicit-binding)，一个 `App\Models\Post` 模型将被传递给策略方法。如果用户未被授权执行给定操作，中间件将返回状态码为 403 的 HTTP 响应。
 
-为了方便起见，您还可以使用 `can` 方法将 `can` 中间件附加到路由：
+为了方便起见，你还可以使用 `can` 方法将 `can` 中间件附加到路由：
 
 ```php
 use App\Models\Post;
@@ -701,7 +701,7 @@ Route::put('/post/{post}', function (Post $post) {
 })->can('update', 'post');
 ```
 
-如果您正在使用[控制器中间件属性](/docs/{{version}}/controllers#middleware-attributes)，可以通过 `Authorize` 属性应用 `can` 中间件：
+如果你正在使用[控制器中间件属性](/docs/{{version}}/controllers#middleware-attributes)，可以通过 `Authorize` 属性应用 `can` 中间件：
 
 ```php
 use Illuminate\Routing\Attributes\Controllers\Authorize;
@@ -716,7 +716,7 @@ public function update(Post $post)
 <a name="middleware-actions-that-dont-require-models"></a>
 #### 不需要模型的操作
 
-同样，某些像 `create` 这样的策略方法不需要模型实例。在这些情况下，您可以将类名传递给中间件。该类名将用于确定授权操作时使用哪个策略：
+同样，某些像 `create` 这样的策略方法不需要模型实例。在这些情况下，你可以将类名传递给中间件。该类名将用于确定授权操作时使用哪个策略：
 
 ```php
 Route::post('/post', function () {
@@ -724,7 +724,7 @@ Route::post('/post', function () {
 })->middleware('can:create,App\Models\Post');
 ```
 
-在字符串形式的中间件定义中指定完整的类名可能会变得繁琐。因此，您可以选择使用 `can` 方法将 `can` 中间件附加到路由：
+在字符串形式的中间件定义中指定完整的类名可能会变得繁琐。因此，你可以选择使用 `can` 方法将 `can` 中间件附加到路由：
 
 ```php
 use App\Models\Post;
@@ -737,7 +737,7 @@ Route::post('/post', function () {
 <a name="via-blade-templates"></a>
 ### 通过 Blade 模板
 
-在编写 Blade 模板时，您可能希望仅在用户被授权执行给定操作时才显示页面的某一部分。例如，您可能希望仅在用户确实可以更新博客帖子时才显示该帖子的更新表单。在这种情况下，您可以使用 `@can` 和 `@cannot` 指令：
+在编写 Blade 模板时，你可能希望仅在用户被授权执行给定操作时才显示页面的某一部分。例如，你可能希望仅在用户确实可以更新博客帖子时才显示该帖子的更新表单。在这种情况下，你可以使用 `@can` 和 `@cannot` 指令：
 
 ```blade
 @can('update', $post)
@@ -767,7 +767,7 @@ Route::post('/post', function () {
 @endunless
 ```
 
-您还可以判断用户是否被授权执行给定操作数组中的任一操作。要实现这一点，请使用 `@canany` 指令：
+你还可以判断用户是否被授权执行给定操作数组中的任一操作。要实现这一点，请使用 `@canany` 指令：
 
 ```blade
 @canany(['update', 'view', 'delete'], $post)
@@ -780,7 +780,7 @@ Route::post('/post', function () {
 <a name="blade-actions-that-dont-require-models"></a>
 #### 不需要模型的操作
 
-与大多数其他授权方法一样，如果操作不需要模型实例，您可以将类名传递给 `@can` 和 `@cannot` 指令：
+与大多数其他授权方法一样，如果操作不需要模型实例，你可以将类名传递给 `@can` 和 `@cannot` 指令：
 
 ```blade
 @can('create', App\Models\Post::class)
@@ -795,7 +795,7 @@ Route::post('/post', function () {
 <a name="supplying-additional-context"></a>
 ### 提供额外上下文
 
-使用策略授权操作时，您可以将一个数组作为第二个参数传递给各种授权函数和辅助函数。数组中的第一个元素将用于确定应调用哪个策略，而其余数组元素将作为参数传递给策略方法，并可在做出授权决策时用于提供额外上下文。例如，考虑以下包含额外 `$category` 参数的 `PostPolicy` 方法定义：
+使用策略授权操作时，你可以将一个数组作为第二个参数传递给各种授权函数和辅助函数。数组中的第一个元素将用于确定应调用哪个策略，而其余数组元素将作为参数传递给策略方法，并可在做出授权决策时用于提供额外上下文。例如，考虑以下包含额外 `$category` 参数的 `PostPolicy` 方法定义：
 
 ```php
 /**
@@ -831,7 +831,7 @@ public function update(Request $request, Post $post): RedirectResponse
 
 尽管授权必须始终在服务器端处理，但为前端应用程序提供授权数据以便正确渲染应用程序的 UI 通常会很方便。Laravel 没有定义向由 Inertia 驱动的前端公开授权信息所必需的约定。
 
-但是，如果您正在使用 Laravel 基于 Inertia 的[入门套件](/docs/{{version}}/starter-kits)之一，您的应用程序已经包含一个 `HandleInertiaRequests` 中间件。在该中间件的 `share` 方法中，您可以返回将提供给应用程序中所有 Inertia 页面的共享数据。这些共享数据可以作为为用户定义授权信息的便捷位置：
+但是，如果你正在使用 Laravel 基于 Inertia 的[入门套件](/docs/{{version}}/starter-kits)之一，你的应用程序已经包含一个 `HandleInertiaRequests` 中间件。在该中间件的 `share` 方法中，你可以返回将提供给应用程序中所有 Inertia 页面的共享数据。这些共享数据可以作为为用户定义授权信息的便捷位置：
 
 ```php
 <?php

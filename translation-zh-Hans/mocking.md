@@ -9,14 +9,14 @@
 <a name="introduction"></a>
 ## 介绍
 
-在测试 Laravel 应用程序时，您可能希望“模拟”应用程序的某些方面，使它们在给定测试期间不会实际执行。例如，在测试一个分发事件的控制器时，您可能希望模拟事件监听器，使其在测试期间不会实际执行。这样，您就可以只测试控制器的 HTTP 响应，而不必担心事件监听器的执行，因为事件监听器可以在它们自己的测试用例中进行测试。
+在测试 Laravel 应用程序时，你可能希望“模拟”应用程序的某些方面，使它们在给定测试期间不会实际执行。例如，在测试一个分发事件的控制器时，你可能希望模拟事件监听器，使其在测试期间不会实际执行。这样，你就可以只测试控制器的 HTTP 响应，而不必担心事件监听器的执行，因为事件监听器可以在它们自己的测试用例中进行测试。
 
-Laravel 开箱即用地提供了用于模拟事件、任务和其他门面的有用方法。这些辅助函数主要是在 Mockery 之上提供的一层便捷封装，使您不必手动进行复杂的 Mockery 方法调用。
+Laravel 开箱即用地提供了用于模拟事件、任务和其他门面的有用方法。这些辅助函数主要是在 Mockery 之上提供的一层便捷封装，使你不必手动进行复杂的 Mockery 方法调用。
 
 <a name="mocking-objects"></a>
 ## 模拟对象
 
-当模拟一个将通过 Laravel 的[服务容器](/docs/{{version}}/container)注入到您应用程序中的对象时，您需要以 `instance` 绑定的形式将模拟实例绑定到容器中。这会指示容器使用您对该对象的模拟实例，而不是自行构造该对象：
+当模拟一个将通过 Laravel 的[服务容器](/docs/{{version}}/container)注入到你应用程序中的对象时，你需要以 `instance` 绑定的形式将模拟实例绑定到容器中。这会指示容器使用你对该对象的模拟实例，而不是自行构造该对象：
 
 ```php tab=Pest
 use App\Service;
@@ -49,7 +49,7 @@ public function test_something_can_be_mocked(): void
 }
 ```
 
-为了让这更加便捷，您可以使用 Laravel 基础测试用例类提供的 `mock` 方法。例如，以下示例与上面的示例等效：
+为了让这更加便捷，你可以使用 Laravel 基础测试用例类提供的 `mock` 方法。例如，以下示例与上面的示例等效：
 
 ```php
 use App\Service;
@@ -60,7 +60,7 @@ $mock = $this->mock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-当您只需要模拟对象的少数几个方法时，可以使用 `partialMock` 方法。未被模拟的方法在被调用时会正常执行：
+当你只需要模拟对象的少数几个方法时，可以使用 `partialMock` 方法。未被模拟的方法在被调用时会正常执行：
 
 ```php
 use App\Service;
@@ -71,7 +71,7 @@ $mock = $this->partialMock(Service::class, function (MockInterface $mock) {
 });
 ```
 
-同样，如果您想对一个对象[使用间谍](http://docs.mockery.io/en/latest/reference/spies.html)，Laravel 的基础测试用例类提供了一个 `spy` 方法，作为 `Mockery::spy` 方法的便捷封装。间谍与模拟类似；不过，间谍会记录它与被测代码之间的任何交互，使您能够在代码执行后做出断言：
+同样，如果你想对一个对象[使用间谍](http://docs.mockery.io/en/latest/reference/spies.html)，Laravel 的基础测试用例类提供了一个 `spy` 方法，作为 `Mockery::spy` 方法的便捷封装。间谍与模拟类似；不过，间谍会记录它与被测代码之间的任何交互，使你能够在代码执行后做出断言：
 
 ```php
 use App\Service;
@@ -86,7 +86,7 @@ $spy->shouldHaveReceived('process');
 <a name="mocking-facades"></a>
 ## 模拟门面
 
-与传统的静态方法调用不同，[门面](/docs/{{version}}/facades)（包括[实时门面](/docs/{{version}}/facades#real-time-facades)）是可以被模拟的。与传统的静态方法相比，这带来了巨大的优势，并且赋予您与使用传统依赖注入时相同的可测试性。在测试时，您常常可能希望模拟某个控制器中对 Laravel 门面的调用。例如，考虑以下控制器动作：
+与传统的静态方法调用不同，[门面](/docs/{{version}}/facades)（包括[实时门面](/docs/{{version}}/facades#real-time-facades)）是可以被模拟的。与传统的静态方法相比，这带来了巨大的优势，并且赋予你与使用传统依赖注入时相同的可测试性。在测试时，你常常可能希望模拟某个控制器中对 Laravel 门面的调用。例如，考虑以下控制器动作：
 
 ```php
 <?php
@@ -153,12 +153,12 @@ class UserControllerTest extends TestCase
 ```
 
 > [!WARNING]
-> 您不应该模拟 `Request` 门面。相反，在运行测试时，应将所需的输入传递给 [HTTP 测试方法](/docs/{{version}}/http-tests)，例如 `get` 和 `post`。同样，与其模拟 `Config` 门面，不如在测试中调用 `Config::set` 方法。
+> 你不应该模拟 `Request` 门面。相反，在运行测试时，应将所需的输入传递给 [HTTP 测试方法](/docs/{{version}}/http-tests)，例如 `get` 和 `post`。同样，与其模拟 `Config` 门面，不如在测试中调用 `Config::set` 方法。
 
 <a name="facade-spies"></a>
 ### 门面间谍
 
-如果您想对一个门面[使用间谍](http://docs.mockery.io/en/latest/reference/spies.html)，可以在相应的门面上调用 `spy` 方法。间谍与模拟类似；不过，间谍会记录它与被测代码之间的任何交互，使您能够在代码执行后做出断言：
+如果你想对一个门面[使用间谍](http://docs.mockery.io/en/latest/reference/spies.html)，可以在相应的门面上调用 `spy` 方法。间谍与模拟类似；不过，间谍会记录它与被测代码之间的任何交互，使你能够在代码执行后做出断言：
 
 ```php tab=Pest
 <?php
@@ -194,7 +194,7 @@ public function test_values_are_stored_in_cache(): void
 <a name="interacting-with-time"></a>
 ## 与时间交互
 
-在测试时，您有时可能需要修改由 `now` 或 `Illuminate\Support\Carbon::now()` 等辅助函数返回的时间。幸运的是，Laravel 的基础功能测试类包含了允许您操纵当前时间的辅助函数：
+在测试时，你有时可能需要修改由 `now` 或 `Illuminate\Support\Carbon::now()` 等辅助函数返回的时间。幸运的是，Laravel 的基础功能测试类包含了允许你操纵当前时间的辅助函数：
 
 ```php tab=Pest
 test('time can be manipulated', function () {
@@ -241,7 +241,7 @@ public function test_time_can_be_manipulated(): void
 }
 ```
 
-您还可以向各种时间旅行方法提供一个闭包。闭包被调用时，时间将冻结在指定的时刻。一旦闭包执行完毕，时间将恢复正常流逝：
+你还可以向各种时间旅行方法提供一个闭包。闭包被调用时，时间将冻结在指定的时刻。一旦闭包执行完毕，时间将恢复正常流逝：
 
 ```php
 $this->travel(5)->days(function () {
@@ -269,7 +269,7 @@ $this->freezeSecond(function (Carbon $time) {
 });
 ```
 
-正如您所料，上述讨论的所有方法主要用于测试对时间敏感的应用程序行为，例如在讨论论坛中锁定不活跃的帖子：
+正如你所料，上述讨论的所有方法主要用于测试对时间敏感的应用程序行为，例如在讨论论坛中锁定不活跃的帖子：
 
 ```php tab=Pest
 use App\Models\Thread;

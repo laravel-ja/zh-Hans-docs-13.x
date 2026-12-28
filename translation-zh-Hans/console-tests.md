@@ -31,13 +31,13 @@ public function test_console_command(): void
 }
 ```
 
-您可以使用 `assertNotExitCode` 方法来断言命令未以给定的退出码退出：
+你可以使用 `assertNotExitCode` 方法来断言命令未以给定的退出码退出：
 
 ```php
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-当然，所有终端命令通常在成功时以状态码 `0` 退出，在失败时以非零退出码退出。因此，为了方便，您可以使用 `assertSuccessful` 和 `assertFailed` 断言来断言给定命令是否以成功的退出码退出：
+当然，所有终端命令通常在成功时以状态码 `0` 退出，在失败时以非零退出码退出。因此，为了方便，你可以使用 `assertSuccessful` 和 `assertFailed` 断言来断言给定命令是否以成功的退出码退出：
 
 ```php
 $this->artisan('inspire')->assertSuccessful();
@@ -48,7 +48,7 @@ $this->artisan('inspire')->assertFailed();
 <a name="input-output-expectations"></a>
 ## 输入 / 输出预期
 
-Laravel 允许您使用 `expectsQuestion` 方法轻松地“模拟”控制台命令的用户输入。此外，您可以使用 `assertExitCode` 和 `expectsOutput` 方法指定控制台命令应输出的退出码和文本。例如，考虑以下控制台命令：
+Laravel 允许你使用 `expectsQuestion` 方法轻松地“模拟”控制台命令的用户输入。此外，你可以使用 `assertExitCode` 和 `expectsOutput` 方法指定控制台命令应输出的退出码和文本。例如，考虑以下控制台命令：
 
 ```php
 Artisan::command('question', function () {
@@ -64,7 +64,7 @@ Artisan::command('question', function () {
 });
 ```
 
-您可以使用以下测试来测试此命令：
+你可以使用以下测试来测试此命令：
 
 ```php tab=Pest
 test('console command', function () {
@@ -92,7 +92,7 @@ public function test_console_command(): void
 }
 ```
 
-如果您使用 [Laravel Prompts](/docs/{{version}}/prompts) 提供的 `search` 或 `multisearch` 函数，您可以使用 `expectsSearch` 断言来模拟用户的输入、搜索结果和选择：
+如果你使用 [Laravel Prompts](/docs/{{version}}/prompts) 提供的 `search` 或 `multisearch` 函数，你可以使用 `expectsSearch` 断言来模拟用户的输入、搜索结果和选择：
 
 ```php tab=Pest
 test('console command', function () {
@@ -122,7 +122,7 @@ public function test_console_command(): void
 }
 ```
 
-您还可以使用 `doesntExpectOutput` 方法断言控制台命令不生成任何输出：
+你还可以使用 `doesntExpectOutput` 方法断言控制台命令不生成任何输出：
 
 ```php tab=Pest
 test('console command', function () {
@@ -169,7 +169,7 @@ public function test_console_command(): void
 <a name="confirmation-expectations"></a>
 #### 确认预期
 
-当编写期望以“是”或“否”答案形式进行确认的命令时，您可以使用 `expectsConfirmation` 方法：
+当编写期望以“是”或“否”答案形式进行确认的命令时，你可以使用 `expectsConfirmation` 方法：
 
 ```php
 $this->artisan('module:import')
@@ -180,7 +180,7 @@ $this->artisan('module:import')
 <a name="table-expectations"></a>
 #### 表格预期
 
-如果您的命令使用 Artisan 的 `table` 方法显示信息表格，为整个表编写输出预期可能会很繁琐。相反，您可以使用 `expectsTable` 方法。该方法接受表的表头作为第一个参数，表的数据作为第二个参数：
+如果你的命令使用 Artisan 的 `table` 方法显示信息表格，为整个表编写输出预期可能会很繁琐。相反，你可以使用 `expectsTable` 方法。该方法接受表的表头作为第一个参数，表的数据作为第二个参数：
 
 ```php
 $this->artisan('users:all')
@@ -196,7 +196,7 @@ $this->artisan('users:all')
 <a name="console-events"></a>
 ## 控制台事件
 
-默认情况下，在运行应用程序的测试时不会分发 `Illuminate\Console\Events\CommandStarting` 和 `Illuminate\Console\Events\CommandFinished` 事件。但是，您可以通过将 `Illuminate\Foundation\Testing\WithConsoleEvents` trait 添加到给定测试类来为该测试类启用这些事件：
+默认情况下，在运行应用程序的测试时不会分发 `Illuminate\Console\Events\CommandStarting` 和 `Illuminate\Console\Events\CommandFinished` 事件。但是，你可以通过将 `Illuminate\Foundation\Testing\WithConsoleEvents` trait 添加到给定测试类来为该测试类启用这些事件：
 
 ```php tab=Pest
 <?php

@@ -26,11 +26,11 @@
 ## 简介
 
 > [!NOTE]
-> 在深入了解 Laravel Horizon 之前，您应先熟悉 Laravel 的基础[队列服务](/docs/{{version}}/queues)。Horizon 为 Laravel 的队列增加了额外功能，如果您还不熟悉 Laravel 提供的基本队列功能，这些功能可能会让您感到困惑。
+> 在深入了解 Laravel Horizon 之前，你应先熟悉 Laravel 的基础[队列服务](/docs/{{version}}/queues)。Horizon 为 Laravel 的队列增加了额外功能，如果你还不熟悉 Laravel 提供的基本队列功能，这些功能可能会让你感到困惑。
 
-[Laravel Horizon](https://github.com/laravel/horizon) 为您的 Laravel 驱动的 [Redis 队列](/docs/{{version}}/queues) 提供了精美的仪表板和代码驱动的配置。Horizon 让您可以轻松监控队列系统的关键指标，例如任务吞吐量、运行时间和任务失败情况。
+[Laravel Horizon](https://github.com/laravel/horizon) 为你的 Laravel 驱动的 [Redis 队列](/docs/{{version}}/queues) 提供了精美的仪表板和代码驱动的配置。Horizon 让你可以轻松监控队列系统的关键指标，例如任务吞吐量、运行时间和任务失败情况。
 
-使用 Horizon 时，您的所有队列 worker 配置都存储在一个简单的配置文件中。通过在受版本控制的文件中定义应用程序的 worker 配置，您可以在部署应用程序时轻松扩展或修改应用程序的队列 worker。
+使用 Horizon 时，你的所有队列 worker 配置都存储在一个简单的配置文件中。通过在受版本控制的文件中定义应用程序的 worker 配置，你可以在部署应用程序时轻松扩展或修改应用程序的队列 worker。
 
 <img src="https://laravel.com/img/docs/horizon-example.png">
 
@@ -38,9 +38,9 @@
 ## 安装
 
 > [!WARNING]
-> Laravel Horizon 要求您使用 [Redis](https://redis.io) 来驱动队列。因此，您应确保应用程序的 `config/queue.php` 配置文件中的队列连接设置为 `redis`。Horizon 目前与 Redis 集群不兼容。
+> Laravel Horizon 要求你使用 [Redis](https://redis.io) 来驱动队列。因此，你应确保应用程序的 `config/queue.php` 配置文件中的队列连接设置为 `redis`。Horizon 目前与 Redis 集群不兼容。
 
-您可以使用 Composer 包管理器将 Horizon 安装到项目中：
+你可以使用 Composer 包管理器将 Horizon 安装到项目中：
 
 ```shell
 composer require laravel/horizon
@@ -55,7 +55,7 @@ php artisan horizon:install
 <a name="configuration"></a>
 ### 配置
 
-发布 Horizon 的资源后，其主配置文件将位于 `config/horizon.php`。该配置文件允许您配置应用程序的队列 worker 选项。每个配置选项都包含对其用途的说明，因此请务必仔细阅读此文件。
+发布 Horizon 的资源后，其主配置文件将位于 `config/horizon.php`。该配置文件允许你配置应用程序的队列 worker 选项。每个配置选项都包含对其用途的说明，因此请务必仔细阅读此文件。
 
 > [!WARNING]
 > Horizon 在内部使用名为 `horizon` 的 Redis 连接。该 Redis 连接名称是保留的，不应在 `database.php` 配置文件中分配给其他 Redis 连接，也不应作为 `horizon.php` 配置文件中 `use` 选项的值。
@@ -63,7 +63,7 @@ php artisan horizon:install
 <a name="content-security-policy-csp-nonce"></a>
 #### 内容安全策略 (CSP) Nonce
 
-如果您希望作为[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的一部分，在 Horizon 视图使用的脚本和样式标签上使用 [nonce 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，则可以使用 `Horizon::cspNonce` 方法指定要使用的 nonce。通常应在中间件中调用此方法，以便为每个请求分配新的 nonce：
+如果你希望作为[内容安全策略](https://developer.mozilla.org/en-US/docs/Web/HTTP/CSP)的一部分，在 Horizon 视图使用的脚本和样式标签上使用 [nonce 属性](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/nonce)，则可以使用 `Horizon::cspNonce` 方法指定要使用的 nonce。通常应在中间件中调用此方法，以便为每个请求分配新的 nonce：
 
 ```php
 use Closure;
@@ -79,7 +79,7 @@ public function handle(Request $request, Closure $next): Response
 }
 ```
 
-您可以将此中间件添加到应用程序 `config/horizon.php` 配置文件的 `middleware` 选项中：
+你可以将此中间件添加到应用程序 `config/horizon.php` 配置文件的 `middleware` 选项中：
 
 ```php
 'middleware' => [
@@ -91,7 +91,7 @@ public function handle(Request $request, Closure $next): Response
 <a name="environments"></a>
 #### 环境
 
-安装后，您应熟悉的主要 Horizon 配置选项是 `environments` 配置选项。该配置选项是一个由应用程序运行所在环境组成的数组，并为每个环境定义 worker 进程选项。默认情况下，此条目包含 `production` 和 `local` 环境。不过，您可以根据需要自由添加更多环境：
+安装后，你应熟悉的主要 Horizon 配置选项是 `environments` 配置选项。该配置选项是一个由应用程序运行所在环境组成的数组，并为每个环境定义 worker 进程选项。默认情况下，此条目包含 `production` 和 `local` 环境。不过，你可以根据需要自由添加更多环境：
 
 ```php
 'environments' => [
@@ -111,7 +111,7 @@ public function handle(Request $request, Closure $next): Response
 ],
 ```
 
-您还可以定义通配符环境（`*`），当找不到其他匹配的环境时将使用它：
+你还可以定义通配符环境（`*`），当找不到其他匹配的环境时将使用它：
 
 ```php
 'environments' => [
@@ -125,22 +125,22 @@ public function handle(Request $request, Closure $next): Response
 ],
 ```
 
-当您启动 Horizon 时，它将使用应用程序运行所在环境的 worker 进程配置选项。通常，环境由 `APP_ENV` [环境变量](/docs/{{version}}/configuration#determining-the-current-environment) 的值决定。例如，默认的 `local` Horizon 环境被配置为启动三个 worker 进程，并自动均衡分配给每个队列的 worker 进程数量。默认的 `production` 环境被配置为最多启动 10 个 worker 进程，并自动均衡分配给每个队列的 worker 进程数量。
+当你启动 Horizon 时，它将使用应用程序运行所在环境的 worker 进程配置选项。通常，环境由 `APP_ENV` [环境变量](/docs/{{version}}/configuration#determining-the-current-environment) 的值决定。例如，默认的 `local` Horizon 环境被配置为启动三个 worker 进程，并自动均衡分配给每个队列的 worker 进程数量。默认的 `production` 环境被配置为最多启动 10 个 worker 进程，并自动均衡分配给每个队列的 worker 进程数量。
 
 > [!WARNING]
-> 您应确保 `horizon` 配置文件的 `environments` 部分包含计划运行 Horizon 的每个[环境](/docs/{{version}}/configuration#environment-configuration) 对应的条目。
+> 你应确保 `horizon` 配置文件的 `environments` 部分包含计划运行 Horizon 的每个[环境](/docs/{{version}}/configuration#environment-configuration) 对应的条目。
 
 <a name="supervisors"></a>
 #### Supervisor
 
-如您在 Horizon 的默认配置文件中看到的，每个环境可以包含一个或多个“supervisor”。默认情况下，配置文件将此 supervisor 定义为 `supervisor-1`；不过，您可以随意为 supervisor 命名。每个 supervisor 本质上负责“监督”一组 worker 进程，并负责在各队列之间均衡 worker 进程。
+如你在 Horizon 的默认配置文件中看到的，每个环境可以包含一个或多个“supervisor”。默认情况下，配置文件将此 supervisor 定义为 `supervisor-1`；不过，你可以随意为 supervisor 命名。每个 supervisor 本质上负责“监督”一组 worker 进程，并负责在各队列之间均衡 worker 进程。
 
-如果您希望定义一组应在该环境中运行的新的 worker 进程，可以为给定环境添加额外的 supervisor。如果您希望为应用程序使用的某个队列定义不同的均衡策略或 worker 进程数量，可以选择这样做。
+如果你希望定义一组应在该环境中运行的新的 worker 进程，可以为给定环境添加额外的 supervisor。如果你希望为应用程序使用的某个队列定义不同的均衡策略或 worker 进程数量，可以选择这样做。
 
 <a name="maintenance-mode"></a>
 #### 维护模式
 
-当您的应用程序处于[维护模式](/docs/{{version}}/configuration#maintenance-mode)时，除非在 Horizon 配置文件中将 supervisor 的 `force` 选项定义为 `true`，否则 Horizon 不会处理队列任务：
+当你的应用程序处于[维护模式](/docs/{{version}}/configuration#maintenance-mode)时，除非在 Horizon 配置文件中将 supervisor 的 `force` 选项定义为 `true`，否则 Horizon 不会处理队列任务：
 
 ```php
 'environments' => [
@@ -156,12 +156,12 @@ public function handle(Request $request, Closure $next): Response
 <a name="default-values"></a>
 #### 默认值
 
-在 Horizon 的默认配置文件中，您会注意到一个 `defaults` 配置选项。该配置选项为应用程序的 [supervisor](#supervisors) 指定默认值。supervisor 的默认配置值将合并到每个环境中该 supervisor 的配置中，从而在定义 supervisor 时避免不必要的重复。
+在 Horizon 的默认配置文件中，你会注意到一个 `defaults` 配置选项。该配置选项为应用程序的 [supervisor](#supervisors) 指定默认值。supervisor 的默认配置值将合并到每个环境中该 supervisor 的配置中，从而在定义 supervisor 时避免不必要的重复。
 
 <a name="dashboard-authorization"></a>
 ### 仪表板授权
 
-Horizon 仪表板可以通过 `/horizon` 路由访问。默认情况下，您只能在 `local` 环境中访问该仪表板。不过，在您的 `app/Providers/HorizonServiceProvider.php` 文件中，有一个[授权门禁](/docs/{{version}}/authorization#gates)定义。该授权门禁控制着**非本地**环境中对 Horizon 的访问。您可以按需修改此门禁，以限制对 Horizon 安装的访问：
+Horizon 仪表板可以通过 `/horizon` 路由访问。默认情况下，你只能在 `local` 环境中访问该仪表板。不过，在你的 `app/Providers/HorizonServiceProvider.php` 文件中，有一个[授权门禁](/docs/{{version}}/authorization#gates)定义。该授权门禁控制着**非本地**环境中对 Horizon 的访问。你可以按需修改此门禁，以限制对 Horizon 安装的访问：
 
 ```php
 /**
@@ -182,15 +182,15 @@ protected function gate(): void
 <a name="alternative-authentication-strategies"></a>
 #### 替代认证策略
 
-请记住，Laravel 会自动将已认证的用户注入到门禁闭包中。如果您的应用程序通过其他方式（例如 IP 限制）提供 Horizon 的安全性，那么您的 Horizon 用户可能不需要“登录”。因此，您需要将上面的 `function (User $user)` 闭包签名改为 `function (User $user = null)`，以强制 Laravel 不要求认证。
+请记住，Laravel 会自动将已认证的用户注入到门禁闭包中。如果你的应用程序通过其他方式（例如 IP 限制）提供 Horizon 的安全性，那么你的 Horizon 用户可能不需要“登录”。因此，你需要将上面的 `function (User $user)` 闭包签名改为 `function (User $user = null)`，以强制 Laravel 不要求认证。
 
 <a name="max-job-attempts"></a>
 ### 最大任务尝试次数
 
 > [!NOTE]
-> 在调整这些选项之前，请确保您已熟悉 Laravel 默认的[队列服务](/docs/{{version}}/queues#max-job-attempts-and-timeout)以及“尝试次数”的概念。
+> 在调整这些选项之前，请确保你已熟悉 Laravel 默认的[队列服务](/docs/{{version}}/queues#max-job-attempts-and-timeout)以及“尝试次数”的概念。
 
-您可以在 supervisor 的配置中定义任务可消耗的最大尝试次数：
+你可以在 supervisor 的配置中定义任务可消耗的最大尝试次数：
 
 ```php
 'environments' => [
@@ -206,16 +206,16 @@ protected function gate(): void
 > [!NOTE]
 > 此选项类似于使用 Artisan 命令处理队列时的 `--tries` 选项。
 
-当使用 `WithoutOverlapping` 或 `RateLimited` 等中间件时，调整 `tries` 选项至关重要，因为它们会消耗尝试次数。为此，您可以在 supervisor 级别调整 `tries` 配置值，或在任务类上定义 `$tries` 属性。
+当使用 `WithoutOverlapping` 或 `RateLimited` 等中间件时，调整 `tries` 选项至关重要，因为它们会消耗尝试次数。为此，你可以在 supervisor 级别调整 `tries` 配置值，或在任务类上定义 `$tries` 属性。
 
-如果您未设置 `tries` 选项，Horizon 默认为单次尝试，除非任务类定义了 `$tries`，它将优先于 Horizon 配置。
+如果你未设置 `tries` 选项，Horizon 默认为单次尝试，除非任务类定义了 `$tries`，它将优先于 Horizon 配置。
 
-将 `tries` 或 `$tries` 设置为 0 将允许无限次尝试，这在尝试次数不确定时非常理想。为防止无限失败，您可以通过在任务类上设置 `$maxExceptions` 属性来限制允许的异常数量。
+将 `tries` 或 `$tries` 设置为 0 将允许无限次尝试，这在尝试次数不确定时非常理想。为防止无限失败，你可以通过在任务类上设置 `$maxExceptions` 属性来限制允许的异常数量。
 
 <a name="job-timeout"></a>
 ### 任务超时
 
-同样，您可以在 supervisor 级别设置 `timeout` 值，它指定 worker 进程可以运行任务多少秒后被强制终止。一旦终止，任务将根据您的队列配置被重试或标记为失败：
+同样，你可以在 supervisor 级别设置 `timeout` 值，它指定 worker 进程可以运行任务多少秒后被强制终止。一旦终止，任务将根据你的队列配置被重试或标记为失败：
 
 ```php
 'environments' => [
@@ -229,12 +229,12 @@ protected function gate(): void
 ```
 
 > [!WARNING]
-> 使用 `auto` 均衡策略时，在缩容期间，Horizon 会将正在处理中的 worker 视为“挂起”，并在超过 Horizon 超时时间后将其强制终止。请始终确保 Horizon 超时时间大于任何任务级别的超时时间，否则任务可能会在执行中途被终止。此外，`timeout` 值应始终至少比 `config/queue.php` 配置文件中定义的 `retry_after` 值短几秒。否则，您的任务可能会被处理两次。
+> 使用 `auto` 均衡策略时，在缩容期间，Horizon 会将正在处理中的 worker 视为“挂起”，并在超过 Horizon 超时时间后将其强制终止。请始终确保 Horizon 超时时间大于任何任务级别的超时时间，否则任务可能会在执行中途被终止。此外，`timeout` 值应始终至少比 `config/queue.php` 配置文件中定义的 `retry_after` 值短几秒。否则，你的任务可能会被处理两次。
 
 <a name="job-backoff"></a>
 ### 任务退避
 
-您可以在 supervisor 级别定义 `backoff` 值，以指定 Horizon 在重试遇到未处理异常的任务之前应等待多长时间：
+你可以在 supervisor 级别定义 `backoff` 值，以指定 Horizon 在重试遇到未处理异常的任务之前应等待多长时间：
 
 ```php
 'environments' => [
@@ -247,7 +247,7 @@ protected function gate(): void
 ],
 ```
 
-您还可以通过为 `backoff` 值使用数组来配置“指数”退避。在此示例中，如果仍有剩余尝试次数，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试均为 10 秒：
+你还可以通过为 `backoff` 值使用数组来配置“指数”退避。在此示例中，如果仍有剩余尝试次数，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试均为 10 秒：
 
 ```php
 'environments' => [
@@ -295,7 +295,7 @@ protected function gate(): void
 <a name="silenced-jobs"></a>
 ### 静默任务
 
-有时，您可能不希望查看应用程序或第三方包分发的某些任务。与其让这些任务占用“已完成任务”列表的空间，您可以将它们静默。要开始使用，请将任务类的类名添加到应用程序 `horizon` 配置文件的 `silenced` 配置选项中：
+有时，你可能不希望查看应用程序或第三方包分发的某些任务。与其让这些任务占用“已完成任务”列表的空间，你可以将它们静默。要开始使用，请将任务类的类名添加到应用程序 `horizon` 配置文件的 `silenced` 配置选项中：
 
 ```php
 'silenced' => [
@@ -303,7 +303,7 @@ protected function gate(): void
 ],
 ```
 
-除了静默单个任务类之外，Horizon 还支持基于[标签](#tags) 来静默任务。如果您想隐藏共享同一标签的多个任务，这会很有用：
+除了静默单个任务类之外，Horizon 还支持基于[标签](#tags) 来静默任务。如果你想隐藏共享同一标签的多个任务，这会很有用：
 
 ```php
 'silenced_tags' => [
@@ -311,7 +311,7 @@ protected function gate(): void
 ],
 ```
 
-或者，您希望静默的任务可以实现 `Laravel\Horizon\Contracts\Silenced` 接口。如果任务实现了此接口，即使它不在 `silenced` 配置数组中，它也会被自动静默：
+或者，你希望静默的任务可以实现 `Laravel\Horizon\Contracts\Silenced` 接口。如果任务实现了此接口，即使它不在 `silenced` 配置数组中，它也会被自动静默：
 
 ```php
 use Laravel\Horizon\Contracts\Silenced;
@@ -327,14 +327,14 @@ class ProcessPodcast implements ShouldQueue, Silenced
 <a name="balancing-strategies"></a>
 ## 均衡策略
 
-每个 supervisor 可以处理一个或多个队列，但与 Laravel 的默认队列系统不同，Horizon 允许您从三种 worker 均衡策略中进行选择：`auto`、`simple` 和 `false`。
+每个 supervisor 可以处理一个或多个队列，但与 Laravel 的默认队列系统不同，Horizon 允许你从三种 worker 均衡策略中进行选择：`auto`、`simple` 和 `false`。
 
 <a name="auto-balancing"></a>
 ### 自动均衡
 
-`auto` 策略是默认策略，它根据队列当前的工作负载调整每个队列的 worker 进程数量。例如，如果您的 `notifications` 队列有 1,000 个待处理任务，而 `default` 队列为空，Horizon 将为 `notifications` 队列分配更多 worker，直到该队列为空。
+`auto` 策略是默认策略，它根据队列当前的工作负载调整每个队列的 worker 进程数量。例如，如果你的 `notifications` 队列有 1,000 个待处理任务，而 `default` 队列为空，Horizon 将为 `notifications` 队列分配更多 worker，直到该队列为空。
 
-使用 `auto` 策略时，您还可以配置 `minProcesses` 和 `maxProcesses` 配置选项：
+使用 `auto` 策略时，你还可以配置 `minProcesses` 和 `maxProcesses` 配置选项：
 
 <div class="content-list" markdown="1">
 
@@ -343,7 +343,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 
 </div>
 
-例如，您可以将 Horizon 配置为每个队列至少保留一个进程，并最多扩展到总计 10 个 worker 进程：
+例如，你可以将 Horizon 配置为每个队列至少保留一个进程，并最多扩展到总计 10 个 worker 进程：
 
 ```php
 'environments' => [
@@ -362,7 +362,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 ],
 ```
 
-`autoScalingStrategy` 配置选项决定 Horizon 如何为队列分配更多 worker 进程。您可以在三种策略之间进行选择：
+`autoScalingStrategy` 配置选项决定 Horizon 如何为队列分配更多 worker 进程。你可以在三种策略之间进行选择：
 
 <div class="content-list" markdown="1">
 
@@ -372,7 +372,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 
 </div>
 
-`balanceMaxShift` 和 `balanceCooldown` 配置值决定 Horizon 扩展以满足 worker 需求的速度。在上面的示例中，每三秒最多创建或销毁一个新进程。您可以根据应用程序的需要自由调整这些值。
+`balanceMaxShift` 和 `balanceCooldown` 配置值决定 Horizon 扩展以满足 worker 需求的速度。在上面的示例中，每三秒最多创建或销毁一个新进程。你可以根据应用程序的需要自由调整这些值。
 
 <a name="auto-queue-priorities"></a>
 #### 队列优先级与自动均衡
@@ -394,7 +394,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 ],
 ```
 
-如果您需要在队列之间强制实施相对优先级，可以定义多个 supervisor 并显式分配处理资源：
+如果你需要在队列之间强制实施相对优先级，可以定义多个 supervisor 并显式分配处理资源：
 
 ```php
 'environments' => [
@@ -415,7 +415,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 ],
 ```
 
-在此示例中，默认的 `queue` 最多可扩展到 10 个进程，而 `images` 队列被限制为一个进程。此配置确保您的队列可以独立扩展。
+在此示例中，默认的 `queue` 最多可扩展到 10 个进程，而 `images` 队列被限制为一个进程。此配置确保你的队列可以独立扩展。
 
 > [!NOTE]
 > 在分发资源密集型任务时，有时最好将它们分配给具有受限 `maxProcesses` 值的专用队列。否则，这些任务可能会消耗过多的 CPU 资源并使系统过载。
@@ -440,7 +440,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 
 在上面的示例中，Horizon 将为每个队列分配 5 个进程，将总共 10 个进程均匀拆分。
 
-如果您希望单独控制分配给每个队列的 worker 进程数量，可以定义多个 supervisor：
+如果你希望单独控制分配给每个队列的 worker 进程数量，可以定义多个 supervisor：
 
 ```php
 'environments' => [
@@ -484,7 +484,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 
 在上面的示例中，`default` 队列中的任务始终优先于 `notifications` 队列中的任务。例如，如果 `default` 中有 1,000 个任务，而 `notifications` 中只有 10 个，Horizon 会先完整处理所有 `default` 任务，然后才处理 `notifications` 中的任务。
 
-您可以使用 `minProcesses` 和 `maxProcesses` 选项控制 Horizon 扩展 worker 进程的能力：
+你可以使用 `minProcesses` 和 `maxProcesses` 选项控制 Horizon 扩展 worker 进程的能力：
 
 <div class="content-list" markdown="1">
 
@@ -501,13 +501,13 @@ class ProcessPodcast implements ShouldQueue, Silenced
 <a name="running-horizon"></a>
 ## 运行 Horizon
 
-在应用程序的 `config/horizon.php` 配置文件中配置好 supervisor 和 worker 后，您可以使用 `horizon` Artisan 命令启动 Horizon。这一条命令将启动当前环境中所有已配置的 worker 进程：
+在应用程序的 `config/horizon.php` 配置文件中配置好 supervisor 和 worker 后，你可以使用 `horizon` Artisan 命令启动 Horizon。这一条命令将启动当前环境中所有已配置的 worker 进程：
 
 ```shell
 php artisan horizon
 ```
 
-您可以使用 `horizon:pause` 和 `horizon:continue` Artisan 命令暂停 Horizon 进程，并指示其继续处理任务：
+你可以使用 `horizon:pause` 和 `horizon:continue` Artisan 命令暂停 Horizon 进程，并指示其继续处理任务：
 
 ```shell
 php artisan horizon:pause
@@ -515,7 +515,7 @@ php artisan horizon:pause
 php artisan horizon:continue
 ```
 
-您还可以使用 `horizon:pause-supervisor` 和 `horizon:continue-supervisor` Artisan 命令暂停和继续特定的 Horizon [supervisor](#supervisors)：
+你还可以使用 `horizon:pause-supervisor` 和 `horizon:continue-supervisor` Artisan 命令暂停和继续特定的 Horizon [supervisor](#supervisors)：
 
 ```shell
 php artisan horizon:pause-supervisor supervisor-1
@@ -523,19 +523,19 @@ php artisan horizon:pause-supervisor supervisor-1
 php artisan horizon:continue-supervisor supervisor-1
 ```
 
-您可以使用 `horizon:status` Artisan 命令查看 Horizon 进程的当前状态：
+你可以使用 `horizon:status` Artisan 命令查看 Horizon 进程的当前状态：
 
 ```shell
 php artisan horizon:status
 ```
 
-您可以使用 `horizon:supervisor-status` Artisan 命令查看特定 Horizon [supervisor](#supervisors) 的当前状态：
+你可以使用 `horizon:supervisor-status` Artisan 命令查看特定 Horizon [supervisor](#supervisors) 的当前状态：
 
 ```shell
 php artisan horizon:supervisor-status supervisor-1
 ```
 
-您可以使用 `horizon:terminate` Artisan 命令优雅地终止 Horizon 进程。当前正在处理的任何任务都将完成，然后 Horizon 将停止执行：
+你可以使用 `horizon:terminate` Artisan 命令优雅地终止 Horizon 进程。当前正在处理的任何任务都将完成，然后 Horizon 将停止执行：
 
 ```shell
 php artisan horizon:terminate
@@ -544,13 +544,13 @@ php artisan horizon:terminate
 <a name="automatically-restarting-horizon"></a>
 #### 自动重启 Horizon
 
-在本地开发期间，您可以运行 `horizon:listen` 命令。使用 `horizon:listen` 命令时，当您想重新加载更新后的代码时，无需手动重启 Horizon。在使用此功能之前，您应确保本地开发环境中已安装 [Node](https://nodejs.org)。此外，您应在项目中安装 [Chokidar](https://github.com/paulmillr/chokidar) 文件监视库：
+在本地开发期间，你可以运行 `horizon:listen` 命令。使用 `horizon:listen` 命令时，当你想重新加载更新后的代码时，无需手动重启 Horizon。在使用此功能之前，你应确保本地开发环境中已安装 [Node](https://nodejs.org)。此外，你应在项目中安装 [Chokidar](https://github.com/paulmillr/chokidar) 文件监视库：
 
 ```shell
 npm install --save-dev chokidar
 ```
 
-安装 Chokidar 后，您可以使用 `horizon:listen` 命令启动 Horizon：
+安装 Chokidar 后，你可以使用 `horizon:listen` 命令启动 Horizon：
 
 ```shell
 php artisan horizon:listen
@@ -562,7 +562,7 @@ php artisan horizon:listen
 php artisan horizon:listen --poll
 ```
 
-您可以使用应用程序 `config/horizon.php` 配置文件中的 `watch` 配置选项来配置应监视的目录和文件：
+你可以使用应用程序 `config/horizon.php` 配置文件中的 `watch` 配置选项来配置应监视的目录和文件：
 
 ```php
 'watch' => [
@@ -581,9 +581,9 @@ php artisan horizon:listen --poll
 <a name="deploying-horizon"></a>
 ### 部署 Horizon
 
-当您准备好将 Horizon 部署到应用程序的实际服务器时，应配置一个进程监视器来监视 `php artisan horizon` 命令，并在其意外退出时重启它。别担心，我们将在下面讨论如何安装进程监视器。
+当你准备好将 Horizon 部署到应用程序的实际服务器时，应配置一个进程监视器来监视 `php artisan horizon` 命令，并在其意外退出时重启它。别担心，我们将在下面讨论如何安装进程监视器。
 
-在应用程序的部署过程中，您应指示 Horizon 进程终止，以便它将被进程监视器重启并接收您的代码更改：
+在应用程序的部署过程中，你应指示 Horizon 进程终止，以便它将被进程监视器重启并接收你的代码更改：
 
 ```shell
 php artisan horizon:terminate
@@ -592,19 +592,19 @@ php artisan horizon:terminate
 <a name="installing-supervisor"></a>
 #### 安装 Supervisor
 
-Supervisor 是面向 Linux 操作系统的进程监视器，如果您的 `horizon` 进程停止执行，它将自动重启该进程。要在 Ubuntu 上安装 Supervisor，可以使用以下命令。如果您未使用 Ubuntu，很可能可以使用操作系统的包管理器来安装 Supervisor：
+Supervisor 是面向 Linux 操作系统的进程监视器，如果你的 `horizon` 进程停止执行，它将自动重启该进程。要在 Ubuntu 上安装 Supervisor，可以使用以下命令。如果你未使用 Ubuntu，很可能可以使用操作系统的包管理器来安装 Supervisor：
 
 ```shell
 sudo apt-get install supervisor
 ```
 
 > [!NOTE]
-> 如果您觉得自行配置 Supervisor 太过繁琐，可以考虑使用 [Laravel Cloud](https://cloud.laravel.com)，它可以为您的 Laravel 应用程序管理后台进程。
+> 如果你觉得自行配置 Supervisor 太过繁琐，可以考虑使用 [Laravel Cloud](https://cloud.laravel.com)，它可以为你的 Laravel 应用程序管理后台进程。
 
 <a name="supervisor-configuration"></a>
 #### Supervisor 配置
 
-Supervisor 配置文件通常存储在服务器的 `/etc/supervisor/conf.d` 目录中。在此目录中，您可以创建任意数量的配置文件，用于指示 supervisor 应如何监视您的进程。例如，让我们创建一个 `horizon.conf` 文件，用于启动并监视 `horizon` 进程：
+Supervisor 配置文件通常存储在服务器的 `/etc/supervisor/conf.d` 目录中。在此目录中，你可以创建任意数量的配置文件，用于指示 supervisor 应如何监视你的进程。例如，让我们创建一个 `horizon.conf` 文件，用于启动并监视 `horizon` 进程：
 
 ```ini
 [program:horizon]
@@ -618,7 +618,7 @@ stdout_logfile=/home/forge/example.com/horizon.log
 stopwaitsecs=3600
 ```
 
-定义 Supervisor 配置时，您应确保 `stopwaitsecs` 的值大于最长运行任务所消耗的秒数。否则，Supervisor 可能会在任务完成处理之前将其终止。
+定义 Supervisor 配置时，你应确保 `stopwaitsecs` 的值大于最长运行任务所消耗的秒数。否则，Supervisor 可能会在任务完成处理之前将其终止。
 
 > [!NOTE]
 > 虽然上面的示例适用于基于 Ubuntu 的服务器，但 Supervisor 配置文件的位置和文件扩展名在其他服务器操作系统之间可能有所不同。请查阅服务器文档以获取更多信息。
@@ -626,7 +626,7 @@ stopwaitsecs=3600
 <a name="starting-supervisor"></a>
 #### 启动 Supervisor
 
-创建配置文件后，您可以使用以下命令更新 Supervisor 配置并启动被监视的进程：
+创建配置文件后，你可以使用以下命令更新 Supervisor 配置并启动被监视的进程：
 
 ```shell
 sudo supervisorctl reread
@@ -642,7 +642,7 @@ sudo supervisorctl start horizon
 <a name="tags"></a>
 ## 标签
 
-Horizon 允许您为任务分配“标签”，包括 mailable、广播事件、通知和队列化的事件监听器。事实上，Horizon 会根据附加到任务上的 Eloquent 模型，智能地自动为大多数任务添加标签。例如，请看以下任务：
+Horizon 允许你为任务分配“标签”，包括 mailable、广播事件、通知和队列化的事件监听器。事实上，Horizon 会根据附加到任务上的 Eloquent 模型，智能地自动为大多数任务添加标签。例如，请看以下任务：
 
 ```php
 <?php
@@ -688,7 +688,7 @@ RenderVideo::dispatch($video);
 <a name="manually-tagging-jobs"></a>
 #### 手动为任务添加标签
 
-如果您希望手动为某个可队列化对象定义标签，可以在该类上定义一个 `tags` 方法：
+如果你希望手动为某个可队列化对象定义标签，可以在该类上定义一个 `tags` 方法：
 
 ```php
 class RenderVideo implements ShouldQueue
@@ -708,7 +708,7 @@ class RenderVideo implements ShouldQueue
 <a name="manually-tagging-event-listeners"></a>
 #### 手动为事件监听器添加标签
 
-当获取队列化事件监听器的标签时，Horizon 会自动将事件实例传递给 `tags` 方法，使您可以将事件数据添加到标签中：
+当获取队列化事件监听器的标签时，Horizon 会自动将事件实例传递给 `tags` 方法，使你可以将事件数据添加到标签中：
 
 ```php
 class SendRenderNotifications implements ShouldQueue
@@ -729,9 +729,9 @@ class SendRenderNotifications implements ShouldQueue
 ## 通知
 
 > [!NOTE]
-> 当配置 Horizon 发送 Slack 或 SMS 通知时，您应查阅[相关通知频道的先决条件](/docs/{{version}}/notifications)。
+> 当配置 Horizon 发送 Slack 或 SMS 通知时，你应查阅[相关通知频道的先决条件](/docs/{{version}}/notifications)。
 
-如果您希望在某个队列的等待时间过长时收到通知，可以使用 `Horizon::routeMailNotificationsTo`、`Horizon::routeSlackNotificationsTo` 和 `Horizon::routeSmsNotificationsTo` 方法。您可以在应用程序 `App\Providers\HorizonServiceProvider` 的 `boot` 方法中调用这些方法：
+如果你希望在某个队列的等待时间过长时收到通知，可以使用 `Horizon::routeMailNotificationsTo`、`Horizon::routeSlackNotificationsTo` 和 `Horizon::routeSmsNotificationsTo` 方法。你可以在应用程序 `App\Providers\HorizonServiceProvider` 的 `boot` 方法中调用这些方法：
 
 ```php
 /**
@@ -750,7 +750,7 @@ public function boot(): void
 <a name="configuring-notification-wait-time-thresholds"></a>
 #### 配置通知等待时间阈值
 
-您可以在应用程序的 `config/horizon.php` 配置文件中配置多少秒被视为“长时间等待”。该文件中的 `waits` 配置选项允许您控制每种连接 / 队列组合的长时间等待阈值。任何未定义的连接 / 队列组合将默认为 60 秒的长时间等待阈值：
+你可以在应用程序的 `config/horizon.php` 配置文件中配置多少秒被视为“长时间等待”。该文件中的 `waits` 配置选项允许你控制每种连接 / 队列组合的长时间等待阈值。任何未定义的连接 / 队列组合将默认为 60 秒的长时间等待阈值：
 
 ```php
 'waits' => [
@@ -765,7 +765,7 @@ public function boot(): void
 <a name="metrics"></a>
 ## 指标
 
-Horizon 包含一个指标仪表板，提供有关任务和队列等待时间及吞吐量的信息。为了填充此仪表板，您应在应用程序的 `routes/console.php` 文件中将 Horizon 的 `snapshot` Artisan 命令配置为每五分钟运行一次：
+Horizon 包含一个指标仪表板，提供有关任务和队列等待时间及吞吐量的信息。为了填充此仪表板，你应在应用程序的 `routes/console.php` 文件中将 Horizon 的 `snapshot` Artisan 命令配置为每五分钟运行一次：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -773,7 +773,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('horizon:snapshot')->everyFiveMinutes();
 ```
 
-您可以使用应用程序 `config/horizon.php` 配置文件中的 `metrics.trim_snapshots` 选项配置 Horizon 为其指标图表保留多少个快照。由于此选项限制的是快照数量而非其存在时间，保留期限取决于 `horizon:snapshot` 命令运行的频率：
+你可以使用应用程序 `config/horizon.php` 配置文件中的 `metrics.trim_snapshots` 选项配置 Horizon 为其指标图表保留多少个快照。由于此选项限制的是快照数量而非其存在时间，保留期限取决于 `horizon:snapshot` 命令运行的频率：
 
 ```php
 'metrics' => [
@@ -784,7 +784,7 @@ Schedule::command('horizon:snapshot')->everyFiveMinutes();
 ],
 ```
 
-如果您希望删除所有指标数据，可以调用 `horizon:clear-metrics` Artisan 命令：
+如果你希望删除所有指标数据，可以调用 `horizon:clear-metrics` Artisan 命令：
 
 ```shell
 php artisan horizon:clear-metrics
@@ -793,13 +793,13 @@ php artisan horizon:clear-metrics
 <a name="deleting-failed-jobs"></a>
 ## 删除失败任务
 
-如果您希望删除失败的任务，可以使用 `horizon:forget` 命令。`horizon:forget` 命令接受失败任务的 ID 或 UUID 作为其唯一参数：
+如果你希望删除失败的任务，可以使用 `horizon:forget` 命令。`horizon:forget` 命令接受失败任务的 ID 或 UUID 作为其唯一参数：
 
 ```shell
 php artisan horizon:forget 5
 ```
 
-如果您希望删除所有失败任务，可以为 `horizon:forget` 命令提供 `--all` 选项：
+如果你希望删除所有失败任务，可以为 `horizon:forget` 命令提供 `--all` 选项：
 
 ```shell
 php artisan horizon:forget --all
@@ -808,13 +808,13 @@ php artisan horizon:forget --all
 <a name="clearing-jobs-from-queues"></a>
 ## 清空队列中的任务
 
-如果您希望删除应用程序默认队列中的所有任务，可以使用 `horizon:clear` Artisan 命令：
+如果你希望删除应用程序默认队列中的所有任务，可以使用 `horizon:clear` Artisan 命令：
 
 ```shell
 php artisan horizon:clear
 ```
 
-您可以提供 `queue` 选项来删除特定队列中的任务：
+你可以提供 `queue` 选项来删除特定队列中的任务：
 
 ```shell
 php artisan horizon:clear --queue=emails

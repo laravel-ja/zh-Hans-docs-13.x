@@ -29,16 +29,16 @@
 <a name="introduction"></a>
 ## 简介
 
-您的应用程序执行的某些数据检索或处理任务可能非常消耗 CPU，或者需要数秒才能完成。在这种情况下，通常的做法是将检索到的数据缓存一段时间，以便后续对相同数据的请求能够快速检索。缓存数据通常存储在非常快的数据存储中，例如 [Memcached](https://memcached.org) 或 [Redis](https://redis.io)。
+你的应用程序执行的某些数据检索或处理任务可能非常消耗 CPU，或者需要数秒才能完成。在这种情况下，通常的做法是将检索到的数据缓存一段时间，以便后续对相同数据的请求能够快速检索。缓存数据通常存储在非常快的数据存储中，例如 [Memcached](https://memcached.org) 或 [Redis](https://redis.io)。
 
-所幸，Laravel 为各种缓存后端提供了富有表现力且统一的 API，让您能够利用其极快的数据检索能力并加速您的 Web 应用程序。
+所幸，Laravel 为各种缓存后端提供了富有表现力且统一的 API，让你能够利用其极快的数据检索能力并加速你的 Web 应用程序。
 
 <a name="configuration"></a>
 ## 配置
 
-您应用程序的缓存配置文件位于 `config/cache.php`。在该文件中，您可以指定整个应用程序默认使用的缓存存储。Laravel 开箱即支持流行的缓存后端，如 [Memcached](https://memcached.org)、[Redis](https://redis.io)、[DynamoDB](https://aws.amazon.com/dynamodb)、关系数据库和文件系统磁盘。此外，还提供了基于文件的缓存驱动，而 `array` 和 `null` 缓存驱动为您的自动化测试提供了便捷的缓存后端。
+你应用程序的缓存配置文件位于 `config/cache.php`。在该文件中，你可以指定整个应用程序默认使用的缓存存储。Laravel 开箱即支持流行的缓存后端，如 [Memcached](https://memcached.org)、[Redis](https://redis.io)、[DynamoDB](https://aws.amazon.com/dynamodb)、关系数据库和文件系统磁盘。此外，还提供了基于文件的缓存驱动，而 `array` 和 `null` 缓存驱动为你的自动化测试提供了便捷的缓存后端。
 
-缓存配置文件还包含各种其他选项，您可以自行查阅。默认情况下，Laravel 配置为使用 `database` 缓存驱动，它将会序列化的缓存对象存储在您的应用程序数据库中。
+缓存配置文件还包含各种其他选项，你可以自行查阅。默认情况下，Laravel 配置为使用 `database` 缓存驱动，它将会序列化的缓存对象存储在你的应用程序数据库中。
 
 <a name="driver-prerequisites"></a>
 ### 驱动先决条件
@@ -46,7 +46,7 @@
 <a name="prerequisites-database"></a>
 #### 数据库
 
-使用 `database` 缓存驱动时，您需要一个数据库表来存放缓存数据。通常，这包含在 Laravel 默认的 `0001_01_01_000001_create_cache_table.php` [数据库迁移](/docs/{{version}}/migrations)中；不过，如果您的应用程序不包含此迁移，可以使用 `make:cache-table` Artisan 命令创建它：
+使用 `database` 缓存驱动时，你需要一个数据库表来存放缓存数据。通常，这包含在 Laravel 默认的 `0001_01_01_000001_create_cache_table.php` [数据库迁移](/docs/{{version}}/migrations)中；不过，如果你的应用程序不包含此迁移，可以使用 `make:cache-table` Artisan 命令创建它：
 
 ```shell
 php artisan make:cache-table
@@ -57,7 +57,7 @@ php artisan migrate
 <a name="memcached"></a>
 #### Memcached
 
-使用 Memcached 驱动需要安装 [Memcached PECL 包](https://pecl.php.net/package/memcached)。您可以在 `config/cache.php` 配置文件中列出所有 Memcached 服务器。该文件已经包含一个 `memcached.servers` 条目供您入门：
+使用 Memcached 驱动需要安装 [Memcached PECL 包](https://pecl.php.net/package/memcached)。你可以在 `config/cache.php` 配置文件中列出所有 Memcached 服务器。该文件已经包含一个 `memcached.servers` 条目供你入门：
 
 ```php
 'memcached' => [
@@ -73,7 +73,7 @@ php artisan migrate
 ],
 ```
 
-如有需要，您可以将 `host` 选项设置为 UNIX 套接字路径。如果这样做，`port` 选项应设置为 `0`：
+如有需要，你可以将 `host` 选项设置为 UNIX 套接字路径。如果这样做，`port` 选项应设置为 `0`：
 
 ```php
 'memcached' => [
@@ -92,14 +92,14 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-在 Laravel 中使用 Redis 缓存之前，您需要通过 PECL 安装 PhpRedis PHP 扩展，或通过 Composer 安装 `predis/predis` 包。[Laravel Sail](/docs/{{version}}/sail) 已包含此扩展。此外，官方 Laravel 应用平台如 [Laravel Cloud](https://cloud.laravel.com) 和 [Laravel Forge](https://forge.laravel.com) 默认已安装 PhpRedis 扩展。
+在 Laravel 中使用 Redis 缓存之前，你需要通过 PECL 安装 PhpRedis PHP 扩展，或通过 Composer 安装 `predis/predis` 包。[Laravel Sail](/docs/{{version}}/sail) 已包含此扩展。此外，官方 Laravel 应用平台如 [Laravel Cloud](https://cloud.laravel.com) 和 [Laravel Forge](https://forge.laravel.com) 默认已安装 PhpRedis 扩展。
 
 有关配置 Redis 的更多信息，请查阅其 [Laravel 文档页面](/docs/{{version}}/redis#configuration)。
 
 <a name="storage"></a>
 #### 存储
 
-`storage` 缓存驱动允许您将缓存值存储在应用程序已配置的任何[文件系统磁盘](/docs/{{version}}/filesystem)上。当您希望将现有磁盘（例如 S3 磁盘）用作键 / 值缓存存储时，这会很有用：
+`storage` 缓存驱动允许你将缓存值存储在应用程序已配置的任何[文件系统磁盘](/docs/{{version}}/filesystem)上。当你希望将现有磁盘（例如 S3 磁盘）用作键 / 值缓存存储时，这会很有用：
 
 ```php
 'storage' => [
@@ -112,19 +112,19 @@ php artisan migrate
 <a name="dynamodb"></a>
 #### DynamoDB
 
-在使用 [DynamoDB](https://aws.amazon.com/dynamodb) 缓存驱动之前，您必须创建一个 DynamoDB 表来存储所有缓存数据。通常，该表应命名为 `cache`。不过，您应根据 `cache` 配置文件中的 `stores.dynamodb.table` 配置值来命名表。表名也可以通过 `DYNAMODB_CACHE_TABLE` 环境变量设置。
+在使用 [DynamoDB](https://aws.amazon.com/dynamodb) 缓存驱动之前，你必须创建一个 DynamoDB 表来存储所有缓存数据。通常，该表应命名为 `cache`。不过，你应根据 `cache` 配置文件中的 `stores.dynamodb.table` 配置值来命名表。表名也可以通过 `DYNAMODB_CACHE_TABLE` 环境变量设置。
 
 该表还应具有一个字符串分区键，其名称对应于应用程序 `cache` 配置文件中的 `stores.dynamodb.attributes.key` 配置项的值。默认情况下，分区键应命名为 `key`。
 
-通常，DynamoDB 不会主动从表中删除过期项。因此，您应在该表上[启用生存时间（TTL）](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html)。配置表的 TTL 设置时，应将 TTL 属性名称设置为 `expires_at`。
+通常，DynamoDB 不会主动从表中删除过期项。因此，你应在该表上[启用生存时间（TTL）](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html)。配置表的 TTL 设置时，应将 TTL 属性名称设置为 `expires_at`。
 
-接下来，安装 AWS SDK，以便您的 Laravel 应用程序能够与 DynamoDB 通信：
+接下来，安装 AWS SDK，以便你的 Laravel 应用程序能够与 DynamoDB 通信：
 
 ```shell
 composer require aws/aws-sdk-php
 ```
 
-此外，您应确保为 DynamoDB 缓存存储配置选项提供值。通常，`AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 等选项应在应用程序的 `.env` 配置文件中定义：
+此外，你应确保为 DynamoDB 缓存存储配置选项提供值。通常，`AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 等选项应在应用程序的 `.env` 配置文件中定义：
 
 ```php
 'dynamodb' => [
@@ -140,7 +140,7 @@ composer require aws/aws-sdk-php
 <a name="mongodb"></a>
 #### MongoDB
 
-如果您使用 MongoDB，官方 `mongodb/laravel-mongodb` 包提供了 `mongodb` 缓存驱动，可通过 `mongodb` 数据库连接进行配置。MongoDB 支持 TTL 索引，可用于自动清除过期的缓存项。
+如果你使用 MongoDB，官方 `mongodb/laravel-mongodb` 包提供了 `mongodb` 缓存驱动，可通过 `mongodb` 数据库连接进行配置。MongoDB 支持 TTL 索引，可用于自动清除过期的缓存项。
 
 有关配置 MongoDB 的更多信息，请参阅 MongoDB [缓存与锁文档](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/)。
 
@@ -150,7 +150,7 @@ composer require aws/aws-sdk-php
 <a name="obtaining-a-cache-instance"></a>
 ### 获取缓存实例
 
-要获取缓存存储实例，您可以使用 `Cache` 门面，本文档通篇都将使用它。`Cache` 门面为 Laravel 缓存契约的底层实现提供了便捷、简洁的访问方式：
+要获取缓存存储实例，你可以使用 `Cache` 门面，本文档通篇都将使用它。`Cache` 门面为 Laravel 缓存契约的底层实现提供了便捷、简洁的访问方式：
 
 ```php
 <?php
@@ -178,7 +178,7 @@ class UserController extends Controller
 <a name="accessing-multiple-cache-stores"></a>
 #### 访问多个缓存存储
 
-使用 `Cache` 门面，您可以通过 `store` 方法访问各种缓存存储。传递给 `store` 方法的键应对应于 `cache` 配置文件中 `stores` 配置数组所列出的某个存储：
+使用 `Cache` 门面，你可以通过 `store` 方法访问各种缓存存储。传递给 `store` 方法的键应对应于 `cache` 配置文件中 `stores` 配置数组所列出的某个存储：
 
 ```php
 $value = Cache::store('file')->get('foo');
@@ -189,7 +189,7 @@ Cache::store('redis')->put('bar', 'baz', 600); // 10 Minutes
 <a name="retrieving-items-from-the-cache"></a>
 ### 从缓存中检索项
 
-`Cache` 门面的 `get` 方法用于从缓存中检索项。如果缓存中不存在该项，将返回 `null`。如果愿意，您可以向 `get` 方法传递第二个参数，指定当该项不存在时希望返回的默认值：
+`Cache` 门面的 `get` 方法用于从缓存中检索项。如果缓存中不存在该项，将返回 `null`。如果愿意，你可以向 `get` 方法传递第二个参数，指定当该项不存在时希望返回的默认值：
 
 ```php
 $value = Cache::get('key');
@@ -197,7 +197,7 @@ $value = Cache::get('key');
 $value = Cache::get('key', 'default');
 ```
 
-您甚至可以传递一个闭包作为默认值。如果缓存中不存在指定的项，将返回闭包的结果。传递闭包可以让您延迟从数据库或其他外部服务检索默认值：
+你甚至可以传递一个闭包作为默认值。如果缓存中不存在指定的项，将返回闭包的结果。传递闭包可以让你延迟从数据库或其他外部服务检索默认值：
 
 ```php
 $value = Cache::get('key', function () {
@@ -235,7 +235,7 @@ Cache::decrement('key', $amount);
 <a name="retrieve-store"></a>
 #### 检索并存储
 
-有时您可能希望从缓存中检索某项，但如果所请求的项不存在，则存储一个默认值。例如，您可能希望从缓存中检索所有用户，如果不存在，则从数据库中检索它们并将其添加到缓存中。您可以使用 `Cache::remember` 方法做到这一点：
+有时你可能希望从缓存中检索某项，但如果所请求的项不存在，则存储一个默认值。例如，你可能希望从缓存中检索所有用户，如果不存在，则从数据库中检索它们并将其添加到缓存中。你可以使用 `Cache::remember` 方法做到这一点：
 
 ```php
 $value = Cache::remember('users', $seconds, function () {
@@ -245,7 +245,7 @@ $value = Cache::remember('users', $seconds, function () {
 
 如果缓存中不存在该项，传递给 `remember` 方法的闭包将被执行，其结果将放入缓存中。
 
-如果您需要知道该项是从缓存中检索的，而不是通过执行给定闭包获得的，可以使用 `rememberWithWarmth` 方法。该方法返回一个数组，包含缓存值以及一个布尔值，指示该项是否为“热”（warm），即它是从缓存中检索的，而不是由闭包解析的：
+如果你需要知道该项是从缓存中检索的，而不是通过执行给定闭包获得的，可以使用 `rememberWithWarmth` 方法。该方法返回一个数组，包含缓存值以及一个布尔值，指示该项是否为“热”（warm），即它是从缓存中检索的，而不是由闭包解析的：
 
 ```php
 [$value, $warm] = Cache::rememberWithWarmth('users', $seconds, function () {
@@ -253,7 +253,7 @@ $value = Cache::remember('users', $seconds, function () {
 });
 ```
 
-您可以使用 `rememberForever` 方法从缓存中检索某项，如果不存在则永久存储它：
+你可以使用 `rememberForever` 方法从缓存中检索某项，如果不存在则永久存储它：
 
 ```php
 $value = Cache::rememberForever('users', function () {
@@ -279,7 +279,7 @@ $value = Cache::flexible('users', [5, 10], function () {
 <a name="retrieve-delete"></a>
 #### 检索并删除
 
-如果您需要从缓存中检索某项然后删除该项，可以使用 `pull` 方法。与 `get` 方法一样，如果缓存中不存在该项，将返回 `null`：
+如果你需要从缓存中检索某项然后删除该项，可以使用 `pull` 方法。与 `get` 方法一样，如果缓存中不存在该项，将返回 `null`：
 
 ```php
 $value = Cache::pull('key');
@@ -290,7 +290,7 @@ $value = Cache::pull('key', 'default');
 <a name="storing-items-in-the-cache"></a>
 ### 在缓存中存储项
 
-您可以使用 `Cache` 门面上的 `put` 方法将项存储在缓存中：
+你可以使用 `Cache` 门面上的 `put` 方法将项存储在缓存中：
 
 ```php
 Cache::put('key', 'value', $seconds = 10);
@@ -302,7 +302,7 @@ Cache::put('key', 'value', $seconds = 10);
 Cache::put('key', 'value');
 ```
 
-除了将秒数作为整数传递外，您还可以传递一个 `DateTime` 实例，表示缓存项所需的过期时间：
+除了将秒数作为整数传递外，你还可以传递一个 `DateTime` 实例，表示缓存项所需的过期时间：
 
 ```php
 Cache::put('key', 'value', now()->plus(minutes: 10));
@@ -320,13 +320,13 @@ Cache::add('key', 'value', $seconds);
 <a name="extending-item-lifetime"></a>
 ### 延长项的生命周期
 
-`touch` 方法允许您延长现有缓存项的生命周期（TTL）。如果缓存项存在且其过期时间成功延长，`touch` 方法将返回 `true`。如果缓存中不存在该项，该方法将返回 `false`：
+`touch` 方法允许你延长现有缓存项的生命周期（TTL）。如果缓存项存在且其过期时间成功延长，`touch` 方法将返回 `true`。如果缓存中不存在该项，该方法将返回 `false`：
 
 ```php
 Cache::touch('key', 3600);
 ```
 
-您可以提供 `DateTimeInterface`、`DateInterval` 或 `Carbon` 实例来指定确切的过期时间：
+你可以提供 `DateTimeInterface`、`DateInterval` 或 `Carbon` 实例来指定确切的过期时间：
 
 ```php
 Cache::touch('key', now()->addHours(2));
@@ -342,18 +342,18 @@ Cache::forever('key', 'value');
 ```
 
 > [!NOTE]
-> 如果您使用 Memcached 驱动，当缓存达到其大小限制时，存储为“永久”的项可能会被移除。
+> 如果你使用 Memcached 驱动，当缓存达到其大小限制时，存储为“永久”的项可能会被移除。
 
 <a name="removing-items-from-the-cache"></a>
 ### 从缓存中移除项
 
-您可以使用 `forget` 方法从缓存中移除项：
+你可以使用 `forget` 方法从缓存中移除项：
 
 ```php
 Cache::forget('key');
 ```
 
-您也可以通过提供零或负数的过期秒数来移除项：
+你也可以通过提供零或负数的过期秒数来移除项：
 
 ```php
 Cache::put('key', 'value', 0);
@@ -361,25 +361,25 @@ Cache::put('key', 'value', 0);
 Cache::put('key', 'value', -5);
 ```
 
-您可以使用 `flush` 方法清除整个缓存：
+你可以使用 `flush` 方法清除整个缓存：
 
 ```php
 Cache::flush();
 ```
 
-您可以使用 `flushLocks` 方法清除缓存中的所有原子锁：
+你可以使用 `flushLocks` 方法清除缓存中的所有原子锁：
 
 ```php
 Cache::flushLocks();
 ```
 
 > [!WARNING]
-> 清除缓存不会遵循您配置的缓存“前缀”，并将移除缓存中的所有条目。在清除与其他应用程序共享的缓存时，请仔细考虑这一点。
+> 清除缓存不会遵循你配置的缓存“前缀”，并将移除缓存中的所有条目。在清除与其他应用程序共享的缓存时，请仔细考虑这一点。
 
 <a name="cache-memoization"></a>
 ### 缓存记忆化
 
-Laravel 的 `memo` 缓存驱动允许您在单个请求或任务执行期间将解析后的缓存值临时保存在内存中。这避免了同一次执行中的重复缓存命中，显著提高了性能。
+Laravel 的 `memo` 缓存驱动允许你在单个请求或任务执行期间将解析后的缓存值临时保存在内存中。这避免了同一次执行中的重复缓存命中，显著提高了性能。
 
 要使用记忆化缓存，请调用 `memo` 方法：
 
@@ -423,13 +423,13 @@ Cache::memo()->get('name');           // Hits underlying cache again...
 <a name="the-cache-helper"></a>
 ### 缓存辅助函数
 
-除了使用 `Cache` 门面之外，您还可以使用全局 `cache` 函数通过缓存检索和存储数据。当 `cache` 函数以单个字符串参数调用时，它将返回给定键的值：
+除了使用 `Cache` 门面之外，你还可以使用全局 `cache` 函数通过缓存检索和存储数据。当 `cache` 函数以单个字符串参数调用时，它将返回给定键的值：
 
 ```php
 $value = cache('key');
 ```
 
-如果您向该函数提供键 / 值对数组和过期时间，它将在指定的持续时间内将值存储在缓存中：
+如果你向该函数提供键 / 值对数组和过期时间，它将在指定的持续时间内将值存储在缓存中：
 
 ```php
 cache(['key' => 'value'], $seconds);
@@ -437,7 +437,7 @@ cache(['key' => 'value'], $seconds);
 cache(['key' => 'value'], now()->plus(minutes: 10));
 ```
 
-当 `cache` 函数不带任何参数调用时，它返回 `Illuminate\Contracts\Cache\Factory` 实现的实例，允许您调用其他缓存方法：
+当 `cache` 函数不带任何参数调用时，它返回 `Illuminate\Contracts\Cache\Factory` 实现的实例，允许你调用其他缓存方法：
 
 ```php
 cache()->remember('users', $seconds, function () {
@@ -446,7 +446,7 @@ cache()->remember('users', $seconds, function () {
 ```
 
 > [!NOTE]
-> 在测试对全局 `cache` 函数的调用时，您可以像[测试门面](/docs/{{version}}/mocking#mocking-facades)时一样使用 `Cache::shouldReceive` 方法。
+> 在测试对全局 `cache` 函数的调用时，你可以像[测试门面](/docs/{{version}}/mocking#mocking-facades)时一样使用 `Cache::shouldReceive` 方法。
 
 <a name="cache-tags"></a>
 ## 缓存标签
@@ -457,7 +457,7 @@ cache()->remember('users', $seconds, function () {
 <a name="storing-tagged-cache-items"></a>
 ### 存储带标签的缓存项
 
-缓存标签允许您为缓存中的相关项打标签，然后清除所有已分配给定标签的缓存值。您可以通过传入有序的标签名称数组来访问带标签的缓存。例如，让我们访问一个带标签的缓存并将一个值 `put` 到缓存中：
+缓存标签允许你为缓存中的相关项打标签，然后清除所有已分配给定标签的缓存值。你可以通过传入有序的标签名称数组来访问带标签的缓存。例如，让我们访问一个带标签的缓存并将一个值 `put` 到缓存中：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -480,7 +480,7 @@ $anne = Cache::tags(['people', 'authors'])->get('Anne');
 <a name="removing-tagged-cache-items"></a>
 ### 移除带标签的缓存项
 
-您可以清除所有分配了某个标签或标签列表的项。例如，以下代码将移除所有带有 `people`、`authors` 或两者标签的缓存。因此，`Anne` 和 `John` 都将从缓存中移除：
+你可以清除所有分配了某个标签或标签列表的项。例如，以下代码将移除所有带有 `people`、`authors` 或两者标签的缓存。因此，`Anne` 和 `John` 都将从缓存中移除：
 
 ```php
 Cache::tags(['people', 'authors'])->flush();
@@ -496,12 +496,12 @@ Cache::tags('authors')->flush();
 ## 原子锁
 
 > [!WARNING]
-> 要使用此功能，您的应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为应用程序的默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
+> 要使用此功能，你的应用程序必须使用 `memcached`、`redis`、`dynamodb`、`database`、`file` 或 `array` 缓存驱动作为应用程序的默认缓存驱动。此外，所有服务器必须与同一个中央缓存服务器通信。
 
 <a name="managing-locks"></a>
 ### 管理锁
 
-原子锁允许操作分布式锁而无需担心竞态条件。例如，[Laravel Cloud](https://cloud.laravel.com) 使用原子锁来确保一台服务器上一次只执行一个远程任务。您可以使用 `Cache::lock` 方法创建和管理锁：
+原子锁允许操作分布式锁而无需担心竞态条件。例如，[Laravel Cloud](https://cloud.laravel.com) 使用原子锁来确保一台服务器上一次只执行一个远程任务。你可以使用 `Cache::lock` 方法创建和管理锁：
 
 ```php
 use Illuminate\Support\Facades\Cache;
@@ -523,7 +523,7 @@ Cache::lock('foo', 10)->get(function () {
 });
 ```
 
-如果在请求锁时锁不可用，您可以指示 Laravel 等待指定的秒数。如果在指定时间限制内无法获取锁，将抛出 `Illuminate\Contracts\Cache\LockTimeoutException`：
+如果在请求锁时锁不可用，你可以指示 Laravel 等待指定的秒数。如果在指定时间限制内无法获取锁，将抛出 `Illuminate\Contracts\Cache\LockTimeoutException`：
 
 ```php
 use Illuminate\Contracts\Cache\LockTimeoutException;
@@ -552,7 +552,7 @@ Cache::lock('foo', 10)->block(5, function () {
 <a name="managing-locks-across-processes"></a>
 ### 跨进程管理锁
 
-有时，您可能希望在一个进程中获取锁并在另一个进程中释放它。例如，您可能在 Web 请求期间获取锁，并希望在由该请求触发的队列任务结束时释放锁。在这种情况下，您应该将锁的作用域化“所有者令牌”传递给队列任务，以便该任务能够使用给定令牌重新实例化锁。
+有时，你可能希望在一个进程中获取锁并在另一个进程中释放它。例如，你可能在 Web 请求期间获取锁，并希望在由该请求触发的队列任务结束时释放锁。在这种情况下，你应该将锁的作用域化“所有者令牌”传递给队列任务，以便该任务能够使用给定令牌重新实例化锁。
 
 在下面的示例中，如果成功获取锁，我们将分发一个队列任务。此外，我们将通过锁的 `owner` 方法将锁的所有者令牌传递给队列任务：
 
@@ -572,7 +572,7 @@ if ($lock->get()) {
 Cache::restoreLock('processing', $this->owner)->release();
 ```
 
-如果您希望在不考虑当前所有者的情况下释放锁，可以使用 `forceRelease` 方法：
+如果你希望在不考虑当前所有者的情况下释放锁，可以使用 `forceRelease` 方法：
 
 ```php
 Cache::lock('processing')->forceRelease();
@@ -581,7 +581,7 @@ Cache::lock('processing')->forceRelease();
 <a name="refreshing-locks"></a>
 ### 刷新锁
 
-如果您需要延长当前拥有的锁的过期时间，可以使用 `refresh` 方法。如果未提供秒数，将使用锁的原始持续时间。这对于长时间运行的操作很有用：您更愿意获取一个短期锁并定期延长它，而不是获取一个具有很长过期时间的锁：
+如果你需要延长当前拥有的锁的过期时间，可以使用 `refresh` 方法。如果未提供秒数，将使用锁的原始持续时间。这对于长时间运行的操作很有用：你更愿意获取一个短期锁并定期延长它，而不是获取一个具有很长过期时间的锁：
 
 ```php
 $lock = Cache::lock('generate-reports', 60);
@@ -601,7 +601,7 @@ if ($lock->get()) {
 <a name="concurrency-limiting"></a>
 ### 并发限制
 
-Laravel 的原子锁功能还提供了几种限制闭包并发执行的方法。当您希望整个基础设施中只允许一个运行实例时，使用 `withoutOverlapping`：
+Laravel 的原子锁功能还提供了几种限制闭包并发执行的方法。当你希望整个基础设施中只允许一个运行实例时，使用 `withoutOverlapping`：
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -609,7 +609,7 @@ Cache::withoutOverlapping('foo', function () {
 });
 ```
 
-默认情况下，锁会一直保持到闭包执行完毕，并且该方法最多等待 10 秒来获取锁。您可以使用附加参数自定义这些值：
+默认情况下，锁会一直保持到闭包执行完毕，并且该方法最多等待 10 秒来获取锁。你可以使用附加参数自定义这些值：
 
 ```php
 Cache::withoutOverlapping('foo', function () {
@@ -619,7 +619,7 @@ Cache::withoutOverlapping('foo', function () {
 
 如果在指定的等待时间内无法获取锁，将抛出 `Illuminate\Contracts\Cache\LockTimeoutException`。
 
-如果您想要受控的并行度，可以使用 `funnel` 方法设置最大并发执行数。`funnel` 方法可与任何支持锁的缓存驱动一起使用：
+如果你想要受控的并行度，可以使用 `funnel` 方法设置最大并发执行数。`funnel` 方法可与任何支持锁的缓存驱动一起使用：
 
 ```php
 Cache::funnel('foo')
@@ -635,7 +635,7 @@ Cache::funnel('foo')
 
 `funnel` 键标识被限制的资源。`limit` 方法定义最大并发执行数。`releaseAfter` 方法设置安全超时（以秒为单位），超时后已获取的槽位将被自动释放。`block` 方法设置等待可用槽位的秒数。
 
-如果您更愿意通过异常来处理超时，而不是提供失败闭包，可以省略第二个闭包。如果在指定的等待时间内无法获取锁，将抛出 `Illuminate\Cache\Limiters\LimiterTimeoutException`：
+如果你更愿意通过异常来处理超时，而不是提供失败闭包，可以省略第二个闭包。如果在指定的等待时间内无法获取锁，将抛出 `Illuminate\Cache\Limiters\LimiterTimeoutException`：
 
 ```php
 use Illuminate\Cache\Limiters\LimiterTimeoutException;
@@ -653,7 +653,7 @@ try {
 }
 ```
 
-如果您想为并发限制器使用特定的缓存存储，可以在所需存储上调用 `funnel` 方法：
+如果你想为并发限制器使用特定的缓存存储，可以在所需存储上调用 `funnel` 方法：
 
 ```php
 Cache::store('redis')->funnel('foo')
@@ -665,7 +665,7 @@ Cache::store('redis')->funnel('foo')
 ```
 
 > [!NOTE]
-> `funnel` 方法要求缓存存储实现 `Illuminate\Contracts\Cache\LockProvider` 接口。如果您尝试对不支持锁的缓存存储使用 `funnel`，将抛出 `BadMethodCallException`。
+> `funnel` 方法要求缓存存储实现 `Illuminate\Contracts\Cache\LockProvider` 接口。如果你尝试对不支持锁的缓存存储使用 `funnel`，将抛出 `BadMethodCallException`。
 
 <a name="cache-failover"></a>
 ## 缓存故障转移
@@ -684,13 +684,13 @@ Cache::store('redis')->funnel('foo')
 ],
 ```
 
-配置好使用 `failover` 驱动的存储后，您需要在应用程序的 `.env` 文件中将故障转移存储设置为默认缓存存储，才能使用故障转移功能：
+配置好使用 `failover` 驱动的存储后，你需要在应用程序的 `.env` 文件中将故障转移存储设置为默认缓存存储，才能使用故障转移功能：
 
 ```ini
 CACHE_STORE=failover
 ```
 
-当缓存存储操作失败并激活故障转移时，Laravel 将分发 `Illuminate\Cache\Events\CacheFailedOver` 事件，让您能够报告或记录某个缓存存储已发生故障。
+当缓存存储操作失败并激活故障转移时，Laravel 将分发 `Illuminate\Cache\Events\CacheFailedOver` 事件，让你能够报告或记录某个缓存存储已发生故障。
 
 <a name="adding-custom-cache-drivers"></a>
 ## 添加自定义缓存驱动
@@ -732,7 +732,7 @@ Cache::extend('mongo', function (Application $app) {
 ```
 
 > [!NOTE]
-> 如果您想知道把自定义缓存驱动代码放在哪里，可以在 `app` 目录中创建一个 `Extensions` 命名空间。不过请记住，Laravel 没有严格的应用结构，您可以自由地按照自己的偏好组织应用程序。
+> 如果你想知道把自定义缓存驱动代码放在哪里，可以在 `app` 目录中创建一个 `Extensions` 命名空间。不过请记住，Laravel 没有严格的应用结构，你可以自由地按照自己的偏好组织应用程序。
 
 <a name="registering-the-driver"></a>
 ### 注册驱动
@@ -780,7 +780,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="events"></a>
 ## 事件
 
-要在每次缓存操作时执行代码，您可以监听缓存分发的各种[事件](/docs/{{version}}/events)：
+要在每次缓存操作时执行代码，你可以监听缓存分发的各种[事件](/docs/{{version}}/events)：
 
 <div class="overflow-auto">
 
@@ -806,7 +806,7 @@ class AppServiceProvider extends ServiceProvider
 
 </div>
 
-为了提高性能，您可以针对给定的缓存存储，在应用程序的 `config/cache.php` 配置文件中将 `events` 配置选项设置为 `false` 来禁用缓存事件：
+为了提高性能，你可以针对给定的缓存存储，在应用程序的 `config/cache.php` 配置文件中将 `events` 配置选项设置为 `false` 来禁用缓存事件：
 
 ```php
 'database' => [

@@ -21,7 +21,7 @@
     - [速率限制](#rate-limiting)
 - [团队](#teams)
 - [WorkOS AuthKit 认证](#workos)
-    - [配置您的 WorkOS 入门套件](#configuring-your-workos-starter-kit)
+    - [配置你的 WorkOS 入门套件](#configuring-your-workos-starter-kit)
 - [Inertia SSR](#inertia-ssr)
 - [社区维护的入门套件](#community-maintained-starter-kits)
 - [常见问题](#faqs)
@@ -29,14 +29,14 @@
 <a name="introduction"></a>
 ## 简介
 
-为了帮助您快速开始构建新的 Laravel 应用程序，我们很高兴提供[应用程序入门套件](https://laravel.com/starter-kits)。这些入门套件为您构建下一个 Laravel 应用程序提供了一个良好的开端，并包含注册和认证应用程序用户所需的路由、控制器和视图。这些入门套件使用 [Laravel Fortify](/docs/{{version}}/fortify) 来提供认证。
+为了帮助你快速开始构建新的 Laravel 应用程序，我们很高兴提供[应用程序入门套件](https://laravel.com/starter-kits)。这些入门套件为你构建下一个 Laravel 应用程序提供了一个良好的开端，并包含注册和认证应用程序用户所需的路由、控制器和视图。这些入门套件使用 [Laravel Fortify](/docs/{{version}}/fortify) 来提供认证。
 
-虽然欢迎您使用这些入门套件，但它们并非必需。您完全可以只安装一份全新的 Laravel，从头开始构建自己的应用程序。无论哪种方式，我们知道您都会构建出出色的作品！
+虽然欢迎你使用这些入门套件，但它们并非必需。你完全可以只安装一份全新的 Laravel，从头开始构建自己的应用程序。无论哪种方式，我们知道你都会构建出出色的作品！
 
 <a name="creating-an-application"></a>
 ## 使用入门套件创建应用程序
 
-要使用我们的某个入门套件创建新的 Laravel 应用程序，您应该首先[安装 PHP 和 Laravel CLI](/docs/{{version}}/installation#installing-php)。如果您已经安装了 PHP 和 Composer，可以直接安装 Laravel CLI：
+要使用我们的某个入门套件创建新的 Laravel 应用程序，你应该首先[安装 PHP 和 Laravel CLI](/docs/{{version}}/installation#installing-php)。如果你已经安装了 PHP 和 Composer，可以直接安装 Laravel CLI：
 
 ```shell tab=macOS / Linux
 curl -fsSL https://laravel.com/install.sh | sh
@@ -46,13 +46,13 @@ curl -fsSL https://laravel.com/install.sh | sh
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-然后，使用 Laravel CLI 创建新的 Laravel 应用程序。CLI 将提示您选择语言和首选的入门套件：
+然后，使用 Laravel CLI 创建新的 Laravel 应用程序。CLI 将提示你选择语言和首选的入门套件：
 
 ```shell
 laravel new my-app
 ```
 
-创建 Laravel 应用程序后，您只需通过 NPM 安装其前端依赖项并启动 Laravel 开发服务器：
+创建 Laravel 应用程序后，你只需通过 NPM 安装其前端依赖项并启动 Laravel 开发服务器：
 
 ```shell
 cd my-app
@@ -60,7 +60,7 @@ npm install && npm run build
 composer run dev
 ```
 
-启动 Laravel 开发服务器后，您可以在 Web 浏览器中通过 [http://localhost:8000](http://localhost:8000) 访问您的应用程序。
+启动 Laravel 开发服务器后，你可以在 Web 浏览器中通过 [http://localhost:8000](http://localhost:8000) 访问你的应用程序。
 
 <a name="available-starter-kits"></a>
 ## 可用的入门套件
@@ -70,7 +70,7 @@ composer run dev
 
 我们的 React 入门套件提供了一个健壮、现代的起点，用于使用 [Inertia](https://inertiajs.com) 构建带有 React 前端的 Laravel 应用程序。
 
-Inertia 允许您使用经典的服务端路由和控制器构建现代化的单页 React 应用程序。这使您可以享受 React 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
+Inertia 允许你使用经典的服务端路由和控制器构建现代化的单页 React 应用程序。这使你可以享受 React 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
 
 React 入门套件使用 React 19、TypeScript、Tailwind 和 [shadcn/ui](https://ui.shadcn.com) 组件库。
 
@@ -79,7 +79,7 @@ React 入门套件使用 React 19、TypeScript、Tailwind 和 [shadcn/ui](https:
 
 我们的 Svelte 入门套件提供了一个健壮、现代的起点，用于使用 [Inertia](https://inertiajs.com) 构建带有 Svelte 前端的 Laravel 应用程序。
 
-Inertia 允许您使用经典的服务端路由和控制器构建现代化的单页 Svelte 应用程序。这使您可以享受 Svelte 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
+Inertia 允许你使用经典的服务端路由和控制器构建现代化的单页 Svelte 应用程序。这使你可以享受 Svelte 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
 
 Svelte 入门套件使用 Svelte 5、TypeScript、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 组件库。
 
@@ -88,7 +88,7 @@ Svelte 入门套件使用 Svelte 5、TypeScript、Tailwind 和 [shadcn-svelte](h
 
 我们的 Vue 入门套件提供了一个很好的起点，用于使用 [Inertia](https://inertiajs.com) 构建带有 Vue 前端的 Laravel 应用程序。
 
-Inertia 允许您使用经典的服务端路由和控制器构建现代化的单页 Vue 应用程序。这使您可以享受 Vue 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
+Inertia 允许你使用经典的服务端路由和控制器构建现代化的单页 Vue 应用程序。这使你可以享受 Vue 的前端强大能力，同时拥有 Laravel 令人难以置信的后端生产力以及闪电般快速的 Vite 编译。
 
 Vue 入门套件使用 Vue 组合式 API、TypeScript、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 组件库。
 
@@ -104,7 +104,7 @@ Livewire 入门套件使用 Livewire、Tailwind 和 [Flux UI](https://fluxui.dev
 <a name="agent-kit"></a>
 ### Agent Kit
 
-[Agent Kit](/docs/{{version}}/agent-kit) 是一个用于构建在 Slack、Telegram 和 GitHub 中工作的 AI 智能体的入门套件。与其他入门套件不同，它不包含 Web 前端或用户认证。您可以使用 Composer 创建 Agent Kit 应用程序：
+[Agent Kit](/docs/{{version}}/agent-kit) 是一个用于构建在 Slack、Telegram 和 GitHub 中工作的 AI 智能体的入门套件。与其他入门套件不同，它不包含 Web 前端或用户认证。你可以使用 Composer 创建 Agent Kit 应用程序：
 
 ```shell
 composer create-project laravel/agent-kit my-agent
@@ -116,9 +116,9 @@ composer create-project laravel/agent-kit my-agent
 <a name="react-customization"></a>
 ### React
 
-我们的 React 入门套件使用 Inertia 3、React 19、Tailwind 4 和 [shadcn/ui](https://ui.shadcn.com) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
+我们的 React 入门套件使用 Inertia 3、React 19、Tailwind 4 和 [shadcn/ui](https://ui.shadcn.com) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
 
-大部分前端代码位于 `resources/js` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
+大部分前端代码位于 `resources/js` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/js/
@@ -130,13 +130,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-要发布额外的 shadcn 组件，首先[找到您想要发布的组件](https://ui.shadcn.com)。然后，使用 `npx` 发布该组件：
+要发布额外的 shadcn 组件，首先[找到你想要发布的组件](https://ui.shadcn.com)。然后，使用 `npx` 发布该组件：
 
 ```shell
 npx shadcn@latest add switch
 ```
 
-在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/switch.tsx`。组件发布后，您可以在任何页面中使用它：
+在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/switch.tsx`。组件发布后，你可以在任何页面中使用它：
 
 ```jsx
 import { Switch } from "@/components/ui/switch"
@@ -155,7 +155,7 @@ export default MyPage;
 <a name="react-available-layouts"></a>
 #### 可用布局
 
-React 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/js/layouts/app-layout.tsx` 文件顶部导入的布局来切换到 header 布局：
+React 入门套件包含两种不同的主要布局供你选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但你可以通过修改应用程序 `resources/js/layouts/app-layout.tsx` 文件顶部导入的布局来切换到 header 布局：
 
 ```js
 import AppLayoutTemplate from '@/layouts/app/app-sidebar-layout'; // [tl! remove]
@@ -165,7 +165,7 @@ import AppLayoutTemplate from '@/layouts/app/app-header-layout'; // [tl! add]
 <a name="react-sidebar-variants"></a>
 #### 侧边栏变体
 
-侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。您可以通过修改 `resources/js/components/app-sidebar.tsx` 组件来选择最喜欢的变体：
+侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。你可以通过修改 `resources/js/components/app-sidebar.tsx` 组件来选择最喜欢的变体：
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -177,7 +177,7 @@ import AppLayoutTemplate from '@/layouts/app/app-header-layout'; // [tl! add]
 
 React 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-要更改您的认证布局，请修改应用程序 `resources/js/layouts/auth-layout.tsx` 文件顶部导入的布局：
+要更改你的认证布局，请修改应用程序 `resources/js/layouts/auth-layout.tsx` 文件顶部导入的布局：
 
 ```js
 import AuthLayoutTemplate from '@/layouts/auth/auth-simple-layout'; // [tl! remove]
@@ -187,9 +187,9 @@ import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
 <a name="svelte-customization"></a>
 ### Svelte
 
-我们的 Svelte 入门套件使用 Inertia 3、Svelte 5、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
+我们的 Svelte 入门套件使用 Inertia 3、Svelte 5、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
 
-大部分前端代码位于 `resources/js` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
+大部分前端代码位于 `resources/js` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/js/
@@ -200,13 +200,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-要发布额外的 shadcn-svelte 组件，首先[找到您想要发布的组件](https://www.shadcn-svelte.com)。然后，使用 `npx` 发布该组件：
+要发布额外的 shadcn-svelte 组件，首先[找到你想要发布的组件](https://www.shadcn-svelte.com)。然后，使用 `npx` 发布该组件：
 
 ```shell
 npx shadcn-svelte@latest add switch
 ```
 
-在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/switch/switch.svelte`。组件发布后，您可以在任何页面中使用它：
+在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/switch/switch.svelte`。组件发布后，你可以在任何页面中使用它：
 
 ```svelte
 <script lang="ts">
@@ -221,7 +221,7 @@ npx shadcn-svelte@latest add switch
 <a name="svelte-available-layouts"></a>
 #### 可用布局
 
-Svelte 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/js/layouts/AppLayout.svelte` 文件顶部导入的布局来切换到 header 布局：
+Svelte 入门套件包含两种不同的主要布局供你选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但你可以通过修改应用程序 `resources/js/layouts/AppLayout.svelte` 文件顶部导入的布局来切换到 header 布局：
 
 ```js
 import AppLayout from '@/layouts/app/AppSidebarLayout.svelte'; // [tl! remove]
@@ -231,7 +231,7 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.svelte'; // [tl! add]
 <a name="svelte-sidebar-variants"></a>
 #### 侧边栏变体
 
-侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。您可以通过修改 `resources/js/components/AppSidebar.svelte` 组件来选择最喜欢的变体：
+侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。你可以通过修改 `resources/js/components/AppSidebar.svelte` 组件来选择最喜欢的变体：
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -243,7 +243,7 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.svelte'; // [tl! add]
 
 Svelte 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-要更改您的认证布局，请修改应用程序 `resources/js/layouts/AuthLayout.svelte` 文件顶部导入的布局：
+要更改你的认证布局，请修改应用程序 `resources/js/layouts/AuthLayout.svelte` 文件顶部导入的布局：
 
 ```js
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.svelte'; // [tl! remove]
@@ -253,9 +253,9 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.svelte'; // [tl! add]
 <a name="vue-customization"></a>
 ### Vue
 
-我们的 Vue 入门套件使用 Inertia 3、Vue 3 组合式 API、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
+我们的 Vue 入门套件使用 Inertia 3、Vue 3 组合式 API、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
 
-大部分前端代码位于 `resources/js` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
+大部分前端代码位于 `resources/js` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/js/
@@ -267,13 +267,13 @@ resources/js/
 └── types/         # TypeScript definitions
 ```
 
-要发布额外的 shadcn-vue 组件，首先[找到您想要发布的组件](https://www.shadcn-vue.com)。然后，使用 `npx` 发布该组件：
+要发布额外的 shadcn-vue 组件，首先[找到你想要发布的组件](https://www.shadcn-vue.com)。然后，使用 `npx` 发布该组件：
 
 ```shell
 npx shadcn-vue@latest add switch
 ```
 
-在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/Switch.vue`。组件发布后，您可以在任何页面中使用它：
+在此示例中，该命令会将 Switch 组件发布到 `resources/js/components/ui/Switch.vue`。组件发布后，你可以在任何页面中使用它：
 
 ```vue
 <script setup lang="ts">
@@ -290,7 +290,7 @@ import { Switch } from '@/components/ui/switch'
 <a name="vue-available-layouts"></a>
 #### 可用布局
 
-Vue 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/js/layouts/AppLayout.vue` 文件顶部导入的布局来切换到 header 布局：
+Vue 入门套件包含两种不同的主要布局供你选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但你可以通过修改应用程序 `resources/js/layouts/AppLayout.vue` 文件顶部导入的布局来切换到 header 布局：
 
 ```js
 import AppLayout from '@/layouts/app/AppSidebarLayout.vue'; // [tl! remove]
@@ -300,7 +300,7 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.vue'; // [tl! add]
 <a name="vue-sidebar-variants"></a>
 #### 侧边栏变体
 
-侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。您可以通过修改 `resources/js/components/AppSidebar.vue` 组件来选择最喜欢的变体：
+侧边栏布局包含三种不同的变体：默认 sidebar 变体、“inset”变体和“floating”变体。你可以通过修改 `resources/js/components/AppSidebar.vue` 组件来选择最喜欢的变体：
 
 ```text
 <Sidebar collapsible="icon" variant="sidebar"> [tl! remove]
@@ -312,7 +312,7 @@ import AppLayout from '@/layouts/app/AppHeaderLayout.vue'; // [tl! add]
 
 Vue 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-要更改您的认证布局，请修改应用程序 `resources/js/layouts/AuthLayout.vue` 文件顶部导入的布局：
+要更改你的认证布局，请修改应用程序 `resources/js/layouts/AuthLayout.vue` 文件顶部导入的布局：
 
 ```js
 import AuthLayout from '@/layouts/auth/AuthSimpleLayout.vue'; // [tl! remove]
@@ -322,9 +322,9 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.vue'; // [tl! add]
 <a name="livewire-customization"></a>
 ### Livewire
 
-我们的 Livewire 入门套件使用 Livewire 4、Tailwind 和 [Flux UI](https://fluxui.dev/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于您的应用程序中，从而允许完全自定义。
+我们的 Livewire 入门套件使用 Livewire 4、Tailwind 和 [Flux UI](https://fluxui.dev/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
 
-大部分前端代码位于 `resources/views` 目录中。您可以自由修改任何代码，以自定义应用程序的外观和行为：
+大部分前端代码位于 `resources/views` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
 ```text
 resources/views
@@ -340,7 +340,7 @@ resources/views
 <a name="livewire-available-layouts"></a>
 #### 可用布局
 
-Livewire 入门套件包含两种不同的主要布局供您选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但您可以通过修改应用程序 `resources/views/layouts/app.blade.php` 文件所使用的布局来切换到 header 布局。此外，您还应该将 `container` 属性添加到主 Flux 组件：
+Livewire 入门套件包含两种不同的主要布局供你选择：“sidebar”布局和“header”布局。sidebar 布局是默认布局，但你可以通过修改应用程序 `resources/views/layouts/app.blade.php` 文件所使用的布局来切换到 header 布局。此外，你还应该将 `container` 属性添加到主 Flux 组件：
 
 ```blade
 <x-layouts::app.header>
@@ -355,7 +355,7 @@ Livewire 入门套件包含两种不同的主要布局供您选择：“sidebar�
 
 Livewire 入门套件包含的认证页面（例如登录页面和注册页面）也提供三种不同的布局变体：“simple”、“card”和“split”。
 
-要更改您的认证布局，请修改应用程序 `resources/views/layouts/auth.blade.php` 文件所使用的布局：
+要更改你的认证布局，请修改应用程序 `resources/views/layouts/auth.blade.php` 文件所使用的布局：
 
 ```blade
 <x-layouts::auth.split>
@@ -398,7 +398,7 @@ Fortify 会根据应用程序 `config/fortify.php` 配置文件中启用的功�
 <a name="enabling-and-disabling-features"></a>
 ### 启用和禁用功能
 
-您可以在应用程序的 `config/fortify.php` 配置文件中控制启用哪些 Fortify 功能：
+你可以在应用程序的 `config/fortify.php` 配置文件中控制启用哪些 Fortify 功能：
 
 ```php
 use Laravel\Fortify\Features;
@@ -419,7 +419,7 @@ use Laravel\Fortify\Features;
 
 要禁用某项功能，请注释掉或从 `features` 数组中移除该功能条目。例如，移除 `Features::registration()` 可以禁用公开注册。
 
-使用 [React](#react)、[Svelte](#svelte) 或 [Vue](#vue) 入门套件时，您还需要移除前端代码中对已禁用功能路由的任何引用。例如，如果您禁用电子邮件验证，您应该移除 React、Svelte 或 Vue 组件中对 `verification` 路由的导入和引用。这是必需的，因为这些入门套件使用 Wayfinder 进行类型安全的路由，它会在构建时生成路由定义。如果您引用了不再存在的路由，您的应用程序将无法构建。
+使用 [React](#react)、[Svelte](#svelte) 或 [Vue](#vue) 入门套件时，你还需要移除前端代码中对已禁用功能路由的任何引用。例如，如果你禁用电子邮件验证，你应该移除 React、Svelte 或 Vue 组件中对 `verification` 路由的导入和引用。这是必需的，因为这些入门套件使用 Wayfinder 进行类型安全的路由，它会在构建时生成路由定义。如果你引用了不再存在的路由，你的应用程序将无法构建。
 
 <a name="customizing-actions"></a>
 ### 自定义用户创建和密码重置
@@ -436,7 +436,7 @@ use Laravel\Fortify\Features;
 
 </div>
 
-例如，要自定义应用程序的注册逻辑，您应该编辑 `CreateNewUser` 操作：
+例如，要自定义应用程序的注册逻辑，你应该编辑 `CreateNewUser` 操作：
 
 ```php
 public function create(array $input): User
@@ -474,7 +474,7 @@ public function create(array $input): User
 <a name="rate-limiting"></a>
 ### 速率限制
 
-速率限制可防止暴力破解和重复的登录尝试使您的认证端点不堪重负。您可以在应用程序的 `FortifyServiceProvider` 中自定义 Fortify 的速率限制行为：
+速率限制可防止暴力破解和重复的登录尝试使你的认证端点不堪重负。你可以在应用程序的 `FortifyServiceProvider` 中自定义 Fortify 的速率限制行为：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -510,14 +510,14 @@ React、Svelte、Vue 和 Livewire 入门套件也可以启用团队支持来生�
 
 </div>
 
-使用 WorkOS 作为您的认证提供者[需要 WorkOS 账户](https://workos.com)。WorkOS 为应用程序提供免费认证，最多支持 100 万月活跃用户。
+使用 WorkOS 作为你的认证提供者[需要 WorkOS 账户](https://workos.com)。WorkOS 为应用程序提供免费认证，最多支持 100 万月活跃用户。
 
 要将 WorkOS AuthKit 用作应用程序的认证提供者，请在使用 `laravel new` 创建由入门套件提供支持的新应用程序时选择 WorkOS 选项。
 
 <a name="configuring-your-workos-starter-kit"></a>
-### 配置您的 WorkOS 入门套件
+### 配置你的 WorkOS 入门套件
 
-使用由 WorkOS 提供支持的入门套件创建新应用程序后，您应该在应用程序的 `.env` 文件中设置 `WORKOS_CLIENT_ID`、`WORKOS_API_KEY` 和 `WORKOS_REDIRECT_URL` 环境变量。这些变量应与 WorkOS 仪表板中为您的应用程序提供的值相匹配：
+使用由 WorkOS 提供支持的入门套件创建新应用程序后，你应该在应用程序的 `.env` 文件中设置 `WORKOS_CLIENT_ID`、`WORKOS_API_KEY` 和 `WORKOS_REDIRECT_URL` 环境变量。这些变量应与 WorkOS 仪表板中为你的应用程序提供的值相匹配：
 
 ```ini
 WORKOS_CLIENT_ID=your-client-id
@@ -525,17 +525,17 @@ WORKOS_API_KEY=your-api-key
 WORKOS_REDIRECT_URL="${APP_URL}/authenticate"
 ```
 
-此外，您应该在 WorkOS 仪表板中配置应用程序的主页 URL。此 URL 是用户退出应用程序后将被重定向到的位置。
+此外，你应该在 WorkOS 仪表板中配置应用程序的主页 URL。此 URL 是用户退出应用程序后将被重定向到的位置。
 
 <a name="configuring-authkit-authentication-methods"></a>
 #### 配置 AuthKit 认证方法
 
-使用由 WorkOS 提供支持的入门套件时，我们建议您在应用程序的 WorkOS AuthKit 配置设置中禁用“Email + Password”认证，仅允许用户通过社交认证提供者、通行密钥、“Magic Auth”和 SSO 进行认证。这使您的应用程序可以完全避免处理用户密码。
+使用由 WorkOS 提供支持的入门套件时，我们建议你在应用程序的 WorkOS AuthKit 配置设置中禁用“Email + Password”认证，仅允许用户通过社交认证提供者、通行密钥、“Magic Auth”和 SSO 进行认证。这使你的应用程序可以完全避免处理用户密码。
 
 <a name="configuring-authkit-session-timeouts"></a>
 #### 配置 AuthKit 会话超时
 
-此外，我们建议您将 WorkOS AuthKit 的会话不活动超时配置为与 Laravel 应用程序配置的会话超时阈值相匹配，该阈值通常为两小时。
+此外，我们建议你将 WorkOS AuthKit 的会话不活动超时配置为与 Laravel 应用程序配置的会话超时阈值相匹配，该阈值通常为两小时。
 
 <a name="inertia-ssr"></a>
 ### Inertia SSR
@@ -546,7 +546,7 @@ React、Svelte 和 Vue 入门套件与 Inertia 的[服务器端渲染](https://i
 npm run build:ssr
 ```
 
-为方便起见，还提供了 `composer dev:ssr` 命令。该命令将为应用程序构建兼容 SSR 的包后，启动 Laravel 开发服务器和 Inertia SSR 服务器，允许您使用 Inertia 的服务器端渲染引擎在本地测试应用程序：
+为方便起见，还提供了 `composer dev:ssr` 命令。该命令将为应用程序构建兼容 SSR 的包后，启动 Laravel 开发服务器和 Inertia SSR 服务器，允许你使用 Inertia 的服务器端渲染引擎在本地测试应用程序：
 
 ```shell
 composer dev:ssr
@@ -555,7 +555,7 @@ composer dev:ssr
 <a name="community-maintained-starter-kits"></a>
 ### 社区维护的入门套件
 
-使用 Laravel 安装器创建新的 Laravel 应用程序时，您可以将 Packagist 上可用的任何社区维护的入门套件传递给 `--using` 标志：
+使用 Laravel 安装器创建新的 Laravel 应用程序时，你可以将 Packagist 上可用的任何社区维护的入门套件传递给 `--using` 标志：
 
 ```shell
 laravel new my-app --using=example/starter-kit
@@ -564,7 +564,7 @@ laravel new my-app --using=example/starter-kit
 <a name="creating-starter-kits"></a>
 #### 创建入门套件
 
-为确保您的入门套件可供他人使用，您需要将其发布到 [Packagist](https://packagist.org)。您的入门套件应该在其 `.env.example` 文件中定义所需的环境变量，任何必要的安装后命令应列在入门套件 `composer.json` 文件的 `post-create-project-cmd` 数组中。
+为确保你的入门套件可供他人使用，你需要将其发布到 [Packagist](https://packagist.org)。你的入门套件应该在其 `.env.example` 文件中定义所需的环境变量，任何必要的安装后命令应列在入门套件 `composer.json` 文件的 `post-create-project-cmd` 数组中。
 
 <a name="faqs"></a>
 ### 常见问题
@@ -572,7 +572,7 @@ laravel new my-app --using=example/starter-kit
 <a name="faq-upgrade"></a>
 #### 如何升级？
 
-每个入门套件都为您的下一个应用程序提供了一个坚实的起点。拥有代码的完全所有权，您可以按照自己的设想调整、自定义和构建应用程序。但是，无需更新入门套件本身。
+每个入门套件都为你的下一个应用程序提供了一个坚实的起点。拥有代码的完全所有权，你可以按照自己的设想调整、自定义和构建应用程序。但是，无需更新入门套件本身。
 
 <a name="faq-enable-email-verification"></a>
 #### 如何启用电子邮件验证？
@@ -609,10 +609,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 <a name="faq-modify-email-template"></a>
 #### 如何修改默认电子邮件模板？
 
-您可能希望自定义默认电子邮件模板，以更好地与应用程序的品牌保持一致。要修改此模板，您应该使用以下命令将电子邮件视图发布到应用程序：
+你可能希望自定义默认电子邮件模板，以更好地与应用程序的品牌保持一致。要修改此模板，你应该使用以下命令将电子邮件视图发布到应用程序：
 
 ```shell
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-这将在 `resources/views/vendor/mail` 中生成几个文件。您可以修改这些文件中的任何一个，以及 `resources/views/vendor/mail/themes/default.css` 文件，以更改默认电子邮件模板的外观和视觉样式。
+这将在 `resources/views/vendor/mail` 中生成几个文件。你可以修改这些文件中的任何一个，以及 `resources/views/vendor/mail/themes/default.css` 文件，以更改默认电子邮件模板的外观和视觉样式。
