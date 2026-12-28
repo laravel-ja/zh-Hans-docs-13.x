@@ -1,109 +1,109 @@
-# AI Assisted Development
+# AI 辅助开发
 
- - [Introduction](#introduction)
-     - [Why Laravel for AI Development?](#why-laravel-for-ai-development)
+ - [简介](#introduction)
+     - [为什么选择 Laravel 进行 AI 开发？](#why-laravel-for-ai-development)
  - [Laravel Boost](#laravel-boost)
-     - [Installation](#installation)
-     - [Available Tools](#available-tools)
-     - [AI Guidelines](#ai-guidelines)
-     - [Agent Skills](#agent-skills)
-     - [Documentation Search](#documentation-search)
-     - [Agents Integration](#agents-integration)
+     - [安装](#installation)
+     - [可用的工具](#available-tools)
+     - [AI 指南](#ai-guidelines)
+     - [智能体技能](#agent-skills)
+     - [文档搜索](#documentation-search)
+     - [智能体集成](#agents-integration)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Laravel is uniquely positioned to be the best framework for AI assisted and agentic development. The rise of AI coding agents like [Claude Code](https://docs.anthropic.com/en/docs/claude-code), [OpenCode](https://opencode.ai), [Cursor](https://cursor.com), and [GitHub Copilot](https://github.com/features/copilot) has transformed how developers write code. These tools can generate entire features, debug complex issues, and refactor code at unprecedented speed - but their effectiveness depends heavily on how well they understand your codebase.
+Laravel 具有独特的优势，可以成为 AI 辅助和智能体开发的最佳框架。像 [Claude Code](https://docs.anthropic.com/en/docs/claude-code)、[OpenCode](https://opencode.ai)、[Cursor](https://cursor.com) 和 [GitHub Copilot](https://github.com/features/copilot) 这样的 AI 编程智能体的兴起，已经改变了开发者编写代码的方式。这些工具能够以前所未有的速度生成完整功能、调试复杂问题并重构代码——但它们的有效性在很大程度上取决于它们对您的代码库的理解程度。
 
 <a name="why-laravel-for-ai-development"></a>
-### Why Laravel for AI Development?
+### 为什么选择 Laravel 进行 AI 开发？
 
-Laravel's opinionated conventions and well-defined structure make it an ideal framework for AI assisted development. When you ask an AI agent to add a controller, it knows exactly where to place it. When you need a new migration, the naming conventions and file locations are predictable. This consistency eliminates the guesswork that often trips up AI tools in more flexible frameworks.
+Laravel 有主见的约定和定义明确的结构，使其成为 AI 辅助开发的理想框架。当您要求 AI 智能体添加一个控制器时，它确切地知道该把控制器放在哪里。当您需要一个新的迁移时，命名约定和文件位置是可预测的。这种一致性消除了在更灵活的框架中经常让 AI 工具出错的猜测。
 
-Beyond file organization, Laravel's expressive syntax and comprehensive documentation give AI agents the context they need to generate accurate, idiomatic code. Features like Eloquent relationships, form requests, and middleware follow patterns that agents can reliably understand and replicate. The result is AI-generated code that looks like it was written by a seasoned Laravel developer, not stitched together from generic PHP snippets.
+除了文件组织之外，Laravel 富有表现力的语法和全面的文档还为 AI 智能体提供了生成准确、地道代码所需的上下文。Eloquent 关系、表单请求和中间件等功能遵循智能体能够可靠理解和复制的模式。其结果是 AI 生成的代码看起来像是由经验丰富的 Laravel 开发者编写的，而不是由通用 PHP 片段拼凑而成的。
 
 <a name="laravel-boost"></a>
 ## Laravel Boost
 
-[Laravel Boost](https://github.com/laravel/boost) bridges the gap between AI coding agents and your Laravel application. Boost is an MCP (Model Context Protocol) server equipped with over 15 specialized tools that provide AI agents with deep insight into your application's structure, database, routes, and more. When you install Boost, your AI agent transforms from a general-purpose code assistant into a Laravel expert that understands your specific application.
+[Laravel Boost](https://github.com/laravel/boost) 在 AI 编程智能体与您的 Laravel 应用程序之间架起桥梁。Boost 是一个 MCP（Model Context Protocol）服务器，配备了 15 个以上的专用工具，为 AI 智能体提供对应用程序结构、数据库、路由等的深入洞察。安装 Boost 后，您的 AI 智能体就会从通用代码助手转变为理解您特定应用程序的 Laravel 专家。
 
-Boost provides three major capabilities: a suite of MCP tools for inspecting and interacting with your application, composable AI guidelines crafted specifically for the Laravel ecosystem, and a powerful documentation API containing over 17,000 pieces of Laravel-specific knowledge.
+Boost 提供三大核心能力：一套用于检查和与应用程序交互的 MCP 工具、专为 Laravel 生态系统打造的全面 AI 指南，以及一个包含超过 17,000 条 Laravel 专属知识的强大文档 API。
 
 <a name="installation"></a>
-### Installation
+### 安装
 
-Boost can be installed in Laravel 10, 11, 12, and 13 applications running PHP 8.1 or higher. To get started, install Boost as a development dependency:
+Boost 可以安装在运行 PHP 8.1 或更高版本的 Laravel 10、11、12 和 13 应用程序中。要开始使用，请将 Boost 作为开发依赖安装：
 
 ```shell
 composer require laravel/boost --dev
 ```
 
-Once installed, run the interactive installer:
+安装完成后，请运行交互式安装程序：
 
 ```shell
 php artisan boost:install
 ```
 
-The installer will auto-detect your IDE and AI agents, allowing you to select the integrations that make sense for your project. Boost will generate the necessary configuration files, such as `.mcp.json` for MCP-compatible editors and guideline files for AI context.
+安装程序会自动检测您的 IDE 和 AI 智能体，让您选择适合项目的集成。Boost 将生成必要的配置文件，例如用于兼容 MCP 的编辑器的 `.mcp.json`，以及用于 AI 上下文的指南文件。
 
 > [!NOTE]
-> Generated configuration files like `.mcp.json`, `CLAUDE.md`, and `boost.json` can be safely added to your `.gitignore` if you prefer each developer to configure their own environment.
+> 如果您希望每位开发者自行配置自己的环境，可以放心地将生成的配置文件（如 `.mcp.json`、`CLAUDE.md` 和 `boost.json`）添加到 `.gitignore` 中。
 
 <a name="available-tools"></a>
-### Available Tools
+### 可用的工具
 
-Boost exposes a comprehensive set of tools to AI agents via the Model Context Protocol. These tools allow agents to deeply understand and interact with your Laravel application:
+Boost 通过 Model Context Protocol 向 AI 智能体公开一套全面的工具。这些工具让智能体能够深入了解您的 Laravel 应用程序并与之交互：
 
 <div class="content-list" markdown="1">
 
-- **Application Introspection** - Query your PHP and Laravel versions, list installed packages, and inspect your application's configuration and environment variables.
-- **Database Tools** - Inspect your database schema, execute read-only queries, and understand your data structure without leaving the conversation.
-- **Route Inspection** - List all registered routes with their middleware, controllers, and parameters.
-- **Artisan Commands** - Discover available Artisan commands and their arguments, enabling agents to suggest and execute the right commands for your task.
-- **Log Analysis** - Read and analyze your application's log files to help debug issues.
-- **Browser Logs** - Access browser console logs and errors when developing with Laravel's frontend tools.
-- **Tinker Integration** - Execute PHP code in the context of your application via Laravel Tinker, allowing agents to test hypotheses and verify behavior.
-- **Documentation Search** - Search Laravel ecosystem documentation with results tailored to your installed package versions.
+- **应用程序内省** - 查询 PHP 和 Laravel 版本、列出已安装的包，并检查应用程序的配置和环境变量。
+- **数据库工具** - 检查数据库 schema、执行只读查询，无需离开对话即可了解数据结构。
+- **路由检查** - 列出所有已注册的路由及其中间件、控制器和参数。
+- **Artisan 命令** - 发现可用的 Artisan 命令及其参数，使智能体能够为您的任务建议并执行正确的命令。
+- **日志分析** - 读取并分析应用程序的日志文件，帮助调试问题。
+- **浏览器日志** - 在使用 Laravel 前端工具开发时，访问浏览器控制台日志和错误。
+- **Tinker 集成** - 通过 Laravel Tinker 在应用程序上下文中执行 PHP 代码，使智能体能够测试假设并验证行为。
+- **文档搜索** - 搜索 Laravel 生态系统的文档，结果根据您已安装的包版本进行定制。
 
 </div>
 
 <a name="ai-guidelines"></a>
-### AI Guidelines
+### AI 指南
 
-Boost includes a comprehensive set of AI guidelines specifically crafted for the Laravel ecosystem. These guidelines teach AI agents how to write idiomatic Laravel code, follow framework conventions, and avoid common pitfalls. Guidelines are composable and version-aware, meaning agents receive instructions appropriate for your exact package versions.
+Boost 包含一套专为 Laravel 生态系统打造的全面 AI 指南。这些指南教会 AI 智能体如何编写地道的 Laravel 代码、遵循框架约定并避免常见陷阱。指南是可组合且能感知版本的，这意味着智能体将收到适合您确切包版本的指令。
 
-Guidelines are available for Laravel itself and over 16 packages in the Laravel ecosystem, including:
+指南适用于 Laravel 本身以及 Laravel 生态系统中超过 16 个包，包括：
 
 <div class="content-list" markdown="1">
 
-- Livewire (2.x, 3.x, and 4.x)
-- Inertia.js (React, Svelte, and Vue variants)
-- Tailwind CSS (3.x and 4.x)
-- Filament (3.x and 4.x)
+- Livewire（2.x、3.x 和 4.x）
+- Inertia.js（React、Svelte 和 Vue 变体）
+- Tailwind CSS（3.x 和 4.x）
+- Filament（3.x 和 4.x）
 - PHPUnit
 - Pest PHP
 - Laravel Pint
-- And many more
+- 以及更多
 
 </div>
 
-When you run `boost:install`, Boost automatically detects which packages your application uses and assembles the relevant guidelines into your project's AI context files.
+当您运行 `boost:install` 时，Boost 会自动检测您的应用程序使用了哪些包，并将相关指南汇集到项目的 AI 上下文文件中。
 
 <a name="agent-skills"></a>
-### Agent Skills
+### 智能体技能
 
-[Agent Skills](https://agentskills.io/home) are lightweight, targeted knowledge modules that agents can activate on-demand when working on specific domains. Unlike guidelines, which are loaded upfront, skills allow detailed patterns and best practices to be loaded only when relevant, reducing context bloat and improving the relevance of AI-generated code.
+[智能体技能](https://agentskills.io/home) 是轻量级、有针对性的知识模块，智能体在处理特定领域时可按需激活。与预先加载的指南不同，技能允许仅在相关时才加载详细的模式和最佳实践，从而减少上下文膨胀并提高 AI 生成代码的相关性。
 
-Skills are available for popular Laravel packages like Livewire, Inertia, Tailwind CSS, Pest, and more. When you run `boost:install` and select skills as a feature, skills are automatically installed based on the packages detected in your `composer.json`.
+技能适用于 Livewire、Inertia、Tailwind CSS、Pest 等流行的 Laravel 包。当您运行 `boost:install` 并选择技能作为功能时，技能会根据在 `composer.json` 中检测到的包自动安装。
 
 <a name="documentation-search"></a>
-### Documentation Search
+### 文档搜索
 
-Boost includes a powerful documentation API that gives AI agents access to over 17,000 pieces of Laravel ecosystem documentation. Unlike generic web searches, this documentation is indexed, vectorized, and filtered to match your exact package versions.
+Boost 包含一个强大的文档 API，可让 AI 智能体访问超过 17,000 条 Laravel 生态系统文档。与通用网络搜索不同，这些文档经过索引、向量化，并根据您确切的包版本进行过滤。
 
-When an agent needs to understand how a feature works, it can search Boost's documentation API and receive accurate, version-specific information. This eliminates the common problem of AI agents suggesting deprecated methods or syntax from older framework versions.
+当智能体需要了解某项功能的工作方式时，它可以搜索 Boost 的文档 API，并获得准确的、特定于版本的信息。这消除了 AI 智能体建议已弃用的方法或旧框架版本语法这一常见问题。
 
 <a name="agents-integration"></a>
-### Agents Integration
+### 智能体集成
 
-Boost integrates with popular IDEs and AI tools that support the Model Context Protocol. For detailed setup instructions for Cursor, Claude Code, Codex, Gemini CLI, GitHub Copilot, and Junie, see the [Set Up Your Agents](/docs/{{version}}/boost#set-up-your-agents) section of the Boost documentation.
+Boost 可与支持 Model Context Protocol 的流行 IDE 和 AI 工具集成。有关 Cursor、Claude Code、Codex、Gemini CLI、GitHub Copilot 和 Junie 的详细设置说明，请参阅 Boost 文档的[设置您的智能体](/docs/{{version}}/boost#set-up-your-agents)部分。

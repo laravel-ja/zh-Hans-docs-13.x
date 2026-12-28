@@ -1,74 +1,74 @@
-# Request Lifecycle
+# 请求生命周期
 
-- [Introduction](#introduction)
-- [Lifecycle Overview](#lifecycle-overview)
-    - [First Steps](#first-steps)
-    - [HTTP / Console Kernels](#http-console-kernels)
-    - [Service Providers](#service-providers)
-    - [Routing](#routing)
-    - [Finishing Up](#finishing-up)
-- [Focus on Service Providers](#focus-on-service-providers)
+- [简介](#introduction)
+- [生命周期概览](#lifecycle-overview)
+    - [第一步](#first-steps)
+    - [HTTP / 控制台内核](#http-console-kernels)
+    - [服务提供者](#service-providers)
+    - [路由](#routing)
+    - [收尾](#finishing-up)
+- [聚焦服务提供者](#focus-on-service-providers)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-When using any tool in the "real world", you feel more confident if you understand how that tool works. Application development is no different. When you understand how your development tools function, you feel more comfortable and confident using them.
+在"现实世界"中使用任何工具时，如果你了解该工具的工作原理，你会更加自信。应用程序开发也是如此。当你了解开发工具如何运作时，你会更舒适、更自信地使用它们。
 
-The goal of this document is to give you a good, high-level overview of how the Laravel framework works. By getting to know the overall framework better, everything feels less "magical" and you will be more confident building your applications. If you don't understand all of the terms right away, don't lose heart! Just try to get a basic grasp of what is going on, and your knowledge will grow as you explore other sections of the documentation.
+本文档的目标是为你提供一个关于 Laravel 框架如何运作的良好、高层次的概览。通过更好地了解整个框架，一切都会变得不那么"神秘"，你在构建应用程序时也会更有信心。如果你不能立即理解所有术语，不要灰心！只要试着对正在发生的事情有个基本了解，随着你探索文档的其他章节，你的知识也会不断增长。
 
 <a name="lifecycle-overview"></a>
-## Lifecycle Overview
+## 生命周期概览
 
 <a name="first-steps"></a>
-### First Steps
+### 第一步
 
-The entry point for all requests to a Laravel application is the `public/index.php` file. All requests are directed to this file by your web server (Apache / Nginx) configuration. The `index.php` file doesn't contain much code. Rather, it is a starting point for loading the rest of the framework.
+所有对 Laravel 应用程序的请求的入口都是 `public/index.php` 文件。所有请求都由你的 Web 服务器（Apache / Nginx）配置定向到该文件。`index.php` 文件不包含太多代码。相反，它是加载框架其余部分的起点。
 
-The `index.php` file loads the Composer generated autoloader definition, and then retrieves an instance of the Laravel application from `bootstrap/app.php`. The first action taken by Laravel itself is to create an instance of the application / [service container](/docs/{{version}}/container).
+`index.php` 文件加载 Composer 生成的自动加载器定义，然后从 `bootstrap/app.php` 中获取 Laravel 应用程序的实例。Laravel 自身执行的第一个操作是创建应用程序/[服务容器](/docs/{{version}}/container)的实例。
 
 <a name="http-console-kernels"></a>
-### HTTP / Console Kernels
+### HTTP / 控制台内核
 
-Next, the incoming request is sent to either the HTTP kernel or the console kernel, using the `handleRequest` or `handleCommand` methods of the application instance, depending on the type of request entering the application. These two kernels serve as the central location through which all requests flow. For now, let's just focus on the HTTP kernel, which is an instance of `Illuminate\Foundation\Http\Kernel`.
+接下来，传入的请求会根据进入应用程序的请求类型，使用应用程序实例的 `handleRequest` 或 `handleCommand` 方法，被发送到 HTTP 内核或控制台内核。这两个内核是所有请求流经的中心位置。现在，我们只需关注 HTTP 内核，它是 `Illuminate\Foundation\Http\Kernel` 的实例。
 
-The HTTP kernel defines an array of `bootstrappers` that will be run before the request is executed. These bootstrappers configure error handling, configure logging, [detect the application environment](/docs/{{version}}/configuration#environment-configuration), and perform other tasks that need to be done before the request is actually handled. Typically, these classes handle internal Laravel configuration that you do not need to worry about.
+HTTP 内核定义了一个 `bootstrappers` 数组，其中的引导程序将在请求执行之前运行。这些引导程序配置错误处理、配置日志、[检测应用程序环境](/docs/{{version}}/configuration#environment-configuration)，并执行在实际处理请求之前需要完成的其他任务。通常，这些类处理你无需担心的 Laravel 内部配置。
 
-The HTTP kernel is also responsible for passing the request through the application's middleware stack. These middleware handle reading and writing the [HTTP session](/docs/{{version}}/session), determining if the application is in maintenance mode, [verifying the CSRF token](/docs/{{version}}/csrf), and more. We'll talk more about these soon.
+HTTP 内核还负责将请求通过应用程序的中间件栈。这些中间件负责读取和写入 [HTTP 会话](/docs/{{version}}/session)、确定应用程序是否处于维护模式、[验证 CSRF 令牌](/docs/{{version}}/csrf)等等。我们稍后会详细介绍这些内容。
 
-The method signature for the HTTP kernel's `handle` method is quite simple: it receives a `Request` and returns a `Response`. Think of the kernel as being a big black box that represents your entire application. Feed it HTTP requests and it will return HTTP responses.
+HTTP 内核的 `handle` 方法的方法签名非常简单：它接收一个 `Request` 并返回一个 `Response`。把内核看作一个大黑箱，它代表你的整个应用程序。喂给它 HTTP 请求，它就会返回 HTTP 响应。
 
 <a name="service-providers"></a>
-### Service Providers
+### 服务提供者
 
-One of the most important kernel bootstrapping actions is loading the [service providers](/docs/{{version}}/providers) for your application. Service providers are responsible for bootstrapping all of the framework's various components, such as the database, queue, validation, and routing components.
+内核引导操作中最重要的操作之一是加载应用程序的[服务提供者](/docs/{{version}}/providers)。服务提供者负责引导框架的各种组件，例如数据库、队列、验证和路由组件。
 
-Laravel will iterate through this list of providers and instantiate each of them. After instantiating the providers, the `register` method will be called on all of the providers. Then, once all of the providers have been registered, the `boot` method will be called on each provider. This is so service providers may depend on every container binding being registered and available by the time their `boot` method is executed.
+Laravel 将遍历这个提供者列表并实例化每一个提供者。实例化提供者之后，会对所有提供者调用 `register` 方法。然后，一旦所有提供者都已注册，就会在每个提供者上调用 `boot` 方法。这样，服务提供者就可以依赖在它们的 `boot` 方法执行时所有容器绑定均已注册并可用。
 
-Essentially every major feature offered by Laravel is bootstrapped and configured by a service provider. Since they bootstrap and configure so many features offered by the framework, service providers are the most important aspect of the entire Laravel bootstrap process.
+基本上，Laravel 提供的每个主要功能都由服务提供者引导和配置。由于服务提供者引导并配置了框架提供的如此多的功能，因此服务提供者是整个 Laravel 引导过程中最重要的方面。
 
-While the framework internally uses dozens of service providers, you also have the option to create your own. You can find a list of the user-defined or third-party service providers that your application is using in the `bootstrap/providers.php` file.
+虽然框架内部使用了数十个服务提供者，但你也可以选择创建自己的服务提供者。你可以在 `bootstrap/providers.php` 文件中找到你的应用程序正在使用的用户定义的服务提供者或第三方服务提供者的列表。
 
 <a name="routing"></a>
-### Routing
+### 路由
 
-Once the application has been bootstrapped and all service providers have been registered, the `Request` will be handed off to the router for dispatching. The router will dispatch the request to a route or controller, as well as run any route specific middleware.
+一旦应用程序完成引导且所有服务提供者都已注册，`Request` 将被移交给路由器进行分发。路由器会将请求分发到路由或控制器，并运行任何特定于路由的中间件。
 
-Middleware provide a convenient mechanism for filtering or examining HTTP requests entering your application. For example, Laravel includes a middleware that verifies if the user of your application is authenticated. If the user is not authenticated, the middleware will redirect the user to the login screen. However, if the user is authenticated, the middleware will allow the request to proceed further into the application. Some middleware are assigned to all routes within the application, like `PreventRequestsDuringMaintenance`, while some are only assigned to specific routes or route groups. You can learn more about middleware by reading the complete [middleware documentation](/docs/{{version}}/middleware).
+中间件提供了一种便捷的机制，用于过滤或检查进入你的应用程序的 HTTP 请求。例如，Laravel 包含一个中间件，用于验证你的应用程序的用户是否已通过认证。如果用户未通过认证，该中间件会将用户重定向到登录屏幕。然而，如果用户已通过认证，该中间件将允许请求继续深入应用程序。有些中间件被分配给应用程序内的所有路由，例如 `PreventRequestsDuringMaintenance`，而有些则只分配给特定的路由或路由组。你可以通过阅读完整的[中间件文档](/docs/{{version}}/middleware)来了解更多关于中间件的信息。
 
-If the request passes through all of the matched route's assigned middleware, the route or controller method will be executed and the response returned by the route or controller method will be sent back through the route's chain of middleware.
+如果请求通过了匹配路由所分配的所有中间件，就会执行该路由或控制器方法，并且该路由或控制器方法返回的响应将通过该路由的中间件链发送回去。
 
 <a name="finishing-up"></a>
-### Finishing Up
+### 收尾
 
-Once the route or controller method returns a response, the response will travel back outward through the route's middleware, giving the application a chance to modify or examine the outgoing response.
+一旦该路由或控制器方法返回响应，响应就会向外穿过该路由的中间件返回，使应用程序有机会修改或检查传出的响应。
 
-Finally, once the response travels back through the middleware, the HTTP kernel's `handle` method returns the response object to the `handleRequest` of the application instance, and this method calls the `send` method on the returned response. The `send` method sends the response content to the user's web browser. We've now completed our journey through the entire Laravel request lifecycle!
+最后，一旦响应穿过中间件返回，HTTP 内核的 `handle` 方法就会将响应对象返回给应用程序实例的 `handleRequest`，而该方法会对返回的响应调用 `send` 方法。`send` 方法将响应内容发送到用户的 Web 浏览器。现在，我们已经完成了整个 Laravel 请求生命周期的旅程！
 
 <a name="focus-on-service-providers"></a>
-## Focus on Service Providers
+## 聚焦服务提供者
 
-Service providers are truly the key to bootstrapping a Laravel application. The application instance is created, the service providers are registered, and the request is handed to the bootstrapped application. It's really that simple!
+服务提供者确实是引导 Laravel 应用程序的关键。创建应用程序实例，注册服务提供者，然后将请求交给已引导的应用程序。真的就是这么简单！
 
-Having a firm grasp of how a Laravel application is built and bootstrapped via service providers is very valuable. Your application's user-defined service providers are stored in the `app/Providers` directory.
+牢固掌握 Laravel 应用程序如何通过服务提供者构建和引导是非常有价值的。你的应用程序的用户定义服务提供者存储在 `app/Providers` 目录中。
 
-By default, the `AppServiceProvider` is fairly empty. This provider is a great place to add your application's own bootstrapping and service container bindings. For large applications, you may wish to create several service providers, each with more granular bootstrapping for specific services used by your application.
+默认情况下，`AppServiceProvider` 相当空。这个提供者是添加你的应用程序自身的引导和服务容器绑定的好地方。对于大型应用程序，你可能希望创建多个服务提供者，每个服务提供者都针对你的应用程序所使用的特定服务进行更细粒度的引导。

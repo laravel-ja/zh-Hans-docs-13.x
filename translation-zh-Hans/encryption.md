@@ -1,43 +1,43 @@
-# Encryption
+# 加密
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-    - [Gracefully Rotating Encryption Keys](#gracefully-rotating-encryption-keys)
-- [Using the Encrypter](#using-the-encrypter)
+- [简介](#introduction)
+- [配置](#configuration)
+    - [优雅地轮换加密密钥](#gracefully-rotating-encryption-keys)
+- [使用加密器](#using-the-encrypter)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Laravel's encryption services provide a simple, convenient interface for encrypting and decrypting text via OpenSSL using AES-256 and AES-128 encryption. All of Laravel's encrypted values are signed using a message authentication code (MAC) so that their underlying value cannot be modified or tampered with once encrypted.
+Laravel 的加密服务提供了一个简单、便捷的接口，可通过 OpenSSL 使用 AES-256 和 AES-128 加密来加密和解密文本。Laravel 的所有加密值都使用消息认证码（MAC）进行签名，因此一旦加密，其底层值便无法被修改或篡改。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-Before using Laravel's encrypter, you must set the `key` configuration option in your `config/app.php` configuration file. This configuration value is driven by the `APP_KEY` environment variable. You should use the `php artisan key:generate` command to generate this variable's value since the `key:generate` command will use PHP's secure random bytes generator to build a cryptographically secure key for your application. Typically, the value of the `APP_KEY` environment variable will be generated for you during [Laravel's installation](/docs/{{version}}/installation).
+在使用 Laravel 的加密器之前，你必须在 `config/app.php` 配置文件中设置 `key` 配置选项。此配置值由 `APP_KEY` 环境变量驱动。你应使用 `php artisan key:generate` 命令生成该变量的值，因为 `key:generate` 命令会使用 PHP 的安全随机字节生成器为你的应用构建一个密码学安全的密钥。通常，`APP_KEY` 环境变量的值会在 [Laravel 的安装](/docs/{{version}}/installation) 期间为你生成。
 
 <a name="gracefully-rotating-encryption-keys"></a>
-### Gracefully Rotating Encryption Keys
+### 优雅地轮换加密密钥
 
-If you change your application's encryption key, all authenticated user sessions will be logged out of your application. This is because every cookie, including session cookies, are encrypted by Laravel. In addition, it will no longer be possible to decrypt any data that was encrypted with your previous encryption key.
+如果你更改了应用的加密密钥，所有已认证的用户会话都将从你的应用中被登出。这是因为每个 Cookie（包括会话 Cookie）都由 Laravel 加密。此外，先前加密密钥所加密的任何数据也将无法再被解密。
 
-To mitigate this issue, Laravel allows you to list your previous encryption keys in your application's `APP_PREVIOUS_KEYS` environment variable. This variable may contain a comma-delimited list of all of your previous encryption keys:
+为缓解此问题，Laravel 允许你在应用的 `APP_PREVIOUS_KEYS` 环境变量中列出先前的加密密钥。该变量可以包含一个以逗号分隔的列表，列出你所有先前的加密密钥：
 
 ```ini
 APP_KEY="base64:J63qRTDLub5NuZvP+kb8YIorGS6qFYHKVo6u7179stY="
 APP_PREVIOUS_KEYS="base64:2nLsGFGzyoae2ax3EF2Lyq/hH6QghBGLIq5uL+Gp8/w="
 ```
 
-When you set this environment variable, Laravel will always use the "current" encryption key when encrypting values. However, when decrypting values, Laravel will first try the current key, and if decryption fails using the current key, Laravel will try all previous keys until one of the keys is able to decrypt the value.
+当你设置此环境变量后，Laravel 在加密值时始终使用“当前”加密密钥。然而，在解密值时，Laravel 会先尝试当前密钥，如果使用当前密钥解密失败，Laravel 将尝试所有先前的密钥，直到其中一个密钥能够解密该值。
 
-This approach to graceful decryption allows users to keep using your application uninterrupted even if your encryption key is rotated.
+这种优雅解密的方案允许用户即使加密密钥被轮换，也能不间断地继续使用你的应用。
 
 <a name="using-the-encrypter"></a>
-## Using the Encrypter
+## 使用加密器
 
 <a name="encrypting-a-value"></a>
-#### Encrypting a Value
+#### 加密值
 
-You may encrypt a value using the `encryptString` method provided by the `Crypt` facade. All encrypted values are encrypted using OpenSSL and the AES-256-CBC cipher. Furthermore, all encrypted values are signed with a message authentication code (MAC). The integrated message authentication code will prevent the decryption of any values that have been tampered with by malicious users:
+你可以使用 `Crypt` 门面提供的 `encryptString` 方法加密一个值。所有加密值都使用 OpenSSL 和 AES-256-CBC 密码算法加密。此外，所有加密值都使用消息认证码（MAC）进行签名。集成的消息认证码将阻止对任何被恶意用户篡改的值进行解密：
 
 ```php
 <?php
@@ -65,9 +65,9 @@ class DigitalOceanTokenController extends Controller
 ```
 
 <a name="decrypting-a-value"></a>
-#### Decrypting a Value
+#### 解密值
 
-You may decrypt values using the `decryptString` method provided by the `Crypt` facade. If the value cannot be properly decrypted, such as when the message authentication code is invalid, an `Illuminate\Contracts\Encryption\DecryptException` will be thrown:
+你可以使用 `Crypt` 门面提供的 `decryptString` 方法解密值。如果该值无法被正确解密，例如消息认证码无效时，将抛出 `Illuminate\Contracts\Encryption\DecryptException`：
 
 ```php
 use Illuminate\Contracts\Encryption\DecryptException;

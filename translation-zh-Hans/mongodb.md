@@ -1,62 +1,62 @@
 # MongoDB
 
-- [Introduction](#introduction)
-- [Installation](#installation)
-    - [MongoDB Driver](#mongodb-driver)
-    - [Starting a MongoDB Server](#starting-a-mongodb-server)
-    - [Install the Laravel MongoDB Package](#install-the-laravel-mongodb-package)
-- [Configuration](#configuration)
-- [Features](#features)
+- [简介](#introduction)
+- [安装](#installation)
+    - [MongoDB 驱动程序](#mongodb-driver)
+    - [启动 MongoDB 服务器](#starting-a-mongodb-server)
+    - [安装 Laravel MongoDB 软件包](#install-the-laravel-mongodb-package)
+- [配置](#configuration)
+- [功能](#features)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) is one of the most popular NoSQL document-oriented database, used for its high write load (useful for analytics or IoT) and high availability (easy to set replica sets with automatic failover). It can also shard the database easily for horizontal scalability and has a powerful query language for doing aggregation, text search or geospatial queries.
+[MongoDB](https://www.mongodb.com/resources/products/fundamentals/why-use-mongodb) 是最流行的 NoSQL 面向文档数据库之一，因其高写入负载（适用于分析或物联网）和高可用性（易于设置具有自动故障转移的副本集）而广受欢迎。它还可以轻松地对数据库进行分片以实现水平可扩展性，并拥有强大的查询语言，可用于聚合、文本搜索或地理空间查询。
 
-Instead of storing data in tables of rows or columns like SQL databases, each record in a MongoDB database is a document described in BSON, a binary representation of the data. Applications can then retrieve this information in a JSON format. It supports a wide variety of data types, including documents, arrays, embedded documents, and binary data.
+与 SQL 数据库以行或列的表存储数据不同，MongoDB 数据库中的每条记录都是一个用 BSON 描述的文档，BSON 是数据的二进制表示形式。应用程序随后可以以 JSON 格式检索这些信息。它支持多种数据类型，包括文档、数组、嵌入式文档和二进制数据。
 
-Before using MongoDB with Laravel, we recommend installing and using the `mongodb/laravel-mongodb` package via Composer. The `laravel-mongodb` package is officially maintained by MongoDB, and while MongoDB is natively supported by PHP through the MongoDB driver, the [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) package provides a richer integration with Eloquent and other Laravel features:
+在将 MongoDB 与 Laravel 一起使用之前，我们建议通过 Composer 安装并使用 `mongodb/laravel-mongodb` 软件包。`laravel-mongodb` 软件包由 MongoDB 官方维护，尽管 PHP 通过 MongoDB 驱动程序原生支持 MongoDB，但 [Laravel MongoDB](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/) 软件包提供了与 Eloquent 及其他 Laravel 功能更深入的集成：
 
 ```shell
 composer require mongodb/laravel-mongodb
 ```
 
 <a name="installation"></a>
-## Installation
+## 安装
 
 <a name="mongodb-driver"></a>
-### MongoDB Driver
+### MongoDB 驱动程序
 
-To connect to a MongoDB database, the `mongodb` PHP extension is required. If you are developing locally using [Laravel Herd](https://herd.laravel.com) or installed PHP via `php.new`, you already have this extension installed on your system. However, if you need to install the extension manually, you may do so via PECL:
+要连接到 MongoDB 数据库，需要使用 `mongodb` PHP 扩展。如果您使用 [Laravel Herd](https://herd.laravel.com) 在本地开发，或通过 `php.new` 安装了 PHP，那么您的系统上已经安装了此扩展。但是，如果您需要手动安装该扩展，可以通过 PECL 进行安装：
 
 ```shell
 pecl install mongodb
 ```
 
-Alternatively, you may install the extension using [PIE](https://github.com/php/pie), the official PHP extension installer:
+或者，您可以使用官方 PHP 扩展安装器 [PIE](https://github.com/php/pie) 来安装该扩展：
 
 ```shell
 pie install mongodb/mongodb-extension
 ```
 
-For more information on installing the MongoDB PHP extension, check out the [MongoDB PHP extension installation instructions](https://www.php.net/manual/en/mongodb.installation.php).
+有关安装 MongoDB PHP 扩展的更多信息，请查看 [MongoDB PHP 扩展安装说明](https://www.php.net/manual/en/mongodb.installation.php)。
 
 <a name="starting-a-mongodb-server"></a>
-### Starting a MongoDB Server
+### 启动 MongoDB 服务器
 
-The MongoDB Community Server can be used to run MongoDB locally and is available for installation on Windows, macOS, Linux, or as a Docker container. To learn how to install MongoDB, please refer to the [official MongoDB Community installation guide](https://docs.mongodb.com/manual/administration/install-community/).
+MongoDB 社区服务器可用于在本地运行 MongoDB，可在 Windows、macOS、Linux 上安装，也可作为 Docker 容器使用。要了解如何安装 MongoDB，请参阅 [MongoDB 社区官方安装指南](https://docs.mongodb.com/manual/administration/install-community/)。
 
-The connection string for the MongoDB server can be set in your `.env` file:
+MongoDB 服务器的连接字符串可以在 `.env` 文件中设置：
 
 ```ini
 MONGODB_URI="mongodb://localhost:27017"
 MONGODB_DATABASE="laravel_app"
 ```
 
-For hosting MongoDB in the cloud, consider using [MongoDB Atlas](https://www.mongodb.com/cloud/atlas).
-To access a MongoDB Atlas cluster locally from your application, you will need to [add your own IP address in the cluster's network settings](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/) to the project's IP Access List.
+要将 MongoDB 托管在云端，可以考虑使用 [MongoDB Atlas](https://www.mongodb.com/cloud/atlas)。
+要从应用程序在本地访问 MongoDB Atlas 集群，您需要[在集群的网络设置中添加您自己的 IP 地址](https://www.mongodb.com/docs/atlas/security/add-ip-address-to-list/)，将其加入项目的 IP 访问列表。
 
-The connection string for MongoDB Atlas can also be set in your `.env` file:
+MongoDB Atlas 的连接字符串也可以在 `.env` 文件中设置：
 
 ```ini
 MONGODB_URI="mongodb+srv://<username>:<password>@<cluster>.mongodb.net/<dbname>?retryWrites=true&w=majority"
@@ -64,21 +64,21 @@ MONGODB_DATABASE="laravel_app"
 ```
 
 <a name="install-the-laravel-mongodb-package"></a>
-### Install the Laravel MongoDB Package
+### 安装 Laravel MongoDB 软件包
 
-Finally, use Composer to install the Laravel MongoDB package:
+最后，使用 Composer 安装 Laravel MongoDB 软件包：
 
 ```shell
 composer require mongodb/laravel-mongodb
 ```
 
 > [!NOTE]
-> This installation of the package will fail if the `mongodb` PHP extension is not installed. The PHP configuration can differ between the CLI and the web server, so ensure the extension is enabled in both configurations.
+> 如果未安装 `mongodb` PHP 扩展，此软件包的安装将失败。CLI 和 Web 服务器之间的 PHP 配置可能不同，因此请确保在这两种配置中都启用了该扩展。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-You may configure your MongoDB connection via your application's `config/database.php` configuration file. Within this file, add a `mongodb` connection that utilizes the `mongodb` driver:
+您可以通过应用程序的 `config/database.php` 配置文件配置 MongoDB 连接。在该文件中，添加一个使用 `mongodb` 驱动程序的 `mongodb` 连接：
 
 ```php
 'connections' => [
@@ -91,17 +91,17 @@ You may configure your MongoDB connection via your application's `config/databas
 ```
 
 <a name="features"></a>
-## Features
+## 功能
 
-Once your configuration is complete, you can use the `mongodb` package and database connection in your application to leverage a variety of powerful features:
+配置完成后，您可以在应用程序中使用 `mongodb` 软件包和数据库连接，以利用各种强大的功能：
 
-- [Using Eloquent](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/eloquent-models/), models can be stored in MongoDB collections. In addition to the standard Eloquent features, the Laravel MongoDB package provides additional features such as embedded relationships. The package also provides direct access to the MongoDB driver, which can be used to execute operations such as raw queries and aggregation pipelines.
-- [Write complex queries](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/query-builder/) using the query builder.
-- [Similarity / vector search](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/fundamentals/vector-search/) using vector embeddings and the `vectorSearch` Eloquent method.
-- The `mongodb` [cache driver](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/) is optimized to use MongoDB features such as TTL indexes to automatically clear expired cache entries.
-- [Dispatch and process queued jobs](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/) with the `mongodb` queue driver.
-- [Storing files in GridFS](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/filesystems/), via the [GridFS Adapter for Flysystem](https://flysystem.thephpleague.com/docs/adapter/gridfs/).
-- [Full-text search](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/scout/) using the `mongodb` Scout engine.
-- Most third party packages using a database connection or Eloquent can be used with MongoDB.
+- [使用 Eloquent](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/eloquent-models/)，模型可以存储在 MongoDB 集合中。除了标准的 Eloquent 功能外，Laravel MongoDB 软件包还提供嵌入式关系等额外功能。该软件包还提供对 MongoDB 驱动程序的直接访问，可用于执行原始查询和聚合管道等操作。
+- 使用查询构造器[编写复杂查询](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/query-builder/)。
+- 使用向量嵌入和 `vectorSearch` Eloquent 方法进行[相似度 / 向量搜索](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/fundamentals/vector-search/)。
+- `mongodb` [缓存驱动程序](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/cache/)经过优化，可使用 TTL 索引等 MongoDB 功能自动清除过期的缓存条目。
+- 使用 `mongodb` 队列驱动程序[分发和处理队列任务](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/queues/)。
+- [将文件存储在 GridFS 中](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/filesystems/)，通过 [Flysystem 的 GridFS 适配器](https://flysystem.thephpleague.com/docs/adapter/gridfs/)。
+- 使用 `mongodb` Scout 引擎进行[全文搜索](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/scout/)。
+- 大多数使用数据库连接或 Eloquent 的第三方软件包都可以与 MongoDB 一起使用。
 
-To continue learning how to use MongoDB and Laravel, refer to MongoDB's [Quick Start guide](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/quick-start/).
+要继续学习如何使用 MongoDB 和 Laravel，请参阅 MongoDB 的[快速入门指南](https://www.mongodb.com/docs/drivers/php/laravel-mongodb/current/quick-start/)。
