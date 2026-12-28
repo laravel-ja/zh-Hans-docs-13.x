@@ -124,3 +124,7 @@
 # transformation = 转换 / pipeline = 管道 / dominant color = 主色调
 # dehydrate = 脱水 / hydrate = 水合 / repository = 仓储对象 / trace ID = 追踪 ID
 #
+# 翻訳中に確定した用語（第17波・2026-12-29）
+# cursor = 游标 / offset = 偏移量 / hash fragment = 哈希片段 / item = 项
+# secret token = 秘密令牌 / cipher = 密码算法 / encrypter = 加密器 / source control = 源代码管理
+#

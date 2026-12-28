@@ -1,79 +1,79 @@
-# Configuration
+# 配置
 
-- [Introduction](#introduction)
-- [Environment Configuration](#environment-configuration)
-    - [Environment Variable Types](#environment-variable-types)
-    - [Retrieving Environment Configuration](#retrieving-environment-configuration)
-    - [Determining the Current Environment](#determining-the-current-environment)
-    - [Encrypting Environment Files](#encrypting-environment-files)
-- [Accessing Configuration Values](#accessing-configuration-values)
-- [Configuration Caching](#configuration-caching)
-- [Configuration Publishing](#configuration-publishing)
-- [Debug Mode](#debug-mode)
-- [Maintenance Mode](#maintenance-mode)
+- [简介](#introduction)
+- [环境配置](#environment-configuration)
+    - [环境变量类型](#environment-variable-types)
+    - [获取环境配置](#retrieving-environment-configuration)
+    - [确定当前环境](#determining-the-current-environment)
+    - [加密环境文件](#encrypting-environment-files)
+- [访问配置值](#accessing-configuration-values)
+- [配置缓存](#configuration-caching)
+- [配置发布](#configuration-publishing)
+- [调试模式](#debug-mode)
+- [维护模式](#maintenance-mode)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-All of the configuration files for the Laravel framework are stored in the `config` directory. Each option is documented, so feel free to look through the files and get familiar with the options available to you.
+Laravel 框架的所有配置文件都存储在 `config` 目录中。每个选项都有文档说明，因此请随意查看这些文件，熟悉您可用的选项。
 
-These configuration files allow you to configure things like your database connection information, your mail server information, as well as various other core configuration values such as your application URL and encryption key.
+这些配置文件允许您配置数据库连接信息、邮件服务器信息，以及各种其他核心配置值，例如应用程序 URL 和加密密钥。
 
 <a name="the-about-command"></a>
-#### The `about` Command
+#### `about` 命令
 
-Laravel can display an overview of your application's configuration, drivers, and environment via the `about` Artisan command.
+Laravel 可以通过 `about` Artisan 命令显示应用程序的配置、驱动程序和环境的概览。
 
 ```shell
 php artisan about
 ```
 
-If you're only interested in a particular section of the application overview output, you may filter for that section using the `--only` option:
+如果您只对应用程序概览输出中的特定部分感兴趣，可以使用 `--only` 选项筛选该部分：
 
 ```shell
 php artisan about --only=environment
 ```
 
-Or, to explore a specific configuration file's values in detail, you may use the `config:show` Artisan command:
+或者，要详细查看特定配置文件的值，您可以使用 `config:show` Artisan 命令：
 
 ```shell
 php artisan config:show database
 ```
 
 <a name="environment-configuration"></a>
-## Environment Configuration
+## 环境配置
 
-It is often helpful to have different configuration values based on the environment where the application is running. For example, you may wish to use a different cache driver locally than you do on your production server.
+根据应用程序运行的环境使用不同的配置值通常很有帮助。例如，您可能希望在本地使用与生产服务器上不同的缓存驱动程序。
 
-To make this a cinch, Laravel utilizes the [DotEnv](https://github.com/vlucas/phpdotenv) PHP library. In a fresh Laravel installation, the root directory of your application will contain a `.env.example` file that defines many common environment variables. During the Laravel installation process, this file will automatically be copied to `.env`.
+为了让这变得轻而易举，Laravel 使用了 [DotEnv](https://github.com/vlucas/phpdotenv) PHP 库。在全新的 Laravel 安装中，应用程序的根目录将包含一个 `.env.example` 文件，该文件定义了许多常见的环境变量。在 Laravel 安装过程中，此文件会自动复制到 `.env`。
 
-Laravel's default `.env` file contains some common configuration values that may differ based on whether your application is running locally or on a production web server. These values are then read by the configuration files within the `config` directory using Laravel's `env` function.
+Laravel 默认的 `.env` 文件包含一些常见配置值，这些值可能因应用程序是在本地还是在生产 Web 服务器上运行而有所不同。然后，`config` 目录中的配置文件会使用 Laravel 的 `env` 函数读取这些值。
 
-If you are developing with a team, you may wish to continue including and updating the `.env.example` file with your application. By putting placeholder values in the example configuration file, other developers on your team can clearly see which environment variables are needed to run your application.
+如果您与团队一起开发，您可能希望继续在应用程序中包含并更新 `.env.example` 文件。通过在示例配置文件中放置占位符值，团队中的其他开发人员可以清楚地看到运行应用程序所需的环境变量。
 
 > [!NOTE]
-> Any variable in your `.env` file can be overridden by external environment variables such as server-level or system-level environment variables.
+> `.env` 文件中的任何变量都可以被外部环境变量（例如服务器级或系统级环境变量）覆盖。
 
 <a name="environment-file-security"></a>
-#### Environment File Security
+#### 环境文件安全
 
-Your `.env` file should not be committed to your application's source control, since each developer / server using your application could require a different environment configuration. Furthermore, this would be a security risk in the event an intruder gains access to your source control repository, since any sensitive credentials would get exposed.
+您的 `.env` 文件不应提交到应用程序的源代码管理中，因为使用您应用程序的每个开发人员 / 服务器可能需要不同的环境配置。此外，如果入侵者获得对源代码管理仓库的访问权限，这将带来安全风险，因为任何敏感凭据都会暴露。
 
-However, it is possible to encrypt your environment file using Laravel's built-in [environment encryption](#encrypting-environment-files). Encrypted environment files may be placed in source control safely.
+但是，可以使用 Laravel 内置的[环境加密](#encrypting-environment-files)来加密您的环境文件。加密后的环境文件可以安全地放入源代码管理。
 
 <a name="additional-environment-files"></a>
-#### Additional Environment Files
+#### 附加环境文件
 
-Before loading your application's environment variables, Laravel determines if an `APP_ENV` environment variable has been externally provided or if the `--env` CLI argument has been specified. If so, Laravel will attempt to load an `.env.[APP_ENV]` file if it exists. If it does not exist, the default `.env` file will be loaded.
+在加载应用程序的环境变量之前，Laravel 会判断是否从外部提供了 `APP_ENV` 环境变量，或者是否指定了 `--env` CLI 参数。如果是这样，Laravel 将尝试加载 `.env.[APP_ENV]` 文件（如果存在）。如果不存在，则将加载默认的 `.env` 文件。
 
 <a name="environment-variable-types"></a>
-### Environment Variable Types
+### 环境变量类型
 
-All variables in your `.env` files are typically parsed as strings, so some reserved values have been created to allow you to return a wider range of types from the `env()` function:
+`.env` 文件中的所有变量通常都被解析为字符串，因此创建了一些保留值，以允许您从 `env()` 函数返回更广泛的类型：
 
 <div class="overflow-auto">
 
-| `.env` Value | `env()` Value |
+| `.env` 值 | `env()` 值 |
 | ------------ | ------------- |
 | true         | (bool) true   |
 | (true)       | (bool) true   |
@@ -86,27 +86,27 @@ All variables in your `.env` files are typically parsed as strings, so some rese
 
 </div>
 
-If you need to define an environment variable with a value that contains spaces, you may do so by enclosing the value in double quotes:
+如果您需要定义包含空格的环境变量值，可以用双引号将值括起来：
 
 ```ini
 APP_NAME="My Application"
 ```
 
 <a name="retrieving-environment-configuration"></a>
-### Retrieving Environment Configuration
+### 获取环境配置
 
-All of the variables listed in the `.env` file will be loaded into the `$_ENV` PHP super-global when your application receives a request. However, you may use the `env` function to retrieve values from these variables in your configuration files. In fact, if you review the Laravel configuration files, you will notice many of the options are already using this function:
+当您的应用程序收到请求时，`.env` 文件中列出的所有变量都会被加载到 `$_ENV` PHP 超全局变量中。但是，您可以在配置文件中使用 `env` 函数从这些变量中获取值。事实上，如果您查看 Laravel 配置文件，您会注意到许多选项已经使用了此函数：
 
 ```php
 'debug' => (bool) env('APP_DEBUG', false),
 ```
 
-The second value passed to the `env` function is the "default value". This value will be returned if no environment variable exists for the given key.
+传递给 `env` 函数的第二个值是“默认值”。如果给定键不存在环境变量，则将返回此值。
 
 <a name="determining-the-current-environment"></a>
-### Determining the Current Environment
+### 确定当前环境
 
-The current application environment is determined via the `APP_ENV` variable from your `.env` file. You may access this value via the `environment` method on the `App` [facade](/docs/{{version}}/facades):
+当前应用程序环境通过 `.env` 文件中的 `APP_ENV` 变量确定。您可以通过 `App` [门面](/docs/{{version}}/facades)上的 `environment` 方法访问此值：
 
 ```php
 use Illuminate\Support\Facades\App;
@@ -114,7 +114,7 @@ use Illuminate\Support\Facades\App;
 $environment = App::environment();
 ```
 
-You may also pass arguments to the `environment` method to determine if the environment matches a given value. The method will return `true` if the environment matches any of the given values:
+您还可以向 `environment` 方法传递参数，以判断环境是否与给定值匹配。如果环境匹配任何给定值，该方法将返回 `true`：
 
 ```php
 if (App::environment('local')) {
@@ -127,47 +127,47 @@ if (App::environment(['local', 'staging'])) {
 ```
 
 > [!NOTE]
-> The current application environment detection can be overridden by defining a server-level `APP_ENV` environment variable.
+> 当前应用程序环境检测可以通过定义服务器级 `APP_ENV` 环境变量来覆盖。
 
 <a name="encrypting-environment-files"></a>
-### Encrypting Environment Files
+### 加密环境文件
 
-Unencrypted environment files should never be stored in source control. However, Laravel allows you to encrypt your environment files so that they may safely be added to source control with the rest of your application.
+未加密的环境文件绝不应存储在源代码管理中。但是，Laravel 允许您加密环境文件，以便它们可以安全地与应用程序的其余部分一起添加到源代码管理。
 
 <a name="encryption"></a>
-#### Encryption
+#### 加密
 
-To encrypt an environment file, you may use the `env:encrypt` command:
+要加密环境文件，您可以使用 `env:encrypt` 命令：
 
 ```shell
 php artisan env:encrypt
 ```
 
-Running the `env:encrypt` command will encrypt your `.env` file and place the encrypted contents in an `.env.encrypted` file. The decryption key is presented in the output of the command and should be stored in a secure password manager. If you would like to provide your own encryption key you may use the `--key` option when invoking the command:
+运行 `env:encrypt` 命令将加密您的 `.env` 文件，并将加密内容放入 `.env.encrypted` 文件中。解密密钥会在命令输出中显示，应将其存储在安全的密码管理器中。如果您想提供自己的加密密钥，可以在调用命令时使用 `--key` 选项：
 
 ```shell
 php artisan env:encrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
 > [!NOTE]
-> The length of the key provided should match the key length required by the encryption cipher being used. By default, Laravel will use the `AES-256-CBC` cipher which requires a 32 character key. You are free to use any cipher supported by Laravel's [encrypter](/docs/{{version}}/encryption) by passing the `--cipher` option when invoking the command.
+> 提供的密钥长度应与所使用的加密密码算法所需的密钥长度匹配。默认情况下，Laravel 将使用 `AES-256-CBC` 密码算法，它需要 32 个字符的密钥。您可以在调用命令时传递 `--cipher` 选项，自由使用 Laravel [加密器](/docs/{{version}}/encryption)支持的任何密码算法。
 
-If your application has multiple environment files, such as `.env` and `.env.staging`, you may specify the environment file that should be encrypted by providing the environment name via the `--env` option:
+如果您的应用程序有多个环境文件，例如 `.env` 和 `.env.staging`，您可以通过 `--env` 选项提供环境名称，指定要加密的环境文件：
 
 ```shell
 php artisan env:encrypt --env=staging
 ```
 
 <a name="readable-variable-names"></a>
-#### Readable Variable Names
+#### 可读的变量名
 
-When encrypting your environment file, you may use the `--readable` option to retain visible variable names while encrypting their values:
+加密环境文件时，您可以使用 `--readable` 选项在加密变量值的同时保留可见的变量名：
 
 ```shell
 php artisan env:encrypt --readable
 ```
 
-This will produce an encrypted file with the following format:
+这将生成以下格式的加密文件：
 
 ```ini
 APP_NAME=eyJpdiI6...
@@ -177,69 +177,69 @@ APP_DEBUG=eyJpdiI6...
 APP_URL=eyJpdiI6...
 ```
 
-Using the readable format allows you to see which environment variables exist without exposing sensitive data. It also makes reviewing pull requests much easier since you can see which variables were added, removed, or renamed without needing to decrypt the file.
+使用可读格式可以让您查看存在哪些环境变量，而不会暴露敏感数据。它还使审查拉取请求变得更加容易，因为您可以看到添加、删除或重命名了哪些变量，而无需解密文件。
 
-When decrypting environment files, Laravel automatically detects which format was used, so no additional options are needed for the `env:decrypt` command.
+解密环境文件时，Laravel 会自动检测使用了哪种格式，因此 `env:decrypt` 命令不需要额外选项。
 
 > [!NOTE]
-> When using the `--readable` option, comments and blank lines from the original environment file are not included in the encrypted output.
+> 使用 `--readable` 选项时，原始环境文件中的注释和空行不会包含在加密输出中。
 
 <a name="updating-readable-environment-files"></a>
-#### Updating Readable Environment Files
+#### 更新可读环境文件
 
-When updating a readable encrypted environment file, Laravel preserves unchanged values and removes variables that no longer exist in the source environment file:
+更新可读的加密环境文件时，Laravel 会保留未更改的值，并移除源环境文件中不再存在的变量：
 
 ```shell
 php artisan env:encrypt --readable --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
-The encrypted file will be created if it does not exist. When updating an existing file, provide the same encryption key and cipher used to create it. If the file cannot be decrypted, the command will fail without overwriting it.
+如果加密文件不存在，则会创建它。更新现有文件时，请提供创建它时所用的相同加密密钥和密码算法。如果无法解密该文件，命令将失败而不会覆盖它。
 
-To encrypt all values again, use the `--force` option. This allows you to change the encryption key or replace an invalid encrypted file:
+要再次加密所有值，请使用 `--force` 选项。这允许您更改加密密钥或替换无效的加密文件：
 
 ```shell
 php artisan env:encrypt --readable --force --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
 <a name="decryption"></a>
-#### Decryption
+#### 解密
 
-To decrypt an environment file, you may use the `env:decrypt` command. This command requires a decryption key, which Laravel will retrieve from the `LARAVEL_ENV_ENCRYPTION_KEY` environment variable:
+要解密环境文件，您可以使用 `env:decrypt` 命令。此命令需要一个解密密钥，Laravel 将从 `LARAVEL_ENV_ENCRYPTION_KEY` 环境变量中获取它：
 
 ```shell
 php artisan env:decrypt
 ```
 
-Or, the key may be provided directly to the command via the `--key` option:
+或者，可以通过 `--key` 选项将密钥直接提供给命令：
 
 ```shell
 php artisan env:decrypt --key=3UVsEgGVK36XN82KKeyLFMhvosbZN1aF
 ```
 
-When the `env:decrypt` command is invoked, Laravel will decrypt the contents of the `.env.encrypted` file and place the decrypted contents in the `.env` file.
+调用 `env:decrypt` 命令时，Laravel 将解密 `.env.encrypted` 文件的内容，并将解密后的内容放入 `.env` 文件中。
 
-The `--cipher` option may be provided to the `env:decrypt` command in order to use a custom encryption cipher:
+可以向 `env:decrypt` 命令提供 `--cipher` 选项，以使用自定义加密密码算法：
 
 ```shell
 php artisan env:decrypt --key=qUWuNRdfuImXcKxZ --cipher=AES-128-CBC
 ```
 
-If your application has multiple environment files, such as `.env` and `.env.staging`, you may specify the environment file that should be decrypted by providing the environment name via the `--env` option:
+如果您的应用程序有多个环境文件，例如 `.env` 和 `.env.staging`，您可以通过 `--env` 选项提供环境名称，指定要解密的环境文件：
 
 ```shell
 php artisan env:decrypt --env=staging
 ```
 
-In order to overwrite an existing environment file, you may provide the `--force` option to the `env:decrypt` command:
+为了覆盖现有的环境文件，您可以向 `env:decrypt` 命令提供 `--force` 选项：
 
 ```shell
 php artisan env:decrypt --force
 ```
 
 <a name="accessing-configuration-values"></a>
-## Accessing Configuration Values
+## 访问配置值
 
-You may easily access your configuration values using the `Config` facade or global `config` function from anywhere in your application. The configuration values may be accessed using "dot" syntax, which includes the name of the file and option you wish to access. A default value may also be specified and will be returned if the configuration option does not exist:
+您可以使用 `Config` 门面或全局 `config` 函数从应用程序中的任何位置轻松访问配置值。可以使用“点”语法访问配置值，该语法包括您要访问的文件名和选项名。也可以指定默认值，如果配置选项不存在，将返回该默认值：
 
 ```php
 use Illuminate\Support\Facades\Config;
@@ -252,7 +252,7 @@ $value = config('app.timezone');
 $value = config('app.timezone', 'Asia/Seoul');
 ```
 
-To set configuration values at runtime, you may invoke the `Config` facade's `set` method or pass an array to the `config` function:
+要在运行时设置配置值，您可以调用 `Config` 门面的 `set` 方法，或向 `config` 函数传递数组：
 
 ```php
 Config::set('app.timezone', 'America/Chicago');
@@ -260,7 +260,7 @@ Config::set('app.timezone', 'America/Chicago');
 config(['app.timezone' => 'America/Chicago']);
 ```
 
-To assist with static analysis, the `Config` facade also provides typed configuration retrieval methods. If the retrieved configuration value does not match the expected type, an exception will be thrown:
+为了协助静态分析，`Config` 门面还提供了类型化的配置检索方法。如果检索到的配置值与预期类型不匹配，将抛出异常：
 
 ```php
 Config::string('config-key');
@@ -272,31 +272,31 @@ Config::collection('config-key');
 ```
 
 <a name="configuration-caching"></a>
-## Configuration Caching
+## 配置缓存
 
-To give your application a speed boost, you should cache all of your configuration files into a single file using the `config:cache` Artisan command. This will combine all of the configuration options for your application into a single file which can be quickly loaded by the framework.
+为了给您的应用程序提速，您应该使用 `config:cache` Artisan 命令将所有配置文件缓存到单个文件中。这将把应用程序的所有配置选项合并到一个文件中，框架可以快速加载该文件。
 
-You should typically run the `php artisan config:cache` command as part of your production deployment process. The command should not be run during local development as configuration options will frequently need to be changed during the course of your application's development.
+通常，您应该将 `php artisan config:cache` 命令作为生产部署过程的一部分运行。该命令不应在本地开发期间运行，因为在应用程序开发过程中经常需要更改配置选项。
 
-Once the configuration has been cached, your application's `.env` file will not be loaded by the framework during requests or Artisan commands; therefore, the `env` function will only return external, system level environment variables.
+一旦配置被缓存，框架在请求或 Artisan 命令期间将不会加载应用程序的 `.env` 文件；因此，`env` 函数将只返回外部的、系统级的环境变量。
 
-For this reason, you should ensure you are only calling the `env` function from within your application's configuration (`config`) files. You can see many examples of this by examining Laravel's default configuration files. Configuration values may be accessed from anywhere in your application using the `config` function [described above](#accessing-configuration-values).
+因此，您应确保只在应用程序的配置（`config`）文件中调用 `env` 函数。您可以查看 Laravel 的默认配置文件来了解许多示例。可以使用[上述](#accessing-configuration-values)的 `config` 函数从应用程序中的任何位置访问配置值。
 
-The `config:clear` command may be used to purge the cached configuration:
+`config:clear` 命令可用于清除已缓存的配置：
 
 ```shell
 php artisan config:clear
 ```
 
 > [!WARNING]
-> If you execute the `config:cache` command during your deployment process, you should be sure that you are only calling the `env` function from within your configuration files. Once the configuration has been cached, the `.env` file will not be loaded; therefore, the `env` function will only return external, system level environment variables.
+> 如果您在部署过程中执行 `config:cache` 命令，应确保只在配置文件中调用 `env` 函数。一旦配置被缓存，`.env` 文件将不会被加载；因此，`env` 函数将只返回外部的、系统级的环境变量。
 
 <a name="configuration-publishing"></a>
-## Configuration Publishing
+## 配置发布
 
-Most of Laravel's configuration files are already published in your application's `config` directory; however, certain configuration files like `cors.php` and `view.php` are not published by default, as most applications will never need to modify them.
+Laravel 的大多数配置文件已经在应用程序的 `config` 目录中发布；但是，某些配置文件（如 `cors.php` 和 `view.php`）默认未发布，因为大多数应用程序永远不需要修改它们。
 
-However, you may use the `config:publish` Artisan command to publish any configuration files that are not published by default:
+但是，您可以使用 `config:publish` Artisan 命令发布任何默认未发布的配置文件：
 
 ```shell
 php artisan config:publish
@@ -305,68 +305,68 @@ php artisan config:publish --all
 ```
 
 <a name="debug-mode"></a>
-## Debug Mode
+## 调试模式
 
-The `debug` option in your `config/app.php` configuration file determines how much information about an error is actually displayed to the user. By default, this option is set to respect the value of the `APP_DEBUG` environment variable, which is stored in your `.env` file.
+`config/app.php` 配置文件中的 `debug` 选项决定了向用户实际显示多少关于错误的信息。默认情况下，此选项设置为遵循 `APP_DEBUG` 环境变量的值，该变量存储在您的 `.env` 文件中。
 
 > [!WARNING]
-> For local development, you should set the `APP_DEBUG` environment variable to `true`. **In your production environment, this value should always be `false`. If the variable is set to `true` in production, you risk exposing sensitive configuration values to your application's end users.**
+> 对于本地开发，您应将 `APP_DEBUG` 环境变量设置为 `true`。**在生产环境中，此值应始终为 `false`。如果该变量在生产环境中设置为 `true`，您可能会将敏感配置值暴露给应用程序的最终用户。**
 
 <a name="maintenance-mode"></a>
-## Maintenance Mode
+## 维护模式
 
-When your application is in maintenance mode, a custom view will be displayed for all requests into your application. This makes it easy to "disable" your application while it is updating or when you are performing maintenance. A maintenance mode check is included in the default middleware stack for your application. If the application is in maintenance mode, a `Symfony\Component\HttpKernel\Exception\HttpException` instance will be thrown with a status code of 503.
+当您的应用程序处于维护模式时，将针对进入应用程序的所有请求显示自定义视图。这使得在更新或执行维护时“禁用”应用程序变得容易。默认的中间件栈中包含维护模式检查。如果应用程序处于维护模式，将抛出 `Symfony\Component\HttpKernel\Exception\HttpException` 实例，状态码为 503。
 
-To enable maintenance mode, execute the `down` Artisan command:
+要启用维护模式，请执行 `down` Artisan 命令：
 
 ```shell
 php artisan down
 ```
 
-If you would like the `Refresh` HTTP header to be sent with all maintenance mode responses, you may provide the `refresh` option when invoking the `down` command. The `Refresh` header will instruct the browser to automatically refresh the page after the specified number of seconds:
+如果您希望所有维护模式响应都发送 `Refresh` HTTP 标头，可以在调用 `down` 命令时提供 `refresh` 选项。`Refresh` 标头将指示浏览器在指定的秒数后自动刷新页面：
 
 ```shell
 php artisan down --refresh=15
 ```
 
-You may also provide a `retry` option to the `down` command, which will be set as the `Retry-After` HTTP header's value, although browsers generally ignore this header:
+您还可以向 `down` 命令提供 `retry` 选项，该值将设置为 `Retry-After` HTTP 标头的值，尽管浏览器通常会忽略此标头：
 
 ```shell
 php artisan down --retry=60
 ```
 
 <a name="bypassing-maintenance-mode"></a>
-#### Bypassing Maintenance Mode
+#### 绕过维护模式
 
-To allow maintenance mode to be bypassed using a secret token, you may use the `secret` option to specify a maintenance mode bypass token:
+要允许使用秘密令牌绕过维护模式，您可以使用 `secret` 选项指定维护模式绕过令牌：
 
 ```shell
 php artisan down --secret="1630542a-246b-4b66-afa1-dd72a4c43515"
 ```
 
-After placing the application in maintenance mode, you may navigate to the application URL matching this token and Laravel will issue a maintenance mode bypass cookie to your browser:
+将应用程序置于维护模式后，您可以导航到与此令牌匹配的应用程序 URL，Laravel 将向您的浏览器发放一个维护模式绕过 Cookie：
 
 ```shell
 https://example.com/1630542a-246b-4b66-afa1-dd72a4c43515
 ```
 
-If you would like Laravel to generate the secret token for you, you may use the `with-secret` option. The secret will be displayed to you once the application is in maintenance mode:
+如果您希望 Laravel 为您生成秘密令牌，可以使用 `with-secret` 选项。应用程序进入维护模式后，秘密值将显示给您：
 
 ```shell
 php artisan down --with-secret
 ```
 
-When accessing this hidden route, you will then be redirected to the `/` route of the application. Once the cookie has been issued to your browser, you will be able to browse the application normally as if it was not in maintenance mode.
+访问此隐藏路由后，您将被重定向到应用程序的 `/` 路由。一旦 Cookie 已发放给您的浏览器，您就可以像未处于维护模式一样正常浏览应用程序。
 
 > [!NOTE]
-> Your maintenance mode secret should typically consist of alpha-numeric characters and, optionally, dashes. You should avoid using characters that have special meaning in URLs such as `?` or `&`.
+> 您的维护模式秘密值通常应由字母数字字符组成，并可选择包含连字符。您应避免使用在 URL 中具有特殊含义的字符，例如 `?` 或 `&`。
 
 <a name="maintenance-mode-on-multiple-servers"></a>
-#### Maintenance Mode on Multiple Servers
+#### 多服务器上的维护模式
 
-By default, Laravel determines if your application is in maintenance mode using a file-based system. This means to activate maintenance mode, the `php artisan down` command has to be executed on each server hosting your application.
+默认情况下，Laravel 使用基于文件的系统来判断应用程序是否处于维护模式。这意味着要激活维护模式，必须在承载应用程序的每台服务器上执行 `php artisan down` 命令。
 
-Alternatively, Laravel offers a cache-based method for handling maintenance mode. This method requires running the `php artisan down` command on just one server. To use this approach, modify the maintenance mode variables in your application's `.env` file. You should select a cache `store` that is accessible by all of your servers. This ensures the maintenance mode status is consistently maintained across every server:
+或者，Laravel 提供了一种基于缓存的方法来处理维护模式。该方法只需要在一台服务器上运行 `php artisan down` 命令。要使用此方法，请修改应用程序 `.env` 文件中的维护模式变量。您应选择一个所有服务器均可访问的缓存 `store`。这可以确保维护模式状态在每台服务器上保持一致：
 
 ```ini
 APP_MAINTENANCE_DRIVER=cache
@@ -374,43 +374,43 @@ APP_MAINTENANCE_STORE=database
 ```
 
 <a name="pre-rendering-the-maintenance-mode-view"></a>
-#### Pre-Rendering the Maintenance Mode View
+#### 预渲染维护模式视图
 
-If you utilize the `php artisan down` command during deployment, your users may still occasionally encounter errors if they access the application while your Composer dependencies or other infrastructure components are updating. This occurs because a significant part of the Laravel framework must boot in order to determine your application is in maintenance mode and render the maintenance mode view using the templating engine.
+如果您在部署期间使用 `php artisan down` 命令，当您的 Composer 依赖项或其他基础设施组件正在更新时，用户访问应用程序仍可能偶尔遇到错误。这是因为 Laravel 框架的很大一部分必须启动，才能判断您的应用程序处于维护模式，并使用模板引擎渲染维护模式视图。
 
-For this reason, Laravel allows you to pre-render a maintenance mode view that will be returned at the very beginning of the request cycle. This view is rendered before any of your application's dependencies have loaded. You may pre-render a template of your choice using the `down` command's `render` option:
+因此，Laravel 允许您预渲染一个维护模式视图，该视图将在请求周期的最开始返回。此视图在您的应用程序的任何依赖项加载之前渲染。您可以使用 `down` 命令的 `render` 选项预渲染您选择的模板：
 
 ```shell
 php artisan down --render="errors::503"
 ```
 
 <a name="redirecting-maintenance-mode-requests"></a>
-#### Redirecting Maintenance Mode Requests
+#### 重定向维护模式请求
 
-While in maintenance mode, Laravel will display the maintenance mode view for all application URLs the user attempts to access. If you wish, you may instruct Laravel to redirect all requests to a specific URL. This may be accomplished using the `redirect` option. For example, you may wish to redirect all requests to the `/` URI:
+在维护模式下，Laravel 将为用户尝试访问的所有应用程序 URL 显示维护模式视图。如果需要，您可以指示 Laravel 将所有请求重定向到特定 URL。这可以使用 `redirect` 选项来完成。例如，您可能希望将所有请求重定向到 `/` URI：
 
 ```shell
 php artisan down --redirect=/
 ```
 
 <a name="disabling-maintenance-mode"></a>
-#### Disabling Maintenance Mode
+#### 禁用维护模式
 
-To disable maintenance mode, use the `up` command:
+要禁用维护模式，请使用 `up` 命令：
 
 ```shell
 php artisan up
 ```
 
 > [!NOTE]
-> You may customize the default maintenance mode template by defining your own template at `resources/views/errors/503.blade.php`.
+> 您可以通过在 `resources/views/errors/503.blade.php` 定义自己的模板来定制默认的维护模式模板。
 
 <a name="maintenance-mode-queues"></a>
-#### Maintenance Mode and Queues
+#### 维护模式与队列
 
-While your application is in maintenance mode, no [queued jobs](/docs/{{version}}/queues) will be handled. The jobs will continue to be handled as normal once the application is out of maintenance mode.
+当您的应用程序处于维护模式时，不会处理任何[队列任务](/docs/{{version}}/queues)。一旦应用程序退出维护模式，这些任务将继续正常处理。
 
 <a name="alternatives-to-maintenance-mode"></a>
-#### Alternatives to Maintenance Mode
+#### 维护模式的替代方案
 
-Since maintenance mode requires your application to have several seconds of downtime, consider running your applications on a fully-managed platform like [Laravel Cloud](https://cloud.laravel.com) to accomplish zero-downtime deployment with Laravel.
+由于维护模式需要应用程序有几秒钟的停机时间，您可以考虑在 [Laravel Cloud](https://cloud.laravel.com) 这样的全托管平台上运行应用程序，以实现 Laravel 的零停机部署。

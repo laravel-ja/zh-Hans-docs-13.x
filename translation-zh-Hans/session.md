@@ -1,55 +1,55 @@
-# HTTP Session
+# HTTP 会话
 
-- [Introduction](#introduction)
-    - [Configuration](#configuration)
-    - [Driver Prerequisites](#driver-prerequisites)
-- [Interacting With the Session](#interacting-with-the-session)
-    - [Retrieving Data](#retrieving-data)
-    - [Storing Data](#storing-data)
-    - [Flash Data](#flash-data)
-    - [Deleting Data](#deleting-data)
-    - [Regenerating the Session ID](#regenerating-the-session-id)
-- [Session Cache](#session-cache)
-- [Session Blocking](#session-blocking)
-- [Adding Custom Session Drivers](#adding-custom-session-drivers)
-    - [Implementing the Driver](#implementing-the-driver)
-    - [Registering the Driver](#registering-the-driver)
+- [简介](#introduction)
+    - [配置](#configuration)
+    - [驱动程序前提条件](#driver-prerequisites)
+- [与会话交互](#interacting-with-the-session)
+    - [检索数据](#retrieving-data)
+    - [存储数据](#storing-data)
+    - [闪存数据](#flash-data)
+    - [删除数据](#deleting-data)
+    - [重新生成会话 ID](#regenerating-the-session-id)
+- [会话缓存](#session-cache)
+- [会话阻塞](#session-blocking)
+- [添加自定义会话驱动程序](#adding-custom-session-drivers)
+    - [实现驱动程序](#implementing-the-driver)
+    - [注册驱动程序](#registering-the-driver)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Since HTTP driven applications are stateless, sessions provide a way to store information about the user across multiple requests. That user information is typically placed in a persistent store / backend that can be accessed from subsequent requests.
+由于 HTTP 驱动的应用程序是无状态的，会话提供了一种在多个请求之间存储有关用户信息的方法。该用户信息通常存储在一个持久存储 / 后端中，后续请求可以访问它。
 
-Laravel ships with a variety of session backends that are accessed through an expressive, unified API. Support for popular backends such as [Memcached](https://memcached.org), [Redis](https://redis.io), and databases is included.
+Laravel 附带了多种会话后端，可以通过富有表现力的统一 API 进行访问。其中包括对 [Memcached](https://memcached.org)、[Redis](https://redis.io) 和数据库等流行后端的支持。
 
 <a name="configuration"></a>
-### Configuration
+### 配置
 
-Your application's session configuration file is stored at `config/session.php`. Be sure to review the options available to you in this file. By default, Laravel is configured to use the `database` session driver.
+应用程序的会话配置文件位于 `config/session.php`。请务必查看此文件中可用的选项。默认情况下，Laravel 配置为使用 `database` 会话驱动程序。
 
-The session `driver` configuration option defines where session data will be stored for each request. Laravel includes a variety of drivers:
+会话的 `driver` 配置选项定义了每次请求的会话数据将存储在何处。Laravel 包含多种驱动程序：
 
 <div class="content-list" markdown="1">
 
-- `file` - sessions are stored in `storage/framework/sessions`.
-- `cookie` - sessions are stored in secure, encrypted cookies.
-- `database` - sessions are stored in a relational database.
-- `memcached` / `redis` - sessions are stored in one of these fast, cache-based stores.
-- `dynamodb` - sessions are stored in AWS DynamoDB.
-- `array` - sessions are stored in a PHP array and will not be persisted.
+- `file` - 会话存储在 `storage/framework/sessions` 中。
+- `cookie` - 会话存储在安全的加密 Cookie 中。
+- `database` - 会话存储在关系数据库中。
+- `memcached` / `redis` - 会话存储在这些快速、基于缓存的存储之一中。
+- `dynamodb` - 会话存储在 AWS DynamoDB 中。
+- `array` - 会话存储在 PHP 数组中，不会被持久化。
 
 </div>
 
 > [!NOTE]
-> The array driver is primarily used during [testing](/docs/{{version}}/testing) and prevents the data stored in the session from being persisted.
+> 数组驱动程序主要用于[测试](/docs/{{version}}/testing)，并阻止会话中存储的数据被持久化。
 
 <a name="driver-prerequisites"></a>
-### Driver Prerequisites
+### 驱动程序前提条件
 
 <a name="database"></a>
-#### Database
+#### 数据库
 
-When using the `database` session driver, you will need to ensure that you have a database table to contain the session data. Typically, this is included in Laravel's default `0001_01_01_000000_create_users_table.php` [database migration](/docs/{{version}}/migrations); however, if for any reason you do not have a `sessions` table, you may use the `make:session-table` Artisan command to generate this migration:
+使用 `database` 会话驱动程序时，需要确保有一个用于保存会话数据的数据库表。通常，这包含在 Laravel 默认的 `0001_01_01_000000_create_users_table.php` [数据库迁移](/docs/{{version}}/migrations)中；但是，如果由于任何原因没有 `sessions` 表，可以使用 `make:session-table` Artisan 命令生成此迁移：
 
 ```shell
 php artisan make:session-table
@@ -60,18 +60,18 @@ php artisan migrate
 <a name="redis"></a>
 #### Redis
 
-Before using Redis sessions with Laravel, you will need to either install the PhpRedis PHP extension via PECL or install the `predis/predis` package via Composer. For more information on configuring Redis, consult Laravel's [Redis documentation](/docs/{{version}}/redis#configuration).
+在 Laravel 中使用 Redis 会话之前，您需要通过 PECL 安装 PhpRedis PHP 扩展，或通过 Composer 安装 `predis/predis` 包。有关配置 Redis 的更多信息，请参阅 Laravel 的 [Redis 文档](/docs/{{version}}/redis#configuration)。
 
 > [!NOTE]
-> The `SESSION_CONNECTION` environment variable, or the `connection` option in the `session.php` configuration file, may be used to specify which Redis connection is used for session storage.
+> `SESSION_CONNECTION` 环境变量，或 `connection` 选项（位于 `session.php` 配置文件中），可用于指定会话存储使用哪个 Redis 连接。
 
 <a name="interacting-with-the-session"></a>
-## Interacting With the Session
+## 与会话交互
 
 <a name="retrieving-data"></a>
-### Retrieving Data
+### 检索数据
 
-There are two primary ways of working with session data in Laravel: the global `session` helper and via a `Request` instance. First, let's look at accessing the session via a `Request` instance, which can be type-hinted on a route closure or controller method. Remember, controller method dependencies are automatically injected via the Laravel [service container](/docs/{{version}}/container):
+在 Laravel 中处理会话数据主要有两种方式：全局 `session` 辅助函数，以及通过 `Request` 实例。首先，我们来看看如何通过 `Request` 实例访问会话，它可以在路由闭包或控制器方法上进行类型提示。请记住，控制器方法的依赖项会通过 Laravel [服务容器](/docs/{{version}}/container)自动注入：
 
 ```php
 <?php
@@ -99,7 +99,7 @@ class UserController extends Controller
 }
 ```
 
-When you retrieve an item from the session, you may also pass a default value as the second argument to the `get` method. This default value will be returned if the specified key does not exist in the session. If you pass a closure as the default value to the `get` method and the requested key does not exist, the closure will be executed and its result returned:
+当您从会话中检索某项时，也可以将默认值作为第二个参数传递给 `get` 方法。如果指定键在会话中不存在，则将返回此默认值。如果将闭包作为默认值传递给 `get` 方法，且请求的键不存在，则该闭包将被执行并返回其结果：
 
 ```php
 $value = $request->session()->get('key', 'default');
@@ -110,9 +110,9 @@ $value = $request->session()->get('key', function () {
 ```
 
 <a name="the-global-session-helper"></a>
-#### The Global Session Helper
+#### 全局 Session 辅助函数
 
-You may also use the global `session` PHP function to retrieve and store data in the session. When the `session` helper is called with a single, string argument, it will return the value of that session key. When the helper is called with an array of key / value pairs, those values will be stored in the session:
+您也可以使用全局 `session` PHP 函数来检索和存储会话中的数据。当 `session` 辅助函数以单个字符串参数调用时，它将返回该会话键的值。当以键 / 值对数组调用该辅助函数时，这些值将被存储到会话中：
 
 ```php
 Route::get('/home', function () {
@@ -128,21 +128,21 @@ Route::get('/home', function () {
 ```
 
 > [!NOTE]
-> There is little practical difference between using the session via an HTTP request instance versus using the global `session` helper. Both methods are [testable](/docs/{{version}}/testing) via the `assertSessionHas` method which is available in all of your test cases.
+> 通过 HTTP 请求实例使用会话与使用全局 `session` 辅助函数之间几乎没有实际区别。两种方法都可以通过所有测试用例中可用的 `assertSessionHas` 方法进行[测试](/docs/{{version}}/testing)。
 
 <a name="retrieving-all-session-data"></a>
-#### Retrieving All Session Data
+#### 检索所有会话数据
 
-If you would like to retrieve all the data in the session, you may use the `all` method:
+如果希望检索会话中的所有数据，可以使用 `all` 方法：
 
 ```php
 $data = $request->session()->all();
 ```
 
 <a name="retrieving-a-portion-of-the-session-data"></a>
-#### Retrieving a Portion of the Session Data
+#### 检索部分会话数据
 
-The `only` and `except` methods may be used to retrieve a subset of the session data:
+`only` 和 `except` 方法可用于检索会话数据的子集：
 
 ```php
 $data = $request->session()->only(['username', 'email']);
@@ -151,9 +151,9 @@ $data = $request->session()->except(['username', 'email']);
 ```
 
 <a name="determining-if-an-item-exists-in-the-session"></a>
-#### Determining if an Item Exists in the Session
+#### 判断会话中是否存在某项
 
-To determine if an item is present in the session, you may use the `has` method. The `has` method returns `true` if the item is present and is not `null`:
+要判断会话中是否存在某项，可以使用 `has` 方法。如果该项存在且不为 `null`，`has` 方法返回 `true`：
 
 ```php
 if ($request->session()->has('users')) {
@@ -161,7 +161,7 @@ if ($request->session()->has('users')) {
 }
 ```
 
-To determine if an item is present in the session, even if its value is `null`, you may use the `exists` method:
+要判断会话中是否存在某项（即使其值为 `null`），可以使用 `exists` 方法：
 
 ```php
 if ($request->session()->exists('users')) {
@@ -169,7 +169,7 @@ if ($request->session()->exists('users')) {
 }
 ```
 
-To determine if an item is not present in the session, you may use the `missing` method. The `missing` method returns `true` if the item is not present:
+要判断会话中是否不存在某项，可以使用 `missing` 方法。如果该项不存在，`missing` 方法返回 `true`：
 
 ```php
 if ($request->session()->missing('users')) {
@@ -178,9 +178,9 @@ if ($request->session()->missing('users')) {
 ```
 
 <a name="storing-data"></a>
-### Storing Data
+### 存储数据
 
-To store data in the session, you will typically use the request instance's `put` method or the global `session` helper:
+要将数据存储到会话中，通常使用请求实例的 `put` 方法或全局 `session` 辅助函数：
 
 ```php
 // Via a request instance...
@@ -191,27 +191,27 @@ session(['key' => 'value']);
 ```
 
 <a name="pushing-to-array-session-values"></a>
-#### Pushing to Array Session Values
+#### 推送到数组类型的会话值
 
-The `push` method may be used to push a new value onto a session value that is an array. For example, if the `user.teams` key contains an array of team names, you may push a new value onto the array like so:
+`push` 方法可用于将新值推送到数组类型的会话值上。例如，如果 `user.teams` 键包含一个团队名称数组，您可以像这样将新值推送到该数组：
 
 ```php
 $request->session()->push('user.teams', 'developers');
 ```
 
 <a name="retrieving-deleting-an-item"></a>
-#### Retrieving and Deleting an Item
+#### 检索并删除某项
 
-The `pull` method will retrieve and delete an item from the session in a single statement:
+`pull` 方法将在一条语句中从会话中检索并删除某项：
 
 ```php
 $value = $request->session()->pull('key', 'default');
 ```
 
 <a name="incrementing-and-decrementing-session-values"></a>
-#### Incrementing and Decrementing Session Values
+#### 递增和递减会话值
 
-If your session data contains an integer you wish to increment or decrement, you may use the `increment` and `decrement` methods:
+如果会话数据包含一个您希望递增或递减的整数，可以使用 `increment` 和 `decrement` 方法：
 
 ```php
 $request->session()->increment('count');
@@ -224,15 +224,15 @@ $request->session()->decrement('count', $decrementBy = 2);
 ```
 
 <a name="flash-data"></a>
-### Flash Data
+### 闪存数据
 
-Sometimes you may wish to store items in the session for the next request. You may do so using the `flash` method. Data stored in the session using this method will be available immediately and during the subsequent HTTP request. After the subsequent HTTP request, the flashed data will be deleted. Flash data is primarily useful for short-lived status messages:
+有时您可能希望为下一次请求在会话中存储项目。您可以使用 `flash` 方法来实现。使用此方法存储在会话中的数据将立即可用，并在后续 HTTP 请求期间也可用。在后续 HTTP 请求之后，闪存的数据将被删除。闪存数据主要用于短期的状态消息：
 
 ```php
 $request->session()->flash('status', 'Task was successful!');
 ```
 
-If you need to persist your flash data for several requests, you may use the `reflash` method, which will keep all of the flash data for an additional request. If you only need to keep specific flash data, you may use the `keep` method:
+如果您需要将闪存数据保留多个请求，可以使用 `reflash` 方法，该方法会将所有闪存数据再保留一个请求。如果只需要保留特定的闪存数据，可以使用 `keep` 方法：
 
 ```php
 $request->session()->reflash();
@@ -240,16 +240,16 @@ $request->session()->reflash();
 $request->session()->keep(['username', 'email']);
 ```
 
-To persist your flash data only for the current request, you may use the `now` method:
+如果只需要在当前请求中保留闪存数据，可以使用 `now` 方法：
 
 ```php
 $request->session()->now('status', 'Task was successful!');
 ```
 
 <a name="deleting-data"></a>
-### Deleting Data
+### 删除数据
 
-The `forget` method will remove a piece of data from the session. If you would like to remove all data from the session, you may use the `flush` method:
+`forget` 方法将从会话中删除一项数据。如果要删除会话中的所有数据，可以使用 `flush` 方法：
 
 ```php
 // Forget a single key...
@@ -262,30 +262,30 @@ $request->session()->flush();
 ```
 
 <a name="regenerating-the-session-id"></a>
-### Regenerating the Session ID
+### 重新生成会话 ID
 
-Regenerating the session ID is often done in order to prevent malicious users from exploiting a [session fixation](https://owasp.org/www-community/attacks/Session_fixation) attack on your application.
+重新生成会话 ID 通常是为了防止恶意用户对您的应用程序利用[会话固定](https://owasp.org/www-community/attacks/Session_fixation)攻击。
 
-Laravel automatically regenerates the session ID during authentication if you are using one of the Laravel [application starter kits](/docs/{{version}}/starter-kits) or [Laravel Fortify](/docs/{{version}}/fortify); however, if you need to manually regenerate the session ID, you may use the `regenerate` method:
+如果您使用的是 Laravel [应用程序入门套件](/docs/{{version}}/starter-kits)或 [Laravel Fortify](/docs/{{version}}/fortify) 之一，Laravel 会在认证期间自动重新生成会话 ID；但是，如果您需要手动重新生成会话 ID，可以使用 `regenerate` 方法：
 
 ```php
 $request->session()->regenerate();
 ```
 
-If you need to regenerate the session ID and remove all data from the session in a single statement, you may use the `invalidate` method:
+如果您需要重新生成会话 ID 并在一条语句中删除会话中的所有数据，可以使用 `invalidate` 方法：
 
 ```php
 $request->session()->invalidate();
 ```
 
 <a name="session-cache"></a>
-## Session Cache
+## 会话缓存
 
-Laravel's session cache provides a convenient way to cache data that is scoped to an individual user session. Unlike the global application cache, session cache data is automatically isolated per session and is cleaned up when the session expires or is destroyed. The session cache supports all the familiar [Laravel cache methods](/docs/{{version}}/cache) like `get`, `put`, `remember`, `forget`, and more, but scoped to the current session.
+Laravel 的会话缓存提供了一种便捷的方式来缓存限定于单个用户会话的数据。与全局应用程序缓存不同，会话缓存数据会自动按会话隔离，并在会话过期或销毁时被清理。会话缓存支持所有熟悉的 [Laravel 缓存方法](/docs/{{version}}/cache)，如 `get`、`put`、`remember`、`forget` 等，但作用域限定于当前会话。
 
-The session cache is perfect for storing temporary, user-specific data that you want to persist across multiple requests within the same session, but don't need to store permanently. This includes things like form data, temporary calculations, API responses, or any other ephemeral data that should be tied to a specific user's session.
+会话缓存非常适合存储临时的、特定于用户的数据，这些数据您希望在同一会话内的多个请求之间持久保存，但不需要永久存储。这包括表单数据、临时计算、API 响应，或任何其他应绑定到特定用户会话的临时数据。
 
-You can access the session cache through the `cache` method on the session:
+您可以通过会话上的 `cache` 方法访问会话缓存：
 
 ```php
 $discount = $request->session()->cache()->get('discount');
@@ -295,17 +295,17 @@ $request->session()->cache()->put(
 );
 ```
 
-For more information on Laravel's cache methods, consult the [cache documentation](/docs/{{version}}/cache).
+有关 Laravel 缓存方法的更多信息，请参阅[缓存文档](/docs/{{version}}/cache)。
 
 <a name="session-blocking"></a>
-## Session Blocking
+## 会话阻塞
 
 > [!WARNING]
-> To utilize session blocking, your application must be using a cache driver that supports [atomic locks](/docs/{{version}}/cache#atomic-locks). Currently, those cache drivers include the `memcached`, `dynamodb`, `redis`, `mongodb` (included in the official `mongodb/laravel-mongodb` package), `database`, `file`, and `array` drivers. In addition, you may not use the `cookie` session driver.
+> 要使用会话阻塞，您的应用程序必须使用支持[原子锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动程序。目前，这些缓存驱动程序包括 `memcached`、`dynamodb`、`redis`、`mongodb`（包含在官方 `mongodb/laravel-mongodb` 包中）、`database`、`file` 和 `array` 驱动程序。此外，您不能使用 `cookie` 会话驱动程序。
 
-By default, Laravel allows requests using the same session to execute concurrently. So, for example, if you use a JavaScript HTTP library to make two HTTP requests to your application, they will both execute at the same time. For many applications, this is not a problem; however, session data loss can occur in a small subset of applications that make concurrent requests to two different application endpoints which both write data to the session.
+默认情况下，Laravel 允许使用相同会话的请求并发执行。因此，例如，如果您使用 JavaScript HTTP 库向您的应用程序发出两个 HTTP 请求，它们将同时执行。对许多应用程序来说这不是问题；但是，在少数向两个不同的应用程序端点发出并发请求且两者都写入会话的应用程序中，可能会发生会话数据丢失。
 
-To mitigate this, Laravel provides functionality that allows you to limit concurrent requests for a given session. To get started, you may simply chain the `block` method onto your route definition. In this example, an incoming request to the `/profile` endpoint would acquire a session lock. While this lock is being held, any incoming requests to the `/profile` or `/order` endpoints which share the same session ID will wait for the first request to finish executing before continuing their execution:
+为了缓解此问题，Laravel 提供了限制给定会话并发请求的功能。要开始使用，您只需将 `block` 方法链式附加到路由定义上。在此示例中，传入的 `/profile` 端点请求将获取一个会话锁。在此锁被持有期间，任何共享相同会话 ID 的传入 `/profile` 或 `/order` 端点请求都将等待第一个请求执行完成后再继续执行：
 
 ```php
 Route::post('/profile', function () {
@@ -317,11 +317,11 @@ Route::post('/order', function () {
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
-The `block` method accepts two optional arguments. The first argument accepted by the `block` method is the maximum number of seconds the session lock should be held for before it is released. Of course, if the request finishes executing before this time the lock will be released earlier.
+`block` 方法接受两个可选参数。`block` 方法接受的第一个参数是会话锁在被释放之前应持有的最大秒数。当然，如果请求在此时间之前执行完成，锁将被提前释放。
 
-The second argument accepted by the `block` method is the number of seconds a request should wait while attempting to obtain a session lock. An `Illuminate\Contracts\Cache\LockTimeoutException` will be thrown if the request is unable to obtain a session lock within the given number of seconds.
+`block` 方法接受的第二个参数是请求在尝试获取会话锁时应等待的秒数。如果请求无法在给定的秒数内获取会话锁，将抛出 `Illuminate\Contracts\Cache\LockTimeoutException`。
 
-If neither of these arguments is passed, the lock will be obtained for a maximum of 10 seconds and requests will wait a maximum of 10 seconds while attempting to obtain a lock:
+如果这两个参数都未传递，锁的持有时间最长为 10 秒，请求在尝试获取锁时最多等待 10 秒：
 
 ```php
 Route::post('/profile', function () {
@@ -330,12 +330,12 @@ Route::post('/profile', function () {
 ```
 
 <a name="adding-custom-session-drivers"></a>
-## Adding Custom Session Drivers
+## 添加自定义会话驱动程序
 
 <a name="implementing-the-driver"></a>
-### Implementing the Driver
+### 实现驱动程序
 
-If none of the existing session drivers fit your application's needs, Laravel makes it possible to write your own session handler. Your custom session driver should implement PHP's built-in `SessionHandlerInterface`. This interface contains just a few simple methods. A stubbed MongoDB implementation looks like the following:
+如果现有的会话驱动程序都不符合您的应用程序需求，Laravel 允许您编写自己的会话处理器。您的自定义会话驱动程序应实现 PHP 内置的 `SessionHandlerInterface`。此接口只包含几个简单的方法。一个存根的 MongoDB 实现如下所示：
 
 ```php
 <?php
@@ -353,25 +353,25 @@ class MongoSessionHandler implements \SessionHandlerInterface
 }
 ```
 
-Since Laravel does not include a default directory to house your extensions. You are free to place them anywhere you like. In this example, we have created an `Extensions` directory to house the `MongoSessionHandler`.
+由于 Laravel 没有包含用于存放您的扩展的默认目录，您可以将它们自由放置在任意位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `MongoSessionHandler`。
 
-Since the purpose of these methods is not readily understandable, here is an overview of the purpose of each method:
+由于这些方法的用途不太容易理解，以下是每个方法用途的概述：
 
 <div class="content-list" markdown="1">
 
-- The `open` method would typically be used in file based session store systems. Since Laravel ships with a `file` session driver, you will rarely need to put anything in this method. You can simply leave this method empty.
-- The `close` method, like the `open` method, can also usually be disregarded. For most drivers, it is not needed.
-- The `read` method should return the string version of the session data associated with the given `$sessionId`. There is no need to do any serialization or other encoding when retrieving or storing session data in your driver, as Laravel will perform the serialization for you.
-- The `write` method should write the given `$data` string associated with the `$sessionId` to some persistent storage system, such as MongoDB or another storage system of your choice. Again, you should not perform any serialization - Laravel will have already handled that for you.
-- The `destroy` method should remove the data associated with the `$sessionId` from persistent storage.
-- The `gc` method should destroy all session data that is older than the given `$lifetime`, which is a number of seconds. For self-expiring systems like Memcached and Redis, this method may be left empty.
+- `open` 方法通常用于基于文件的会话存储系统。由于 Laravel 附带了 `file` 会话驱动程序，您很少需要在此方法中放置任何内容。您只需将此方法留空即可。
+- `close` 方法与 `open` 方法一样，通常也可以忽略。对于大多数驱动程序，并不需要它。
+- `read` 方法应返回与给定 `$sessionId` 关联的会话数据的字符串版本。在您的驱动程序中检索或存储会话数据时，无需进行任何序列化或其他编码，因为 Laravel 会为您执行序列化。
+- `write` 方法应将给定的 `$data` 字符串写入与 `$sessionId` 关联的某个持久存储系统，例如 MongoDB 或您选择的其他存储系统。同样，您不应执行任何序列化 —— Laravel 已经为您处理好了。
+- `destroy` 方法应从持久存储中移除与 `$sessionId` 关联的数据。
+- `gc` 方法应销毁所有早于给定 `$lifetime`（一个秒数）的会话数据。对于像 Memcached 和 Redis 这样的自动过期系统，此方法可以留空。
 
 </div>
 
 <a name="registering-the-driver"></a>
-### Registering the Driver
+### 注册驱动程序
 
-Once your driver has been implemented, you are ready to register it with Laravel. To add additional drivers to Laravel's session backend, you may use the `extend` method provided by the `Session` [facade](/docs/{{version}}/facades). You should call the `extend` method from the `boot` method of a [service provider](/docs/{{version}}/providers). You may do this from the existing `App\Providers\AppServiceProvider` or create an entirely new provider:
+驱动程序实现后，您就可以将其注册到 Laravel。要向 Laravel 的会话后端添加其他驱动程序，可以使用 `Session` [门面](/docs/{{version}}/facades)提供的 `extend` 方法。您应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法。您可以在现有的 `App\Providers\AppServiceProvider` 中执行此操作，也可以创建一个全新的提供者：
 
 ```php
 <?php
@@ -406,4 +406,4 @@ class SessionServiceProvider extends ServiceProvider
 }
 ```
 
-Once the session driver has been registered, you may specify the `mongo` driver as your application's session driver using the `SESSION_DRIVER` environment variable or within the application's `config/session.php` configuration file.
+会话驱动程序注册后，您可以使用 `SESSION_DRIVER` 环境变量或在应用程序的 `config/session.php` 配置文件中，将 `mongo` 驱动程序指定为应用程序的会话驱动程序。
