@@ -18,12 +18,12 @@
 
 ## 進捗
 
-実測: 2026-12-29 JST / 総行数 100,691 行 / 完了 56/108 ファイル
+実測: 2026-12-29 JST / 総行数 100,691 行 / 完了 60/108 ファイル
 
 | # | ファイル | 行数 | 状態 |
 |---|----------|------|------|
 | 1 | releases.md | 185 | 未訳 |
-| 2 | upgrade.md | 515 | 未訳 |
+| 2 | upgrade.md | 515 | 完了 |
 | 3 | contributions.md | 178 | 未訳 |
 | 4 | installation.md | 337 | 未訳 |
 | 5 | configuration.md | 416 | 未訳 |
@@ -48,7 +48,7 @@
 | 24 | urls.md | 368 | 未訳 |
 | 25 | session.md | 409 | 未訳 |
 | 26 | validation.md | 3325 | 完了 |
-| 27 | errors.md | 497 | 未訳 |
+| 27 | errors.md | 497 | 完了 |
 | 28 | logging.md | 592 | 完了 |
 | 29 | artisan.md | 1046 | 完了 |
 | 30 | broadcasting.md | 2149 | 完了 |
@@ -121,11 +121,11 @@
 | 97 | prompts.md | 1604 | 完了 |
 | 98 | pulse.md | 834 | 完了 |
 | 99 | reverb.md | 346 | 未訳 |
-| 100 | sail.md | 582 | 未訳 |
+| 100 | sail.md | 582 | 完了 |
 | 101 | sanctum.md | 524 | 完了 |
 | 102 | scout.md | 1450 | 完了 |
 | 103 | socialite.md | 302 | 未訳 |
-| 104 | telescope.md | 513 | 未訳 |
+| 104 | telescope.md | 513 | 完了 |
 | 105 | valet.md | 560 | 完了 |
 | 106 | documentation.md | 118 | 未訳 |
 | 107 | license.md | 21 | 原文維持 |

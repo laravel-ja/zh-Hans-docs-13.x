@@ -1,43 +1,43 @@
-# Error Handling
+# 错误处理
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-- [Handling Exceptions](#handling-exceptions)
-    - [Reporting Exceptions](#reporting-exceptions)
-    - [Exception Log Levels](#exception-log-levels)
-    - [Ignoring Exceptions by Type](#ignoring-exceptions-by-type)
-    - [Rendering Exceptions](#rendering-exceptions)
-    - [Reportable and Renderable Exceptions](#renderable-exceptions)
-- [Throttling Reported Exceptions](#throttling-reported-exceptions)
-- [HTTP Exceptions](#http-exceptions)
-    - [Custom HTTP Error Pages](#custom-http-error-pages)
+- [介绍](#introduction)
+- [配置](#configuration)
+- [处理异常](#handling-exceptions)
+    - [报告异常](#reporting-exceptions)
+    - [异常日志级别](#exception-log-levels)
+    - [按类型忽略异常](#ignoring-exceptions-by-type)
+    - [渲染异常](#rendering-exceptions)
+    - [可报告与可渲染的异常](#renderable-exceptions)
+- [对已报告的异常进行节流](#throttling-reported-exceptions)
+- [HTTP 异常](#http-exceptions)
+    - [自定义 HTTP 错误页面](#custom-http-error-pages)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-When you start a new Laravel project, error and exception handling is already configured for you; however, at any point, you may use the `withExceptions` method in your application's `bootstrap/app.php` to manage how exceptions are reported and rendered by your application.
+当你开始一个新的 Laravel 项目时，错误和异常处理已经为你配置好了；不过，在任何时候，你都可以使用应用程序的 `bootstrap/app.php` 中的 `withExceptions` 方法来管理应用程序如何报告和渲染异常。
 
-The `$exceptions` object provided to the `withExceptions` closure is an instance of `Illuminate\Foundation\Configuration\Exceptions` and is responsible for managing exception handling in your application. We'll dive deeper into this object throughout this documentation.
+传递给 `withExceptions` 闭包的 `$exceptions` 对象是 `Illuminate\Foundation\Configuration\Exceptions` 的实例，负责管理你应用程序中的异常处理。我们将在本文档中更深入地探讨这个对象。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-The `debug` option in your `config/app.php` configuration file determines how much information about an error is actually displayed to the user. By default, this option is set to respect the value of the `APP_DEBUG` environment variable, which is stored in your `.env` file.
+`config/app.php` 配置文件中的 `debug` 选项决定了实际上向用户显示多少关于错误的信息。默认情况下，该选项被设置为遵循存储在你 `.env` 文件中的 `APP_DEBUG` 环境变量的值。
 
-During local development, you should set the `APP_DEBUG` environment variable to `true`.
+在本地开发期间，你应该将 `APP_DEBUG` 环境变量设置为 `true`。
 
 > [!WARNING]
-> In your production environment, the value of `APP_DEBUG` should always be `false`. If the value is set to `true` in production, you risk exposing sensitive configuration values to your application's end users.
+> 在生产环境中，`APP_DEBUG` 的值应始终为 `false`。如果该值在生产环境中被设为 `true`，你就有将敏感配置值暴露给应用程序最终用户的风险。
 
 <a name="handling-exceptions"></a>
-## Handling Exceptions
+## 处理异常
 
 <a name="reporting-exceptions"></a>
-### Reporting Exceptions
+### 报告异常
 
-In Laravel, exception reporting is used to log exceptions or send them to an external service like [Laravel Nightwatch](https://nightwatch.laravel.com), [Sentry](https://github.com/getsentry/sentry-laravel), or [Flare](https://flareapp.io). By default, exceptions will be logged based on your [logging](/docs/{{version}}/logging) configuration. However, you are free to log exceptions however you wish.
+在 Laravel 中，异常报告用于记录异常，或将异常发送到外部服务，例如 [Laravel Nightwatch](https://nightwatch.laravel.com)、[Sentry](https://github.com/getsentry/sentry-laravel) 或 [Flare](https://flareapp.io)。默认情况下，异常将基于你的[日志](/docs/{{version}}/logging)配置被记录。不过，你可以自由地以任何方式记录异常。
 
-If you need to report different types of exceptions in different ways, you may use the `report` exception method in your application's `bootstrap/app.php` to register a closure that should be executed when an exception of a given type needs to be reported. Laravel will determine what type of exception the closure reports by examining the type-hint of the closure:
+如果你需要以不同方式报告不同类型的异常，可以使用应用程序的 `bootstrap/app.php` 中的 `report` 异常方法来注册一个闭包，当给定类型的异常需要被报告时，该闭包将被执行。Laravel 会通过检查闭包的类型提示来确定该闭包报告的是哪种类型的异常：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -49,7 +49,7 @@ use App\Exceptions\InvalidOrderException;
 })
 ```
 
-When you register a custom exception reporting callback using the `report` method, Laravel will still log the exception using the default logging configuration for the application. If you wish to stop the propagation of the exception to the default logging stack, you may use the `stop` method when defining your reporting callback or return `false` from the callback:
+当你使用 `report` 方法注册自定义异常报告回调时，Laravel 仍会使用应用程序的默认日志配置来记录该异常。如果你希望停止将异常传播到默认的日志堆栈，可以在定义报告回调时使用 `stop` 方法，或从回调中返回 `false`：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -66,12 +66,12 @@ use App\Exceptions\InvalidOrderException;
 ```
 
 > [!NOTE]
-> To customize the exception reporting for a given exception, you may also utilize [reportable exceptions](/docs/{{version}}/errors#renderable-exceptions).
+> 要自定义给定异常的报告方式，你也可以使用[可报告异常](/docs/{{version}}/errors#renderable-exceptions)。
 
 <a name="global-log-context"></a>
-#### Global Log Context
+#### 全局日志上下文
 
-If available, Laravel automatically adds the current user's ID to every exception's log message as contextual data. You may define your own global contextual data using the `context` exception method in your application's `bootstrap/app.php` file. This information will be included in every exception's log message written by your application:
+如果可用，Laravel 会自动将当前用户的 ID 作为上下文数据添加到每条异常的日志消息中。你可以使用应用程序的 `bootstrap/app.php` 文件中的 `context` 异常方法定义自己的全局上下文数据。此信息将被包含在你的应用程序写入的每条异常日志消息中：
 
 ```php
 ->withExceptions(function (Exceptions $exceptions): void {
@@ -82,9 +82,9 @@ If available, Laravel automatically adds the current user's ID to every exceptio
 ```
 
 <a name="exception-log-context"></a>
-#### Exception Log Context
+#### 异常日志上下文
 
-While adding context to every log message can be useful, sometimes a particular exception may have unique context that you would like to include in your logs. By defining a `context` method on one of your application's exceptions, you may specify any data relevant to that exception that should be added to the exception's log entry:
+虽然为每条日志消息添加上下文可能很有用，但有时某个特定异常可能具有你希望包含在日志中的独有上下文。通过在应用程序的某个异常上定义 `context` 方法，你可以指定与该异常相关的任何数据，这些数据应被添加到该异常的日志条目中：
 
 ```php
 <?php
@@ -110,9 +110,9 @@ class InvalidOrderException extends Exception
 ```
 
 <a name="the-report-helper"></a>
-#### The `report` Helper
+#### `report` 辅助函数
 
-Sometimes you may need to report an exception but continue handling the current request. The `report` helper function allows you to quickly report an exception without rendering an error page to the user:
+有时你可能需要报告一个异常，但继续处理当前请求。`report` 辅助函数允许你快速报告一个异常，而不向用户渲染错误页面：
 
 ```php
 public function isValid(string $value): bool
@@ -128,11 +128,11 @@ public function isValid(string $value): bool
 ```
 
 <a name="deduplicating-reported-exceptions"></a>
-#### Deduplicating Reported Exceptions
+#### 对已报告的异常去重
 
-If you are using the `report` function throughout your application, you may occasionally report the same exception multiple times, creating duplicate entries in your logs.
+如果你在应用程序中各处使用 `report` 函数，你可能会偶尔多次报告同一个异常，从而在日志中产生重复的条目。
 
-If you would like to ensure that a single instance of an exception is only ever reported once, you may invoke the `dontReportDuplicates` exception method in your application's `bootstrap/app.php` file:
+如果你希望确保异常的单个实例只被报告一次，可以使用应用程序的 `bootstrap/app.php` 文件中的 `dontReportDuplicates` 异常方法：
 
 ```php
 ->withExceptions(function (Exceptions $exceptions): void {
@@ -140,7 +140,7 @@ If you would like to ensure that a single instance of an exception is only ever 
 })
 ```
 
-Now, when the `report` helper is called with the same instance of an exception, only the first call will be reported:
+现在，当使用同一个异常实例调用 `report` 辅助函数时，只有第一次调用会被报告：
 
 ```php
 $original = new RuntimeException('Whoops!');
@@ -158,13 +158,13 @@ report($caught); // ignored
 ```
 
 <a name="exception-log-levels"></a>
-### Exception Log Levels
+### 异常日志级别
 
-When messages are written to your application's [logs](/docs/{{version}}/logging), the messages are written at a specified [log level](/docs/{{version}}/logging#log-levels), which indicates the severity or importance of the message being logged.
+当消息被写入应用程序的[日志](/docs/{{version}}/logging)时，这些消息会以指定的[日志级别](/docs/{{version}}/logging#log-levels)写入，该级别表示所记录消息的严重程度或重要性。
 
-As noted above, even when you register a custom exception reporting callback using the `report` method, Laravel will still log the exception using the default logging configuration for the application; however, since the log level can sometimes influence the channels on which a message is logged, you may wish to configure the log level that certain exceptions are logged at.
+如上所述，即使你使用 `report` 方法注册了自定义异常报告回调，Laravel 仍会使用应用程序的默认日志配置来记录该异常；不过，由于日志级别有时会影响消息被记录到哪些通道，你可能希望配置某些异常记录时所使用的日志级别。
 
-To accomplish this, you may use the `level` exception method in your application's `bootstrap/app.php` file. This method receives the exception type as its first argument and the log level as its second argument:
+为此，你可以使用应用程序的 `bootstrap/app.php` 文件中的 `level` 异常方法。该方法接收异常类型作为第一个参数，日志级别作为第二个参数：
 
 ```php
 use PDOException;
@@ -176,9 +176,9 @@ use Psr\Log\LogLevel;
 ```
 
 <a name="ignoring-exceptions-by-type"></a>
-### Ignoring Exceptions by Type
+### 按类型忽略异常
 
-When building your application, there will be some types of exceptions you never want to report. To ignore these exceptions, you may use the `dontReport` exception method in your application's `bootstrap/app.php` file. Any class provided to this method will never be reported; however, they may still have custom rendering logic:
+在构建应用程序时，会有一些你永远不想报告的类型异常。要忽略这些异常，可以使用应用程序的 `bootstrap/app.php` 文件中的 `dontReport` 异常方法。传递给该方法的任何类都将永远不会被报告；不过，它们仍然可以拥有自定义的渲染逻辑：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -190,7 +190,7 @@ use App\Exceptions\InvalidOrderException;
 })
 ```
 
-Alternatively, you may simply "mark" an exception class with the `Illuminate\Contracts\Debug\ShouldntReport` interface. When an exception is marked with this interface, it will never be reported by Laravel's exception handler:
+或者，你可以简单地用 `Illuminate\Contracts\Debug\ShouldntReport` 接口来“标记”一个异常类。当异常被该接口标记后，Laravel 的异常处理器将永远不会报告它：
 
 ```php
 <?php
@@ -206,7 +206,7 @@ class PodcastProcessingException extends Exception implements ShouldntReport
 }
 ```
 
-If you need even more control over when a particular type of exception is ignored, you may provide a closure to the `dontReportWhen` method:
+如果你需要更精细地控制何时忽略特定类型的异常，可以向 `dontReportWhen` 方法提供一个闭包：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -220,7 +220,7 @@ use Throwable;
 })
 ```
 
-Internally, Laravel already ignores some types of errors for you, such as exceptions resulting from 404 HTTP errors, 403 HTTP responses generated by origin mismatches, or 419 HTTP responses generated by invalid CSRF tokens. If you would like to instruct Laravel to stop ignoring a given type of exception, you may use the `stopIgnoring` exception method in your application's `bootstrap/app.php` file:
+在内部，Laravel 已经为你忽略了一些类型的错误，例如由 404 HTTP 错误产生的异常、由来源不匹配生成的 403 HTTP 响应，或由无效 CSRF 令牌生成的 419 HTTP 响应。如果你想指示 Laravel 停止忽略给定类型的异常，可以使用应用程序的 `bootstrap/app.php` 文件中的 `stopIgnoring` 异常方法：
 
 ```php
 use Symfony\Component\HttpKernel\Exception\HttpException;
@@ -231,11 +231,11 @@ use Symfony\Component\HttpKernel\Exception\HttpException;
 ```
 
 <a name="rendering-exceptions"></a>
-### Rendering Exceptions
+### 渲染异常
 
-By default, the Laravel exception handler will convert exceptions into an HTTP response for you. However, you are free to register a custom rendering closure for exceptions of a given type. You may accomplish this by using the `render` exception method in your application's `bootstrap/app.php` file.
+默认情况下，Laravel 异常处理器会为你将异常转换为 HTTP 响应。不过，你可以自由地为给定类型的异常注册自定义渲染闭包。你可以通过使用应用程序的 `bootstrap/app.php` 文件中的 `render` 异常方法来实现这一点。
 
-The closure passed to the `render` method should return an instance of `Illuminate\Http\Response`, which may be generated via the `response` helper. Laravel will determine what type of exception the closure renders by examining the type-hint of the closure:
+传递给 `render` 方法的闭包应返回 `Illuminate\Http\Response` 的实例，该实例可以通过 `response` 辅助函数生成。Laravel 会通过检查闭包的类型提示来确定该闭包渲染的是哪种类型的异常：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -248,7 +248,7 @@ use Illuminate\Http\Request;
 })
 ```
 
-You may also use the `render` method to override the rendering behavior for built-in Laravel or Symfony exceptions such as `NotFoundHttpException`. If the closure given to the `render` method does not return a value, Laravel's default exception rendering will be utilized:
+你也可以使用 `render` 方法覆盖内置的 Laravel 或 Symfony 异常（如 `NotFoundHttpException`）的渲染行为。如果传递给 `render` 方法的闭包不返回任何值，则将使用 Laravel 的默认异常渲染：
 
 ```php
 use Illuminate\Http\Request;
@@ -266,9 +266,9 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 ```
 
 <a name="rendering-exceptions-as-json"></a>
-#### Rendering Exceptions as JSON
+#### 将异常渲染为 JSON
 
-When rendering an exception, Laravel will automatically determine if the exception should be rendered as an HTML or JSON response based on the `Accept` header of the request. If you would like to customize how Laravel determines whether to render HTML or JSON exception responses, you may utilize the `shouldRenderJsonWhen` method:
+在渲染异常时，Laravel 会根据请求的 `Accept` 标头自动判断该异常应渲染为 HTML 还是 JSON 响应。如果你希望自定义 Laravel 判断是否渲染 HTML 或 JSON 异常响应的方式，可以使用 `shouldRenderJsonWhen` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -286,9 +286,9 @@ use Throwable;
 ```
 
 <a name="customizing-the-exception-response"></a>
-#### Customizing the Exception Response
+#### 自定义异常响应
 
-Rarely, you may need to customize the entire HTTP response rendered by Laravel's exception handler. To accomplish this, you may register a response customization closure using the `respond` method:
+很少见地，你可能需要自定义 Laravel 异常处理器渲染的整个 HTTP 响应。为此，可以使用 `respond` 方法注册一个响应自定义闭包：
 
 ```php
 use Symfony\Component\HttpFoundation\Response;
@@ -307,9 +307,9 @@ use Symfony\Component\HttpFoundation\Response;
 ```
 
 <a name="renderable-exceptions"></a>
-### Reportable and Renderable Exceptions
+### 可报告与可渲染的异常
 
-Instead of defining custom reporting and rendering behavior in your application's `bootstrap/app.php` file, you may define `report` and `render` methods directly on your application's exceptions. When these methods exist, they will automatically be called by the framework:
+除了在应用程序的 `bootstrap/app.php` 文件中定义自定义的报告和渲染行为之外，你还可以直接在应用程序的异常上定义 `report` 和 `render` 方法。当这些方法存在时，框架将自动调用它们：
 
 ```php
 <?php
@@ -340,7 +340,7 @@ class InvalidOrderException extends Exception
 }
 ```
 
-If your exception extends an exception that is already renderable, such as a built-in Laravel or Symfony exception, you may return `false` from the exception's `render` method to render the exception's default HTTP response:
+如果你的异常继承了一个已经可渲染的异常（例如内置的 Laravel 或 Symfony 异常），你可以从该异常的 `render` 方法返回 `false`，以渲染该异常的默认 HTTP 响应：
 
 ```php
 /**
@@ -357,7 +357,7 @@ public function render(Request $request): Response|bool
 }
 ```
 
-If your exception contains custom reporting logic that is only necessary when certain conditions are met, you may need to instruct Laravel to sometimes report the exception using the default exception handling configuration. To accomplish this, you may return `false` from the exception's `report` method:
+如果你的异常包含仅在满足某些条件时才需要的自定义报告逻辑，你可能需要指示 Laravel 有时使用默认的异常处理配置来报告该异常。为此，你可以从该异常的 `report` 方法返回 `false`：
 
 ```php
 /**
@@ -377,14 +377,14 @@ public function report(): bool
 ```
 
 > [!NOTE]
-> You may type-hint any required dependencies of the `report` method and they will automatically be injected into the method by Laravel's [service container](/docs/{{version}}/container).
+> 你可以为 `report` 方法的任何所需依赖指定类型提示，Laravel 的[服务容器](/docs/{{version}}/container)将自动把它们注入到该方法中。
 
 <a name="throttling-reported-exceptions"></a>
-### Throttling Reported Exceptions
+### 对已报告的异常进行节流
 
-If your application reports a very large number of exceptions, you may want to throttle how many exceptions are actually logged or sent to your application's external error tracking service.
+如果你的应用程序报告了非常大量的异常，你可能希望节流实际被记录或发送到应用程序外部错误跟踪服务的异常数量。
 
-To take a random sample rate of exceptions, you may use the `throttle` exception method in your application's `bootstrap/app.php` file. The `throttle` method receives a closure that should return a `Lottery` instance:
+要对异常进行随机抽样，可以使用应用程序的 `bootstrap/app.php` 文件中的 `throttle` 异常方法。`throttle` 方法接收一个应返回 `Lottery` 实例的闭包：
 
 ```php
 use Illuminate\Support\Lottery;
@@ -397,7 +397,7 @@ use Throwable;
 })
 ```
 
-It is also possible to conditionally sample based on the exception type. If you would like to only sample instances of a specific exception class, you may return a `Lottery` instance only for that class:
+也可以基于异常类型进行条件抽样。如果你只想对特定异常类的实例进行抽样，可以只为该类返回 `Lottery` 实例：
 
 ```php
 use App\Exceptions\ApiMonitoringException;
@@ -413,7 +413,7 @@ use Throwable;
 })
 ```
 
-You may also rate limit exceptions logged or sent to an external error tracking service by returning a `Limit` instance instead of a `Lottery`. This is useful if you want to protect against sudden bursts of exceptions flooding your logs, for example, when a third-party service used by your application is down:
+你也可以通过返回 `Limit` 实例而不是 `Lottery` 来对记录或发送到外部错误跟踪服务的异常进行速率限制。如果你希望防御异常突然大量涌入日志，这会很有用，例如当应用程序使用的第三方服务宕机时：
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;
@@ -429,7 +429,7 @@ use Throwable;
 })
 ```
 
-By default, limits will use the exception's class as the rate limit key. You can customize this by specifying your own key using the `by` method on the `Limit`:
+默认情况下，限制将使用异常的类作为速率限制键。你可以通过在 `Limit` 上使用 `by` 方法指定自己的键来自定义这一点：
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;
@@ -445,7 +445,7 @@ use Throwable;
 })
 ```
 
-Of course, you may return a mixture of `Lottery` and `Limit` instances for different exceptions:
+当然，你可以为不同的异常混合返回 `Lottery` 和 `Limit` 实例：
 
 ```php
 use App\Exceptions\ApiMonitoringException;
@@ -466,32 +466,32 @@ use Throwable;
 ```
 
 <a name="http-exceptions"></a>
-## HTTP Exceptions
+## HTTP 异常
 
-Some exceptions describe HTTP error codes from the server. For example, this may be a "page not found" error (404), an "unauthorized error" (401), or even a developer generated 500 error. In order to generate such a response from anywhere in your application, you may use the `abort` helper:
+有些异常描述来自服务器的 HTTP 错误码。例如，这可能是“页面未找到”错误（404）、“未授权”错误（401），甚至是开发者生成的 500 错误。为了从应用程序中的任何位置生成这样的响应，你可以使用 `abort` 辅助函数：
 
 ```php
 abort(404);
 ```
 
 <a name="custom-http-error-pages"></a>
-### Custom HTTP Error Pages
+### 自定义 HTTP 错误页面
 
-Laravel makes it easy to display custom error pages for various HTTP status codes. For example, to customize the error page for 404 HTTP status codes, create a `resources/views/errors/404.blade.php` view template. This view will be rendered for all 404 errors generated by your application. The views within this directory should be named to match the HTTP status code they correspond to. The `Symfony\Component\HttpKernel\Exception\HttpException` instance raised by the `abort` function will be passed to the view as an `$exception` variable:
+Laravel 让你可以轻松地为各种 HTTP 状态码显示自定义错误页面。例如，要自定义 404 HTTP 状态码的错误页面，请创建一个 `resources/views/errors/404.blade.php` 视图模板。该视图将为应用程序生成的所有 404 错误渲染。此目录中的视图应以其所对应的 HTTP 状态码命名。由 `abort` 函数抛出的 `Symfony\Component\HttpKernel\Exception\HttpException` 实例将作为 `$exception` 变量传递给视图：
 
 ```blade
 <h2>{{ $exception->getMessage() }}</h2>
 ```
 
-You may publish Laravel's default error page templates using the `vendor:publish` Artisan command. Once the templates have been published, you may customize them to your liking:
+你可以使用 `vendor:publish` Artisan 命令发布 Laravel 的默认错误页面模板。模板发布后，你可以按自己的喜好自定义它们：
 
 ```shell
 php artisan vendor:publish --tag=laravel-errors
 ```
 
 <a name="fallback-http-error-pages"></a>
-#### Fallback HTTP Error Pages
+#### 回退 HTTP 错误页面
 
-You may also define a "fallback" error page for a given series of HTTP status codes. This page will be rendered if there is not a corresponding page for the specific HTTP status code that occurred. To accomplish this, define a `4xx.blade.php` template and a `5xx.blade.php` template in your application's `resources/views/errors` directory.
+你也可以为给定系列的 HTTP 状态码定义一个“回退”错误页面。如果发生的特定 HTTP 状态码没有对应的页面，则会渲染此页面。为此，请在应用程序的 `resources/views/errors` 目录中定义 `4xx.blade.php` 模板和 `5xx.blade.php` 模板。
 
-When defining fallback error pages, the fallback pages will not affect `401`, `402`, `403`, `404`, `419`, `429`, `500`, and `503` error responses since Laravel has internal, dedicated pages for these status codes. To customize the pages rendered for these status codes, you should define a custom error page for each of them individually.
+定义回退错误页面时，回退页面不会影响 `401`、`402`、`403`、`404`、`419`、`429`、`500` 和 `503` 错误响应，因为 Laravel 为这些状态码提供了内部的专用页面。要为这些状态码自定义所渲染的页面，你应该分别为它们每一个定义自定义错误页面。

@@ -114,3 +114,7 @@
 # terminable middleware = 可终止中间件 / middleware stack = 中间件栈 / abilities（token）= 能力
 # pipelining = 管道命令 / scheme（接続設定）= 连接方案 / client-side sharding = 客户端分片
 #
+# 翻訳中に確定した用語（第15波・2026-12-29）
+# watcher = 监视器 / dump = 打印 / hydrate = 水合 / Local Only Installation = 仅本地安装
+# polyfill は英語のまま / docblock = 文档注释 / gadget chain = gadget 链 / setup hook = 设置钩子
+#
