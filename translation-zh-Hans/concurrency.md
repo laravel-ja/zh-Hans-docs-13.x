@@ -1,35 +1,35 @@
-# Concurrency
+# 并发
 
-- [Introduction](#introduction)
-- [Running Concurrent Tasks](#running-concurrent-tasks)
-    - [Named Results](#named-results)
-    - [Task Timeouts](#task-timeouts)
-- [Deferring Concurrent Tasks](#deferring-concurrent-tasks)
+- [简介](#introduction)
+- [运行并发任务](#running-concurrent-tasks)
+    - [命名结果](#named-results)
+    - [任务超时](#task-timeouts)
+- [延迟并发任务](#deferring-concurrent-tasks)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-Sometimes you may need to execute several slow tasks which do not depend on one another. In many cases, significant performance improvements can be realized by executing the tasks concurrently. Laravel's `Concurrency` facade provides a simple, convenient API for executing closures concurrently.
+有时您可能需要执行几个彼此不依赖的慢任务。在许多情况下，通过并发执行这些任务可以显著提高性能。Laravel 的 `Concurrency` 门面提供了一个简单、方便的 API，用于并发执行闭包。
 
 <a name="how-it-works"></a>
-#### How it Works
+#### 工作原理
 
-Laravel achieves concurrency by serializing the given closures and dispatching them to a hidden Artisan CLI command, which unserializes each closure and invokes it within its own PHP process. After the closure has been invoked, the resulting value is serialized back to the parent process.
+Laravel 通过序列化给定的闭包并将它们派发到一个隐藏的 Artisan CLI 命令来实现并发，该命令会将每个闭包反序列化，并在其自己的 PHP 进程中调用它。闭包被调用后，结果值会被序列化回父进程。
 
-The `Concurrency` facade supports three drivers: `process` (the default), `fork`, and `sync`.
+`Concurrency` 门面支持三种驱动程序：`process`（默认）、`fork` 和 `sync`。
 
-The `fork` driver offers improved performance compared to the default `process` driver, but it may only be used within PHP's CLI context, as PHP does not support forking during web requests. Before using the `fork` driver, you need to install the `spatie/fork` package:
+与默认的 `process` 驱动程序相比，`fork` 驱动程序提供了更好的性能，但它只能在 PHP 的 CLI 上下文中使用，因为 PHP 不支持在 Web 请求期间进行 fork。在使用 `fork` 驱动程序之前，您需要安装 `spatie/fork` 包：
 
 ```shell
 composer require spatie/fork
 ```
 
-The `sync` driver is primarily useful during testing when you want to disable all concurrency and simply execute the given closures in sequence within the parent process.
+`sync` 驱动程序主要在测试期间有用，此时您希望禁用所有并发，并简单地在父进程中按顺序执行给定的闭包。
 
 <a name="running-concurrent-tasks"></a>
-## Running Concurrent Tasks
+## 运行并发任务
 
-To run concurrent tasks, you may invoke the `Concurrency` facade's `run` method. The `run` method accepts an array of closures which should be executed simultaneously in child PHP processes:
+要运行并发任务，您可以调用 `Concurrency` 门面的 `run` 方法。`run` 方法接受一个闭包数组，这些闭包应在子 PHP 进程中同时执行：
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -41,22 +41,22 @@ use Illuminate\Support\Facades\DB;
 ]);
 ```
 
-To use a specific driver, you may use the `driver` method:
+要使用特定的驱动程序，您可以使用 `driver` 方法：
 
 ```php
 $results = Concurrency::driver('fork')->run(...);
 ```
 
-Or, to change the default concurrency driver, you should publish the `concurrency` configuration file via the `config:publish` Artisan command and update the `default` option within the file:
+或者，要更改默认的并发驱动程序，您应该通过 `config:publish` Artisan 命令发布 `concurrency` 配置文件，并更新文件中的 `default` 选项：
 
 ```shell
 php artisan config:publish concurrency
 ```
 
 <a name="named-results"></a>
-### Named Results
+### 命名结果
 
-If you would like to access concurrent task results by name rather than by position, you may provide an associative array of closures. Each result will be returned using the same key as its corresponding closure:
+如果您希望通过名称而不是位置来访问并发任务的结果，可以提供闭包的关联数组。每个结果将使用与其对应闭包相同的键返回：
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -72,9 +72,9 @@ $orderCount = $results['orders'];
 ```
 
 <a name="task-timeouts"></a>
-### Task Timeouts
+### 任务超时
 
-When using the `process` driver (the default), you may specify a maximum number of seconds a concurrent task is allowed to run before it is terminated by providing a timeout to the `run` method:
+当使用 `process` 驱动程序（默认）时，您可以通过向 `run` 方法提供超时，来指定并发任务在被终止之前允许运行的最大秒数：
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -86,7 +86,7 @@ use Illuminate\Support\Facades\DB;
 ], timeout: 30);
 ```
 
-You may also provide a `CarbonInterval` instance if you prefer a more expressive timeout definition:
+如果您更喜欢更具表现力的超时定义，也可以提供 `CarbonInterval` 实例：
 
 ```php
 use Illuminate\Support\Facades\Concurrency;
@@ -97,9 +97,9 @@ Concurrency::run([...], timeout: seconds(30));
 ```
 
 <a name="deferring-concurrent-tasks"></a>
-## Deferring Concurrent Tasks
+## 延迟并发任务
 
-If you would like to execute an array of closures concurrently, but are not interested in the results returned by those closures, you should consider using the `defer` method. When the `defer` method is invoked, the given closures are not executed immediately. Instead, Laravel will execute the closures concurrently after the HTTP response has been sent to the user:
+如果您希望并发执行一组闭包，但不关心这些闭包返回的结果，您应该考虑使用 `defer` 方法。当调用 `defer` 方法时，给定的闭包不会立即执行。相反，Laravel 会在 HTTP 响应发送给用户之后并发执行这些闭包：
 
 ```php
 use App\Services\Metrics;

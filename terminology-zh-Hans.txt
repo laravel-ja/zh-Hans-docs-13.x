@@ -157,3 +157,6 @@
 # verification notice = 验证通知 / signed URL = 签名 URL / decay rate = 衰减率
 # mass assignment protection = 批量赋值保护 / seeding = 数据填充
 #
+# 翻訳中に確定した用語（第25波・2026-12-29）
+# origin（CSRF）= 来源 / same-site = 同一站点 / work factor = 工作因子 / hashing driver = 哈希驱动程序
+#

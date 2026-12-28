@@ -1,38 +1,38 @@
-# Hashing
+# 哈希
 
-- [Introduction](#introduction)
-- [Configuration](#configuration)
-- [Basic Usage](#basic-usage)
-    - [Hashing Passwords](#hashing-passwords)
-    - [Verifying That a Password Matches a Hash](#verifying-that-a-password-matches-a-hash)
-    - [Determining if a Password Needs to be Rehashed](#determining-if-a-password-needs-to-be-rehashed)
-- [Hash Algorithm Verification](#hash-algorithm-verification)
+- [简介](#introduction)
+- [配置](#configuration)
+- [基本用法](#basic-usage)
+    - [哈希密码](#hashing-passwords)
+    - [验证密码是否与哈希匹配](#verifying-that-a-password-matches-a-hash)
+    - [判断密码是否需要重新哈希](#determining-if-a-password-needs-to-be-rehashed)
+- [哈希算法验证](#hash-algorithm-verification)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-The Laravel `Hash` [facade](/docs/{{version}}/facades) provides secure Bcrypt and Argon2 hashing for storing user passwords. If you are using one of the [Laravel application starter kits](/docs/{{version}}/starter-kits), Bcrypt will be used for registration and authentication by default.
+Laravel 的 `Hash` [门面](/docs/{{version}}/facades) 提供了安全的 Bcrypt 和 Argon2 哈希功能，用于存储用户密码。如果您正在使用某个 [Laravel 应用入门套件](/docs/{{version}}/starter-kits)，则默认情况下注册和认证将使用 Bcrypt。
 
-Bcrypt is a great choice for hashing passwords because its "work factor" is adjustable, which means that the time it takes to generate a hash can be increased as hardware power increases. When hashing passwords, slow is good. The longer an algorithm takes to hash a password, the longer it takes malicious users to generate "rainbow tables" of all possible string hash values that may be used in brute force attacks against applications.
+Bcrypt 是哈希密码的绝佳选择，因为它的“工作因子”可以调整，这意味着随着硬件性能的提升，生成哈希所需的时间也可以增加。对密码进行哈希时，慢一点是好事。算法对密码进行哈希所需的时间越长，恶意用户生成可用于对应用程序进行暴力破解攻击的所有可能字符串哈希值的“彩虹表”所需的时间也就越长。
 
 <a name="configuration"></a>
-## Configuration
+## 配置
 
-By default, Laravel uses the `bcrypt` hashing driver when hashing data. However, several other hashing drivers are supported, including [argon](https://en.wikipedia.org/wiki/Argon2) and [argon2id](https://en.wikipedia.org/wiki/Argon2).
+默认情况下，Laravel 在哈希数据时使用 `bcrypt` 哈希驱动程序。不过，还支持其他几种哈希驱动程序，包括 [argon](https://en.wikipedia.org/wiki/Argon2) 和 [argon2id](https://en.wikipedia.org/wiki/Argon2)。
 
-You may specify your application's hashing driver using the `HASH_DRIVER` environment variable. But, if you want to customize all of Laravel's hashing driver options, you should publish the complete `hashing` configuration file using the `config:publish` Artisan command:
+您可以使用 `HASH_DRIVER` 环境变量指定应用程序的哈希驱动程序。但是，如果您想要自定义 Laravel 所有哈希驱动程序的选项，应使用 `config:publish` Artisan 命令发布完整的 `hashing` 配置文件：
 
 ```shell
 php artisan config:publish hashing
 ```
 
 <a name="basic-usage"></a>
-## Basic Usage
+## 基本用法
 
 <a name="hashing-passwords"></a>
-### Hashing Passwords
+### 哈希密码
 
-You may hash a password by calling the `make` method on the `Hash` facade:
+您可以通过调用 `Hash` 门面上的 `make` 方法对密码进行哈希：
 
 ```php
 <?php
@@ -62,9 +62,9 @@ class PasswordController extends Controller
 ```
 
 <a name="adjusting-the-bcrypt-work-factor"></a>
-#### Adjusting The Bcrypt Work Factor
+#### 调整 Bcrypt 工作因子
 
-If you are using the Bcrypt algorithm, the `make` method allows you to manage the work factor of the algorithm using the `rounds` option; however, the default work factor managed by Laravel is acceptable for most applications:
+如果您使用 Bcrypt 算法，`make` 方法允许您通过 `rounds` 选项管理算法的工作因子；不过，Laravel 管理的默认工作因子对大多数应用程序来说是合适的：
 
 ```php
 $hashed = Hash::make('password', [
@@ -73,9 +73,9 @@ $hashed = Hash::make('password', [
 ```
 
 <a name="adjusting-the-argon2-work-factor"></a>
-#### Adjusting The Argon2 Work Factor
+#### 调整 Argon2 工作因子
 
-If you are using the Argon2 algorithm, the `make` method allows you to manage the work factor of the algorithm using the `memory`, `time`, and `threads` options; however, the default values managed by Laravel are acceptable for most applications:
+如果您使用 Argon2 算法，`make` 方法允许您通过 `memory`、`time` 和 `threads` 选项管理算法的工作因子；不过，Laravel 管理的默认值对大多数应用程序来说是合适的：
 
 ```php
 $hashed = Hash::make('password', [
@@ -86,12 +86,12 @@ $hashed = Hash::make('password', [
 ```
 
 > [!NOTE]
-> For more information on these options, please refer to the [official PHP documentation regarding Argon hashing](https://secure.php.net/manual/en/function.password-hash.php).
+> 有关这些选项的更多信息，请参阅[关于 Argon 哈希的官方 PHP 文档](https://secure.php.net/manual/en/function.password-hash.php)。
 
 <a name="verifying-that-a-password-matches-a-hash"></a>
-### Verifying That a Password Matches a Hash
+### 验证密码是否与哈希匹配
 
-The `check` method provided by the `Hash` facade allows you to verify that a given plain-text string corresponds to a given hash:
+`Hash` 门面提供的 `check` 方法允许您验证给定的纯文本字符串是否对应给定的哈希：
 
 ```php
 if (Hash::check('plain-text', $hashedPassword)) {
@@ -100,9 +100,9 @@ if (Hash::check('plain-text', $hashedPassword)) {
 ```
 
 <a name="determining-if-a-password-needs-to-be-rehashed"></a>
-### Determining if a Password Needs to be Rehashed
+### 判断密码是否需要重新哈希
 
-The `needsRehash` method provided by the `Hash` facade allows you to determine if the work factor used by the hasher has changed since the password was hashed. Some applications choose to perform this check during the application's authentication process:
+`Hash` 门面提供的 `needsRehash` 方法允许您判断自密码被哈希以来哈希器使用的工作因子是否发生了变化。一些应用程序选择在应用程序的认证过程中执行此检查：
 
 ```php
 if (Hash::needsRehash($hashed)) {
@@ -111,11 +111,11 @@ if (Hash::needsRehash($hashed)) {
 ```
 
 <a name="hash-algorithm-verification"></a>
-## Hash Algorithm Verification
+## 哈希算法验证
 
-To prevent hash algorithm manipulation, Laravel's `Hash::check` method will first verify the given hash was generated using the application's selected hashing algorithm. If the algorithms are different, a `RuntimeException` exception will be thrown.
+为了防止哈希算法被操纵，Laravel 的 `Hash::check` 方法会首先验证给定的哈希是使用应用程序所选哈希算法生成的。如果算法不同，将抛出 `RuntimeException` 异常。
 
-This is the expected behavior for most applications, where the hashing algorithm is not expected to change and different algorithms can be an indication of a malicious attack. However, if you need to support multiple hashing algorithms within your application, such as when migrating from one algorithm to another, you can disable hash algorithm verification by setting the `HASH_VERIFY` environment variable to `false`:
+这是大多数应用程序的预期行为，在这些应用程序中，哈希算法不应发生变化，而不同的算法可能表明存在恶意攻击。但是，如果您需要在应用程序中支持多种哈希算法，例如在从一种算法迁移到另一种算法时，可以通过将 `HASH_VERIFY` 环境变量设置为 `false` 来禁用哈希算法验证：
 
 ```ini
 HASH_VERIFY=false
