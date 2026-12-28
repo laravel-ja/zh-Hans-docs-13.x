@@ -48,7 +48,7 @@ Route::get('/greeting', function () {
 
 所有 Laravel 路由都在路由文件中定义，这些文件位于 `routes` 目录下。Laravel 会使用应用程序的 `bootstrap/app.php` 文件中指定的配置自动加载这些文件。`routes/web.php` 文件定义了用于 Web 界面的路由。这些路由被分配了 `web` [中间件组](/docs/{{version}}/middleware#laravels-default-middleware-groups)，它提供会话状态和 CSRF 保护等功能。
 
-对于大多数应用程序，你将从在 `routes/web.php` 文件中定义路由开始。在 `routes/web.php` 中定义的路由可以通过在浏览器中输入已定义路由的 URL 来访问。例如，你可以通过在浏览器中导航到 `http://example.com/user` 来访问以下路由：
+对于大多数应用程序，你将首先在 `routes/web.php` 文件中定义路由。在 `routes/web.php` 中定义的路由可以通过在浏览器中输入已定义路由的 URL 来访问。例如，你可以通过在浏览器中导航到 `http://example.com/user` 来访问以下路由：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -100,7 +100,7 @@ Route::options($uri, $callback);
 Route::query($uri, $callback);
 ```
 
-`query` 方法注册一个响应 `QUERY` HTTP 动词的路由，允许客户端为查询发送请求体。`web` 中间件组中的 `QUERY` 路由会受到 [CSRF 保护](/docs/{{version}}/csrf)。
+`query` 方法注册一个响应 `QUERY` HTTP 动词的路由，允许客户端为查询请求发送请求体。`web` 中间件组中的 `QUERY` 路由会受到 [CSRF 保护](/docs/{{version}}/csrf)。
 
 有时你可能需要注册一个响应多个 HTTP 动词的路由。你可以使用 `match` 方法来实现。或者，你甚至可以使用 `any` 方法注册一个响应所有 HTTP 动词（包括 `QUERY`）的路由：
 
@@ -145,7 +145,7 @@ Route::get('/users', function (Request $request) {
 <a name="redirect-routes"></a>
 ### 重定向路由
 
-如果你要定义一个重定向到另一个 URI 的路由，可以使用 `Route::redirect` 方法。该方法提供了一个便捷的快捷方式，这样你就不必为执行简单的重定向而定义完整的路由或控制器：
+如果你要定义一个重定向到另一个 URI 的路由，可以使用 `Route::redirect` 方法。该方法提供了一个便捷的捷径，这样你就不必为了执行简单的重定向而定义完整的路由或控制器：
 
 ```php
 Route::redirect('/here', '/there');
@@ -169,7 +169,7 @@ Route::permanentRedirect('/here', '/there');
 <a name="view-routes"></a>
 ### 视图路由
 
-如果你的路由只需要返回一个[视图](/docs/{{version}}/views)，你可以使用 `Route::view` 方法。与 `redirect` 方法一样，该方法提供了一个简单的快捷方式，这样你就不必定义完整的路由或控制器。`view` 方法接受 URI 作为第一个参数，视图名称作为第二个参数。此外，你还可以提供一个数据数组作为可选的第三个参数传递给视图：
+如果你的路由只需要返回一个[视图](/docs/{{version}}/views)，你可以使用 `Route::view` 方法。与 `redirect` 方法一样，该方法提供了一个简单的捷径，这样你就不必定义完整的路由或控制器。`view` 方法接受 URI 作为第一个参数，视图名称作为第二个参数。此外，你还可以提供一个数据数组作为可选的第三个参数传递给视图：
 
 ```php
 Route::view('/welcome', 'welcome');
@@ -413,7 +413,7 @@ Route::get('/search/{search}', function (string $search) {
 <a name="named-routes"></a>
 ## 命名路由
 
-命名路由允许为特定路由便捷地生成 URL 或重定向。你可以通过将 `name` 方法链式调用到路由定义上来为路由指定名称：
+命名路由允许为特定路由便捷地生成 URL 或重定向。你可以通过在路由定义上链式调用 `name` 方法来为路由指定名称：
 
 ```php
 Route::get('/user/profile', function () {
@@ -501,7 +501,7 @@ public function handle(Request $request, Closure $next): Response
 <a name="route-groups"></a>
 ## 路由组
 
-路由组允许你在一大批路由之间共享路由属性（例如中间件），而无需在每个单独的路由上定义这些属性。
+路由组允许你在大量路由间共享路由属性（例如中间件），而无需在每个单独的路由上定义这些属性。
 
 嵌套组会尝试智能地与其父组“合并”属性。中间件和 `where` 条件会被合并，而名称和前缀则会被追加。命名空间分隔符和 URI 前缀中的斜杠会在适当的位置自动添加。
 
@@ -775,7 +775,7 @@ Route::get('/users/{user}', function (User $user) {
 <a name="customizing-the-resolution-logic"></a>
 #### 自定义解析逻辑
 
-如果你希望定义自己的模型绑定解析逻辑，可以使用 `Route::bind` 方法。传递给 `bind` 方法的闭包将接收 URI 段的值，并应返回应注入到路由中的类的实例。同样，此自定义应放在应用程序的 `AppServiceProvider` 的 `boot` 方法中：
+如果你希望定义自己的模型绑定解析逻辑，可以使用 `Route::bind` 方法。传递给 `bind` 方法的闭包将接收 URI 段的值，并应返回要注入到路由中的类的实例。同样，此自定义应放在应用程序的 `AppServiceProvider` 的 `boot` 方法中：
 
 ```php
 use App\Models\User;
@@ -792,7 +792,7 @@ public function boot(): void
 }
 ```
 
-或者，你可以覆盖 Eloquent 模型上的 `resolveRouteBinding` 方法。该方法将接收 URI 段的值，并应返回应注入到路由中的类的实例：
+或者，你可以覆盖 Eloquent 模型上的 `resolveRouteBinding` 方法。该方法将接收 URI 段的值，并应返回需要注入到路由中的类实例：
 
 ```php
 /**
@@ -880,7 +880,7 @@ public function boot(): void
 }
 ```
 
-如果传入的请求超过了指定的速率限制，Laravel 将自动返回具有 429 HTTP 状态码的响应。如果你希望定义自己的应由速率限制返回的响应，可以使用 `response` 方法：
+如果传入的请求超过了指定的速率限制，Laravel 将自动返回具有 429 HTTP 状态码的响应。如果你希望自定义速率限制被触发时应返回的响应，可以使用 `response` 方法：
 
 ```php
 RateLimiter::for('global', function (Request $request) {
@@ -953,7 +953,7 @@ RateLimiter::for('uploads', function (Request $request) {
 
 除了对传入请求进行速率限制外，Laravel 还允许你使用 `after` 方法基于响应进行速率限制。当你只希望将某些响应计入速率限制时（例如验证错误、404 响应或其他特定的 HTTP 状态码），这很有用。
 
-`after` 方法接受一个闭包，该闭包接收响应，如果该响应应计入速率限制则返回 `true`，如果应忽略则返回 `false`。这对于通过限制连续的 404 响应来防止枚举攻击特别有用，或者允许用户重试未通过验证的请求，而不会在只应限制成功操作的端点上耗尽他们的速率限制：
+`after` 方法接受一个闭包，该闭包接收响应，如果该响应应计入速率限制则返回 `true`，如果应忽略则返回 `false`。这对于通过限制连续的 404 响应来防止枚举攻击特别有用，或者允许用户重试未通过验证的请求，而不会在只应对成功操作进行节流的端点上耗尽他们的速率限制：
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -991,7 +991,7 @@ Route::middleware(['throttle:uploads'])->group(function () {
 <a name="throttling-with-redis"></a>
 #### 使用 Redis 进行节流
 
-默认情况下，`throttle` 中间件映射到 `Illuminate\Routing\Middleware\ThrottleRequests` 类。但是，如果你使用 Redis 作为应用程序的缓存驱动，你可能希望指示 Laravel 使用 Redis 来管理速率限制。为此，你应该在应用程序的 `bootstrap/app.php` 文件中使用 `throttleWithRedis` 方法。该方法将 `throttle` 中间件映射到 `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` 中间件类：
+默认情况下，`throttle` 中间件映射到 `Illuminate\Routing\Middleware\ThrottleRequests` 类。但是，如果你使用 Redis 作为应用程序的缓存驱动程序，你可能希望指示 Laravel 使用 Redis 来管理速率限制。为此，你应该在应用程序的 `bootstrap/app.php` 文件中使用 `throttleWithRedis` 方法。该方法将 `throttle` 中间件映射到 `Illuminate\Routing\Middleware\ThrottleRequestsWithRedis` 中间件类：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

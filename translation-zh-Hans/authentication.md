@@ -34,9 +34,9 @@
 
 许多 Web 应用程序都为用户提供了向应用程序进行认证并“登录”的方式。在 Web 应用程序中实现此功能可能是一项复杂且潜在风险较高的工作。因此，Laravel 致力于为你提供所需的工具，以便快速、安全且轻松地实现认证。
 
-从核心上讲，Laravel 的认证设施由“守卫”和“提供者”组成。守卫定义了每个请求如何对用户进行认证。例如，Laravel 自带一个 `session` 守卫，它使用会话存储和 cookie 来维护状态。
+从根本上说，Laravel 的认证设施由“守卫”和“提供者”组成。守卫定义了每个请求如何对用户进行认证。例如，Laravel 自带一个 `session` 守卫，它使用会话存储和 cookie 来维护状态。
 
-提供者定义了如何从持久化存储中检索用户。Laravel 自带使用 [Eloquent](/docs/{{version}}/eloquent) 和数据库查询构造器检索用户的支持。不过，你也可以根据应用程序的需要自由定义其他提供者。
+提供者定义了如何从持久化存储中检索用户。Laravel 自带对使用 [Eloquent](/docs/{{version}}/eloquent) 和数据库查询构造器检索用户的支持。不过，你也可以根据应用程序的需要自由定义其他提供者。
 
 应用程序的认证配置文件位于 `config/auth.php`。该文件包含若干文档完备的选项，用于调整 Laravel 认证服务的行为。
 
@@ -105,7 +105,7 @@ Laravel Sanctum 是一个混合的 Web / API 认证包，可以管理应用程�
 
 当你的应用程序确实需要 OAuth2 规范提供的所有功能时，可以选择 Passport。此外，如果你正在构建一个将由 AI 客户端访问的 [MCP 服务器](/docs/{{version}}/mcp)，你应该使用 Passport，因为 MCP 客户端通常期望[使用 OAuth 进行认证](/docs/{{version}}/mcp#oauth)。
 
-而且，如果你想快速开始，我们很高兴推荐[我们的应用程序入门套件](/docs/{{version}}/starter-kits)，它是启动新 Laravel 应用程序的快速方式，该应用程序已经使用了我们首选的身份认证栈——Laravel 内置的认证服务。
+而且，如果你想快速开始，我们很高兴推荐[我们的应用程序入门套件](/docs/{{version}}/starter-kits)，它是启动新 Laravel 应用程序的快速方式，该应用程序已经使用了我们首选的认证栈——Laravel 内置的认证服务。
 
 <a name="authentication-quickstart"></a>
 ## 认证快速开始
@@ -232,7 +232,7 @@ Route::get('/flights', function () {
 <a name="login-throttling"></a>
 ### 登录节流
 
-如果你使用我们的[应用程序入门套件](/docs/{{version}}/starter-kits)之一，登录尝试将自动应用速率限制。默认情况下，如果用户在多次尝试后仍未提供正确的凭据，将在一分钟内无法登录。节流以用户的用户名 / 电子邮件地址及其 IP 地址为唯一依据。
+如果你使用我们的[应用程序入门套件](/docs/{{version}}/starter-kits)之一，登录尝试将自动应用速率限制。默认情况下，如果用户在多次尝试后仍未提供正确的凭据，将在一分钟内无法登录。节流针对用户的用户名 / 电子邮件地址和 IP 地址的组合分别生效。
 
 > [!NOTE]
 > 如果你想对应用程序中的其他路由进行速率限制，请查阅[速率限制文档](/docs/{{version}}/routing#rate-limiting)。
@@ -433,7 +433,7 @@ Route::get('/profile', function () {
 <a name="a-note-on-fastcgi"></a>
 #### 关于 FastCGI 的说明
 
-如果你使用 [PHP FastCGI](https://www.php.net/manual/en/install.fpm.php) 和 Apache 来提供 Laravel 应用程序服务，HTTP 基本认证可能无法正常工作。要纠正这些问题，可以将以下行添加到应用程序的 `.htaccess` 文件中：
+如果你使用 [PHP FastCGI](https://www.php.net/manual/en/install.fpm.php) 和 Apache 来运行 Laravel 应用程序，HTTP 基本认证可能无法正常工作。要纠正这些问题，可以将以下行添加到应用程序的 `.htaccess` 文件中：
 
 ```apache
 RewriteCond %{HTTP:Authorization} ^(.+)$
@@ -443,7 +443,7 @@ RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 <a name="stateless-http-basic-authentication"></a>
 ### 无状态 HTTP 基本认证
 
-你还可以在不于会话中设置用户标识 cookie 的情况下使用 HTTP 基本认证。如果你选择使用 HTTP 认证来认证对应用程序 API 的请求，这主要会有所帮助。为此，请[定义一个中间件](/docs/{{version}}/middleware)，调用 `onceBasic` 方法。如果 `onceBasic` 方法没有返回响应，则可以将请求进一步传递到应用程序中：
+你还可以在不在会话中设置用户标识 cookie 的情况下使用 HTTP 基本认证。这主要在你选择使用 HTTP 认证来认证对应用程序 API 的请求时有所帮助。为此，请[定义一个中间件](/docs/{{version}}/middleware)，调用 `onceBasic` 方法。如果 `onceBasic` 方法没有返回响应，则可以将请求进一步传递到应用程序中：
 
 ```php
 <?php
@@ -481,7 +481,7 @@ Route::get('/api/user', function () {
 <a name="logging-out"></a>
 ## 退出登录
 
-要手动将用户从应用程序中退出登录，你可以使用 `Auth` 门面提供的 `logout` 方法。这将从用户的会话中移除认证信息，以便后续请求不再处于已认证状态。
+要手动让用户退出登录应用程序，你可以使用 `Auth` 门面提供的 `logout` 方法。这将从用户的会话中移除认证信息，以便后续请求不再处于已认证状态。
 
 除了调用 `logout` 方法之外，建议你使该用户的会话失效并重新生成其 [CSRF 令牌](/docs/{{version}}/csrf)。在将用户退出登录后，你通常会将用户重定向到应用程序的根路径：
 
@@ -510,7 +510,7 @@ public function logout(Request $request): RedirectResponse
 
 Laravel 还提供了一种机制，用于使用户在其他设备上处于活动状态的会话失效并“退出登录”，而不会使用户在其当前设备上的会话失效。当用户更改或更新密码，并且你希望使用户在其他设备上的会话失效同时保持当前设备处于已认证状态时，通常会使用此功能。
 
-在开始之前，你应确保 `Illuminate\Session\Middleware\AuthenticateSession` 中间件包含在应接收会话认证的路由上。通常，你应该将此中间件放在路由组定义上，以便它可以应用于应用程序的大多数路由。默认情况下，可以使用 `auth.session` [中间件别名](/docs/{{version}}/middleware#middleware-aliases)将 `AuthenticateSession` 中间件附加到路由：
+在开始之前，你应确保 `Illuminate\Session\Middleware\AuthenticateSession` 中间件包含在需要会话认证的路由上。通常，你应该将此中间件放在路由组定义上，以便它可以应用于应用程序的大多数路由。默认情况下，可以使用 `auth.session` [中间件别名](/docs/{{version}}/middleware#middleware-aliases)将 `AuthenticateSession` 中间件附加到路由：
 
 ```php
 Route::middleware(['auth', 'auth.session'])->group(function () {
@@ -528,7 +528,7 @@ use Illuminate\Support\Facades\Auth;
 Auth::logoutOtherDevices($currentPassword);
 ```
 
-当调用 `logoutOtherDevices` 方法时，用户的其他会话将被完全失效，这意味着他们将“退出登录”之前认证过他们的所有守卫。
+当调用 `logoutOtherDevices` 方法时，用户的其他会话将被完全失效，这意味着他们将从之前认证过他们的所有守卫中“退出登录”。
 
 <a name="password-confirmation"></a>
 ## 密码确认
@@ -586,7 +586,7 @@ Route::post('/confirm-password', function (Request $request) {
 <a name="password-confirmation-protecting-routes"></a>
 ### 保护路由
 
-你应确保任何执行需要近期密码确认的操作的路由都分配了 `password.confirm` 中间件。该中间件包含在 Laravel 的默认安装中，会自动将用户的预期目的地存储在会话中，以便用户在确认密码后可以被重定向到该位置。在将用户的预期目的地存储在会话中后，该中间件会将用户重定向到 `password.confirm` [命名路由](/docs/{{version}}/routing#named-routes)：
+你应确保任何需要最近确认过密码才能执行的操作所对应的路由都分配了 `password.confirm` 中间件。该中间件包含在 Laravel 的默认安装中，会自动将用户的预期目的地存储在会话中，以便用户在确认密码后可以被重定向到该位置。在将用户的预期目的地存储在会话中后，该中间件会将用户重定向到 `password.confirm` [命名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 Route::get('/settings', function () {
@@ -740,7 +740,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="the-user-provider-contract"></a>
 ### 用户提供者契约
 
-`Illuminate\Contracts\Auth\UserProvider` 实现负责从持久化存储系统（如 MySQL、MongoDB 等）中获取 `Illuminate\Contracts\Auth\Authenticatable` 实现。这两个接口使 Laravel 认证机制能够继续运行，而无论用户数据如何存储，或使用什么类型的类来表示已认证的用户：
+`Illuminate\Contracts\Auth\UserProvider` 实现负责从持久化存储系统（如 MySQL、MongoDB 等）中获取 `Illuminate\Contracts\Auth\Authenticatable` 实现。这两个接口使 Laravel 认证机制能够继续运行，无论用户数据如何存储，还是使用什么类型的类来表示已认证的用户：
 
 让我们来看一下 `Illuminate\Contracts\Auth\UserProvider` 契约：
 

@@ -2,7 +2,7 @@
 
 - [简介](#introduction)
 - [配置](#configuration)
-    - [驱动先决条件](#driver-prerequisites)
+    - [驱动前提条件](#driver-prerequisites)
 - [缓存使用](#cache-usage)
     - [获取缓存实例](#obtaining-a-cache-instance)
     - [从缓存中检索项](#retrieving-items-from-the-cache)
@@ -36,12 +36,12 @@
 <a name="configuration"></a>
 ## 配置
 
-你应用程序的缓存配置文件位于 `config/cache.php`。在该文件中，你可以指定整个应用程序默认使用的缓存存储。Laravel 开箱即支持流行的缓存后端，如 [Memcached](https://memcached.org)、[Redis](https://redis.io)、[DynamoDB](https://aws.amazon.com/dynamodb)、关系数据库和文件系统磁盘。此外，还提供了基于文件的缓存驱动，而 `array` 和 `null` 缓存驱动为你的自动化测试提供了便捷的缓存后端。
+你的应用程序的缓存配置文件位于 `config/cache.php`。在该文件中，你可以指定整个应用程序默认使用的缓存存储。Laravel 开箱即支持流行的缓存后端，如 [Memcached](https://memcached.org)、[Redis](https://redis.io)、[DynamoDB](https://aws.amazon.com/dynamodb)、关系数据库和文件系统磁盘。此外，还提供了基于文件的缓存驱动，而 `array` 和 `null` 缓存驱动为你的自动化测试提供了便捷的缓存后端。
 
-缓存配置文件还包含各种其他选项，你可以自行查阅。默认情况下，Laravel 配置为使用 `database` 缓存驱动，它将会序列化的缓存对象存储在你的应用程序数据库中。
+缓存配置文件还包含各种其他选项，你可以自行查阅。默认情况下，Laravel 配置为使用 `database` 缓存驱动，它将已序列化的缓存对象存储在你的应用程序数据库中。
 
 <a name="driver-prerequisites"></a>
-### 驱动先决条件
+### 驱动前提条件
 
 <a name="prerequisites-database"></a>
 #### 数据库
@@ -57,7 +57,7 @@ php artisan migrate
 <a name="memcached"></a>
 #### Memcached
 
-使用 Memcached 驱动需要安装 [Memcached PECL 包](https://pecl.php.net/package/memcached)。你可以在 `config/cache.php` 配置文件中列出所有 Memcached 服务器。该文件已经包含一个 `memcached.servers` 条目供你入门：
+使用 Memcached 驱动需要安装 [Memcached PECL 包](https://pecl.php.net/package/memcached)。你可以在 `config/cache.php` 配置文件中列出所有 Memcached 服务器。该文件已经包含一个 `memcached.servers` 条目，供你快速上手：
 
 ```php
 'memcached' => [
@@ -262,7 +262,7 @@ $value = Cache::rememberForever('users', function () {
 ```
 
 <a name="swr"></a>
-#### 陈旧内容重新验证
+#### Stale While Revalidate（陈旧内容重新验证）
 
 使用 `Cache::remember` 方法时，如果缓存值已过期，一些用户可能会遇到较慢的响应。对于某些类型的数据，在后台重新计算缓存值的同时允许提供部分陈旧数据会很有用，从而避免部分用户在计算缓存值时遇到较慢的响应。这通常被称为“stale-while-revalidate”（陈旧内容重新验证）模式，而 `Cache::flexible` 方法提供了该模式的一种实现。
 
@@ -302,7 +302,7 @@ Cache::put('key', 'value', $seconds = 10);
 Cache::put('key', 'value');
 ```
 
-除了将秒数作为整数传递外，你还可以传递一个 `DateTime` 实例，表示缓存项所需的过期时间：
+除了将秒数作为整数传递外，你还可以传递一个 `DateTime` 实例，表示缓存项期望的过期时间：
 
 ```php
 Cache::put('key', 'value', now()->plus(minutes: 10));
@@ -311,7 +311,7 @@ Cache::put('key', 'value', now()->plus(minutes: 10));
 <a name="store-if-not-present"></a>
 #### 仅在不存在时存储
 
-`add` 方法仅在缓存存储中尚不存在该项时才将其添加到缓存。如果该项实际被添加到缓存，该方法将返回 `true`。否则，该方法将返回 `false`。`add` 方法是原子操作：
+`add` 方法仅在缓存存储中尚不存在该项时才将其添加到缓存。如果该项确实被添加到缓存，该方法将返回 `true`。否则，该方法将返回 `false`。`add` 方法是原子操作：
 
 ```php
 Cache::add('key', 'value', $seconds);
@@ -389,7 +389,7 @@ use Illuminate\Support\Facades\Cache;
 $value = Cache::memo()->get('key');
 ```
 
-`memo` 方法可选地接受缓存存储的名称，用于指定记忆化驱动所装饰的底层缓存存储：
+`memo` 方法可选择接受缓存存储的名称，用于指定记忆化驱动所装饰的底层缓存存储：
 
 ```php
 // Using the default cache store...
@@ -437,7 +437,7 @@ cache(['key' => 'value'], $seconds);
 cache(['key' => 'value'], now()->plus(minutes: 10));
 ```
 
-当 `cache` 函数不带任何参数调用时，它返回 `Illuminate\Contracts\Cache\Factory` 实现的实例，允许你调用其他缓存方法：
+当 `cache` 函数不带任何参数调用时，它返回 `Illuminate\Contracts\Cache\Factory` 实现的一个实例，允许你调用其他缓存方法：
 
 ```php
 cache()->remember('users', $seconds, function () {
@@ -552,7 +552,7 @@ Cache::lock('foo', 10)->block(5, function () {
 <a name="managing-locks-across-processes"></a>
 ### 跨进程管理锁
 
-有时，你可能希望在一个进程中获取锁并在另一个进程中释放它。例如，你可能在 Web 请求期间获取锁，并希望在由该请求触发的队列任务结束时释放锁。在这种情况下，你应该将锁的作用域化“所有者令牌”传递给队列任务，以便该任务能够使用给定令牌重新实例化锁。
+有时，你可能希望在一个进程中获取锁并在另一个进程中释放它。例如，你可能在 Web 请求期间获取锁，并希望在由该请求触发的队列任务结束时释放锁。在这种情况下，你应该将锁的作用域“所有者令牌”传递给队列任务，以便该任务能够使用给定令牌重新实例化锁。
 
 在下面的示例中，如果成功获取锁，我们将分发一个队列任务。此外，我们将通过锁的 `owner` 方法将锁的所有者令牌传递给队列任务：
 
