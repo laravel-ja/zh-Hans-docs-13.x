@@ -1,43 +1,43 @@
-# Service Providers
+# 服务提供者
 
-- [Introduction](#introduction)
-- [Writing Service Providers](#writing-service-providers)
-    - [The Register Method](#the-register-method)
-    - [The Boot Method](#the-boot-method)
-- [Registering Providers](#registering-providers)
-- [Deferred Providers](#deferred-providers)
+- [介绍](#introduction)
+- [编写服务提供者](#writing-service-providers)
+    - [Register 方法](#the-register-method)
+    - [Boot 方法](#the-boot-method)
+- [注册服务提供者](#registering-providers)
+- [延迟的提供者](#deferred-providers)
 
 <a name="introduction"></a>
-## Introduction
+## 介绍
 
-Service providers are the central place of all Laravel application bootstrapping. Your own application, as well as all of Laravel's core services, are bootstrapped via service providers.
+服务提供者是所有 Laravel 应用程序引导工作的中心场所。您自己的应用程序以及 Laravel 的所有核心服务，都是通过服务提供者来引导的。
 
-But, what do we mean by "bootstrapped"? In general, we mean **registering** things, including registering service container bindings, event listeners, middleware, and even routes. Service providers are the central place to configure your application.
+但是，我们所说的“引导”是什么意思？一般来说，我们指的是**注册**一些内容，包括注册服务容器绑定、事件监听器、中间件，甚至路由。服务提供者是配置您应用程序的中心场所。
 
-Laravel uses dozens of service providers internally to bootstrap its core services, such as the mailer, queue, cache, and others. Many of these providers are "deferred" providers, meaning they will not be loaded on every request, but only when the services they provide are actually needed.
+Laravel 内部使用了数十个服务提供者来引导其核心服务，例如邮件发送器、队列、缓存等。其中许多提供者是“延迟”的提供者，这意味着它们不会在每次请求时都被加载，只有在实际需要它们提供的服务时才会加载。
 
-All user-defined service providers are registered in the `bootstrap/providers.php` file. In the following documentation, you will learn how to write your own service providers and register them with your Laravel application.
+所有用户定义的服务提供者都注册在 `bootstrap/providers.php` 文件中。在下面的文档中，您将学习如何编写自己的服务提供者，并将它们注册到您的 Laravel 应用程序中。
 
 > [!NOTE]
-> If you would like to learn more about how Laravel handles requests and works internally, check out our documentation on the Laravel [request lifecycle](/docs/{{version}}/lifecycle).
+> 如果您想进一步了解 Laravel 如何处理请求以及其内部工作原理，请查看我们关于 Laravel [请求生命周期](/docs/{{version}}/lifecycle) 的文档。
 
 <a name="writing-service-providers"></a>
-## Writing Service Providers
+## 编写服务提供者
 
-All service providers extend the `Illuminate\Support\ServiceProvider` class. Most service providers contain a `register` and a `boot` method. Within the `register` method, you should **only bind things into the [service container](/docs/{{version}}/container)**. You should never attempt to register any event listeners, routes, or any other piece of functionality within the `register` method.
+所有服务提供者都继承 `Illuminate\Support\ServiceProvider` 类。大多数服务提供者都包含 `register` 和 `boot` 方法。在 `register` 方法中，您**只应将内容绑定到 [服务容器](/docs/{{version}}/container)**。绝不应尝试在 `register` 方法中注册任何事件监听器、路由或任何其他功能。
 
-The Artisan CLI can generate a new provider via the `make:provider` command. Laravel will automatically register your new provider in your application's `bootstrap/providers.php` file:
+Artisan CLI 可以通过 `make:provider` 命令生成一个新的提供者。Laravel 会自动将您的新提供者注册到您应用程序的 `bootstrap/providers.php` 文件中：
 
 ```shell
 php artisan make:provider RiakServiceProvider
 ```
 
 <a name="the-register-method"></a>
-### The Register Method
+### Register 方法
 
-As mentioned previously, within the `register` method, you should only bind things into the [service container](/docs/{{version}}/container). You should never attempt to register any event listeners, routes, or any other piece of functionality within the `register` method. Otherwise, you may accidentally use a service that is provided by a service provider which has not loaded yet.
+如前所述，在 `register` 方法中，您只应将内容绑定到 [服务容器](/docs/{{version}}/container)。绝不应尝试在 `register` 方法中注册任何事件监听器、路由或任何其他功能。否则，您可能会意外使用一个由尚未加载的服务提供者所提供的服务。
 
-Let's take a look at a basic service provider. Within any of your service provider methods, you always have access to the `$app` property which provides access to the service container:
+让我们看看一个基本的服务提供者。在您的任何服务提供者方法中，您始终可以访问 `$app` 属性，它提供了对服务容器的访问：
 
 ```php
 <?php
@@ -62,12 +62,12 @@ class RiakServiceProvider extends ServiceProvider
 }
 ```
 
-This service provider only defines a `register` method, and uses that method to define an implementation of `App\Services\Riak\Connection` in the service container. If you're not yet familiar with Laravel's service container, check out [its documentation](/docs/{{version}}/container).
+这个服务提供者只定义了一个 `register` 方法，并使用该方法在服务容器中定义了 `App\Services\Riak\Connection` 的一个实现。如果您还不熟悉 Laravel 的服务容器，请查阅[其文档](/docs/{{version}}/container)。
 
 <a name="the-bindings-and-singletons-properties"></a>
-#### The `bindings` and `singletons` Properties
+#### `bindings` 和 `singletons` 属性
 
-If your service provider registers many simple bindings, you may wish to use the `bindings` and `singletons` properties instead of manually registering each container binding. When the service provider is loaded by the framework, it will automatically check for these properties and register their bindings:
+如果您的服务提供者注册了许多简单的绑定，您可能希望使用 `bindings` 和 `singletons` 属性，而不是手动注册每个容器绑定。当框架加载该服务提供者时，它会自动检查这些属性并注册其中的绑定：
 
 ```php
 <?php
@@ -105,9 +105,9 @@ class AppServiceProvider extends ServiceProvider
 ```
 
 <a name="the-boot-method"></a>
-### The Boot Method
+### Boot 方法
 
-So, what if we need to register a [view composer](/docs/{{version}}/views#view-composers) within our service provider? This should be done within the `boot` method. **This method is called after all other service providers have been registered**, meaning you have access to all other services that have been registered by the framework:
+那么，如果我们需要在服务提供者中注册一个 [视图合成器](/docs/{{version}}/views#view-composers) 该怎么办呢？这应该在 `boot` 方法中完成。**该方法在所有其他服务提供者都已注册之后才会被调用**，这意味着您可以访问框架已注册的所有其他服务：
 
 ```php
 <?php
@@ -132,9 +132,9 @@ class ComposerServiceProvider extends ServiceProvider
 ```
 
 <a name="boot-method-dependency-injection"></a>
-#### Boot Method Dependency Injection
+#### Boot 方法的依赖注入
 
-You may type-hint dependencies for your service provider's `boot` method. The [service container](/docs/{{version}}/container) will automatically inject any dependencies you need:
+您可以为服务提供者的 `boot` 方法类型提示依赖。[服务容器](/docs/{{version}}/container) 会自动注入您需要的任何依赖：
 
 ```php
 use Illuminate\Contracts\Routing\ResponseFactory;
@@ -151,9 +151,9 @@ public function boot(ResponseFactory $response): void
 ```
 
 <a name="registering-providers"></a>
-## Registering Providers
+## 注册服务提供者
 
-All service providers are registered in the `bootstrap/providers.php` configuration file. This file returns an array that contains the class names of your application's service providers:
+所有服务提供者都注册在 `bootstrap/providers.php` 配置文件中。该文件返回一个数组，其中包含您应用程序的服务提供者的类名：
 
 ```php
 <?php
@@ -163,7 +163,7 @@ return [
 ];
 ```
 
-When you invoke the `make:provider` Artisan command, Laravel will automatically add the generated provider to the `bootstrap/providers.php` file. However, if you have manually created the provider class, you should manually add the provider class to the array:
+当您调用 `make:provider` Artisan 命令时，Laravel 会自动将生成的提供者添加到 `bootstrap/providers.php` 文件中。但是，如果您是手动创建该提供者类的，您应该手动将该提供者类添加到数组中：
 
 ```php
 <?php
@@ -175,13 +175,13 @@ return [
 ```
 
 <a name="deferred-providers"></a>
-## Deferred Providers
+## 延迟的提供者
 
-If your provider is **only** registering bindings in the [service container](/docs/{{version}}/container), you may choose to defer its registration until one of the registered bindings is actually needed. Deferring the loading of such a provider will improve the performance of your application, since it is not loaded from the filesystem on every request.
+如果您的提供者**只**在 [服务容器](/docs/{{version}}/container) 中注册绑定，您可以选择将其注册延迟到实际需要某个已注册绑定时再进行。延迟加载此类提供者将会提高您应用程序的性能，因为它不会在每次请求时都从文件系统中加载。
 
-Laravel compiles and stores a list of all of the services supplied by deferred service providers, along with the name of its service provider class. Then, only when you attempt to resolve one of these services does Laravel load the service provider.
+Laravel 会编译并存储一个列表，其中包含延迟服务提供者所提供的所有服务，以及其服务提供者类的名称。然后，只有当您尝试解析这些服务之一时，Laravel 才会加载该服务提供者。
 
-To defer the loading of a provider, implement the `\Illuminate\Contracts\Support\DeferrableProvider` interface and define a `provides` method. The `provides` method should return the service container bindings registered by the provider:
+要延迟加载提供者，请实现 `\Illuminate\Contracts\Support\DeferrableProvider` 接口并定义一个 `provides` 方法。`provides` 方法应返回该提供者所注册的服务容器绑定：
 
 ```php
 <?php

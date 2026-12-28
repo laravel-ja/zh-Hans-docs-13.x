@@ -1,28 +1,28 @@
-# Eloquent: Serialization
+# Eloquent：序列化
 
-- [Introduction](#introduction)
-- [Serializing Models and Collections](#serializing-models-and-collections)
-    - [Serializing to Arrays](#serializing-to-arrays)
-    - [Serializing to JSON](#serializing-to-json)
-- [Hiding Attributes From JSON](#hiding-attributes-from-json)
-- [Appending Values to JSON](#appending-values-to-json)
-- [Date Serialization](#date-serialization)
+- [简介](#introduction)
+- [序列化模型与集合](#serializing-models-and-collections)
+    - [序列化为数组](#serializing-to-arrays)
+    - [序列化为 JSON](#serializing-to-json)
+- [从 JSON 中隐藏属性](#hiding-attributes-from-json)
+- [向 JSON 追加值](#appending-values-to-json)
+- [日期序列化](#date-serialization)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-When building APIs using Laravel, you will often need to convert your models and relationships to arrays or JSON. Eloquent includes convenient methods for making these conversions, as well as controlling which attributes are included in the serialized representation of your models.
+在使用 Laravel 构建 API 时，您经常需要将模型和关系转换为数组或 JSON。Eloquent 提供了便捷的方法来进行这些转换，还可以控制模型的序列化表示中包含哪些属性。
 
 > [!NOTE]
-> For an even more robust way of handling Eloquent model and collection JSON serialization, check out the documentation on [Eloquent API resources](/docs/{{version}}/eloquent-resources).
+> 如需更稳健地处理 Eloquent 模型和集合的 JSON 序列化，请查看 [Eloquent API 资源](/docs/{{version}}/eloquent-resources) 的文档。
 
 <a name="serializing-models-and-collections"></a>
-## Serializing Models and Collections
+## 序列化模型与集合
 
 <a name="serializing-to-arrays"></a>
-### Serializing to Arrays
+### 序列化为数组
 
-To convert a model and its loaded [relationships](/docs/{{version}}/eloquent-relationships) to an array, you should use the `toArray` method. This method is recursive, so all attributes and all relations (including the relations of relations) will be converted to arrays:
+要将模型及其已加载的[关系](/docs/{{version}}/eloquent-relationships)转换为数组，您应使用 `toArray` 方法。该方法是递归的，因此所有属性和所有关系（包括关系的关系）都会被转换为数组：
 
 ```php
 use App\Models\User;
@@ -32,7 +32,7 @@ $user = User::with('roles')->first();
 return $user->toArray();
 ```
 
-The `attributesToArray` method may be used to convert a model's attributes to an array but not its relationships:
+`attributesToArray` 方法可用于将模型的属性转换为数组，但不会转换其关系：
 
 ```php
 $user = User::first();
@@ -40,7 +40,7 @@ $user = User::first();
 return $user->attributesToArray();
 ```
 
-You may also convert entire [collections](/docs/{{version}}/eloquent-collections) of models to arrays by calling the `toArray` method on the collection instance:
+您还可以通过在集合实例上调用 `toArray` 方法，将整个模型[集合](/docs/{{version}}/eloquent-collections)转换为数组：
 
 ```php
 $users = User::all();
@@ -49,9 +49,9 @@ return $users->toArray();
 ```
 
 <a name="serializing-to-json"></a>
-### Serializing to JSON
+### 序列化为 JSON
 
-To convert a model to JSON, you should use the `toJson` method. Like `toArray`, the `toJson` method is recursive, so all attributes and relations will be converted to JSON. You may also specify any JSON encoding options that are [supported by PHP](https://secure.php.net/manual/en/function.json-encode.php):
+要将模型转换为 JSON，您应使用 `toJson` 方法。与 `toArray` 一样，`toJson` 方法是递归的，因此所有属性和关系都会被转换为 JSON。您还可以指定任何[由 PHP 支持](https://secure.php.net/manual/en/function.json-encode.php)的 JSON 编码选项：
 
 ```php
 use App\Models\User;
@@ -63,13 +63,13 @@ return $user->toJson();
 return $user->toJson(JSON_PRETTY_PRINT);
 ```
 
-Alternatively, you may cast a model or collection to a string, which will automatically call the `toJson` method on the model or collection:
+或者，您可以将模型或集合转换为字符串，这会自动在模型或集合上调用 `toJson` 方法：
 
 ```php
 return (string) User::find(1);
 ```
 
-Since models and collections are converted to JSON when cast to a string, you can return Eloquent objects directly from your application's routes or controllers. Laravel will automatically serialize your Eloquent models and collections to JSON when they are returned from routes or controllers:
+由于模型和集合在转换为字符串时会被转换为 JSON，您可以直接从应用程序的路由或控制器返回 Eloquent 对象。当从路由或控制器返回 Eloquent 模型和集合时，Laravel 会自动将它们序列化为 JSON：
 
 ```php
 Route::get('/users', function () {
@@ -78,14 +78,14 @@ Route::get('/users', function () {
 ```
 
 <a name="relationships"></a>
-#### Relationships
+#### 关系
 
-When an Eloquent model is converted to JSON, its loaded relationships will automatically be included as attributes on the JSON object. Also, though Eloquent relationship methods are defined using "camel case" method names, a relationship's JSON attribute will be "snake case".
+当 Eloquent 模型被转换为 JSON 时，其已加载的关系会自动作为 JSON 对象的属性包含在内。此外，尽管 Eloquent 关系方法使用“驼峰式（camel case）”方法名定义，但关系的 JSON 属性将是“蛇形命名（snake case）”的。
 
 <a name="hiding-attributes-from-json"></a>
-## Hiding Attributes From JSON
+## 从 JSON 中隐藏属性
 
-Sometimes you may wish to limit the attributes, such as passwords, that are included in your model's array or JSON representation. To do so, you may use the `Hidden` attribute on your model. Attributes that are listed in the `Hidden` attribute will not be included in the serialized representation of your model:
+有时您可能希望限制包含在模型数组或 JSON 表示中的属性，例如密码。为此，您可以在模型上使用 `Hidden` 属性。列在 `Hidden` 属性中的属性将不会包含在模型的序列化表示中：
 
 ```php
 <?php
@@ -104,9 +104,9 @@ class User extends Model
 
 
 > [!NOTE]
-> To hide relationships, add the relationship's method name to your Eloquent model's `Hidden` attribute.
+> 要隐藏关系，请将关系的方法名添加到 Eloquent 模型的 `Hidden` 属性中。
 
-Alternatively, you may use the `Visible` attribute to define an "allow list" of attributes that should be included in your model's array and JSON representation. All attributes that are not present in the `Visible` attribute will be hidden when the model is converted to an array or JSON:
+或者，您可以使用 `Visible` 属性来定义应包含在模型数组和 JSON 表示中的属性“允许列表”。所有未出现在 `Visible` 属性中的属性，在模型转换为数组或 JSON 时都将被隐藏：
 
 ```php
 <?php
@@ -124,9 +124,9 @@ class User extends Model
 ```
 
 <a name="temporarily-modifying-attribute-visibility"></a>
-#### Temporarily Modifying Attribute Visibility
+#### 临时修改属性可见性
 
-If you would like to make some typically hidden attributes visible on a given model instance, you may use the `makeVisible` or `mergeVisible` methods. The `makeVisible` method returns the model instance:
+如果您希望在给定的模型实例上使一些通常隐藏的属性可见，可以使用 `makeVisible` 或 `mergeVisible` 方法。`makeVisible` 方法返回模型实例：
 
 ```php
 return $user->makeVisible('attribute')->toArray();
@@ -134,7 +134,7 @@ return $user->makeVisible('attribute')->toArray();
 return $user->mergeVisible(['name', 'email'])->toArray();
 ```
 
-Likewise, if you would like to hide some attributes that are typically visible, you may use the `makeHidden` or `mergeHidden` methods:
+同样，如果您希望隐藏一些通常可见的属性，可以使用 `makeHidden` 或 `mergeHidden` 方法：
 
 ```php
 return $user->makeHidden('attribute')->toArray();
@@ -142,7 +142,7 @@ return $user->makeHidden('attribute')->toArray();
 return $user->mergeHidden(['name', 'email'])->toArray();
 ```
 
-If you wish to temporarily override all of the visible or hidden attributes, you may use the `setVisible` and `setHidden` methods respectively:
+如果您希望临时覆盖所有可见或隐藏属性，可以分别使用 `setVisible` 和 `setHidden` 方法：
 
 ```php
 return $user->setVisible(['id', 'name'])->toArray();
@@ -151,9 +151,9 @@ return $user->setHidden(['email', 'password', 'remember_token'])->toArray();
 ```
 
 <a name="appending-values-to-json"></a>
-## Appending Values to JSON
+## 向 JSON 追加值
 
-Occasionally, when converting models to arrays or JSON, you may wish to add attributes that do not have a corresponding column in your database. To do so, first define an [accessor](/docs/{{version}}/eloquent-mutators) for the value:
+有时，在将模型转换为数组或 JSON 时，您可能希望添加在数据库中没有对应列的属性。为此，请先为该值定义一个[访问器](/docs/{{version}}/eloquent-mutators)：
 
 ```php
 <?php
@@ -177,7 +177,7 @@ class User extends Model
 }
 ```
 
-If you would like the accessor to always be appended to your model's array and JSON representations, you may use the `Appends` attribute on your model. Note that attribute names are typically referenced using their "snake case" serialized representation, even though the accessor's PHP method is defined using "camel case":
+如果您希望访问器始终被追加到模型的数组和 JSON 表示中，可以在模型上使用 `Appends` 属性。请注意，属性名通常使用其“蛇形命名（snake case）”的序列化表示来引用，即使访问器的 PHP 方法使用“驼峰式（camel case）”定义：
 
 ```php
 <?php
@@ -194,12 +194,12 @@ class User extends Model
 }
 ```
 
-Once the attribute has been added to the `appends` list, it will be included in both the model's array and JSON representations. Attributes in the `appends` array will also respect the `visible` and `hidden` settings configured on the model.
+一旦该属性被添加到 `appends` 列表，它将被包含在模型的数组和 JSON 表示中。`appends` 数组中的属性也会遵循模型上配置的 `visible` 和 `hidden` 设置。
 
 <a name="appending-at-run-time"></a>
-#### Appending at Run Time
+#### 运行时追加
 
-At runtime, you may instruct a model instance to append additional attributes using the `append` or `mergeAppends` methods. Or, you may use the `setAppends` method to override the entire array of appended properties for a given model instance:
+在运行时，您可以指示模型实例使用 `append` 或 `mergeAppends` 方法追加额外属性。或者，您可以使用 `setAppends` 方法覆盖给定模型实例的整个追加属性数组：
 
 ```php
 return $user->append('is_admin')->toArray();
@@ -209,19 +209,19 @@ return $user->mergeAppends(['is_admin', 'status'])->toArray();
 return $user->setAppends(['is_admin'])->toArray();
 ```
 
-Likewise, if you would like to remove all appended properties from a model, you may use the `withoutAppends` method:
+同样，如果您希望从模型中移除所有追加属性，可以使用 `withoutAppends` 方法：
 
 ```php
 return $user->withoutAppends()->toArray();
 ```
 
 <a name="date-serialization"></a>
-## Date Serialization
+## 日期序列化
 
 <a name="customizing-the-default-date-format"></a>
-#### Customizing the Default Date Format
+#### 自定义默认日期格式
 
-You may customize the default serialization format by overriding the `serializeDate` method. This method does not affect how your dates are formatted for storage in the database:
+您可以通过重写 `serializeDate` 方法来定制默认的序列化格式。该方法不会影响日期格式化后存储到数据库的方式：
 
 ```php
 /**
@@ -234,9 +234,9 @@ protected function serializeDate(DateTimeInterface $date): string
 ```
 
 <a name="customizing-the-date-format-per-attribute"></a>
-#### Customizing the Date Format per Attribute
+#### 自定义每个属性的日期格式
 
-You may customize the serialization format of individual Eloquent date attributes by specifying the date format in the model's [cast declarations](/docs/{{version}}/eloquent-mutators#attribute-casting):
+您可以在模型的[转换声明](/docs/{{version}}/eloquent-mutators#attribute-casting)中指定日期格式，从而自定义各个 Eloquent 日期属性的序列化格式：
 
 ```php
 protected function casts(): array

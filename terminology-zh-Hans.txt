@@ -145,3 +145,7 @@
 # fallback language = 回退语言 / short key = 短键 / pluralization = 复数化 / password broker = 密码代理
 # profiling = 剖析
 #
+# 翻訳中に確定した用語（第22波・2026-12-29）
+# auto-scaling = 自动扩缩容 / process monitor = 进程监视器 / health route = 健康检查路由
+# console command = 控制台命令 / exit code = 退出码 / expectations = 预期
+#

@@ -1,36 +1,36 @@
-# Deployment
+# 部署
 
-- [Introduction](#introduction)
-- [Server Requirements](#server-requirements)
-    - [Laravel PHP Requirements](#laravel-php-requirements)
-- [Server Configuration](#server-configuration)
+- [简介](#introduction)
+- [服务器要求](#server-requirements)
+    - [Laravel PHP 要求](#laravel-php-requirements)
+- [服务器配置](#server-configuration)
     - [Nginx](#nginx)
     - [FrankenPHP](#frankenphp)
-    - [Directory Permissions](#directory-permissions)
-- [Optimization](#optimization)
-    - [Caching Configuration](#optimizing-configuration-loading)
-    - [Caching Events](#caching-events)
-    - [Caching Routes](#optimizing-route-loading)
-    - [Caching Views](#optimizing-view-loading)
-- [Reloading Services](#reloading-services)
-- [Debug Mode](#debug-mode)
-- [The Health Route](#the-health-route)
-- [Deploying With Laravel Cloud or Forge](#deploying-with-cloud-or-forge)
+    - [目录权限](#directory-permissions)
+- [优化](#optimization)
+    - [缓存配置](#optimizing-configuration-loading)
+    - [缓存事件](#caching-events)
+    - [缓存路由](#optimizing-route-loading)
+    - [缓存视图](#optimizing-view-loading)
+- [重新加载服务](#reloading-services)
+- [调试模式](#debug-mode)
+- [健康检查路由](#the-health-route)
+- [使用 Laravel Cloud 或 Forge 部署](#deploying-with-cloud-or-forge)
 
 <a name="introduction"></a>
-## Introduction
+## 简介
 
-When you're ready to deploy your Laravel application to production, there are some important things you can do to make sure your application is running as efficiently as possible. In this document, we'll cover some great starting points for making sure your Laravel application is deployed properly.
+当您准备好将 Laravel 应用部署到生产环境时，有一些重要的事情可以做，以确保您的应用尽可能高效地运行。在本文档中，我们将介绍一些很好的起点，帮助您确保 Laravel 应用得到正确部署。
 
 <a name="server-requirements"></a>
-## Server Requirements
+## 服务器要求
 
 <a name="laravel-php-requirements"></a>
-### Laravel PHP Requirements
+### Laravel PHP 要求
 
-Laravel 13 requires PHP 8.3 or higher. Your server must be running a supported version of PHP and have the PHP extensions required by the Laravel framework.
+Laravel 13 需要 PHP 8.3 或更高版本。您的服务器必须运行受支持的 PHP 版本，并具备 Laravel 框架所需的 PHP 扩展。
 
-For Laravel 13, the minimum PHP requirement is:
+对于 Laravel 13，最低 PHP 要求是：
 
 <div class="content-list" markdown="1">
 
@@ -38,43 +38,43 @@ For Laravel 13, the minimum PHP requirement is:
 
 </div>
 
-Laravel also requires the following PHP extensions:
+Laravel 还需要以下 PHP 扩展：
 
 <div class="content-list" markdown="1">
 
-- Ctype PHP Extension
-- cURL PHP Extension
-- DOM PHP Extension
-- Fileinfo PHP Extension
-- Filter PHP Extension
-- Hash PHP Extension
-- Mbstring PHP Extension
-- OpenSSL PHP Extension
-- PCRE PHP Extension
-- PDO PHP Extension
-- Session PHP Extension
-- Tokenizer PHP Extension
-- XML PHP Extension
+- Ctype PHP 扩展
+- cURL PHP 扩展
+- DOM PHP 扩展
+- Fileinfo PHP 扩展
+- Filter PHP 扩展
+- Hash PHP 扩展
+- Mbstring PHP 扩展
+- OpenSSL PHP 扩展
+- PCRE PHP 扩展
+- PDO PHP 扩展
+- Session PHP 扩展
+- Tokenizer PHP 扩展
+- XML PHP 扩展
 
 </div>
 
-You can check the PHP version installed on your server with:
+您可以使用以下命令检查服务器上安装的 PHP 版本：
 
 ```shell
 php -v
 ```
 
-Your PHP version must be 8.3 or higher to run Laravel 13.
+运行 Laravel 13 时，您的 PHP 版本必须为 8.3 或更高。
 
 <a name="server-configuration"></a>
-## Server Configuration
+## 服务器配置
 
 <a name="nginx"></a>
 ### Nginx
 
-If you are deploying your application to a server that is running Nginx, you may use the following configuration file as a starting point for configuring your web server. Most likely, this file will need to be customized depending on your server's configuration. **If you would like assistance in managing your server, consider using a fully-managed Laravel platform like [Laravel Cloud](https://cloud.laravel.com).**
+如果您要将应用部署到运行 Nginx 的服务器，可以使用以下配置文件作为配置 Web 服务器的起点。很可能需要根据您的服务器配置对该文件进行自定义。**如果您希望在管理服务器方面获得帮助，可以考虑使用像 [Laravel Cloud](https://cloud.laravel.com) 这样全托管的 Laravel 平台。**
 
-Please ensure, like the configuration below, your web server directs all requests to your application's `public/index.php` file. You should never attempt to move the `index.php` file to your project's root, as serving the application from the project root will expose many sensitive configuration files to the public Internet:
+请确保像下面的配置一样，您的 Web 服务器将所有请求都定向到应用的 `public/index.php` 文件。绝不要尝试将 `index.php` 文件移动到项目根目录，因为从项目根目录提供服务会将许多敏感的配置文件暴露给公共互联网：
 
 ```nginx
 server {
@@ -122,109 +122,109 @@ server {
 <a name="frankenphp"></a>
 ### FrankenPHP
 
-[FrankenPHP](https://frankenphp.dev/) may also be used to serve your Laravel applications. FrankenPHP is a modern PHP application server written in Go. To serve a Laravel PHP application using FrankenPHP, you may simply invoke its `php-server` command:
+[FrankenPHP](https://frankenphp.dev/) 也可以用于为您的 Laravel 应用提供服务。FrankenPHP 是一个用 Go 编写的现代 PHP 应用服务器。要使用 FrankenPHP 为 Laravel PHP 应用提供服务，您只需调用其 `php-server` 命令：
 
 ```shell
 frankenphp php-server -r public/
 ```
 
-To take advantage of more powerful features supported by FrankenPHP, such as its [Laravel Octane](/docs/{{version}}/octane) integration, HTTP/3, modern compression, or the ability to package Laravel applications as standalone binaries, please consult FrankenPHP's [Laravel documentation](https://frankenphp.dev/docs/laravel/).
+要利用 FrankenPHP 支持的更强大功能，例如它提供的 [Laravel Octane](/docs/{{version}}/octane) 集成、HTTP/3、现代压缩，或将 Laravel 应用打包为独立二进制文件的能力，请查阅 FrankenPHP 的 [Laravel 文档](https://frankenphp.dev/docs/laravel/)。
 
 <a name="directory-permissions"></a>
-### Directory Permissions
+### 目录权限
 
-Laravel will need to write to the `bootstrap/cache` and `storage` directories, so you should ensure the web server process owner has permission to write to these directories.
+Laravel 需要向 `bootstrap/cache` 和 `storage` 目录写入，因此您应确保 Web 服务器进程的所有者拥有写入这些目录的权限。
 
 <a name="optimization"></a>
-## Optimization
+## 优化
 
-When deploying your application to production, there are a variety of files that should be cached, including your configuration, events, routes, and views. Laravel provides a single, convenient `optimize` Artisan command that will cache all of these files. This command should typically be invoked as part of your application's deployment process:
+将应用部署到生产环境时，有多种文件应当被缓存，包括您的配置、事件、路由和视图。Laravel 提供了一个单一且便捷的 `optimize` Artisan 命令，可以缓存所有这些文件。该命令通常应作为应用部署过程的一部分来调用：
 
 ```shell
 php artisan optimize
 ```
 
-The `optimize:clear` method may be used to remove all of the cache files generated by the `optimize` command as well as all keys in the default cache driver:
+`optimize:clear` 方法可用于移除由 `optimize` 命令生成的所有缓存文件，以及默认缓存驱动程序中的所有键：
 
 ```shell
 php artisan optimize:clear
 ```
 
-In the following documentation, we will discuss each of the granular optimization commands that are executed by the `optimize` command.
+在接下来的文档中，我们将讨论由 `optimize` 命令执行的每个细粒度优化命令。
 
 <a name="optimizing-configuration-loading"></a>
-### Caching Configuration
+### 缓存配置
 
-When deploying your application to production, you should make sure that you run the `config:cache` Artisan command during your deployment process:
+将应用部署到生产环境时，您应确保在部署过程中运行 `config:cache` Artisan 命令：
 
 ```shell
 php artisan config:cache
 ```
 
-This command will combine all of Laravel's configuration files into a single, cached file, which greatly reduces the number of trips the framework must make to the filesystem when loading your configuration values.
+该命令会将 Laravel 的所有配置文件合并为一个缓存文件，这大大减少了框架在加载配置值时对文件系统的访问次数。
 
 > [!WARNING]
-> If you execute the `config:cache` command during your deployment process, you should be sure that you are only calling the `env` function from within your configuration files. Once the configuration has been cached, the `.env` file will not be loaded and all calls to the `env` function for `.env` variables will return `null`.
+> 如果您在部署过程中执行 `config:cache` 命令，应确保只在配置文件内部调用 `env` 函数。一旦配置被缓存，`.env` 文件将不会被加载，所有对 `env` 函数的调用（用于读取 `.env` 变量）都将返回 `null`。
 
 <a name="caching-events"></a>
-### Caching Events
+### 缓存事件
 
-You should cache your application's auto-discovered event to listener mappings during your deployment process. This can be accomplished by invoking the `event:cache` Artisan command during deployment:
+在部署过程中，您应该缓存应用的自动发现的事件到监听器的映射。这可以通过在部署期间调用 `event:cache` Artisan 命令来完成：
 
 ```shell
 php artisan event:cache
 ```
 
 <a name="optimizing-route-loading"></a>
-### Caching Routes
+### 缓存路由
 
-If you are building a large application with many routes, you should make sure that you are running the `route:cache` Artisan command during your deployment process:
+如果您正在构建一个拥有许多路由的大型应用，应确保在部署过程中运行 `route:cache` Artisan 命令：
 
 ```shell
 php artisan route:cache
 ```
 
-This command reduces all of your route registrations into a single method call within a cached file, improving the performance of route registration when registering hundreds of routes.
+该命令会将您的所有路由注册缩减为缓存文件中的单个方法调用，从而在注册数百条路由时提升路由注册的性能。
 
 <a name="optimizing-view-loading"></a>
-### Caching Views
+### 缓存视图
 
-When deploying your application to production, you should make sure that you run the `view:cache` Artisan command during your deployment process:
+将应用部署到生产环境时，您应确保在部署过程中运行 `view:cache` Artisan 命令：
 
 ```shell
 php artisan view:cache
 ```
 
-This command precompiles all your Blade views so they are not compiled on demand, improving the performance of each request that returns a view.
+该命令会预编译您的所有 Blade 视图，使它们不会按需编译，从而提升每个返回视图的请求的性能。
 
 <a name="reloading-services"></a>
-## Reloading Services
+## 重新加载服务
 
 > [!NOTE]
-> When deploying to [Laravel Cloud](https://cloud.laravel.com), it is not necessary to use the `reload` command, as gracefully reloading of all services is handled automatically.
+> 部署到 [Laravel Cloud](https://cloud.laravel.com) 时，没有必要使用 `reload` 命令，因为所有服务的优雅重新加载会自动处理。
 
-After deploying a new version of your application, any long-running services such as queue workers, Laravel Reverb, or Laravel Octane should be reloaded / restarted to use the new code. Laravel provides a single `reload` Artisan command that will terminate these services:
+在部署应用的新版本之后，任何长运行的服务（例如队列 worker、Laravel Reverb 或 Laravel Octane）都应重新加载 / 重启，以使用新代码。Laravel 提供了一个单一的 `reload` Artisan 命令，它将终止这些服务：
 
 ```shell
 php artisan reload
 ```
 
-If you are not using [Laravel Cloud](https://cloud.laravel.com), you should manually configure a process monitor that can detect when your reloadable processes exit and automatically restart them.
+如果您未使用 [Laravel Cloud](https://cloud.laravel.com)，您应手动配置一个进程监视器，用于检测可重新加载的进程何时退出，并自动重启它们。
 
 <a name="debug-mode"></a>
-## Debug Mode
+## 调试模式
 
-The debug option in your `config/app.php` configuration file determines how much information about an error is actually displayed to the user. By default, this option is set to respect the value of the `APP_DEBUG` environment variable, which is stored in your application's `.env` file.
+`config/app.php` 配置文件中的 debug 选项决定了实际向用户显示多少关于错误的信息。默认情况下，该选项被设置为遵循 `APP_DEBUG` 环境变量的值，该变量存储在应用的 `.env` 文件中。
 
 > [!WARNING]
-> **In your production environment, this value should always be `false`. If the `APP_DEBUG` variable is set to `true` in production, you risk exposing sensitive configuration values to your application's end users.**
+> **在生产环境中，该值应始终为 `false`。如果 `APP_DEBUG` 变量在生产环境中被设置为 `true`，您将面临向应用最终用户暴露敏感配置值的风险。**
 
 <a name="the-health-route"></a>
-## The Health Route
+## 健康检查路由
 
-Laravel includes a built-in health check route that can be used to monitor the status of your application. In production, this route may be used to report the status of your application to an uptime monitor, load balancer, or orchestration system such as Kubernetes.
+Laravel 包含一个内置的健康检查路由，可用于监控应用的状态。在生产环境中，该路由可用于向正常运行时间监视器、负载均衡器或 Kubernetes 等编排系统报告应用的状态。
 
-By default, the health check route is served at `/up` and will return a 200 HTTP response if the application has booted without exceptions. Otherwise, a 500 HTTP response will be returned. You may configure the URI for this route in your application's `bootstrap/app` file:
+默认情况下，健康检查路由在 `/up` 提供服务，如果应用启动时没有异常，将返回 200 HTTP 响应。否则，将返回 500 HTTP 响应。您可以在应用的 `bootstrap/app` 文件中配置该路由的 URI：
 
 ```php
 ->withRouting(
@@ -235,21 +235,21 @@ By default, the health check route is served at `/up` and will return a 200 HTTP
 )
 ```
 
-When HTTP requests are made to this route, Laravel will also dispatch a `Illuminate\Foundation\Events\DiagnosingHealth` event, allowing you to perform additional health checks relevant to your application. Within a [listener](/docs/{{version}}/events) for this event, you may check your application's database or cache status. If you detect a problem with your application, you may simply throw an exception from the listener.
+当向该路由发起 HTTP 请求时，Laravel 还会分发一个 `Illuminate\Foundation\Events\DiagnosingHealth` 事件，使您能够执行与您的应用相关的额外健康检查。在该事件的 [监听器](/docs/{{version}}/events) 中，您可以检查应用的数据库或缓存状态。如果您检测到应用存在问题，只需从监听器中抛出异常即可。
 
 <a name="deploying-with-cloud-or-forge"></a>
-## Deploying With Laravel Cloud or Forge
+## 使用 Laravel Cloud 或 Forge 部署
 
 <a name="laravel-cloud"></a>
 #### Laravel Cloud
 
-If you would like a fully-managed, auto-scaling deployment platform tuned for Laravel, check out [Laravel Cloud](https://cloud.laravel.com). Laravel Cloud is a robust deployment platform for Laravel, offering managed compute, databases, caches, and object storage.
+如果您希望获得一个为 Laravel 调优的全托管、自动扩缩容部署平台，请查看 [Laravel Cloud](https://cloud.laravel.com)。Laravel Cloud 是一个面向 Laravel 的健壮部署平台，提供托管计算、数据库、缓存和对象存储。
 
-Launch your Laravel application on Cloud and fall in love with the scalable simplicity. Laravel Cloud is fine-tuned by Laravel's creators to work seamlessly with the framework so you can keep writing your Laravel applications exactly like you're used to.
+在 Cloud 上启动您的 Laravel 应用，爱上可扩展的简洁性。Laravel Cloud 由 Laravel 的创造者精心调优，可与框架无缝协作，让您可以像往常一样编写您的 Laravel 应用。
 
 <a name="laravel-forge"></a>
 #### Laravel Forge
 
-If you prefer to manage your own servers but aren't comfortable configuring all of the various services needed to run a robust Laravel application, [Laravel Forge](https://forge.laravel.com) is a VPS server management platform for Laravel applications.
+如果您更愿意管理自己的服务器，但又不太熟悉为运行一个健壮的 Laravel 应用所需的各种服务的配置，[Laravel Forge](https://forge.laravel.com) 是一个面向 Laravel 应用的 VPS 服务器管理平台。
 
-Laravel Forge can create servers on various infrastructure providers such as DigitalOcean, Linode, AWS, and more. In addition, Forge installs and manages all of the tools needed to build robust Laravel applications, such as Nginx, MySQL, Redis, Memcached, Beanstalk, and more.
+Laravel Forge 可以在各种基础设施提供者（如 DigitalOcean、Linode、AWS 等）上创建服务器。此外，Forge 会安装并管理构建健壮 Laravel 应用所需的所有工具，例如 Nginx、MySQL、Redis、Memcached、Beanstalk 等等。
