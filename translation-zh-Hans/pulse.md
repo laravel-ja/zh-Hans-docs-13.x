@@ -231,7 +231,7 @@ public function boot(): void
 
 默认情况下，慢查询按 SQL 查询（不含绑定）及其发生位置进行分组，但如果你希望仅按 SQL 查询分组，可以选择不捕获位置。
 
-如果你因极大的 SQL 查询需要语法高亮而遇到渲染性能问题，可以通过添加 `without-highlighting` prop 来禁用高亮：
+如果你因极大的 SQL 查询会被语法高亮而遇到渲染性能问题，可以通过添加 `without-highlighting` prop 来禁用高亮：
 
 ```blade
 <livewire:pulse.slow-queries without-highlighting />
@@ -240,7 +240,7 @@ public function boot(): void
 有关更多信息，请参阅[慢查询记录器](#slow-queries-recorder)文档。
 
 <a name="slow-outgoing-requests-card"></a>
-#### 慢速出站请求
+#### 慢出站请求
 
 `<livewire:pulse.slow-outgoing-requests />` 卡片显示使用 Laravel [HTTP 客户端](/docs/{{version}}/http-client)发出且超过所配置阈值的出站请求，默认阈值为 1,000 毫秒。
 
@@ -263,16 +263,16 @@ php artisan pulse:check
 ```
 
 > [!NOTE]
-> 要使 `pulse:check` 进程永久在后台运行，你应使用诸如 Supervisor 之类的进程监控器来确保该命令不会停止运行。
+> 要使 `pulse:check` 进程永久在后台运行，你应使用诸如 Supervisor 之类的进程监视器来确保该命令不会停止运行。
 
-由于 `pulse:check` 命令是一个长生命周期进程，如果不重新启动，它将无法感知代码库的更改。你应在应用程序的部署过程中调用 `pulse:restart` 命令来优雅地重启该命令：
+由于 `pulse:check` 命令是一个长运行进程，如果不重新启动，它将无法感知代码库的更改。你应在应用程序的部署过程中调用 `pulse:restart` 命令来优雅地重启该命令：
 
 ```shell
 php artisan pulse:restart
 ```
 
 > [!NOTE]
-> Pulse 使用[缓存](/docs/{{version}}/cache)来存储重启信号，因此在使用此功能之前，你应验证已为应用程序正确配置了缓存驱动。
+> Pulse 使用[缓存](/docs/{{version}}/cache)来存储重启信号，因此在使用此功能之前，你应验证已为应用程序正确配置了缓存驱动程序。
 
 <a name="recorders"></a>
 ### 记录器
@@ -284,7 +284,7 @@ php artisan pulse:restart
 
 `CacheInteractions` 记录器捕获应用程序中发生的[缓存](/docs/{{version}}/cache)命中和未命中信息，以便显示在[缓存](#cache-card)卡片上。
 
-你可以选择性地调整[采样率](#sampling)和被忽略的键模式。
+你可以选择调整[采样率](#sampling)和被忽略的键模式。
 
 你还可以配置键分组，以便将相似的键分组为单个条目。例如，你可能希望从缓存相同类型信息的键中移除唯一 ID。分组使用正则表达式来对键的部分内容进行“查找并替换”。配置文件中包含了一个示例：
 
@@ -483,9 +483,9 @@ PULSE_DB_CONNECTION=pulse
 ### Redis 摄入
 
 > [!WARNING]
-> Redis 摄入需要 Redis 6.2 或更高版本，并且需要将 `phpredis` 或 `predis` 作为应用程序配置的 Redis 客户端驱动。
+> Redis 摄入需要 Redis 6.2 或更高版本，并且需要将 `phpredis` 或 `predis` 作为应用程序配置的 Redis 客户端驱动程序。
 
-默认情况下，Pulse 会在 HTTP 响应发送给客户端或任务处理完成后，将条目直接存储到[已配置的数据库连接](#using-a-different-database)；但是，你也可以使用 Pulse 的 Redis 摄入驱动将条目发送到 Redis 流。可以通过配置 `PULSE_INGEST_DRIVER` 环境变量来启用此功能：
+默认情况下，Pulse 会在 HTTP 响应发送给客户端或任务处理完成后，将条目直接存储到[已配置的数据库连接](#using-a-different-database)；但是，你也可以使用 Pulse 的 Redis 摄入驱动程序将条目发送到 Redis 流。可以通过配置 `PULSE_INGEST_DRIVER` 环境变量来启用此功能：
 
 ```ini
 PULSE_INGEST_DRIVER=redis
@@ -498,7 +498,7 @@ PULSE_REDIS_CONNECTION=pulse
 ```
 
 > [!WARNING]
-> 使用 Redis 摄入驱动时，如果适用，你的 Pulse 安装应始终使用与由 Redis 驱动的队列不同的 Redis 连接。
+> 使用 Redis 摄入驱动程序时，如果适用，你的 Pulse 安装应始终使用与由 Redis 驱动的队列不同的 Redis 连接。
 
 使用 Redis 摄入时，你需要运行 `pulse:work` 命令来监视流并将条目从 Redis 移入 Pulse 的数据库表中。
 
@@ -507,7 +507,7 @@ php artisan pulse:work
 ```
 
 > [!NOTE]
-> 要使 `pulse:work` 进程永久在后台运行，你应使用诸如 Supervisor 之类的进程监控器来确保 Pulse worker 不会停止运行。
+> 要使 `pulse:work` 进程永久在后台运行，你应使用诸如 Supervisor 之类的进程监视器来确保 Pulse worker 不会停止运行。
 
 由于 `pulse:work` 命令是一个长生命周期进程，如果不重新启动，它将无法感知代码库的更改。你应在应用程序的部署过程中调用 `pulse:restart` 命令来优雅地重启该命令：
 
@@ -516,7 +516,7 @@ php artisan pulse:restart
 ```
 
 > [!NOTE]
-> Pulse 使用[缓存](/docs/{{version}}/cache)来存储重启信号，因此在使用此功能之前，你应验证已为应用程序正确配置了缓存驱动。
+> Pulse 使用[缓存](/docs/{{version}}/cache)来存储重启信号，因此在使用此功能之前，你应验证已为应用程序正确配置了缓存驱动程序。
 
 <a name="sampling"></a>
 ### 采样

@@ -47,7 +47,7 @@
     - [退款交易](#refunding-transactions)
     - [贷记交易](#crediting-transactions)
 - [交易](#transactions)
-    - [过去和未来的付款](#past-and-upcoming-payments)
+    - [过往和即将到来的付款](#past-and-upcoming-payments)
 - [测试](#testing)
 
 <a name="introduction"></a>
@@ -100,7 +100,7 @@ php artisan migrate
 PADDLE_SANDBOX=true
 ```
 
-完成应用程序开发后，你可以[申请 Paddle 供应商账户](https://paddle.com)。在应用程序投入生产之前，Paddle 需要批准你应用程序的域名。
+完成应用程序开发后，你可以[申请 Paddle 供应商账户](https://paddle.com)。在应用程序投入生产之前，Paddle 需要批准你的应用程序的域名。
 
 <a name="configuration"></a>
 ## 配置
@@ -119,7 +119,7 @@ class User extends Authenticatable
 }
 ```
 
-如果你拥有不是用户的可计费实体，你也可以将该 trait 添加到这些类：
+如果你的可计费实体不是用户，你也可以将该 trait 添加到这些类：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -144,7 +144,7 @@ PADDLE_WEBHOOK_SECRET="your-paddle-webhook-secret"
 PADDLE_SANDBOX=true
 ```
 
-当你使用 [Paddle 的 Sandbox 环境](#paddle-sandbox)时，应将 `PADDLE_SANDBOX` 环境变量设置为 `true`。如果你将应用程序部署到生产环境并使用 Paddle 的实时供应商环境，则应将 `PADDLE_SANDBOX` 变量设置为 `false`。
+当你使用 [Paddle 的 Sandbox 环境](#paddle-sandbox)时，应将 `PADDLE_SANDBOX` 环境变量设置为 `true`。如果你将应用程序部署到生产环境并使用 Paddle 的线上供应商环境，则应将 `PADDLE_SANDBOX` 变量设置为 `false`。
 
 `PADDLE_RETAIN_KEY` 是可选的，只有当你将 Paddle 与 [Retain](https://developer.paddle.com/concepts/retain/overview) 一起使用时才需要设置。
 
@@ -229,7 +229,7 @@ Route::get('/buy', function (Request $request) {
 
 如你在上例中所见，我们将使用 Cashier 提供的 `checkout` 方法创建一个 checkout 对象，以便针对给定的“价格标识符”向客户展示 Paddle Checkout Overlay。使用 Paddle 时，“价格”指的是[为特定产品定义的价格](https://developer.paddle.com/build/products/create-products-prices)。
 
-如有必要，`checkout` 方法会自动在 Paddle 中创建客户，并将该 Paddle 客户记录关联到你应用程序数据库中相应的用户。完成 checkout 会话后，客户将被重定向到一个专用的成功页面，你可以在该页面中向客户显示信息性消息。
+如有必要，`checkout` 方法会自动在 Paddle 中创建客户，并将该 Paddle 客户记录关联到你的应用程序数据库中相应的用户。完成 checkout 会话后，客户将被重定向到一个专用的成功页面，你可以在该页面中向客户显示信息性消息。
 
 在 `buy` 视图中，我们将包含一个用于显示 Checkout Overlay 的按钮。Cashier Paddle 附带了 `paddle-button` Blade 组件；不过，你也可以[手动渲染覆盖层 checkout](#manually-rendering-an-overlay-checkout)：
 
@@ -265,7 +265,7 @@ Route::get('/cart/{cart}/checkout', function (Request $request, Cart $cart) {
 })->name('checkout');
 ```
 
-如你在上例中所见，当用户开始 checkout 流程时，我们会将购物车 / 订单关联的所有 Paddle 价格标识符提供给 `checkout` 方法。当然，你的应用程序负责在客户添加商品时将这些项目与“购物车”或订单关联起来。我们还通过 `customData` 方法将订单的 ID 提供给 Paddle Checkout Overlay。
+如你在上例中所见，当用户开始 checkout 流程时，我们会将购物车 / 订单关联的所有 Paddle 价格标识符提供给 `checkout` 方法。当然，你的应用程序负责在客户添加商品时将这些商品与“购物车”或订单关联起来。我们还通过 `customData` 方法将订单的 ID 提供给 Paddle Checkout Overlay。
 
 当然，当客户完成 checkout 流程后，你可能希望将该订单标记为“完成”。为此，你可以监听由 Paddle 分发并由 Cashier 以事件形式触发的 webhook，以便将订单信息存储到数据库中。
 
@@ -441,7 +441,7 @@ Route::put('/subscription/cancel', function (Request $request, $price) {
 <a name="checkout-sessions"></a>
 ## Checkout 会话
 
-向客户收费的大多数操作都是通过 Paddle 的 [Checkout Overlay 小部件](https://developer.paddle.com/build/checkout/build-overlay-checkout)执行“checkout”，或者利用[内嵌 checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout)来完成的。
+大多数向客户收费的操作都是使用“checkout”通过 Paddle 的 [Checkout Overlay 小部件](https://developer.paddle.com/build/checkout/build-overlay-checkout)或[内嵌 checkout](https://developer.paddle.com/build/checkout/build-branded-inline-checkout)来完成的。
 
 在使用 Paddle 处理 checkout 支付之前，你应该在 Paddle checkout 设置仪表板中定义应用程序的[默认支付链接](https://developer.paddle.com/build/transactions/default-payment-link#set-default-link)。
 
@@ -586,7 +586,7 @@ $options['settings']['frameInitialHeight'] = 366;
 <a name="guest-checkouts"></a>
 ### 访客 Checkout
 
-有时，你可能需要为不需要在你的应用程序中拥有账户的用户创建 checkout 会话。为此，你可以使用 `guest` 方法：
+有时，你可能需要为没有你的应用程序账户的用户创建 checkout 会话。为此，你可以使用 `guest` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -730,7 +730,7 @@ $user = Cashier::findBillable($customerId);
 $customer = $user->createAsCustomer();
 ```
 
-将返回一个 `Laravel\Paddle\Customer` 实例。在 Paddle 中创建客户后，你可以在以后的日期开始订阅。你可以提供一个可选的 `$options` 数组，以传入 [Paddle API 支持的任何其他客户创建参数](https://developer.paddle.com/api-reference/customers/create-customer)：
+将返回一个 `Laravel\Paddle\Customer` 实例。在 Paddle 中创建客户后，你可以在日后开始订阅。你可以提供一个可选的 `$options` 数组，以传入 [Paddle API 支持的任何其他客户创建参数](https://developer.paddle.com/api-reference/customers/create-customer)：
 
 ```php
 $customer = $user->createAsCustomer($options);
@@ -832,7 +832,7 @@ if ($user->subscription()->onTrial()) {
 }
 ```
 
-`subscribedToPrice` 方法可用于根据给定的 Paddle 价格 ID 判断用户是否订阅了给定的计划。在本例中，我们将判断用户的 `default` 订阅是否主动订阅了该月度价格：
+`subscribedToPrice` 方法可用于根据给定的 Paddle 价格 ID 判断用户是否订阅了给定的计划。在本例中，我们将判断用户的 `default` 订阅是否处于有效订阅状态并订阅了该月度价格：
 
 ```php
 if ($user->subscribedToPrice($monthly = 'pri_123', 'default')) {
@@ -1070,7 +1070,7 @@ Route::post('/user/subscribe', function (Request $request) {
 });
 ```
 
-在上例中，客户的两个价格将附加到其 `default` 订阅上。这两个价格将分别在各自的计费间隔计费。如有必要，你可以传递一个键 / 值对的关联数组来为每个价格指定特定数量：
+在上例中，客户将有两个价格附加到其 `default` 订阅上。这两个价格将分别在各自的计费间隔计费。如有必要，你可以传递一个键 / 值对的关联数组来为每个价格指定特定数量：
 
 ```php
 $user = User::find(1);
@@ -1251,7 +1251,7 @@ if ($user->hasExpiredTrial()) {
 }
 ```
 
-要判断用户是否针对特定订阅类型处于试用中，可以将类型提供给 `onTrial` 或 `hasExpiredTrial` 方法：
+要判断用户是否针对特定订阅类型处于试用中，可以向 `onTrial` 或 `hasExpiredTrial` 方法传入类型：
 
 ```php
 if ($user->onTrial('default')) {
@@ -1266,7 +1266,7 @@ if ($user->hasExpiredTrial('default')) {
 <a name="without-payment-method-up-front"></a>
 ### 无需预先提供支付方式
 
-如果你希望在不预先收集用户支付方式信息的情况下提供试用期，可以将附加到用户的客户记录上的 `trial_ends_at` 列设置为你期望的试用结束日期。这通常在用户注册期间完成：
+如果你希望在不预先收集用户支付方式信息的情况下提供试用期，可以将与你的用户关联的客户记录上的 `trial_ends_at` 列设置为你期望的试用结束日期。这通常在用户注册期间完成：
 
 ```php
 use App\Models\User;
@@ -1310,7 +1310,7 @@ if ($user->onTrial('default')) {
 }
 ```
 
-如果你想专门了解用户处于“通用”试用期内且尚未创建实际订阅，可以使用 `onGenericTrial` 方法：
+如果你想确切知道用户是否处于“通用”试用期内且尚未创建实际订阅，可以使用 `onGenericTrial` 方法：
 
 ```php
 if ($user->onGenericTrial()) {
@@ -1338,7 +1338,7 @@ $user->subscription()->activate();
 
 Paddle 可以通过 webhook 向你的应用程序通知各种事件。默认情况下，Cashier 服务提供者会注册一条指向 Cashier webhook 控制器的路由。该控制器将处理所有传入的 webhook 请求。
 
-默认情况下，该控制器会自动处理失败收费次数过多的订阅的取消、订阅更新以及支付方式变更；不过，正如我们马上将看到的，你可以扩展该控制器以处理你想要的任何 Paddle webhook 事件。
+默认情况下，该控制器会自动取消收费失败次数过多的订阅，并处理订阅更新以及支付方式变更；不过，正如我们马上将看到的，你可以扩展该控制器以处理你想要的任何 Paddle webhook 事件。
 
 为确保你的应用程序能够处理 Paddle webhook，请务必[在 Paddle 控制面板中配置 webhook URL](https://vendors.paddle.com/notifications-v2)。默认情况下，Cashier 的 webhook 控制器响应 `/paddle/webhook` URL 路径。你应该在 Paddle 控制面板中启用的所有 webhook 的完整列表如下：
 
@@ -1455,7 +1455,7 @@ Route::get('/buy', function (Request $request) {
 </x-paddle-button>
 ```
 
-checkout 会话具有 `customData` 方法，允许你将任何自定义数据传递给底层交易的创建。请查阅 [Paddle 文档](https://developer.paddle.com/build/transactions/custom-data)，以了解更多关于传递自定义数据时可用的选项：
+checkout 会话具有 `customData` 方法，允许你在创建底层交易时传入任意自定义数据。请查阅 [Paddle 文档](https://developer.paddle.com/build/transactions/custom-data)，以了解更多关于传递自定义数据时可用的选项：
 
 ```php
 $checkout = $user->checkout('pri_tshirt')
@@ -1525,7 +1525,7 @@ $user = User::find(1);
 $transactions = $user->transactions;
 ```
 
-交易代表你产品和购买的付款，并附有发票。只有已完成的交易才会存储在你的应用程序数据库中。
+交易代表对你的产品和购买的付款，并附有发票。只有已完成的交易才会存储在你的应用程序数据库中。
 
 在为客户列出交易时，你可以使用交易实例的方法显示相关的支付信息。例如，你可能希望将每笔交易列在表格中，使用户可以轻松下载任何发票：
 

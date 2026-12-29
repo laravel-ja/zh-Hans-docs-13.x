@@ -28,7 +28,7 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel Head](https://github.com/laravel/head) 提供了一个流畅 API，用于管理应用程序的文档 `<head>` 元素，包括标题和 meta 标签、Open Graph 元数据、规范 URL、robots 指令、性能提示以及结构化数据。它适用于 Blade、Livewire 和 Inertia。
+[Laravel Head](https://github.com/laravel/head) 提供了流畅的 API，用于管理应用程序的文档 `<head>` 元素，包括标题和 meta 标签、Open Graph 元数据、规范 URL、robots 指令、性能提示以及结构化数据。它适用于 Blade、Livewire 和 Inertia。
 
 <a name="installation"></a>
 ## 安装
@@ -71,7 +71,7 @@ Head::title($post->title)
 <a name="resolution-precedence"></a>
 ## 解析优先级
 
-页面元数据从五个层解析，按优先级从低到高列出：
+页面元数据由五个层级解析而来，按优先级从低到高列出：
 
 1. 页面默认值
 2. 路由组元数据
@@ -159,7 +159,7 @@ Route::singleton('profile', ProfileController::class)->withHead(
 
 `withHead` 方法通过 Laravel 原生的路由元数据 API 存储普通数组。它等价于调用 `metadata` 方法并将属性嵌套在 `head` 键下，因此该元数据仍与缓存的路由兼容。
 
-命名参数被有意限制为 Laravel Head 内置的路由属性，以便编辑器和静态分析能够捕获拼写错误的名称。由自定义标签构建器注册的路由属性可以通过 `extensions` 传递：
+命名参数有意仅限于 Laravel Head 内置的路由属性，以便编辑器和静态分析能够捕获拼写错误的名称。由自定义标签构建器注册的路由属性可以通过 `extensions` 传递：
 
 ```php
 Route::get('/article', ArticleController::class)->withHead(
@@ -190,7 +190,7 @@ Route::get('/article', ArticleController::class)->withHead(
 <a name="runtime-metadata"></a>
 ### 运行时元数据
 
-当某个值直到请求到达时才确定（例如正在查看的文章的标题）时，你可以在运行时设置它：
+如果某个值要等到请求到达时才能确定（例如正在查看的文章的标题），你可以在运行时设置它：
 
 ```php
 use Laravel\Head\Facades\Head;
@@ -203,7 +203,7 @@ public function __invoke(Post $post): Response
 }
 ```
 
-通过 `Head` 门面进行的运行时调用会为依赖请求的数据覆盖路由元数据。控制器和操作是进行这些调用最常见的位置：
+对于依赖请求的数据，通过 `Head` 门面进行的运行时调用会覆盖路由元数据。控制器和操作是进行这些调用最常见的位置：
 
 ```php
 use App\Models\Post;
@@ -270,7 +270,7 @@ public function boot(): void
 }
 ```
 
-`defaults` 和 `status` 方法也接受与 `Head::defaults()` 使用的相同的流畅构建器回调：
+`defaults` 和 `status` 方法也接受 `Head::defaults()` 所使用的同一种流畅构建器回调：
 
 ```php
 use Laravel\Head\ErrorPages;
@@ -323,7 +323,7 @@ Head::og(
 );
 ```
 
-`og(image: ...)` 和 `ogImage(...)` 调用会写入相同的底层图像列表，因此你可以使用在调用处更具表现力的任一种形式。对于自定义 Open Graph 扩展（例如产品或文章属性），你可以使用 [`meta`](#custom-tags) 方法。
+`og(image: ...)` 和 `ogImage(...)` 调用会写入相同的底层图像列表，因此你可以根据调用处的表达需要选择任一种形式。对于自定义 Open Graph 扩展（例如产品或文章属性），你可以使用 [`meta`](#custom-tags) 方法。
 
 > [!NOTE]
 > 文档 `title` 和 `description` 会自动填充缺失的 `og:title` 和 `og:description` 值。
@@ -402,7 +402,7 @@ Head::twitter(title: $post->social_title)
 Head::themeColor('#0f172a');
 ```
 
-这会渲染 `<meta name="theme-color">` 标签。对于媒体特定的主题颜色，你可以使用 `Media` 枚举：
+这会渲染 `<meta name="theme-color">` 标签。对于针对特定媒体的主题颜色，你可以使用 `Media` 枚举：
 
 ```php
 use Laravel\Head\Enums\Media;
@@ -484,14 +484,14 @@ Head::pwa(
 );
 ```
 
-这会渲染应用程序名称、Web 应用清单链接和 iOS 独立模式元数据。如果提供了主题颜色、Apple 状态栏样式和 Apple 触摸图标，也会一并渲染。创建 Web 应用清单并注册 service worker 仍是你应用程序的责任。
+这会渲染应用程序名称、Web 应用清单链接和 iOS 独立模式元数据。如果提供了主题颜色、Apple 状态栏样式和 Apple 触摸图标，也会一并渲染。创建 Web 应用清单并注册 service worker 仍需要由你的应用程序负责。
 
 你可以在默认值或运行时元数据中使用 `pwa` 方法。路由元数据支持上面显示的各个属性。
 
 <a name="performance-and-discovery"></a>
 ## 性能与发现
 
-Laravel Head 渲染性能提示、分页链接、区域设置替代项和 feed 发现：
+Laravel Head 渲染性能提示、分页链接、不同区域设置的替代链接以及 feed 发现：
 
 ```php
 Head::preload(asset('fonts/inter.woff2'), as: 'font', crossorigin: true)
@@ -661,7 +661,7 @@ Head::schema(
 
 Laravel Head 会将页面元数据解析为当前响应的标签。这些标签的渲染方式取决于你的应用程序技术栈。
 
-HTML 渲染器为 `@head` 指令以及 Laravel Head 通过 `head` prop 与 Inertia 共享的已渲染元素提供支持。数组渲染器为需要将解析后元数据作为结构化数据的应用程序提供 `Head::toArray()` 支持。
+HTML 渲染器负责生成 `@head` 指令以及 Laravel Head 通过 `head` prop 与 Inertia 共享的已渲染元素。数组渲染器负责支撑 `Head::toArray()`，供需要将解析后元数据作为结构化数据的应用程序使用。
 
 <a name="blade"></a>
 ### Blade
@@ -717,7 +717,7 @@ Livewire 应用程序在其文档布局中使用相同的 `@head` 指令：
 </html>
 ```
 
-安装 Inertia 后，Laravel Head 会自动将页面管理的 head 作为已渲染元素字符串数组，共享到每个页面对象的 `head` prop 下：
+安装 Inertia 后，Laravel Head 会自动将页面管理的 head 以已渲染元素字符串数组的形式，共享为每个页面对象上的 `head` prop：
 
 ```json
 {
@@ -739,9 +739,9 @@ createInertiaApp({
 });
 ```
 
-每个页面管理的元素都有一个稳定的 `data-inertia` 键。`@head` 指令渲染初始文档，之后 Inertia 会接管这些元素，并在标准访问、[即时访问](https://inertiajs.com/docs/v3/the-basics/instant-visits) 以及后退和前进导航期间保持它们同步。这些元素存在于初始 HTML 响应中，因此爬虫和链接预览机器人无需执行 JavaScript 即可读取它们。无需客户端 `<Head>` 组件。
+每个由页面管理的元素都有一个稳定的 `data-inertia` 键。`@head` 指令渲染初始文档，之后 Inertia 会接管这些元素，并在标准访问、[即时访问](https://inertiajs.com/docs/v3/the-basics/instant-visits) 以及后退和前进导航期间保持它们同步。这些元素存在于初始 HTML 响应中，因此爬虫和链接预览机器人无需执行 JavaScript 即可读取它们。无需客户端 `<Head>` 组件。
 
-无论是否使用[服务器端渲染（SSR）](https://inertiajs.com/docs/v3/advanced/server-side-rendering)，这都适用。如果你的应用程序有单独的 SSR 入口点，请在那里也启用 `serverHead`。Laravel Head 会自动在 `@head` 和 `<x-inertia::head />` 之间对页面管理的元素去重（无论它们的顺序如何），同时保留由 JavaScript SSR 生成的其他 head 元素。
+无论是否使用[服务器端渲染（SSR）](https://inertiajs.com/docs/v3/advanced/server-side-rendering)，这都适用。如果你的应用程序有单独的 SSR 入口点，请在那里也启用 `serverHead`。Laravel Head 会自动在 `@head` 和 `<x-inertia::head />` 之间对由页面管理的元素去重（无论它们的顺序如何），同时保留由 JavaScript SSR 生成的其他 head 元素。
 
 > [!NOTE]
 > 将 Laravel Head 添加到现有 Inertia 应用程序时，请从 `resources/js/app.tsx` 和 `resources/js/ssr.tsx` 中移除任何标题回调，以便 Laravel Head 可以管理最终的文档标题，并将由 Inertia 的 [`<Head>` 组件](https://inertiajs.com/docs/v3/the-basics/title-and-meta) 管理的标签迁移到 Laravel Head，以免两者定义同一个元素。
@@ -780,6 +780,6 @@ Head::inertiaGlobals(function (HeadBuilder $head) {
 });
 ```
 
-Inertia 全局项会从 `head` prop 中排除，渲染时不带 `data-inertia` 所有权属性，并且在首次响应后永不再更新。这些全局项适用于稳定的浏览器提示，例如 viewport、配色方案、favicon、触摸图标和清单。如果标签是页面特定的、与 SEO 相关的或之后可能被覆盖，请将其放入 `defaults`、路由元数据或运行时元数据中。
+Inertia 全局项会从 `head` prop 中排除，渲染时不带 `data-inertia` 归属属性，并且在首次响应后永不再更新。这些全局项适用于稳定的浏览器提示，例如 viewport、配色方案、favicon、触摸图标和清单。如果标签是页面特定的、与 SEO 相关的或之后可能被覆盖，请将其放入 `defaults`、路由元数据或运行时元数据中。
 
 需要将解析后的元数据作为结构化数据（而非已渲染标签）的应用程序可以调用 `Head::toArray()`。返回的数据包括标题、Open Graph 值、JSON-LD schema 以及其他解析后的元数据。

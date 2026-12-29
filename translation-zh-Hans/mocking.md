@@ -16,7 +16,7 @@ Laravel 开箱即用地提供了用于模拟事件、任务和其他门面的有
 <a name="mocking-objects"></a>
 ## 模拟对象
 
-当模拟一个将通过 Laravel 的[服务容器](/docs/{{version}}/container)注入到你应用程序中的对象时，你需要以 `instance` 绑定的形式将模拟实例绑定到容器中。这会指示容器使用你对该对象的模拟实例，而不是自行构造该对象：
+当模拟一个将通过 Laravel 的[服务容器](/docs/{{version}}/container)注入到你应用程序中的对象时，你需要以 `instance` 绑定的形式将模拟实例绑定到容器中。这会让容器使用你对该对象的模拟实例，而不是自行构造该对象：
 
 ```php tab=Pest
 use App\Service;
@@ -49,7 +49,7 @@ public function test_something_can_be_mocked(): void
 }
 ```
 
-为了让这更加便捷，你可以使用 Laravel 基础测试用例类提供的 `mock` 方法。例如，以下示例与上面的示例等效：
+为了更加方便，你可以使用 Laravel 基础测试用例类提供的 `mock` 方法。例如，以下示例与上面的示例等效：
 
 ```php
 use App\Service;
@@ -86,7 +86,7 @@ $spy->shouldHaveReceived('process');
 <a name="mocking-facades"></a>
 ## 模拟门面
 
-与传统的静态方法调用不同，[门面](/docs/{{version}}/facades)（包括[实时门面](/docs/{{version}}/facades#real-time-facades)）是可以被模拟的。与传统的静态方法相比，这带来了巨大的优势，并且赋予你与使用传统依赖注入时相同的可测试性。在测试时，你常常可能希望模拟某个控制器中对 Laravel 门面的调用。例如，考虑以下控制器动作：
+与传统的静态方法调用不同，[门面](/docs/{{version}}/facades)（包括[实时门面](/docs/{{version}}/facades#real-time-facades)）是可以被模拟的。与传统的静态方法相比，这带来了巨大的优势，并且赋予你与使用传统依赖注入时相同的可测试性。在测试时，你可能经常希望模拟某个控制器中对 Laravel 门面的调用。例如，考虑以下控制器动作：
 
 ```php
 <?php
@@ -111,7 +111,7 @@ class UserController extends Controller
 }
 ```
 
-我们可以模拟对 `Cache` 门面的调用，方法是使用 `expects` 方法，它会返回一个 [Mockery](https://github.com/padraic/mockery) 模拟实例。由于门面实际上是由 Laravel [服务容器](/docs/{{version}}/container)解析和管理的，因此它们比典型的静态类具有高得多的可测试性。例如，让我们来模拟对 `Cache` 门面的 `get` 方法的调用：
+我们可以使用 `expects` 方法来模拟对 `Cache` 门面的调用，它会返回一个 [Mockery](https://github.com/padraic/mockery) 模拟实例。由于门面实际上是由 Laravel [服务容器](/docs/{{version}}/container)解析和管理的，因此它们比典型的静态类具有高得多的可测试性。例如，让我们来模拟对 `Cache` 门面的 `get` 方法的调用：
 
 ```php tab=Pest
 <?php

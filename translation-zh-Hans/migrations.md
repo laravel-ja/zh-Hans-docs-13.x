@@ -27,7 +27,7 @@
 <a name="introduction"></a>
 ## 简介
 
-迁移就像是数据库的版本控制，允许你的团队定义和共享应用程序的数据库 schema 定义。如果你曾经在从源代码控制中拉取更改后，不得不让队友手动向其本地数据库 schema 添加列，那么你就遇到了数据库迁移所解决的问题。
+迁移就像是数据库的版本控制，允许你的团队定义和共享应用程序的数据库 schema 定义。如果你曾经在从源代码管理中拉取更改后，不得不让队友手动向其本地数据库 schema 添加列，那么你就遇到了数据库迁移所解决的问题。
 
 Laravel 的 `Schema` [门面](/docs/{{version}}/facades)提供与数据库无关的支持，用于在 Laravel 支持的所有数据库系统上创建和操作表。通常，迁移会使用此门面来创建和修改数据库表和列。
 
@@ -59,16 +59,16 @@ php artisan schema:dump
 php artisan schema:dump --prune
 ```
 
-当你执行此命令时，Laravel 会在应用程序的 `database/schema` 目录中写入一个“schema”文件。schema 文件的名称将对应于数据库连接。现在，当你尝试迁移数据库且尚未执行其他任何迁移时，Laravel 将首先执行你所使用的数据库连接的 schema 文件中的 SQL 语句。执行 schema 文件的 SQL 语句后，Laravel 将执行不属于 schema 转储的任何剩余迁移。
+当你执行此命令时，Laravel 会在应用程序的 `database/schema` 目录中写入一个“schema”文件。schema 文件的名称将对应于数据库连接。现在，当你尝试迁移数据库且尚未执行其他任何迁移时，Laravel 将首先执行你所使用的数据库连接的 schema 文件中的 SQL 语句。执行 schema 文件的 SQL 语句后，Laravel 将执行 schema 转储之外的所有剩余迁移。
 
-如果应用程序的测试使用的数据库连接与你在本地开发期间通常使用的连接不同，则应确保使用该数据库连接转储了 schema 文件，以便测试能够构建数据库。你可能希望在转储你在本地开发期间通常使用的数据库连接之后执行此操作：
+如果应用程序的测试使用的数据库连接与你在本地开发期间通常使用的连接不同，则应确保使用该数据库连接转储了 schema 文件，以便测试能够构建数据库。你可能希望在转储本地开发期间常用的数据库连接的 schema 文件之后执行此操作：
 
 ```shell
 php artisan schema:dump
 php artisan schema:dump --database=testing --prune
 ```
 
-你应该将数据库 schema 文件提交到源代码控制中，以便团队中的其他新开发者可以快速创建应用程序的初始数据库结构。
+你应该将数据库 schema 文件提交到源代码管理中，以便团队中的其他新开发者可以快速创建应用程序的初始数据库结构。
 
 > [!WARNING]
 > 迁移压缩仅适用于 MariaDB、MySQL、PostgreSQL 和 SQLite 数据库，并使用数据库的命令行客户端。
@@ -76,9 +76,9 @@ php artisan schema:dump --database=testing --prune
 <a name="migration-structure"></a>
 ## 迁移结构
 
-迁移类包含两个方法：`up` 和 `down`。`up` 方法用于向数据库添加新表、列或索引，而 `down` 方法应反转 `up` 方法执行的操作。
+迁移类包含两个方法：`up` 和 `down`。`up` 方法用于向数据库添加新表、列或索引，而 `down` 方法应撤销 `up` 方法执行的操作。
 
-在这两个方法中，你都可以使用 Laravel schema 构建器来富有表现力地创建和修改表。要了解 `Schema` 构建器上可用的所有方法，[请查看其文档](#creating-tables)。例如，以下迁移会创建一个 `flights` 表：
+在这两个方法中，你都可以使用 Laravel 的 schema 构建器来直观地创建和修改表。要了解 `Schema` 构建器上可用的所有方法，[请查看其文档](#creating-tables)。例如，以下迁移会创建一个 `flights` 表：
 
 ```php
 <?php
@@ -161,13 +161,13 @@ public function shouldRun(): bool
 php artisan migrate
 ```
 
-如果你想查看哪些迁移已经运行、哪些仍处于待定状态，可以使用 `migrate:status` Artisan 命令：
+如果你想查看哪些迁移已经运行、哪些尚未运行，可以使用 `migrate:status` Artisan 命令：
 
 ```shell
 php artisan migrate:status
 ```
 
-如果你为 `migrate` 命令提供 `--step` 选项，该命令会将每个迁移作为其自己的批次运行，从而允许你稍后使用 `migrate:rollback` 命令回滚单个迁移：
+如果你为 `migrate` 命令提供 `--step` 选项，该命令会将每个迁移作为单独的批次运行，从而允许你稍后使用 `migrate:rollback` 命令回滚单个迁移：
 
 ```shell
 php artisan migrate --step
@@ -184,7 +184,7 @@ php artisan migrate --pretend
 
 如果你将应用程序部署在多台服务器上，并在部署过程中运行迁移，你可能不希望两台服务器同时尝试迁移数据库。为避免这种情况，你可以在调用 `migrate` 命令时使用 `isolated` 选项。
 
-提供 `isolated` 选项后，Laravel 会在尝试运行迁移之前使用应用程序的缓存驱动获取原子锁。在该锁被持有时，所有其他运行 `migrate` 命令的尝试都将不会执行；但是，该命令仍将以成功的退出状态码退出：
+提供 `isolated` 选项后，Laravel 会在尝试运行迁移之前使用应用程序的缓存驱动获取原子锁。在持有该锁期间，所有其他运行 `migrate` 命令的尝试都将不会执行；但是，该命令仍将以成功的退出状态码退出：
 
 ```shell
 php artisan migrate --isolated
@@ -196,7 +196,7 @@ php artisan migrate --isolated
 <a name="forcing-migrations-to-run-in-production"></a>
 #### 强制在生产环境运行迁移
 
-某些迁移操作具有破坏性，这意味着它们可能会导致你丢失数据。为了保护你不在生产数据库上运行这些命令，会在执行命令之前提示你进行确认。要强制命令在不提示的情况下运行，请使用 `--force` 标志：
+某些迁移操作具有破坏性，这意味着它们可能会导致你丢失数据。为了防止你在生产数据库上运行这些命令，命令在执行前会提示你进行确认。要强制命令在不提示的情况下运行，请使用 `--force` 标志：
 
 ```shell
 php artisan migrate --force
@@ -217,7 +217,7 @@ php artisan migrate:rollback
 php artisan migrate:rollback --step=5
 ```
 
-你可以通过向 `rollback` 命令提供 `batch` 选项来回滚特定的“批次”迁移，其中 `batch` 选项对应于应用程序 `migrations` 数据库表中的批次值。例如，以下命令将回滚批次三中的所有迁移：
+你可以通过向 `rollback` 命令提供 `batch` 选项来回滚特定“批次”的迁移，其中 `batch` 选项对应于应用程序 `migrations` 数据库表中的批次值。例如，以下命令将回滚批次三中的所有迁移：
 
 ```shell
 php artisan migrate:rollback --batch=3
@@ -317,7 +317,7 @@ if (Schema::hasIndex('users', ['email'], 'unique')) {
 <a name="database-connection-table-options"></a>
 #### 数据库连接与表选项
 
-如果你想在不是应用程序默认连接的数据库连接上执行 schema 操作，请使用 `connection` 方法：
+如果你想在非应用程序默认连接的数据库连接上执行 schema 操作，请使用 `connection` 方法：
 
 ```php
 Schema::connection('sqlite')->create('users', function (Blueprint $table) {
@@ -1289,7 +1289,7 @@ return new class extends Migration
 ```
 
 > [!NOTE]
-> 默认表达式的支持取决于你的数据库驱动、数据库版本和字段类型。请参阅你的数据库文档。
+> 默认表达式的支持取决于你的数据库驱动程序、数据库版本和字段类型。请参阅你的数据库文档。
 
 <a name="column-order"></a>
 #### 列顺序
@@ -1439,7 +1439,7 @@ Schema::table('users', function (Blueprint $table) {
 });
 ```
 
-或者，你也可以在定义列之后创建索引。为此，应在 schema 构建器的 blueprint 上调用 `unique` 方法。该方法接受应接收唯一索引的列名：
+或者，你也可以在定义列之后创建索引。为此，应在 schema 构建器的 blueprint 上调用 `unique` 方法。该方法接受要创建唯一索引的列名：
 
 ```php
 $table->unique('email');
@@ -1544,7 +1544,7 @@ Schema::table('geo', function (Blueprint $table) {
 <a name="foreign-key-constraints"></a>
 ### 外键约束
 
-Laravel 还提供对创建外键约束的支持，外键约束用于在数据库级别强制实现引用完整性。例如，让我们在 `posts` 表上定义一个引用 `users` 表 `id` 列的 `user_id` 列：
+Laravel 还提供对创建外键约束的支持，外键约束用于在数据库级别强制实施参照完整性。例如，让我们在 `posts` 表上定义一个引用 `users` 表 `id` 列的 `user_id` 列：
 
 ```php
 use Illuminate\Database\Schema\Blueprint;
@@ -1596,7 +1596,7 @@ $table->foreignId('user_id')
 | `$table->noActionOnUpdate();` | 更新时不采取操作。                             |
 | `$table->cascadeOnDelete();`  | 删除应级联。                           |
 | `$table->restrictOnDelete();` | 删除应受限。                     |
-| `$table->nullOnDelete();`     | 删除时应将外键值设置为 null。 |
+| `$table->nullOnDelete();`     | 删除应将外键值设置为 null。 |
 | `$table->noActionOnDelete();` | 如果存在子记录，则阻止删除。          |
 
 </div>
@@ -1640,7 +1640,7 @@ Schema::withoutForeignKeyConstraints(function () {
 ```
 
 > [!WARNING]
-> SQLite 默认禁用外键约束。使用 SQLite 时，请确保在尝试在迁移中创建外键之前，在数据库配置中[启用外键支持](/docs/{{version}}/database#configuration)。
+> SQLite 默认禁用外键约束。使用 SQLite 时，请确保在迁移中创建外键之前，先在数据库配置中[启用外键支持](/docs/{{version}}/database#configuration)。
 
 <a name="events"></a>
 ## 事件

@@ -51,7 +51,7 @@
 #### 预计升级时间：10 分钟
 
 > [!NOTE]
-> 我们尝试记录所有可能的破坏性变更。由于其中一些破坏性变更位于框架的偏僻部分，实际上可能只有部分变更会影响你的应用程序。为节省时间，你可以使用 [Shift](https://laravelshift.com)。Shift 是一个社区维护的服务，可自动化执行 Laravel 升级。
+> 我们尝试记录所有可能的破坏性变更。由于其中一些破坏性变更位于框架中不常使用的部分，实际上可能只有部分变更会影响你的应用程序。为节省时间，你可以使用 [Shift](https://laravelshift.com)。Shift 是一个社区维护的服务，可自动化执行 Laravel 升级。
 
 <a name="upgrading-using-ai"></a>
 ### 使用 AI 升级
@@ -78,7 +78,7 @@
 <a name="updating-the-laravel-installer"></a>
 ### 更新 Laravel 安装程序
 
-如果你使用 Laravel 安装程序 CLI 工具来创建新的 Laravel 应用程序，你应该更新你安装的安装程序，以兼容 Laravel 13.x。
+如果你使用 Laravel 安装程序 CLI 工具来创建新的 Laravel 应用程序，你应该更新已安装的安装程序，以兼容 Laravel 13.x。
 
 如果你通过 `composer global require` 安装了 Laravel 安装程序，可以使用 `composer global update` 更新它：
 
@@ -205,7 +205,7 @@ $container->call(function (?Carbon $date = null) {
 
 Laravel 现在会验证调用方是否为 `uniqueBy` 提供了非空值，并且会抛出 `InvalidArgumentException`，而不是生成无效的 SQL。
 
-尽管 MariaDB 和 MySQL 数据库驱动会忽略 `uniqueBy` 值，并始终使用表的主索引和唯一索引来检测已存在的记录，但该验证仍然适用。如果 `uniqueBy` 为空，将抛出 `InvalidArgumentException`。
+尽管 MariaDB 和 MySQL 数据库驱动程序会忽略 `uniqueBy` 值，并始终使用表的主索引和唯一索引来检测已存在的记录，但该验证仍然适用。如果 `uniqueBy` 为空，将抛出 `InvalidArgumentException`。
 
 <a name="mysql-delete-queries-with-join-order-by-and-limit"></a>
 #### 带 `JOIN`、`ORDER BY` 和 `LIMIT` 的 MySQL `DELETE` 查询
@@ -256,7 +256,7 @@ protected static function boot()
 
 当 Eloquent 模型集合被序列化并恢复时（例如在队列任务中），现在会恢复集合中模型的预加载关系。
 
-如果你的代码依赖反序列化后关系不存在，你可能需要调整该逻辑。
+如果你的代码依赖于反序列化后不包含这些关系，你可能需要调整该逻辑。
 
 <a name="http-client"></a>
 ### HTTP 客户端
@@ -300,9 +300,9 @@ Reset your password
 
 **影响可能性：极低**
 
-队列化通知现在会遵循通知类上定义的 `#[DeleteWhenMissingModels]` 属性和 `$deleteWhenMissingModels` 属性。
+队列化通知现在会遵循通知类上定义的 `#[DeleteWhenMissingModels]` 属性和 `$deleteWhenMissingModels` 成员属性。
 
-在之前的版本中，即使你预期缺失模型会被删除，缺失模型仍可能导致队列化通知任务失败。
+在之前的版本中，在你预期这些任务会被删除的情况下，缺失的模型仍可能导致队列化通知任务失败。
 
 <a name="queue"></a>
 ### 队列
@@ -361,7 +361,7 @@ $event->exception;
 
 在路由匹配中，带有显式域名的路由现在会优先于非域名路由。
 
-这使得捕获所有子域名的路由即使非域名路由更早注册也能保持一致的行为。如果你的应用程序依赖域名路由与非域名路由之间之前的注册优先级，请检查路由匹配行为。
+这使得通配所有子域名的路由即使非域名路由更早注册也能保持一致的行为。如果你的应用程序依赖之前域名路由与非域名路由之间的注册优先级，请检查路由匹配行为。
 
 <a name="session"></a>
 ### 会话
@@ -385,7 +385,7 @@ $event->exception;
 
 **影响可能性：极低**
 
-通过 `ApplicationBuilder::withScheduling()` 注册的调度现在会延迟，直到 `Schedule` 被解析。
+通过 `ApplicationBuilder::withScheduling()` 注册的调度现在会延迟注册，直到 `Schedule` 被解析。
 
 如果你的应用程序依赖引导期间立即注册调度的时机，你可能需要调整该逻辑。
 
@@ -424,7 +424,7 @@ use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 
 通过管理器 `extend` 方法注册的自定义驱动程序闭包现在会绑定到管理器实例。
 
-如果你之前在这些回调中依赖另一个绑定对象（例如服务提供者实例）作为 `$this`，你应该使用 `use (...)` 将这些值移入闭包捕获。
+如果你之前在这些回调中依赖另一个绑定对象（例如服务提供者实例）作为 `$this`，你应该通过 `use (...)` 让闭包捕获这些值。
 
 <a name="str-factories-reset-between-tests"></a>
 #### `Str` 工厂在测试之间重置
@@ -474,7 +474,7 @@ Arr::first($array, function ($value) {
 
 **影响可能性：低**
 
-Bootstrap 3 默认值的分页视图内部名称现已明确：
+Bootstrap 3 默认分页视图的内部名称现已明确：
 
 ```text
 // Laravel <= 12.x
@@ -507,7 +507,7 @@ User::where(function ($query) {
 // Laravel >= 13.x: the "active" scope is removed from the entire query
 ```
 
-由于作用域不再应用于外层查询，这些查询现在可能会返回之前被排除的记录。如果你的应用程序依赖旧行为，请从嵌套闭包中移除该作用域移除操作。如果你确实打算移除作用域，请在外部构建器上调用，例如 `User::withoutGlobalScope('active')->where(...)`。
+由于作用域不再应用于外层查询，这些查询现在可能会返回之前被排除的记录。如果你的应用程序依赖旧行为，请移除嵌套闭包中移除作用域的调用。如果你确实打算移除作用域，请改为在外层构建器上调用，例如 `User::withoutGlobalScope('active')->where(...)`。
 
 <a name="miscellaneous"></a>
 ### 其他

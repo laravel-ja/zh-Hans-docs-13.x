@@ -21,7 +21,7 @@ Laravel 提供了若干辅助函数，帮助你为应用程序生成 URL。当�
 <a name="generating-urls"></a>
 ### 生成 URL
 
-`url` 辅助函数可用于为你的应用程序生成任意 URL。生成的 URL 会自动使用当前应用程序正在处理的请求的协议（HTTP 或 HTTPS）和主机：
+`url` 辅助函数可用于为你的应用程序生成任意 URL。生成的 URL 会自动使用应用程序当前正在处理的请求的协议（HTTP 或 HTTPS）和主机：
 
 ```php
 $post = App\Models\Post::find(1);
@@ -51,7 +51,7 @@ echo url()->query('/posts?sort=latest', ['sort' => 'oldest']);
 // http://example.com/posts?sort=oldest
 ```
 
-也可以将值数组作为查询参数传递。这些值将在生成的 URL 中正确地设置键并进行编码：
+也可以将值数组作为查询参数传递。这些值会在生成的 URL 中被正确地编码并附带相应的键：
 
 ```php
 echo $url = url()->query('/posts', ['columns' => ['title', 'body']]);
@@ -109,7 +109,7 @@ Route::post('/users', function (Request $request) {
 });
 ```
 
-还可以通过会话检索上一个访问的 URL 的路由名称：
+还可以通过会话检索上一个访问过的 URL 的路由名称：
 
 ```php
 $previousRoute = $request->session()->previousRoute();
@@ -166,7 +166,7 @@ echo route('post.show', ['post' => $post]);
 <a name="signed-urls"></a>
 ### 签名 URL
 
-Laravel 允许你轻松地为命名路由创建“签名”URL。这些 URL 的查询字符串末尾附加了一个“签名”哈希，Laravel 借此可以验证该 URL 自创建以来未被修改。签名 URL 对于可公开访问但需要一层防止 URL 篡改保护的路由特别有用。
+Laravel 允许你轻松地为命名路由创建“签名”URL。这些 URL 的查询字符串末尾附加了一个“签名”哈希，Laravel 借此可以验证该 URL 自创建以来未被修改。签名 URL 对于那些公开可访问、但又需要防止 URL 被篡改这层保护的路由特别有用。
 
 例如，你可能使用签名 URL 来实现通过电子邮件发送给客户的公开“退订”链接。要为命名路由创建签名 URL，请使用 `URL` 门面的 `signedRoute` 方法：
 
@@ -239,7 +239,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 <a name="responding-to-invalid-signed-routes"></a>
 #### 响应无效的签名路由
 
-当有人访问已过期的签名 URL 时，他们将收到 `403` HTTP 状态码的通用错误页面。但是，你可以通过在应用程序的 `bootstrap/app.php` 文件中为 `InvalidSignatureException` 异常定义自定义的“渲染”闭包来自定义此行为：
+当有人访问已过期的签名 URL 时，他们将收到 `403` HTTP 状态码的通用错误页面。但是，你可以通过在应用程序的 `bootstrap/app.php` 文件中为 `InvalidSignatureException` 异常定义自定义的“渲染”闭包来调整此行为：
 
 ```php
 use Illuminate\Routing\Exceptions\InvalidSignatureException;
@@ -315,7 +315,7 @@ $uri = Uri::of('https://example.com')
 <a name="default-values"></a>
 ## 默认值
 
-对于某些应用程序，你可能希望为某些 URL 参数指定请求范围的默认值。例如，假设你的许多路由都定义了一个 `{locale}` 参数：
+对于某些应用程序，你可能希望为某些 URL 参数指定在整个请求范围内生效的默认值。例如，假设你的许多路由都定义了一个 `{locale}` 参数：
 
 ```php
 Route::get('/{locale}/posts', function () {
@@ -323,7 +323,7 @@ Route::get('/{locale}/posts', function () {
 })->name('post.index');
 ```
 
-每次调用 `route` 辅助函数时都传递 `locale` 很繁琐。因此，你可以使用 `URL::defaults` 方法为该参数定义一个默认值，该默认值将在当前请求期间始终应用。你可能希望从[路由中间件](/docs/{{version}}/middleware#assigning-middleware-to-routes)调用此方法，以便你可以访问当前请求：
+每次调用 `route` 辅助函数时都传递 `locale` 很繁琐。因此，你可以使用 `URL::defaults` 方法为该参数定义一个默认值，该默认值将在当前请求期间始终应用。你可能希望在[路由中间件](/docs/{{version}}/middleware#assigning-middleware-to-routes)中调用此方法，以便你可以访问当前请求：
 
 ```php
 <?php

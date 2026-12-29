@@ -209,7 +209,7 @@ protected function address(): Attribute
 <a name="attribute-casting"></a>
 ## 属性转换
 
-属性转换提供了与访问器和修改器类似的功能，而无需在模型上定义任何额外的方法。相反，模型的 `casts` 方法提供了一种将属性转换为常见数据类型的便捷方式。
+属性转换提供了与访问器和修改器类似的功能，而无需在模型上定义任何额外的方法。而模型的 `casts` 方法提供了一种将属性转换为常见数据类型的便捷方式。
 
 `casts` 方法应返回一个数组，其中键是要转换的属性名称，值是你希望将该列转换成的类型。支持的转换类型如下：
 
@@ -242,7 +242,7 @@ protected function address(): Attribute
 
 </div>
 
-为了演示属性转换，让我们将 `is_admin` 属性（在我们的数据库中以整数（`0` 或 `1`）的形式存储）转换为布尔值：
+为了演示属性转换，让我们把数据库中以整数（`0` 或 `1`）形式存储的 `is_admin` 属性转换为布尔值：
 
 ```php
 <?php
@@ -436,7 +436,7 @@ protected function casts(): array
 }
 ```
 
-默认情况下，为使用 `AsArrayObject` 或 `AsCollection` 转换的属性分配 `null` 时，会在数据库中存储 JSON 的 `null` 值。如果你希望将 `null` 值存储为本机 SQL 的 `NULL` 值，可以在定义转换时调用 `nullable` 方法：
+默认情况下，为使用 `AsArrayObject` 或 `AsCollection` 转换的属性分配 `null` 时，会在数据库中存储 JSON 的 `null` 值。如果你希望将 `null` 值存储为原生 SQL 的 `NULL` 值，可以在定义转换时调用 `nullable` 方法：
 
 ```php
 use Illuminate\Database\Eloquent\Casts\AsCollection;
@@ -573,7 +573,7 @@ protected function casts(): array
 }
 ```
 
-设置属性时，转换接受 PHP 数组或 `Arrayable` 实例，例如 Laravel 集合。检索属性时，转换返回一个浮点数数组。
+设置属性时，转换接受 PHP 数组或 `Arrayable` 实例，例如 Laravel 集合。获取属性时，转换返回一个浮点数数组。
 
 <a name="binary-casting"></a>
 ### 二进制转换
@@ -597,7 +597,7 @@ protected function casts(): array
 }
 ```
 
-在模型上定义转换后，你可以将 UUID / ULID 属性值设置为对象实例或字符串。Eloquent 会自动将该值转换为其二进制表示。检索属性值时，你始终会收到纯文本字符串值：
+在模型上定义转换后，你可以将 UUID / ULID 属性值设置为对象实例或字符串。Eloquent 会自动将该值转换为其二进制表示。获取属性值时，你始终会得到纯文本字符串值：
 
 ```php
 use Illuminate\Support\Str;
@@ -632,7 +632,7 @@ protected function casts(): array
 
 当某一列被转换为日期时，你可以将对应的模型属性值设置为 UNIX 时间戳、日期字符串（`Y-m-d`）、日期时间字符串，或 `DateTime` / `Carbon` 实例。日期的值将被正确转换并存储到数据库中。
 
-你可以通过在模型上定义 `serializeDate` 方法，自定义模型所有日期的默认序列化格式。该方法不会影响日期格式化后存储到数据库的方式：
+你可以通过在模型上定义 `serializeDate` 方法，自定义模型所有日期的默认序列化格式。该方法不会影响日期在存入数据库时的格式化方式：
 
 ```php
 /**
@@ -757,7 +757,7 @@ $users = User::select([
 ```
 
 <a name="custom-casts"></a>
-## 自定义转换
+## 自定义类型转换
 
 Laravel 提供了各种内置的实用转换类型；不过，你有时可能需要定义自己的转换类型。要创建转换，请执行 `make:cast` Artisan 命令。新的转换类将放置在你的 `app/Casts` 目录中：
 
@@ -765,7 +765,7 @@ Laravel 提供了各种内置的实用转换类型；不过，你有时可能需
 php artisan make:cast AsJson
 ```
 
-所有自定义转换类都实现 `CastsAttributes` 接口。实现该接口的类必须定义 `get` 和 `set` 方法。`get` 方法负责将数据库中的原始值转换为转换值，而 `set` 方法应将转换值转换为可存储在数据库中的原始值。作为示例，我们将把内置的 `json` 转换类型重新实现为自定义转换类型：
+所有自定义转换类都实现 `CastsAttributes` 接口。实现该接口的类必须定义 `get` 和 `set` 方法。`get` 方法负责将数据库中的原始值转换为转换后的值，而 `set` 方法应将转换后的值转换为可存储在数据库中的原始值。作为示例，我们将把内置的 `json` 转换类型重新实现为自定义转换类型：
 
 ```php
 <?php
@@ -951,7 +951,7 @@ public function serialize(
 <a name="inbound-casting"></a>
 ### 入站转换
 
-有时，你可能需要编写一个自定义转换类，它只转换正在设置到模型上的值，而在从模型检索属性时不执行任何操作。
+有时，你可能需要编写一个自定义转换类，它只转换设置到模型上的值，而在从模型获取属性时不执行任何操作。
 
 仅入站的自定义转换应实现 `CastsInboundAttributes` 接口，该接口只要求定义 `set` 方法。可以使用 `--inbound` 选项调用 `make:cast` Artisan 命令来生成仅入站的转换类：
 
@@ -1018,7 +1018,7 @@ protected function casts(): array
 <a name="comparing-cast-values"></a>
 ### 比较转换值
 
-如果你希望定义如何比较两个给定的转换值以确定它们是否已更改，你的自定义转换类可以实现 `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` 接口。这使你能够精细地控制 Eloquent 认为哪些值已更改，从而在模型更新时将其保存到数据库。
+如果你希望定义如何比较两个给定的转换值以确定它们是否已更改，你的自定义转换类可以实现 `Illuminate\Contracts\Database\Eloquent\ComparesCastableAttributes` 接口。这使你能够细粒度地控制 Eloquent 将哪些值视为已更改，从而在模型更新时将其保存到数据库。
 
 该接口要求你的类包含一个 `compare` 方法，如果给定的值被视为相等，该方法应返回 `true`：
 

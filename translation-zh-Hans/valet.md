@@ -104,7 +104,7 @@ valet install
 #### PHP 版本
 
 > [!NOTE]
-> 你无需修改全局 PHP 版本，而是可以通过 `isolate` [命令](#per-site-php-versions)指示 Valet 使用按站点的 PHP 版本。
+> 你可以不修改全局 PHP 版本，而是通过 `isolate` [命令](#per-site-php-versions)让 Valet 为各站点使用各自的 PHP 版本。
 
 Valet 允许你使用 `valet use php@version` 命令切换 PHP 版本。如果尚未安装指定的 PHP 版本，Valet 将通过 Homebrew 安装它：
 
@@ -123,7 +123,7 @@ php=php@8.2
 创建此文件后，你只需执行 `valet use` 命令，该命令将通过读取文件来确定站点的首选 PHP 版本。
 
 > [!WARNING]
-> Valet 一次只能服务一个 PHP 版本，即使你安装了多个 PHP 版本。
+> 即使你安装了多个 PHP 版本，Valet 一次也只能使用一个 PHP 版本来服务站点。
 
 <a name="database"></a>
 #### 数据库
@@ -133,12 +133,12 @@ php=php@8.2
 <a name="resetting-your-installation"></a>
 #### 重置你的安装
 
-如果你在让 Valet 安装正常运行方面遇到问题，执行 `composer global require laravel/valet` 命令后跟 `valet install` 将重置你的安装，并可解决各种问题。在极少数情况下，可能需要通过执行 `valet uninstall --force` 后跟 `valet install` 来“硬重置”Valet。
+如果你的 Valet 安装无法正常运行，执行 `composer global require laravel/valet` 命令后跟 `valet install` 将重置你的安装，并可解决各种问题。在极少数情况下，可能需要通过执行 `valet uninstall --force` 后跟 `valet install` 来“硬重置”Valet。
 
 <a name="upgrading-valet"></a>
 ### 升级 Valet
 
-你可以通过在终端中执行 `composer global require laravel/valet` 命令来更新 Valet 安装。升级后，运行 `valet install` 命令是个好习惯，这样 Valet 可以在必要时对你的配置文件进行额外的升级。
+你可以通过在终端中执行 `composer global require laravel/valet` 命令来更新 Valet 安装。升级后，建议运行 `valet install` 命令，以便 Valet 在必要时对配置文件进行额外的升级。
 
 <a name="upgrading-to-valet-4"></a>
 #### 升级到 Valet 4
@@ -149,14 +149,14 @@ php=php@8.2
 
 - 如果你已添加 `.valetphprc` 文件来自定义站点的 PHP 版本，请将每个 `.valetphprc` 文件重命名为 `.valetrc`。然后，在 `.valetrc` 文件的现有内容前加上 `php=`。
 - 更新任何自定义驱动程序，使其与新的驱动程序系统的命名空间、扩展名、类型提示和返回类型提示匹配。你可以参考 Valet 的 [SampleValetDriver](https://github.com/laravel/valet/blob/d7787c025e60abc24a5195dc7d4c5c6f2d984339/cli/stubs/SampleValetDriver.php) 作为示例。
-- 如果你使用 PHP 7.1 - 7.4 服务站点，请确保你仍然使用 Homebrew 安装 8.0 或更高版本的 PHP，因为 Valet 将使用此版本（即使它不是你的主要链接版本）来运行其一些脚本。
+- 如果你使用 PHP 7.1 - 7.4 来为站点提供服务，请确保仍使用 Homebrew 安装 8.0 或更高版本的 PHP，因为 Valet 会使用该版本（即使它不是你的主链接版本）来运行部分脚本。
 
 </div>
 
 <a name="serving-sites"></a>
 ## 服务站点
 
-安装 Valet 后，你就可以开始服务你的 Laravel 应用程序了。Valet 提供两个命令来帮助你服务应用程序：`park` 和 `link`。
+安装 Valet 后，你就可以开始为你的 Laravel 应用程序提供服务了。Valet 提供两个命令来帮助你为应用程序提供服务：`park` 和 `link`。
 
 <a name="the-park-command"></a>
 ### `park` 命令
@@ -215,13 +215,13 @@ valet unlink
 <a name="securing-sites"></a>
 ### 使用 TLS 保护站点
 
-默认情况下，Valet 通过 HTTP 服务站点。但是，如果你想通过 HTTP/2 使用加密的 TLS 服务站点，你可以使用 `secure` 命令。例如，如果你的站点由 Valet 在 `laravel.test` 域上服务，你应该运行以下命令来保护它：
+默认情况下，Valet 通过 HTTP 为站点提供服务。但是，如果你想使用 HTTP/2 通过加密的 TLS 为站点提供服务，可以使用 `secure` 命令。例如，如果你的站点由 Valet 在 `laravel.test` 域上提供服务，你应该运行以下命令来为它启用保护：
 
 ```shell
 valet secure laravel
 ```
 
-要“取消保护”站点并恢复通过明文 HTTP 服务其流量，请使用 `unsecure` 命令。与 `secure` 命令一样，此命令接受你希望取消保护的主机名：
+要“取消保护”站点并恢复为通过明文 HTTP 提供流量，请使用 `unsecure` 命令。与 `secure` 命令一样，此命令接受你希望取消保护的主机名：
 
 ```shell
 valet unsecure laravel
@@ -230,7 +230,7 @@ valet unsecure laravel
 <a name="serving-a-default-site"></a>
 ### 服务默认站点
 
-有时，你可能希望配置 Valet 在访问未知的 `test` 域时服务“默认”站点而不是 `404`。为此，你可以向 `~/.config/valet/config.json` 配置文件添加 `default` 选项，其中包含应用作默认站点的站点路径：
+有时，你可能希望配置 Valet 在访问未知的 `test` 域时服务“默认”站点而不是 `404`。为此，你可以向 `~/.config/valet/config.json` 配置文件添加 `default` 选项，其中包含应作为默认站点的站点路径：
 
     "default": "/Users/Sally/Sites/example-site",
 
@@ -282,7 +282,7 @@ Valet 包含一个命令，用于与世界共享你的本地站点，提供了�
 valet share-tool ngrok
 ```
 
-如果你选择的工具尚未通过 Homebrew（对于 ngrok 和 cloudflared）或 Composer（对于 Expose）安装，Valet 会自动提示你安装它。当然，这两个工具都需要你在开始共享站点之前验证你的 ngrok 或 Expose 账户。
+如果你选择的工具尚未通过 Homebrew（对于 ngrok 和 cloudflared）或 Composer（对于 Expose）安装，Valet 会自动提示你安装它。当然，这两个工具都需要你在开始共享站点之前认证你的 ngrok 或 Expose 账户。
 
 要共享站点，请在终端中导航到站点的目录并运行 Valet 的 `share` 命令。公开可访问的 URL 将被放入你的剪贴板，可以直接粘贴到浏览器中或与你的团队共享：
 
@@ -319,7 +319,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <a name="sharing-sites-on-your-local-network"></a>
 ### 在本地网络上共享站点
 
-默认情况下，Valet 将传入流量限制为内部 `127.0.0.1` 接口，以免你的开发机器暴露于来自 Internet 的安全风险。
+默认情况下，Valet 将传入流量限制在内部 `127.0.0.1` 接口上，以免你的开发机器暴露在来自互联网的安全风险中。
 
 如果你希望允许本地网络上的其他设备通过你机器的 IP 地址（例如：`192.168.1.10/application.test`）访问你机器上的 Valet 站点，你需要手动编辑该站点的相应 Nginx 配置文件，以移除 `listen` 指令上的限制。你应该移除 80 和 443 端口的 `listen` 指令上的 `127.0.0.1:` 前缀。
 
@@ -330,7 +330,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <a name="site-specific-environment-variables"></a>
 ## 站点特定环境变量
 
-使用其他框架的一些应用程序可能依赖服务器环境变量，但不提供在项目内配置这些变量的方法。Valet 允许你通过在项目根目录中添加 `.valet-env.php` 文件来配置站点特定的环境变量。此文件应返回一个站点 / 环境变量对的数组，该数组将被添加到数组中指定的每个站点的全局 `$_SERVER` 数组：
+使用其他框架的一些应用程序可能依赖服务器环境变量，但不提供在项目内配置这些变量的方法。Valet 允许你通过在项目根目录中添加 `.valet-env.php` 文件来配置站点特定的环境变量。此文件应返回一个由站点 / 环境变量对组成的数组，其中的键值对会被添加到该数组中指定的每个站点的全局 `$_SERVER` 数组：
 
 ```php
 <?php
@@ -380,16 +380,16 @@ valet proxies
 
 你可以编写自己的 Valet“驱动程序”来服务运行在 Valet 原生不支持的框架或 CMS 上的 PHP 应用程序。安装 Valet 时，会创建一个 `~/.config/valet/Drivers` 目录，其中包含一个 `SampleValetDriver.php` 文件。此文件包含一个示例驱动程序实现，用于演示如何编写自定义驱动程序。编写驱动程序只需要你实现三个方法：`serves`、`isStaticFile` 和 `frontControllerPath`。
 
-所有三个方法都接收 `$sitePath`、`$siteName` 和 `$uri` 值作为参数。`$sitePath` 是你机器上正在服务的站点的完全限定路径，例如 `/Users/Lisa/Sites/my-project`。`$siteName` 是域的“主机”/“站点名称”部分（`my-project`）。`$uri` 是传入请求的 URI（`/foo/bar`）。
+这三个方法都接收 `$sitePath`、`$siteName` 和 `$uri` 值作为参数。`$sitePath` 是你机器上正在服务的站点的完全限定路径，例如 `/Users/Lisa/Sites/my-project`。`$siteName` 是域的“主机”/“站点名称”部分（`my-project`）。`$uri` 是传入请求的 URI（`/foo/bar`）。
 
 完成自定义 Valet 驱动程序后，请使用 `FrameworkValetDriver.php` 命名约定将其放置在 `~/.config/valet/Drivers` 目录中。例如，如果你正在为 WordPress 编写自定义 Valet 驱动程序，你的文件名应为 `WordPressValetDriver.php`。
 
-让我们看一下你的自定义 Valet 驱动程序应实现的每个方法的示例实现。
+下面我们来看一下自定义 Valet 驱动程序需要实现的各个方法的示例。
 
 <a name="the-serves-method"></a>
 #### `serves` 方法
 
-如果你的驱动程序应处理传入请求，`serves` 方法应返回 `true`。否则，该方法应返回 `false`。因此，在此方法内，你应尝试确定给定的 `$sitePath` 是否包含你要服务的类型的项目。
+如果你的驱动程序需要处理传入请求，`serves` 方法就应返回 `true`。否则，该方法应返回 `false`。因此，在此方法内，你应尝试确定给定的 `$sitePath` 是否包含你要服务的类型的项目。
 
 例如，假设我们正在编写一个 `WordPressValetDriver`。我们的 `serves` 方法可能如下所示：
 
@@ -494,7 +494,7 @@ class LocalValetDriver extends LaravelValetDriver
 <a name="valet-directories-and-files"></a>
 ## Valet 目录与文件
 
-在排查 Valet 环境问题期间，你可能会发现以下目录和文件信息很有用：
+在排查 Valet 环境问题时，以下目录和文件信息可能会对你有所帮助：
 
 #### `~/.config/valet`
 
@@ -557,4 +557,4 @@ class LocalValetDriver extends LaravelValetDriver
 
 自 macOS 10.14 起，[默认情况下对某些文件和目录的访问受到限制](https://manuals.info.apple.com/MANUALS/1000/MA1902/en_US/apple-platform-security-guide.pdf)。这些限制包括桌面、文稿和下载目录。此外，网络卷和可移动卷的访问也受到限制。因此，Valet 建议你的站点文件夹位于这些受保护位置之外。
 
-但是，如果你希望从其中一个位置服务站点，你需要为 Nginx 授予“完全磁盘访问权限”。否则，你可能会遇到服务器错误或其他 Nginx 不可预测的行为，尤其是在服务静态资源时。通常，macOS 会自动提示你授予 Nginx 对这些位置的完全访问权限。或者，你可以通过 `System Preferences` > `Security & Privacy` > `Privacy` 手动执行此操作并选择 `Full Disk Access`。接下来，在主窗口窗格中启用任何 `nginx` 条目。
+但是，如果你希望从其中一个位置服务站点，你需要为 Nginx 授予“完全磁盘访问权限”。否则，你可能会遇到服务器错误或 Nginx 的其他不可预测行为，尤其是在服务静态资源时。通常，macOS 会自动提示你授予 Nginx 对这些位置的完全访问权限。或者，你可以通过 `System Preferences` > `Security & Privacy` > `Privacy` 手动执行此操作并选择 `Full Disk Access`。接下来，在主窗口窗格中启用任何 `nginx` 条目。

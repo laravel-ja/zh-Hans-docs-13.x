@@ -39,7 +39,7 @@
 <a name="paginating-query-builder-results"></a>
 ### 对查询构造器结果分页
 
-对项进行分页有几种方式。最简单的是使用[查询构造器](/docs/{{version}}/queries)或 [Eloquent 查询](/docs/{{version}}/eloquent)上的 `paginate` 方法。`paginate` 方法会根据用户当前查看的页面，自动处理查询的 “limit” 和 “offset”。默认情况下，当前页由 HTTP 请求上 `page` 查询字符串参数的值确定。Laravel 会自动检测这个值，并自动将其插入到分页器生成的链接中。
+对项进行分页有几种方式。最简单的是使用[查询构造器](/docs/{{version}}/queries)或 [Eloquent 查询](/docs/{{version}}/eloquent)上的 `paginate` 方法。`paginate` 方法会根据用户当前查看的页面，自动设置查询的 “limit” 和 “offset”。默认情况下，当前页由 HTTP 请求上 `page` 查询字符串参数的值确定。Laravel 会自动检测这个值，并自动将其插入到分页器生成的链接中。
 
 在这个示例中，传给 `paginate` 方法的唯一参数是你希望“每页”显示的项数。这里，我们指定每页显示 `15` 项：
 
@@ -121,9 +121,9 @@ $users = User::where('votes', '>', 100)->paginate(
 <a name="cursor-pagination"></a>
 ### 游标分页
 
-`paginate` 和 `simplePaginate` 使用 SQL 的 “offset” 子句创建查询，而游标分页则通过构造 “where” 子句，比较查询中包含的有序列的值，在 Laravel 的所有分页方法中提供最高效的数据库性能。这种分页方法特别适合大型数据集和“无限”滚动的用户界面。
+`paginate` 和 `simplePaginate` 使用 SQL 的 “offset” 子句创建查询，而游标分页则通过构造 “where” 子句，比较查询中包含的排序列的值，在 Laravel 的所有分页方法中提供最高效的数据库性能。这种分页方法特别适合大型数据集和“无限”滚动的用户界面。
 
-基于偏移量的分页会在分页器生成的 URL 的查询字符串中包含页码，而基于游标的分页会在查询字符串中放置一个 “cursor” 字符串。游标是一个经过编码的字符串，包含下一次分页查询应该开始分页的位置以及应该分页的方向：
+基于偏移量的分页会在分页器生成的 URL 的查询字符串中包含页码，而基于游标的分页会在查询字符串中放置一个 “cursor” 字符串。游标是一个经过编码的字符串，包含下一次分页查询的起始位置和分页方向：
 
 ```text
 http://localhost/users?cursor=eyJpZCI6MTUsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0
@@ -156,12 +156,12 @@ select * from users where id > 15 order by id asc limit 15;
 与偏移量分页相比，游标分页查询具有以下优势：
 
 - 对于大型数据集，如果 “order by” 列已被索引，游标分页会提供更好的性能。这是因为 “offset” 子句会扫描之前匹配的所有数据。
-- 对于写入频繁的数据集，如果最近在当前用户正在查看的页面中添加或删除了结果，偏移量分页可能会跳过记录或显示重复记录。
+- 对于写入频繁的数据集，如果用户当前正在查看的页面最近添加或删除了结果，偏移量分页可能会跳过记录或显示重复记录。
 
 但是，游标分页有以下限制：
 
 - 与 `simplePaginate` 一样，游标分页只能用于显示“下一页”和“上一页”链接，不支持生成带页码的链接。
-- 它要求排序基于至少一个唯一列，或由唯一列组成的组合。不支持包含 `null` 值的列。
+- 它要求排序基于至少一个唯一列，或多个列组成的唯一组合。不支持包含 `null` 值的列。
 - “order by” 子句中的查询表达式只有在被赋予别名并同时添加到 “select” 子句时才受支持。
 - 不支持带参数的查询表达式。
 
@@ -231,7 +231,7 @@ $users = User::paginate(15)->fragment('users');
 
 调用 `paginate` 方法时，你会得到 `Illuminate\Pagination\LengthAwarePaginator` 的实例，而调用 `simplePaginate` 方法返回的是 `Illuminate\Pagination\Paginator` 的实例。最后，调用 `cursorPaginate` 方法返回 `Illuminate\Pagination\CursorPaginator` 的实例。
 
-这些对象提供了若干用于描述结果集的方法。除了这些辅助方法之外，分页器实例还是迭代器，可以像数组一样循环。因此，在获取结果之后，你可以使用 [Blade](/docs/{{version}}/blade) 显示结果并渲染页面链接：
+这些对象提供了若干用于描述结果集的方法。除了这些辅助方法之外，分页器实例还是迭代器，可以像数组一样遍历。因此，在获取结果之后，你可以使用 [Blade](/docs/{{version}}/blade) 显示结果并渲染页面链接：
 
 ```blade
 <div class="container">
@@ -366,13 +366,13 @@ public function boot(): void
 | --------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
 | `$paginator->count()`                   | 获取当前页的项数。                                                                                           |
 | `$paginator->currentPage()`             | 获取当前页码。                                                                                               |
-| `$paginator->firstItem()`               | 获取结果集中第一个项的结果编号。                                                                             |
+| `$paginator->firstItem()`               | 获取结果集中第一项的序号。                                                                                   |
 | `$paginator->getOptions()`              | 获取分页器选项。                                                                                             |
 | `$paginator->getUrlRange($start, $end)` | 创建一定范围的分页 URL。                                                                                     |
 | `$paginator->hasPages()`                | 判断是否有足够的项可以拆分到多个页面。                                                                       |
 | `$paginator->hasMorePages()`            | 判断数据存储中是否有更多项。                                                                                 |
 | `$paginator->items()`                   | 获取当前页的项。                                                                                             |
-| `$paginator->lastItem()`                | 获取结果集中最后一个项的结果编号。                                                                           |
+| `$paginator->lastItem()`                | 获取结果集中最后一项的序号。                                                                                 |
 | `$paginator->lastPage()`                | 获取最后一个可用页的页码。（使用 `simplePaginate` 时不可用）。                                               |
 | `$paginator->nextPageUrl()`             | 获取下一页的 URL。                                                                                           |
 | `$paginator->onFirstPage()`             | 判断分页器是否位于第一页。                                                                                   |

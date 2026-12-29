@@ -25,7 +25,7 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel Sanctum](https://github.com/laravel/sanctum) 为 SPA（单页应用程序）、移动应用程序以及简单的基于令牌的 API 提供了一套轻量级的认证系统。Sanctum 允许你应用程序中的每个用户为其账户生成多个 API 令牌。这些令牌可以被授予能力 / 作用域，用于指定令牌被允许执行哪些操作。
+[Laravel Sanctum](https://github.com/laravel/sanctum) 为 SPA（单页应用程序）、移动应用程序以及简单的基于令牌的 API 提供了一套轻量级的认证系统。Sanctum 允许你的应用程序中的每个用户为其账户生成多个 API 令牌。这些令牌可以被授予能力 / 作用域，用于指定令牌被允许执行哪些操作。
 
 <a name="how-it-works"></a>
 ### 工作原理
@@ -116,7 +116,7 @@ class User extends Authenticatable
 }
 ```
 
-要签发令牌，你可以使用 `createToken` 方法。`createToken` 方法返回一个 `Laravel\Sanctum\NewAccessToken` 实例。API 令牌在存入数据库之前会使用 SHA-256 哈希进行哈希处理，但你可以使用 `NewAccessToken` 实例的 `plainTextToken` 属性访问令牌的纯文本值。你应该在令牌创建后立即向用户显示此值：
+要签发令牌，你可以使用 `createToken` 方法。`createToken` 方法返回一个 `Laravel\Sanctum\NewAccessToken` 实例。API 令牌在存入数据库之前会使用 SHA-256 进行哈希处理，但你可以使用 `NewAccessToken` 实例的 `plainTextToken` 属性访问令牌的纯文本值。你应该在令牌创建后立即向用户显示此值：
 
 ```php
 use Illuminate\Http\Request;
@@ -240,7 +240,7 @@ $user->tokens()->where('id', $tokenId)->delete();
 <a name="token-expiration"></a>
 ### 令牌过期
 
-默认情况下，Sanctum 令牌永不过期，只能通过[撤销令牌](#revoking-tokens)来使其失效。但是，如果你想为应用程序的 API 令牌配置过期时间，可以通过应用程序 `sanctum` 配置文件中定义的 `expiration` 配置选项来实现。此配置选项定义了已签发令牌被视为过期之前的分钟数：
+默认情况下，Sanctum 令牌永不过期，只能通过[撤销令牌](#revoking-tokens)来使其失效。但是，如果你想为应用程序的 API 令牌配置过期时间，可以通过应用程序 `sanctum` 配置文件中定义的 `expiration` 配置选项来实现。此配置选项定义了签发的令牌经过多少分钟后被视为过期：
 
 ```php
 'expiration' => 525600,
@@ -254,7 +254,7 @@ return $user->createToken(
 )->plainTextToken;
 ```
 
-如果你已为应用程序配置了令牌过期时间，你可能还希望[调度一个任务](/docs/{{version}}/scheduling)来修剪应用程序中已过期的令牌。幸运的是，Sanctum 包含一个 `sanctum:prune-expired` Artisan 命令，你可以使用它来完成此操作。例如，你可以配置一个计划任务，删除所有已过期至少 24 小时的过期令牌数据库记录：
+如果你已为应用程序配置了令牌过期时间，你可能还希望[调度一个任务](/docs/{{version}}/scheduling)来修剪应用程序中已过期的令牌。幸运的是，Sanctum 包含一个 `sanctum:prune-expired` Artisan 命令，你可以使用它来完成此操作。例如，你可以配置一个计划任务，删除所有已过期至少 24 小时的令牌数据库记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -299,7 +299,7 @@ Sanctum 的存在也是为了提供一种简单的方法来认证需要与 Larav
 <a name="cors-and-cookies"></a>
 #### CORS 和 Cookie
 
-如果你在从运行于单独子域的 SPA 认证你的应用程序时遇到问题，你可能错误地配置了 CORS（跨域资源共享）或会话 cookie 设置。
+如果你的 SPA 运行在单独的子域上，而你在向应用程序认证时遇到问题，则可能是 CORS（跨域资源共享）或会话 cookie 设置配置有误。
 
 `config/cors.php` 配置文件默认不会发布。如果你需要自定义 Laravel 的 CORS 选项，你应使用 `config:publish` Artisan 命令发布完整的 `cors` 配置文件：
 
@@ -368,7 +368,7 @@ Route::get('/user', function (Request $request) {
 <a name="authorizing-private-broadcast-channels"></a>
 ### 授权私有广播频道
 
-如果你的 SPA 需要向[私有 / 存在广播频道](/docs/{{version}}/broadcasting#authorizing-channels)进行认证，你应从应用程序的 `bootstrap/app.php` 文件中包含的 `withRouting` 方法中移除 `channels` 条目。相反，你应该调用 `withBroadcasting` 方法，以便可以为应用程序的广播路由指定正确的中间件：
+如果你的 SPA 需要向[私有 / 存在广播频道](/docs/{{version}}/broadcasting#authorizing-channels)进行认证，你应从应用程序的 `bootstrap/app.php` 文件中包含的 `withRouting` 方法中移除 `channels` 条目，转而调用 `withBroadcasting` 方法，以便可以为应用程序的广播路由指定正确的中间件：
 
 ```php
 return Application::configure(basePath: dirname(__DIR__))

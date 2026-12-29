@@ -22,7 +22,7 @@
 <a name="model-preparation"></a>
 ### 模型准备
 
-在开始之前，请验证你的 `App\Models\User` 模型实现了 `Illuminate\Contracts\Auth\MustVerifyEmail` 契约：
+在开始之前，请确认你的 `App\Models\User` 模型实现了 `Illuminate\Contracts\Auth\MustVerifyEmail` 契约：
 
 ```php
 <?php
@@ -41,7 +41,7 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-一旦将此接口添加到你的模型，新注册的用户将自动收到一封包含电子邮件验证链接的电子邮件。这一过程无缝完成，因为 Laravel 会自动为 `Illuminate\Auth\Events\Registered` 事件注册 `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [监听器](/docs/{{version}}/events)。
+一旦你的模型添加了此接口，新注册的用户将自动收到一封包含电子邮件验证链接的邮件。这一过程无缝完成，因为 Laravel 会自动为 `Illuminate\Auth\Events\Registered` 事件注册 `Illuminate\Auth\Listeners\SendEmailVerificationNotification` [监听器](/docs/{{version}}/events)。
 
 如果你在应用程序中手动实现注册，而不是使用[入门套件](/docs/{{version}}/starter-kits)，则应确保在用户注册成功后分发 `Illuminate\Auth\Events\Registered` 事件：
 
@@ -63,12 +63,12 @@ event(new Registered($user));
 
 其次，需要一个路由来处理用户点击电子邮件中的电子邮件验证链接时生成的请求。
 
-第三，如果用户意外丢失了第一封验证链接，需要一个路由来重新发送验证链接。
+第三，如果用户意外丢失了第一个验证链接，需要一个路由来重新发送验证链接。
 
 <a name="the-email-verification-notice"></a>
 ### 电子邮件验证通知
 
-如前所述，应该定义一个路由，返回一个视图，指示用户点击 Laravel 在注册后通过电子邮件发送给他们的电子邮件验证链接。当用户在未先验证其电子邮件地址的情况下尝试访问应用程序的其他部分时，将向用户显示此视图。请记住，只要你的 `App\Models\User` 模型实现了 `MustVerifyEmail` 接口，该链接就会自动通过电子邮件发送给用户：
+如前所述，应该定义一个路由，返回一个视图，提示用户点击 Laravel 在注册后通过电子邮件发送给他们的验证链接。当用户未先验证其电子邮件地址而尝试访问应用程序的其他部分时，将向其显示此视图。请记住，只要你的 `App\Models\User` 模型实现了 `MustVerifyEmail` 接口，该链接就会自动通过电子邮件发送给用户：
 
 ```php
 Route::get('/email/verify', function () {
@@ -76,7 +76,7 @@ Route::get('/email/verify', function () {
 })->middleware('auth')->name('verification.notice');
 ```
 
-返回电子邮件验证通知的路由应命名为 `verification.notice`。重要的是，该路由必须被分配这个确切的名称，因为如果用户尚未验证其电子邮件地址，[Laravel 自带](#protecting-routes)的 `verified` 中间件将自动重定向到此路由名称。
+返回电子邮件验证通知的路由应命名为 `verification.notice`。重要的是，必须为该路由指定这个确切的名称，因为如果用户尚未验证其电子邮件地址，[Laravel 自带](#protecting-routes)的 `verified` 中间件将自动重定向到该路由。
 
 > [!NOTE]
 > 当手动实现电子邮件验证时，你需要自己定义验证通知视图的内容。如果你希望获得包含所有必要认证和验证视图的脚手架，请查看 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)。
@@ -84,7 +84,7 @@ Route::get('/email/verify', function () {
 <a name="the-email-verification-handler"></a>
 ### 电子邮件验证处理器
 
-接下来，我们需要定义一个路由，用于处理用户点击通过电子邮件发送给他们的电子邮件验证链接时生成的请求。此路由应命名为 `verification.verify`，并分配 `auth` 和 `signed` 中间件：
+接下来，我们需要定义一个路由，用于处理用户点击通过电子邮件发送给他们的电子邮件验证链接时生成的请求。此路由应命名为 `verification.verify`，并为其分配 `auth` 和 `signed` 中间件：
 
 ```php
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
@@ -96,14 +96,14 @@ Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $requ
 })->middleware(['auth', 'signed'])->name('verification.verify');
 ```
 
-在继续之前，让我们仔细看看这个路由。首先，你会注意到我们使用的是 `EmailVerificationRequest` 请求类型，而不是典型的 `Illuminate\Http\Request` 实例。`EmailVerificationRequest` 是 Laravel 内置的[表单请求](/docs/{{version}}/validation#form-request-validation)。此请求将自动负责验证请求的 `id` 和 `hash` 参数。
+在继续之前，让我们仔细看看这个路由。首先，你会注意到我们使用的是 `EmailVerificationRequest` 请求类型，而不是典型的 `Illuminate\Http\Request` 实例。`EmailVerificationRequest` 是 Laravel 内置的[表单请求](/docs/{{version}}/validation#form-request-validation)。此请求会自动完成对请求中 `id` 和 `hash` 参数的验证。
 
-接下来，我们可以直接调用请求上的 `fulfill` 方法。此方法将在已认证的用户上调用 `markEmailAsVerified` 方法，并分发 `Illuminate\Auth\Events\Verified` 事件。默认的 `App\Models\User` 模型通过 `Illuminate\Foundation\Auth\User` 基类可以使用 `markEmailAsVerified` 方法。一旦用户的电子邮件地址已被验证，你可以将其重定向到任何你希望的位置。
+接下来，我们可以直接调用请求上的 `fulfill` 方法。此方法会对已认证的用户调用 `markEmailAsVerified` 方法，并分发 `Illuminate\Auth\Events\Verified` 事件。默认的 `App\Models\User` 模型可通过 `Illuminate\Foundation\Auth\User` 基类使用 `markEmailAsVerified` 方法。一旦用户的电子邮件地址完成验证，你可以将其重定向到任何你希望的位置。
 
 <a name="resending-the-verification-email"></a>
 ### 重新发送验证电子邮件
 
-有时用户可能会放错位置或意外删除电子邮件地址验证电子邮件。为了满足这种情况，你可能希望定义一个路由，允许用户请求重新发送验证电子邮件。然后，你可以在[验证通知视图](#the-email-verification-notice)中放置一个简单的表单提交按钮，向此路由发出请求：
+有时用户可能会弄丢或意外删除电子邮件地址验证电子邮件。为了应对这种情况，你可能希望定义一个路由，允许用户请求重新发送验证电子邮件。然后，你可以在[验证通知视图](#the-email-verification-notice)中放置一个简单的表单提交按钮，向此路由发出请求：
 
 ```php
 use Illuminate\Http\Request;
@@ -126,7 +126,7 @@ Route::get('/profile', function () {
 })->middleware(['auth', 'verified']);
 ```
 
-如果未验证的用户尝试访问已分配此中间件的路由，他们将自动重定向到 `verification.notice` [命名路由](/docs/{{version}}/routing#named-routes)。
+如果未验证的用户尝试访问已分配此中间件的路由，他们将被自动重定向到 `verification.notice` [命名路由](/docs/{{version}}/routing#named-routes)。
 
 <a name="customization"></a>
 ## 自定义
@@ -134,9 +134,9 @@ Route::get('/profile', function () {
 <a name="verification-email-customization"></a>
 #### 自定义验证电子邮件
 
-尽管默认的电子邮件验证通知应该能满足大多数应用程序的要求，但 Laravel 允许你自定义电子邮件验证邮件消息的构建方式。
+尽管默认的电子邮件验证通知应该能满足大多数应用程序的需求，但 Laravel 允许你自定义验证邮件的构建方式。
 
-要开始，请将一个闭包传递给 `Illuminate\Auth\Notifications\VerifyEmail` 通知提供的 `toMailUsing` 方法。该闭包将接收正在接收通知的可通知模型实例，以及用户必须访问以验证其电子邮件地址的签名电子邮件验证 URL。该闭包应返回 `Illuminate\Notifications\Messages\MailMessage` 的实例。通常，你应该从应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用 `toMailUsing` 方法：
+要开始，请将一个闭包传递给 `Illuminate\Auth\Notifications\VerifyEmail` 通知提供的 `toMailUsing` 方法。该闭包将接收收到该通知的可通知模型实例，以及用户为验证其电子邮件地址而必须访问的签名电子邮件验证 URL。该闭包应返回 `Illuminate\Notifications\Messages\MailMessage` 的实例。通常，你应该从应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用 `toMailUsing` 方法：
 
 ```php
 use Illuminate\Auth\Notifications\VerifyEmail;
@@ -164,4 +164,4 @@ public function boot(): void
 <a name="events"></a>
 ## 事件
 
-使用 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)时，Laravel 会在电子邮件验证过程中分发 `Illuminate\Auth\Events\Verified` [事件](/docs/{{version}}/events)。如果你是为应用程序手动处理电子邮件验证，你可能希望在验证完成后手动分发这些事件。
+使用 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)时，Laravel 会在电子邮件验证过程中分发 `Illuminate\Auth\Events\Verified` [事件](/docs/{{version}}/events)。如果你在应用程序中手动处理电子邮件验证，你可能希望在验证完成后手动分发这些事件。

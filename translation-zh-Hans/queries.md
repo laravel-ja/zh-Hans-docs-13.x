@@ -48,7 +48,7 @@ Laravel 查询构造器使用 PDO 参数绑定来保护你的应用程序免受 
 > PDO 不支持绑定列名。因此，你绝不应允许用户输入决定查询引用的列名，包括 “order by” 列。
 
 > [!WARNING]
-> where 子句只有值作为查询参数绑定。当向同时接受运算符和值的方法（如 `whereNot`、`whereRelation` 或 `wherePivot`）传递用户输入时，你应始终明确指定运算符。例如，使用 `whereNot('email', '=', $email)` 而不是 `whereNot('email', $email)`。当省略运算符时，这些方法可能会将 `<>` 之类的值解释为运算符。
+> where 子句中只有值会作为查询参数绑定。当向同时接受运算符和值的方法（如 `whereNot`、`whereRelation` 或 `wherePivot`）传递用户输入时，你应始终明确指定运算符。例如，使用 `whereNot('email', '=', $email)` 而不是 `whereNot('email', $email)`。当省略运算符时，这些方法可能会将 `<>` 之类的值解释为运算符。
 
 <a name="running-database-queries"></a>
 ## 运行数据库查询
@@ -262,7 +262,7 @@ $price = DB::table('orders')
 <a name="determining-if-records-exist"></a>
 #### 判断记录是否存在
 
-除了使用 `count` 方法判断是否存在符合查询约束的记录之外，你还可以使用 `exists` 和 `doesntExist` 方法：
+你可以使用 `exists` 和 `doesntExist` 方法来代替 `count` 方法判断是否存在符合查询约束的记录：
 
 ```php
 if (DB::table('orders')->where('finalized', 1)->exists()) {
@@ -323,7 +323,7 @@ $users = DB::table('users')
 <a name="raw-methods"></a>
 ### 原生方法
 
-除了使用 `DB::raw` 方法，你还可以使用以下方法将原生表达式插入查询的各个部分。**请记住，Laravel 无法保证任何使用原生表达式的查询都能免受 SQL 注入漏洞的影响。**
+你可以使用以下方法代替 `DB::raw` 方法，将原生表达式插入查询的各个部分。**请记住，Laravel 无法保证任何使用原生表达式的查询都能免受 SQL 注入漏洞的影响。**
 
 <a name="selectraw"></a>
 #### `selectRaw`
@@ -570,7 +570,7 @@ $users = DB::table('users')->where([
 > PDO 不支持绑定列名。因此，你绝不应允许用户输入决定查询引用的列名，包括 “order by” 列。
 
 > [!WARNING]
-> MySQL 和 MariaDB 在字符串与数字比较时会自动将字符串类型转换为整数。在此过程中，非数字字符串会被转换为 `0`，这可能导致意外结果。例如，如果你的表有一个值为 `aaa` 的 `secret` 列，并且你运行 `User::where('secret', 0)`，该行将被返回。为避免这种情况，请确保在查询中使用所有值之前将其类型转换为适当的类型。
+> MySQL 和 MariaDB 在字符串与数字比较时会自动将字符串类型转换为整数。在此过程中，非数字字符串会被转换为 `0`，这可能导致意外结果。例如，如果你的表有一个值为 `aaa` 的 `secret` 列，并且你运行 `User::where('secret', 0)`，该行将被返回。为避免这种情况，请确保在查询中使用之前将所有值转换为适当的类型。
 
 <a name="or-where-clauses"></a>
 ### Or Where 子句
@@ -773,7 +773,7 @@ $users = DB::table('users')
 
 **whereLike / orWhereLike / whereNotLike / orWhereNotLike**
 
-`whereLike` 方法允许你向查询添加 “LIKE” 子句以进行模式匹配。这些方法提供了一种与数据库无关的字符串匹配查询方式，并能够切换区分大小写。默认情况下，字符串匹配不区分大小写：
+`whereLike` 方法允许你向查询添加 “LIKE” 子句以进行模式匹配。这些方法提供了一种与数据库无关的字符串匹配查询方式，并能够切换是否区分大小写。默认情况下，字符串匹配不区分大小写：
 
 ```php
 $users = DB::table('users')
@@ -881,7 +881,7 @@ $users = DB::table('users')
 
 **whereBetweenColumns / whereNotBetweenColumns / orWhereBetweenColumns / orWhereNotBetweenColumns**
 
-`whereBetweenColumns` 方法验证列的值是否位于同一表行中两个列的两个值之间：
+`whereBetweenColumns` 方法验证列的值是否位于同一表行中两列的值之间：
 
 ```php
 $patients = DB::table('patients')
@@ -889,7 +889,7 @@ $patients = DB::table('patients')
     ->get();
 ```
 
-`whereNotBetweenColumns` 方法验证列的值是否位于同一表行中两个列的两个值之外：
+`whereNotBetweenColumns` 方法验证列的值是否位于同一表行中两列的值范围之外：
 
 ```php
 $patients = DB::table('patients')
@@ -907,7 +907,7 @@ $products = DB::table('products')
     ->get();
 ```
 
-`whereValueNotBetween` 方法验证值是否位于同一表行中两个列的值之外：
+`whereValueNotBetween` 方法验证给定值是否落在同一表行中两个列的值范围之外：
 
 ```php
 $products = DB::table('products')
@@ -1230,7 +1230,7 @@ Schema::ensureVectorExtensionExists();
 ```
 
 <a name="ordering-grouping-limit-and-offset"></a>
-## 排序、分组、限制和偏移
+## 排序、分组、限制和偏移量
 
 <a name="ordering"></a>
 ### 排序
@@ -1263,7 +1263,7 @@ $users = DB::table('users')
     ->get();
 ```
 
-最后，使用 `->` 运算符，结果可以按 JSON 列中的值排序：
+最后，还可以使用 `->` 运算符按 JSON 列中的值对结果排序：
 
 ```php
 $corporations = DB::table('corporations')
@@ -1369,7 +1369,7 @@ $users = DB::table('users')
 要构建更高级的 `having` 语句，请参阅 [havingRaw](#raw-methods) 方法。
 
 <a name="limit-and-offset"></a>
-### 限制和偏移
+### 限制和偏移量
 
 你可以使用 `limit` 和 `offset` 方法限制查询返回的结果数量，或跳过查询中给定数量的结果：
 
@@ -1423,7 +1423,7 @@ DB::table('users')->insert([
 ]);
 ```
 
-你可以通过传递数组的数组一次插入多条记录。每个数组代表应插入表中的一条记录：
+你可以通过传递嵌套数组一次插入多条记录。每个数组代表应插入表中的一条记录：
 
 ```php
 DB::table('users')->insert([
@@ -1484,7 +1484,7 @@ DB::table('flights')->upsert(
 在上面的示例中，Laravel 将尝试插入两条记录。如果已存在具有相同 `departure` 和 `destination` 列值的记录，Laravel 将更新该记录的 `price` 列。
 
 > [!WARNING]
-> 除 SQL Server 外，所有数据库都要求 `upsert` 方法第二个参数中的列具有 “主” 或 “唯一” 索引。此外，MariaDB 和 MySQL 数据库驱动忽略 `upsert` 方法的第二个参数，并始终使用表的 “主” 和 “唯一” 索引来检测现有记录。
+> 除 SQL Server 外，所有数据库都要求 `upsert` 方法第二个参数中的列具有 “主” 或 “唯一” 索引。此外，MariaDB 和 MySQL 数据库驱动程序忽略 `upsert` 方法的第二个参数，并始终使用表的 “主” 和 “唯一” 索引来检测现有记录。
 
 <a name="update-statements"></a>
 ## 更新语句
@@ -1502,7 +1502,7 @@ $affected = DB::table('users')
 
 有时你可能想更新数据库中的现有记录，或者在不存在匹配记录时创建它。在这种情况下，可以使用 `updateOrInsert` 方法。`updateOrInsert` 方法接受两个参数：用于查找记录的条件数组，以及指示要更新的列的列和值对数组。
 
-`updateOrInsert` 方法将尝试使用第一个参数的列和值对定位匹配的数据库记录。如果记录存在，则将使用第二个参数中的值更新它。如果找不到记录，则将插入一条新记录，其属性为两个参数的合并属性：
+`updateOrInsert` 方法将尝试使用第一个参数的列和值对定位匹配的数据库记录。如果记录存在，则将使用第二个参数中的值更新它。如果找不到记录，则将使用两个参数合并后的属性插入一条新记录：
 
 ```php
 DB::table('users')
@@ -1512,7 +1512,7 @@ DB::table('users')
     );
 ```
 
-你可以向 `updateOrInsert` 方法提供闭包，根据是否存在匹配记录来自定义更新或插入数据库的属性：
+你可以向 `updateOrInsert` 方法提供闭包，以便根据是否存在匹配记录来自定义要更新或插入到数据库中的属性：
 
 ```php
 DB::table('users')->updateOrInsert(
@@ -1610,7 +1610,7 @@ DB::table('users')
     ->get();
 ```
 
-虽然并非强制，但建议将悲观锁包裹在[事务](/docs/{{version}}/database#database-transactions)中。这确保检索到的数据在整个操作完成之前保持数据库中的原始状态。如果发生失败，事务将回滚所有更改并自动释放锁：
+虽然并非强制，但建议将悲观锁放在[事务](/docs/{{version}}/database#database-transactions)中。这确保检索到的数据在整个操作完成之前保持数据库中的原始状态。如果发生失败，事务将回滚所有更改并自动释放锁：
 
 ```php
 DB::transaction(function () {
@@ -1643,7 +1643,7 @@ DB::transaction(function () {
 <a name="reusable-query-components"></a>
 ## 可复用查询组件
 
-如果你的应用程序中重复出现查询逻辑，你可以使用查询构造器的 `tap` 和 `pipe` 方法将逻辑提取到可复用对象中。假设你的应用程序中有以下两个不同的查询：
+如果你的应用程序中存在多处重复的查询逻辑，你可以使用查询构造器的 `tap` 和 `pipe` 方法将该逻辑提取到可复用对象中。假设你的应用程序中有以下两个不同的查询：
 
 ```php
 use Illuminate\Database\Query\Builder;
@@ -1729,7 +1729,7 @@ DB::table('flights')
 
 `tap` 方法将始终返回查询构造器。如果你想提取一个执行查询并返回另一个值的对象，可以使用 `pipe` 方法代替。
 
-考虑以下包含应用程序中共享的[分页](/docs/{{version}}/pagination)逻辑的查询对象。与将查询条件应用于查询的 `DestinationFilter` 不同，`Paginate` 对象执行查询并返回分页器实例：
+考虑以下查询对象，它包含整个应用程序中通用的[分页](/docs/{{version}}/pagination)逻辑。与将查询条件应用于查询的 `DestinationFilter` 不同，`Paginate` 对象执行查询并返回分页器实例：
 
 ```php
 <?php

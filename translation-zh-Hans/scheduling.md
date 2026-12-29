@@ -103,7 +103,7 @@ Artisan::command('emails:send {user} {--force}', function ($user) {
 <a name="scheduling-queued-jobs"></a>
 ### 调度队列任务
 
-`job` 方法可用于调度[队列任务](/docs/{{version}}/queues)。该方法提供了一种便捷的方式来调度队列任务，而无需使用 `call` 方法定义对任务进行入队的闭包：
+`job` 方法可用于调度[队列任务](/docs/{{version}}/queues)。该方法提供了一种便捷的方式来调度队列任务，而无需使用 `call` 方法定义将任务入队的闭包：
 
 ```php
 use App\Jobs\Heartbeat;
@@ -112,7 +112,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::job(new Heartbeat)->everyFiveMinutes();
 ```
 
-可以向 `job` 方法提供可选的第二个和第三个参数，用于指定对任务进行入队时应使用的队列名称和队列连接：
+可以向 `job` 方法提供可选的第二个和第三个参数，用于指定入队任务时应使用的队列名称和队列连接：
 
 ```php
 use App\Jobs\Heartbeat;
@@ -327,7 +327,7 @@ Schedule::command('report:generate')
 <a name="preventing-task-overlaps"></a>
 ### 防止任务重叠
 
-默认情况下，即使任务的上一实例仍在运行，计划任务也会运行。为防止这种情况，你可以使用 `withoutOverlapping` 方法：
+默认情况下，即使任务的上一个实例仍在运行，计划任务也会运行。为防止这种情况，你可以使用 `withoutOverlapping` 方法：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -353,7 +353,7 @@ Schedule::command('emails:send')->withoutOverlapping(10);
 
 如果应用程序的调度器在多台服务器上运行，你可以将计划任务限制为只在单台服务器上执行。例如，假设你有一个计划任务，每周五晚上生成一份新报告。如果任务调度器在三台 worker 服务器上运行，该计划任务将在所有三台服务器上运行，并生成三次报告。这可不太好！
 
-要表明任务应只在一台服务器上运行，请在定义计划任务时使用 `onOneServer` 方法。第一个获得该任务的服务器会在作业上获取原子锁，以防止其他服务器同时运行同一个任务：
+要表明任务应只在一台服务器上运行，请在定义计划任务时使用 `onOneServer` 方法。第一个获得该任务的服务器会在该任务上获取原子锁，以防止其他服务器同时运行同一个任务：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -386,7 +386,7 @@ Schedule::useCache('database');
 <a name="naming-unique-jobs"></a>
 #### 为单服务器任务命名
 
-有时你可能需要调度同一个作业以不同的参数分发，同时仍然指示 Laravel 在单台服务器上运行该作业的每种排列。为此，你可以通过 `name` 方法为每个调度定义分配唯一的名称：
+有时你可能需要调度同一个任务以不同的参数分发，同时仍然指示 Laravel 在单台服务器上运行该任务的每种排列。为此，你可以通过 `name` 方法为每个调度定义分配唯一的名称：
 
 ```php
 Schedule::job(new CheckUptime('https://laravel.com'))
@@ -412,7 +412,7 @@ Schedule::call(fn () => User::resetApiRequestCount())
 <a name="background-tasks"></a>
 ### 后台任务
 
-默认情况下，同时调度的多个任务将按照它们在 `schedule` 方法中的定义顺序依次执行。如果你有长时间运行的任务，这可能导致后续任务比预期晚得多才开始。如果你希望在后台运行任务以便它们都能同时运行，可以使用 `runInBackground` 方法：
+默认情况下，同时调度的多个任务将按照它们在 `schedule` 方法中的定义顺序依次执行。如果你有长运行任务，这可能导致后续任务比预期晚得多才开始。如果你希望在后台运行任务以便它们都能同时运行，可以使用 `runInBackground` 方法：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -500,7 +500,7 @@ Schedule::call(function () {
 
 当应用程序中定义了亚分钟任务时，`schedule:run` 命令会持续运行直到当前分钟结束，而不是立即退出。这使得该命令能够在这一分钟内调用所有必需的亚分钟任务。
 
-由于执行时间超出预期的亚分钟任务可能会延迟后续亚分钟任务的执行，因此建议所有亚分钟任务分发队列任务或后台命令来处理实际的任务处理：
+由于执行时间超出预期的亚分钟任务可能会延迟后续亚分钟任务的执行，因此建议所有亚分钟任务分发队列任务或后台命令来完成实际的任务处理：
 
 ```php
 use App\Jobs\DeleteRecentUsers;
@@ -602,7 +602,7 @@ Schedule::command('emails:send')
     });
 ```
 
-如果你的命令有可用的输出，你可以在 `after`、`onSuccess` 或 `onFailure` 钩子中访问它：在钩子的闭包定义中，将 `Illuminate\Support\Stringable` 实例类型提示为 `$output` 参数即可：
+如果你的命令有可用的输出，你可以在 `after`、`onSuccess` 或 `onFailure` 钩子中访问它：在钩子的闭包定义中，将 `$output` 参数类型提示为 `Illuminate\Support\Stringable` 实例即可：
 
 ```php
 use Illuminate\Support\Stringable;

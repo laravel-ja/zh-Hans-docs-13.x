@@ -5,14 +5,14 @@
     - [Register 方法](#the-register-method)
     - [Boot 方法](#the-boot-method)
 - [注册服务提供者](#registering-providers)
-- [延迟的提供者](#deferred-providers)
+- [延迟服务提供者](#deferred-providers)
 
 <a name="introduction"></a>
 ## 介绍
 
-服务提供者是所有 Laravel 应用程序引导工作的中心场所。你自己的应用程序以及 Laravel 的所有核心服务，都是通过服务提供者来引导的。
+服务提供者是所有 Laravel 应用程序引导工作的核心位置。你自己的应用程序以及 Laravel 的所有核心服务，都是通过服务提供者来引导的。
 
-但是，我们所说的“引导”是什么意思？一般来说，我们指的是**注册**一些内容，包括注册服务容器绑定、事件监听器、中间件，甚至路由。服务提供者是配置你应用程序的中心场所。
+但是，我们所说的“引导”是什么意思？一般来说，我们指的是**注册**一些内容，包括注册服务容器绑定、事件监听器、中间件，甚至路由。服务提供者是配置你的应用程序的中心场所。
 
 Laravel 内部使用了数十个服务提供者来引导其核心服务，例如邮件发送器、队列、缓存等。其中许多提供者是“延迟”的提供者，这意味着它们不会在每次请求时都被加载，只有在实际需要它们提供的服务时才会加载。
 
@@ -26,7 +26,7 @@ Laravel 内部使用了数十个服务提供者来引导其核心服务，例如
 
 所有服务提供者都继承 `Illuminate\Support\ServiceProvider` 类。大多数服务提供者都包含 `register` 和 `boot` 方法。在 `register` 方法中，你**只应将内容绑定到 [服务容器](/docs/{{version}}/container)**。绝不应尝试在 `register` 方法中注册任何事件监听器、路由或任何其他功能。
 
-Artisan CLI 可以通过 `make:provider` 命令生成一个新的提供者。Laravel 会自动将你的新提供者注册到你应用程序的 `bootstrap/providers.php` 文件中：
+Artisan CLI 可以通过 `make:provider` 命令生成一个新的提供者。Laravel 会自动将你的新提供者注册到你的应用程序的 `bootstrap/providers.php` 文件中：
 
 ```shell
 php artisan make:provider RiakServiceProvider
@@ -153,7 +153,7 @@ public function boot(ResponseFactory $response): void
 <a name="registering-providers"></a>
 ## 注册服务提供者
 
-所有服务提供者都注册在 `bootstrap/providers.php` 配置文件中。该文件返回一个数组，其中包含你应用程序的服务提供者的类名：
+所有服务提供者都注册在 `bootstrap/providers.php` 配置文件中。该文件返回一个数组，其中包含你的应用程序的服务提供者的类名：
 
 ```php
 <?php
@@ -163,7 +163,7 @@ return [
 ];
 ```
 
-当你调用 `make:provider` Artisan 命令时，Laravel 会自动将生成的提供者添加到 `bootstrap/providers.php` 文件中。但是，如果你是手动创建该提供者类的，你应该手动将该提供者类添加到数组中：
+当你调用 `make:provider` Artisan 命令时，Laravel 会自动将生成的提供者添加到 `bootstrap/providers.php` 文件中。但是，如果你手动创建了提供者类，就应该手动将该提供者类添加到数组中：
 
 ```php
 <?php
@@ -175,9 +175,9 @@ return [
 ```
 
 <a name="deferred-providers"></a>
-## 延迟的提供者
+## 延迟服务提供者
 
-如果你的提供者**只**在 [服务容器](/docs/{{version}}/container) 中注册绑定，你可以选择将其注册延迟到实际需要某个已注册绑定时再进行。延迟加载此类提供者将会提高你应用程序的性能，因为它不会在每次请求时都从文件系统中加载。
+如果你的提供者**只**在 [服务容器](/docs/{{version}}/container) 中注册绑定，你可以选择延迟其注册，直到实际需要某个已注册绑定时再进行。延迟加载此类提供者将会提高应用程序的性能，因为它不会在每次请求时都从文件系统中加载。
 
 Laravel 会编译并存储一个列表，其中包含延迟服务提供者所提供的所有服务，以及其服务提供者类的名称。然后，只有当你尝试解析这些服务之一时，Laravel 才会加载该服务提供者。
 

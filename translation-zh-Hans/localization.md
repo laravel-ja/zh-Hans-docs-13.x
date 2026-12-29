@@ -153,7 +153,7 @@ return [
 <a name="using-translation-strings-as-keys"></a>
 ### 使用翻译字符串作为键
 
-对于拥有大量可翻译字符串的应用程序，用“短键”定义每个字符串在视图中引用键时可能会变得容易混淆，而且为应用程序支持的每个翻译字符串不断编造键也很繁琐。
+对于拥有大量可翻译字符串的应用程序，用“短键”定义每个字符串，在视图中引用这些键时可能会变得令人困惑，而且为应用程序支持的每个翻译字符串不断想出新的键也很繁琐。
 
 因此，Laravel 还支持使用字符串的“默认”翻译作为键来定义翻译字符串。使用翻译字符串作为键的语言文件以 JSON 文件的形式存储在 `lang` 目录中。例如，如果你的应用程序有西班牙语翻译，你应该创建一个 `lang/es.json` 文件：
 
@@ -207,7 +207,7 @@ echo __('I love programming.');
 echo __('messages.welcome', ['name' => 'dayle']);
 ```
 
-如果你的占位符包含所有大写字母，或者只有首字母大写，则翻译后的值将相应大写：
+如果你的占位符全部为大写字母，或者只有首字母大写，则翻译后的值将相应地大写：
 
 ```php
 'welcome' => 'Welcome, :NAME', // Welcome, DAYLE
@@ -222,7 +222,7 @@ echo __('messages.welcome', ['name' => 'dayle']);
 
 如果你尝试将对象作为翻译占位符提供，则会调用该对象的 `__toString` 方法。[__toString](https://www.php.net/manual/en/language.oop5.magic.php#object.tostring) 方法是 PHP 内置的“魔术方法”之一。然而，有时你可能无法控制给定类的 `__toString` 方法，例如当你与之交互的类属于第三方库时。
 
-在这些情况下，Laravel 允许你为该特定类型的对象注册自定义格式化处理器。为此，你应该调用翻译器的 `stringable` 方法。`stringable` 方法接受一个闭包，该闭包应为其负责格式化的对象类型进行类型提示。通常，`stringable` 方法应在应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用：
+在这些情况下，Laravel 允许你为该特定类型的对象注册自定义格式化处理器。为此，你应该调用翻译器的 `stringable` 方法。`stringable` 方法接受一个闭包，该闭包应使用类型提示声明其负责格式化的对象类型。通常，`stringable` 方法应在应用程序的 `AppServiceProvider` 类的 `boot` 方法中调用：
 
 ```php
 use Illuminate\Support\Facades\Lang;

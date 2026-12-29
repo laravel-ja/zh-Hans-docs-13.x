@@ -13,7 +13,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 具有独特的优势，可以成为 AI 辅助和智能体开发的最佳框架。像 [Claude Code](https://docs.anthropic.com/en/docs/claude-code)、[OpenCode](https://opencode.ai)、[Cursor](https://cursor.com) 和 [GitHub Copilot](https://github.com/features/copilot) 这样的 AI 编程智能体的兴起，已经改变了开发者编写代码的方式。这些工具能够以前所未有的速度生成完整功能、调试复杂问题并重构代码——但它们的有效性在很大程度上取决于它们对你的代码库的理解程度。
+Laravel 具有独特的优势，可以成为 AI 辅助开发与智能体开发的最佳框架。像 [Claude Code](https://docs.anthropic.com/en/docs/claude-code)、[OpenCode](https://opencode.ai)、[Cursor](https://cursor.com) 和 [GitHub Copilot](https://github.com/features/copilot) 这样的 AI 编程智能体的兴起，已经改变了开发者编写代码的方式。这些工具能够以前所未有的速度生成完整功能、调试复杂问题并重构代码——但它们的有效性在很大程度上取决于它们对你的代码库的理解程度。
 
 <a name="why-laravel-for-ai-development"></a>
 ### 为什么选择 Laravel 进行 AI 开发？
@@ -27,7 +27,7 @@ Laravel 有主见的约定和定义明确的结构，使其成为 AI 辅助开�
 
 [Laravel Boost](https://github.com/laravel/boost) 在 AI 编程智能体与你的 Laravel 应用程序之间架起桥梁。Boost 是一个 MCP（Model Context Protocol）服务器，配备了 15 个以上的专用工具，为 AI 智能体提供对应用程序结构、数据库、路由等的深入洞察。安装 Boost 后，你的 AI 智能体就会从通用代码助手转变为理解你特定应用程序的 Laravel 专家。
 
-Boost 提供三大核心能力：一套用于检查和与应用程序交互的 MCP 工具、专为 Laravel 生态系统打造的全面 AI 指南，以及一个包含超过 17,000 条 Laravel 专属知识的强大文档 API。
+Boost 提供三大核心能力：一套用于检查应用程序并与之交互的 MCP 工具、专为 Laravel 生态系统打造的全面 AI 指南，以及一个包含超过 17,000 条 Laravel 专属知识的强大文档 API。
 
 <a name="installation"></a>
 ### 安装
@@ -70,7 +70,7 @@ Boost 通过 Model Context Protocol 向 AI 智能体公开一套全面的工具�
 <a name="ai-guidelines"></a>
 ### AI 指南
 
-Boost 包含一套专为 Laravel 生态系统打造的全面 AI 指南。这些指南教会 AI 智能体如何编写地道的 Laravel 代码、遵循框架约定并避免常见陷阱。指南是可组合且能感知版本的，这意味着智能体将收到适合你确切包版本的指令。
+Boost 包含一套专为 Laravel 生态系统打造的全面 AI 指南。这些指南教会 AI 智能体如何编写地道的 Laravel 代码、遵循框架约定并避免常见陷阱。指南是可组合且能感知版本的，这意味着智能体会收到与你所用包版本完全匹配的指令。
 
 指南适用于 Laravel 本身以及 Laravel 生态系统中超过 16 个包，包括：
 
@@ -99,7 +99,7 @@ Boost 包含一套专为 Laravel 生态系统打造的全面 AI 指南。这些�
 <a name="documentation-search"></a>
 ### 文档搜索
 
-Boost 包含一个强大的文档 API，可让 AI 智能体访问超过 17,000 条 Laravel 生态系统文档。与通用网络搜索不同，这些文档经过索引、向量化，并根据你确切的包版本进行过滤。
+Boost 包含一个强大的文档 API，可让 AI 智能体访问超过 17,000 条 Laravel 生态系统文档。与通用网络搜索不同，这些文档经过索引、向量化，并根据你所用的确切包版本进行过滤。
 
 当智能体需要了解某项功能的工作方式时，它可以搜索 Boost 的文档 API，并获得准确的、特定于版本的信息。这消除了 AI 智能体建议已弃用的方法或旧框架版本语法这一常见问题。
 

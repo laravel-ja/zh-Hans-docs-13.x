@@ -95,7 +95,7 @@ class ProvisionServer extends Controller
 }
 ```
 
-在为单动作控制器注册路由时，不需要指定控制器方法。相反，只需将控制器名称传递给路由器：
+在为单动作控制器注册路由时，不需要指定控制器方法，只需将控制器名称传递给路由器即可：
 
 ```php
 use App\Http\Controllers\ProvisionServer;
@@ -253,7 +253,7 @@ class UserController
 <a name="authorization-attributes"></a>
 ### 授权属性
 
-如果通过策略授权控制器动作，可以使用 `Authorize` 属性作为 `can` 中间件的便捷快捷方式：
+如果通过策略授权控制器动作，可以使用 `Authorize` 属性作为 `can` 中间件的便捷替代：
 
 ```php
 <?php
@@ -285,7 +285,7 @@ class CommentController
 <a name="resource-controllers"></a>
 ## 资源控制器
 
-如果把应用程序中的每个 Eloquent 模型看作一个“资源”，通常会对应用程序中的每个资源执行相同的操作集。例如，假设应用程序包含一个 `Photo` 模型和一个 `Movie` 模型。用户很可能可以创建、读取、更新或删除这些资源。
+如果把应用程序中的每个 Eloquent 模型看作一个“资源”，通常会对应用程序中的每个资源执行相同的一组操作。例如，假设应用程序包含一个 `Photo` 模型和一个 `Movie` 模型。用户很可能可以创建、读取、更新或删除这些资源。
 
 由于这种常见的使用场景，Laravel 资源路由可以用一行代码将典型的创建、读取、更新和删除（“CRUD”）路由分配给控制器。要开始使用，我们可以使用 `make:controller` Artisan 命令的 `--resource` 选项快速创建处理这些动作的控制器：
 
@@ -301,7 +301,7 @@ use App\Http\Controllers\PhotoController;
 Route::resource('photos', PhotoController::class);
 ```
 
-这一条路由声明会创建多个路由，用于处理资源上的各种动作。生成的控制器已经为这些动作存根了相应的方法。请记住，你始终可以通过运行 `route:list` Artisan 命令快速概览应用程序的路由。
+这一条路由声明会创建多个路由，用于处理资源上的各种动作。生成的控制器已经为这些动作预置了存根方法。请记住，你始终可以通过运行 `route:list` Artisan 命令快速概览应用程序的路由。
 
 你甚至可以通过向 `resources` 方法传递数组一次注册多个资源控制器：
 
@@ -341,7 +341,7 @@ Route::softDeletableResources([
 <a name="customizing-missing-model-behavior"></a>
 #### 自定义缺失模型行为
 
-通常，如果找不到隐式绑定的资源模型，将生成 404 HTTP 响应。但是，可以在定义资源路由时调用 `missing` 方法来定制此行为。`missing` 方法接受一个闭包，如果找不到资源的任何路由的隐式绑定模型，则将调用该闭包：
+通常，如果找不到隐式绑定的资源模型，将生成 404 HTTP 响应。但是，可以在定义资源路由时调用 `missing` 方法来定制此行为。`missing` 方法接受一个闭包，如果在资源的任何路由中都找不到隐式绑定的模型，则将调用该闭包：
 
 ```php
 use App\Http\Controllers\PhotoController;
@@ -429,7 +429,7 @@ Route::apiResources([
 ]);
 ```
 
-要快速生成不包含 `create` 或 `edit` 方法的 API 资源控制器，请在执行 `make:controller` 命令时使用 `--api` 开关：
+要快速生成不包含 `create` 或 `edit` 方法的 API 资源控制器，请在执行 `make:controller` 命令时使用 `--api` 选项：
 
 ```shell
 php artisan make:controller PhotoController --api
@@ -460,7 +460,7 @@ Laravel 的[隐式模型绑定](/docs/{{version}}/routing#implicit-model-binding
 <a name="shallow-nesting"></a>
 #### 浅层嵌套
 
-通常，URI 中同时包含父 ID 和子 ID 并不完全必要，因为子 ID 已经是唯一标识符。在使用自增主键等唯一标识符来在 URI 段中标识模型时，可以选择使用“浅层嵌套”：
+通常，URI 中同时包含父 ID 和子 ID 并不完全必要，因为子 ID 已经是唯一标识符。在使用自增主键等唯一标识符在 URI 段中标识模型时，可以选择使用“浅层嵌套”：
 
 ```php
 use App\Http\Controllers\CommentController;
@@ -555,7 +555,7 @@ public function boot(): void
 }
 ```
 
-Laravel 的单复数转换器支持[多种不同的语言，你可以根据需要进行配置](/docs/{{version}}/localization#pluralization-language)。一旦自定义了动词和复数化语言，如下资源路由注册 `Route::resource('publicacion', PublicacionController::class)` 将生成以下 URI：
+Laravel 的单复数转换器支持[多种不同的语言，你可以根据需要进行配置](/docs/{{version}}/localization#pluralization-language)。一旦自定义了动词和复数化语言，诸如 `Route::resource('publicacion', PublicacionController::class)` 这样的资源路由注册将生成以下 URI：
 
 ```text
 /publicacion/crear
@@ -576,12 +576,12 @@ Route::resource('photos', PhotoController::class);
 ```
 
 > [!NOTE]
-> 请记住让控制器保持专注。如果你发现自己经常需要典型资源动作集之外的方法，请考虑将控制器拆分为两个更小的控制器。
+> 请记住保持控制器的职责单一。如果你发现自己经常需要典型资源动作集之外的方法，请考虑将控制器拆分为两个更小的控制器。
 
 <a name="singleton-resource-controllers"></a>
 ### 单例资源控制器
 
-有时，应用程序会拥有可能只有一个实例的资源。例如，用户的“个人资料”可以被编辑或更新，但用户不能拥有多个“个人资料”。同样，一张图片可以有一个“缩略图”。这些资源称为“单例资源”，意味着该资源只能存在一个且仅一个实例。在这些情况下，可以注册一个“单例”资源控制器：
+有时，应用程序会拥有可能只有一个实例的资源。例如，用户的“个人资料”可以被编辑或更新，但用户不能拥有多个“个人资料”。同样，一张图片可以有一个“缩略图”。这些资源称为“单例资源”，意味着该资源有且仅有一个实例。在这些情况下，可以注册一个“单例”资源控制器：
 
 ```php
 use App\Http\Controllers\ProfileController;
@@ -594,7 +594,7 @@ Route::singleton('profile', ProfileController::class);
 
 <div class="overflow-auto">
 
-| Verb      | URI             | Action | Route Name     |
+| 动词      | URI             | 动作   | 路由名称       |
 | --------- | --------------- | ------ | -------------- |
 | GET       | `/profile`      | show   | profile.show   |
 | GET       | `/profile/edit` | edit   | profile.edit   |
@@ -608,11 +608,11 @@ Route::singleton('profile', ProfileController::class);
 Route::singleton('photos.thumbnail', ThumbnailController::class);
 ```
 
-在此示例中，`photos` 资源将接收所有[标准资源路由](#actions-handled-by-resource-controllers)；但是，`thumbnail` 资源将是一个具有以下路由的单例资源：
+在此示例中，`photos` 资源将拥有所有[标准资源路由](#actions-handled-by-resource-controllers)；但是，`thumbnail` 资源将是一个具有以下路由的单例资源：
 
 <div class="overflow-auto">
 
-| Verb      | URI                              | Action | Route Name              |
+| 动词      | URI                              | 动作   | 路由名称                |
 | --------- | -------------------------------- | ------ | ----------------------- |
 | GET       | `/photos/{photo}/thumbnail`      | show   | photos.thumbnail.show   |
 | GET       | `/photos/{photo}/thumbnail/edit` | edit   | photos.thumbnail.edit   |
@@ -633,7 +633,7 @@ Route::singleton('photos.thumbnail', ThumbnailController::class)->creatable();
 
 <div class="overflow-auto">
 
-| Verb      | URI                                | Action  | Route Name               |
+| 动词      | URI                                | 动作    | 路由名称                 |
 | --------- | ---------------------------------- | ------- | ------------------------ |
 | GET       | `/photos/{photo}/thumbnail/create` | create  | photos.thumbnail.create  |
 | POST      | `/photos/{photo}/thumbnail`        | store   | photos.thumbnail.store   |
@@ -653,7 +653,7 @@ Route::singleton(...)->destroyable();
 <a name="api-singleton-resources"></a>
 #### API 单例资源
 
-`apiSingleton` 方法可用于注册将通过 API 操作的单个资源，从而使 `create` 和 `edit` 路由变得不必要：
+`apiSingleton` 方法可用于注册将通过 API 操作的单例资源，从而使 `create` 和 `edit` 路由变得不必要：
 
 ```php
 Route::apiSingleton('profile', ProfileController::class);

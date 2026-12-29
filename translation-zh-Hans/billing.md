@@ -93,7 +93,7 @@
 composer require laravel/cashier
 ```
 
-安装包后，使用 `vendor:publish` Artisan 命令发布 Cashier 的迁移：
+安装该软件包后，使用 `vendor:publish` Artisan 命令发布 Cashier 的迁移：
 
 ```shell
 php artisan vendor:publish --tag="cashier-migrations"
@@ -176,7 +176,7 @@ Cashier 的默认货币是美元 (USD)。你可以通过在应用程序的 `.env
 CASHIER_CURRENCY=eur
 ```
 
-除了配置 Cashier 的货币之外，你还可以指定一个区域设置（locale），用于在发票上格式化货币值以供显示。在内部，Cashier 使用 [PHP 的 `NumberFormatter` 类](https://www.php.net/manual/en/class.numberformatter.php)来设置货币区域设置：
+除了配置 Cashier 的货币之外，你还可以指定一个区域设置（locale），用于格式化发票上显示的货币值。在内部，Cashier 使用 [PHP 的 `NumberFormatter` 类](https://www.php.net/manual/en/class.numberformatter.php)来设置货币区域设置：
 
 ```ini
 CASHIER_CURRENCY_LOCALE=nl_BE
@@ -258,7 +258,7 @@ public function boot(): void
 
 通过应用程序提供产品和订阅计费可能会令人望而生畏。但是，多亏了 Cashier 和 [Stripe Checkout](https://stripe.com/payments/checkout)，你可以轻松构建现代、稳健的支付集成。
 
-要向客户收取非经常性的单次费用，我们将使用 Cashier 将客户引导至 Stripe Checkout，客户将在那里提供支付详细信息并确认购买。一旦通过 Checkout 完成支付，客户将被重定向到你在应用程序中选择的成功 URL：
+要就非经常性的单次收费产品向客户收费，我们将使用 Cashier 将客户引导至 Stripe Checkout，客户将在那里提供支付详细信息并确认购买。一旦通过 Checkout 完成支付，客户将被重定向到你在应用程序中选择的成功 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -436,7 +436,7 @@ Route::get('/dashboard', function () {
 <a name="quickstart-allowing-customers-to-manage-their-billing-plan"></a>
 #### 允许客户管理其计费计划
 
-当然，客户可能希望将其订阅计划更改为其他产品或“层级”。允许这一点的最简单方式是将客户引导至 Stripe 的[客户账单门户](https://stripe.com/docs/no-code/customer-portal)，它提供了一个托管的用户界面，允许客户下载发票、更新支付方式并更改订阅计划。
+当然，客户可能希望将其订阅计划更改为其他产品或“层级”。实现这一点的最简单方式是将客户引导至 Stripe 的[客户账单门户](https://stripe.com/docs/no-code/customer-portal)，它提供了一个托管的用户界面，允许客户下载发票、更新支付方式并更改订阅计划。
 
 首先，在你的应用程序中定义一个链接或按钮，将用户引导到一个 Laravel 路由，我们将利用该路由来启动账单门户会话：
 
@@ -512,13 +512,13 @@ $stripeCustomer = $user->updateStripeCustomer($options);
 <a name="balances"></a>
 ### 余额
 
-Stripe 允许你为客户的“余额”存入贷方或借记。之后，该余额将在新发票中作为贷方或借记。要检查客户的总余额，你可以使用可计费模型上可用的 `balance` 方法。`balance` 方法将返回以客户货币表示的余额的格式化字符串：
+Stripe 允许你贷记或借记客户的“余额”。之后，该余额会在新发票中被贷记或借记。要检查客户的总余额，你可以使用可计费模型上可用的 `balance` 方法。`balance` 方法将返回以客户货币表示的格式化余额字符串：
 
 ```php
 $balance = $user->balance();
 ```
 
-要为客户的余额存入贷方，你可以向 `creditBalance` 方法提供一个值。如有需要，你还可以提供一个描述：
+要贷记客户的余额，你可以向 `creditBalance` 方法提供一个值。如有需要，你还可以提供一个描述：
 
 ```php
 $user->creditBalance(500, 'Premium customer top-up.');
@@ -530,7 +530,7 @@ $user->creditBalance(500, 'Premium customer top-up.');
 $user->debitBalance(300, 'Bad usage penalty.');
 ```
 
-`applyBalance` 方法将为客户创建新的客户余额交易。你可以使用 `balanceTransactions` 方法检索这些交易记录，这在为客户提供贷方和借记记录以供查看时可能很有用：
+`applyBalance` 方法将为客户创建新的客户余额交易。你可以使用 `balanceTransactions` 方法检索这些交易记录，这在为客户提供贷记和借记记录以供查看时可能很有用：
 
 ```php
 // Retrieve all transactions...
@@ -929,7 +929,7 @@ $user->deletePaymentMethods('sepa_debit');
 <a name="creating-subscriptions"></a>
 ### 创建订阅
 
-要创建订阅，首先检索可计费模型的一个实例，通常将是 `App\Models\User` 的实例。检索到模型实例后，你可以使用 `newSubscription` 方法创建模型的订阅：
+要创建订阅，首先检索可计费模型的一个实例，通常是 `App\Models\User` 的实例。检索到模型实例后，你可以使用 `newSubscription` 方法创建模型的订阅：
 
 ```php
 use Illuminate\Http\Request;
@@ -1050,7 +1050,7 @@ $discount = $subscription->discount();
 $coupon = $subscription->discount()->coupon();
 ```
 
-如果你想为应用新的优惠券或促销代码到客户或订阅，可以通过 `applyCoupon` 或 `applyPromotionCode` 方法来实现：
+如果你想为客户或订阅应用新的优惠券或促销代码，可以通过 `applyCoupon` 或 `applyPromotionCode` 方法来实现：
 
 ```php
 $billable->applyCoupon('coupon_id');
@@ -1078,11 +1078,11 @@ $user->newSubscription('default', 'price_monthly')->add();
 ```
 
 <a name="creating-subscriptions-from-the-stripe-dashboard"></a>
-#### 从 Stripe 仪表盘创建订阅
+#### 从 Stripe 仪表板创建订阅
 
-你也可以直接从 Stripe 仪表盘创建订阅。这样做时，Cashier 将同步新添加的订阅并为其分配 `default` 类型。要自定义分配给从仪表盘创建的订阅的订阅类型，请[定义 webhook 事件处理器](#defining-webhook-event-handlers)。
+你也可以直接从 Stripe 仪表板创建订阅。这样做时，Cashier 将同步新添加的订阅并为其分配 `default` 类型。要自定义分配给从仪表板创建的订阅的订阅类型，请[定义 webhook 事件处理器](#defining-webhook-event-handlers)。
 
-此外，你只能通过 Stripe 仪表盘创建一种类型的订阅。如果你的应用程序提供使用不同类型的多个订阅，则只能通过 Stripe 仪表盘添加一种类型的订阅。
+此外，你只能通过 Stripe 仪表板创建一种类型的订阅。如果你的应用程序提供使用不同类型的多个订阅，则只能通过 Stripe 仪表板添加一种类型的订阅。
 
 最后，你应始终确保为应用程序提供的每种订阅类型只添加一个活跃的订阅。如果客户有两个 `default` 订阅，即使两者都会同步到你的应用程序数据库，Cashier 也只会使用最近添加的订阅。
 
@@ -1135,7 +1135,7 @@ if ($user->subscription('default')->onTrial()) {
 }
 ```
 
-`subscribedToProduct` 方法可用于根据给定的 Stripe 产品标识符判断用户是否订阅了给定的产品。在 Stripe 中，产品是价格的集合。在本例中，我们将判断用户的 `default` 订阅是否正在订阅应用程序的“premium”产品。给定的 Stripe 产品标识符应与你在 Stripe 仪表盘中产品的标识符之一相对应：
+`subscribedToProduct` 方法可用于根据给定的 Stripe 产品标识符判断用户是否订阅了给定的产品。在 Stripe 中，产品是价格的集合。在本例中，我们将判断用户的 `default` 订阅是否正在订阅应用程序的“premium”产品。给定的 Stripe 产品标识符应与你在 Stripe 仪表板中产品的标识符之一相对应：
 
 ```php
 if ($user->subscribedToProduct('prod_premium', 'default')) {
@@ -1168,7 +1168,7 @@ if ($user->subscription('default')->recurring()) {
 ```
 
 > [!WARNING]
-> 如果用户有两个相同类型的订阅，`subscription` 方法将始终返回最近的订阅。例如，用户可能有两条类型为 `default` 的订阅记录；但是，其中一个订阅可能是旧的、已过期的订阅，而另一个是当前活跃的订阅。最近订阅将始终被返回，而较早的订阅则保留在数据库中以供历史审查。
+> 如果用户有两个相同类型的订阅，`subscription` 方法将始终返回最近的订阅。例如，用户可能有两条类型为 `default` 的订阅记录；但是，其中一个订阅可能是旧的、已过期的订阅，而另一个是当前活跃的订阅。始终返回的都是最近的订阅，而较早的订阅则保留在数据库中供日后查阅。
 
 <a name="cancelled-subscription-status"></a>
 #### 已取消订阅状态
@@ -1272,7 +1272,7 @@ Subscription::query()->recurring();
 <a name="changing-prices"></a>
 ### 更改价格
 
-客户订阅你的应用程序后，他们有时可能希望更改为新的订阅价格。要将客户切换到新价格，请将 Stripe 价格的标识符传递给 `swap` 方法。切换价格时，假定用户希望在之前已取消的情况下重新激活其订阅。给定的价格标识符应与 Stripe 仪表盘中可用的 Stripe 价格标识符相对应：
+客户订阅你的应用程序后，他们有时可能希望更改为新的订阅价格。要将客户切换到新价格，请将 Stripe 价格的标识符传递给 `swap` 方法。切换价格时，假定用户希望在之前已取消的情况下重新激活其订阅。给定的价格标识符应与 Stripe 仪表板中可用的 Stripe 价格标识符相对应：
 
 ```php
 use App\Models\User;
@@ -1543,7 +1543,7 @@ $user->subscription('swimming')->cancel();
 
 [基于用量的计费](https://stripe.com/docs/billing/subscriptions/metered-billing)允许你根据客户在计费周期内的产品用量，向客户收费。例如，你可以根据客户每月发送的短信或电子邮件数量向客户收费。
 
-要开始使用基于用量的计费，你首先需要在 Stripe 仪表盘中创建一个具有[基于用量的计费模型](https://docs.stripe.com/billing/subscriptions/usage-based/implementation-guide)和[计量器](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#configure-meter)的新产品。创建计量器后，存储关联的事件名称和计量器 ID，你将需要这些信息来报告和检索用量。然后，使用 `meteredPrice` 方法将计量价格 ID 添加到客户订阅：
+要开始使用基于用量的计费，你首先需要在 Stripe 仪表板中创建一个具有[基于用量的计费模型](https://docs.stripe.com/billing/subscriptions/usage-based/implementation-guide)和[计量器](https://docs.stripe.com/billing/subscriptions/usage-based/recording-usage#configure-meter)的新产品。创建计量器后，存储关联的事件名称和计量器 ID，你将需要这些信息来报告和检索用量。然后，使用 `meteredPrice` 方法将计量价格 ID 添加到客户订阅：
 
 ```php
 use Illuminate\Http\Request;
@@ -1615,7 +1615,7 @@ $user->meters();
 > [!NOTE]
 > 无需手动计算税率，你可以[使用 Stripe Tax 自动计算税费](#tax-configuration)
 
-要指定用户在订阅上支付的税率，你应在可计费模型上实现 `taxRates` 方法，并返回一个包含 Stripe 税率 ID 的数组。你可以在[你的 Stripe 仪表盘](https://dashboard.stripe.com/test/tax-rates)中定义这些税率：
+要指定用户在订阅上支付的税率，你应在可计费模型上实现 `taxRates` 方法，并返回一个包含 Stripe 税率 ID 的数组。你可以在[你的 Stripe 仪表板](https://dashboard.stripe.com/test/tax-rates)中定义这些税率：
 
 ```php
 /**
@@ -1629,7 +1629,7 @@ public function taxRates(): array
 }
 ```
 
-`taxRates` 方法使你能够根据每个客户应用税率，这对于跨越多个国家和税率的用户群可能很有帮助。
+`taxRates` 方法使你能够按客户逐个应用税率，这对于跨越多个国家和税率的用户群可能很有帮助。
 
 如果你提供包含多个产品的订阅，可以通过在可计费模型上实现 `priceTaxRates` 方法为每个价格定义不同的税率：
 
@@ -1653,7 +1653,7 @@ public function priceTaxRates(): array
 <a name="syncing-tax-rates"></a>
 #### 同步税率
 
-当更改 `taxRates` 方法返回的硬编码税率 ID 时，用户任何现有订阅的税费设置将保持不变。如果你希望使用新的 `taxRates` 值更新现有订阅的税费值，应在用户的订阅实例上调用 `syncTaxRates` 方法：
+当更改 `taxRates` 方法返回的硬编码税率 ID 时，该用户所有现有订阅的税费设置将保持不变。如果你希望使用新的 `taxRates` 值更新现有订阅的税费值，应在用户的订阅实例上调用 `syncTaxRates` 方法：
 
 ```php
 $user->subscription('default')->syncTaxRates();
@@ -1828,7 +1828,7 @@ if ($user->subscription('default')->hasExpiredTrial()) {
 <a name="defining-trial-days-in-stripe-cashier"></a>
 #### 在 Stripe / Cashier 中定义试用天数
 
-你可以选择在 Stripe 仪表盘中定义你的价格获得多少试用天数，或者始终使用 Cashier 显式传递它们。如果你选择在 Stripe 中定义价格的试用天数，你应知道，新订阅（包括过去曾订阅过的客户的新订阅）将始终获得试用期，除非你显式调用 `skipTrial()` 方法。
+你可以选择在 Stripe 仪表板中定义你的价格获得多少试用天数，或者始终使用 Cashier 显式传递它们。如果你选择在 Stripe 中定义价格的试用天数，你应知道，新订阅（包括过去曾订阅过的客户的新订阅）将始终获得试用期，除非你显式调用 `skipTrial()` 方法。
 
 <a name="without-payment-method-up-front"></a>
 ### 无需预先提供支付方式
@@ -1845,7 +1845,7 @@ $user = User::create([
 ```
 
 > [!WARNING]
-> 请确保在你的可计费模型的类定义中为 `trial_ends_at` 属性添加[日期转换](/docs/{{version}}/eloquent-mutators#date-casting)。
+> 请确保在你的可计费模型的类定义中为 `trial_ends_at` 属性添加[日期类型转换](/docs/{{version}}/eloquent-mutators#date-casting)。
 
 Cashier 将此类试用称为“通用试用”（generic trial），因为它不附加到任何现有订阅。如果当前日期未超过 `trial_ends_at` 的值，可计费模型实例上的 `onTrial` 方法将返回 `true`：
 
@@ -1882,7 +1882,7 @@ if ($user->onGenericTrial()) {
 <a name="extending-trials"></a>
 ### 延长试用
 
-`extendTrial` 方法允许你在订阅创建后延长订阅的试用期。如果试用已经过期且客户已经在为订阅付费，你仍然可以为他们提供延长的试用。试用期内花费的时间将从客户的下一个发票中扣除：
+`extendTrial` 方法允许你在订阅创建后延长订阅的试用期。如果试用已经过期且客户已经在为订阅付费，你仍然可以为他们提供延长的试用。试用期内花费的时间将从客户的下一张发票中扣除：
 
 ```php
 use App\Models\User;
@@ -1906,11 +1906,11 @@ $subscription->extendTrial(
 > [!NOTE]
 > 你可以在本地开发期间使用 [Stripe CLI](https://stripe.com/docs/stripe-cli) 来帮助测试 webhook。
 
-Stripe 可以通过 webhook 向你的应用程序通知各种事件。默认情况下，Cashier 服务提供者会自动注册一个指向 Cashier 的 webhook 控制器的路由。该控制器将处理所有传入的 webhook 请求。
+Stripe 可以通过 webhook 通知你的应用程序各种事件。默认情况下，Cashier 服务提供者会自动注册一个指向 Cashier 的 webhook 控制器的路由。该控制器将处理所有传入的 webhook 请求。
 
-默认情况下，Cashier webhook 控制器将自动处理因过多收费失败（由你的 Stripe 设置定义）而取消订阅、客户更新、客户删除、订阅更新以及支付方式更改；但是，正如我们即将看到的，你可以扩展此控制器来处理你喜欢的任何 Stripe webhook 事件。
+默认情况下，Cashier webhook 控制器将自动处理取消收费失败次数过多（由你的 Stripe 设置定义）的订阅、客户更新、客户删除、订阅更新以及支付方式更改；但是，正如我们即将看到的，你可以扩展此控制器来处理你喜欢的任何 Stripe webhook 事件。
 
-为确保你的应用程序能够处理 Stripe webhook，请务必在 Stripe 控制面板中配置 webhook URL。默认情况下，Cashier 的 webhook 控制器响应 `/stripe/webhook` URL 路径。你应在 Stripe 控制面板中启用的所有 webhook 的完整列表如下：
+为确保你的应用程序能够处理 Stripe webhook，请务必在 Stripe 仪表板中配置 webhook URL。默认情况下，Cashier 的 webhook 控制器响应 `/stripe/webhook` URL 路径。你应在 Stripe 仪表板中启用的所有 webhook 的完整列表如下：
 
 - `customer.subscription.created`
 - `customer.subscription.updated`
@@ -1964,7 +1964,7 @@ php artisan cashier:webhook --disabled
 <a name="defining-webhook-event-handlers"></a>
 ### 定义 Webhook 事件处理器
 
-Cashier 自动处理因收费失败导致的订阅取消以及其他常见的 Stripe webhook 事件。但是，如果你有想要处理的其他 webhook 事件，可以通过监听 Cashier 分派的以下事件来实现：
+Cashier 自动处理因收费失败导致的订阅取消以及其他常见的 Stripe webhook 事件。但是，如果你有想要处理的其他 webhook 事件，可以通过监听 Cashier 分发的以下事件来实现：
 
 - `Laravel\Cashier\Events\WebhookReceived`
 - `Laravel\Cashier\Events\WebhookHandled`
@@ -1997,7 +1997,7 @@ class StripeEventListener
 
 为了保护你的 webhook，你可以使用 [Stripe 的 webhook 签名](https://stripe.com/docs/webhooks/signatures)。为了方便，Cashier 自动包含一个中间件，用于验证传入的 Stripe webhook 请求是否有效。
 
-要启用 webhook 验证，请确保在应用程序的 `.env` 文件中设置了 `STRIPE_WEBHOOK_SECRET` 环境变量。webhook `secret` 可以从你的 Stripe 账户仪表盘中获取。
+要启用 webhook 验证，请确保在应用程序的 `.env` 文件中设置了 `STRIPE_WEBHOOK_SECRET` 环境变量。webhook `secret` 可以从你的 Stripe 账户仪表板中获取。
 
 <a name="single-charges"></a>
 ## 单次收费
@@ -2057,7 +2057,7 @@ try {
 $user->invoicePrice('price_tshirt', 5);
 ```
 
-该发票将立即对用户的默认支付方式收费。`invoicePrice` 方法也接受数组作为其第三个参数。该数组包含发票项的计费选项。该方法接受的第四个参数也是一个数组，应包含发票本身的计费选项：
+该发票将立即从用户的默认支付方式中扣款。`invoicePrice` 方法也接受数组作为其第三个参数。该数组包含发票项的计费选项。该方法接受的第四个参数也是一个数组，应包含发票本身的计费选项：
 
 ```php
 $user->invoicePrice('price_tshirt', 5, [
@@ -2069,7 +2069,7 @@ $user->invoicePrice('price_tshirt', 5, [
 ]);
 ```
 
-与 `invoicePrice` 类似，你可以使用 `tabPrice` 方法，通过将多个项目（每张发票最多 250 个项目）添加到客户的“账单”（tab）中，然后向客户开具发票，来为多个项目创建一次性收费。例如，我们可以为客户开具五件衬衫和两个马克杯的发票：
+与 `invoicePrice` 类似，你可以使用 `tabPrice` 方法将多个项目（每张发票最多 250 个项目）添加到客户的“账单”（tab）中，然后向客户开具发票，从而为这些项目创建一次性收费。例如，我们可以为客户开具五件衬衫和两个马克杯的发票：
 
 ```php
 $user->tabPrice('price_tshirt', 5);
@@ -2083,7 +2083,7 @@ $user->invoice();
 $user->invoiceFor('One Time Fee', 500);
 ```
 
-尽管 `invoiceFor` 方法可供你使用，但建议你使用带有预定义价格的 `invoicePrice` 和 `tabPrice` 方法。这样，你就可以在 Stripe 仪表盘中获得有关按产品分类销售的更好的分析和数据。
+尽管 `invoiceFor` 方法可供你使用，但建议你使用带有预定义价格的 `invoicePrice` 和 `tabPrice` 方法。这样，你就可以在 Stripe 仪表盘中获得有关各产品销售情况的更完善的分析和数据。
 
 > [!WARNING]
 > `invoice`、`invoicePrice` 和 `invoiceFor` 方法将创建 Stripe 发票，该发票将重试失败的计费尝试。如果你不希望发票重试失败的收费，则需要在第一次收费失败后使用 Stripe API 关闭它们。
@@ -2107,7 +2107,7 @@ Route::post('/pay', function (Request $request) {
 
 创建 payment intent 后，你可以将 client secret 返回给应用程序的前端，以便用户可以在浏览器中完成支付。要阅读有关使用 Stripe payment intents 构建完整支付流程的更多信息，请查阅 [Stripe 文档](https://stripe.com/docs/payments/accept-a-payment?platform=web)。
 
-使用 `pay` 方法时，在你的 Stripe 仪表盘中启用的默认支付方式将可供客户使用。或者，如果你只想允许使用某些特定的支付方式，可以使用 `payWith` 方法：
+使用 `pay` 方法时，在你的 Stripe 仪表板中启用的默认支付方式将可供客户使用。或者，如果你只想允许使用某些特定的支付方式，可以使用 `payWith` 方法：
 
 ```php
 use Illuminate\Http\Request;
@@ -2177,15 +2177,15 @@ $invoice = $user->findInvoice($invoiceId);
 ```
 
 <a name="upcoming-invoices"></a>
-### 即将到来的发票
+### 即将开具的发票
 
-要检索客户的即将到来的发票，可以使用 `upcomingInvoice` 方法：
+要检索客户的下一期发票，可以使用 `upcomingInvoice` 方法：
 
 ```php
 $invoice = $user->upcomingInvoice();
 ```
 
-同样，如果客户有多个订阅，你也可以检索特定订阅的即将到来的发票：
+同样，如果客户有多个订阅，你也可以检索特定订阅的下一期发票：
 
 ```php
 $invoice = $user->subscription('default')->upcomingInvoice();
@@ -2225,7 +2225,7 @@ Route::get('/user/invoice/{invoice}', function (Request $request, string $invoic
 });
 ```
 
-默认情况下，发票上的所有数据都来自存储在 Stripe 中的客户和发票数据。文件名基于你的 `app.name` 配置值。但是，你可以通过向 `downloadInvoice` 方法提供数组作为第二个参数来自定义其中的一些数据。该数组允许你自定义公司和产品详细信息等信息：
+默认情况下，发票上的所有数据都来自存储在 Stripe 中的客户和发票数据。文件名基于你的 `app.name` 配置值。但是，你可以通过向 `downloadInvoice` 方法提供数组作为第二个参数来自定义其中的一些数据。该数组允许你自定义公司信息和产品详情等内容：
 
 ```php
 return $request->user()->downloadInvoice($invoiceId, [
@@ -2249,7 +2249,7 @@ return $request->user()->downloadInvoice($invoiceId, [], 'my-invoice');
 <a name="custom-invoice-render"></a>
 #### 自定义发票渲染器
 
-Cashier 还可以使用自定义发票渲染器。默认情况下，Cashier 使用 `DompdfInvoiceRenderer` 实现，它利用 [dompdf](https://github.com/dompdf/dompdf) PHP 库来生成 Cashier 的发票。但是，你可以通过实现 `Laravel\Cashier\Contracts\InvoiceRenderer` 接口来使用任何你喜欢的渲染器。例如，你可能希望使用对第三方 PDF 渲染服务的 API 调用来渲染发票 PDF：
+Cashier 还可以使用自定义发票渲染器。默认情况下，Cashier 使用 `DompdfInvoiceRenderer` 实现，它利用 [dompdf](https://github.com/dompdf/dompdf) PHP 库来生成 Cashier 的发票。但是，你可以通过实现 `Laravel\Cashier\Contracts\InvoiceRenderer` 接口来使用任何你喜欢的渲染器。例如，你可能希望通过调用第三方 PDF 渲染服务的 API 来渲染发票 PDF：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -2282,7 +2282,7 @@ Cashier Stripe 还提供对 [Stripe Checkout](https://stripe.com/payments/checko
 <a name="product-checkouts"></a>
 ### 产品 Checkout
 
-你可以对已在 Stripe 仪表盘中创建的现有产品执行 checkout，方法是使用可计费模型上的 `checkout` 方法。`checkout` 方法将启动一个新的 Stripe Checkout 会话。默认情况下，你必须传递 Stripe Price ID：
+你可以使用可计费模型上的 `checkout` 方法，对已在 Stripe 仪表盘中创建的现有产品执行 checkout。`checkout` 方法将启动一个新的 Stripe Checkout 会话。默认情况下，你必须传递 Stripe Price ID：
 
 ```php
 use Illuminate\Http\Request;
@@ -2302,7 +2302,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面。默认情况下，当用户成功完成或取消购买时，他们将被重定向到你应用程序的 `home` 路由位置，但你可以使用 `success_url` 和 `cancel_url` 选项指定自定义回调 URL：
+当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面。默认情况下，当用户成功完成或取消购买时，他们将被重定向到你应用程序的 `home` 路由，但你可以使用 `success_url` 和 `cancel_url` 选项指定自定义回调 URL：
 
 ```php
 use Illuminate\Http\Request;
@@ -2354,7 +2354,7 @@ Route::get('/product-checkout', function (Request $request) {
 <a name="single-charge-checkouts"></a>
 ### 单次收费 Checkout
 
-你也可以为尚未在 Stripe 仪表盘中创建的自定义产品执行简单收费。为此，你可以使用可计费模型上的 `checkoutCharge` 方法，并向其传递可收费金额、产品名称和可选的数量。当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面：
+你也可以为尚未在 Stripe 仪表盘中创建的临时产品执行简单收费。为此，你可以使用可计费模型上的 `checkoutCharge` 方法，并向其传递可收费金额、产品名称和可选的数量。当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面：
 
 ```php
 use Illuminate\Http\Request;
@@ -2365,13 +2365,13 @@ Route::get('/charge-checkout', function (Request $request) {
 ```
 
 > [!WARNING]
-> 使用 `checkoutCharge` 方法时，Stripe 将始终在你的 Stripe 仪表盘中创建新的产品和价格。因此，我们建议你预先在 Stripe 仪表盘中创建产品，并改用 `checkout` 方法。
+> 使用 `checkoutCharge` 方法时，Stripe 将始终在你的 Stripe 仪表板中创建新的产品和价格。因此，我们建议你预先在 Stripe 仪表板中创建产品，并改用 `checkout` 方法。
 
 <a name="subscription-checkouts"></a>
 ### 订阅 Checkout
 
 > [!WARNING]
-> 将 Stripe Checkout 用于订阅需要你在 Stripe 仪表盘中启用 `customer.subscription.created` webhook。此 webhook 将在你的数据库中创建订阅记录并存储所有相关的订阅项。
+> 将 Stripe Checkout 用于订阅需要你在 Stripe 仪表板中启用 `customer.subscription.created` webhook。此 webhook 将在你的数据库中创建订阅记录并存储所有相关的订阅项。
 
 你也可以使用 Stripe Checkout 来发起订阅。使用 Cashier 的订阅构建器方法定义订阅后，你可以调用 `checkout `方法。当客户访问此路由时，他们将被重定向到 Stripe 的 Checkout 页面：
 
@@ -2443,7 +2443,7 @@ Checkout 还支持收集客户的税号。要在 checkout 会话上启用此功�
 $checkout = $user->collectTaxIds()->checkout('price_tshirt');
 ```
 
-调用此方法时，客户将看到一个可用的新复选框，允许他们表明是否以公司名义购买。如果是，他们将有机会提供其税号。
+调用此方法后，客户将看到一个新增的复选框，可以用来表明是否以公司名义购买。如果是，他们将有机会提供其税号。
 
 > [!NOTE]
 > 如果你已经在应用程序的服务提供者中配置了[自动税费收集](#tax-configuration)，则此功能将自动启用，无需调用 `collectTaxIds` 方法。
@@ -2481,7 +2481,7 @@ Route::get('/product-checkout', function (Request $request) {
 });
 ```
 
-访客 checkout 完成后，Stripe 可以分派 `checkout.session.completed` webhook 事件，因此请务必[配置你的 Stripe webhook](https://dashboard.stripe.com/webhooks)以实际将此事件发送到你的应用程序。一旦在 Stripe 仪表盘中启用了该 webhook，你可以[使用 Cashier 处理该 webhook](#handling-stripe-webhooks)。webhook 载荷中包含的对象是一个 [checkout 对象](https://stripe.com/docs/api/checkout/sessions/object)，你可以检查它以履行客户的订单。
+访客 checkout 完成后，Stripe 可以分发 `checkout.session.completed` webhook 事件，因此请务必[配置你的 Stripe webhook](https://dashboard.stripe.com/webhooks)以实际将此事件发送到你的应用程序。一旦在 Stripe 仪表盘中启用了该 webhook，你可以[使用 Cashier 处理该 webhook](#handling-stripe-webhooks)。webhook 载荷中包含的对象是一个 [checkout 对象](https://stripe.com/docs/api/checkout/sessions/object)，你可以检查它以履行客户的订单。
 
 <a name="handling-failed-payments"></a>
 ## 处理失败的支付
@@ -2535,7 +2535,7 @@ if ($user->subscription('default')->hasIncompletePayment()) {
 }
 ```
 
-你可以通过检查异常实例上的 `payment` 属性来推导未完成支付的具体状态：
+你可以通过检查异常实例上的 `payment` 属性来确定未完成支付的具体状态：
 
 ```php
 use Laravel\Cashier\Exceptions\IncompletePayment;

@@ -17,7 +17,7 @@
 
 如果你不熟悉跨站请求伪造，我们来讨论一个该漏洞如何被利用的例子。假设你的应用程序有一个 `/user/email` 路由，它接受 `POST` 请求以更改已认证用户的电子邮件地址。该路由很可能期望一个 `email` 输入字段包含用户希望开始使用的电子邮件地址。
 
-在没有 CSRF 保护的情况下，恶意网站可以创建一个指向你应用程序 `/user/email` 路由的 HTML 表单，并提交恶意用户自己的电子邮件地址：
+在没有 CSRF 保护的情况下，恶意网站可以创建一个指向你的应用程序 `/user/email` 路由的 HTML 表单，并提交恶意用户自己的电子邮件地址：
 
 ```blade
 <form action="https://your-application.com/user/email" method="POST">
@@ -29,7 +29,7 @@
 </script>
 ```
 
-如果恶意网站在页面加载时自动提交表单，恶意用户只需诱使你应用程序中毫无防备的用户访问其网站，该用户的电子邮件地址就会在你的应用程序中被更改。
+如果恶意网站在页面加载时自动提交表单，恶意用户只需诱使你的应用程序中毫无防备的用户访问其网站，该用户的电子邮件地址就会在你的应用程序中被更改。
 
 为了防止此漏洞，我们需要检查每个传入的 `POST`、`PUT`、`PATCH`、`DELETE` 或 `QUERY` 请求，查找恶意应用程序无法访问的会话秘密值。
 
@@ -38,7 +38,7 @@
 
 `Illuminate\Foundation\Http\Middleware\PreventRequestForgery` [中间件](/docs/{{version}}/middleware) 默认包含在 `web` 中间件组中，它使用两层方法来保护你的应用程序免受跨站请求伪造。
 
-首先，中间件检查浏览器的 `Sec-Fetch-Site` 标头。现代浏览器会在每个请求上自动设置此标头，指示该请求是源自同一来源、同一站点还是跨站来源。如果标头指示请求来自同一来源，则该请求会立即被允许，无需任何令牌验证。
+首先，中间件检查浏览器的 `Sec-Fetch-Site` 标头。现代浏览器会在每次请求时自动设置此标头，指示该请求是源自同一来源、同一站点还是跨站来源。如果标头指示请求来自同一来源，则该请求会立即被允许，无需任何令牌验证。
 
 如果来源验证未通过——例如，因为请求来自不发送 `Sec-Fetch-Site` 标头的旧版浏览器，或者因为连接不安全——中间件会回退到传统的 CSRF 令牌验证。
 
@@ -92,7 +92,7 @@ Route::get('/token', function (Request $request) {
 > [!WARNING]
 > `Sec-Fetch-Site` 标头仅在安全（HTTPS）连接下由浏览器发送。如果你的应用程序未通过 HTTPS 提供服务，来源验证将不可用，中间件会回退到 CSRF 令牌验证。
 
-如果你的应用程序需要接受来自子域名的请求（例如，`dashboard.example.com` 接受来自 `example.com` 的请求），你可以除同一来源请求之外，还允许同一站点请求：
+如果你的应用程序需要接受来自子域名的请求（例如，`dashboard.example.com` 接受来自 `example.com` 的请求），除了同一来源请求之外，你还可以允许同一站点请求：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {
@@ -129,7 +129,7 @@ Route::get('/token', function (Request $request) {
 <meta name="csrf-token" content="{{ csrf_token() }}">
 ```
 
-然后，你可以指示类似 jQuery 的库自动将令牌添加到所有请求标头。这为使用遗留 JavaScript 技术的基于 AJAX 的应用程序提供了简单、便捷的 CSRF 保护：
+然后，你可以让类似 jQuery 的库自动将令牌添加到所有请求标头。这为使用遗留 JavaScript 技术的基于 AJAX 的应用程序提供了简单、便捷的 CSRF 保护：
 
 ```js
 $.ajaxSetup({

@@ -41,7 +41,7 @@
 
 [Vite](https://vitejs.dev) 是一种现代前端构建工具，可提供极快的开发环境，并为生产环境打包你的代码。使用 Laravel 构建应用程序时，你通常会使用 Vite 将应用程序的 CSS 和 JavaScript 文件打包为可用于生产的资源。
 
-Laravel 通过提供官方插件和 Blade 指令来与 Vite 无缝集成，用于在开发和生产环境中加载你的资源。
+Laravel 提供了官方插件和 Blade 指令，用于在开发和生产环境中加载你的资源，从而与 Vite 无缝集成。
 
 <a name="installation"></a>
 ## 安装与设置
@@ -190,7 +190,7 @@ export default defineConfig({
 <a name="loading-your-scripts-and-styles"></a>
 ### 加载脚本和样式
 
-配置好 Vite 入口点后，你现在可以在添加到应用程序根模板 `<head>` 中的 `@vite()` Blade 指令里引用它们：
+配置好 Vite 入口点后，现在你可以在应用程序根模板的 `<head>` 中添加 `@vite()` Blade 指令来引用它们：
 
 ```blade
 <!DOCTYPE html>
@@ -624,7 +624,7 @@ laravel({
 ```
 
 > [!NOTE]
-> 在 Laravel Vite 插件 3 版之前，必须在应用程序的入口点中使用 `import.meta.glob` 导入静态资源。`assets` 选项是由于 Vite 8 的变化而引入的。
+> 在 Laravel Vite 插件版本 3 之前，必须在应用程序的入口点中使用 `import.meta.glob` 导入静态资源。`assets` 选项是由于 Vite 8 的变化而引入的。
 
 <a name="blade-refreshing-on-save"></a>
 ### 保存时刷新
@@ -672,7 +672,7 @@ export default defineConfig({
 });
 ```
 
-在底层，Laravel Vite 插件使用 [vite-plugin-full-reload](https://github.com/ElMassimo/vite-plugin-full-reload) 包，它提供了一些高级配置选项来微调此功能的行为。如果你需要这种程度的自定义，可以提供 `config` 定义：
+在内部，Laravel Vite 插件使用 [vite-plugin-full-reload](https://github.com/ElMassimo/vite-plugin-full-reload) 包，它提供了一些高级配置选项来微调此功能的行为。如果你需要这种程度的自定义，可以提供 `config` 定义：
 
 ```js
 import { defineConfig } from 'vite';
@@ -747,7 +747,7 @@ class AppServiceProvider extends ServiceProvider
 }
 ```
 
-在上面的示例中，每次页面加载时，资源将以最多 `3` 个并发下载进行预取。你可以修改并发数以适合你的应用程序需求，或者如果应用程序应一次下载所有资源，则可以不指定并发限制：
+在上面的示例中，每次页面加载时，资源将以最多 `3` 个并发下载进行预取。你可以修改并发数以满足你的应用程序需求，或者如果应用程序应一次下载所有资源，则可以不指定并发限制：
 
 ```php
 /**
@@ -796,7 +796,7 @@ ASSET_URL=https://cdn.example.com
 https://cdn.example.com/build/assets/app.9dce8d17.js
 ```
 
-请记住，[绝对 URL 不会被 Vite 重写](#url-processing)，因此它们不会添加前缀。
+请记住，[绝对 URL 不会被 Vite 重写](#url-processing)，因此不会为它们添加前缀。
 
 <a name="environment-variables"></a>
 ## 环境变量
@@ -865,7 +865,7 @@ abstract class TestCase extends BaseTestCase
 <a name="ssr"></a>
 ## 服务器端渲染 (SSR)
 
-Laravel Vite 插件让使用 Vite 设置服务器端渲染变得轻而易举。要开始使用，请在 `resources/js/ssr.js` 创建 SSR 入口点，并通过向 Laravel 插件传递配置选项来指定该入口点：
+Laravel Vite 插件让使用 Vite 设置服务器端渲染变得轻而易举。要开始使用，请在 `resources/js/ssr.js` 中创建 SSR 入口点，并通过向 Laravel 插件传递配置选项来指定该入口点：
 
 ```js
 import { defineConfig } from 'vite';
@@ -881,7 +881,7 @@ export default defineConfig({
 });
 ```
 
-为确保你不会忘记重新构建 SSR 入口点，我们建议扩充应用程序 `package.json` 中的“build”脚本以创建 SSR 构建：
+为确保你不会忘记重新构建 SSR 入口点，我们建议修改应用程序 `package.json` 中的“build”脚本以创建 SSR 构建：
 
 ```json
 "scripts": {
@@ -1016,7 +1016,7 @@ Vite::useStyleTagAttributes([
 ]);
 ```
 
-如果你需要有条件地添加属性，可以传递一个回调，它将接收资源的源路径、其 URL、其清单块以及整个清单：
+如果你需要有条件地添加属性，可以传递一个回调，它将接收资源的源路径、URL、清单块以及整个清单：
 
 ```php
 use Illuminate\Support\Facades\Vite;
@@ -1087,7 +1087,7 @@ export default defineConfig({
 - `*.localhost`
 - 项目 `.env` 中的 `APP_URL`
 
-为项目允许自定义源的最简单方法是确保应用程序的 `APP_URL` 环境变量与你在浏览器中访问的源相匹配。例如，如果你访问 `https://my-app.laravel`，则应更新 `.env` 以匹配：
+要让项目允许自定义源，最简单的方法是确保应用程序的 `APP_URL` 环境变量与你在浏览器中访问的源相匹配。例如，如果你访问 `https://my-app.laravel`，则应更新 `.env` 以匹配：
 
 ```env
 APP_URL=https://my-app.laravel
@@ -1117,7 +1117,7 @@ export default defineConfig({
 });
 ```
 
-你还可以包含正则表达式模式，如果你希望允许给定顶级域（例如 `*.laravel`）的所有源，这会很有用：
+如果你希望允许给定顶级域（例如 `*.laravel`）的所有源，还可以包含正则表达式模式，这会很有用：
 
 ```js
 import { defineConfig } from 'vite';
@@ -1154,7 +1154,7 @@ Vite 生态系统中的一些插件假定以正斜杠开头的 URL 始终指向 
 
 `vite-imagetools` 插件期望输出的 URL 会被 Vite 拦截，然后该插件可以处理所有以 `/@imagetools` 开头的 URL。如果你使用的插件期望这种行为，则需要手动修正 URL。你可以在 `vite.config.js` 文件中使用 `transformOnServe` 选项来完成此操作。
 
-在这个特定的示例中，我们将把开发服务器 URL 前置到生成代码中所有出现的 `/@imagetools` 之前：
+在这个特定的示例中，我们会将开发服务器 URL 加到生成代码中所有 `/@imagetools` 的前面：
 
 ```js
 import { defineConfig } from 'vite';

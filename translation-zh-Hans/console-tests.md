@@ -13,7 +13,7 @@
 <a name="success-failure-expectations"></a>
 ## 成功 / 失败预期
 
-要开始，让我们探讨如何对 Artisan 命令的退出码进行断言。为此，我们将使用 `artisan` 方法从测试中调用 Artisan 命令。然后，我们将使用 `assertExitCode` 方法来断言命令以给定的退出码完成：
+首先，让我们来看看如何对 Artisan 命令的退出码进行断言。为此，我们将使用 `artisan` 方法从测试中调用 Artisan 命令。然后，我们将使用 `assertExitCode` 方法来断言命令以给定的退出码完成：
 
 ```php tab=Pest
 test('console command', function () {
@@ -37,7 +37,7 @@ public function test_console_command(): void
 $this->artisan('inspire')->assertNotExitCode(1);
 ```
 
-当然，所有终端命令通常在成功时以状态码 `0` 退出，在失败时以非零退出码退出。因此，为了方便，你可以使用 `assertSuccessful` 和 `assertFailed` 断言来断言给定命令是否以成功的退出码退出：
+当然，所有终端命令通常在成功时以状态码 `0` 退出，在失败时以非零退出码退出。因此，为方便起见，你可以使用 `assertSuccessful` 和 `assertFailed` 断言来判断给定命令是否以成功的退出码退出：
 
 ```php
 $this->artisan('inspire')->assertSuccessful();
@@ -180,7 +180,7 @@ $this->artisan('module:import')
 <a name="table-expectations"></a>
 #### 表格预期
 
-如果你的命令使用 Artisan 的 `table` 方法显示信息表格，为整个表编写输出预期可能会很繁琐。相反，你可以使用 `expectsTable` 方法。该方法接受表的表头作为第一个参数，表的数据作为第二个参数：
+如果你的命令使用 Artisan 的 `table` 方法显示信息表格，为整个表编写输出预期可能会很繁琐。此时，你可以改用 `expectsTable` 方法。该方法接受表的表头作为第一个参数，表的数据作为第二个参数：
 
 ```php
 $this->artisan('users:all')

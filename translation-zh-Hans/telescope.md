@@ -149,7 +149,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('telescope:prune')->daily();
 ```
 
-默认情况下，所有超过 24 小时的条目都会被修剪。你可以在调用命令时使用 `hours` 选项来确定保留 Telescope 数据的时长。例如，以下命令将删除所有超过 48 小时前创建的记录：
+默认情况下，所有超过 24 小时的条目都会被修剪。你可以在调用命令时使用 `hours` 选项来确定保留 Telescope 数据的时长。例如，以下命令将删除所有创建时间超过 48 小时的记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -181,7 +181,7 @@ protected function gate(): void
 ```
 
 > [!WARNING]
-> 你应确保在生产环境中将 `APP_ENV` 环境变量更改为 `production`。否则，你的 Telescope 安装将公开可用。
+> 你应确保在生产环境中将 `APP_ENV` 环境变量更改为 `production`。否则，你的 Telescope 安装将可被公开访问。
 
 <a name="upgrading-telescope"></a>
 ## 升级 Telescope
@@ -335,7 +335,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 <a name="command-watcher"></a>
 ### 命令监视器
 
-命令监视器会在每次执行 Artisan 命令时记录参数、选项、退出代码和输出。如果你希望将某些命令排除在监视器记录之外，可以在 `config/telescope.php` 文件的 `ignore` 选项中指定该命令：
+命令监视器会在每次执行 Artisan 命令时记录参数、选项、退出码和输出。如果你希望将某些命令排除在监视器记录之外，可以在 `config/telescope.php` 文件的 `ignore` 选项中指定该命令：
 
 ```php
 'watchers' => [
@@ -350,7 +350,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 <a name="dump-watcher"></a>
 ### 打印监视器
 
-打印监视器会记录并显示你在 Telescope 中的变量打印。使用 Laravel 时，可以使用全局 `dump` 函数打印变量。必须在浏览器中打开打印监视器标签页才能记录打印内容，否则监视器将忽略这些打印内容。
+打印监视器会在 Telescope 中记录并显示你打印的变量内容。使用 Laravel 时，可以使用全局 `dump` 函数打印变量。必须在浏览器中打开打印监视器标签页才能记录打印内容，否则监视器将忽略这些打印内容。
 
 <a name="event-watcher"></a>
 ### 事件监视器
@@ -486,7 +486,7 @@ Redis 监视器记录应用程序执行的所有 [Redis](/docs/{{version}}/redis
 <a name="view-watcher"></a>
 ### 视图监视器
 
-视图监视器记录渲染视图时使用的[视图](/docs/{{version}}/views)名称、路径、数据和“composers”。
+视图监视器记录渲染视图时使用的[视图](/docs/{{version}}/views)名称、路径、数据和“视图合成器”（composers）。
 
 <a name="displaying-user-avatars"></a>
 ## 显示用户头像

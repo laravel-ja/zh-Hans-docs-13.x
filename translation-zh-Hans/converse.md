@@ -27,11 +27,11 @@
     - [机器人事件](#bot-events)
     - [关联平台账户](#linking-platform-accounts)
     - [订阅](#subscriptions)
-    - [批量消息](#batched-messages)
+    - [批处理消息](#batched-messages)
     - [组合使用智能体与处理器](#combining-agents-and-handlers)
 - [线程](#threads)
     - [发送消息](#sending-messages)
-    - [编辑、删除与回应](#editing-deleting-and-reacting)
+    - [编辑、删除与表情回应](#editing-deleting-and-reacting)
     - [输入指示器](#typing-indicators)
     - [线程元数据](#thread-metadata)
     - [消息历史](#message-history)
@@ -51,12 +51,12 @@
     - [从浏览器发送消息](#sending-messages-from-the-browser)
     - [从浏览器发送文件](#sending-files-from-the-browser)
     - [在浏览器中审批工具](#approving-tools-in-the-browser)
-    - [对聊天做出回应](#reacting-to-the-chat)
+    - [对聊天添加表情回应](#reacting-to-the-chat)
     - [处理错误](#handling-errors)
     - [识别网页用户](#identifying-web-users)
     - [允许访客](#allowing-guests)
     - [构建自己的聊天界面](#building-your-own-chat)
-- [自定义驱动](#custom-drivers)
+- [自定义驱动程序](#custom-drivers)
 - [修剪线程](#pruning-threads)
 - [测试](#testing)
     - [测试网页聊天](#testing-web-chats)
@@ -94,12 +94,12 @@ php artisan converse:install
 安装 Converse 后，你可以直接在终端中使用 `php artisan converse:chat assistant` 测试 `assistant` 机器人。要了解有关终端聊天选项的更多信息，请查看[在终端中聊天](#chatting-from-the-terminal)。
 
 > [!WARNING]
-> Converse 会在你的队列上处理来自聊天平台和网页聊天的消息，因此你的机器人只会在[队列工作进程](/docs/{{version}}/queues#running-the-queue-worker)运行时才会回复。
+> Converse 会在你的队列上处理来自聊天平台和网页聊天的消息，因此你的机器人只会在[队列 worker](/docs/{{version}}/queues#running-the-queue-worker)运行时才会回复。
 
 <a name="configuration"></a>
 ## 配置
 
-Converse 将其设置保存在 `config/converse.php` 中。其 `connections` 数组将每个驱动与单个平台账户的凭据配对，并且初始为每个受支持的平台都提供一个连接：
+Converse 将其设置保存在 `config/converse.php` 中。其 `connections` 数组将每个驱动程序与单个平台账户的凭据配对，并且初始为每个受支持的平台都提供一个连接：
 
 ```php
 'connections' => [
@@ -137,7 +137,7 @@ Converse 将其设置保存在 `config/converse.php` 中。其 `connections` 数
 ],
 ```
 
-由于每个连接代表一个账户，你可以使用同一个驱动定义多个连接，例如为不同的 Slack 工作区定义两个 Slack 连接。要了解 `web` 连接的选项，请查看[运行网页轮次](#running-web-turns)。
+由于每个连接代表一个账户，你可以使用同一个驱动程序定义多个连接，例如为不同的 Slack 工作区定义两个 Slack 连接。要了解 `web` 连接的选项，请查看[运行网页轮次](#running-web-turns)。
 
 <a name="webhooks"></a>
 ### Webhooks
@@ -182,7 +182,7 @@ CONVERSE_TURN_TIMEOUT=180
 ],
 ```
 
-对于较长的等待，Converse 会将任务释放回[队列](#queues)，以便在等待期结束后再次运行；它也会将被速率限制的操作、回应和命令释放回队列。每个任务默认最多尝试 3 次，你可以通过 `turns` 数组中的 `max_attempts` 进行更改。尝试次数用尽后，Converse 会放弃该轮次，且不发送失败消息。由于 `sync`、`deferred` 和 `background` 队列驱动无法延迟任务，在这些驱动上遭遇速率限制的任务会立即失败，Converse 将在下一条消息到达时重新处理其消息。
+对于较长的等待，Converse 会将任务释放回[队列](#queues)，以便在等待期结束后再次运行；它也会将被速率限制的操作、表情回应和命令释放回队列。每个任务默认最多尝试 3 次，你可以通过 `turns` 数组中的 `max_attempts` 进行更改。尝试次数用尽后，Converse 会放弃该轮次，且不发送失败消息。由于 `sync`、`deferred` 和 `background` 队列驱动程序无法延迟任务，在这些驱动程序上遭遇速率限制的任务会立即失败，Converse 将在下一条消息到达时重新处理其消息。
 
 重试的处理器会从头开始运行，因此它会重新发送在遇到速率限制之前已发送的任何消息。对于智能体机器人，Converse 会缓存已完成的回复，并在下一次尝试时直接发送，而不会再次提示智能体，除非在此期间有新的消息到达。
 
@@ -201,14 +201,14 @@ try {
 <a name="database-and-cache"></a>
 ### 数据库、缓存与存储
 
-Converse 将线程和消息存储在应用程序的默认数据库连接上，并使用默认缓存存储来在机器人回答线程时锁定该线程。缓存存储必须支持[原子锁](/docs/{{version}}/cache#atomic-locks)，并且如果你跨多台服务器运行队列工作进程，则每个工作进程都必须共享相同的缓存存储。设置 `CONVERSE_DB_CONNECTION` 和 `CONVERSE_CACHE_STORE` 以选择不同的数据库连接或缓存存储：
+Converse 将线程和消息存储在应用程序的默认数据库连接上，并使用默认缓存存储来在机器人回答线程时锁定该线程。缓存存储必须支持[原子锁](/docs/{{version}}/cache#atomic-locks)，并且如果你跨多台服务器运行队列 worker，则每个 worker 都必须共享相同的缓存存储。设置 `CONVERSE_DB_CONNECTION` 和 `CONVERSE_CACHE_STORE` 以选择不同的数据库连接或缓存存储：
 
 ```ini
 CONVERSE_DB_CONNECTION=pgsql
 CONVERSE_CACHE_STORE=redis
 ```
 
-Converse 将[用户发送的文件](#attachments)保存到应用程序的默认文件系统磁盘。由于队列工作进程在处理消息时会存储每个文件，而 Web 服务器之后可能会将其提供给浏览器，因此这两个进程必须能够访问同一个磁盘。当队列工作进程与 Web 服务器运行在不同服务器上时（例如在 [Laravel Cloud](https://cloud.laravel.com) 上），请将附件存储在对象存储（例如 S3 存储桶）中。
+Converse 将[用户发送的文件](#attachments)保存到应用程序的默认文件系统磁盘。由于队列 worker 在处理消息时会存储每个文件，而 Web 服务器之后可能会将其提供给浏览器，因此这两个进程必须能够访问同一个磁盘。当队列 worker 与 Web 服务器运行在不同服务器上时（例如在 [Laravel Cloud](https://cloud.laravel.com) 上），请将附件存储在对象存储（例如 S3 存储桶）中。
 
 <a name="platforms"></a>
 ## 平台
@@ -1161,7 +1161,7 @@ Converse::linkAccountView(fn (PendingLink $link) => view('accounts.link', [
 </form>
 ```
 
-用户确认后，Converse 会关联该账户，派发 `Laravel\Converse\Events\AccountLinked` 事件，并将浏览器重定向到 `/`，同时把连接名称作为 `converse.linked` 闪存到会话中。随后机器人会告知用户账户已连接，并回答用户在关联之前发送的消息，因此他们无需再次发送。你可以在 `config/converse.php` 配置文件的 `accounts` 部分中更改重定向路径、保护这些路由的中间件，以及链接保持有效的秒数。
+用户确认后，Converse 会关联该账户，分发 `Laravel\Converse\Events\AccountLinked` 事件，并将浏览器重定向到 `/`，同时把连接名称作为 `converse.linked` 闪存到会话中。随后机器人会告知用户账户已连接，并回答用户在关联之前发送的消息，因此他们无需再次发送。你可以在 `config/converse.php` 配置文件的 `accounts` 部分中更改重定向路径、保护这些路由的中间件，以及链接保持有效的秒数。
 
 在 GitHub 上，每条评论都是公开的，因此机器人改为发布一个让用户通过 GitHub 登录的链接。登录可以证明谁拥有该 GitHub 账户，因此打开链接的陌生人只能关联自己的账户。为支持此功能，请将 GitHub App 的客户端 ID 和客户端密钥添加到 `.env` 文件，并将 `https://example.com/converse/accounts/github/callback` 添加为应用的回调 URL。`converse:setup` 命令在创建应用时会为你完成这两项操作。对于已存在的应用，请生成客户端密钥并在 GitHub 上的应用设置中添加回调 URL；如果你已经发布了 `config/converse.php` 配置文件，请将 `client_id` 和 `client_secret` 选项添加到其 `github` 连接中：
 
@@ -1232,7 +1232,7 @@ public function handleMention(Message $message): void
 <a name="batched-messages"></a>
 ### 批量消息
 
-在处理器机器人处于轮次中途或[防抖](#debouncing-messages)期间到达的消息会等待到下一个轮次，并且 Converse 会将最新的消息传递给你处理器。调用 `batch` 可按从旧到新的顺序遍历该轮次中的每条消息：
+在处理器机器人处于轮次中途或[防抖](#debouncing-messages)期间到达的消息会等到下一个轮次，并且 Converse 会将最新的消息传递给你的处理器。调用 `batch` 可按从旧到新的顺序遍历该轮次中的每条消息：
 
 ```php
 foreach ($message->batch() as $turnMessage) {
@@ -1326,7 +1326,7 @@ $thread->sendEphemeral('Only you can see this message.', $userId);
 <a name="editing-deleting-and-reacting"></a>
 ### 编辑、删除与回应
 
-你可以编辑、删除 `send` 返回的 `SentMessage`，并对其做出回应：
+你可以编辑、删除 `send` 返回的 `SentMessage`，并对其添加表情回应：
 
 ```php
 use Laravel\Converse\Enums\Emoji;
@@ -1339,7 +1339,7 @@ $sent->removeReaction(Emoji::ThumbsUp);
 $sent->delete();
 ```
 
-你还可以在处理器中直接对传入的 `Message` 做出回应，例如确认机器人已收到该消息：
+你还可以在处理器中直接对传入的 `Message` 添加表情回应，例如确认机器人已收到该消息：
 
 ```php
 $message->addReaction(Emoji::Eyes);
@@ -1387,7 +1387,7 @@ $thread->forgetMeta('step');
 <a name="message-history"></a>
 ### 消息历史
 
-调用 `messages` 可从线程中检索最多 500 条消息，最新的排在前面。将你已读取的最旧消息 ID 作为 `cursor` 传入，可继续向前翻页。在没有历史记录 API 的平台上（例如 Telegram 和 Teams），Converse 会改为返回数据库中为该线程存储的消息：
+调用 `messages` 可从线程中检索最多 500 条消息，最新的排在前面。将你已读取的最旧消息 ID 作为 `cursor` 传入，可继续翻页获取更早的消息。在没有历史记录 API 的平台上（例如 Telegram 和 Teams），Converse 会改为返回数据库中为该线程存储的消息：
 
 ```php
 foreach ($thread->messages(limit: 20) as $message) {
@@ -1463,7 +1463,7 @@ if ($thread->supports(Capability::EditMessage)) {
 <a name="cards"></a>
 ## 卡片
 
-卡片是由每个驱动以原生方式渲染的结构化消息。Slack 接收 Block Kit 块，Telegram 接收带内联键盘的格式化文本，GitHub 接收 GitHub Flavored Markdown，而 Microsoft Teams 接收自适应卡片。在 `web` 连接上，卡片只渲染其后备文本，不包含按钮或菜单：
+卡片是结构化消息，由各个驱动程序原生渲染。Slack 接收 Block Kit 块，Telegram 接收带内联键盘的格式化文本，GitHub 接收 GitHub Flavored Markdown，而 Microsoft Teams 接收自适应卡片。在 `web` 连接上，卡片只渲染其后备文本，不包含按钮或菜单：
 
 ```php
 use Laravel\Converse\Cards\Actions;
@@ -1625,7 +1625,7 @@ LinkButton::make('View the order', 'https://example.com/orders/1042');
 <a name="raw-platform-payloads"></a>
 ### 原始平台载荷
 
-当你需要超出 `Card` 所提供范围的平台特定格式时，请将驱动名称和原始载荷传递给 `withRaw`。其他平台仍会渲染标准卡片：
+当你需要超出 `Card` 所提供范围的平台特定格式时，请将驱动程序名称和原始载荷传递给 `withRaw`。其他平台仍会渲染标准卡片：
 
 ```php
 use Laravel\Converse\Cards\Card;
@@ -1684,7 +1684,7 @@ foreach ($message->unavailableAttachments() as $attachment) {
 GitHub 不会向机器人发送附件，因此 `attachments` 在 GitHub 上始终返回空集合。
 
 > [!WARNING]
-> 由于这些文件由用户上传，Converse 拒绝将它们存储在公共磁盘上。当你的队列工作进程与 Web 服务器运行在不同服务器上时，请使用诸如 S3 的[对象存储](#database-and-cache)，以便两个进程都能访问这些文件。
+> 由于这些文件由用户上传，Converse 拒绝将它们存储在公共磁盘上。当你的队列 worker 与 Web 服务器运行在不同服务器上时，请使用诸如 S3 的[对象存储](#database-and-cache)，以便两个进程都能访问这些文件。
 
 要从机器人发送文件，请将 `Attachment` 实例和可选的说明文字传递给 `sendAttachment`：
 
@@ -1701,7 +1701,7 @@ $thread->sendAttachment(Attachment::fromContents($csv, 'export.csv', 'text/csv')
 <a name="web-chat"></a>
 ## 网页聊天
 
-Converse 还可以直接在你应用程序的网页中驱动聊天。网页聊天将注册在 `web` 连接上的机器人与来自 `@laravel/converse-react` 或 `@laravel/converse-vue` 的 `Chat` 组件配对使用。
+Converse 还可以直接在你的应用程序网页中提供聊天功能。网页聊天将注册在 `web` 连接上的机器人与来自 `@laravel/converse-react` 或 `@laravel/converse-vue` 的 `Chat` 组件配对使用。
 
 在 `converse:install` 期间对网页聊天提示回答“是”会为你搭建好一切：它在 `web` 连接上注册 `assistant`，发布网页聊天迁移，发布聊天页面及其组件，添加 `/chat` 路由，并询问是否安装和构建前端包。
 
@@ -1973,17 +1973,17 @@ import { promptAttribute } from "@laravel/converse-vue";
 ],
 ```
 
-默认情况下，Converse 会将每个网页轮次派发到你的队列，因此必须有一个运行中的[队列工作进程](/docs/{{version}}/queues#running-the-queue-worker)。每个轮次最长可以运行 `CONVERSE_TURN_TIMEOUT` 秒，除非你使用 `run_timeout` 为每个连接单独覆盖它。
+默认情况下，Converse 会将每个网页轮次分发到你的队列，因此必须有一个运行中的[队列 worker](/docs/{{version}}/queues#running-the-queue-worker)。每个轮次最长可以运行 `CONVERSE_TURN_TIMEOUT` 秒，除非你使用 `run_timeout` 为每个连接单独覆盖它。
 
 > [!WARNING]
 > 你的队列连接的 [`retry_after`](/docs/{{version}}/queues#job-expiration) 值必须大于该超时时间。否则，当用户发送消息时 Converse 会抛出异常。
 
-当你的应用程序使用 `sync` 队列驱动时，Converse 会在发送 HTTP 响应之后运行轮次，因此不需要队列工作进程。这在 `php artisan serve` 下无法工作，因为内置的 PHP 服务器无法提前结束响应。在本地，请改用 [Laravel Herd](https://herd.laravel.com)。对于在响应之后运行的轮次，不会强制执行轮次超时。
+当你的应用程序使用 `sync` 队列驱动时，Converse 会在发送 HTTP 响应之后运行轮次，因此不需要队列 worker。这在 `php artisan serve` 下无法工作，因为内置的 PHP 服务器无法提前结束响应。在本地，请改用 [Laravel Herd](https://herd.laravel.com)。对于在响应之后运行的轮次，不会强制执行轮次超时。
 
 <a name="streaming-and-polling"></a>
 #### 流式传输与轮询
 
-默认情况下，浏览器通过服务器发送事件流读取每个轮次的事件，在轮次运行期间会一直占用一个 PHP 工作进程。为避免在长时间轮次期间占用 PHP 工作进程，请使用 `CONVERSE_WEB_TRANSPORT` 切换到轮询：
+默认情况下，浏览器通过服务器发送事件流读取每个轮次的事件，在轮次运行期间会一直占用一个 PHP worker。为避免在长时间轮次期间占用 PHP worker，请使用 `CONVERSE_WEB_TRANSPORT` 切换到轮询：
 
 ```ini
 CONVERSE_WEB_TRANSPORT=poll
@@ -2000,7 +2000,7 @@ Converse::agent('assistant', Assistant::class)
     ->poll(5);
 ```
 
-Converse 限制每个用户每分钟跟随线程流 10 次，以避免单个访客通过反复重新打开流来占用工作进程。轮询和追赶请求不受速率限制。要调整此限制，请在 `AppServiceProvider` 的 `boot` 方法中定义 `converse-stream` [速率限制器](/docs/{{version}}/routing#rate-limiting)：
+Converse 限制每个用户每分钟跟随线程流 10 次，以避免单个访客通过反复重新打开流来占用 worker。轮询和追赶请求不受速率限制。要调整此限制，请在 `AppServiceProvider` 的 `boot` 方法中定义 `converse-stream` [速率限制器](/docs/{{version}}/routing#rate-limiting)：
 
 ```php
 use Illuminate\Cache\RateLimiting\Limit;
@@ -2066,7 +2066,7 @@ Converse 还将每个用户在每个机器人上跨所有线程的并发运行�
 ],
 ```
 
-将 `concurrent_turns` 设置为 `0` 可允许无限并发轮次。请勿将 Laravel 的 `throttle` 中间件添加到 `web` 连接的 `middleware` 数组中，因为它还会对流、取消和文件下载请求进行限流。
+将 `concurrent_turns` 设置为 `0` 可允许无限并发轮次。请勿将 Laravel 的 `throttle` 中间件添加到 `web` 连接的 `middleware` 数组中，因为它还会对流、取消和文件下载请求进行节流。
 
 <a name="paginating-messages"></a>
 ### 分页加载消息
@@ -2224,7 +2224,7 @@ function onThreadChanged() {
 </template>
 ```
 
-Converse 在轮次开始和完成时派发 `WebTurnAccepted` 和 `WebTurnFinished`。这两个事件都暴露 `thread` 和 `owner`，因此你可以在所有者的私有频道上广播一个轻量级的 ping 而不发送任何载荷，因为 `sync` 会直接从线程流中获取新事件：
+Converse 在轮次开始和完成时分发 `WebTurnAccepted` 和 `WebTurnFinished`。这两个事件都暴露 `thread` 和 `owner`，因此你可以在所有者的私有频道上广播一个轻量级的 ping 而不发送任何载荷，因为 `sync` 会直接从线程流中获取新事件：
 
 ```php
 use App\Models\User;
@@ -2345,7 +2345,7 @@ function pickedFiles(event: Event): File[] {
 </p>
 ```
 
-由于浏览器仅根据文件名推断 MIME 类型，composer 会让文本文件以及未报告 MIME 类型的文件通过并发送到服务器，由 Converse 检查文件内容。
+由于浏览器仅根据文件名推断 MIME 类型，composer 会放行文本文件以及未报告 MIME 类型的文件，交由服务器端的 Converse 检查文件内容。
 
 你也可以将文件直接传给 `send`，并且消息可以只包含文件而没有文本：
 
@@ -2355,7 +2355,7 @@ send("Here is the receipt.", { files: [file] });
 
 附加的文件会立即作为 `file` 片段出现在用户的消息上。其 `url` 属性对于新发送的文件保存浏览器对象 URL，对于已存储的文件则保存带签名的下载 URL。签名 URL 仅线程的所有者可以访问，默认在一天后过期，或者按照 `config/converse.php` 的 `attachments` 数组中的 `url_ttl` 秒数过期。浏览器会内联显示图像、音频和视频，并下载其他文件类型。
 
-Converse 会将浏览器上传的文件保存到你的附件磁盘，与[来自其他平台的附件](#attachments)一并存放。处理器通过 `$message->attachments()` 读取它们，而[智能体](#ai-agents)会将其作为提示附件接收。由于队列工作进程写入每个文件，而 Web 服务器将其提供给浏览器，当它们运行在不同服务器上时，请配置诸如 S3 的[对象存储](#database-and-cache)。
+Converse 会将浏览器上传的文件保存到你的附件磁盘，与[来自其他平台的附件](#attachments)一并存放。处理器通过 `$message->attachments()` 读取它们，而[智能体](#ai-agents)会将其作为提示附件接收。由于队列 worker 写入每个文件，而 Web 服务器将其提供给浏览器，当它们运行在不同服务器上时，请配置诸如 S3 的[对象存储](#database-and-cache)。
 
 服务器同样会强制执行你的[附件限制](#attachments)，并以 `422` 响应拒绝无效的上传。`validationErrors` 会按 `files.0`、`files.1` 等键列出每个文件的错误，而诸如超出文件数量之类的整体上传错误则列在 `files` 下。由于只有普通消息可以携带文件，将文件附加到[审批响应](#approving-tools-in-the-browser)或斜杠命令也会以 `422` 响应验证失败。
 
@@ -2435,7 +2435,7 @@ await respond({
 });
 ```
 
-当网页轮次因审批而暂停时，Converse 会派发 `WebApprovalRequested`，当浏览器提交其决定时会派发 `WebApprovalResolved`。两个事件都暴露 `thread` 和 `approvals`，并且 `WebApprovalResolved` 提供 `decisionFor` 以查看特定审批的决定。
+当网页轮次因审批而暂停时，Converse 会分发 `WebApprovalRequested`，当浏览器提交其决定时会分发 `WebApprovalResolved`。两个事件都暴露 `thread` 和 `approvals`，并且 `WebApprovalResolved` 提供 `decisionFor` 以查看特定审批的决定。
 
 <a name="reacting-to-the-chat"></a>
 ### 对聊天做出回应
@@ -2452,7 +2452,7 @@ await respond({
 
 该回调会接收工具调用片段，其中包含 `toolName`、`input`、`output`、`errorText` 和 `state`（取值为 `complete`、`error` 或 `denied`）。对于需要[审批](#approving-tools-in-the-browser)的工具，`onToolResult` 会在用户解决审批之后运行。
 
-`onFinish` 回调会在每个轮次结束时接收机器人的消息。由于因审批而暂停也会结束当前轮次，因此 `message.status` 可能为 `awaiting_approval`：
+`onFinish` 回调会在每个轮次结束时接收机器人的消息。由于等待审批也会结束当前轮次，因此 `message.status` 可能为 `awaiting_approval`：
 
 ```tsx tab=React
 <Chat chat={chat} onFinish={(message) => console.log(message.content)}>
@@ -2546,7 +2546,7 @@ public function boot(): void
 
 你的解析器必须返回一个 Eloquent 模型或一个具有 `id` 属性的对象，并且它应只返回当前请求有权以其身份聊天的参与者。注册解析器后，Converse 会忽略连接的 `guard` 选项，因此在闭包内请从你需要的任何守卫读取用户，例如 `$request->user('admin')`。
 
-你的解析器也会在使用 `--user` 的[终端聊天](#chatting-from-the-terminal)期间运行。在这种情况下，Converse 会传入终端连接名称，以及一个其 `user` 方法返回从该守卫加载的用户的请求。
+你的解析器也会在使用 `--user` 的[终端聊天](#chatting-from-the-terminal)期间运行。在这种情况下，Converse 会传入终端连接名称，以及一个请求，其 `user` 方法返回从该守卫加载的用户。
 
 在 `web` 连接上，每个机器人事件的 `user` 方法返回一个由已解析模型的键和 `name` 属性构建的 `Laravel\Converse\User`。要自定义这些字段，请在你的 `User` 模型或解析器返回的模型上定义 `toConverseUser`：
 
@@ -2626,7 +2626,7 @@ Converse::agent('sales', SalesAgent::class)
 <a name="building-your-own-chat"></a>
 ### 构建自己的聊天界面
 
-`Chat` 组件是渲染网页聊天的推荐方式。在底层，它封装了 React 中的 `useChat` hook 和 Vue 中的 composable，它们暴露相同的聊天状态和操作而不渲染标记。当你希望完全控制组件结构、自行接入 composer 和[消息记录滚动](#scrolling-the-transcript)时，请直接调用 `useChat`：
+`Chat` 组件是渲染网页聊天的推荐方式。在底层，它封装了 React 中的 `useChat` 钩子和 Vue 中的可组合，它们暴露相同的聊天状态和操作而不渲染标记。当你希望完全控制组件结构、自行接入 composer 和[消息记录滚动](#scrolling-the-transcript)时，请直接调用 `useChat`：
 
 ```tsx tab=React
 import { useChat, type ChatPayload } from "@laravel/converse-react";
@@ -2651,9 +2651,9 @@ const { messages, send, status } = useChat(() => props.chat);
 在 Vue 中，请将聊天载荷作为 getter 传入，以便部分 Inertia 重新加载和更早的消息分页能够响应式地更新消息记录。要了解 `useChat` 接受的所有选项，请查看 [React 包 README](https://github.com/laravel/converse/tree/1.x/packages/react#readme) 或 [Vue 包 README](https://github.com/laravel/converse/tree/1.x/packages/vue#readme)。
 
 <a name="custom-drivers"></a>
-## 自定义驱动
+## 自定义驱动程序
 
-要集成另一个聊天平台，请在 `AppServiceProvider` 的 `boot` 方法中使用 `Converse::extend` 注册自定义驱动：
+要集成另一个聊天平台，请在 `AppServiceProvider` 的 `boot` 方法中使用 `Converse::extend` 注册自定义驱动程序：
 
 ```php
 use App\Bots\Drivers\DiscordDriver;
@@ -2722,7 +2722,7 @@ class DiscordDriver extends Driver implements ReceivesWebhooks
 }
 ```
 
-驱动的连接配置可通过 `$this->config` 获取。
+驱动程序的连接配置可通过 `$this->config` 获取。
 
 在 `events` 中，为每条传入消息产出一个机器人事件。使用 `withId` 附加平台的消息 ID、使用 `withEventId` 附加事件 ID，以便 Converse 可以对重复的 webhook 去重；对于机器人自己发送的消息，在 `User` 上传入 `isSelf: true`，以便 Converse 忽略它们：
 
@@ -2780,7 +2780,7 @@ public function setup(Setup $setup): void
 }
 ```
 
-`$setup->webhookUrl()` 会提示输入应用程序的公共 URL，并返回机器人的 webhook URL。`$setup->webhookSecret()` 返回已配置的密钥或生成一个新的随机密钥。`$setup->writeEnvironment()` 使用连接和键名（例如 `DISCORD_BOT_TOKEN`）将每个更改的值写入 `.env`，并更新运行时配置数组，不过当前驱动实例会保留其原始的 `$this->config`。
+`$setup->webhookUrl()` 会提示输入应用程序的公共 URL，并返回机器人的 webhook URL。`$setup->webhookSecret()` 返回已配置的密钥或生成一个新的随机密钥。`$setup->writeEnvironment()` 使用连接和键名（例如 `DISCORD_BOT_TOKEN`）将每个更改的值写入 `.env`，并更新运行时配置数组，不过当前驱动程序实例会保留其原始的 `$this->config`。
 
 <a name="pruning-threads"></a>
 ## 修剪线程
@@ -2802,9 +2802,9 @@ Schedule::command('model:prune', [
 <a name="testing"></a>
 ## 测试
 
-在测试套件中，你不希望机器人调用真实的 Slack 或 Telegram API。调用 `Converse::fake()` 可在内存中捕获发出的消息，使用 `Converse::incoming()` 派发传入事件，并针对该 fake 进行断言。
+在测试套件中，你不希望机器人调用真实的 Slack 或 Telegram API。调用 `Converse::fake()` 可在内存中捕获发出的消息，使用 `Converse::incoming()` 分发传入事件，并针对该 fake 进行断言。
 
-由于 Converse 会将传入的消息持久化到你的数据库并在你的队列上运行轮次，因此在测试中请使用 `RefreshDatabase` 和 `sync` 队列驱动：
+由于 Converse 会将传入的消息持久化到你的数据库并在你的队列上运行轮次，因此在测试中请使用 `RefreshDatabase` 和 `sync` 队列驱动程序：
 
 ```php tab=Pest
 use Laravel\Converse\BotEvents\Message;
@@ -2847,7 +2847,7 @@ public function test_the_bot_replies_to_a_mention(): void
 }
 ```
 
-该机器人必须已经注册在事件所属的连接上。字符串断言匹配任何包含给定文本的已记录消息，卡片按其后备文本匹配，附件在没有说明文字时按其文件名匹配，而临时消息会作为已发送消息记录。该 fake 提供以下断言：
+该机器人必须已经注册在事件所属的连接上。字符串断言匹配任何包含给定文本的已记录消息，卡片按其回退文本匹配，附件在没有说明文字时按其文件名匹配，而临时消息会作为已发送消息记录。该 fake 提供以下断言：
 
 ```php
 use Laravel\Converse\Enums\Emoji;
@@ -2914,7 +2914,7 @@ Converse::incoming('support', Message::make(
 $fake->assertSent('Hello, Jane!');
 ```
 
-要测试按钮点击，请向处理器实现了 `HandlesActions` 的机器人发送一个 `Action` 事件，例如[组合智能体与处理器的示例](#combining-agents-and-handlers)中的 `SupportBot`：
+要测试按钮点击，请向其处理器实现了 `HandlesActions` 的机器人发送一个 `Action` 事件，例如[组合智能体与处理器的示例](#combining-agents-and-handlers)中的 `SupportBot`：
 
 ```php
 use Laravel\Converse\BotEvents\Action;

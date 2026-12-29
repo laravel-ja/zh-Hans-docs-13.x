@@ -56,7 +56,7 @@
 > [!WARNING]
 > [Pest 4](https://pestphp.com/) 现已包含自动化浏览器测试功能，与 Laravel Dusk 相比，它在性能和易用性方面有显著提升。对于新项目，我们建议使用 Pest 进行浏览器测试。
 
-[Laravel Dusk](https://github.com/laravel/dusk) 提供了一个富有表现力且易于使用的浏览器自动化与测试 API。默认情况下，Dusk 不需要你在本地计算机上安装 JDK 或 Selenium。相反，Dusk 使用独立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安装。不过，你可以自由使用任何其他与 Selenium 兼容的驱动程序。
+[Laravel Dusk](https://github.com/laravel/dusk) 提供了一个富有表现力且易于使用的浏览器自动化与测试 API。默认情况下，Dusk 不需要你在本地计算机上安装 JDK 或 Selenium。相反，Dusk 使用单独安装的 [ChromeDriver](https://sites.google.com/chromium.org/driver)。不过，你可以自由使用任何其他与 Selenium 兼容的驱动程序。
 
 <a name="installation"></a>
 ## 安装
@@ -70,7 +70,7 @@ composer require laravel/dusk --dev
 > [!WARNING]
 > 如果你手动注册 Dusk 的服务提供者，则**绝对不要**在生产环境中注册它，因为这样做可能导致任意用户能够通过你的应用程序进行身份验证。
 
-安装 Dusk 包后，请执行 `dusk:install` Artisan 命令。`dusk:install` 命令将创建 `tests/Browser` 目录、一个示例 Dusk 测试，并为你的操作系统安装 Chrome Driver 二进制文件：
+安装 Dusk 包后，请执行 `dusk:install` Artisan 命令。`dusk:install` 命令将创建 `tests/Browser` 目录、一个示例 Dusk 测试，并为你的操作系统安装 ChromeDriver 二进制文件：
 
 ```shell
 php artisan dusk:install
@@ -106,7 +106,7 @@ php artisan dusk:chrome-driver --detect
 <a name="using-other-browsers"></a>
 ### 使用其他浏览器
 
-默认情况下，Dusk 使用 Google Chrome 和独立的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 安装来运行浏览器测试。不过，你可以启动自己的 Selenium 服务器，并针对任何你想要的浏览器运行测试。
+默认情况下，Dusk 使用 Google Chrome 和单独安装的 [ChromeDriver](https://sites.google.com/chromium.org/driver) 来运行浏览器测试。不过，你可以启动自己的 Selenium 服务器，并针对任何你想要的浏览器运行测试。
 
 要开始使用，请打开 `tests/DuskTestCase.php` 文件，这是你的应用程序的基础 Dusk 测试用例。在此文件中，你可以移除对 `startChromeDriver` 方法的调用。这将阻止 Dusk 自动启动 ChromeDriver：
 
@@ -153,7 +153,7 @@ php artisan dusk:make LoginTest
 <a name="resetting-the-database-after-each-test"></a>
 ### 在每个测试后重置数据库
 
-你编写的大多数测试都会与从应用程序数据库检索数据的页面交互；然而，你的 Dusk 测试绝不应使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用数据库事务，这些事务在跨 HTTP 请求时并不适用或不可用。相反，你有两个选项：`DatabaseMigrations` trait 和 `DatabaseTruncation` trait。
+你编写的大多数测试都会与从应用程序数据库检索数据的页面交互；然而，你的 Dusk 测试绝不应使用 `RefreshDatabase` trait。`RefreshDatabase` trait 利用数据库事务，这些事务在跨 HTTP 请求时并不适用或不可用。你可以从以下两种方式中选择：`DatabaseMigrations` trait 和 `DatabaseTruncation` trait。
 
 <a name="reset-migrations"></a>
 #### 使用数据库迁移
@@ -188,7 +188,7 @@ class ExampleTest extends DuskTestCase
 ```
 
 > [!WARNING]
-> 执行 Dusk 测试时可能无法使用 SQLite 内存数据库。由于浏览器在它自己的进程中执行，因此它无法访问其他进程的内存数据库。
+> 在运行 Dusk 测试时不能使用 SQLite 内存数据库。由于浏览器在它自己的进程中执行，因此它无法访问其他进程的内存数据库。
 
 <a name="reset-truncation"></a>
 #### 使用数据库截断
@@ -248,7 +248,7 @@ protected $tablesToTruncate = ['users'];
 protected $exceptTables = ['users'];
 ```
 
-要指定应截断其表的数据库连接，可以在测试类上定义 `$connectionsToTruncate` 属性：
+要指定其表应被截断的数据库连接，可以在测试类上定义 `$connectionsToTruncate` 属性：
 
 ```php
 /**
@@ -447,7 +447,7 @@ $browser->visit('/login');
 $browser->visitRoute($routeName, $parameters);
 ```
 
-你可以使用 `back` 和 `forward` 方法导航“后退”和“前进”：
+你可以使用 `back` 和 `forward` 方法进行“后退”和“前进”导航：
 
 ```php
 $browser->back();
@@ -740,7 +740,7 @@ $browser->type('tags', 'foo')
 $browser->clear('email');
 ```
 
-你可以使用 `typeSlowly` 方法指示 Dusk 缓慢输入。默认情况下，Dusk 在按键之间暂停 100 毫秒。要自定义按键之间的时间量，可以将适当的毫秒数作为方法的第三个参数传入：
+你可以使用 `typeSlowly` 方法指示 Dusk 缓慢输入。默认情况下，Dusk 在按键之间暂停 100 毫秒。要自定义按键之间的时间间隔，可以将适当的毫秒数作为方法的第三个参数传入：
 
 ```php
 $browser->typeSlowly('mobile', '+1 (202) 555-5555');
@@ -758,7 +758,7 @@ $browser->type('tags', 'foo')
 <a name="dropdowns"></a>
 #### 下拉列表
 
-要选择 `select` 元素上可用的值，可以使用 `select` 方法。与 `type` 方法一样，`select` 方法不需要完整的 CSS 选择器。向 `select` 方法传递值时，你应传递底层的选项值而不是显示文本：
+要选择 `select` 元素上可用的值，可以使用 `select` 方法。与 `type` 方法一样，`select` 方法不需要完整的 CSS 选择器。向 `select` 方法传递值时，你应传递实际的选项值而不是显示文本：
 
 ```php
 $browser->select('size', 'Large');
@@ -926,7 +926,7 @@ class DuskServiceProvider extends ServiceProvider
 }
 ```
 
-`macro` 函数接受名称作为其第一个参数，闭包作为其第二个参数。当在 `Keyboard` 实例上作为方法调用宏时，将执行宏的闭包：
+`macro` 函数接受名称作为第一个参数，闭包作为第二个参数。当在 `Keyboard` 实例上以方法形式调用宏时，宏的闭包将被执行：
 
 ```php
 $browser->click('@textarea')
@@ -953,7 +953,7 @@ $browser->click('.selector');
 $browser->clickAtXPath('//div[@class = "selector"]');
 ```
 
-`clickAtPoint` 方法可用于点击相对于浏览器可见区域的给定坐标对处最顶层的元素：
+`clickAtPoint` 方法可用于点击相对于浏览器可见区域的指定坐标处最顶层的元素：
 
 ```php
 $browser->clickAtPoint($x = 0, $y = 0);
@@ -993,7 +993,7 @@ $browser->controlClick();
 $browser->controlClick('.selector');
 ```
 
-`clickWhenVisible` 或 `clickWhenEnabled` 方法可用于等待元素就绪后再点击它恰好一次：
+`clickWhenVisible` 或 `clickWhenEnabled` 方法可用于等待元素准备就绪后再点击一次：
 
 ```php
 $browser->clickWhenVisible('@save-button');
@@ -1003,7 +1003,7 @@ $browser->clickWhenEnabled('@submit-button');
 <a name="mouseover"></a>
 #### 鼠标悬停
 
-`mouseover` 方法可用于需要将鼠标移到与给定 CSS 或 Dusk 选择器匹配的元素上时：
+当你需要将鼠标移到与给定 CSS 或 Dusk 选择器匹配的元素上时，可以使用 `mouseover` 方法：
 
 ```php
 $browser->mouseover('.selector');
@@ -1083,7 +1083,7 @@ $browser->withinFrame('#credit-card-details', function ($browser) {
 <a name="scoping-selectors"></a>
 ### 限定选择器作用域
 
-有时你可能希望在将操作限定在给定选择器内的同时执行多个操作。例如，你可能希望断言某些文本仅存在于表格内，然后点击该表格内的按钮。你可以使用 `with` 方法实现这一点。在提供给 `with` 方法的闭包内执行的所有操作都将限定在原始选择器：
+有时你可能希望在给定选择器的作用域内执行多个操作。例如，你可能希望断言某些文本仅存在于表格内，然后点击该表格内的按钮。你可以使用 `with` 方法实现这一点。在提供给 `with` 方法的闭包内执行的所有操作都将限定在原始选择器内：
 
 ```php
 $browser->with('.table', function (Browser $table) {
@@ -1188,7 +1188,7 @@ $browser->waitUntilDisabled('.selector', 1);
 <a name="scoping-selectors-when-available"></a>
 #### 在可用时限定选择器作用域
 
-有时你可能希望等待与给定选择器匹配的元素出现，然后与该元素交互。例如，你可能希望等待模态窗口可用，然后按下模态窗口内的“确定”按钮。`whenAvailable` 方法可用于实现这一点。在给定闭包内执行的所有元素操作都将限定在原始选择器：
+有时你可能希望等待与给定选择器匹配的元素出现，然后与该元素交互。例如，你可能希望等待模态窗口可用，然后按下模态窗口内的“确定”按钮。`whenAvailable` 方法可用于实现这一点。在给定闭包内执行的所有元素操作都将限定在原始选择器内：
 
 ```php
 $browser->whenAvailable('.modal', function (Browser $modal) {
@@ -1351,7 +1351,7 @@ $browser->waitForEvent('resize', 'window', 5);
 <a name="waiting-with-a-callback"></a>
 #### 使用回调等待
 
-Dusk 中的许多“等待”方法都依赖于底层的 `waitUsing` 方法。你可以直接使用此方法等待给定闭包返回 `true`。`waitUsing` 方法接受等待的最大秒数、评估闭包的间隔、闭包以及可选的失败消息：
+Dusk 中的许多“等待”方法都依赖于底层的 `waitUsing` 方法。你可以直接使用此方法等待给定闭包返回 `true`。`waitUsing` 方法接受等待的最大秒数、闭包的求值间隔、闭包以及可选的失败消息：
 
 ```php
 $browser->waitUsing(10, 1, function () use ($something) {
@@ -1913,7 +1913,7 @@ $browser->assertSelectHasOptions($field, $values);
 <a name="assert-select-missing-options"></a>
 #### assertSelectMissingOptions
 
-断言给定值数组不可供选择：
+断言给定值数组不可选：
 
 ```php
 $browser->assertSelectMissingOptions($field, $values);
@@ -1922,7 +1922,7 @@ $browser->assertSelectMissingOptions($field, $values);
 <a name="assert-select-has-option"></a>
 #### assertSelectHasOption
 
-断言给定值可在给定字段上选择：
+断言在给定字段上可以选择给定值：
 
 ```php
 $browser->assertSelectHasOption($field, $value);
@@ -1931,7 +1931,7 @@ $browser->assertSelectHasOption($field, $value);
 <a name="assert-select-missing-option"></a>
 #### assertSelectMissingOption
 
-断言给定值不可供选择：
+断言给定值不可选：
 
 ```php
 $browser->assertSelectMissingOption($field, $value);
@@ -2060,7 +2060,7 @@ $browser->assertMissing($selector);
 <a name="assert-input-present"></a>
 #### assertInputPresent
 
-断言具有给定名称的输入存在：
+断言存在具有给定名称的输入字段：
 
 ```php
 $browser->assertInputPresent($name);
@@ -2069,7 +2069,7 @@ $browser->assertInputPresent($name);
 <a name="assert-input-missing"></a>
 #### assertInputMissing
 
-断言具有给定名称的输入不存在于源代码中：
+断言具有给定名称的输入字段不存在于源代码中：
 
 ```php
 $browser->assertInputMissing($name);
@@ -2159,7 +2159,7 @@ $browser->assertGuest();
 <a name="assert-authenticated-as"></a>
 #### assertAuthenticatedAs
 
-断言用户已认证为给定用户：
+断言用户已以给定用户的身份通过认证：
 
 ```php
 $browser->assertAuthenticatedAs($user);
@@ -2338,7 +2338,7 @@ $browser->type('@email', 'taylor@laravel.com');
 <a name="global-shorthand-selectors"></a>
 #### 全局简写选择器
 
-安装 Dusk 后，基础 `Page` 类将放置在你的 `tests/Browser/Pages` 目录中。此类包含一个 `siteElements` 方法，可用于定义应在整个应用程序的每个页面上都可用的全局简写选择器：
+安装 Dusk 后，基础 `Page` 类将放置在你的 `tests/Browser/Pages` 目录中。此类包含一个 `siteElements` 方法，可用于定义应用程序中所有页面都可使用的全局简写选择器：
 
 ```php
 /**
@@ -2407,7 +2407,7 @@ $browser->visit(new Dashboard)
 php artisan dusk:component DatePicker
 ```
 
-如上所示，“日期选择器”是可能存在于应用程序各种页面上的组件示例。在整个测试套件中手动编写浏览器自动化逻辑以在数十个测试中选择日期可能会变得繁琐。相反，我们可以定义一个 Dusk 组件来表示日期选择器，从而允许我们将该逻辑封装在组件中：
+如上所示，“日期选择器”是可能存在于应用程序各种页面上的组件示例。在整个测试套件中手动编写浏览器自动化逻辑以在数十个测试中选择日期可能会变得繁琐。我们可以改为定义一个 Dusk 组件来表示日期选择器，从而将该逻辑封装在组件中：
 
 ```php
 <?php
@@ -2472,7 +2472,7 @@ class DatePicker extends BaseComponent
 <a name="using-components"></a>
 ### 使用组件
 
-定义组件后，我们可以轻松地从任何测试中在日期选择器中选择日期。而且，如果选择日期所需的逻辑发生变化，我们只需要更新组件：
+定义组件后，我们可以在任何测试中轻松地通过日期选择器选择日期。而且，如果选择日期所需的逻辑发生变化，我们只需要更新组件：
 
 ```php tab=Pest
 <?php
@@ -2521,7 +2521,7 @@ class ExampleTest extends DuskTestCase
 }
 ```
 
-`component` 方法可用于检索限定到给定组件的浏览器实例：
+`component` 方法可用于检索作用域限定于给定组件的浏览器实例：
 
 ```php
 $datePicker = $browser->component(new DatePickerComponent);
@@ -2535,7 +2535,7 @@ $datePicker->assertSee('January');
 ## 持续集成
 
 > [!WARNING]
-> 大多数 Dusk 持续集成配置期望你的 Laravel 应用程序使用端口 8000 上的内置 PHP 开发服务器提供服务。因此，在继续之前，你应确保持续集成环境中的 `APP_URL` 环境变量值为 `http://127.0.0.1:8000`。
+> 大多数 Dusk 持续集成配置假定你的 Laravel 应用程序由端口 8000 上的内置 PHP 开发服务器提供服务。因此，在继续之前，你应确保持续集成环境中的 `APP_URL` 环境变量值为 `http://127.0.0.1:8000`。
 
 <a name="running-tests-on-heroku-ci"></a>
 ### Heroku CI

@@ -20,7 +20,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 提供了一个流畅的图像处理 API，让你可以使用框架中通用的同样富有表现力的约定来调整、裁剪、编码和存储图像。Laravel 的图像功能由 [Intervention Image](https://image.intervention.io/) 驱动，并支持 GD 和 Imagick PHP 扩展。
+Laravel 提供了一套流畅的图像处理 API，让你可以使用与整个框架一致的、富有表现力的约定来调整、裁剪、编码和存储图像。Laravel 的图像功能由 [Intervention Image](https://image.intervention.io/) 驱动，并支持 GD 和 Imagick PHP 扩展。
 
 图像 API 在处理上传的文件、存储在 Laravel [文件系统磁盘](/docs/{{version}}/filesystem) 上的文件、本地文件、远程 URL 或原始图像字节时非常有用：
 
@@ -46,7 +46,7 @@ $path = Image::fromStorage('avatars/photo.jpg', 'public')
 composer require intervention/image:^4.0
 ```
 
-你还应确保你的 PHP 安装已安装 GD 或 Imagick 扩展，具体取决于你的应用程序将使用哪个驱动程序。
+你还应确保你的 PHP 环境中已安装 GD 或 Imagick 扩展，具体取决于你的应用程序将使用哪个驱动程序。
 
 <a name="configuration"></a>
 ### 配置
@@ -66,12 +66,12 @@ IMAGE_DRIVER=imagick
 <a name="reading-images"></a>
 ## 读取图像
 
-`Image` 门面提供了若干用于从常见来源读取图像的方法。图像内容是延迟加载的，因此通常在图像被处理或请求其字节之前不会读取来源。
+`Image` 门面提供了若干用于从常见来源读取图像的方法。图像内容是延迟加载的，因此通常直到图像被处理或需要其字节数据时才会读取来源。
 
 <a name="uploaded-files"></a>
 ### 上传的文件
 
-你可以使用 `image` 方法从传入的请求中检索上传的图像。该方法为上传的文件返回 `Illuminate\Image\Image` 实例，如果文件不存在则返回 `null`：
+你可以使用 `image` 方法从传入的请求中检索上传的图像。该方法会返回上传文件对应的 `Illuminate\Image\Image` 实例，如果文件不存在则返回 `null`：
 
 ```php
 use Illuminate\Http\Request;
@@ -242,7 +242,7 @@ $image = $image->toBmp();
 $image = $image->toWebp()->quality(80);
 ```
 
-`optimize` 方法是一个便捷的快捷方式，用于将图像转换为给定格式并设置其质量。默认情况下，图像会被优化为质量为 `70` 的 WebP 图像：
+`optimize` 方法是一个便捷的方式，用于将图像转换为给定格式并设置其质量。默认情况下，图像会被优化为质量为 `70` 的 WebP 图像：
 
 ```php
 $image = $image->optimize();
@@ -327,7 +327,7 @@ $dominantColor = $image->dominantColor();
 
 Laravel 的图像管理器继承自 Laravel 的基础 `Illuminate\Support\Manager` 类。这意味着你可以使用图像管理器和 `Image` 门面上可用的 `extend` 方法来注册自定义图像驱动程序。
 
-自定义图像驱动程序应实现 `Illuminate\Contracts\Image\Driver` 接口。`process` 方法接收原始图像内容和应应用于图像的按顺序排列的 `Illuminate\Image\ImagePipeline`，并应返回处理后的图像字节。`dimensions` 方法应返回图像的宽度和高度，而 `dominantColor` 方法应以十六进制字符串返回图像的平均颜色：
+自定义图像驱动程序应实现 `Illuminate\Contracts\Image\Driver` 接口。`process` 方法接收原始图像内容和应作用于图像的有序 `Illuminate\Image\ImagePipeline`，并应返回处理后的图像字节。`dimensions` 方法应返回图像的宽度和高度，而 `dominantColor` 方法应以十六进制字符串返回图像的平均颜色：
 
 ```php
 <?php
@@ -403,7 +403,7 @@ public function boot(): void
 }
 ```
 
-注册驱动程序后，你可以使用 `using` 方法为特定图像使用它：
+注册驱动程序后，你可以使用 `using` 方法为特定图像指定该驱动程序：
 
 ```php
 $image = $request->image('avatar')

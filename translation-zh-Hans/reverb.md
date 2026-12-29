@@ -53,7 +53,7 @@ REVERB_APP_SECRET=my-app-secret
 <a name="allowed-origins"></a>
 ### 允许的来源
 
-你还可以通过更新 `config/reverb.php` 配置文件中 `apps` 部分内的 `allowed_origins` 配置值，定义客户端请求可以发起的来源。任何来自未列入允许来源的来源的请求都将被拒绝。你可以使用 `*` 允许所有来源：
+你还可以通过更新 `config/reverb.php` 配置文件中 `apps` 部分内的 `allowed_origins` 配置值，定义客户端请求可以来自的来源。任何来自未列入允许来源的来源的请求都将被拒绝。你可以使用 `*` 允许所有来源：
 
 ```php
 'apps' => [
@@ -90,13 +90,13 @@ REVERB_APP_SECRET=my-app-secret
 
 在大多数情况下，安全的 WebSocket 连接由上游 Web 服务器（如 Nginx）处理，然后再将请求代理到你的 Reverb 服务器。
 
-然而，有时让 Reverb 服务器直接处理安全连接会很有用，例如在本地开发期间。如果你正在使用 [Laravel Herd 的](https://herd.laravel.com)安全站点功能，或者你正在使用 [Laravel Valet](/docs/{{version}}/valet) 并已针对应用程序运行了 [secure 命令](/docs/{{version}}/valet#securing-sites)，则可以使用为站点生成的 Herd / Valet 证书来保护你的 Reverb 连接。为此，请将 `REVERB_HOST` 环境变量设置为站点的主机名，或者在启动 Reverb 服务器时显式传递主机名选项：
+然而，有时让 Reverb 服务器直接处理安全连接会很有用，例如在本地开发期间。如果你正在使用 [Laravel Herd](https://herd.laravel.com) 的安全站点功能，或者你正在使用 [Laravel Valet](/docs/{{version}}/valet) 并已针对应用程序运行了 [secure 命令](/docs/{{version}}/valet#securing-sites)，则可以使用为站点生成的 Herd / Valet 证书来保护你的 Reverb 连接。为此，请将 `REVERB_HOST` 环境变量设置为站点的主机名，或者在启动 Reverb 服务器时显式传递主机名选项：
 
 ```shell
 php artisan reverb:start --host="0.0.0.0" --port=8080 --hostname="laravel.test"
 ```
 
-由于 Herd 和 Valet 域名解析为 `localhost`，运行上述命令后，你的 Reverb 服务器将可通过安全 WebSocket 协议（`wss`）在 `wss://laravel.test:8080` 访问。
+由于 Herd 和 Valet 域名解析为 `localhost`，运行上述命令后，你将可通过安全 WebSocket 协议（`wss`）在 `wss://laravel.test:8080` 上访问你的 Reverb 服务器。
 
 你还可以通过在应用程序的 `config/reverb.php` 配置文件中定义 `tls` 选项来手动选择证书。在 `tls` 选项数组中，你可以提供 [PHP 的 SSL 上下文选项](https://www.php.net/manual/en/context.ssl.php) 所支持的任何选项：
 
@@ -127,7 +127,7 @@ php artisan reverb:start --host=127.0.0.1 --port=9000
 
 或者，你可以在应用程序的 `.env` 配置文件中定义 `REVERB_SERVER_HOST` 和 `REVERB_SERVER_PORT` 环境变量。
 
-`REVERB_SERVER_HOST` 和 `REVERB_SERVER_PORT` 环境变量不应与 `REVERB_HOST` 和 `REVERB_PORT` 混淆。前者指定运行 Reverb 服务器本身的主机和端口，而后者告知 Laravel 将广播消息发送到哪里。例如，在生产环境中，你可以将公共 Reverb 主机名 `443` 端口上的请求路由到运行在 `0.0.0.0:8080` 上的 Reverb 服务器。在这种情况下，你的环境变量应定义如下：
+`REVERB_SERVER_HOST` 和 `REVERB_SERVER_PORT` 环境变量不应与 `REVERB_HOST` 和 `REVERB_PORT` 混淆。前者指定运行 Reverb 服务器本身的主机和端口，而后者告知 Laravel 将广播消息发送到哪里。例如，在生产环境中，你可以将 `443` 端口上发往公共 Reverb 主机名的请求路由到运行在 `0.0.0.0:8080` 的 Reverb 服务器。在这种情况下，你的环境变量应定义如下：
 
 ```ini
 REVERB_SERVER_HOST=0.0.0.0
@@ -191,7 +191,7 @@ use Laravel\Reverb\Pulse\Recorders\ReverbMessages;
 </x-pulse>
 ```
 
-连接活动通过定期轮询新更新来记录。为确保此信息在 Pulse 仪表板上正确呈现，你必须在 Reverb 服务器上运行 `pulse:check` 守护进程。如果你以[水平扩展](#scaling)配置运行 Reverb，则只应在其中一台服务器上运行此守护进程。
+连接活动是通过定期轮询新更新来记录的。为确保此信息在 Pulse 仪表板上正确呈现，你必须在 Reverb 服务器上运行 `pulse:check` 守护进程。如果你以[水平扩展](#scaling)配置运行 Reverb，则只应在其中一台服务器上运行此守护进程。
 
 <a name="production"></a>
 ## 在生产环境中运行 Reverb
@@ -228,7 +228,7 @@ forge        hard  nofile  10000
 
 在底层，Reverb 使用 ReactPHP 事件循环来管理服务器上的 WebSocket 连接。默认情况下，该事件循环由 `stream_select` 驱动，它不需要任何额外扩展。然而，`stream_select` 通常限制为 1,024 个打开的文件。因此，如果你计划处理超过 1,000 个并发连接，你将需要使用不受相同限制约束的替代事件循环。
 
-当可用时，Reverb 会自动切换到由 `ext-uv` 驱动的循环。此 PHP 扩展可通过 PECL 安装：
+如果该扩展可用，Reverb 会自动切换到由 `ext-uv` 驱动的循环。此 PHP 扩展可通过 PECL 安装：
 
 ```shell
 pecl install uv
@@ -261,9 +261,9 @@ server {
 ```
 
 > [!WARNING]
-> Reverb 在 `/app` 监听 WebSocket 连接，并将 API 请求交由 `/apps` 处理。你应确保处理 Reverb 请求的 Web 服务器能够提供这两个 URI。如果你使用 [Laravel Forge](https://forge.laravel.com) 管理服务器，你的 Reverb 服务器将默认得到正确配置。
+> Reverb 在 `/app` 监听 WebSocket 连接，并在 `/apps` 处理 API 请求。你应确保处理 Reverb 请求的 Web 服务器能够提供这两个 URI。如果你使用 [Laravel Forge](https://forge.laravel.com) 管理服务器，你的 Reverb 服务器将默认得到正确配置。
 
-通常，Web 服务器会配置允许连接数的限制，以防止服务器过载。要将 Nginx Web 服务器上的允许连接数增加到 10,000，应更新 `nginx.conf` 文件中的 `worker_rlimit_nofile` 和 `worker_connections` 值：
+通常，Web 服务器会配置连接数上限，以防止服务器过载。要将 Nginx Web 服务器上的允许连接数增加到 10,000，应更新 `nginx.conf` 文件中的 `worker_rlimit_nofile` 和 `worker_connections` 值：
 
 ```nginx
 user forge;

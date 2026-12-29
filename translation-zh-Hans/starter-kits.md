@@ -31,7 +31,7 @@
 
 为了帮助你快速开始构建新的 Laravel 应用程序，我们很高兴提供[应用程序入门套件](https://laravel.com/starter-kits)。这些入门套件为你构建下一个 Laravel 应用程序提供了一个良好的开端，并包含注册和认证应用程序用户所需的路由、控制器和视图。这些入门套件使用 [Laravel Fortify](/docs/{{version}}/fortify) 来提供认证。
 
-虽然欢迎你使用这些入门套件，但它们并非必需。你完全可以只安装一份全新的 Laravel，从头开始构建自己的应用程序。无论哪种方式，我们知道你都会构建出出色的作品！
+虽然欢迎你使用这些入门套件，但它们并非必需。你完全可以只需安装一份全新的 Laravel，就能从头开始构建自己的应用程序。无论哪种方式，我们知道你都会构建出出色的作品！
 
 <a name="creating-an-application"></a>
 ## 使用入门套件创建应用程序
@@ -97,14 +97,14 @@ Vue 入门套件使用 Vue 组合式 API、TypeScript、Tailwind 和 [shadcn-vue
 
 我们的 Livewire 入门套件提供了使用 [Laravel Livewire](https://livewire.laravel.com) 前端构建 Laravel 应用程序的完美起点。
 
-Livewire 是一种仅使用 PHP 构建动态、响应式前端 UI 的强大方式。它非常适合主要使用 Blade 模板并希望寻找比 React、Svelte 和 Vue 等 JavaScript 驱动的 SPA 框架更简单替代方案的团队。
+Livewire 是一种仅使用 PHP 构建动态、响应式前端 UI 的强大方式。它非常适合主要使用 Blade 模板、希望寻找比 React、Svelte 和 Vue 等 JavaScript 驱动的 SPA 框架更简单的替代方案的团队。
 
 Livewire 入门套件使用 Livewire、Tailwind 和 [Flux UI](https://fluxui.dev) 组件库。
 
 <a name="agent-kit"></a>
 ### Agent Kit
 
-[Agent Kit](/docs/{{version}}/agent-kit) 是一个用于构建在 Slack、Telegram 和 GitHub 中工作的 AI 智能体的入门套件。与其他入门套件不同，它不包含 Web 前端或用户认证。你可以使用 Composer 创建 Agent Kit 应用程序：
+[Agent Kit](/docs/{{version}}/agent-kit) 是一个用于构建在 Slack、Telegram 和 GitHub 上运行的 AI 智能体的入门套件。与其他入门套件不同，它不包含 Web 前端或用户认证。你可以使用 Composer 创建 Agent Kit 应用程序：
 
 ```shell
 composer create-project laravel/agent-kit my-agent
@@ -116,7 +116,7 @@ composer create-project laravel/agent-kit my-agent
 <a name="react-customization"></a>
 ### React
 
-我们的 React 入门套件使用 Inertia 3、React 19、Tailwind 4 和 [shadcn/ui](https://ui.shadcn.com) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
+我们的 React 入门套件使用 Inertia 3、React 19、Tailwind 4 和 [shadcn/ui](https://ui.shadcn.com) 构建。与我们所有的入门套件一样，所有后端和前端代码都位于你的应用程序中，方便你进行完全自定义。
 
 大部分前端代码位于 `resources/js` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
@@ -187,7 +187,7 @@ import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
 <a name="svelte-customization"></a>
 ### Svelte
 
-我们的 Svelte 入门套件使用 Inertia 3、Svelte 5、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
+我们的 Svelte 入门套件使用 Inertia 3、Svelte 5、Tailwind 和 [shadcn-svelte](https://www.shadcn-svelte.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都位于你的应用程序中，方便你进行完全自定义。
 
 大部分前端代码位于 `resources/js` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
@@ -253,7 +253,7 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.svelte'; // [tl! add]
 <a name="vue-customization"></a>
 ### Vue
 
-我们的 Vue 入门套件使用 Inertia 3、Vue 3 组合式 API、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
+我们的 Vue 入门套件使用 Inertia 3、Vue 3 组合式 API、Tailwind 和 [shadcn-vue](https://www.shadcn-vue.com/) 构建。与我们所有的入门套件一样，所有后端和前端代码都位于你的应用程序中，方便你进行完全自定义。
 
 大部分前端代码位于 `resources/js` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
@@ -322,7 +322,7 @@ import AuthLayout from '@/layouts/auth/AuthSplitLayout.vue'; // [tl! add]
 <a name="livewire-customization"></a>
 ### Livewire
 
-我们的 Livewire 入门套件使用 Livewire 4、Tailwind 和 [Flux UI](https://fluxui.dev/) 构建。与我们所有的入门套件一样，所有后端和前端代码都存在于你的应用程序中，从而允许完全自定义。
+我们的 Livewire 入门套件使用 Livewire 4、Tailwind 和 [Flux UI](https://fluxui.dev/) 构建。与我们所有的入门套件一样，所有后端和前端代码都位于你的应用程序中，方便你进行完全自定义。
 
 大部分前端代码位于 `resources/views` 目录中。你可以自由修改任何代码，以自定义应用程序的外观和行为：
 
@@ -417,7 +417,7 @@ use Laravel\Fortify\Features;
 ],
 ```
 
-要禁用某项功能，请注释掉或从 `features` 数组中移除该功能条目。例如，移除 `Features::registration()` 可以禁用公开注册。
+要禁用某项功能，请注释掉该功能条目，或将其从 `features` 数组中移除。例如，移除 `Features::registration()` 可以禁用公开注册。
 
 使用 [React](#react)、[Svelte](#svelte) 或 [Vue](#vue) 入门套件时，你还需要移除前端代码中对已禁用功能路由的任何引用。例如，如果你禁用电子邮件验证，你应该移除 React、Svelte 或 Vue 组件中对 `verification` 路由的导入和引用。这是必需的，因为这些入门套件使用 Wayfinder 进行类型安全的路由，它会在构建时生成路由定义。如果你引用了不再存在的路由，你的应用程序将无法构建。
 
@@ -460,14 +460,14 @@ public function create(array $input): User
 <a name="two-factor-authentication"></a>
 ### 双因素认证
 
-入门套件包含内置的双因素认证（2FA），允许用户使用任何兼容 TOTP 的身份验证器应用程序来保护其帐户。2FA 默认通过 `Features::twoFactorAuthentication()` 启用，该功能位于应用程序的 `config/fortify.php` 配置文件中。
+入门套件包含内置的双因素认证（2FA），允许用户使用任何兼容 TOTP 的身份验证器应用程序来保护其账户。2FA 默认通过应用程序 `config/fortify.php` 配置文件中的 `Features::twoFactorAuthentication()` 启用。
 
-`confirm` 选项要求用户在 2FA 完全启用之前验证一个代码，而 `confirmPassword` 要求启用或禁用 2FA 之前进行密码确认。更多详细信息，请参阅 [Fortify 的双因素认证文档](/docs/{{version}}/fortify#two-factor-authentication)。
+`confirm` 选项要求用户在 2FA 完全启用之前验证一个代码，而 `confirmPassword` 要求在启用或禁用 2FA 之前进行密码确认。更多详细信息，请参阅 [Fortify 的双因素认证文档](/docs/{{version}}/fortify#two-factor-authentication)。
 
 <a name="passkeys"></a>
 ### 通行密钥
 
-入门套件包含内置的通行密钥支持，允许用户使用 Face ID、Touch ID、Windows Hello 或硬件安全密钥代替密码进行登录。通行密钥默认通过 `Features::passkeys()` 启用，该功能位于应用程序的 `config/fortify.php` 配置文件中。
+入门套件包含内置的通行密钥支持，允许用户使用 Face ID、Touch ID、Windows Hello 或硬件安全密钥代替密码进行登录。通行密钥默认通过应用程序 `config/fortify.php` 配置文件中的 `Features::passkeys()` 启用。
 
 `confirmPassword` 选项要求用户在注册或删除通行密钥之前进行密码确认。更多详细信息，请参阅 [Fortify 的通行密钥文档](/docs/{{version}}/fortify#passkeys)。
 
@@ -488,18 +488,18 @@ RateLimiter::for('login', function ($request) {
 <a name="teams"></a>
 ## 团队
 
-React、Svelte、Vue 和 Livewire 入门套件也可以启用团队支持来生成。当启用团队功能时，每个用户属于一个或多个团队，并拥有一个当前团队。在注册期间，新用户会自动获得一个个人团队。入门套件还包含团队管理屏幕，用于创建团队、在团队之间切换、邀请成员以及更新团队详细信息。
+React、Svelte、Vue 和 Livewire 入门套件也可以在生成时附带团队支持。当启用团队功能时，每个用户属于一个或多个团队，并拥有一个当前团队。在注册期间，新用户会自动获得一个个人团队。入门套件还包含团队管理屏幕，用于创建团队、在团队之间切换、邀请成员以及更新团队详细信息。
 
 当路由限定到当前团队时，当前团队的 slug 会包含在 URL 中。例如，仪表板路由变为 `/{current_team}/dashboard`，而团队管理页面使用诸如 `settings/teams/{team}` 的路由。使用 `{current_team}` 和 `{team}` 路由参数时，入门套件会自动确保认证用户属于请求的团队，然后才允许访问该路由。
 
-为了让生成感知团队的 URL 更加方便，入门套件为认证用户的当前团队注册 URL 默认值。这允许调用 `route('dashboard')` 等辅助函数时自动包含当前团队的 slug。当用户登录、注册或切换团队时，入门套件会更新当前团队并刷新这些 URL 默认值，以便生成的链接继续使用正确的团队上下文。
+为了更方便地生成能感知团队的 URL，入门套件为认证用户的当前团队注册了 URL 默认值。这使得 `route('dashboard')` 等辅助函数的调用自动包含当前团队的 slug。当用户登录、注册或切换团队时，入门套件会更新当前团队并刷新这些 URL 默认值，以便生成的链接继续使用正确的团队上下文。
 
-在创建或重命名团队时，入门套件还会阻止用户选择可能产生不安全或冲突路由段的保留名称。例如，与 `settings`、`login` 或 `dashboard` 等路由前缀冲突的名称可能无法使用。
+在创建或重命名团队时，入门套件还会阻止用户选择可能产生不安全或冲突路由段的保留名称。例如，与 `settings`、`login` 或 `dashboard` 等路由前缀冲突的名称不得使用。
 
 <a name="workos"></a>
 ## WorkOS AuthKit 认证
 
-默认情况下，React、Svelte、Vue 和 Livewire 入门套件都利用 Laravel 内置的认证系统来提供登录、注册、密码重置、电子邮件验证等功能。此外，我们还提供每个入门套件的由 [WorkOS AuthKit](https://authkit.com) 提供支持的变体，它提供：
+默认情况下，React、Svelte、Vue 和 Livewire 入门套件都利用 Laravel 内置的认证系统来提供登录、注册、密码重置、电子邮件验证等功能。此外，我们还为每个入门套件提供了由 [WorkOS AuthKit](https://authkit.com) 驱动的变体，提供以下功能：
 
 <div class="content-list" markdown="1">
 
@@ -512,7 +512,7 @@ React、Svelte、Vue 和 Livewire 入门套件也可以启用团队支持来生�
 
 使用 WorkOS 作为你的认证提供者[需要 WorkOS 账户](https://workos.com)。WorkOS 为应用程序提供免费认证，最多支持 100 万月活跃用户。
 
-要将 WorkOS AuthKit 用作应用程序的认证提供者，请在使用 `laravel new` 创建由入门套件提供支持的新应用程序时选择 WorkOS 选项。
+要将 WorkOS AuthKit 用作应用程序的认证提供者，请在使用 `laravel new` 创建由 WorkOS 提供支持的入门套件应用程序时选择 WorkOS 选项。
 
 <a name="configuring-your-workos-starter-kit"></a>
 ### 配置你的 WorkOS 入门套件
@@ -546,7 +546,7 @@ React、Svelte 和 Vue 入门套件与 Inertia 的[服务器端渲染](https://i
 npm run build:ssr
 ```
 
-为方便起见，还提供了 `composer dev:ssr` 命令。该命令将为应用程序构建兼容 SSR 的包后，启动 Laravel 开发服务器和 Inertia SSR 服务器，允许你使用 Inertia 的服务器端渲染引擎在本地测试应用程序：
+为方便起见，还提供了 `composer dev:ssr` 命令。该命令会在为应用程序构建兼容 SSR 的包之后，启动 Laravel 开发服务器和 Inertia SSR 服务器，让你可以使用 Inertia 的服务器端渲染引擎在本地测试应用程序：
 
 ```shell
 composer dev:ssr
@@ -555,7 +555,7 @@ composer dev:ssr
 <a name="community-maintained-starter-kits"></a>
 ### 社区维护的入门套件
 
-使用 Laravel 安装器创建新的 Laravel 应用程序时，你可以将 Packagist 上可用的任何社区维护的入门套件传递给 `--using` 标志：
+使用 Laravel 安装器创建新的 Laravel 应用程序时，你可以通过 `--using` 参数指定 Packagist 上提供的任何社区维护的入门套件：
 
 ```shell
 laravel new my-app --using=example/starter-kit
@@ -572,7 +572,7 @@ laravel new my-app --using=example/starter-kit
 <a name="faq-upgrade"></a>
 #### 如何升级？
 
-每个入门套件都为你的下一个应用程序提供了一个坚实的起点。拥有代码的完全所有权，你可以按照自己的设想调整、自定义和构建应用程序。但是，无需更新入门套件本身。
+每个入门套件都为你的下一个应用程序提供了一个坚实的起点。由于你完全拥有这些代码，你可以按照自己的设想调整、自定义和构建应用程序。但是，无需更新入门套件本身。
 
 <a name="faq-enable-email-verification"></a>
 #### 如何启用电子邮件验证？
@@ -593,7 +593,7 @@ class User extends Authenticatable implements MustVerifyEmail
 }
 ```
 
-注册后，用户将收到验证电子邮件。要限制在用户电子邮件地址验证之前访问某些路由，请将 `verified` 中间件添加到路由：
+注册后，用户将收到验证电子邮件。要在用户的电子邮件地址验证之前限制对某些路由的访问，请将 `verified` 中间件添加到路由：
 
 ```php
 Route::middleware(['auth', 'verified'])->group(function () {
@@ -615,4 +615,4 @@ Route::middleware(['auth', 'verified'])->group(function () {
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-这将在 `resources/views/vendor/mail` 中生成几个文件。你可以修改这些文件中的任何一个，以及 `resources/views/vendor/mail/themes/default.css` 文件，以更改默认电子邮件模板的外观和视觉样式。
+这将在 `resources/views/vendor/mail` 中生成几个文件。你可以修改这些文件中的任何一个，以及 `resources/views/vendor/mail/themes/default.css` 文件，以更改默认电子邮件模板的外观样式。

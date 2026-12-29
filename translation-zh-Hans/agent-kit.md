@@ -30,7 +30,7 @@ Agent Kit 需要 PHP 8.4 或更高版本。使用 Composer 的 `create-project` 
 composer create-project laravel/agent-kit my-agent
 ```
 
-此命令会安装应用程序的依赖项、创建其 `.env` 文件和 SQLite 数据库、生成应用程序密钥，并运行数据库迁移。然后它会运行 [Laravel Boost](/docs/{{version}}/boost) 安装程序，该程序会询问你使用哪些编码智能体（例如 Claude Code 或 Cursor），并为 AI SDK、Converse 和 Agent Kit 设置 AI 指南。
+此命令会安装应用程序的依赖项、创建其 `.env` 文件和 SQLite 数据库、生成应用程序密钥，并运行数据库迁移。然后它会运行 [Laravel Boost](/docs/{{version}}/boost) 安装程序，该程序会询问你使用哪些编程智能体（例如 Claude Code 或 Cursor），并为 AI SDK、Converse 和 Agent Kit 设置 AI 指南。
 
 <a name="configuring-your-ai-provider"></a>
 ### 配置你的 AI 提供者
@@ -50,7 +50,7 @@ Agent Kit 遵循 Laravel 的[目录结构](/docs/{{version}}/structure)，针对
 
 <div class="content-list" markdown="1">
 
-- `app/Ai/Agents` 存放你的智能体。新应用程序以一个 `Assistant` 智能体开始。
+- `app/Ai/Agents` 存放你的智能体。新应用程序初始包含一个 `Assistant` 智能体。
 - `app/Ai/Tools` 存放智能体可以调用的工具。Artisan 在你第一次运行 `make:tool` 时创建此目录。
 - `routes/bot.php` 注册将智能体连接到聊天平台的机器人。
 - `tests/Evals` 存放你的评估，它们会向智能体发送真实提示并对其回答进行评分。
@@ -144,7 +144,7 @@ public function instructions(): Stringable|string
 php artisan make:tool CurrentWeatherTool
 ```
 
-每个工具定义三个方法：`description` 说明工具的作用，`schema` 声明它接受的参数，`handle` 在模型调用它时运行。此工具从 [Open-Meteo](https://open-meteo.com) 获取实时天气数据，该服务免费且不需要 API 密钥。用以下内容替换 `app/Ai/Tools/CurrentWeatherTool.php` 的内容：
+每个工具定义三个方法：`description` 说明工具的作用，`schema` 声明它接受的参数，`handle` 在模型调用它时运行。此工具从 [Open-Meteo](https://open-meteo.com) 获取实时天气数据，该服务免费且不需要 API 密钥。请将 `app/Ai/Tools/CurrentWeatherTool.php` 替换为以下内容：
 
 ```php
 <?php
@@ -256,7 +256,7 @@ Converse::agent('weather', Assistant::class)
     ->connection('slack');
 ```
 
-机器人的名称会成为其 Webhooks 路径的一部分，因此此机器人通过 `/converse/weather/slack` 接收 Slack 事件。连接后，机器人会回复私信和频道中的提及。有人在频道线程中提及机器人后，Converse 会为该线程订阅机器人，因此后续回复不需要再次提及。
+机器人的名称会成为其 Webhooks 路径的一部分，因此此机器人通过 `/converse/weather/slack` 接收 Slack 事件。连接后，机器人会回复私信和频道中的提及。有人在频道线程中提及机器人后，Converse 会将机器人订阅到该线程，因此后续回复不需要再次提及。
 
 要验证机器人注册，请运行 `converse:list` Artisan 命令：
 
@@ -306,7 +306,7 @@ php artisan converse:chat weather
 <a name="evaluating-the-agent"></a>
 ### 评估智能体
 
-由于智能体的措辞每次运行都不同，精确字符串断言很脆弱。评估会向智能体发送真实提示，并让模型为每个回答是否符合你描述的标准进行评分。Agent Kit 包含 [Pest](https://pestphp.com) 的评估插件，它提供 `toSatisfy` 期望。将 `tests/Evals/AssistantTest.php` 中的示例评估替换为针对天气智能体的测试：
+由于智能体的措辞每次运行都不同，精确字符串断言很脆弱。评估会向智能体发送真实提示，并让模型对每个回答是否符合你描述的标准进行评分。Agent Kit 包含 [Pest](https://pestphp.com) 的评估插件，它提供 `toSatisfy` 预期。将 `tests/Evals/AssistantTest.php` 中的示例评估替换为针对天气智能体的测试：
 
 ```php
 <?php
@@ -320,7 +320,7 @@ it('reports the weather for a city', function () {
 });
 ```
 
-由于此评估直接提示 `Assistant` 而不是通过 Converse 线程，智能体在聊天期间不会接收到 [Converse 添加的内置工具](/docs/{{version}}/converse#agent-tools)，例如 `ListMessages`。
+由于此评估直接向 `Assistant` 发送提示，而不是通过 Converse 线程，智能体在聊天期间不会接收到 [Converse 添加的内置工具](/docs/{{version}}/converse#agent-tools)，例如 `ListMessages`。
 
 Pest 在正常测试运行期间会跳过评估，以便你的单元测试保持快速且免费。通过向 `test` Composer 脚本传递 `--evals` 来运行评估：
 
@@ -334,11 +334,11 @@ composer test -- --evals
 <a name="deploying-the-agent"></a>
 ### 部署智能体
 
-在将机器人连接到 Slack 之前，你的应用程序必须可通过公共 HTTPS URL 访问，以便 Slack 验证你的 Webhooks 端点并传递事件。让智能体上线的最快方式是将其部署到 [Laravel Cloud](https://cloud.laravel.com)，该平台为每个环境提供一个带 HTTPS 的免费 `laravel.cloud` 域，并允许你稍后附加自定义域。
+在将机器人连接到 Slack 之前，你的应用程序必须可通过公共 HTTPS URL 访问，以便 Slack 验证你的 Webhooks 端点并传递事件。让智能体上线的最快方式是将其部署到 [Laravel Cloud](https://cloud.laravel.com)，该平台为每个环境提供一个带 HTTPS 的免费 `laravel.cloud` 域名，并允许你稍后绑定自定义域名。
 
-将你的应用程序推送到 GitHub、GitLab 或 Bitbucket 上的 Git 仓库，然后基于该仓库创建一个 Laravel Cloud 应用程序。在环境的设置中，附加数据库、启用队列 worker，并在部署前添加 `OPENAI_API_KEY` 环境变量。Converse 会在你的队列中处理每个传入的 Slack 事件，因此机器人必须运行队列 worker 才能回复。
+将你的应用程序推送到 GitHub、GitLab 或 Bitbucket 上的 Git 仓库，然后基于该仓库创建一个 Laravel Cloud 应用程序。在环境的设置中，附加数据库、启用队列 worker，并在部署前添加 `OPENAI_API_KEY` 环境变量。Converse 会在你的队列中处理每个传入的 Slack 事件，因此必须运行队列 worker，机器人才能回复。
 
-部署后，机器人的 Slack Webhooks URL 是你环境的域加上机器人的 Webhooks 路径：
+部署后，机器人的 Slack Webhooks URL 是你环境的域名加上机器人的 Webhooks 路径：
 
 ```text
 https://weather-agent.laravel.cloud/converse/weather/slack
@@ -350,7 +350,7 @@ https://weather-agent.laravel.cloud/converse/weather/slack
 <a name="connecting-the-agent-to-slack"></a>
 ### 将智能体连接到 Slack
 
-Converse 通过 `converse:setup` Artisan 命令将机器人连接到聊天平台。请确保你的机器人已注册在 `routes/bot.php` 的 `slack` 连接上，因为对于机器人未注册的任何连接，Converse 会以 `404` 状态码响应 Webhooks。为 Slack 运行设置命令：
+Converse 通过 `converse:setup` Artisan 命令将机器人连接到聊天平台。请确保你的机器人已注册在 `routes/bot.php` 的 `slack` 连接上，因为对于机器人未注册的任何连接，Converse 会在收到其 Webhooks 时以 `404` 状态码响应。为 Slack 运行设置命令：
 
 ```shell
 php artisan converse:setup slack
@@ -365,7 +365,7 @@ php artisan converse:setup slack
 如果你的机器人使用斜杠命令，请在 Slack App 的 **斜杠命令** 页面上添加它们，因为 `converse:setup` 不会为你创建它们。再次运行 `converse:setup slack` 也会更新现有的斜杠命令以指向新 URL。
 
 > [!NOTE]
-> 如果机器人未回复提及，请检查你的环境是否有正在运行的队列 worker，并确认已设置 `OPENAI_API_KEY`。
+> 如果机器人没有回复对其的提及，请检查你的环境是否有正在运行的队列 worker，并确认已设置 `OPENAI_API_KEY`。
 
 <a name="next-steps"></a>
 ## 后续步骤

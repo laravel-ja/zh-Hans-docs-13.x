@@ -139,9 +139,9 @@ class FlightFactory extends Factory
 <a name="factory-states"></a>
 ### 工厂状态
 
-状态操作方法允许你定义可以以任意组合应用于模型工厂的离散修改。例如，你的 `Database\Factories\UserFactory` 工厂可能包含一个 `suspended` 状态方法，该方法会修改其某个默认属性值。
+状态操作方法允许你定义可以以任意组合应用于模型工厂的独立修改。例如，你的 `Database\Factories\UserFactory` 工厂可能包含一个 `suspended` 状态方法，该方法会修改其某个默认属性值。
 
-状态变换方法通常会调用 Laravel 基础工厂类提供的 `state` 方法。`state` 方法接受一个闭包，该闭包将接收为工厂定义的原始属性数组，并应返回一个要修改的属性数组：
+状态转换方法通常会调用 Laravel 基础工厂类提供的 `state` 方法。`state` 方法接受一个闭包，该闭包将接收为工厂定义的原始属性数组，并应返回一个要修改的属性数组：
 
 ```php
 use Illuminate\Database\Eloquent\Factories\Factory;
@@ -245,7 +245,7 @@ $users = User::factory()->count(3)->make();
 <a name="applying-states"></a>
 #### 应用状态
 
-你还可以将你的任何[状态](#factory-states)应用于模型。如果你想为模型应用多个状态变换，只需直接调用状态变换方法即可：
+你还可以将你的任何[状态](#factory-states)应用于模型。如果你想为模型应用多个状态转换，只需直接调用状态转换方法即可：
 
 ```php
 $users = User::factory()->count(5)->suspended()->make();
@@ -262,7 +262,7 @@ $user = User::factory()->make([
 ]);
 ```
 
-或者，可以直接在工厂实例上调用 `state` 方法，执行内联的状态变换：
+或者，可以直接在工厂实例上调用 `state` 方法，执行内联的状态转换：
 
 ```php
 $user = User::factory()->state([
@@ -299,7 +299,7 @@ $user = User::factory()->create([
 <a name="sequences"></a>
 ### 序列
 
-有时，你可能希望为每个创建的模型交替设置某个模型属性的值。你可以通过将状态变换定义为序列来实现这一点。例如，你可能希望为每个创建的用户将 `admin` 列的值在 `Y` 和 `N` 之间交替：
+有时，你可能希望为每个创建的模型交替设置某个模型属性的值。你可以通过将状态转换定义为序列来实现这一点。例如，你可能希望为每个创建的用户将 `admin` 列的值在 `Y` 和 `N` 之间交替：
 
 ```php
 use App\Models\User;
@@ -394,7 +394,7 @@ $user = User::factory()
 <a name="has-many-relationships-using-magic-methods"></a>
 #### 使用魔术方法
 
-为方便起见，你可以使用 Laravel 的魔法工厂关系方法来构建关系。例如，以下示例将使用约定来确定应该通过 `User` 模型上的 `posts` 关系方法创建相关模型：
+为方便起见，你可以使用 Laravel 的魔术工厂关系方法来构建关系。例如，以下示例将使用约定来确定应该通过 `User` 模型上的 `posts` 关系方法创建相关模型：
 
 ```php
 $user = User::factory()
@@ -402,7 +402,7 @@ $user = User::factory()
     ->create();
 ```
 
-在使用魔法方法创建工厂关系时，你可以传递一个属性数组来覆盖相关模型上的属性：
+在使用魔术方法创建工厂关系时，你可以传递一个属性数组来覆盖相关模型上的属性：
 
 ```php
 $user = User::factory()
@@ -424,7 +424,7 @@ $user = User::factory()
     ->create();
 ```
 
-如果你的状态变更需要访问父模型，你可以提供基于闭包的状态变换：
+如果你的状态变更需要访问父模型，你可以提供基于闭包的状态转换：
 
 ```php
 $user = User::factory()
@@ -465,7 +465,7 @@ $posts = Post::factory()
 <a name="belongs-to-relationships-using-magic-methods"></a>
 #### 使用魔术方法
 
-为方便起见，你可以使用 Laravel 的魔法工厂关系方法来定义“belongs to”关系。例如，以下示例将使用约定来确定这三篇文章应属于 `Post` 模型上的 `user` 关系：
+为方便起见，你可以使用 Laravel 的魔术工厂关系方法来定义“belongs to”关系。例如，以下示例将使用约定来确定这三篇文章应属于 `Post` 模型上的 `user` 关系：
 
 ```php
 $posts = Post::factory()
@@ -507,7 +507,7 @@ $user = User::factory()
     ->create();
 ```
 
-如果你的状态变更需要访问相关模型，你可以提供基于闭包的状态变换：
+如果你的状态变更需要访问相关模型，你可以提供基于闭包的状态转换：
 
 ```php
 $user = User::factory()
@@ -550,7 +550,7 @@ $users = User::factory()
 <a name="many-to-many-relationships-using-magic-methods"></a>
 #### 使用魔术方法
 
-为方便起见，你可以使用 Laravel 的魔法工厂关系方法来定义多对多关系。例如，以下示例将使用约定来确定应该通过 `User` 模型上的 `roles` 关系方法创建相关模型：
+为方便起见，你可以使用 Laravel 的魔术工厂关系方法来定义多对多关系。例如，以下示例将使用约定来确定应该通过 `User` 模型上的 `roles` 关系方法创建相关模型：
 
 ```php
 $user = User::factory()
@@ -574,7 +574,7 @@ $post = Post::factory()->hasComments(3)->create();
 <a name="morph-to-relationships"></a>
 #### Morph To 关系
 
-魔法方法不能用于创建 `morphTo` 关系。相反，必须直接使用 `for` 方法，并且必须显式提供关系的名称。例如，假设 `Comment` 模型有一个定义 `morphTo` 关系的 `commentable` 方法。在这种情况下，我们可以通过直接使用 `for` 方法，创建三条属于同一篇文章的评论：
+魔术方法不能用于创建 `morphTo` 关系。应改为直接使用 `for` 方法，并且必须显式提供关系的名称。例如，假设 `Comment` 模型有一个定义 `morphTo` 关系的 `commentable` 方法。在这种情况下，我们可以通过直接使用 `for` 方法，创建三条属于同一篇文章的评论：
 
 ```php
 $comments = Comment::factory()->count(3)->for(

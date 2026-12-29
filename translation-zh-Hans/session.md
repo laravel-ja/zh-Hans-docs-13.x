@@ -18,7 +18,7 @@
 <a name="introduction"></a>
 ## 简介
 
-由于 HTTP 驱动的应用程序是无状态的，会话提供了一种在多个请求之间存储有关用户信息的方法。该用户信息通常存储在一个持久存储 / 后端中，后续请求可以访问它。
+由于 HTTP 驱动的应用程序是无状态的，会话提供了一种在多个请求之间存储用户信息的方法。该用户信息通常存储在一个持久存储 / 后端中，后续请求可以访问它。
 
 Laravel 附带了多种会话后端，可以通过富有表现力的统一 API 进行访问。其中包括对 [Memcached](https://memcached.org)、[Redis](https://redis.io) 和数据库等流行后端的支持。
 
@@ -71,7 +71,7 @@ php artisan migrate
 <a name="retrieving-data"></a>
 ### 检索数据
 
-在 Laravel 中处理会话数据主要有两种方式：全局 `session` 辅助函数，以及通过 `Request` 实例。首先，我们来看看如何通过 `Request` 实例访问会话，它可以在路由闭包或控制器方法上进行类型提示。请记住，控制器方法的依赖项会通过 Laravel [服务容器](/docs/{{version}}/container)自动注入：
+在 Laravel 中处理会话数据主要有两种方式：全局 `session` 辅助函数，以及通过 `Request` 实例。首先，我们来看看如何通过 `Request` 实例访问会话，你可以在路由闭包或控制器方法中通过类型提示声明该实例。请记住，控制器方法的依赖项会通过 Laravel [服务容器](/docs/{{version}}/container)自动注入：
 
 ```php
 <?php
@@ -193,7 +193,7 @@ session(['key' => 'value']);
 <a name="pushing-to-array-session-values"></a>
 #### 推送到数组类型的会话值
 
-`push` 方法可用于将新值推送到数组类型的会话值上。例如，如果 `user.teams` 键包含一个团队名称数组，你可以像这样将新值推送到该数组：
+`push` 方法可用于向作为数组的会话值追加新值。例如，如果 `user.teams` 键包含一个团队名称数组，你可以像这样向该数组追加新值：
 
 ```php
 $request->session()->push('user.teams', 'developers');
@@ -226,7 +226,7 @@ $request->session()->decrement('count', $decrementBy = 2);
 <a name="flash-data"></a>
 ### 闪存数据
 
-有时你可能希望为下一次请求在会话中存储项目。你可以使用 `flash` 方法来实现。使用此方法存储在会话中的数据将立即可用，并在后续 HTTP 请求期间也可用。在后续 HTTP 请求之后，闪存的数据将被删除。闪存数据主要用于短期的状态消息：
+有时你可能希望在会话中存储一些数据项以供下一个请求使用。你可以使用 `flash` 方法来实现。使用此方法存储在会话中的数据将立即可用，并在后续 HTTP 请求期间也可用。在后续 HTTP 请求之后，闪存的数据将被删除。闪存数据主要用于短期的状态消息：
 
 ```php
 $request->session()->flash('status', 'Task was successful!');
@@ -264,7 +264,7 @@ $request->session()->flush();
 <a name="regenerating-the-session-id"></a>
 ### 重新生成会话 ID
 
-重新生成会话 ID 通常是为了防止恶意用户对你的应用程序利用[会话固定](https://owasp.org/www-community/attacks/Session_fixation)攻击。
+重新生成会话 ID 通常是为了防止恶意用户利用[会话固定](https://owasp.org/www-community/attacks/Session_fixation)攻击你的应用程序。
 
 如果你使用的是 Laravel [应用程序入门套件](/docs/{{version}}/starter-kits)或 [Laravel Fortify](/docs/{{version}}/fortify) 之一，Laravel 会在认证期间自动重新生成会话 ID；但是，如果你需要手动重新生成会话 ID，可以使用 `regenerate` 方法：
 
@@ -305,7 +305,7 @@ $request->session()->cache()->put(
 
 默认情况下，Laravel 允许使用相同会话的请求并发执行。因此，例如，如果你使用 JavaScript HTTP 库向你的应用程序发出两个 HTTP 请求，它们将同时执行。对许多应用程序来说这不是问题；但是，在少数向两个不同的应用程序端点发出并发请求且两者都写入会话的应用程序中，可能会发生会话数据丢失。
 
-为了缓解此问题，Laravel 提供了限制给定会话并发请求的功能。要开始使用，你只需将 `block` 方法链式附加到路由定义上。在此示例中，传入的 `/profile` 端点请求将获取一个会话锁。在此锁被持有期间，任何共享相同会话 ID 的传入 `/profile` 或 `/order` 端点请求都将等待第一个请求执行完成后再继续执行：
+为了缓解此问题，Laravel 提供了限制给定会话并发请求的功能。要开始使用，你只需在路由定义上链式调用 `block` 方法。在此示例中，传入的 `/profile` 端点请求将获取一个会话锁。在此锁被持有期间，任何共享相同会话 ID 的传入 `/profile` 或 `/order` 端点请求都将等待第一个请求执行完成后再继续执行：
 
 ```php
 Route::post('/profile', function () {
@@ -335,7 +335,7 @@ Route::post('/profile', function () {
 <a name="implementing-the-driver"></a>
 ### 实现驱动程序
 
-如果现有的会话驱动程序都不符合你的应用程序需求，Laravel 允许你编写自己的会话处理器。你的自定义会话驱动程序应实现 PHP 内置的 `SessionHandlerInterface`。此接口只包含几个简单的方法。一个存根的 MongoDB 实现如下所示：
+如果现有的会话驱动程序都不符合你的应用程序需求，Laravel 允许你编写自己的会话处理器。你的自定义会话驱动程序应实现 PHP 内置的 `SessionHandlerInterface`。此接口只包含几个简单的方法。一个 MongoDB 存根实现如下所示：
 
 ```php
 <?php
@@ -364,14 +364,14 @@ class MongoSessionHandler implements \SessionHandlerInterface
 - `read` 方法应返回与给定 `$sessionId` 关联的会话数据的字符串版本。在你的驱动程序中检索或存储会话数据时，无需进行任何序列化或其他编码，因为 Laravel 会为你执行序列化。
 - `write` 方法应将给定的 `$data` 字符串写入与 `$sessionId` 关联的某个持久存储系统，例如 MongoDB 或你选择的其他存储系统。同样，你不应执行任何序列化 —— Laravel 已经为你处理好了。
 - `destroy` 方法应从持久存储中移除与 `$sessionId` 关联的数据。
-- `gc` 方法应销毁所有早于给定 `$lifetime`（一个秒数）的会话数据。对于像 Memcached 和 Redis 这样的自动过期系统，此方法可以留空。
+- `gc` 方法应销毁所有存在时间超过给定 `$lifetime`（一个秒数）的会话数据。对于像 Memcached 和 Redis 这样的自动过期系统，此方法可以留空。
 
 </div>
 
 <a name="registering-the-driver"></a>
 ### 注册驱动程序
 
-驱动程序实现后，你就可以将其注册到 Laravel。要向 Laravel 的会话后端添加其他驱动程序，可以使用 `Session` [门面](/docs/{{version}}/facades)提供的 `extend` 方法。你应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法。你可以在现有的 `App\Providers\AppServiceProvider` 中执行此操作，也可以创建一个全新的提供者：
+驱动程序实现后，你就可以将其注册到 Laravel。要向 Laravel 的会话后端添加其他驱动程序，可以使用 `Session` [门面](/docs/{{version}}/facades)提供的 `extend` 方法。你应该在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用 `extend` 方法。你可以在现有的 `App\Providers\AppServiceProvider` 中执行此操作，也可以创建一个全新的服务提供者：
 
 ```php
 <?php

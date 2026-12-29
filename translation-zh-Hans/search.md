@@ -23,12 +23,12 @@
 
 几乎每个应用程序都需要搜索。无论你的用户是在知识库中搜索相关文章、浏览产品目录，还是针对文档语料库提出自然语言问题，Laravel 都提供了内置工具来处理这些场景——而且你通常不需要任何外部服务就能实现。
 
-大多数应用程序会发现，Laravel 提供的内置数据库驱动选项已经绰绰有余——只有当你需要大规模的分面过滤或地理搜索等功能时，才需要外部搜索服务。
+大多数应用程序会发现，Laravel 提供的内置数据库驱动选项已经绰绰有余——只有当你需要在超大规模场景下的分面过滤或地理搜索等功能时，才需要外部搜索服务。
 
 <a name="introduction-full-text-search"></a>
 #### 全文搜索
 
-当你需要按关键词相关性进行排序——即数据库根据结果与搜索词的匹配程度对其评分和排序——时，Laravel 的 `whereFullText` 查询构造器方法会利用 MariaDB、MySQL 和 PostgreSQL 上的原生全文索引。全文搜索能够理解词边界和词干提取，因此搜索 "running" 可以匹配包含 "run" 的记录。无需任何外部服务。
+当你需要按关键词相关性进行排序时——即数据库根据结果与搜索词的匹配程度对结果进行评分和排序——Laravel 的 `whereFullText` 查询构造器方法会利用 MariaDB、MySQL 和 PostgreSQL 上的原生全文索引。全文搜索能够理解词边界和词干提取，因此搜索 "running" 可以匹配包含 "run" 的记录。无需任何外部服务。
 
 <a name="introduction-semantic-vector-search"></a>
 #### 语义 / 向量搜索
@@ -58,7 +58,7 @@ MariaDB、MySQL 和 PostgreSQL 内置了快速的全文搜索——无需任何�
 <a name="adding-full-text-indexes"></a>
 ### 添加全文索引
 
-要使用全文搜索，首先为想要搜索的列添加全文索引。你可以将索引添加到单个列，也可以传入列数组来创建一次跨多个字段搜索的复合索引：
+要使用全文搜索，首先为想要搜索的列添加全文索引。你可以将索引添加到单个列，也可以传入列数组来创建能同时跨多个字段进行搜索的复合索引：
 
 ```php
 Schema::create('articles', function (Blueprint $table) {
@@ -108,12 +108,12 @@ $articles = Article::whereFullText(
 向量搜索的基本工作流程是：为每条内容生成一个嵌入（数字数组）并将其与数据一起存储，然后在搜索时为用户查询生成一个嵌入，并找出在向量空间中与其最接近的已存储嵌入。
 
 > [!NOTE]
-> 向量搜索需要 [Laravel AI SDK](/docs/{{version}}/ai-sdk)，并支持 PostgreSQL（需要 `pgvector` 扩展）、MariaDB 11.7 及更高版本以及 MongoDB（需要 [Laravel MongoDB 软件包](https://laravel.com/docs/13.x/mongodb)）。[Laravel Cloud](https://laravel.com/cloud) 上的所有 Postgres 数据库都已安装 `pgvector`。
+> 向量搜索需要 [Laravel AI SDK](/docs/{{version}}/ai-sdk)，并得到 PostgreSQL（需要 `pgvector` 扩展）、MariaDB 11.7 及更高版本以及 MongoDB（需要 [Laravel MongoDB 软件包](https://laravel.com/docs/13.x/mongodb)）的支持。[Laravel Cloud](https://laravel.com/cloud) 上的所有 Postgres 数据库都已安装 `pgvector`。
 
 <a name="generating-embeddings"></a>
 ### 生成嵌入
 
-嵌入是一个高维数字数组（通常包含数百或数千个数字），它表示一段文本的语义含义。你可以使用 `toEmbeddings` 方法为字符串生成嵌入，该方法在 Laravel 的 `Stringable` 类上提供：
+嵌入是一个高维数字数组（通常包含数百或数千个数字），它表示一段文本的语义含义。你可以使用 `toEmbeddings` 方法为字符串生成嵌入，该方法由 Laravel 的 `Stringable` 类提供：
 
 ```php
 use Illuminate\Support\Str;
@@ -191,7 +191,7 @@ $documents = Document::query()
     ->get();
 ```
 
-如需对向量查询进行更底层的控制，还可以使用 `whereVectorDistanceLessThan`、`selectVectorDistance` 和 `orderByVectorDistance` 方法。这些方法让你可以直接处理距离值而非相似度得分、将计算出的距离作为结果中的列选出，或手动控制排序。完整细节请查阅 [查询构造器文档](/docs/{{version}}/queries#vector-similarity-clauses) 和 [AI SDK 文档](/docs/{{version}}/ai-sdk#querying-embeddings)。
+如需对向量查询进行更底层的控制，还可以使用 `whereVectorDistanceLessThan`、`selectVectorDistance` 和 `orderByVectorDistance` 方法。这些方法让你可以直接处理距离值而非相似度得分、选择将计算出的距离作为结果中的列，或手动控制排序。完整细节请查阅 [查询构造器文档](/docs/{{version}}/queries#vector-similarity-clauses) 和 [AI SDK 文档](/docs/{{version}}/ai-sdk#querying-embeddings)。
 
 <a name="reranking-results"></a>
 ## 重排序结果
@@ -214,7 +214,7 @@ $response = Reranking::of([
 $response->first()->document; // "Laravel is a PHP web application framework."
 ```
 
-Laravel 集合也有一个 `rerank` 宏，它接受字段名（或闭包）和查询，使重排序 Eloquent 结果变得简单：
+Laravel 集合也有一个 `rerank` 宏，它接受字段名（或闭包）和查询，使得对 Eloquent 结果进行重排序变得简单：
 
 ```php
 $articles = Article::all()
@@ -231,7 +231,7 @@ $articles = Article::all()
 <a name="database-engine"></a>
 ### 数据库引擎
 
-Scout 内置的数据库引擎会针对你现有的数据库执行全文搜索和 `LIKE` 搜索——无需外部服务或额外的基础设施。只需将 `Searchable` trait 添加到模型，并定义一个返回你希望可搜索的列的 `toSearchableArray` 方法。
+Scout 内置的数据库引擎会针对你现有的数据库执行全文搜索和 `LIKE` 搜索——无需外部服务或额外的基础设施。只需将 `Searchable` trait 添加到模型，并定义一个 `toSearchableArray` 方法来返回你希望可搜索的列。
 
 你可以使用 PHP 属性来控制每一列的搜索策略。`SearchUsingFullText` 将使用数据库的全文索引，`SearchUsingPrefix` 只从字符串开头进行匹配（`example%`），而任何没有属性的列使用默认的 `LIKE` 策略，两侧都带通配符（`%example%`）：
 
@@ -263,7 +263,7 @@ class Article extends Model
 ```
 
 > [!WARNING]
-> 在指定某列应使用全文查询约束之前，请确保该列已分配 [全文索引](/docs/{{version}}/migrations#available-index-types)。
+> 在指定某列应使用全文查询约束之前，请确保该列已创建 [全文索引](/docs/{{version}}/migrations#available-index-types)。
 
 添加 trait 后，你可以使用 Scout 的 `search` 方法搜索模型。Scout 的数据库引擎会自动按相关性对结果排序，即使在 PostgreSQL 上也是如此：
 
@@ -278,7 +278,7 @@ $articles = Article::search('Laravel')->get();
 <a name="third-party-engines"></a>
 ### 第三方引擎
 
-Scout 还支持第三方搜索引擎，例如 [Algolia](https://www.algolia.com/)、[Meilisearch](https://www.meilisearch.com) 和 [Typesense](https://typesense.org)。这些专用的搜索服务提供错别字容忍、分面过滤、地理搜索和自定义排序规则等高级功能——在超大规模或需要高度完善的边输入边搜索体验时，这些功能变得很重要。
+Scout 还支持第三方搜索引擎，例如 [Algolia](https://www.algolia.com/)、[Meilisearch](https://www.meilisearch.com) 和 [Typesense](https://typesense.org)。这些专用的搜索服务提供错别字容忍、分面过滤、地理搜索和自定义排序规则等高级功能——在超大规模场景下，或需要高度完善的边输入边搜索体验时，这些功能变得很重要。
 
 由于 Scout 为其所有驱动程序提供了统一的 API，日后从数据库引擎切换到第三方引擎所需的代码改动非常少。你可以先使用数据库引擎，只有在应用程序的需求超出数据库所能提供的范围时，再迁移到第三方服务。
 

@@ -6,17 +6,17 @@
 - [运行测试](#running-tests)
     - [并行运行测试](#running-tests-in-parallel)
     - [测试覆盖率报告](#reporting-test-coverage)
-    - [分析测试](#profiling-tests)
+    - [剖析测试](#profiling-tests)
 - [配置缓存](#configuration-caching)
 
 <a name="introduction"></a>
 ## 简介
 
-Laravel 在设计之初就考虑到了测试。事实上，开箱即包含了对 [Pest](https://pestphp.com) 和 [PHPUnit](https://phpunit.de) 的支持，并且你的应用程序已经配置好了 `phpunit.xml` 文件。框架还附带了便捷的辅助方法，让你能够以富有表现力的方式测试应用程序。
+Laravel 在设计之初就考虑到了测试。事实上，开箱即包含了对 [Pest](https://pestphp.com) 和 [PHPUnit](https://phpunit.de) 的支持，并且你的应用程序已经配置好了 `phpunit.xml` 文件。框架还附带了便捷的辅助函数，让你能够以富有表现力的方式测试应用程序。
 
 默认情况下，应用程序的 `tests` 目录包含两个目录：`Feature` 和 `Unit`。单元测试是聚焦于代码中非常小的、孤立的部分的测试。事实上，大多数单元测试可能只关注单个方法。“Unit” 测试目录中的测试不会启动 Laravel 应用程序，因此无法访问应用程序的数据库或其他框架服务。
 
-功能测试可以测试代码中更大的部分，包括多个对象之间如何交互，甚至是对 JSON 端点的完整 HTTP 请求。**一般来说，你的大部分测试都应该是功能测试。这类测试能让你最有信心地确认整个系统正在按预期运行。**
+功能测试可以测试代码中更大的部分，包括多个对象之间如何交互，甚至是对 JSON 端点的完整 HTTP 请求。**一般来说，你的大部分测试都应该是功能测试。这类测试最能让你确信整个系统正按预期运行。**
 
 `Feature` 和 `Unit` 测试目录中都提供了 `ExampleTest.php` 文件。安装新的 Laravel 应用程序后，执行 `vendor/bin/pest`、`vendor/bin/phpunit` 或 `php artisan test` 命令即可运行测试。
 
@@ -214,7 +214,7 @@ class AppServiceProvider extends ServiceProvider
 <a name="accessing-the-parallel-testing-token"></a>
 #### 访问并行测试令牌
 
-如果你想从应用程序测试代码中的任何其他位置访问当前并行进程的「令牌」，可以使用 `token` 方法。该令牌是单个测试进程的唯一字符串标识符，可用于在并行测试进程之间分割资源。例如，Laravel 会自动将此令牌追加到每个并行测试进程创建的测试数据库末尾：
+如果你想从应用程序测试代码中的任何其他位置访问当前并行进程的“令牌”，可以使用 `token` 方法。该令牌是单个测试进程的唯一字符串标识符，可用于在并行测试进程之间分割资源。例如，Laravel 会自动将此令牌追加到每个并行测试进程创建的测试数据库末尾：
 
     $token = ParallelTesting::token();
 
@@ -240,9 +240,9 @@ php artisan test --coverage --min=80.3
 ```
 
 <a name="profiling-tests"></a>
-### 分析测试
+### 剖析测试
 
-Artisan 测试运行器还包含一个便捷机制，用于列出应用程序中最慢的测试。使用 `--profile` 选项调用 `test` 命令，将呈现你最慢的十个测试的列表，让你可以轻松调查哪些测试可以改进以加快测试套件：
+Artisan 测试运行器还包含一个便捷机制，用于列出应用程序中最慢的测试。使用 `--profile` 选项调用 `test` 命令，即可列出你最慢的十个测试，让你可以轻松排查哪些测试可以改进，从而提升测试套件的运行速度：
 
 ```shell
 php artisan test --profile

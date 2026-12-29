@@ -39,7 +39,7 @@
 由于 Fortify 不提供自己的用户界面，它旨在与你自己的用户界面配合使用，由你的用户界面向其注册的路由发出请求。在本文档的其余部分中，我们将详细讨论如何向这些路由发出请求。
 
 > [!NOTE]
-> 请记住，Fortify 是一个旨在帮助你快速开始实现 Laravel 认证功能的软件包。**你并不被要求必须使用它。** 你始终可以自由地按照[认证](/docs/{{version}}/authentication)、[密码重置](/docs/{{version}}/passwords) 和[电子邮件验证](/docs/{{version}}/verification) 文档中提供的说明，手动与 Laravel 的认证服务进行交互。
+> 请记住，Fortify 是一个旨在帮助你快速开始实现 Laravel 认证功能的软件包。**你并非必须使用它。** 你始终可以自由地按照[认证](/docs/{{version}}/authentication)、[密码重置](/docs/{{version}}/passwords) 和[电子邮件验证](/docs/{{version}}/verification) 文档中提供的说明，手动与 Laravel 的认证服务进行交互。
 
 <a name="what-is-fortify"></a>
 ### 什么是 Fortify？
@@ -50,7 +50,7 @@
 
 如果你是 Laravel 新手，你可能希望探索[我们的应用程序入门套件](/docs/{{version}}/starter-kits)。Laravel 的应用程序入门套件在内部使用 Fortify 为你的应用程序提供认证脚手架，其中包括使用 [Tailwind CSS](https://tailwindcss.com) 构建的用户界面。这使你可以学习并熟悉 Laravel 的认证功能。
 
-Laravel Fortify 本质上是将我们应用程序入门套件的路由和控制器作为一个不包含用户界面的软件包提供出来。这使你仍然可以快速地为应用程序的认证层搭建后端实现的脚手架，而不必受制于任何特定的前端主张。
+Laravel Fortify 本质上是将我们应用程序入门套件的路由和控制器作为一个不包含用户界面的软件包提供出来。这使你仍然可以快速地为应用程序的认证层搭建后端实现的脚手架，而不必受任何特定前端偏好的约束。
 
 <a name="when-should-i-use-fortify"></a>
 ### 何时应该使用 Fortify？
@@ -87,7 +87,7 @@ composer require laravel/fortify
 php artisan fortify:install
 ```
 
-该命令将把 Fortify 的操作发布到你的 `app/Actions` 目录，如果该目录不存在，将会创建它。此外，`FortifyServiceProvider`、配置文件和所有必要的数据库迁移也将被发布。
+该命令将把 Fortify 的动作发布到你的 `app/Actions` 目录，如果该目录不存在，将会创建它。此外，`FortifyServiceProvider`、配置文件和所有必要的数据库迁移也将被发布。
 
 接下来，你应该迁移你的数据库：
 
@@ -125,7 +125,7 @@ php artisan migrate
 <a name="authentication"></a>
 ## 认证
 
-要开始使用，我们需要告诉 Fortify 如何返回我们的“登录”视图。请记住，Fortify 是一个无头认证库。如果你想要一个已经为你完成的 Laravel 认证功能的前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
+要开始使用，我们需要告诉 Fortify 如何返回我们的“登录”视图。请记住，Fortify 是一个无头认证库。如果你想要一个开箱即用的 Laravel 认证功能前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
 所有认证视图的渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，你应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法。Fortify 将负责定义返回此视图的 `/login` 路由：
 
@@ -233,7 +233,7 @@ Fortify::authenticateThrough(function (Request $request) {
 <a name="customizing-authentication-redirects"></a>
 ### 自定义重定向
 
-如果登录尝试成功，Fortify 将把你重定向到通过应用程序的 `fortify` 配置文件中的 `home` 配置选项所配置的 URI。如果登录请求是 XHR 请求，则会返回 200 HTTP 响应。用户注销应用程序后，将被重定向到 `/` URI。
+如果登录尝试成功，Fortify 将把你重定向到通过应用程序的 `fortify` 配置文件中的 `home` 配置选项所配置的 URI。如果登录请求是 XHR 请求，则会返回 200 HTTP 响应。用户从应用程序注销后，将被重定向到 `/` URI。
 
 如果你需要对此行为进行高级自定义，你可以将 `LoginResponse` 和 `LogoutResponse` 契约的实现绑定到 Laravel [服务容器](/docs/{{version}}/container)中。通常，这应该在应用程序的 `App\Providers\FortifyServiceProvider` 类的 `register` 方法中完成：
 
@@ -306,7 +306,7 @@ $request->user()->twoFactorQrCodeSvg();
 <a name="confirming-two-factor-authentication"></a>
 #### 确认双因素认证
 
-除了显示用户的双因素认证二维码之外，你还应该提供一个文本输入框，用户可以在其中提供有效的认证码来“确认”其双因素认证配置。该代码应通过向 Fortify 定义的 `/user/confirmed-two-factor-authentication` 端点发出 POST 请求来提供给 Laravel 应用程序。
+除了显示用户的双因素认证二维码之外，你还应该提供一个文本输入框，用户可以在其中提供有效的认证码来“确认”其双因素认证配置。该认证码应通过向 Fortify 定义的 `/user/confirmed-two-factor-authentication` 端点发出 POST 请求来提供给 Laravel 应用程序。
 
 如果请求成功，用户将被重定向回先前的 URL，并且 `status` 会话变量将被设置为 `two-factor-authentication-confirmed`：
 
@@ -422,7 +422,7 @@ Fortify 的通行密钥配置选项可以使用应用程序的 `config/fortify.p
 > [!NOTE]
 > Fortify 封装了 `laravel/passkeys` Composer 包并为你进行了配置。如果你使用 Fortify 的通行密钥功能，你应该使用应用程序的 `config/fortify.php` 文件配置通行密钥。你无需发布 `laravel/passkeys` 配置文件，其中定义的任何值都将被 Fortify 覆盖。
 
-`relying_party_id` 应与应用程序的域匹配。`allowed_origins` 数组列出了可以完成通行密钥注册和认证的浏览器源。`user_handle_secret` 用于派生不透明的用户标识符，确保在多次通行密钥注册中识别出同一个用户。`timeout` 选项控制通行密钥注册和认证操作可以保持活动的时长。
+`relying_party_id` 应与应用程序的域匹配。`allowed_origins` 数组列出了可以完成通行密钥注册和认证的浏览器来源。`user_handle_secret` 用于派生不透明的用户标识符，确保在多次通行密钥注册中识别出同一个用户。`timeout` 选项控制通行密钥注册和认证操作可以保持有效的时长。
 
 Fortify 为其通行密钥登录、确认和注册路由应用了专用的通行密钥速率限制器。如有需要，你可以使用 `fortify.limiters.passkeys` 配置选项以及相应的 `RateLimiter::for(...)` 定义进行自定义。
 
@@ -446,7 +446,7 @@ await Passkeys.register({ name: "MacBook Pro" });
 await Passkeys.verify();
 ```
 
-如果你的应用程序使用自定义的通行密钥端点 URI，你可以按调用覆盖路由：
+如果你的应用程序使用自定义的通行密钥端点 URI，你可以在每次调用时覆盖路由：
 
 ```js
 await Passkeys.verify({
@@ -474,7 +474,7 @@ await Passkeys.register({
 
 在浏览器返回凭据后，你的应用程序应携带该凭据载荷向 `/passkeys/login` 发出 POST 请求。你还可以包含一个布尔值 `remember` 字段。
 
-如果请求成功，Fortify 将把用户登录到所配置的守卫，并返回以下之一：
+如果请求成功，Fortify 会通过所配置的守卫让用户登录，并返回以下之一：
 
 <div class="content-list" markdown="1">
 
@@ -534,7 +534,7 @@ await Passkeys.register({
 <a name="registration"></a>
 ## 注册
 
-要开始实现我们应用程序的注册功能，我们需要告诉 Fortify 如何返回我们的“注册”视图。请记住，Fortify 是一个无头认证库。如果你想要一个已经为你完成的 Laravel 认证功能的前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
+要开始实现我们应用程序的注册功能，我们需要告诉 Fortify 如何返回我们的“注册”视图。请记住，Fortify 是一个无头认证库。如果你想要一个开箱即用的 Laravel 认证功能前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
 Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，你应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
@@ -573,7 +573,7 @@ Fortify 将负责定义返回此视图的 `/register` 路由。你的 `register`
 <a name="requesting-a-password-reset-link"></a>
 ### 请求密码重置链接
 
-要开始实现我们应用程序的密码重置功能，我们需要告诉 Fortify 如何返回我们的“忘记密码”视图。请记住，Fortify 是一个无头认证库。如果你想要一个已经为你完成的 Laravel 认证功能的前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
+要开始实现我们应用程序的密码重置功能，我们需要告诉 Fortify 如何返回我们的“忘记密码”视图。请记住，Fortify 是一个无头认证库。如果你想要一个开箱即用的 Laravel 认证功能前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
 Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，你应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
@@ -602,7 +602,7 @@ Fortify 将负责定义返回此视图的 `/forgot-password` 端点。你的 `fo
 
 如果密码重置链接请求成功，Fortify 将把用户重定向回 `/forgot-password` 端点，并向用户发送一封包含可用于重置其密码的安全链接的电子邮件。如果请求是 XHR 请求，则将返回 200 HTTP 响应。
 
-在成功请求后重定向回 `/forgot-password` 端点后，`status` 会话变量可用于显示密码重置链接请求尝试的状态。
+当请求成功并被重定向回 `/forgot-password` 端点后，`status` 会话变量可用于显示密码重置链接请求尝试的状态。
 
 `$status` 会话变量的值将与应用程序的 `passwords` [语言文件](/docs/{{version}}/localization)中定义的某个翻译字符串匹配。如果你想自定义此值，并且尚未发布 Laravel 的语言文件，你可以通过 `lang:publish` Artisan 命令进行发布：
 
@@ -671,7 +671,7 @@ Fortify 将负责定义显示此视图的路由。你的 `reset-password` 模板
 
 注册后，你可能希望用户在继续访问你的应用程序之前验证其电子邮件地址。要开始使用，请确保你的 `fortify` 配置文件的 `features` 数组中启用了 `emailVerification` 功能。接下来，你应确保 `App\Models\User` 类实现了 `Illuminate\Contracts\Auth\MustVerifyEmail` 接口。
 
-完成这两个设置步骤后，新注册的用户将收到一封提示他们验证其电子邮件地址归属的电子邮件。但是，我们需要告知 Fortify 如何显示电子邮件验证屏幕，该屏幕通知用户需要点击电子邮件中的验证链接。
+完成这两个设置步骤后，新注册的用户将收到一封电子邮件，提示他们验证其电子邮件地址的所有权。但是，我们需要告知 Fortify 如何显示电子邮件验证屏幕，该屏幕通知用户需要点击邮件中的验证链接。
 
 Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，你应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 
@@ -698,7 +698,7 @@ Fortify 将负责定义当用户被 Laravel 内置的 `verified` 中间件重定
 <a name="resending-email-verification-links"></a>
 #### 重新发送电子邮件验证链接
 
-如果你愿意，你可以向应用程序的 `verify-email` 模板添加一个按钮，用于触发向 `/email/verification-notification` 端点的 POST 请求。当该端点收到请求时，将向用户发送一封新的验证电子邮件链接，允许用户在之前的链接被意外删除或丢失时获取新的验证链接。
+如果你愿意，你可以向应用程序的 `verify-email` 模板添加一个按钮，用于触发向 `/email/verification-notification` 端点的 POST 请求。当该端点收到请求时，将向用户发送一封包含新验证链接的电子邮件，允许用户在之前的链接被意外删除或丢失时获取新的验证链接。
 
 如果重新发送验证链接电子邮件的请求成功，Fortify 将把用户重定向回 `/email/verify` 端点，并带有一个 `status` 会话变量，允许你向用户显示一条信息性消息，告知他们操作成功。如果请求是 XHR 请求，则将返回 202 HTTP 响应：
 
@@ -726,7 +726,7 @@ Route::get('/dashboard', function () {
 
 在构建应用程序时，你偶尔会有一些操作需要在执行之前要求用户确认其密码。通常，这些路由由 Laravel 内置的 `password.confirm` 中间件保护。
 
-要开始实现密码确认功能，我们需要告诉 Fortify 如何返回我们的应用程序的“密码确认”视图。请记住，Fortify 是一个无头认证库。如果你想要一个已经为你完成的 Laravel 认证功能的前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
+要开始实现密码确认功能，我们需要告诉 Fortify 如何返回我们的应用程序的“密码确认”视图。请记住，Fortify 是一个无头认证库。如果你想要一个开箱即用的 Laravel 认证功能前端实现，你应该使用[应用程序入门套件](/docs/{{version}}/starter-kits)。
 
 Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类提供的相应方法进行自定义。通常，你应该从应用程序的 `App\Providers\FortifyServiceProvider` 类的 `boot` 方法中调用此方法：
 

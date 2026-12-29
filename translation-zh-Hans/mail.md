@@ -256,7 +256,7 @@ public function headers(): Headers
 <a name="failover-configuration"></a>
 ### 故障转移配置
 
-有时，你配置用于发送应用程序邮件的外部服务可能会不可用。在这些情况下，定义一到多个备用邮件投递配置会很有用，以便在主投递驱动不可用时使用。
+有时，你配置用于发送应用程序邮件的外部服务可能会不可用。在这些情况下，定义一个或多个备用邮件投递配置会很有用，以便在主投递驱动不可用时使用。
 
 为此，你应在应用程序的 `mail` 配置文件中定义一个使用 `failover` 传输的邮件发送器。应用程序的 `failover` 邮件发送器的配置数组应包含一个 `mailers` 数组，用于指明投递时应选择已配置邮件发送器的顺序：
 
@@ -365,7 +365,7 @@ return new Envelope(
 <a name="using-a-global-from-address"></a>
 #### 使用全局 `from` 地址
 
-不过，如果你的应用程序的所有电子邮件都使用相同的“from”地址，为生成的每个 mailable 类都添加该地址可能会变得繁琐。相反，你可以在 `config/mail.php` 配置文件中指定一个全局“from”地址。如果 mailable 类中未指定其他“from”地址，将使用此地址：
+不过，如果你的应用程序的所有电子邮件都使用相同的“from”地址，为生成的每个 mailable 类都添加该地址可能会变得繁琐。作为替代，你可以在 `config/mail.php` 配置文件中指定一个全局“from”地址。如果 mailable 类中未指定其他“from”地址，将使用此地址：
 
 ```php
 'from' => [
@@ -436,7 +436,7 @@ return new Content(
 <a name="via-public-properties"></a>
 #### 通过公共属性
 
-通常，你会希望向视图传递一些数据，以便在渲染电子邮件的 HTML 时使用。你可以通过两种方式使视图可以使用数据。首先，mailable 类上定义的任何公共属性都会自动提供给视图使用。因此，例如，你可以将数据传入 mailable 类的构造函数，并将该数据设置为类上定义的公共属性：
+通常，你会希望向视图传递一些数据，以便在渲染电子邮件的 HTML 时使用。你可以通过两种方式将数据提供给视图。首先，mailable 类上定义的任何公共属性都会自动提供给视图使用。因此，例如，你可以将数据传入 mailable 类的构造函数，并将该数据设置为类上定义的公共属性：
 
 ```php
 <?php
@@ -628,7 +628,7 @@ public function attachments(): array
 <a name="raw-data-attachments"></a>
 #### 原始数据附件
 
-`fromData` 附件方法可用于将原始字节字符串附加为附件。例如，如果你在内存中生成了 PDF，并希望在不将其写入磁盘的情况下将其附加到电子邮件，就可以使用此方法。`fromData` 方法接受一个闭包，该闭包用于解析原始数据字节以及应为附件分配的名称：
+`fromData` 附件方法可用于将原始字节字符串附加为附件。例如，如果你在内存中生成了 PDF，并希望在不将其写入磁盘的情况下将其附加到电子邮件，就可以使用此方法。`fromData` 方法接受一个用于解析原始数据字节的闭包，以及应为附件分配的名称：
 
 ```php
 /**
@@ -679,7 +679,7 @@ public function attachments(): array
 
 虽然通过简单的字符串路径将文件附加到消息通常已经足够，但在许多情况下，应用程序中的可附加实体由类表示。例如，如果你的应用程序正在将照片附加到消息，你的应用程序可能还有一个表示该照片的 `Photo` 模型。在这种情况下，直接将 `Photo` 模型传递给 `attach` 方法岂不是很方便？可附加对象正是让你能够这样做。
 
-要开始使用，请在将可附加到消息的对象上实现 `Illuminate\Contracts\Mail\Attachable` 接口。此接口要求你的类定义一个 `toMailAttachment` 方法，该方法返回一个 `Illuminate\Mail\Attachment` 实例：
+要开始使用，请在需要附加到消息的对象上实现 `Illuminate\Contracts\Mail\Attachable` 接口。此接口要求你的类定义一个 `toMailAttachment` 方法，该方法返回一个 `Illuminate\Mail\Attachment` 实例：
 
 ```php
 <?php
@@ -797,7 +797,7 @@ public function envelope(): Envelope
 <a name="customizing-the-symfony-message"></a>
 ### 自定义 Symfony 消息
 
-Laravel 的邮件功能由 Symfony Mailer 提供支持。Laravel 允许你注册自定义回调，这些回调会在发送消息之前使用 Symfony Message 实例调用。这使你有机会在发送消息之前对其进行深度自定义。为此，请在你的 `Envelope` 定义上定义一个 `using` 参数：
+Laravel 的邮件功能由 Symfony Mailer 提供支持。Laravel 允许你注册自定义回调，这些回调会在发送消息之前以 Symfony Message 实例作为参数被调用。这使你有机会在发送消息之前对其进行深度自定义。为此，请在你的 `Envelope` 定义上定义一个 `using` 参数：
 
 ```php
 use Illuminate\Mail\Mailables\Envelope;
@@ -991,7 +991,7 @@ foreach (['taylor@example.com', 'dries@example.com'] as $recipient) {
 <a name="sending-mail-via-a-specific-mailer"></a>
 #### 通过特定的邮件发送器发送邮件
 
-默认情况下，Laravel 将使用应用程序的 `mail` 配置文件中配置为 `default` 邮件发送器的邮件发送器发送电子邮件。不过，你可以使用 `mailer` 方法使用特定的邮件发送器配置发送消息：
+默认情况下，Laravel 将使用应用程序的 `mail` 配置文件中配置为 `default` 的邮件发送器来发送电子邮件。不过，你可以使用 `mailer` 方法通过特定的邮件发送器配置发送消息：
 
 ```php
 Mail::mailer('postmark')
@@ -1019,7 +1019,7 @@ Mail::to($request->user())
 <a name="delayed-message-queueing"></a>
 #### 延迟将消息加入队列
 
-如果你希望延迟投递已加入队列的电子邮件消息，可以使用 `later` 方法。作为其第一个参数，`later` 方法接受一个 `DateTime` 实例，指示应发送该消息的时间：
+如果你希望延迟投递已加入队列的电子邮件消息，可以使用 `later` 方法。`later` 方法的第一个参数接受一个 `DateTime` 实例，用于指示消息应发送的时间：
 
 ```php
 Mail::to($request->user())
@@ -1064,7 +1064,7 @@ class OrderShipped extends Mailable
 <a name="queueing-by-default"></a>
 #### 默认加入队列
 
-如果你有希望始终加入队列的 mailable 类，可以在该类上实现 `ShouldQueue` 契约。现在，即使在发送邮件时调用 `send` 方法，由于该类实现了契约，mailable 仍会被加入队列：
+如果你希望某些 mailable 类始终加入队列，可以在该类上实现 `ShouldQueue` 契约。现在，即使在发送邮件时调用 `send` 方法，由于该类实现了契约，mailable 仍会被加入队列：
 
 ```php
 use Illuminate\Contracts\Queue\ShouldQueue;
@@ -1149,7 +1149,7 @@ class OrderDelayed extends Mailable implements ShouldQueue
 <a name="rendering-mailables"></a>
 ## 渲染 mailable
 
-有时，你可能希望捕获 mailable 的 HTML 内容而不发送它。为此，你可以调用 mailable 的 `render` 方法。该方法将返回 mailable 求值后的 HTML 内容字符串：
+有时，你可能希望捕获 mailable 的 HTML 内容而不发送它。为此，你可以调用 mailable 的 `render` 方法。该方法会以字符串形式返回 mailable 求值后的 HTML 内容：
 
 ```php
 use App\Mail\InvoicePaid;
@@ -1289,7 +1289,7 @@ public function test_mailable_content(): void
 }
 ```
 
-正如你所料，“HTML”断言断言 mailable 的 HTML 版本包含给定的字符串，而“text”断言断言 mailable 的纯文本版本包含给定的字符串。
+正如你所料，“HTML”断言用于断言 mailable 的 HTML 版本包含给定的字符串，而“text”断言用于断言 mailable 的纯文本版本包含给定的字符串。
 
 <a name="testing-mailable-sending"></a>
 ### 测试 mailable 发送
@@ -1409,7 +1409,7 @@ Mail::assertSent(function (OrderShipped $mail) use ($order) {
 });
 ```
 
-调用 `Mail` 门面的断言方法时，提供的闭包所接受的 mailable 实例公开了若干用于检查该 mailable 的有用方法：
+调用 `Mail` 门面的断言方法时，所提供的闭包接受的 mailable 实例提供了若干用于检查该 mailable 的有用方法：
 
 ```php
 Mail::assertSent(OrderShipped::class, function (OrderShipped $mail) use ($user) {
@@ -1466,14 +1466,14 @@ Mail::assertNotOutgoing(function (OrderShipped $mail) use ($order) {
 开发发送电子邮件的应用程序时，你可能不希望实际向真实的电子邮件地址发送邮件。Laravel 提供了多种在本地开发期间“禁用”实际发送电子邮件的方法。
 
 <a name="log-driver"></a>
-#### 日志驱动
+#### 日志驱动程序
 
-`log` 邮件驱动不会发送你的电子邮件，而是将所有电子邮件消息写入日志文件以供检查。通常，此驱动仅在本地开发期间使用。要了解有关按环境配置应用程序的更多信息，请查阅[配置文档](/docs/{{version}}/configuration#environment-configuration)。
+`log` 邮件驱动程序不会发送你的电子邮件，而是将所有电子邮件消息写入日志文件以供检查。通常，此驱动程序仅在本地开发期间使用。要了解有关按环境配置应用程序的更多信息，请查阅[配置文档](/docs/{{version}}/configuration#environment-configuration)。
 
 <a name="mailtrap"></a>
 #### HELO / Mailtrap 邮件沙箱 / Mailpit
 
-或者，你可以使用 [HELO](https://usehelo.com) 或 [Mailtrap 邮件沙箱](https://mailtrap.io/email-sandbox/)这样的服务，并使用 `smtp` 驱动将电子邮件消息发送到“虚拟”邮箱，你可以在真实的电子邮件客户端中查看这些消息。这种方法的优点是允许你在 Mailtrap 邮件沙箱的消息查看器中实际检查最终的电子邮件。
+或者，你可以使用 [HELO](https://usehelo.com) 或 [Mailtrap 邮件沙箱](https://mailtrap.io/email-sandbox/)这样的服务，并使用 `smtp` 驱动程序将电子邮件消息发送到“虚拟”邮箱，你可以在真实的电子邮件客户端中查看这些消息。这种方法的优点是允许你在 Mailtrap 邮件沙箱的消息查看器中实际检查最终的电子邮件。
 
 如果你使用 [Laravel Sail](/docs/{{version}}/sail)，可以使用 [Mailpit](https://github.com/axllent/mailpit) 预览消息。当 Sail 运行时，你可以通过 `http://localhost:8025` 访问 Mailpit 界面。
 
@@ -1522,7 +1522,7 @@ class LogMessage
 <a name="custom-transports"></a>
 ## 自定义传输
 
-Laravel 包含了多种邮件传输；不过，你可能希望编写自己的传输，以便通过 Laravel 开箱即不支持的其他服务投递电子邮件。要开始使用，请定义一个扩展 `Symfony\Component\Mailer\Transport\AbstractTransport` 类的类。然后，在你的传输上实现 `doSend` 和 `__toString` 方法：
+Laravel 包含了多种邮件传输；不过，你可能希望编写自己的传输，以便通过 Laravel 默认不支持的其他服务投递电子邮件。要开始使用，请定义一个继承 `Symfony\Component\Mailer\Transport\AbstractTransport` 的类。然后，在你的传输上实现 `doSend` 和 `__toString` 方法：
 
 ```php
 <?php
@@ -1573,7 +1573,7 @@ class MailchimpTransport extends AbstractTransport
 }
 ```
 
-定义好自定义传输后，你可以通过 `Mail` 门面提供的 `extend` 方法将其注册。通常，这应在应用程序的 `AppServiceProvider` 的 `boot` 方法中完成。`$config` 参数将传递给提供给 `extend` 方法的闭包。此参数将包含应用程序的 `config/mail.php` 配置文件中为该邮件发送器定义的配置数组：
+定义好自定义传输后，你可以通过 `Mail` 门面提供的 `extend` 方法将其注册。通常，这应在应用程序 `AppServiceProvider` 的 `boot` 方法中完成。传给 `extend` 方法的闭包会收到一个 `$config` 参数。该参数包含应用程序的 `config/mail.php` 配置文件中为该邮件发送器定义的配置数组：
 
 ```php
 use App\Mail\MailchimpTransport;

@@ -28,7 +28,7 @@
 <a name="strings-arrays"></a>
 #### 字符串与数组
 
-所有路由和控制器都应返回一个响应，以发送回用户的浏览器。Laravel 提供了多种不同的方式来返回响应。最基本的响应是从路由或控制器返回一个字符串。框架会自动将该字符串转换为完整的 HTTP 响应：
+所有路由和控制器都应返回要发送回用户浏览器的响应。Laravel 提供了多种不同的方式来返回响应。最基本的响应是从路由或控制器返回一个字符串。框架会自动将该字符串转换为完整的 HTTP 响应：
 
 ```php
 Route::get('/', function () {
@@ -64,7 +64,7 @@ Route::get('/home', function () {
 <a name="eloquent-models-and-collections"></a>
 #### Eloquent 模型与集合
 
-你还可以直接从路由和控制器返回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型和集合。这样做时，Laravel 会自动将模型和集合转换为 JSON 响应，同时尊重模型的[隐藏属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)：
+你还可以直接从路由和控制器返回 [Eloquent ORM](/docs/{{version}}/eloquent) 模型和集合。这样做时，Laravel 会自动将模型和集合转换为 JSON 响应，同时遵循模型的[隐藏属性](/docs/{{version}}/eloquent-serialization#hiding-attributes-from-json)设置：
 
 ```php
 use App\Models\User;
@@ -125,7 +125,7 @@ Route::middleware('cache.headers:public;max_age=30;s_maxage=300;stale_while_reva
 <a name="attaching-cookies-to-responses"></a>
 ### 向响应附加 Cookie
 
-你可以使用 `cookie` 方法将 Cookie 附加到发出的 `Illuminate\Http\Response` 实例。你应该向该方法传递名称、值以及该 Cookie 被视为有效的分钟数：
+你可以使用 `cookie` 方法将 Cookie 附加到发出的 `Illuminate\Http\Response` 实例。你应该向该方法传递名称、值以及该 Cookie 应保持有效的分钟数：
 
 ```php
 return response('Hello World')->cookie(
@@ -141,7 +141,7 @@ return response('Hello World')->cookie(
 );
 ```
 
-如果你希望确保 Cookie 随发出的响应一起发送，但你还没有该响应的实例，你可以使用 `Cookie` 门面来“排队” Cookie，以便在响应发送时将其附加。`queue` 方法接受创建 Cookie 实例所需的参数。这些 Cookie 将在响应发送到浏览器之前附加到发出的响应：
+如果你希望确保 Cookie 随发出的响应一起发送，但你还没有该响应的实例，你可以使用 `Cookie` 门面将 Cookie 加入队列，以便在响应发送时将其附加到该响应上。`queue` 方法接受创建 Cookie 实例所需的参数。这些 Cookie 将在响应发送到浏览器之前附加到发出的响应：
 
 ```php
 use Illuminate\Support\Facades\Cookie;
@@ -163,7 +163,7 @@ return response('Hello World')->cookie($cookie);
 <a name="expiring-cookies-early"></a>
 #### 提前使 Cookie 过期
 
-你可以通过发出响应的 `withoutCookie` 或 `withoutCookies` 方法使 Cookie 过期来移除它：
+你可以通过发出的响应的 `withoutCookie` 或 `withoutCookies` 方法使 Cookie 过期来移除它：
 
 ```php
 return response('Hello World')->withoutCookie('name');
@@ -175,7 +175,7 @@ return response('Hello World')->withoutCookies([
 ]);
 ```
 
-如果你还没有发出响应的实例，你可以使用 `Cookie` 门面的 `expire` 方法使 Cookie 过期：
+如果你还没有发出的响应的实例，你可以使用 `Cookie` 门面的 `expire` 方法使 Cookie 过期：
 
 ```php
 Cookie::expire('name');
@@ -208,7 +208,7 @@ Route::get('/dashboard', function () {
 });
 ```
 
-有时你可能希望将用户重定向到他们之前的位置，例如当提交的表单无效时。你可以使用全局 `back` 辅助函数来实现。由于此功能利用了[会话](/docs/{{version}}/session)，请确保调用 `back` 函数的路由使用了 `web` 中间件组：
+有时你可能希望将用户重定向回之前所在的位置，例如当提交的表单无效时。你可以使用全局 `back` 辅助函数来实现。由于此功能利用了[会话](/docs/{{version}}/session)，请确保调用 `back` 函数的路由使用了 `web` 中间件组：
 
 ```php
 Route::post('/user/profile', function () {
@@ -246,7 +246,7 @@ return redirect()->route('profile', ['id' => 1]);
 return redirect()->route('profile', [$user]);
 ```
 
-如果你希望自定义放置到路由参数中的值，你可以在路由参数定义中指定列（`/profile/{id:slug}`），或者覆盖 Eloquent 模型上的 `getRouteKey` 方法：
+如果你希望自定义填充到路由参数中的值，你可以在路由参数定义中指定列（`/profile/{id:slug}`），或者覆盖 Eloquent 模型上的 `getRouteKey` 方法：
 
 ```php
 /**
@@ -261,7 +261,7 @@ public function getRouteKey(): mixed
 <a name="redirecting-controller-actions"></a>
 ### 重定向到控制器动作
 
-你还可以生成到[控制器动作](/docs/{{version}}/controllers)的重定向。为此，请将控制器和动作名称传递给 `action` 方法：
+你还可以重定向到[控制器动作](/docs/{{version}}/controllers)。为此，请将控制器和动作名称传递给 `action` 方法：
 
 ```php
 use App\Http\Controllers\UserController;
@@ -339,7 +339,7 @@ return response()
 <a name="json-responses"></a>
 ### JSON 响应
 
-`json` 方法会自动将 `Content-Type` 标头设置为 `application/json`，并使用 `json_encode` PHP 函数将给定的数组转换为 JSON：
+`json` 方法会自动将 `Content-Type` 标头设置为 `application/json`，并使用 PHP 的 `json_encode` 函数将给定的数组转换为 JSON：
 
 ```php
 return response()->json([
@@ -587,7 +587,7 @@ const stream = useStream("chat", {
 <div>{$stream.data}</div>
 ```
 
-`onResponse` 在流成功返回初始响应后触发，原始 [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) 会被传递给回调。`onData` 在接收到每个块时调用——当前块会被传递给回调。`onFinish` 在流完成时以及 fetch / 读取周期中抛出错误时调用。
+`onResponse` 在流成功返回初始响应后触发，原始 [Response](https://developer.mozilla.org/en-US/docs/Web/API/Response) 会被传递给回调。`onData` 在接收到每个块时调用——当前块会被传递给回调。`onFinish` 在流完成时以及获取 / 读取周期中抛出错误时调用。
 
 默认情况下，初始化时不会向流发出请求。你可以使用 `initialInput` 选项向流传递初始载荷：
 
@@ -680,7 +680,7 @@ const stream = useStream("chat");
 </div>
 ```
 
-每次使用 `useStream` 钩子时，都会生成一个随机 `id` 来标识该流。它会在每次请求中通过 `X-STREAM-ID` 标头发送回服务器。当从多个组件消费同一个流时，你可以通过提供自己的 `id` 来读写该流：
+每次使用 `useStream` 钩子时，都会生成一个随机 `id` 来标识该流。它会在每次请求中通过 `X-STREAM-ID` 标头发送回服务器。当在多个组件中消费同一个流时，你可以通过提供自己的 `id` 来读写该流：
 
 ```tsx tab=React
 // App.tsx
@@ -783,7 +783,7 @@ const stream = useStream("chat", { id });
 <a name="streamed-json-responses"></a>
 ### 流式 JSON 响应
 
-如果你需要增量地流式传输 JSON 数据，可以使用 `streamJson` 方法。该方法特别适用于需要以 JavaScript 易于解析的格式逐步发送到浏览器的大型数据集：
+如果你需要增量地流式传输 JSON 数据，可以使用 `streamJson` 方法。该方法特别适用于需要以易于被 JavaScript 解析的格式逐步发送到浏览器的大型数据集：
 
 ```php
 use App\Models\User;
@@ -889,7 +889,7 @@ const loadUsers = () => {
 <a name="event-streams"></a>
 ### 事件流 (SSE)
 
-`eventStream` 方法可用于使用 `text/event-stream` 内容类型返回服务器发送事件（SSE）流式响应。`eventStream` 方法接受一个闭包，该闭包应在响应可用时向流 [yield](https://www.php.net/manual/en/language.generators.overview.php) 响应：
+`eventStream` 方法可通过 `text/event-stream` 内容类型返回服务器发送事件（SSE）流式响应。`eventStream` 方法接受一个闭包，该闭包应在响应可用时向流 [yield](https://www.php.net/manual/en/language.generators.overview.php) 响应：
 
 ```php
 Route::get('/chat', function () {

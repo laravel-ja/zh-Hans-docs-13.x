@@ -13,7 +13,7 @@
 <a name="introduction"></a>
 ## 介绍
 
-[Laravel Pint](https://github.com/laravel/pint) 是一个面向极简主义者、有主见的 PHP 代码风格修复工具。Pint 构建在 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之上，让确保你的代码风格保持整洁一致变得简单。
+[Laravel Pint](https://github.com/laravel/pint) 是一个面向极简主义者、有主见的 PHP 代码风格修复工具。Pint 构建在 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之上，让你能轻松确保你的代码风格保持整洁一致。
 
 Pint 会随所有新的 Laravel 应用程序自动安装，因此你可以立即开始使用它。默认情况下，Pint 不需要任何配置，它会按照 Laravel 有主见的编码风格来修复你代码中的代码风格问题。
 
@@ -29,7 +29,7 @@ composer require laravel/pint --dev
 <a name="running-pint"></a>
 ## 运行 Pint
 
-你可以调用项目 `vendor/bin` 目录中可用的 `pint` 二进制文件，指示 Pint 修复代码风格问题：
+你可以运行项目 `vendor/bin` 目录中可用的 `pint` 二进制文件，让 Pint 修复代码风格问题：
 
 ```shell
 ./vendor/bin/pint
@@ -73,13 +73,13 @@ Pint 会显示它所更新的所有文件的详细列表。在调用 Pint 时提
 ./vendor/bin/pint --test
 ```
 
-如果你希望 Pint 只修改根据 Git 与所提供分支存在差异的文件，可以使用 `--diff=[branch]` 选项。这可以有效地用于你的 CI 环境（如 GitHub Actions）中，通过仅检查新增或修改的文件来节省时间：
+如果你希望 Pint 只修改按 Git 判断与所提供分支存在差异的文件，可以使用 `--diff=[branch]` 选项。这可以有效地用于你的 CI 环境（如 GitHub Actions）中，通过仅检查新增或修改的文件来节省时间：
 
 ```shell
 ./vendor/bin/pint --diff=main
 ```
 
-如果你希望 Pint 只修改根据 Git 存在未提交更改的文件，可以使用 `--dirty` 选项：
+如果你希望 Pint 只修改在 Git 中存在未提交更改的文件，可以使用 `--dirty` 选项：
 
 ```shell
 ./vendor/bin/pint --dirty
@@ -111,7 +111,7 @@ Pint 会显示它所更新的所有文件的详细列表。在调用 Pint 时提
 <a name="presets"></a>
 ### 预设
 
-预设定义了一组可用于修复你代码中代码风格问题的规则。默认情况下，Pint 使用 `laravel` 预设，它按照 Laravel 有主见的编码风格来修复问题。不过，你可以通过向 Pint 提供 `--preset` 选项来指定不同的预设：
+预设定义了一组可用于修复你代码中的代码风格问题的规则。默认情况下，Pint 使用 `laravel` 预设，它按照 Laravel 有主见的编码风格来修复问题。不过，你可以通过向 Pint 提供 `--preset` 选项来指定不同的预设：
 
 ```shell
 ./vendor/bin/pint --preset psr12
@@ -130,7 +130,7 @@ Pint 目前支持的预设包括：`laravel`、`per`、`psr12`、`symfony` 和 `
 <a name="rules"></a>
 ### 规则
 
-规则是 Pint 用来修复你代码中代码风格问题的风格指南。如前所述，预设是预定义的规则组，对大多数 PHP 项目来说应该都很合适，因此你通常不需要担心其中包含的个别规则。
+规则是 Pint 用来修复你代码中的代码风格问题的风格指南。如前所述，预设是预定义的规则组，对大多数 PHP 项目来说应该都很合适，因此你通常不需要担心其中包含的个别规则。
 
 不过，如果你愿意，可以在 `pint.json` 文件中启用或禁用特定规则，或者使用 `empty` 预设从头定义规则：
 
@@ -181,7 +181,7 @@ Pint 构建在 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之�
 ./vendor/bin/pint --blade
 ```
 
-在底层，此规则使用 [Prettier](https://prettier.io) 以及 `prettier-plugin-blade` 和 `prettier-plugin-tailwindcss` 插件，因此你机器上必须安装 [Node.js](https://nodejs.org)。首次在启用此规则的情况下运行 Pint 时，Pint 会检测任何缺失的 Prettier 依赖，并提示你安装它们。
+在底层，此规则使用 [Prettier](https://prettier.io) 以及 `prettier-plugin-blade` 和 `prettier-plugin-tailwindcss` 插件，因此你机器上必须安装 [Node.js](https://nodejs.org)。首次在启用此规则的情况下运行 Pint 时，Pint 会检测是否存在缺失的 Prettier 依赖，并提示你安装它们。
 
 > [!NOTE]
 > 此规则会自动跳过那些通常依赖自身格式化的文件，例如 [Laravel Boost](https://github.com/laravel/boost) 指南以及位于 `resources/views/emails` 和 `resources/views/mail` 目录中的电子邮件视图。
@@ -200,7 +200,7 @@ Pint 构建在 [PHP CS Fixer](https://github.com/FriendsOfPHP/PHP-CS-Fixer) 之�
 public function posts(): HasMany
 ```
 
-不带 `@` 注解的单行注释和块注释会被完整移除。如果你希望保留特定的注释，可以在其前面加上 `@note`、`@warning` 或 `@todo`：
+不带 `@` 注解的单行注释和块注释会被完全移除。如果你希望保留特定的注释，可以在其前面加上 `@note`、`@warning` 或 `@todo`：
 
 ```php
 // @note This comment will be preserved.
@@ -233,7 +233,7 @@ public function posts(): HasMany
 }
 ```
 
-如果你希望排除所有包含给定名称模式的文件，可以使用 `notName` 配置选项：
+如果你希望排除所有文件名包含给定名称模式的文件，可以使用 `notName` 配置选项：
 
 ```json
 {

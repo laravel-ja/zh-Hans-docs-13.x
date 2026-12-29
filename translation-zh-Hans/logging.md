@@ -21,7 +21,7 @@
 <a name="introduction"></a>
 ## 简介
 
-为了帮助你了解更多关于应用程序内部正在发生的事情，Laravel 提供了强大的日志记录服务，允许你将消息记录到文件、系统错误日志，甚至记录到 Slack 以通知你的整个团队。
+为了帮助你更好地了解应用程序内部发生的事情，Laravel 提供了强大的日志记录服务，允许你将消息记录到文件、系统错误日志，甚至记录到 Slack 以通知你的整个团队。
 
 Laravel 的日志记录基于“通道”。每个通道代表一种写入日志信息的特定方式。例如，`single` 通道将日志写入单个日志文件，而 `slack` 通道将日志消息发送到 Slack。日志消息可以根据其严重程度写入多个通道。
 
@@ -32,12 +32,12 @@ Laravel 的日志记录基于“通道”。每个通道代表一种写入日志
 
 所有控制应用程序日志记录行为的配置选项都存放在 `config/logging.php` 配置文件中。该文件允许你配置应用程序的日志通道，因此请务必查看每个可用通道及其选项。我们将在下面介绍几个常见选项。
 
-默认情况下，Laravel 在记录消息时使用 `stack` 通道。`stack` 通道用于将多个日志通道聚合为单个通道。有关构建堆栈的更多信息，请查看[下面的文档](#building-log-stacks)。
+默认情况下，Laravel 在记录消息时使用 `stack` 通道。`stack` 通道用于将多个日志通道聚合为单个通道。有关构建日志堆栈的更多信息，请查看[下面的文档](#building-log-stacks)。
 
 <a name="available-channel-drivers"></a>
 ### 可用的通道驱动
 
-每个日志通道都由一个“驱动”提供支持。驱动决定了日志消息的实际记录方式和位置。以下日志通道驱动在每个 Laravel 应用程序中都可用。大多数驱动的条目已经存在于你应用程序的 `config/logging.php` 配置文件中，因此请务必查看此文件以熟悉其内容：
+每个日志通道都由一个“驱动”提供支持。驱动决定了日志消息的实际记录方式和位置。以下日志通道驱动在每个 Laravel 应用程序中都可用。大多数驱动的条目已经存在于你的应用程序的 `config/logging.php` 配置文件中，因此请务必查看此文件以熟悉其内容：
 
 <div class="overflow-auto">
 
@@ -50,7 +50,7 @@ Laravel 的日志记录基于“通道”。每个通道代表一种写入日志
 | `monolog`    | Monolog 工厂驱动，可使用任何受支持的 Monolog 处理器。                |
 | `single`     | 基于单个文件或路径的日志通道（`StreamHandler`）。                     |
 | `slack`      | 基于 `SlackWebhookHandler` 的 Monolog 驱动。                          |
-| `stack`      | 用于方便地创建“多通道”通道的包装器。                                  |
+| `stack`      | 为便于创建“多通道”通道而提供的包装器。                                  |
 | `syslog`     | 基于 `SyslogHandler` 的 Monolog 驱动。                                |
 
 </div>
@@ -166,7 +166,7 @@ PHP、Laravel 和其他库经常会通知用户它们的某些功能已被弃用
 <a name="log-levels"></a>
 #### 日志级别
 
-请注意上面示例中 `syslog` 和 `slack` 通道配置中的 `level` 配置选项。此选项决定消息必须达到的最低“级别”才能被该通道记录。为 Laravel 日志记录服务提供支持的 Monolog 提供了 [RFC 5424 规范](https://tools.ietf.org/html/rfc5424) 中定义的所有日志级别。按严重程度从高到低排列，这些日志级别为：**emergency**、**alert**、**critical**、**error**、**warning**、**notice**、**info** 和 **debug**。
+请注意上面示例中 `syslog` 和 `slack` 通道配置中的 `level` 配置选项。此选项决定消息必须达到的最低“级别”才能被该通道记录。Monolog 为 Laravel 的日志服务提供支持，它提供了 [RFC 5424 规范](https://tools.ietf.org/html/rfc5424) 中定义的所有日志级别。按严重程度从高到低排列，这些日志级别为：**emergency**、**alert**、**critical**、**error**、**warning**、**notice**、**info** 和 **debug**。
 
 那么，假设我们使用 `debug` 方法记录一条消息：
 
@@ -198,7 +198,7 @@ Log::info($message);
 Log::debug($message);
 ```
 
-你可以调用其中任何一个方法来记录相应级别的消息。默认情况下，消息将被写入由 `logging` 配置文件配置的默认日志通道：
+你可以调用其中任何一个方法来记录相应级别的消息。默认情况下，消息将被写入 `logging` 配置文件中定义的默认日志通道：
 
 ```php
 <?php
@@ -236,7 +236,7 @@ use Illuminate\Support\Facades\Log;
 Log::info('User {id} failed to login.', ['id' => $user->id]);
 ```
 
-有时，你可能希望指定一些应包含在特定通道的所有后续日志条目中的上下文信息。例如，你可能希望记录与进入应用程序的每个请求相关联的请求 ID。为此，你可以调用 `Log` 门面的 `withContext` 方法：
+有时，你可能希望指定一些应包含在特定通道的所有后续日志条目中的上下文信息。例如，你可能希望记录与应用程序收到的每个传入请求相关联的请求 ID。为此，你可以调用 `Log` 门面的 `withContext` 方法：
 
 ```php
 <?php
@@ -312,7 +312,7 @@ class AssignRequestId
 <a name="writing-to-specific-channels"></a>
 ### 写入特定通道
 
-有时，你可能希望将消息记录到应用程序默认通道以外的通道。你可以使用 `Log` 门面上的 `channel` 方法获取并记录到配置文件中定义的任何通道：
+有时，你可能希望将消息记录到应用程序默认通道以外的通道。你可以使用 `Log` 门面的 `channel` 方法获取配置文件中定义的任意通道并写入日志：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -329,7 +329,7 @@ Log::stack(['single', 'slack'])->info('Something happened!');
 <a name="on-demand-channels"></a>
 #### 按需通道
 
-也可以在运行时提供配置来创建按需通道，而无需在应用程序的 `logging` 配置文件中存在该配置。为此，你可以将配置数组传递给 `Log` 门面的 `build` 方法：
+也可以在运行时提供配置来创建按需通道，而无需将该配置预先添加到应用程序的 `logging` 配置文件中。为此，你可以将配置数组传递给 `Log` 门面的 `build` 方法：
 
 ```php
 use Illuminate\Support\Facades\Log;
@@ -373,7 +373,7 @@ Log::stack(['slack', $channel])->info('Something happened!');
 ],
 ```
 
-在通道上配置了 `tap` 选项后，你就可以定义将自定义 Monolog 实例的类了。该类只需要一个方法：`__invoke`，它接收一个 `Illuminate\Log\Logger` 实例。`Illuminate\Log\Logger` 实例将所有方法调用代理到底层的 Monolog 实例：
+在通道上配置了 `tap` 选项后，你就可以定义用于自定义 Monolog 实例的类了。该类只需要一个方法：`__invoke`，它接收一个 `Illuminate\Log\Logger` 实例。`Illuminate\Log\Logger` 实例会将所有方法调用代理到底层的 Monolog 实例：
 
 ```php
 <?php
@@ -405,9 +405,9 @@ class CustomizeFormatter
 <a name="creating-monolog-handler-channels"></a>
 ### 创建 Monolog 处理器通道
 
-Monolog 提供了各种[可用的处理器](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Handler)，而 Laravel 并未为每一个都包含内置通道。在某些情况下，你可能希望创建一个自定义通道，它只是一个特定 Monolog 处理器的实例，而没有对应的 Laravel 日志驱动。这些通道可以使用 `monolog` 驱动轻松创建。
+Monolog 提供了各种[可用的处理器](https://github.com/Seldaek/monolog/tree/main/src/Monolog/Handler)，而 Laravel 并未为每一个都包含内置通道。在某些情况下，你可能希望创建一个自定义通道，它仅仅是没有对应 Laravel 日志驱动的某个特定 Monolog 处理器的实例。这些通道可以使用 `monolog` 驱动轻松创建。
 
-使用 `monolog` 驱动时，`handler` 配置选项用于指定将实例化哪个处理器。此外，还可以使用 `handler_with` 配置选项指定处理器所需的任何构造函数参数：
+使用 `monolog` 驱动时，`handler` 配置选项用于指定将实例化哪个处理器。可选地，你可以使用 `handler_with` 配置选项指定处理器所需的任何构造函数参数：
 
 ```php
 'logentries' => [
@@ -476,7 +476,7 @@ Monolog 还可以在记录日志之前处理消息。你可以创建自己的处
 <a name="creating-custom-channels-via-factories"></a>
 ### 通过工厂创建自定义通道
 
-如果你希望定义一个完全自定义的通道，其中你可以完全控制 Monolog 的实例化和配置，可以在 `config/logging.php` 配置文件中指定一个 `custom` 驱动类型。你的配置应包含一个 `via` 选项，其中包含将调用以创建 Monolog 实例的工厂类名称：
+如果你希望定义一个完全自定义的通道，其中你可以完全控制 Monolog 的实例化和配置，可以在 `config/logging.php` 配置文件中指定一个 `custom` 驱动类型。你的配置应包含一个 `via` 选项，其中包含将被调用以创建 Monolog 实例的工厂类的名称：
 
 ```php
 'channels' => [
@@ -487,7 +487,7 @@ Monolog 还可以在记录日志之前处理消息。你可以创建自己的处
 ],
 ```
 
-配置好 `custom` 驱动通道后，你就可以定义将创建 Monolog 实例的类了。该类只需要一个 `__invoke` 方法，该方法应返回 Monolog 日志记录器实例。该方法将接收通道配置数组作为其唯一参数：
+配置好 `custom` 驱动通道后，你就可以定义用于创建 Monolog 实例的类了。该类只需要一个 `__invoke` 方法，该方法应返回 Monolog 日志记录器实例。该方法将接收通道配置数组作为其唯一参数：
 
 ```php
 <?php
@@ -513,7 +513,7 @@ class CreateCustomLogger
 
 通常，你可能需要实时跟踪应用程序的日志。例如，在调试问题时，或者在监视应用程序日志以查找特定类型的错误时。
 
-Laravel Pail 是一个包，允许你直接从命令行轻松深入了解 Laravel 应用程序的日志文件。与标准的 `tail` 命令不同，Pail 旨在与任何日志驱动一起使用，包括 [Laravel Nightwatch](https://nightwatch.laravel.com)、Sentry 或 Flare。此外，Pail 提供了一组有用的过滤器，帮助你快速找到正在寻找的内容。
+Laravel Pail 是一个包，允许你直接从命令行轻松查看 Laravel 应用程序的日志文件。与标准的 `tail` 命令不同，Pail 旨在与任何日志驱动一起使用，包括 [Laravel Nightwatch](https://nightwatch.laravel.com)、Sentry 或 Flare。此外，Pail 提供了一组有用的过滤器，帮助你快速找到正在寻找的内容。
 
 <img src="https://laravel.com/img/docs/pail-example.png">
 
@@ -585,7 +585,7 @@ php artisan pail --level=error
 <a name="pail-filtering-logs-user-option"></a>
 #### `--user`
 
-要仅显示在给定用户已认证时写入的日志，可以将用户的 ID 提供给 `--user` 选项：
+要仅显示在指定用户认证期间写入的日志，可以将该用户的 ID 提供给 `--user` 选项：
 
 ```shell
 php artisan pail --user=1

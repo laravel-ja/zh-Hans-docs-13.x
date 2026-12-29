@@ -17,12 +17,12 @@
 
 当你开始一个新的 Laravel 项目时，错误和异常处理已经为你配置好了；不过，在任何时候，你都可以使用应用程序的 `bootstrap/app.php` 中的 `withExceptions` 方法来管理应用程序如何报告和渲染异常。
 
-传递给 `withExceptions` 闭包的 `$exceptions` 对象是 `Illuminate\Foundation\Configuration\Exceptions` 的实例，负责管理你应用程序中的异常处理。我们将在本文档中更深入地探讨这个对象。
+传递给 `withExceptions` 闭包的 `$exceptions` 对象是 `Illuminate\Foundation\Configuration\Exceptions` 的实例，负责管理你的应用程序中的异常处理。我们将在本文档中更深入地探讨这个对象。
 
 <a name="configuration"></a>
 ## 配置
 
-`config/app.php` 配置文件中的 `debug` 选项决定了实际上向用户显示多少关于错误的信息。默认情况下，该选项被设置为遵循存储在你 `.env` 文件中的 `APP_DEBUG` 环境变量的值。
+`config/app.php` 配置文件中的 `debug` 选项决定了实际向用户显示多少错误信息。默认情况下，该选项被设置为遵循存储在你的 `.env` 文件中的 `APP_DEBUG` 环境变量的值。
 
 在本地开发期间，你应该将 `APP_DEBUG` 环境变量设置为 `true`。
 
@@ -35,9 +35,9 @@
 <a name="reporting-exceptions"></a>
 ### 报告异常
 
-在 Laravel 中，异常报告用于记录异常，或将异常发送到外部服务，例如 [Laravel Nightwatch](https://nightwatch.laravel.com)、[Sentry](https://github.com/getsentry/sentry-laravel) 或 [Flare](https://flareapp.io)。默认情况下，异常将基于你的[日志](/docs/{{version}}/logging)配置被记录。不过，你可以自由地以任何方式记录异常。
+在 Laravel 中，异常报告用于记录异常，或将异常发送到外部服务，例如 [Laravel Nightwatch](https://nightwatch.laravel.com)、[Sentry](https://github.com/getsentry/sentry-laravel) 或 [Flare](https://flareapp.io)。默认情况下，Laravel 会根据你的[日志](/docs/{{version}}/logging)配置记录异常。不过，你可以自由地以任何方式记录异常。
 
-如果你需要以不同方式报告不同类型的异常，可以使用应用程序的 `bootstrap/app.php` 中的 `report` 异常方法来注册一个闭包，当给定类型的异常需要被报告时，该闭包将被执行。Laravel 会通过检查闭包的类型提示来确定该闭包报告的是哪种类型的异常：
+如果你需要以不同方式报告不同类型的异常，可以使用应用程序的 `bootstrap/app.php` 中的 `report` 异常方法来注册一个闭包，当需要报告给定类型的异常时，就会执行该闭包。Laravel 会通过检查闭包的类型提示来确定该闭包报告的是哪种类型的异常：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -178,7 +178,7 @@ use Psr\Log\LogLevel;
 <a name="ignoring-exceptions-by-type"></a>
 ### 按类型忽略异常
 
-在构建应用程序时，会有一些你永远不想报告的类型异常。要忽略这些异常，可以使用应用程序的 `bootstrap/app.php` 文件中的 `dontReport` 异常方法。传递给该方法的任何类都将永远不会被报告；不过，它们仍然可以拥有自定义的渲染逻辑：
+在构建应用程序时，会有一些类型的异常是你永远不想报告的。要忽略这些异常，可以使用应用程序的 `bootstrap/app.php` 文件中的 `dontReport` 异常方法。传递给该方法的任何类都将永远不会被报告；不过，它们仍然可以拥有自定义的渲染逻辑：
 
 ```php
 use App\Exceptions\InvalidOrderException;
@@ -288,7 +288,7 @@ use Throwable;
 <a name="customizing-the-exception-response"></a>
 #### 自定义异常响应
 
-很少见地，你可能需要自定义 Laravel 异常处理器渲染的整个 HTTP 响应。为此，可以使用 `respond` 方法注册一个响应自定义闭包：
+在极少数情况下，你可能需要自定义 Laravel 异常处理器渲染的整个 HTTP 响应。为此，可以使用 `respond` 方法注册一个用于自定义响应的闭包：
 
 ```php
 use Symfony\Component\HttpFoundation\Response;
@@ -382,7 +382,7 @@ public function report(): bool
 <a name="throttling-reported-exceptions"></a>
 ### 对已报告的异常进行节流
 
-如果你的应用程序报告了非常大量的异常，你可能希望节流实际被记录或发送到应用程序外部错误跟踪服务的异常数量。
+如果你的应用程序报告了非常大量的异常，你可能希望对实际记录或发送到应用程序外部错误跟踪服务的异常数量进行节流。
 
 要对异常进行随机抽样，可以使用应用程序的 `bootstrap/app.php` 文件中的 `throttle` 异常方法。`throttle` 方法接收一个应返回 `Lottery` 实例的闭包：
 
@@ -413,7 +413,7 @@ use Throwable;
 })
 ```
 
-你也可以通过返回 `Limit` 实例而不是 `Lottery` 来对记录或发送到外部错误跟踪服务的异常进行速率限制。如果你希望防御异常突然大量涌入日志，这会很有用，例如当应用程序使用的第三方服务宕机时：
+你也可以通过返回 `Limit` 实例而不是 `Lottery` 来对记录或发送到外部错误跟踪服务的异常进行速率限制。如果你想防止异常突然大量涌入日志，这会很有用，例如当应用程序使用的第三方服务宕机时：
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;
@@ -429,7 +429,7 @@ use Throwable;
 })
 ```
 
-默认情况下，限制将使用异常的类作为速率限制键。你可以通过在 `Limit` 上使用 `by` 方法指定自己的键来自定义这一点：
+默认情况下，限制将使用异常的类作为速率限制键。你可以通过在 `Limit` 上使用 `by` 方法指定自己的键来覆盖这一默认行为：
 
 ```php
 use Illuminate\Broadcasting\BroadcastException;
@@ -468,7 +468,7 @@ use Throwable;
 <a name="http-exceptions"></a>
 ## HTTP 异常
 
-有些异常描述来自服务器的 HTTP 错误码。例如，这可能是“页面未找到”错误（404）、“未授权”错误（401），甚至是开发者生成的 500 错误。为了从应用程序中的任何位置生成这样的响应，你可以使用 `abort` 辅助函数：
+有些异常对应来自服务器的 HTTP 错误码。例如，可能是“页面未找到”错误（404）、“未授权”错误（401），甚至是开发者生成的 500 错误。要在应用程序的任何位置生成这样的响应，你可以使用 `abort` 辅助函数：
 
 ```php
 abort(404);
@@ -477,7 +477,7 @@ abort(404);
 <a name="custom-http-error-pages"></a>
 ### 自定义 HTTP 错误页面
 
-Laravel 让你可以轻松地为各种 HTTP 状态码显示自定义错误页面。例如，要自定义 404 HTTP 状态码的错误页面，请创建一个 `resources/views/errors/404.blade.php` 视图模板。该视图将为应用程序生成的所有 404 错误渲染。此目录中的视图应以其所对应的 HTTP 状态码命名。由 `abort` 函数抛出的 `Symfony\Component\HttpKernel\Exception\HttpException` 实例将作为 `$exception` 变量传递给视图：
+Laravel 让你可以轻松地为各种 HTTP 状态码显示自定义错误页面。例如，要自定义 404 HTTP 状态码的错误页面，请创建一个 `resources/views/errors/404.blade.php` 视图模板。对于应用程序生成的所有 404 错误，都会渲染此视图。此目录中的视图应以其所对应的 HTTP 状态码命名。由 `abort` 函数抛出的 `Symfony\Component\HttpKernel\Exception\HttpException` 实例将作为 `$exception` 变量传递给视图：
 
 ```blade
 <h2>{{ $exception->getMessage() }}</h2>
@@ -492,6 +492,6 @@ php artisan vendor:publish --tag=laravel-errors
 <a name="fallback-http-error-pages"></a>
 #### 回退 HTTP 错误页面
 
-你也可以为给定系列的 HTTP 状态码定义一个“回退”错误页面。如果发生的特定 HTTP 状态码没有对应的页面，则会渲染此页面。为此，请在应用程序的 `resources/views/errors` 目录中定义 `4xx.blade.php` 模板和 `5xx.blade.php` 模板。
+你也可以针对一组给定的 HTTP 状态码定义一个“回退”错误页面。如果发生的特定 HTTP 状态码没有对应的页面，则会渲染此页面。为此，请在应用程序的 `resources/views/errors` 目录中定义 `4xx.blade.php` 模板和 `5xx.blade.php` 模板。
 
 定义回退错误页面时，回退页面不会影响 `401`、`402`、`403`、`404`、`419`、`429`、`500` 和 `503` 错误响应，因为 Laravel 为这些状态码提供了内部的专用页面。要为这些状态码自定义所渲染的页面，你应该分别为它们每一个定义自定义错误页面。

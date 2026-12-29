@@ -58,12 +58,12 @@
 ],
 ```
 
-为了防止 `artisan cache:clear` 调用清空你的密码重置数据，你可以选配 `store` 配置键来指定一个单独的缓存存储。该值应与 `config/cache.php` 配置值中配置的存储相对应。
+为了防止 `artisan cache:clear` 调用清空你的密码重置数据，你可以选择通过 `store` 配置键指定一个单独的缓存存储。该值应对应于 `config/cache.php` 配置文件中配置的存储。
 
 <a name="model-preparation"></a>
 ### 模型准备
 
-在使用 Laravel 的密码重置功能之前，应用程序的 `App\Models\User` 模型必须使用 `Illuminate\Notifications\Notifiable` trait。通常，使用新 Laravel 应用程序创建的默认 `App\Models\User` 模型已经包含了此 trait。
+在使用 Laravel 的密码重置功能之前，应用程序的 `App\Models\User` 模型必须使用 `Illuminate\Notifications\Notifiable` trait。通常，新建 Laravel 应用程序时默认生成的 `App\Models\User` 模型已经包含了此 trait。
 
 接下来，请验证你的 `App\Models\User` 模型是否实现了 `Illuminate\Contracts\Auth\CanResetPassword` 契约。框架自带的 `App\Models\User` 模型已经实现了此接口，并使用 `Illuminate\Auth\Passwords\CanResetPassword` trait 来包含实现该接口所需的方法。
 
@@ -79,7 +79,7 @@
 <a name="routing"></a>
 ## 路由
 
-为了正确地支持用户重置其密码，我们需要定义几个路由。首先，我们需要一对路由来处理允许用户通过其电子邮件地址请求密码重置链接。其次，我们需要一对路由来处理在用户访问发送到其邮箱的密码重置链接并完成密码重置表单之后实际重置密码。
+为了正确地支持用户重置其密码，我们需要定义几个路由。首先，我们需要一对路由，用于允许用户通过其电子邮件地址请求密码重置链接。其次，我们需要另一对路由，用于在用户访问发送到其邮箱的密码重置链接并完成密码重置表单后实际重置密码。
 
 <a name="requesting-the-password-reset-link"></a>
 ### 请求密码重置链接
@@ -87,7 +87,7 @@
 <a name="the-password-reset-link-request-form"></a>
 #### 密码重置链接请求表单
 
-首先，我们将定义请求密码重置链接所需的路由。为此，我们定义一个返回带有密码重置链接请求表单的视图的路由：
+首先，我们将定义请求密码重置链接所需的路由。为此，我们定义一个路由，用于返回包含密码重置链接请求表单的视图：
 
 ```php
 Route::get('/forgot-password', function () {
@@ -126,7 +126,7 @@ Route::post('/forgot-password', function (Request $request) {
 > [!NOTE]
 > 默认情况下，Laravel 应用程序骨架不包含 `lang` 目录。如果你想自定义 Laravel 的语言文件，可以通过 `lang:publish` Artisan 命令发布它们。
 
-你可能想知道，在调用 `Password` 门面的 `sendResetLink` 方法时，Laravel 如何得知从应用程序的数据库中检索用户记录。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
+你可能想知道，在调用 `Password` 门面的 `sendResetLink` 方法时，Laravel 是如何知道要从应用程序的数据库中检索用户记录的。Laravel 密码代理利用认证系统的“用户提供者”来检索数据库记录。密码代理使用的用户提供者在应用程序的 `config/auth.php` 配置文件的 `passwords` 配置数组中配置。要了解更多关于编写自定义用户提供者的信息，请查阅[认证文档](/docs/{{version}}/authentication#adding-custom-user-providers)。
 
 > [!NOTE]
 > 手动实现密码重置时，你需要自己定义视图和路由的内容。如果你想要包含所有必要认证和验证逻辑的脚手架，请查看 [Laravel 应用程序入门套件](/docs/{{version}}/starter-kits)。
@@ -188,7 +188,7 @@ Route::post('/reset-password', function (Request $request) {
 
 在继续之前，让我们更详细地检查此路由。首先，验证请求的 `token`、`email` 和 `password` 属性。然后，我们将使用 Laravel 内置的“密码代理”（通过 `Password` 门面）来验证密码重置请求凭据。
 
-如果提供给密码代理的令牌、电子邮件地址和密码有效，则将调用传递给 `reset` 方法的闭包。在这个闭包中，我们可以更新数据库中的用户密码，该闭包接收用户实例以及提供给密码重置表单的明文密码。
+如果提供给密码代理的令牌、电子邮件地址和密码有效，则会调用传递给 `reset` 方法的闭包。这个闭包会接收用户实例以及提供给密码重置表单的明文密码，我们可以在此闭包中更新数据库中的用户密码。
 
 `reset` 方法返回一个“状态” slug。可以使用 Laravel 的[本地化](/docs/{{version}}/localization)辅助函数翻译此状态，以便向用户显示有关其请求状态的友好消息。密码重置状态的翻译由应用程序的 `lang/{lang}/passwords.php` 语言文件决定。`passwords` 语言文件中包含状态 slug 每个可能值对应的条目。如果你的应用程序不包含 `lang` 目录，可以使用 `lang:publish` Artisan 命令创建它。
 
@@ -217,7 +217,7 @@ Schedule::command('auth:clear-resets')->everyFifteenMinutes();
 <a name="reset-link-customization"></a>
 #### 重置链接自定义
 
-你可以使用 `ResetPassword` 通知类提供的 `createUrlUsing` 方法自定义密码重置链接 URL。此方法接受一个闭包，该闭包接收正在接收通知的用户实例以及密码重置链接令牌。通常，你应该从应用程序的 `AppServiceProvider` 的 `boot` 方法中调用此方法：
+你可以使用 `ResetPassword` 通知类提供的 `createUrlUsing` 方法自定义密码重置链接 URL。此方法接受一个闭包，该闭包接收即将收到该通知的用户实例以及密码重置链接令牌。通常，你应该从应用程序的 `AppServiceProvider` 的 `boot` 方法中调用此方法：
 
 ```php
 use App\Models\User;

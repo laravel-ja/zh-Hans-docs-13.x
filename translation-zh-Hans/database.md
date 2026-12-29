@@ -17,7 +17,7 @@
 <a name="introduction"></a>
 ## 简介
 
-几乎每个现代 Web 应用程序都会与数据库进行交互。Laravel 让与各种受支持数据库的交互变得极其简单，无论使用原始 SQL、[流畅查询构造器](/docs/{{version}}/queries) 还是 [Eloquent ORM](/docs/{{version}}/eloquent)。目前，Laravel 原生支持五种数据库：
+几乎每个现代 Web 应用程序都会与数据库进行交互。Laravel 通过原始 SQL、[流畅查询构造器](/docs/{{version}}/queries) 和 [Eloquent ORM](/docs/{{version}}/eloquent)，让与各种受支持数据库的交互变得极其简单。目前，Laravel 原生支持五种数据库：
 
 <div class="content-list" markdown="1">
 
@@ -124,7 +124,7 @@ driver://username:password@host:port/database?options
 
 请注意，配置数组中已添加了三个键：`read`、`write` 和 `sticky`。`read` 和 `write` 键的值是包含单个键 `host` 的数组。`read` 和 `write` 连接的其余数据库选项将合并自主要的 `mysql` 配置数组。
 
-如果你希望覆盖主要 `mysql` 数组中的值，只需将项目放入 `read` 和 `write` 数组。因此，在这种情况下，`192.168.1.1` 将用作“读”连接的主机，而 `192.168.1.3` 将用作“写”连接的主机。主要 `mysql` 数组中的数据库凭据、前缀、字符集以及所有其他选项将在两个连接之间共享。当 `host` 配置数组存在多个值时，将针对每个请求随机选择一个数据库主机。
+如果你希望覆盖主要 `mysql` 数组中的值，只需将相应的配置项放入 `read` 和 `write` 数组。因此，在这种情况下，`192.168.1.1` 将用作“读”连接的主机，而 `192.168.1.3` 将用作“写”连接的主机。主要 `mysql` 数组中的数据库凭据、前缀、字符集以及所有其他选项将在两个连接之间共享。当 `host` 配置数组存在多个值时，将针对每个请求随机选择一个数据库主机。
 
 <a name="the-sticky-option"></a>
 #### `sticky` 选项
@@ -311,7 +311,7 @@ DB::insert('insert into users (id, name) values (?, ?)', [1, 'Marc']);
 <a name="running-an-update-statement"></a>
 #### 运行 Update 语句
 
-`update` 方法应用于更新数据库中的现有记录。该方法返回该语句影响的行数：
+应使用 `update` 方法更新数据库中的现有记录。该方法返回该语句影响的行数：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -325,7 +325,7 @@ $affected = DB::update(
 <a name="running-a-delete-statement"></a>
 #### 运行 Delete 语句
 
-`delete` 方法应用于从数据库中删除记录。与 `update` 类似，该方法将返回影响的行数：
+应使用 `delete` 方法从数据库中删除记录。与 `update` 类似，该方法将返回影响的行数：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -368,7 +368,7 @@ DB::unprepared('create table a (col varchar(1) null)');
 <a name="using-multiple-database-connections"></a>
 ### 使用多个数据库连接
 
-如果你的应用程序在 `config/database.php` 配置文件中定义了多个连接，你可以通过 `DB` 门面提供的 `connection` 方法访问每个连接。传递给 `connection` 方法的连接名称应对应于 `config/database.php` 配置文件中列出的某个连接，或使用 `config` 辅助函数在运行时配置的连接：
+如果你的应用程序在 `config/database.php` 配置文件中定义了多个连接，你可以通过 `DB` 门面提供的 `connection` 方法访问每个连接。传递给 `connection` 方法的连接名称应对应于 `config/database.php` 配置文件中列出的某个连接，或对应于使用 `config` 辅助函数在运行时配置的连接：
 
 ```php
 use Illuminate\Support\Facades\DB;
@@ -408,7 +408,7 @@ $isVitess = DB::connection('mysql')->isVitess();
 <a name="listening-for-query-events"></a>
 ### 监听查询事件
 
-如果你想指定一个在应用程序执行的每个 SQL 查询时都会调用的闭包，可以使用 `DB` 门面的 `listen` 方法。此方法可用于记录查询日志或调试。你可以在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中注册查询监听器闭包：
+如果你想在应用程序执行的每条 SQL 查询时都调用一个闭包，可以使用 `DB` 门面的 `listen` 方法。此方法可用于记录查询日志或调试。你可以在[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中注册查询监听器闭包：
 
 ```php
 <?php
@@ -546,7 +546,7 @@ DB::commit();
 php artisan db
 ```
 
-如有需要，你可以指定数据库连接名称，以连接到非默认连接的数据库连接：
+如有需要，你可以指定数据库连接名称，以连接到默认连接以外的数据库连接：
 
 ```shell
 php artisan db mysql
@@ -585,7 +585,7 @@ $indexes = Schema::getIndexes('users');
 $foreignKeys = Schema::getForeignKeys('users');
 ```
 
-如果你想检查非应用程序默认连接的数据库连接，可以使用 `connection` 方法：
+如果你想检查的数据库连接不是应用程序的默认连接，可以使用 `connection` 方法：
 
 ```php
 $columns = Schema::connection('sqlite')->getColumns('users');
@@ -603,15 +603,15 @@ php artisan db:table users
 <a name="monitoring-your-databases"></a>
 ## 监控你的数据库
 
-使用 `db:monitor` Artisan 命令，你可以指示 Laravel 在数据库管理的打开连接数超过指定数量时派发 `Illuminate\Database\Events\DatabaseBusy` 事件。
+使用 `db:monitor` Artisan 命令，你可以指示 Laravel 在数据库管理的打开连接数超过指定数量时分发 `Illuminate\Database\Events\DatabaseBusy` 事件。
 
-首先，你应安排 `db:monitor` 命令[每分钟运行](/docs/{{version}}/scheduling)。该命令接受你希望监控的数据库连接配置名称，以及在派发事件前应容忍的最大打开连接数：
+首先，你应调度 `db:monitor` 命令[每分钟运行](/docs/{{version}}/scheduling)。该命令接受你希望监控的数据库连接配置名称，以及在分发事件前应容忍的最大打开连接数：
 
 ```shell
 php artisan db:monitor --databases=mysql,pgsql --max=100
 ```
 
-仅安排此命令不足以触发通知你打开连接数的警报。当命令遇到打开连接数超过阈值的数据库时，将派发 `DatabaseBusy` 事件。你应在应用程序的 `AppServiceProvider` 中监听此事件，以便向你或你的开发团队发送通知：
+仅调度此命令不足以触发通知你打开连接数的警报。当命令遇到打开连接数超过阈值的数据库时，将分发 `DatabaseBusy` 事件。你应在应用程序的 `AppServiceProvider` 中监听此事件，以便向你或你的开发团队发送通知：
 
 ```php
 use App\Notifications\DatabaseApproachingMaxConnections;

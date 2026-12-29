@@ -27,7 +27,7 @@
 php artisan make:middleware EnsureTokenIsValid
 ```
 
-该命令将在你的 `app/Http/Middleware` 目录中放置一个新的 `EnsureTokenIsValid` 类。在这个中间件中，我们仅当提供的 `token` 输入与指定值匹配时才允许访问该路由。否则，我们会将用户重定向回 `/home` URI：
+该命令会在你的 `app/Http/Middleware` 目录中生成一个新的 `EnsureTokenIsValid` 类。在这个中间件中，我们仅当提供的 `token` 输入与指定值匹配时才允许访问该路由。否则，我们会将用户重定向回 `/home` URI：
 
 ```php
 <?php
@@ -56,7 +56,7 @@ class EnsureTokenIsValid
 }
 ```
 
-如你所见，如果给定的 `token` 不匹配我们的秘密令牌，中间件将向客户端返回 HTTP 重定向；否则，请求将被继续传递到应用程序中。要将请求更深入地传递到应用程序中（即允许中间件“通过”），你应该以 `$request` 调用 `$next` 回调。
+如你所见，如果给定的 `token` 不匹配我们的秘密令牌，中间件将向客户端返回 HTTP 重定向；否则，请求将被继续传递到应用程序中。要将请求传递到应用程序更深处（即允许中间件“通过”），你应该调用 `$next` 回调并传入 `$request`。
 
 最好将中间件设想为 HTTP 请求在到达你的应用程序之前必须穿过的一系列“层”。每一层都可以检查请求，甚至可以完全拒绝它。
 
@@ -130,7 +130,7 @@ use App\Http\Middleware\EnsureTokenIsValid;
 
 提供给 `withMiddleware` 闭包的 `$middleware` 对象是 `Illuminate\Foundation\Configuration\Middleware` 的实例，负责管理分配给应用程序路由的中间件。`append` 方法将中间件添加到全局中间件列表的末尾。如果你希望将中间件添加到列表的开头，则应使用 `prepend` 方法。
 
-如果某个中间件需要在 Laravel 默认全局中间件栈的特定位置运行，你可以使用 `insertBefore` 和 `insertAfter` 方法。这两个方法都接受栈中已有的、你希望以其为参照定位的中间件，然后是你要插入的中间件：
+如果某个中间件需要在 Laravel 默认全局中间件栈的特定位置运行，你可以使用 `insertBefore` 和 `insertAfter` 方法。这两个方法都接受两个参数：第一个是作为定位参照的、栈中已有的中间件，第二个是要插入的中间件：
 
 ```php
 use App\Http\Middleware\SanitizeInput;
@@ -285,7 +285,7 @@ Laravel 包含预定义的 `web` 和 `api` 中间件组，其中包含你可能�
 
 </div>
 
-如果你想向这些组追加或前置中间件，可以在应用程序的 `bootstrap/app.php` 文件中使用 `web` 和 `api` 方法。`web` 和 `api` 方法是 `appendToGroup` 方法的便捷替代方案：
+如果你想向这些组追加中间件或将其加到组的开头，可以在应用程序的 `bootstrap/app.php` 文件中使用 `web` 和 `api` 方法。`web` 和 `api` 方法是 `appendToGroup` 方法的便捷替代方案：
 
 ```php
 use App\Http\Middleware\EnsureTokenIsValid;
@@ -405,7 +405,7 @@ Route::get('/profile', function () {
 <a name="sorting-middleware"></a>
 ### 中间件排序
 
-极少情况下，你可能需要中间件以特定顺序执行，但又无法控制它们分配给路由时的顺序。在这些情况下，你可以在应用程序的 `bootstrap/app.php` 文件中使用 `priority` 方法指定中间件优先级：
+在极少数情况下，你可能需要中间件以特定顺序执行，但又无法控制它们被分配给路由时的顺序。在这些情况下，你可以在应用程序的 `bootstrap/app.php` 文件中使用 `priority` 方法指定中间件优先级：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

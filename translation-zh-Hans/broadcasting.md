@@ -589,7 +589,7 @@ npm run dev
 npm install --save-dev laravel-echo
 ```
 
-接下来，使用 `mercure` 广播器创建一个 Echo 实例。`host` 选项默认为当前源上的 `/.well-known/mercure`：
+接下来，使用 `mercure` 广播器创建一个 Echo 实例。`host` 选项默认为当前来源上的 `/.well-known/mercure`：
 
 ```js tab=JavaScript
 import Echo from 'laravel-echo';
@@ -733,7 +733,7 @@ Broadcast::channel('orders.{orderId}', function (User $user, int $orderId) {
 <a name="listening-for-event-broadcasts"></a>
 #### 监听事件广播
 
-接下来，剩下要做的是在我们的 JavaScript 应用程序中监听该事件。我们可以使用 [Laravel Echo](#client-side-installation) 来实现。Laravel Echo 内置的 React、Vue 和 Svelte hook 让入门变得简单，并且默认情况下，事件的所有公共属性都会包含在广播事件中：
+接下来，剩下要做的是在我们的 JavaScript 应用程序中监听该事件。我们可以使用 [Laravel Echo](#client-side-installation) 来实现。Laravel Echo 内置的 React、Vue 和 Svelte 钩子让入门变得简单，并且默认情况下，事件的所有公共属性都会包含在广播事件中：
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -820,7 +820,7 @@ class ServerCreated implements ShouldBroadcast
 }
 ```
 
-实现 `ShouldBroadcast` 接口后，你只需像平常一样[触发事件](/docs/{{version}}/events)。事件触发后，一个[队列任务](/docs/{{version}}/queues)将使用你指定的广播驱动自动广播该事件。
+实现 `ShouldBroadcast` 接口后，你只需像平常一样[触发事件](/docs/{{version}}/events)。事件触发后，一个[队列任务](/docs/{{version}}/queues)将使用你指定的广播驱动程序自动广播该事件。
 
 <a name="broadcast-name"></a>
 ### 广播名称
@@ -905,7 +905,7 @@ public function broadcastQueue(): string
 
 如果你希望所有广播事件都使用同一个队列而不必自定义每个事件类，可以改为[将 `ShouldBroadcast` 契约路由到某个队列](/docs/{{version}}/queues#queue-routing)。
 
-如果你希望改用 `sync` 队列而不是默认队列驱动来广播事件，可以实现 `ShouldBroadcastNow` 接口而不是 `ShouldBroadcast`：
+如果你希望改用 `sync` 队列而不是默认队列驱动程序来广播事件，可以实现 `ShouldBroadcastNow` 接口而不是 `ShouldBroadcast`：
 
 ```php
 <?php
@@ -940,7 +940,7 @@ public function broadcastWhen(): bool
 
 当广播事件在数据库事务中分发时，它们可能会在数据库事务提交之前被队列处理。发生这种情况时，你在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映在数据库中。此外，在事务内创建的任何模型或数据库记录可能在数据库中尚不存在。如果你的事件依赖这些模型，则在处理广播该事件的任务时可能会发生意外错误。
 
-如果队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以通过在事件类上实现 `ShouldDispatchAfterCommit` 接口，来表明某个特定广播事件应在所有打开的数据库事务提交后再分发：
+如果队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以通过在事件类上实现 `ShouldDispatchAfterCommit` 接口，来表明某个特定广播事件应在所有未提交的数据库事务提交后再分发：
 
 ```php
 <?php
@@ -1018,7 +1018,7 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 <a name="authorization-callback-authentication"></a>
 #### 授权回调认证
 
-私有和存在广播频道通过应用程序的默认认证守卫对当前用户进行认证。如果用户未认证，频道授权会自动被拒绝，授权回调也绝不会执行。不过，如有必要，你可以指定多个应认证传入请求的自定义守卫：
+私有和存在广播频道通过应用程序的默认认证守卫对当前用户进行认证。如果用户未认证，频道授权会自动被拒绝，授权回调也绝不会执行。不过，如有必要，你可以指定多个用于认证传入请求的自定义守卫：
 
 ```php
 Broadcast::channel('channel', function () {
@@ -1043,7 +1043,7 @@ use App\Broadcasting\OrderChannel;
 Broadcast::channel('orders.{order}', OrderChannel::class);
 ```
 
-最后，你可以将频道的授权逻辑放在该频道类的 `join` 方法中。这个 `join` 方法将容纳你通常放在频道授权闭包中的相同逻辑。你还可以利用频道模型绑定：
+最后，你可以将频道的授权逻辑放在该频道类的 `join` 方法中。这个 `join` 方法将包含与你通常放在频道授权闭包中相同的逻辑。你还可以利用频道模型绑定：
 
 ```php
 <?php
@@ -1222,7 +1222,7 @@ Broadcast::on('orders.'.$order->id)
 <a name="rescuing-broadcasts"></a>
 ### 挽救广播
 
-当应用程序的队列服务器不可用或 Laravel 在广播事件时遇到错误，会抛出异常，这通常会导致最终用户看到应用程序错误。由于事件广播通常是对应用程序核心功能的补充，你可以通过在事件上实现 `ShouldRescue` 接口来防止这些异常干扰用户体验。
+当应用程序的队列服务器不可用或 Laravel 在广播事件时遇到错误时，会抛出异常，这通常会导致最终用户看到应用程序错误。由于事件广播通常是对应用程序核心功能的补充，你可以通过在事件上实现 `ShouldRescue` 接口来防止这些异常干扰用户体验。
 
 实现了 `ShouldRescue` 接口的事件在尝试广播时会自动使用 Laravel 的 [rescue 辅助函数](/docs/{{version}}/helpers#method-rescue)。该辅助函数会捕获任何异常，将其报告给应用程序的异常处理器以便记录，并允许应用程序继续正常执行而不中断用户的工作流程：
 
@@ -1283,7 +1283,7 @@ Echo.private(`orders.${this.order.id}`)
 Echo.leaveChannel(`orders.${this.order.id}`);
 ```
 
-如果你希望离开频道以及其关联的私有和存在频道，可以调用 `leave` 方法：
+如果你希望同时离开某个频道及其关联的私有和存在频道，可以调用 `leave` 方法：
 
 ```js
 Echo.leave(`orders.${this.order.id}`);
@@ -1313,7 +1313,7 @@ Echo.channel('orders')
 <a name="using-react-or-vue"></a>
 ### 使用 React、Vue 或 Svelte
 
-Laravel Echo 包含 React、Vue 和 Svelte hook，让监听事件变得轻松无痛。要开始使用，请调用 `useEcho` hook，它用于监听私有事件。`useEcho` hook 会在消费组件卸载时自动离开频道：
+Laravel Echo 包含 React、Vue 和 Svelte 钩子，让监听事件变得轻松无痛。要开始使用，请调用 `useEcho` 钩子，它用于监听私有事件。`useEcho` 钩子会在消费组件卸载时自动离开频道：
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1367,7 +1367,7 @@ useEcho(
 );
 ```
 
-你还可以指定广播事件载荷数据的形状，从而提供更好的类型安全性和编辑便利性：
+你还可以指定广播事件载荷数据的结构，从而获得更好的类型安全性和编辑体验：
 
 ```ts
 type OrderData = {
@@ -1387,7 +1387,7 @@ useEcho<OrderData>(`orders.${orderId}`, "OrderShipmentStatusUpdated", (e) => {
 });
 ```
 
-`useEcho` hook 会在消费组件卸载时自动离开频道；不过，你可以在需要时利用返回的函数以编程方式手动停止/开始监听频道：
+`useEcho` 钩子会在消费组件卸载时自动离开频道；不过，你可以在需要时利用返回的函数以编程方式手动停止/开始监听频道：
 
 ```js tab=React
 import { useEcho } from "@laravel/echo-react";
@@ -1468,7 +1468,7 @@ leave();
 <a name="react-vue-connecting-to-public-channels"></a>
 #### 连接到公共频道
 
-要连接到公共频道，可以使用 `useEchoPublic` hook：
+要连接到公共频道，可以使用 `useEchoPublic` 钩子：
 
 ```js tab=React
 import { useEchoPublic } from "@laravel/echo-react";
@@ -1501,7 +1501,7 @@ useEchoPublic("posts", "PostPublished", (e) => {
 <a name="react-vue-connecting-to-presence-channels"></a>
 #### 连接到存在频道
 
-要连接到存在频道，可以使用 `useEchoPresence` hook：
+要连接到存在频道，可以使用 `useEchoPresence` 钩子：
 
 ```js tab=React
 import { useEchoPresence } from "@laravel/echo-react";
@@ -1534,7 +1534,7 @@ useEchoPresence("posts", "PostPublished", (e) => {
 <a name="react-vue-connection-status"></a>
 #### 连接状态
 
-你可以使用 `useConnectionStatus` hook 获取当前的 WebSocket 连接状态，它提供响应式状态，在连接状态发生变化时会自动更新：
+你可以使用 `useConnectionStatus` 钩子获取当前的 WebSocket 连接状态，它提供响应式状态，在连接状态发生变化时会自动更新：
 
 ```js tab=React
 import { useConnectionStatus } from "@laravel/echo-react";
@@ -1583,7 +1583,7 @@ const status = useConnectionStatus();
 <a name="react-vue-socket-id"></a>
 #### Socket ID
 
-你可以使用 `useSocketId` hook 获取当前的 WebSocket socket ID，它提供一个响应式值，当连接以新的 socket ID 重新连接时会自动更新：
+你可以使用 `useSocketId` 钩子获取当前的 WebSocket socket ID，它提供一个响应式值，当连接以新的 socket ID 重新连接时会自动更新：
 
 ```js tab=React
 import { useSocketId } from "@laravel/echo-react";
@@ -1735,7 +1735,7 @@ Echo.encryptedPrivate(`orders.${orderId}`)
     });
 ```
 
-使用 Pusher Channels 时，默认的 `pusher-js` 构建不包含解密消息所需的代码。相反，在[配置 Echo](#pusher-client-manual-installation) 时，你应导入 `with-encryption` 构建：
+使用 Pusher Channels 时，默认的 `pusher-js` 构建不包含解密消息所需的代码。因此，在[配置 Echo](#pusher-client-manual-installation) 时，你应导入 `with-encryption` 构建：
 
 ```js
 import Pusher from 'pusher-js/with-encryption';
@@ -1871,7 +1871,7 @@ $user->broadcastChannel();
 
 由于模型广播事件与应用程序 `App\Events` 目录中的“实际”事件不关联，它们会基于约定分配名称和载荷。Laravel 的约定是使用模型的类名（不包括命名空间）以及触发广播的模型事件名称来广播事件。
 
-因此，例如，对 `App\Models\Post` 模型的更新会以 `PostUpdated` 向你的客户端应用程序广播一个事件，其载荷如下：
+因此，例如，对 `App\Models\Post` 模型的更新会向你的客户端应用程序广播一个 `PostUpdated` 事件，其载荷如下：
 
 ```json
 {
@@ -1934,7 +1934,7 @@ Echo.private(`App.Models.User.${this.user.id}`)
 <a name="model-broadcasts-with-react-or-vue"></a>
 #### 使用 React、Vue 或 Svelte
 
-如果你使用的是 React、Vue 或 Svelte，可以使用 Laravel Echo 内置的 `useEchoModel` hook 来轻松监听模型广播：
+如果你使用的是 React、Vue 或 Svelte，可以使用 Laravel Echo 内置的 `useEchoModel` 钩子来轻松监听模型广播：
 
 ```js tab=React
 import { useEchoModel } from "@laravel/echo-react";
@@ -1964,7 +1964,7 @@ useEchoModel("App.Models.User", userId, ["UserUpdated"], (e) => {
 </script>
 ```
 
-你还可以指定模型事件载荷数据的形状，从而提供更好的类型安全性和编辑便利性：
+你还可以指定模型事件载荷数据的结构，从而提供更好的类型安全性和编辑便利性：
 
 ```ts
 type User = {
@@ -1985,7 +1985,7 @@ useEchoModel<User, "App.Models.User">("App.Models.User", userId, ["UserUpdated"]
 > [!NOTE]
 > 使用 [Pusher Channels](https://pusher.com/channels) 时，你必须在[应用程序仪表板](https://dashboard.pusher.com/)的“App Settings”部分启用“Client Events”选项，才能发送客户端事件。
 
-有时，你可能希望向其他已连接的客户端广播事件，而完全不接触你的 Laravel 应用程序。这对于“正在输入”通知之类的情况特别有用，例如你想提醒应用程序的用户，另一位用户正在某个屏幕上输入消息。
+有时，你可能希望向其他已连接的客户端广播事件，而完全无需经过你的 Laravel 应用程序。这对于“正在输入”通知之类的情况特别有用，例如你想提醒应用程序的用户，另一位用户正在某个屏幕上输入消息。
 
 要广播客户端事件，可以使用 Echo 的 `whisper` 方法：
 

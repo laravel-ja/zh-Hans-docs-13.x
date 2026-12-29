@@ -22,7 +22,7 @@
 <a name="serializing-to-arrays"></a>
 ### 序列化为数组
 
-要将模型及其已加载的[关系](/docs/{{version}}/eloquent-relationships)转换为数组，你应使用 `toArray` 方法。该方法是递归的，因此所有属性和所有关系（包括关系的关系）都会被转换为数组：
+要将模型及其已加载的[关系](/docs/{{version}}/eloquent-relationships)转换为数组，你应使用 `toArray` 方法。该方法是递归的，因此所有属性和所有关系（包括嵌套的关系）都会被转换为数组：
 
 ```php
 use App\Models\User;
@@ -221,7 +221,7 @@ return $user->withoutAppends()->toArray();
 <a name="customizing-the-default-date-format"></a>
 #### 自定义默认日期格式
 
-你可以通过重写 `serializeDate` 方法来定制默认的序列化格式。该方法不会影响日期格式化后存储到数据库的方式：
+你可以通过重写 `serializeDate` 方法来定制默认的序列化格式。该方法不会影响日期存入数据库时的格式化方式：
 
 ```php
 /**
@@ -236,7 +236,7 @@ protected function serializeDate(DateTimeInterface $date): string
 <a name="customizing-the-date-format-per-attribute"></a>
 #### 自定义每个属性的日期格式
 
-你可以在模型的[转换声明](/docs/{{version}}/eloquent-mutators#attribute-casting)中指定日期格式，从而自定义各个 Eloquent 日期属性的序列化格式：
+你可以在模型的[类型转换声明](/docs/{{version}}/eloquent-mutators#attribute-casting)中指定日期格式，从而自定义各个 Eloquent 日期属性的序列化格式：
 
 ```php
 protected function casts(): array

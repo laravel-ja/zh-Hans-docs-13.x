@@ -71,7 +71,7 @@ Context::add('trace_id', Str::uuid()->toString());
 ProcessPodcast::dispatch($podcast);
 ```
 
-当任务被分发时，当前存储在上下文中的任何信息都会被捕获并与该任务共享。然后，这些捕获的信息会在任务执行期间被水合回当前上下文。因此，如果我们的任务的 handle 方法要写入日志：
+当任务被分发时，当前存储在上下文中的任何信息都会被捕获并与该任务共享。然后，这些捕获的信息会在任务执行期间被水合回当前上下文。因此，如果我们的任务在 handle 方法中写入日志：
 
 ```php
 class ProcessPodcast implements ShouldQueue
@@ -113,7 +113,7 @@ use Illuminate\Support\Facades\Context;
 Context::add('key', 'value');
 ```
 
-要一次添加多个条目，你可以向 `add` 方法传递一个关联数组：
+要一次添加多个项，你可以向 `add` 方法传递一个关联数组：
 
 ```php
 Context::add([
@@ -221,7 +221,7 @@ Context::get('breadcrumbs');
 // ]
 ```
 
-堆栈可用于捕获关于请求的历史信息，例如整个应用程序中正在发生的事件。例如，你可以创建一个事件监听器，在每次执行查询时向堆栈推送数据，将查询 SQL 和持续时间作为一个元组捕获下来：
+堆栈可用于捕获关于请求的历史信息，例如整个应用程序中发生的各种事件。例如，你可以创建一个事件监听器，在每次执行查询时向堆栈推送数据，将查询 SQL 和持续时间作为一个元组捕获下来：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -245,7 +245,7 @@ if (Context::hiddenStackContains('secrets', 'first_value')) {
 }
 ```
 
-`stackContains` 和 `hiddenStackContains` 方法也接受闭包作为第二个参数，从而可以对值比较操作进行更多控制：
+`stackContains` 和 `hiddenStackContains` 方法也接受闭包作为第二个参数，从而可以更精细地控制值的比较操作：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -281,7 +281,7 @@ $data = Context::except(['first_key']);
 $value = Context::pull('key');
 ```
 
-如果上下文数据存储在[堆栈](#stacks)中，你可以使用 `pop` 方法从堆栈中弹出条目：
+如果上下文数据存储在[堆栈](#stacks)中，你可以使用 `pop` 方法从堆栈中弹出项：
 
 ```php
 Context::push('breadcrumbs', 'first_value', 'second_value');
@@ -309,7 +309,7 @@ $data = Context::all();
 ```
 
 <a name="determining-item-existence"></a>
-### 判断条目是否存在
+### 判断项是否存在
 
 你可以使用 `has` 和 `missing` 方法判断上下文是否为给定键存储了任何值：
 
@@ -374,7 +374,7 @@ Context::get('key');
 // null
 ```
 
-“隐藏”方法镜像了上文所述的非隐藏方法的功能：
+“隐藏”方法的功能与上文所述的非隐藏方法一一对应：
 
 ```php
 Context::addHidden(/* ... */);
@@ -396,7 +396,7 @@ Context::forgetHidden(/* ... */);
 
 上下文会分发两个事件，使你能够挂接到上下文的脱水和水合过程中。
 
-为了说明这些事件的使用方式，假设在你应用程序的某个中间件中，你根据传入的 HTTP 请求的 `Accept-Language` 标头来设置 `app.locale` 配置值。上下文的事件允许你在请求期间捕获该值，并在队列上恢复它，从而确保队列上发送的通知具有正确的 `app.locale` 值。我们可以利用上下文的事件和[隐藏](#hidden-context)数据来实现这一点，以下文档将对此进行说明。
+为了说明这些事件的使用方式，假设在你应用程序的某个中间件中，你根据传入的 HTTP 请求的 `Accept-Language` 标头来设置 `app.locale` 配置值。上下文的事件允许你在请求期间捕获该值，并在队列中恢复它，从而确保在队列中发送的通知具有正确的 `app.locale` 值。我们可以利用上下文的事件和[隐藏](#hidden-context)数据来实现这一点，以下文档将对此进行说明。
 
 <a name="dehydrating"></a>
 ### 脱水
@@ -427,7 +427,7 @@ public function boot(): void
 <a name="hydrated"></a>
 ### 水合
 
-每当队列任务开始在队列上执行时，与该任务共享的任何上下文都会被“水合”回当前上下文。`Context::hydrated` 方法允许你注册一个将在水合过程中被调用的闭包。
+每当队列任务开始在队列中执行时，与该任务共享的任何上下文都会被“水合”回当前上下文。`Context::hydrated` 方法允许你注册一个将在水合过程中被调用的闭包。
 
 通常，你应该在应用程序的 `AppServiceProvider` 类的 `boot` 方法中注册 `hydrated` 回调：
 

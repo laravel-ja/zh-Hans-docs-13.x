@@ -284,7 +284,7 @@ $response = (new SalesCoach)->prompt('Analyze this sales transcript...', provide
 ]);
 ```
 
-当智能体应始终使用按需服务提供者时，你可以从智能体的 `provider` 方法返回该服务提供者。由于服务提供者会在使用智能体时重新构建，这种方法也很适合[队列](#queueing)中的智能体：
+当智能体应始终使用按需服务提供者时，你可以从智能体的 `provider` 方法返回该服务提供者。由于服务提供者会在使用智能体时重新构建，这种方法也很适合[队列化](#queueing)的智能体：
 
 ```php
 use Laravel\Ai\Ai;
@@ -334,7 +334,7 @@ Lab::Gemini;
 <a name="agents"></a>
 ## 智能体
 
-智能体是在 Laravel AI SDK 中与 AI 服务提供者交互的基本构建块。每个智能体都是一个专用的 PHP 类，封装了与大语言模型交互所需的指令、会话上下文、工具和输出架构。可以把智能体看作一个专门的助手——销售教练、文档分析器、支持机器人——你只需配置一次，即可在整个应用程序中按需向其发送提示。
+智能体是在 Laravel AI SDK 中与 AI 服务提供者交互的基本构建块。每个智能体都是一个专用的 PHP 类，封装了与大语言模型交互所需的指令、会话上下文、工具和输出 schema。可以把智能体看作一个专门的助手——销售教练、文档分析器、支持机器人——你只需配置一次，即可在整个应用程序中按需向其发送提示。
 
 你可以通过 `make:agent` Artisan 命令创建智能体：
 
@@ -344,7 +344,7 @@ php artisan make:agent SalesCoach
 php artisan make:agent SalesCoach --structured
 ```
 
-在生成的智能体类中，你可以定义系统提示 / 指令、消息上下文、可用工具和输出架构（如适用）：
+在生成的智能体类中，你可以定义系统提示 / 指令、消息上下文、可用工具和输出 schema（如适用）：
 
 ```php
 <?php
@@ -449,7 +449,7 @@ $response = (new SalesCoach)->prompt(
 <a name="raw-http-responses"></a>
 #### 原始 HTTP 响应
 
-文本生成智能体返回的每个响应都通过 `raw` 属性公开来自底层服务提供者 API 调用的原始 HTTP 响应。这使你可以访问不属于 AI SDK 通用响应的服务提供者特定信息——速率限制标头、请求 ID 或其他确切的负载字段：
+文本生成智能体返回的每个响应都通过 `raw` 属性公开来自底层服务提供者 API 调用的原始 HTTP 响应。这使你可以访问不属于 AI SDK 通用响应的服务提供者特定信息——速率限制标头、请求 ID 或其他确切的载荷字段：
 
 ```php
 $response = (new SalesCoach)->prompt('Analyze this sales transcript...');
@@ -502,7 +502,7 @@ public function messages(): iterable
 }
 ```
 
-如果你的智能体未实现 `Conversational` 接口，你可以使用 `withMessages` 方法为单次运行提供会话历史，例如由应用程序前端发布的历史记录：
+如果你的智能体未实现 `Conversational` 接口，你可以使用 `withMessages` 方法为单次运行提供会话历史，例如由应用程序前端提交的历史记录：
 
 ```php
 use Laravel\Ai\Messages\Message;
@@ -815,7 +815,7 @@ public function schema(JsonSchema $schema): array
 }
 ```
 
-如果某个值可能匹配多个架构之一，请使用 `anyOf` 方法：
+如果某个值可能匹配多个 schema 之一，请使用 `anyOf` 方法：
 
 ```php
 public function schema(JsonSchema $schema): array
@@ -1055,7 +1055,7 @@ foreach ($stream as $event) {
 );
 ```
 
-每个事件都按其类型进行广播，例如 `stream_start`、`text_delta`、`tool_call`、`tool_result` 和 `stream_end`。服务提供者返回的错误始终以 `error` 广播，服务提供者自己的错误代码可在负载的 `type` 键中获取。当队列广播失败时，会广播 `stream_failed` 事件，以便你的前端停止等待响应。由于这些是[自定义广播名称](/docs/{{version}}/broadcasting#broadcast-name)，在使用 [Laravel Echo 监听](/docs/{{version}}/broadcasting#listening-for-events)时，应该为它们加上 `.` 前缀：
+每个事件都按其类型进行广播，例如 `stream_start`、`text_delta`、`tool_call`、`tool_result` 和 `stream_end`。服务提供者返回的错误始终以 `error` 广播，服务提供者自己的错误代码可在载荷的 `type` 键中获取。当队列广播失败时，会广播 `stream_failed` 事件，以便你的前端停止等待响应。由于这些是[自定义广播名称](/docs/{{version}}/broadcasting#broadcast-name)，在使用 [Laravel Echo 监听](/docs/{{version}}/broadcasting#listening-for-events)时，应该为它们加上 `.` 前缀：
 
 ```js
 Echo.channel('channel-name')
@@ -1195,7 +1195,7 @@ public function tools(): iterable
 <a name="runtime-tool-overrides"></a>
 #### 运行时工具覆盖
 
-`withTools` 方法可用于替换智能体实例声明的工具。这对于按租户或按功能开关配置的工具集很有用：
+`withTools` 方法可用于替换智能体实例声明的工具。这对于按租户或按功能标志配置的工具集很有用：
 
 ```php
 $response = (new SupportAgent)
@@ -1214,7 +1214,7 @@ $response = (new SupportAgent)
 <a name="validating-tool-arguments"></a>
 #### 验证工具参数
 
-尽管工具的结构定义约束了模型可以提供的参数，你仍可以使用请求的 `validate` 方法验证传入的参数：
+尽管工具的 schema 约束了模型可以提供的参数，你仍可以使用请求的 `validate` 方法验证传入的参数：
 
 ```php
 public function handle(Request $request): Stringable|string
@@ -1255,7 +1255,7 @@ class SupportAgent implements Agent, HasTools
 <a name="handling-tool-failures"></a>
 #### 处理工具失败
 
-当工具抛出异常时，智能体的运行会继续。该异常会报告给应用程序的异常处理器，派发一个 `ToolFailed` [事件](#events)，并将失败作为工具的结果传递给模型，让模型能够解释出错原因或尝试其他方法。例如，如果某个工具抛出的异常消息为“订单 1234 已无法退款。”，则模型会收到：
+当工具抛出异常时，智能体的运行会继续。该异常会报告给应用程序的异常处理器，分发一个 `ToolFailed` [事件](#events)，并将失败作为工具的结果传递给模型，让模型能够解释出错原因或尝试其他方法。例如，如果某个工具抛出的异常消息为“订单 1234 已无法退款。”，则模型会收到：
 
 ```text
 The tool call failed: Order 1234 can no longer be refunded.
@@ -1316,7 +1316,7 @@ public function tools(): iterable
 }
 ```
 
-你可以使用 `withDescription` 方法自定义工具的说明：
+你可以使用 `withDescription` 方法自定义工具的描述：
 
 ```php
 SimilaritySearch::usingModel(Document::class, 'embedding')
@@ -1721,7 +1721,7 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
 }
 ```
 
-如果子智能体未实现 `CanActAsTool`，Laravel 将使用智能体类的基类名作为工具名称，并使用通用描述，要求父智能体传递清晰、自包含的任务描述。每次子智能体调用都在隔离环境中运行，不会接收父智能体的会话历史。
+如果子智能体未实现 `CanActAsTool`，Laravel 将使用智能体不含命名空间的类名作为工具名称，并使用通用描述，要求父智能体传递清晰、自包含的任务描述。每次子智能体调用都在隔离环境中运行，不会接收父智能体的会话历史。
 
 > [!WARNING]
 > 子智能体目前不支持需要[人工审批](#human-tool-approval)的工具。如果子智能体的工具需要审批，子智能体会暂停。但是，父智能体会收到正常的工具结果并继续运行，而不会通知你的应用程序有待处理的审批。请在顶层智能体上注册需要审批的工具。
@@ -2013,7 +2013,7 @@ class ComplexReasoner implements Agent
 <a name="provider-options"></a>
 ### 服务提供者选项
 
-如果你的智能体需要传递服务提供者特定选项（例如 OpenAI 的推理强度或惩罚设置），请实现 `HasProviderOptions` 契约并定义 `providerOptions` 方法：
+如果你的智能体需要传递特定于服务提供者的选项（例如 OpenAI 的推理强度或惩罚设置），请实现 `HasProviderOptions` 契约并定义 `providerOptions` 方法：
 
 ```php
 <?php
@@ -2112,7 +2112,7 @@ class SalesCoach implements Agent
 }
 ```
 
-如果你的指令在每个请求中都会变化（例如其中嵌入了当前日期），请仅使用 `CacheToolDefinitions`。缓存每个请求都会变化的前缀会在每次创建新的缓存条目，因此你需要为写入缓存付费却永远无法复用。
+如果你的指令在每个请求中都会变化（例如其中嵌入了当前日期），请仅使用 `CacheToolDefinitions`。缓存每个请求都会变化的前缀会在每次请求时都创建新的缓存条目，因此你需要为写入缓存付费却永远无法复用。
 
 不支持这些属性的服务提供者会忽略它们，因此智能体在使用[故障转移](#failover)时可以安全地声明它们。
 
@@ -2125,7 +2125,7 @@ class SalesCoach implements Agent
 
 或者，可以通过顶层 `cache_control` [服务提供者选项](#provider-options)启用 Anthropic 的自动缓存。这会在请求的最后一个块之后放置单个断点，因此断点会随着会话增长而前移，每一轮都会从缓存中读取之前的轮次。这两种机制可以结合使用。
 
-`CacheMessages` 属性是自动缓存的属性版做法。它会在最后一条消息之后放置断点，让断点随着对话增长而前移，并接受可选的 `'1h'` TTL。`anthropic`、`bedrock` 和 `openrouter` 服务提供者都支持它：
+`CacheMessages` 属性是自动缓存的属性版做法。它会在最后一条消息之后放置断点，让断点随着会话增长而前移，并接受可选的 `'1h'` TTL。`anthropic`、`bedrock` 和 `openrouter` 服务提供者都支持它：
 
 ```php
 use Laravel\Ai\Attributes\CacheMessages;
@@ -2150,7 +2150,7 @@ class SalesCoach implements Agent
 ## 人工工具审批
 
 > [!WARNING]
-> 工具审批要求在恢复运行时暂停轮次的历史记录可用。你应该使用 `Conversational` 智能体（例如使用 `RemembersConversations` trait 的智能体），或使用 [`withMessages` 方法](#conversation-context)从应用程序前端提供历史记录。两者都不做的智能体在工具暂停时会抛出 `ApprovalNotResumableException`。
+> 工具审批要求在恢复运行时能够获取到暂停轮次的历史记录。你应该使用 `Conversational` 智能体（例如使用 `RemembersConversations` trait 的智能体），或使用 [`withMessages` 方法](#conversation-context)从应用程序前端提供历史记录。两者都不做的智能体在工具暂停时会抛出 `ApprovalNotResumableException`。
 
 执行敏感或不可逆操作的工具可能需要在执行前获得人工审批。要使工具可审批，请实现 `Approvable` 契约并使用 `InteractsWithApprovals` trait。可审批的工具默认需要审批：
 
@@ -2263,7 +2263,7 @@ $response = (new FileAssistant)
 > [!WARNING]
 > 暂停的轮次是通过其会话和待处理的工具调用进行匹配的，而不是通过暂停它们的参与者。因此，你的应用程序应在恢复会话之前授权对该会话的访问，如[完整审批流程](#complete-approval-flow)所示，或使用会话存储的 `conversationBelongsTo` 方法验证访问权限。
 
-布尔值 `true` 和 `false` 可用作批准和拒绝的简写。每个待处理的工具调用都必须收到一个决定。未知、缺失或之前已解析的工具调用 ID 会导致抛出 `ApprovalMismatchException`。你可以使用 `approveRemaining` 或 `rejectRemaining` 方法为没有显式决定的调用提供默认值：
+布尔值 `true` 和 `false` 可用作批准和拒绝的简写。每个待处理的工具调用都必须收到一个决定。未知、缺失或之前已处理过的工具调用 ID 会导致抛出 `ApprovalMismatchException`。你可以使用 `approveRemaining` 或 `rejectRemaining` 方法为没有显式决定的调用提供默认值：
 
 ```php
 $decisions = Decisions::from([
@@ -2281,7 +2281,7 @@ $response = (new FileAssistant)
 
 在流式传输和广播期间，暂停由 `tool_approval_request` 事件表示。使用 [Vercel AI SDK 流协议](#stream-protocols)时，审批请求和结果使用该协议原生的工具审批部分发出，而 Agent User Interaction 协议将它们报告为中断。
 
-使用任一协议的客户端都会将其决定与其余会话一起发布，因此可以将[聊天请求](#frontend-integration)直接传递给智能体：
+使用任一协议的客户端都会将其决定与会话的其余内容一起提交，因此可以将[聊天请求](#frontend-integration)直接传递给智能体：
 
 ```php
 $chat = Vercel::chat($request);
@@ -2294,9 +2294,9 @@ return (new FileAssistant)
 
 当暂停的轮次恢复时，恢复的步骤会合并到该轮次中，因此每个轮次都存储为单条助手消息。响应的 `assistantMessageId` 包含已暂停消息的 ID，并且该消息的用量包括暂停和恢复两部分。
 
-对于队列中的智能体，生成的响应会传递给 `then` 回调，Laravel 还会派发一个 `ToolApprovalRequested` 事件。
+对于队列中的智能体，生成的响应会传递给 `then` 回调，Laravel 还会分发一个 `ToolApprovalRequested` 事件。
 
-Laravel 会在要求模型继续之前存储已批准工具的结果。如果此时生成失败，审批已经解析完成。请使用普通的文本提示继续会话，而不是再次提交相同的审批决定。
+Laravel 会在要求模型继续之前存储已批准工具的结果。如果此时生成失败，审批已经处理完毕。请使用普通的文本提示继续会话，而不是再次提交相同的审批决定。
 
 <a name="complete-approval-flow"></a>
 ### 完整审批流程
@@ -2374,7 +2374,7 @@ $image = Image::of('A donut sitting on the kitchen counter')->generate();
 $rawContent = (string) $image;
 ```
 
-`square`、`portrait` 和 `landscape` 方法可用于控制图像的宽高比，而 `quality` 方法可用于指导模型的最终图像质量（`high`、`medium`、`low`）。`timeout` 方法可用于指定 HTTP 超时时间（秒）：
+`square`、`portrait` 和 `landscape` 方法可用于控制图像的宽高比，而 `quality` 方法可用于引导模型确定最终图像质量（`high`、`medium`、`low`）。`timeout` 方法可用于指定 HTTP 超时时间（秒）：
 
 ```php
 use Laravel\Ai\Image;
@@ -2475,7 +2475,7 @@ $audio = Audio::of('I love coding with Laravel.')
     ->generate();
 ```
 
-同样，`instructions` 方法可用于动态指导模型生成音频应听起来如何：
+同样，`instructions` 方法可用于动态指导模型生成的音频应当听起来如何：
 
 ```php
 $audio = Audio::of('I love coding with Laravel.')
@@ -2740,7 +2740,7 @@ $documents = Document::query()
 
 启用缓存后，嵌入会被缓存 30 天。缓存键基于服务提供者、模型、维度和输入内容，确保相同请求返回缓存结果，而不同配置生成新的嵌入。
 
-默认情况下，每个输入的嵌入都缓存在自己的键下，因此即使输入集合或其顺序发生变化，后续请求仍可命中之前见过的输入的缓存。要改为在单个键下缓存整个输入集合，请将 `ai.caching.embeddings.individually` 配置选项设置为 `false`。
+默认情况下，每个输入的嵌入都缓存在各自的键下，因此即使输入集合或其顺序发生变化，后续请求仍可命中之前见过的输入的缓存。要改为在单个键下缓存整个输入集合，请将 `ai.caching.embeddings.individually` 配置选项设置为 `false`。
 
 即使全局缓存已禁用，你也可以使用 `cache` 方法为特定请求启用缓存：
 
@@ -2835,7 +2835,7 @@ $reranked = $posts->rerank(
 ## 分类
 
 > [!WARNING]
-> 分类目前属于实验性功能，其 API 可能会在 AI SDK 的未来次要版本中发生变化。
+> 分类目前属于实验性功能，其 API 可能会在 AI SDK 未来的小版本中发生变化。
 
 分类允许你针对给定的字符串或数据数组提出一组固定的问题，并为每个问题获得带概率的类型化答案，而不是自由格式的文本。这对于路由、审核和评分很有用，因为你需要将答案与阈值进行比较，或在测试中对其进行断言。
 
@@ -2874,7 +2874,7 @@ $result['urgent']->probability;             // 0.94
 $result['urgent']->isTrue(threshold: 0.8);  // true
 ```
 
-`Choice` 问题返回给定选项之一以及每个选项的概率。`confidence` 属性表示服务提供者在一整组概率上的确定程度，当服务提供者无法衡量时为 `null`：
+`Choice` 问题返回给定选项之一以及每个选项的概率。`confidence` 属性表示服务提供者对所有概率的整体确定程度，当服务提供者无法衡量时为 `null`：
 
 ```php
 $result['department']->choice;                      // 'technical'
@@ -2954,9 +2954,9 @@ $spam = Str::of($message)->decide('Is this spam?', criteria: [
 <a name="choosing-from-collections"></a>
 ### 从集合中选择
 
-要从选项列表中快速选择单个项目，你可以使用 Laravel `Collection` 类上的 `decide` 方法。该方法接受一个问题以及要分类的文本，并从集合中返回所选项目。
+要从选项列表中快速选择其中一项，你可以使用 Laravel `Collection` 类上的 `decide` 方法。该方法接受一个问题以及要分类的文本，并从集合中返回所选的项。
 
-字符串和枚举集合可以直接使用，而其他项目应使用 `by` 参数进行命名。你还可以通过 `describe` 参数提供字段、字段数组或闭包，以便为模型提供有关每个选项的更多细节：
+字符串和枚举集合可以直接使用，而其他项应使用 `by` 参数进行命名。你还可以通过 `describe` 参数提供字段、字段数组或闭包，以便为模型提供有关每个选项的更多细节：
 
 ```php
 $department = collect(['billing', 'technical', 'sales'])
@@ -2973,7 +2973,7 @@ $department = Department::all()->decide(
 );
 ```
 
-通过 `describe` 参数定义的描述充当模型用来确定文本是否匹配该选项的标准，这在仅凭选项名称有歧义时很有帮助。当向 `describe` 参数提供闭包时，它会接收每个项目，并应返回描述该项的字符串或数组：
+通过 `describe` 参数定义的描述充当模型用来确定文本是否匹配该选项的标准，这在仅凭选项名称有歧义时很有帮助。当向 `describe` 参数提供闭包时，它会接收每个项，并应返回描述该项的字符串或数组：
 
 ```php
 $priority = collect(Priority::cases())->decide(
@@ -2995,7 +2995,7 @@ $department = collect([
 <a name="files"></a>
 ## 文件
 
-`Laravel\Ai\Files` 类或各个文件类可用于将文件存储在你的 AI 服务提供者处，以便稍后在会话中使用。这对于大型文档或你希望多次引用而无需重新上传的文件很有用：
+`Laravel\Ai\Files` 类或各个文件类可用于将文件存储在你的 AI 提供者处，以便稍后在会话中使用。这对于大型文档或你希望多次引用而无需重新上传的文件很有用：
 
 ```php
 use Laravel\Ai\Files\Document;
@@ -3202,7 +3202,7 @@ $document->fileId;
 
 > **注意：** 通常，在将之前存储的文件添加到向量存储时，返回的文档 ID 会与文件先前分配的 ID 相匹配；但是，某些向量存储服务提供者可能会返回一个新的、不同的“文档 ID”。因此，建议你始终将两个 ID 都存储在数据库中，以备将来参考。
 
-向 Gemini 存储添加文件时，Laravel 会等待导入完成，以便在调用返回后文档即可被搜索。如果导入失败或超过五分钟，将抛出 `Laravel\Ai\Exceptions\AiException`，因此你可能希望从[队列任务](/docs/{{version}}/queues)添加 Gemini 文件。
+向 Gemini 存储添加文件时，Laravel 会等待导入完成，以便在调用返回后文档即可被搜索。如果导入失败或超过五分钟，将抛出 `Laravel\Ai\Exceptions\AiException`，因此你可能希望在[队列任务](/docs/{{version}}/queues)中添加 Gemini 文件。
 
 在向存储添加文件时，你可以附带元数据。之后在使用[文件搜索服务提供者工具](#file-search)时，可以使用这些元数据筛选搜索结果：
 
@@ -3291,7 +3291,7 @@ $response->usage->uncachedInputTokens(); // Input tokens that were neither read 
 
 <div class="overflow-auto">
 
-| 功能 | 用量对象 | 增加 |
+| 功能 | 用量对象 | 新增内容 |
 |---|---|---|
 | 文本、分类 | `TextUsage` | 缓存读取、缓存写入和推理令牌 |
 | 图像 | `ImageUsage` | `imageInputTokens` 和 `imageOutputTokens` |
@@ -3315,7 +3315,7 @@ Transcription::fromPath('/home/laravel/meeting.mp3')->generate()->usage->audioSe
 <a name="failover"></a>
 ## 故障转移
 
-在发送提示或生成其他媒体时，你可以提供服务者 / 模型数组，以便在主服务提供者遇到服务中断或速率限制时自动故障转移到备用服务提供者 / 模型：
+在发送提示或生成其他媒体时，你可以提供服务提供者 / 模型数组，以便在主服务提供者遇到服务中断或速率限制时自动故障转移到备用服务提供者 / 模型：
 
 ```php
 use App\Ai\Agents\SalesCoach;
@@ -3331,9 +3331,9 @@ $image = Image::of('A donut sitting on the kitchen counter')
     ->generate(provider: [Lab::Gemini, Lab::xAI]);
 ```
 
-仅当抛出 `FailoverableException` 时才会进行故障转移——例如速率限制（`RateLimitedException`）、服务提供者过载或不可用（`ProviderOverloadedException`），或额度不足（`InsufficientCreditsException`）。普通错误（例如验证错误或错误请求错误）不会触发故障转移。
+仅当抛出 `FailoverableException` 时才会进行故障转移——例如速率限制（`RateLimitedException`）、服务提供者过载或不可用（`ProviderOverloadedException`），或额度不足（`InsufficientCreditsException`）。普通错误（例如验证错误或错误请求）不会触发故障转移。
 
-当你传递纯服务提供者列表（例如 `[Lab::OpenAI, Lab::Anthropic]`）时，每个服务提供者使用其默认模型。要为故障转移链中的每个服务提供者指定特定模型，请传递一个以服务提供者为键的关联数组，使用 `Lab` 枚举的 `value` 作为键（枚举用例不能直接用作 PHP 数组键）：
+当你传递纯服务提供者列表（例如 `[Lab::OpenAI, Lab::Anthropic]`）时，每个服务提供者使用其默认模型。要为故障转移链中的每个服务提供者指定特定模型，请传递一个以服务提供者为键的关联数组，使用 `Lab` 枚举的 `value` 作为键（枚举项不能直接用作 PHP 数组键）：
 
 ```php
 use Laravel\Ai\Enums\Lab;
@@ -3350,7 +3350,7 @@ $response = (new SalesCoach)->prompt(
 <a name="testing"></a>
 ## 测试
 
-伪造队列中的图像、音频、转录或嵌入生成时，队列生成上注册的任何 `then` 回调都会以伪造的响应被调用，使你可以测试回调中包含的逻辑。如果你希望不调用这些回调，也可以使用 `Queue::fake()` 伪造队列。
+伪造队列中的图像、音频、转录或嵌入生成时，队列生成上注册的任何 `then` 回调都会以伪造的响应作为参数被调用，使你可以测试回调中包含的逻辑。如果你希望不调用这些回调，也可以使用 `Queue::fake()` 伪造队列。
 
 <a name="testing-agents"></a>
 ### 智能体
@@ -3423,7 +3423,7 @@ foreach ($response as $event) {
 $response->reasoning; // 'They asked about pricing.'
 ```
 
-> **注意：** 当对返回结构化输出的智能体调用 `Agent::fake()` 且未显式提供伪造输出时，Laravel 会自动生成与智能体定义的输出架构匹配的伪造数据。
+> **注意：** 当对返回结构化输出的智能体调用 `Agent::fake()` 且未显式提供伪造输出时，Laravel 会自动生成与智能体定义的输出 schema 匹配的伪造数据。
 
 提示智能体后，你可以对收到的提示进行断言：
 
@@ -3443,7 +3443,7 @@ SalesCoach::assertNotPrompted('Missing prompt');
 SalesCoach::assertNeverPrompted();
 ```
 
-断言审批继续时，你可以检查提示的审批决定：
+断言审批的继续操作时，你可以检查提示的审批决定：
 
 ```php
 use Laravel\Ai\Approvals\Decisions;
@@ -3761,7 +3761,7 @@ Reranking::assertNothingReranked();
 <a name="testing-classification"></a>
 ### 分类
 
-可以通过在 `Classification` 类上调用 `fake` 方法来伪造分类。如果未提供自定义响应，Laravel 将自动生成与每个问题的形状相匹配的答案：
+可以通过在 `Classification` 类上调用 `fake` 方法来伪造分类。如果未提供自定义响应，Laravel 将自动生成与每个问题的结构相匹配的答案：
 
 ```php
 use Laravel\Ai\Classification;
@@ -3790,7 +3790,7 @@ Classification::fake(fn (ClassificationPrompt $prompt) => [
 ]);
 ```
 
-伪造响应中省略的问题仍会收到生成的答案，因此你的测试只需提供它们要断言的那些答案。
+伪造响应中省略的问题仍会收到生成的答案，因此你的测试只需提供需要断言的答案。
 
 分类后，你可以对执行的操作进行断言：
 
@@ -3937,7 +3937,7 @@ $documents = Stores::get('store_id')->documents();
 <a name="events"></a>
 ## 事件
 
-Laravel AI SDK 会派发各种[事件](/docs/{{version}}/events)，包括：
+Laravel AI SDK 会分发各种[事件](/docs/{{version}}/events)，包括：
 
 - `AddingFileToStore`
 - `AddingFileToStoreFailed`

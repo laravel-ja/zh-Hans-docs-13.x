@@ -28,7 +28,7 @@ Laravel 围绕 [Symfony Process 组件](https://symfony.com/doc/current/componen
 <a name="invoking-processes"></a>
 ## 调用进程
 
-要调用进程，你可以使用 `Process` 门面提供的 `run` 和 `start` 方法。`run` 方法会调用进程并等待进程执行完毕，而 `start` 方法用于异步执行进程。我们将在本文档中考察这两种方式。首先，让我们考察如何调用一个基本的同步进程并检查其结果：
+要调用进程，你可以使用 `Process` 门面提供的 `run` 和 `start` 方法。`run` 方法会调用进程并等待进程执行完毕，而 `start` 方法用于异步执行进程。我们将在本文档中介绍这两种方式。首先，让我们看看如何调用一个基本的同步进程并检查其结果：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -117,7 +117,7 @@ $result = Process::timeout(60)->idleTimeout(30)->run('bash import.sh');
 <a name="environment-variables"></a>
 #### 环境变量
 
-可以通过 `env` 方法向进程提供环境变量。被调用的进程还会继承你系统定义的所有环境变量：
+可以通过 `env` 方法向进程提供环境变量。被调用的进程还会继承你的系统定义的所有环境变量：
 
 ```php
 $result = Process::forever()
@@ -178,7 +178,7 @@ if (Process::run('ls -la')->seeInOutput('laravel')) {
 <a name="disabling-process-output"></a>
 #### 禁用进程输出
 
-如果你的进程正在写入你不感兴趣的大量输出，可以通过完全禁用输出获取来节省内存。要做到这一点，请在构建进程时调用 `quietly` 方法：
+如果你的进程会输出大量你不感兴趣的内容，可以通过完全禁用输出获取来节省内存。要做到这一点，请在构建进程时调用 `quietly` 方法：
 
 ```php
 use Illuminate\Support\Facades\Process;
@@ -189,7 +189,7 @@ $result = Process::quietly()->run('bash import.sh');
 <a name="process-pipelines"></a>
 ### 管道
 
-有时，你可能希望将一个进程的输出作为另一个进程的输入。这通常被称为将进程的输出“管道”到另一个进程。`Process` 门面提供的 `pipe` 方法使这件事变得容易。`pipe` 方法会同步执行管道中的进程，并返回管道中最后一个进程的进程结果：
+有时，你可能希望将一个进程的输出作为另一个进程的输入。这通常被称为将一个进程的输出通过管道传输到另一个进程。`Process` 门面提供的 `pipe` 方法使这件事变得容易。`pipe` 方法会同步执行管道中的进程，并返回管道中最后一个进程的进程结果：
 
 ```php
 use Illuminate\Process\Pipe;
@@ -225,7 +225,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 });
 ```
 
-Laravel 还允许你通过 `as` 方法为管道中的每个进程分配字符串键。这个键也会被传递给提供给 `pipe` 方法的输出闭包，从而让你可以确定输出属于哪个进程：
+Laravel 还允许你通过 `as` 方法为管道中的每个进程分配字符串键。这个键也会被传递给 `pipe` 方法接收的输出闭包，从而让你可以确定输出属于哪个进程：
 
 ```php
 $result = Process::pipe(function (Pipe $pipe) {
@@ -239,7 +239,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 <a name="asynchronous-processes"></a>
 ## 异步进程
 
-虽然 `run` 方法会同步调用进程，但 `start` 方法可用于异步调用进程。这允许你的应用程序在进程于后台运行的同时继续执行其他任务。一旦调用了进程，你可以使用 `running` 方法判断进程是否仍在运行：
+虽然 `run` 方法会同步调用进程，但 `start` 方法可用于异步调用进程。这允许你的应用程序在进程后台运行的同时继续执行其他任务。一旦调用了进程，你可以使用 `running` 方法判断进程是否仍在运行：
 
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
@@ -334,7 +334,7 @@ while ($process->running()) {
 <a name="concurrent-processes"></a>
 ## 并发进程
 
-Laravel 还让管理一组并发的异步进程变得轻而易举，使你可以轻松地同时执行许多任务。要开始使用，请调用 `pool` 方法，它接受一个闭包，该闭包会接收 `Illuminate\Process\Pool` 的实例。
+Laravel 还让管理并发的异步进程池变得轻而易举，使你可以轻松地同时执行许多任务。要开始使用，请调用 `pool` 方法，它接受一个闭包，该闭包会接收 `Illuminate\Process\Pool` 的实例。
 
 在此闭包中，你可以定义属于该进程池的进程。一旦通过 `start` 方法启动进程池，你就可以通过 `running` 方法访问正在运行的进程的[集合](/docs/{{version}}/collections)：
 
@@ -380,7 +380,7 @@ echo $first->output();
 <a name="naming-pool-processes"></a>
 ### 为进程池中的进程命名
 
-通过数字键访问进程池结果不太具有表现力；因此，Laravel 允许你通过 `as` 方法为进程池中的每个进程分配字符串键。这个键也会被传递给提供给 `start` 方法的闭包，从而让你可以确定输出属于哪个进程：
+通过数字键访问进程池结果不太具有表现力；因此，Laravel 允许你通过 `as` 方法为进程池中的每个进程分配字符串键。这个键也会被传递给 `start` 方法接收的闭包，从而让你可以确定输出属于哪个进程：
 
 ```php
 $pool = Process::pool(function (Pool $pool) {
@@ -502,7 +502,7 @@ Process::fake([
 <a name="faking-specific-processes"></a>
 ### 伪造特定进程
 
-如你在之前的示例中可能已经注意到的，`Process` 门面允许你通过向 `fake` 方法传递数组来为每个进程指定不同的伪造结果。
+你可能已经在之前的示例中注意到，`Process` 门面允许你通过向 `fake` 方法传递数组来为每个进程指定不同的伪造结果。
 
 数组的键应表示你希望伪造的命令模式及其关联的结果。`*` 字符可用作通配符。任何未被伪造的进程命令都将被实际调用。你可以使用 `Process` 门面的 `result` 方法为这些命令构建存根 / 伪造结果：
 
@@ -593,7 +593,7 @@ use Illuminate\Support\Facades\Process;
 Process::assertRan('ls -la');
 ```
 
-当进程使用参数数组被调用时，你可以将相同的数组传递给该断言：
+当进程以参数数组的形式被调用时，你可以将相同的数组传递给该断言：
 
 ```php
 Process::assertRan(['php', 'artisan', 'migrate']);

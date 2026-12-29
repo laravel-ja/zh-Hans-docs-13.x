@@ -459,7 +459,7 @@ class SendShipmentNotification implements ShouldQueue
 
 当在数据库事务中分发队列化监听器时，它们可能会在数据库事务提交之前就被队列处理。发生这种情况时，你在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务中创建的任何模型或数据库记录在数据库中可能并不存在。如果你的监听器依赖于这些模型，那么在处理分发该队列化监听器的任务时可能会发生意外错误。
 
-如果你的队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以通过在监听器类上实现 `ShouldQueueAfterCommit` 接口来表明某个特定的队列化监听器应在所有打开的数据库事务提交后才被分发：
+如果你的队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以通过在监听器类上实现 `ShouldQueueAfterCommit` 接口来表明某个特定的队列化监听器应在所有未提交的数据库事务提交后才被分发：
 
 ```php
 <?php
@@ -481,7 +481,7 @@ class SendShipmentNotification implements ShouldQueueAfterCommit
 <a name="queued-listener-middleware"></a>
 ### 队列化监听器中间件
 
-队列化监听器还可以利用[任务中间件](/docs/{{version}}/queues#job-middleware)。任务中间件允许你在队列化监听器的执行周围包装自定义逻辑，从而减少监听器本身的样板代码。创建任务中间件后，可以通过从监听器的 `middleware` 方法返回它们来将其附加到监听器：
+队列化监听器还可以利用[任务中间件](/docs/{{version}}/queues#job-middleware)。任务中间件允许你用自定义逻辑包裹队列化监听器的执行，从而减少监听器本身的样板代码。创建任务中间件后，可以通过从监听器的 `middleware` 方法返回它们来将其附加到监听器：
 
 ```php
 <?php
@@ -538,7 +538,7 @@ class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 ### 唯一事件监听器
 
 > [!WARNING]
-> 唯一监听器需要支持[锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动。目前，`memcached`、`redis`、`dynamodb`、`database`、`file` 和 `array` 缓存驱动支持原子锁。
+> 唯一监听器需要支持[锁](/docs/{{version}}/cache#atomic-locks)的缓存驱动程序。目前，`memcached`、`redis`、`dynamodb`、`database`、`file` 和 `array` 缓存驱动程序支持原子锁。
 
 有时，你可能希望确保在任意时刻队列中只有一个特定监听器的实例。你可以通过在监听器类上实现 `ShouldBeUnique` 接口来做到这一点：
 
@@ -605,7 +605,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 <a name="keeping-listeners-unique-until-processing-begins"></a>
 #### 保持监听器唯一直到开始处理
 
-默认情况下，唯一监听器在监听器完成处理或失败所有重试尝试后才会“解锁”。不过，有些情况下你可能希望监听器在处理之前立即解锁。为此，你的监听器应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
+默认情况下，唯一监听器会在完成处理或所有重试均失败后才被“解锁”。不过，有些情况下你可能希望监听器在处理之前立即解锁。为此，你的监听器应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
 
 ```php
 <?php
@@ -625,7 +625,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 <a name="unique-listener-locks"></a>
 #### 唯一监听器锁
 
-在幕后，当分发一个 `ShouldBeUnique` 监听器时，Laravel 会尝试使用 `uniqueId` 键获取一个[锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则监听器不会被分发。该锁在监听器完成处理或失败所有重试尝试时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果你希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
+在幕后，当分发一个 `ShouldBeUnique` 监听器时，Laravel 会尝试使用 `uniqueId` 键获取一个[锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则监听器不会被分发。该锁会在监听器完成处理或所有重试均失败时释放。默认情况下，Laravel 会使用默认缓存驱动程序来获取此锁。不过，如果你希望使用其他驱动程序来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动程序：
 
 ```php
 <?php
@@ -690,7 +690,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 
 在上面的示例中，在 `30` 秒内为同一产品重复分发 `ProductUpdated` 事件会对该监听器进行防抖，从而只处理最新的事件。不同的防抖 ID 会被独立处理。
 
-如果你想限制频繁分发的事件可以将监听器推迟多久，可以向 `DebounceFor` 属性提供 `maxWait` 参数：
+如果你想限制频繁分发的事件最多能将监听器推迟多久，可以向 `DebounceFor` 属性提供 `maxWait` 参数：
 
 ```php
 #[DebounceFor(30, maxWait: 120)]
@@ -700,7 +700,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 }
 ```
 
-你可以通过在监听器上定义 `debounceVia` 方法来自定义用于防抖跟踪的缓存存储。该方法接收事件实例，并应返回一个缓存仓库：
+你可以通过在监听器上定义 `debounceVia` 方法来自定义用于防抖跟踪的缓存存储。该方法接收事件实例，并应返回一个缓存仓储对象：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -840,7 +840,7 @@ public function backoff(OrderShipped $event): int
 }
 ```
 
-通过从 `backoff` 方法返回一个退避值数组，你可以轻松配置“指数”退避。在这个示例中，第一次重试的重试延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，如果还有剩余的尝试次数，之后每次重试都为 10 秒：
+通过从 `backoff` 方法返回一个退避值数组，你可以轻松配置“指数”退避。在这个示例中，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，如果还有剩余的尝试次数，之后每次重试都为 10 秒：
 
 ```php
 /**

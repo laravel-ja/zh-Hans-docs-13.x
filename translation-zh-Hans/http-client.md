@@ -348,7 +348,7 @@ $response->onError(callable $callback);
 <a name="throwing-exceptions"></a>
 #### 抛出异常
 
-如果你拥有一个响应实例，并希望在响应状态码表示客户端或服务器错误时抛出 `Illuminate\Http\Client\RequestException` 实例，可以使用 `throw` 或 `throwIf` 方法：
+如果你有一个响应实例，并希望在响应状态码表示客户端或服务器错误时抛出 `Illuminate\Http\Client\RequestException` 实例，可以使用 `throw` 或 `throwIf` 方法：
 
 ```php
 use Illuminate\Http\Client\Response;
@@ -636,7 +636,7 @@ $responses = Http::batch(fn (Batch $batch) => [
 <a name="inspecting-batches"></a>
 #### 检查批次
 
-传递给批次完成回调的 `Illuminate\Http\Client\Batch` 实例提供了多种属性和方法，帮助你与给定的一批请求进行交互并检查它：
+传递给批次完成回调的 `Illuminate\Http\Client\Batch` 实例提供了多种属性和方法，帮助你操作和检查给定的请求批次：
 
 ```php
 // The number of requests assigned to the batch...
@@ -660,7 +660,7 @@ $batch->hasFailures();
 <a name="deferring-batches"></a>
 #### 延迟批次
 
-调用 `defer` 方法时，请求批次不会立即执行。相反，Laravel 会在当前应用请求的 HTTP 响应发送给用户之后执行该批次，从而让你的应用感觉快速且响应灵敏：
+调用 `defer` 方法时，请求批次不会立即执行。相反，Laravel 会在当前应用请求的 HTTP 响应发送给用户之后执行该批次，从而让你的应用保持快速响应：
 
 ```php
 use Illuminate\Http\Client\Batch;
@@ -762,7 +762,7 @@ Http::fake([
 <a name="faking-connection-exceptions"></a>
 #### 伪造异常
 
-有时，你可能需要测试当 HTTP 客户端在尝试发起请求时遇到 `Illuminate\Http\Client\ConnectionException` 时应用程序的行为。你可以使用 `failedConnection` 方法指示 HTTP 客户端抛出连接异常：
+有时，你可能需要测试 HTTP 客户端在尝试发起请求时遇到 `Illuminate\Http\Client\ConnectionException` 的情况下应用程序的行为。你可以使用 `failedConnection` 方法指示 HTTP 客户端抛出连接异常：
 
 ```php
 Http::fake([
@@ -893,7 +893,7 @@ Http::assertNothingSent();
 <a name="recording-requests-and-responses"></a>
 #### 记录请求 / 响应
 
-你可以使用 `recorded` 方法收集所有请求及其对应的响应。`recorded` 方法返回一个数组集合，其中包含 `Illuminate\Http\Client\Request` 和 `Illuminate\Http\Client\Response` 实例：
+你可以使用 `recorded` 方法收集所有请求及其对应的响应。`recorded` 方法返回一个由数组组成的集合，其中每个数组包含 `Illuminate\Http\Client\Request` 和 `Illuminate\Http\Client\Response` 实例：
 
 ```php
 Http::fake([
@@ -909,7 +909,7 @@ $recorded = Http::recorded();
 [$request, $response] = $recorded[0];
 ```
 
-此外，`recorded` 方法接受一个闭包，该闭包将接收 `Illuminate\Http\Client\Request` 和 `Illuminate\Http\Client\Response` 实例，可用于根据你的预期筛选请求 / 响应对：
+此外，`recorded` 方法接受一个闭包，该闭包将接收 `Illuminate\Http\Client\Request` 和 `Illuminate\Http\Client\Response` 实例，可用于根据你的预期筛选请求 / 响应配对：
 
 ```php
 use Illuminate\Http\Client\Request;

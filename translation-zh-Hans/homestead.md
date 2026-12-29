@@ -209,7 +209,7 @@ folders:
 > [!WARNING]
 > Windows 用户不应使用 `~/` 路径语法，而应使用项目的完整路径，例如 `C:\Users\user\Code\project1`。
 
-你应该始终将各个应用程序映射到各自的文件夹映射，而不是映射包含所有应用程序的单个大目录。当你映射一个文件夹时，虚拟机必须跟踪该文件夹中*每个*文件的所有磁盘 IO。如果文件夹中包含大量文件，你可能会遇到性能下降：
+你应该始终为各个应用程序分别建立文件夹映射，而不是映射一个包含所有应用程序的单个大目录。当你映射一个文件夹时，虚拟机必须跟踪该文件夹中*每个*文件的所有磁盘 IO。如果文件夹中包含大量文件，你可能会遇到性能下降：
 
 ```yaml
 folders:
@@ -234,7 +234,7 @@ folders:
 > [!WARNING]
 > 在 Windows 上使用 NFS 时，你应考虑安装 [vagrant-winnfsd](https://github.com/winnfsd/vagrant-winnfsd) 插件。该插件将为 Homestead 虚拟机中的文件和目录维护正确的用户/组权限。
 
-你还可以通过将它们列在 `options` 键下来传递 Vagrant 的 [同步文件夹](https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage) 所支持的任何选项：
+你也可以在 `options` 键下列出 Vagrant 的 [同步文件夹](https://developer.hashicorp.com/vagrant/docs/synced-folders/basic_usage) 所支持的任何选项：
 
 ```yaml
 folders:
@@ -381,7 +381,7 @@ features:
 <a name="mariadb"></a>
 #### MariaDB
 
-启用 MariaDB 将移除 MySQL 并安装 MariaDB。你的应用程序应使用 `mariadb` 数据库驱动，而不是 `mysql`：两者都能连接，但只有 `mariadb` 驱动会发出 MariaDB 特有的 SQL，例如向量距离查询。
+启用 MariaDB 将移除 MySQL 并安装 MariaDB。你的应用程序应使用 `mariadb` 数据库驱动，而不是 `mysql`：两者都能连接，但只有 `mariadb` 驱动会生成 MariaDB 特有的 SQL，例如向量距离查询。
 
 <a name="mongodb"></a>
 #### MongoDB
@@ -595,7 +595,7 @@ php8.2 artisan list
 php8.3 artisan list
 ```
 
-你可以通过在 Homestead 虚拟机内发出以下命令来更改 CLI 使用的默认 PHP 版本：
+你可以通过在 Homestead 虚拟机内执行以下命令来更改 CLI 使用的默认 PHP 版本：
 
 ```shell
 php56
@@ -613,7 +613,7 @@ php83
 <a name="connecting-to-databases"></a>
 ### 连接数据库
 
-开箱即用地为 MySQL 和 PostgreSQL 都配置了一个 `homestead` 数据库。要从宿主机的数据库客户端连接 MySQL 或 PostgreSQL 数据库，你应连接到 `127.0.0.1` 的 `33060` 端口（MySQL）或 `54320` 端口（PostgreSQL）。两个数据库的用户名和密码均为 `homestead` / `secret`。
+开箱即用时，MySQL 和 PostgreSQL 都已配置好一个 `homestead` 数据库。要从宿主机的数据库客户端连接 MySQL 或 PostgreSQL 数据库，你应连接到 `127.0.0.1` 的 `33060` 端口（MySQL）或 `54320` 端口（PostgreSQL）。两个数据库的用户名和密码均为 `homestead` / `secret`。
 
 > [!WARNING]
 > 从宿主机连接数据库时，你只应使用这些非标准端口。你的 Laravel 应用程序的 `database` 配置文件应使用默认的 3306 和 5432 端口，因为 Laravel 运行在虚拟机*内部*。
@@ -715,7 +715,7 @@ features:
 share homestead.test
 ```
 
-运行命令后，你会看到出现一个 Ngrok 屏幕，其中包含活动日志以及共享站点的可公开访问 URL。如果你想指定自定义区域、子域名或其他 Ngrok 运行时选项，可以将它们添加到你的 `share` 命令中：
+运行命令后，你会看到一个 Ngrok 屏幕，其中包含活动日志以及共享站点的可公开访问的 URL。如果你想指定自定义区域、子域名或其他 Ngrok 运行时选项，可以将它们添加到你的 `share` 命令中：
 
 ```shell
 share homestead.test -region=eu -subdomain=laravel
@@ -763,9 +763,9 @@ xphp /path/to/script
 <a name="profiling-applications-with-blackfire"></a>
 ### 使用 Blackfire 分析应用程序
 
-[Blackfire](https://blackfire.io/docs/introduction) 是一项用于分析 Web 请求和 CLI 应用程序的服务。它提供了一个交互式用户界面，以调用图和实时间线显示分析数据。它专为在开发、预发布和生产环境中使用而构建，对最终用户没有额外开销。此外，Blackfire 还提供对代码和 `php.ini` 配置设置的安全性、质量和性能检查。
+[Blackfire](https://blackfire.io/docs/introduction) 是一项用于分析 Web 请求和 CLI 应用程序的服务。它提供了一个交互式用户界面，以调用图和时间线显示分析数据。它专为在开发、预发布和生产环境中使用而构建，对最终用户没有额外开销。此外，Blackfire 还提供对代码和 `php.ini` 配置设置的安全性、质量和性能检查。
 
-[Blackfire Player](https://blackfire.io/docs/player/index) 是一个开源的 Web 爬取、Web 测试和 Web 抓取应用程序，可以与 Blackfire 协同工作以脚本化分析场景。
+[Blackfire Player](https://blackfire.io/docs/player/index) 是一个开源的 Web 爬取、Web 测试和 Web 抓取应用程序，可以与 Blackfire 协同工作，以脚本方式编排分析场景。
 
 要启用 Blackfire，请使用 Homestead 配置文件中的 "features" 设置：
 

@@ -185,7 +185,7 @@ class ExampleTest extends TestCase
 <a name="session-and-authentication"></a>
 ### 会话 / 认证
 
-Laravel 提供了几个在 HTTP 测试期间与会话交互的辅助方法。首先，你可以使用 `withSession` 方法将会话数据设置为给定数组。这对于在向你的应用程序发出请求之前用数据加载会话很有用：
+Laravel 提供了几个在 HTTP 测试期间与会话交互的辅助方法。首先，你可以使用 `withSession` 方法将会话数据设置为给定数组。这对于在向应用程序发出请求之前将数据加载到会话中很有用：
 
 ```php tab=Pest
 <?php
@@ -308,7 +308,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-或者，你可以使用 `dd`、`ddHeaders`、`ddBody`、`ddJson` 和 `ddSession` 方法转储响应信息，然后停止执行：
+或者，你可以使用 `dd`、`ddHeaders`、`ddBody`、`ddJson` 和 `ddSession` 方法打印响应信息，然后停止执行：
 
 ```php tab=Pest
 <?php
@@ -453,7 +453,7 @@ $this->assertDoesntThrow(fn () => (new ProcessOrder)->execute());
 <a name="testing-json-apis"></a>
 ## 测试 JSON API
 
-Laravel 还提供了几个用于测试 JSON API 及其响应的辅助方法。例如，`json`、`getJson`、`postJson`、`putJson`、`patchJson`、`deleteJson` 和 `optionsJson` 方法可用于以各种 HTTP 动词发出 JSON 请求。你还可以轻松地向这些方法传递数据和头。首先，让我们编写一个测试，向 `/api/user` 发出 `POST` 请求，并断言返回了预期的 JSON 数据：
+Laravel 还提供了几个用于测试 JSON API 及其响应的辅助方法。例如，`json`、`getJson`、`postJson`、`putJson`、`patchJson`、`deleteJson` 和 `optionsJson` 方法可用于以各种 HTTP 动词发出 JSON 请求。你还可以轻松地向这些方法传递数据和标头。首先，让我们编写一个测试，向 `/api/user` 发出 `POST` 请求，并断言返回了预期的 JSON 数据：
 
 ```php tab=Pest
 <?php
@@ -494,7 +494,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-此外，JSON 响应数据可以作为数组变量在响应上访问，这让你可以方便地检查 JSON 响应中返回的各个值：
+此外，JSON 响应数据可以通过响应对象以数组变量的方式访问，这让你可以方便地检查 JSON 响应中返回的各个值：
 
 ```php tab=Pest
 expect($response['created'])->toBeTrue();
@@ -702,7 +702,7 @@ $response->assertJson(fn (AssertableJson $json) =>
 <a name="asserting-against-json-collections"></a>
 #### 对 JSON 集合进行断言
 
-通常，你的路由会返回包含多个项目的 JSON 响应，例如多个用户：
+通常，你的路由会返回包含多个项的 JSON 响应，例如多个用户：
 
 ```php
 Route::get('/users', function () {
@@ -726,7 +726,7 @@ $response
     );
 ```
 
-如果你想对 JSON 集合中的每个项目进行相同的断言，可以使用 `each` 方法：
+如果你想对 JSON 集合中的每一项进行相同的断言，可以使用 `each` 方法：
 
 ```php
 $response
@@ -756,7 +756,7 @@ Route::get('/users', function () {
 });
 ```
 
-在测试这些路由时，你可以使用 `has` 方法对集合中的项目数量进行断言。此外，你还可以使用 `has` 方法限定一串断言的作用域：
+在测试这些路由时，你可以使用 `has` 方法对集合中项的数量进行断言。此外，你还可以使用 `has` 方法为一系列断言限定作用域：
 
 ```php
 $response
@@ -773,7 +773,7 @@ $response
     );
 ```
 
-不过，你不必为了对 `users` 集合进行断言而分别调用两次 `has` 方法，而是可以进行一次调用，并将其第三个参数设为闭包。这样做时，闭包将自动被调用并限定在集合中的第一个项目上：
+不过，你不必为了对 `users` 集合进行断言而分别调用两次 `has` 方法，而是可以进行一次调用，并将其第三个参数设为闭包。这样做时，闭包将自动被调用并限定在集合中的第一项上：
 
 ```php
 $response
@@ -942,7 +942,7 @@ $contents = (string) $this->view('welcome');
 <a name="sharing-errors"></a>
 #### 共享错误
 
-某些视图可能依赖于 [Laravel 提供的全局错误包](/docs/{{version}}/validation#quick-displaying-the-validation-errors)中共享的错误。为了用错误消息填充错误包，你可以使用 `withViewErrors` 方法：
+某些视图可能依赖于 [Laravel 提供的全局错误包](/docs/{{version}}/validation#quick-displaying-the-validation-errors)中共享的错误。为了用错误消息水合错误包，你可以使用 `withViewErrors` 方法：
 
 ```php
 $view = $this->withViewErrors([
@@ -977,7 +977,7 @@ $view->assertSee('Taylor');
 <a name="caching-routes"></a>
 ## 缓存路由
 
-在测试运行之前，Laravel 会启动一个新的应用程序实例，其中包括收集所有已定义的路由。如果你的应用程序有很多路由文件，你可能希望将 `Illuminate\Foundation\Testing\WithCachedRoutes` trait 添加到测试用例中。在使用该 trait 的测试中，路由只构建一次并存储在内存中，这意味着整个测试套件中的所有测试只运行一次路由收集过程：
+在测试运行之前，Laravel 会启动一个新的应用程序实例，其中包括收集所有已定义的路由。如果你的应用程序有很多路由文件，你可能希望将 `Illuminate\Foundation\Testing\WithCachedRoutes` trait 添加到测试用例中。在使用该 trait 的测试中，路由只构建一次并存储在内存中，这意味着对整个测试套件中的所有测试而言，路由收集过程只会运行一次：
 
 ```php tab=Pest
 <?php
@@ -1025,7 +1025,7 @@ class BasicTest extends TestCase
 <a name="response-assertions"></a>
 ### 响应断言
 
-Laravel 的 `Illuminate\Testing\TestResponse` 类提供了各种自定义断言方法，你可以在测试应用程序时使用。这些断言可以在 `json`、`get`、`post`、`put` 和 `delete` 测试方法返回的响应上访问：
+Laravel 的 `Illuminate\Testing\TestResponse` 类提供了各种自定义断言方法，你可以在测试应用程序时使用。你可以通过 `json`、`get`、`post`、`put` 和 `delete` 测试方法返回的响应来调用这些断言：
 
 <style>
     .collection-method-list > p {
@@ -1218,7 +1218,7 @@ $response->assertCreated();
 <a name="assert-dont-see"></a>
 #### assertDontSee
 
-断言给定字符串不包含在应用程序返回的响应中。除非你将第二个参数传递为 `false`，否则此断言会自动转义给定字符串：
+断言应用程序返回的响应中不包含给定字符串。除非你将第二个参数设为 `false`，否则此断言会自动转义给定字符串：
 
 ```php
 $response->assertDontSee($value, $escape = true);
@@ -1236,7 +1236,7 @@ $response->assertDontSeeHtml($value);
 <a name="assert-dont-see-text"></a>
 #### assertDontSeeText
 
-断言给定字符串不包含在响应文本中。除非你将第二个参数传递为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，此方法会将响应内容传递给 `strip_tags` PHP 函数：
+断言响应文本中不包含给定字符串。除非你将第二个参数设为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，此方法会将响应内容传递给 `strip_tags` PHP 函数：
 
 ```php
 $response->assertDontSeeText($value, $escape = true);
@@ -1245,13 +1245,13 @@ $response->assertDontSeeText($value, $escape = true);
 <a name="assert-download"></a>
 #### assertDownload
 
-断言响应是一个“下载”。通常，这意味着返回该响应的被调用路由返回了 `Response::download` 响应、`BinaryFileResponse` 或 `Storage::download` 响应：
+断言响应是一个“下载”。通常，这意味着返回该响应的路由返回的是 `Response::download` 响应、`BinaryFileResponse` 或 `Storage::download` 响应：
 
 ```php
 $response->assertDownload();
 ```
 
-如果你愿意，可以断言可下载文件被分配了给定的文件名：
+如果你愿意，可以断言可下载文件已指定了给定的文件名：
 
 ```php
 $response->assertDownload('image.jpg');
@@ -1316,7 +1316,7 @@ $response->assertGone();
 <a name="assert-header"></a>
 #### assertHeader
 
-断言响应上存在给定头及其值：
+断言响应上存在给定标头及其值：
 
 ```php
 $response->assertHeader($headerName, $value = null);
@@ -1325,7 +1325,7 @@ $response->assertHeader($headerName, $value = null);
 <a name="assert-header-contains"></a>
 #### assertHeaderContains
 
-断言给定头包含给定子字符串值：
+断言给定标头包含给定子字符串值：
 
 ```php
 $response->assertHeaderContains($headerName, $value);
@@ -1334,7 +1334,7 @@ $response->assertHeaderContains($headerName, $value);
 <a name="assert-header-missing"></a>
 #### assertHeaderMissing
 
-断言响应上不存在给定头：
+断言响应上不存在给定标头：
 
 ```php
 $response->assertHeaderMissing($headerName);
@@ -1363,7 +1363,7 @@ $response->assertJson(array $data, $strict = false);
 <a name="assert-json-count"></a>
 #### assertJsonCount
 
-断言响应 JSON 在给定键处具有包含预期数量项目的数组：
+断言响应 JSON 在给定键处的数组包含预期数量的项：
 
 ```php
 $response->assertJsonCount($count, $key = null);
@@ -1434,7 +1434,7 @@ $response->assertJsonMissingValidationErrors($keys);
 ```
 
 > [!NOTE]
-> 更通用的 [assertValid](#assert-valid) 方法可用于断言响应不具有以 JSON 返回的验证错误，**并且**没有任何错误被闪存到会话存储。
+> 更通用的 [assertValid](#assert-valid) 方法可用于断言响应不具有以 JSON 返回的验证错误，**并且**没有任何错误闪存到会话存储中。
 
 <a name="assert-json-path"></a>
 #### assertJsonPath
@@ -1587,7 +1587,7 @@ $response->assertJsonStructure([
 <a name="assert-json-validation-errors"></a>
 #### assertJsonValidationErrors
 
-断言响应具有给定键的 JSON 验证错误。当对验证错误以 JSON 结构返回而不是闪存到会话的响应进行断言时，应使用此方法：
+断言响应具有给定键的 JSON 验证错误。当验证错误以 JSON 结构返回而不是闪存到会话时，应使用此方法对响应进行断言：
 
 ```php
 $response->assertJsonValidationErrors(array $data, $responseKey = 'errors');
@@ -1599,7 +1599,7 @@ $response->assertJsonValidationErrors(array $data, $responseKey = 'errors');
 <a name="assert-json-validation-error-for"></a>
 #### assertJsonValidationErrorFor
 
-断言响应具有给定键的任何 JSON 验证错误：
+断言响应对给定键存在 JSON 验证错误：
 
 ```php
 $response->assertJsonValidationErrorFor(string $key, $responseKey = 'errors');
@@ -1626,7 +1626,7 @@ $response->assertMovedPermanently();
 <a name="assert-location"></a>
 #### assertLocation
 
-断言响应在 `Location` 头中具有给定 URI 值：
+断言响应的 `Location` 标头中具有给定 URI 值：
 
 ```php
 $response->assertLocation($uri);
@@ -1808,7 +1808,7 @@ $response->assertRequestTimeout();
 <a name="assert-see"></a>
 #### assertSee
 
-断言响应中包含给定字符串。除非你将第二个参数传递为 `false`，否则此断言会自动转义给定字符串：
+断言响应中包含给定字符串。除非你传入 `false` 作为第二个参数，否则此断言会自动转义给定字符串：
 
 ```php
 $response->assertSee($value, $escape = true);
@@ -1835,7 +1835,7 @@ $response->assertSeeHtmlInOrder(array $values);
 <a name="assert-see-in-order"></a>
 #### assertSeeInOrder
 
-断言响应中按顺序包含给定字符串。除非你将第二个参数传递为 `false`，否则此断言会自动转义给定字符串：
+断言响应中按顺序包含给定字符串。除非你传入 `false` 作为第二个参数，否则此断言会自动转义给定字符串：
 
 ```php
 $response->assertSeeInOrder(array $values, $escape = true);
@@ -1844,7 +1844,7 @@ $response->assertSeeInOrder(array $values, $escape = true);
 <a name="assert-see-text"></a>
 #### assertSeeText
 
-断言响应文本中包含给定字符串。除非你将第二个参数传递为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，响应内容会被传递给 `strip_tags` PHP 函数：
+断言响应文本中包含给定字符串。除非你传入 `false` 作为第二个参数，否则此断言会自动转义给定字符串。在做出断言之前，响应内容会被传递给 `strip_tags` PHP 函数：
 
 ```php
 $response->assertSeeText($value, $escape = true);
@@ -1853,7 +1853,7 @@ $response->assertSeeText($value, $escape = true);
 <a name="assert-see-text-in-order"></a>
 #### assertSeeTextInOrder
 
-断言响应文本中按顺序包含给定字符串。除非你将第二个参数传递为 `false`，否则此断言会自动转义给定字符串。在做出断言之前，响应内容会被传递给 `strip_tags` PHP 函数：
+断言响应文本中按顺序包含给定字符串。除非你传入 `false` 作为第二个参数，否则此断言会自动转义给定字符串。在做出断言之前，响应内容会被传递给 `strip_tags` PHP 函数：
 
 ```php
 $response->assertSeeTextInOrder(array $values, $escape = true);
@@ -1934,7 +1934,7 @@ $response->assertSessionHasAll([
 <a name="assert-session-has-errors"></a>
 #### assertSessionHasErrors
 
-断言会话包含给定 `$keys` 的错误。如果 `$keys` 是关联数组，则断言会话针对每个字段（键）包含特定的错误消息（值）。当测试将验证错误闪存到会话而不是以 JSON 结构返回它们的路由时，应使用此方法：
+断言会话包含给定 `$keys` 的错误。如果 `$keys` 是关联数组，则断言会话针对每个字段（键）包含特定的错误消息（值）。当测试将验证错误闪存到会话而不是以 JSON 结构返回的路由时，应使用此方法：
 
 ```php
 $response->assertSessionHasErrors(
@@ -2115,7 +2115,7 @@ $response->assertViewHas('user', function (User $user) {
 });
 ```
 
-此外，视图数据可以作为数组变量在响应上访问，让你可以方便地检查它：
+此外，视图数据可以作为数组变量从响应中访问，方便你进行检查：
 
 ```php tab=Pest
 expect($response['name'])->toBe('Taylor');
@@ -2134,7 +2134,7 @@ $this->assertEquals('Taylor', $response['name']);
 $response->assertViewHasAll(array $data);
 ```
 
-此方法可用于断言视图仅包含与给定键匹配的数据：
+此方法可用于断言视图包含与给定键匹配的数据：
 
 ```php
 $response->assertViewHasAll([
@@ -2164,7 +2164,7 @@ $response->assertViewIs($value);
 <a name="assert-view-missing"></a>
 #### assertViewMissing
 
-断言给定数据键未提供给应用程序响应中返回的视图：
+断言应用程序响应中返回的视图没有获得给定数据键：
 
 ```php
 $response->assertViewMissing($key);
@@ -2229,7 +2229,7 @@ $response->assertValid(['name', 'email']);
 $response->assertInvalid(['name', 'email']);
 ```
 
-你还可以断言给定键具有特定的验证错误消息。这样做时，你可以提供整个消息或仅消息的一小部分：
+你还可以断言给定键具有特定的验证错误消息。此时你可以提供完整的消息，也可以只提供消息的一小部分：
 
 ```php
 $response->assertInvalid([

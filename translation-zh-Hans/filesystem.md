@@ -221,7 +221,7 @@ composer require league/flysystem-read-only "^3.0"
 ],
 ```
 
-写入和目录列表针对主磁盘。文件存在性和元数据检查使用任一磁盘，而不会将文件复制到主磁盘。如果将从回退磁盘复制文件到主磁盘失败，默认情况下读取仍然成功。如果希望改为抛出异常，请将 `throw_on_promotion_failure` 配置选项设置为 `true`。
+写入和目录列举操作针对主磁盘。文件存在性和元数据检查可在任一磁盘上进行，而不会将文件复制到主磁盘。如果从回退磁盘向主磁盘复制文件失败，默认情况下读取仍然成功。如果希望改为抛出异常，请将 `throw_on_promotion_failure` 配置选项设置为 `true`。
 
 <a name="amazon-s3-compatible-filesystems"></a>
 ### 兼容 Amazon S3 的文件系统
@@ -462,7 +462,7 @@ $mime = Storage::mimeType('file.jpg');
 <a name="file-paths"></a>
 #### 文件路径
 
-你可以使用 `path` 方法获取给定文件的路径。如果你使用 `local` 驱动，这将返回文件的绝对路径。如果你使用 `s3` 驱动，该方法将返回文件在 S3 桶中的相对路径：
+你可以使用 `path` 方法获取给定文件的路径。如果你使用 `local` 驱动，这将返回文件的绝对路径。如果你使用 `s3` 驱动，该方法将返回文件在 S3 存储桶中的相对路径：
 
 ```php
 use Illuminate\Support\Facades\Storage;

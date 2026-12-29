@@ -56,7 +56,7 @@ php vendor/bin/envoy
 @endtask
 ```
 
-如你所见，文件顶部定义了一个 `@servers` 数组，使你能够通过任务声明中的 `on` 选项引用这些服务器。`@servers` 声明应始终放在单行中。在 `@task` 声明内，你应放置当调用任务时要在服务器上执行的 shell 命令。
+如你所见，文件顶部定义了一个 `@servers` 数组，使你能够通过任务声明中的 `on` 选项引用这些服务器。`@servers` 声明应始终放在单行中。在 `@task` 声明内，你应放置任务被调用时要在服务器上执行的 shell 命令。
 
 <a name="local-tasks"></a>
 #### 本地任务
@@ -70,7 +70,7 @@ php vendor/bin/envoy
 <a name="importing-envoy-tasks"></a>
 #### 导入 Envoy 任务
 
-使用 `@import` 指令，你可以导入其他 Envoy 文件，使其故事和任务添加到你的文件中。导入文件后，你可以执行其中包含的任务，就像它们是在你自己的 Envoy 文件中定义的一样：
+使用 `@import` 指令，你可以导入其他 Envoy 文件，将其故事和任务添加到你的文件中。导入文件后，你可以执行其中包含的任务，就像它们是在你自己的 Envoy 文件中定义的一样：
 
 ```blade
 @import('vendor/package/Envoy.blade.php')
@@ -79,7 +79,7 @@ php vendor/bin/envoy
 <a name="multiple-servers"></a>
 ### 多台服务器
 
-Envoy 让你可以轻松地在多台服务器上运行任务。首先，将额外的服务器添加到你的 `@servers` 声明中。每台服务器都应分配一个唯一的名称。定义好额外的服务器后，你可以在任务的 `on` 数组中列出每台服务器：
+Envoy 让你可以轻松地在多台服务器上运行任务。首先，将额外的服务器添加到你的 `@servers` 声明中。应为每台服务器分配一个唯一的名称。定义好额外的服务器后，你可以在任务的 `on` 数组中列出每台服务器：
 
 ```blade
 @servers(['web-1' => '192.168.1.1', 'web-2' => '192.168.1.2'])
@@ -155,7 +155,7 @@ php vendor/bin/envoy run deploy --branch=master
 <a name="stories"></a>
 ### 故事
 
-故事将一组任务归到一个便捷的名称之下。例如，`deploy` 故事可以通过在其定义中列出任务名称来运行 `update-code` 和 `install-dependencies` 任务：
+故事通过一个便捷的名称将一组任务组合在一起。例如，`deploy` 故事可以通过在其定义中列出任务名称来运行 `update-code` 和 `install-dependencies` 任务：
 
 ```blade
 @servers(['web' => ['user@192.168.1.1']])
@@ -185,7 +185,7 @@ php vendor/bin/envoy run deploy
 <a name="completion-hooks"></a>
 ### 钩子
 
-当任务和故事运行时，会执行若干钩子。Envoy 支持的钩子类型有 `@before`、`@after`、`@error`、`@success` 和 `@finished`。这些钩子中的所有代码都被解释为 PHP 并在本地执行，而不是在你的任务所交互的远程服务器上执行。
+当任务和故事运行时，会执行若干钩子。Envoy 支持的钩子类型有 `@before`、`@after`、`@error`、`@success` 和 `@finished`。这些钩子中的所有代码都被解释为 PHP 并在本地执行，而不是在与任务交互的远程服务器上执行。
 
 你可以根据需要定义任意数量的这些钩子。它们将按照在 Envoy 脚本中出现的顺序执行。
 

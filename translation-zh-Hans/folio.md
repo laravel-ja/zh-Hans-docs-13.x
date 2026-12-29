@@ -167,7 +167,7 @@ php artisan folio:page "users/[...ids]"
 <a name="route-model-binding"></a>
 ## 路由模型绑定
 
-如果页面模板的文件名中的通配符段与你的某个应用程序的 Eloquent 模型相对应，Folio 将自动利用 Laravel 的路由模型绑定功能，并尝试将解析后的模型实例注入到你的页面中：
+如果页面模板文件名中的通配符段与你应用程序中的某个 Eloquent 模型相对应，Folio 将自动利用 Laravel 的路由模型绑定功能，并尝试将解析后的模型实例注入到你的页面中：
 
 ```shell
 php artisan folio:page "users/[User]"
@@ -299,7 +299,7 @@ middleware(['auth', 'verified']);
 
 或者，要将中间件分配给一组页面，你可以在调用 `Folio::path` 方法之后链式调用 `middleware` 方法。
 
-要指定中间件应应用于哪些页面，中间件数组可以使用其应应用于页面的相应 URL 模式作为键。`*` 字符可用作通配符：
+要指定中间件应应用于哪些页面，可以使用各页面对应的 URL 模式作为中间件数组的键。`*` 字符可用作通配符：
 
 ```php
 use Laravel\Folio\Folio;

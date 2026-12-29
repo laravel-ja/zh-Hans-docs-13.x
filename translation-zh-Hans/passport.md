@@ -112,7 +112,7 @@ class User extends Authenticatable implements OAuthenticatable
 <a name="deploying-passport"></a>
 ### 部署 Passport
 
-首次将 Passport 部署到应用服务器时，你可能需要运行 `passport:keys` 命令。该命令会生成 Passport 生成访问令牌所需的加密密钥。生成的密钥通常不会保存在源代码管理中：
+首次将 Passport 部署到应用服务器时，你可能需要运行 `passport:keys` 命令。该命令会生成 Passport 签发访问令牌所需的加密密钥。生成的密钥通常不会保存在源代码管理中：
 
 ```shell
 php artisan passport:keys
@@ -139,7 +139,7 @@ public function boot(): void
 php artisan vendor:publish --tag=passport-config
 ```
 
-配置文件发布后，你可以将其定义为环境变量来加载应用的加密密钥：
+配置文件发布后，你可以将应用的加密密钥定义为环境变量来加载：
 
 ```ini
 PASSPORT_PRIVATE_KEY="-----BEGIN RSA PRIVATE KEY-----
@@ -162,7 +162,7 @@ PASSPORT_PUBLIC_KEY="-----BEGIN PUBLIC KEY-----
 <a name="token-lifetimes"></a>
 ### 令牌有效期
 
-默认情况下，Passport 签发有效期为一年后过期的长期访问令牌。如果你想配置更长或更短的令牌有效期，可以使用 `tokensExpireIn`、`refreshTokensExpireIn` 和 `personalAccessTokensExpireIn` 方法。这些方法应在应用的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中调用：
+默认情况下，Passport 签发一年后过期的长期访问令牌。如果你想配置更长或更短的令牌有效期，可以使用 `tokensExpireIn`、`refreshTokensExpireIn` 和 `personalAccessTokensExpireIn` 方法。这些方法应在应用的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中调用：
 
 ```php
 use Carbon\CarbonInterval;
@@ -250,7 +250,7 @@ Route::group([
 <a name="authorization-code-grant"></a>
 ## 授权码授权
 
-通过授权码使用 OAuth2 是大多数开发者最熟悉的 OAuth2 使用方式。使用授权码时，客户端应用会将用户重定向到你的服务器，用户将在那里批准或拒绝向客户端签发访问令牌的请求。
+通过授权码使用 OAuth2 是大多数开发者最熟悉的方式。使用授权码时，客户端应用会将用户重定向到你的服务器，用户将在那里批准或拒绝向客户端签发访问令牌的请求。
 
 首先，我们需要告知 Passport 如何返回我们的“授权”视图。
 
@@ -297,7 +297,7 @@ Passport 会自动定义返回此视图的 `/oauth/authorize` 路由。你的 `a
 php artisan passport:client
 ```
 
-如果你希望为客户端允许多个重定向 URI，可以在 `passport:client` 命令提示输入 URI 时使用逗号分隔的列表指定它们。任何包含逗号的 URI 都应进行 URI 编码：
+如果你希望为客户端配置多个重定向 URI，可以在 `passport:client` 命令提示输入 URI 时使用逗号分隔的列表指定它们。任何包含逗号的 URI 都应进行 URI 编码：
 
 ```shell
 https://third-party-app.com/callback,https://example.com/oauth/redirect
@@ -536,7 +536,7 @@ Schedule::command('passport:purge')->hourly();
 <a name="code-grant-pkce"></a>
 ## 带 PKCE 的授权码授权
 
-带“代码交换证明密钥”（PKCE）的授权码授权是一种安全的方式，用于认证单页应用或移动应用以访问你的 API。当你无法保证客户端密钥会被保密存储时，或为了降低授权码被攻击者截获的风险时，应使用此授权。在用授权码交换访问令牌时，由“代码验证器”和“代码挑战”的组合取代客户端密钥。
+带“代码交换证明密钥”（PKCE）的授权码授权是一种安全的方式，用于认证单页应用或移动应用以访问你的 API。当你无法保证客户端密钥会被保密存储，或者为了降低授权码被攻击者截获的风险时，应使用此授权。在用授权码交换访问令牌时，由“代码验证器”和“代码挑战”的组合取代客户端密钥。
 
 <a name="creating-a-auth-pkce-grant-client"></a>
 ### 创建客户端
@@ -734,7 +734,7 @@ return $response->json();
 <a name="polling-token-request"></a>
 #### 轮询令牌请求
 
-由于用户将使用单独的设备来授予（或拒绝）访问，消费方设备应轮询你应用的 `/oauth/token` 路由，以确定用户何时响应了请求。消费方设备在请求设备码时应使用 JSON 响应中提供的最小轮询 `interval`，以避免速率限制错误：
+由于用户将使用单独的设备来授予（或拒绝）访问，消费方设备应轮询你应用的 `/oauth/token` 路由，以确定用户何时响应了请求。消费方设备在请求设备码时应使用 JSON 响应中提供的最小轮询间隔 `interval`，以避免速率限制错误：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -817,7 +817,7 @@ return $response->json();
 <a name="requesting-all-scopes"></a>
 ### 请求所有作用域
 
-使用密码授权或客户端凭据授权时，你可能希望为令牌授权你的应用支持的所有作用域。你可以通过请求 `*` 作用域来实现。如果请求 `*` 作用域，令牌实例上的 `can` 方法将始终返回 `true`。此作用域只能分配给使用 `password` 或 `client_credentials` 授权签发的令牌：
+使用密码授权或客户端凭据授权时，你可能希望将应用支持的所有作用域都授予该令牌。你可以通过请求 `*` 作用域来实现。如果请求 `*` 作用域，令牌实例上的 `can` 方法将始终返回 `true`。此作用域只能分配给使用 `password` 或 `client_credentials` 授权签发的令牌：
 
 ```php
 use Illuminate\Support\Facades\Http;
@@ -948,7 +948,7 @@ Route::get('/redirect', function (Request $request) {
 <a name="client-credentials-grant"></a>
 ## 客户端凭据授权
 
-客户端凭据授权适用于机器对机器认证。例如，你可以在通过 API 执行维护任务的定时任务中使用此授权。
+客户端凭据授权适用于机器对机器认证。例如，你可以在通过 API 执行维护任务的计划任务中使用此授权。
 
 在你的应用通过客户端凭据授权签发令牌之前，你需要创建一个客户端凭据授权客户端。你可以使用 `passport:client` Artisan 命令的 `--client` 选项来完成：
 
@@ -998,10 +998,10 @@ return $response->json()['access_token'];
 <a name="personal-access-tokens"></a>
 ## 个人访问令牌
 
-有时，你的用户可能希望跳过典型的授权码重定向流程，自行签发访问令牌。允许用户通过你应用的 UI 为自己签发令牌，可以方便用户试用你的 API，或者作为一种更简单的通用访问令牌签发方式。
+有时，你的用户可能希望跳过典型的授权码重定向流程，自行签发访问令牌。允许用户通过你应用的 UI 为自己签发令牌，可以方便用户试用你的 API，或者作为一般情况下签发访问令牌的更简单方式。
 
 > [!NOTE]
-> 如果你的应用主要使用 Passport 来签发个人访问令牌，请考虑使用 [Laravel Sanctum](/docs/{{version}}/sanctum)——Laravel 轻量级的第一方库，用于签发 API 访问令牌。
+> 如果你的应用主要使用 Passport 来签发个人访问令牌，请考虑使用 [Laravel Sanctum](/docs/{{version}}/sanctum)——Laravel 的轻量级第一方库，用于签发 API 访问令牌。
 
 <a name="creating-a-personal-access-client"></a>
 ### 创建个人访问客户端
@@ -1053,7 +1053,7 @@ $tokens = $user->tokens()
 <a name="via-middleware"></a>
 ### 通过中间件
 
-Passport 包含一个[认证守卫](/docs/{{version}}/authentication#adding-custom-guards)，用于验证传入请求中的访问令牌。将 `api` 守卫配置为使用 `passport` 驱动后，你只需在需要有效访问令牌的路由上指定 `auth:api` 中间件即可：
+Passport 包含一个[认证守卫](/docs/{{version}}/authentication#adding-custom-guards)，用于验证传入请求中的访问令牌。将 `api` 守卫配置为使用 `passport` 驱动程序后，你只需在需要有效访问令牌的路由上指定 `auth:api` 中间件即可：
 
 ```php
 Route::get('/user', function () {
@@ -1113,12 +1113,12 @@ return $response->json();
 <a name="token-scopes"></a>
 ## 令牌作用域
 
-作用域允许你的 API 客户端在请求授权访问账户时请求一组特定的权限。例如，如果你正在构建电子商务应用，并非所有 API 消费方都需要下单能力。相反，你可以只允许消费方请求授权访问订单发货状态。换句话说，作用域允许你应用的用户限制第三方应用代表他们执行的操作。
+作用域允许你的 API 客户端在申请访问账户的授权时请求一组特定的权限。例如，如果你正在构建电子商务应用，并非所有 API 消费方都需要下单能力。相反，你可以只允许消费方请求授权访问订单发货状态。换句话说，作用域允许你应用的用户限制第三方应用代表他们执行的操作。
 
 <a name="defining-scopes"></a>
 ### 定义作用域
 
-你可以在应用的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中使用 `Passport::tokensCan` 方法定义 API 的作用域。`tokensCan` 方法接受由作用域名称和作用域描述组成的数组。作用域描述可以是你想要的任何内容，并将显示在授权批准屏幕上给用户：
+你可以在应用的 `App\Providers\AppServiceProvider` 类的 `boot` 方法中使用 `Passport::tokensCan` 方法定义 API 的作用域。`tokensCan` 方法接受由作用域名称和作用域描述组成的数组。作用域描述可以是你想要的任何内容，并会显示在授权批准屏幕上供用户查看：
 
 ```php
 /**
@@ -1218,7 +1218,7 @@ Route::get('/orders', function () {
 <a name="scope-attributes"></a>
 #### 作用域属性
 
-如果你的应用使用[控制器中间件属性](/docs/{{version}}/controllers#middleware-attributes)，你可以使用 `Laravel\Passport\Attributes\AuthorizeToken` 属性作为 Passport 作用域中间件的便捷快捷方式：
+如果你的应用使用[控制器中间件属性](/docs/{{version}}/controllers#middleware-attributes)，你可以使用 `Laravel\Passport\Attributes\AuthorizeToken` 属性作为 Passport 作用域中间件的便捷方式：
 
 ```php
 <?php
@@ -1310,7 +1310,7 @@ use Laravel\Passport\Http\Middleware\CreateFreshApiToken;
 > [!WARNING]
 > 你应确保 `CreateFreshApiToken` 中间件是中间件栈中最后列出的中间件。
 
-此中间件将向你的出站响应附加一个 `laravel_token` cookie。该 cookie 包含一个加密的 JWT，Passport 将使用它来认证来自你 JavaScript 应用的 API 请求。该 JWT 的生存期等于你的 `session.lifetime` 配置值。现在，由于浏览器会在所有后续请求中自动发送该 cookie，你可以向应用的 API 发出请求，而无需显式传递访问令牌：
+此中间件会在你的响应中附加一个 `laravel_token` cookie。该 cookie 包含一个加密的 JWT，Passport 将使用它来认证来自你的 JavaScript 应用的 API 请求。该 JWT 的生存期等于你的 `session.lifetime` 配置值。现在，由于浏览器会在所有后续请求中自动发送该 cookie，你可以向应用的 API 发出请求，而无需显式传递访问令牌：
 
 ```js
 axios.get('/api/user')

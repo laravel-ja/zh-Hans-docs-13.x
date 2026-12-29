@@ -37,11 +37,11 @@
 <a name="introduction"></a>
 ## 简介
 
-[Laravel Scout](https://github.com/laravel/scout) 提供了一个简单、基于驱动的解决方案，用于为你的 [Eloquent 模型](/docs/{{version}}/eloquent)添加全文搜索。通过模型观察者，Scout 会自动保持你的搜索索引与你的 Eloquent 记录同步。
+[Laravel Scout](https://github.com/laravel/scout) 提供了一个简单、基于驱动程序的解决方案，用于为你的 [Eloquent 模型](/docs/{{version}}/eloquent)添加全文搜索。通过模型观察者，Scout 会自动保持你的搜索索引与你的 Eloquent 记录同步。
 
 Scout 内置了一个 `database` 引擎，它使用 MySQL / PostgreSQL 全文索引和 `LIKE` 子句来搜索你现有的数据库——无需外部服务。对于大多数应用程序，这就是你所需的全部内容。有关 Laravel 中所有可用搜索选项的概述，请查阅[搜索文档](/docs/{{version}}/search)。
 
-当你需要拼写容错、分面过滤、向量搜索或大规模地理搜索等功能时，Scout 还包含 [Algolia](https://www.algolia.com/)、[Meilisearch](https://www.meilisearch.com)、[Typesense](https://typesense.org) 和 [Turbopuffer](https://turbopuffer.com) 的驱动。此外还提供了用于本地开发的 “collection” 驱动，你也可以自由编写[自定义引擎](#custom-engines)。
+当你需要错别字容忍、分面过滤、向量搜索或大规模地理搜索等功能时，Scout 还包含 [Algolia](https://www.algolia.com/)、[Meilisearch](https://www.meilisearch.com)、[Typesense](https://typesense.org) 和 [Turbopuffer](https://turbopuffer.com) 的驱动。此外还提供了用于本地开发的 “collection” 驱动，你也可以自由编写[自定义引擎](#custom-engines)。
 
 <a name="installation"></a>
 ## 安装
@@ -77,7 +77,7 @@ class Post extends Model
 <a name="queueing"></a>
 ### 队列化
 
-当使用非 `database` 或 `collection` 引擎时，你应该强烈考虑在使用该库之前配置一个[队列驱动](/docs/{{version}}/queues)。运行队列 worker 将使 Scout 能够将所有同步模型信息到搜索索引的操作排队，从而为你应用程序的 Web 界面提供更好的响应时间。
+当使用的引擎不是 `database` 或 `collection` 引擎时，强烈建议你在使用该库之前配置一个[队列驱动](/docs/{{version}}/queues)。运行队列 worker 将使 Scout 能够将模型信息同步到搜索索引的所有操作加入队列，从而为你应用程序的 Web 界面提供更好的响应时间。
 
 配置队列驱动后，将 `config/scout.php` 配置文件中的 `queue` 选项的值设置为 `true`：
 
@@ -85,7 +85,7 @@ class Post extends Model
 'queue' => true,
 ```
 
-即使 `queue` 选项设置为 `false`，也要记住某些 Scout 驱动（如 Algolia 和 Meilisearch）始终异步索引记录。换句话说，即使索引操作在你的 Laravel 应用程序中已完成，搜索引擎本身也可能不会立即反映新的和更新的记录。
+即使 `queue` 选项设置为 `false`，也要记住某些 Scout 驱动（如 Algolia 和 Meilisearch）始终异步索引记录。换句话说，即使索引操作在你的 Laravel 应用程序中已完成，搜索引擎本身也可能不会立即反映新增和更新的记录。
 
 要指定你的 Scout 任务所使用的连接和队列，你可以将 `queue` 配置选项定义为数组：
 
@@ -121,7 +121,7 @@ Scout::removeFromSearchUsing(RemoveFromSearchUniquely::class);
 <a name="job-attempts-and-backoff"></a>
 #### 任务尝试与退避
 
-某些搜索引擎偶尔可能不可用或响应缓慢，导致 Scout 的索引任务失败。为了给你的搜索引擎恢复的时间，你可以通过在 `config/scout.php` 配置文件中添加 `jobs` 选项，来配置 `MakeSearchable` 和 `RemoveFromSearch` 任务的[最大尝试次数](/docs/{{version}}/queues#max-attempts)、[退避](/docs/{{version}}/queues#dealing-with-failed-jobs)和[最大异常数](/docs/{{version}}/queues#max-exceptions)：
+某些搜索引擎偶尔可能不可用或响应缓慢，导致 Scout 的索引任务失败。为了让搜索引擎有时间恢复，你可以通过在 `config/scout.php` 配置文件中添加 `jobs` 选项，来配置 `MakeSearchable` 和 `RemoveFromSearch` 任务的[最大尝试次数](/docs/{{version}}/queues#max-attempts)、[退避](/docs/{{version}}/queues#dealing-with-failed-jobs)和[最大异常数](/docs/{{version}}/queues#max-exceptions)：
 
 ```php
 'jobs' => [
@@ -187,7 +187,7 @@ TYPESENSE_API_KEY=masterKey
 TYPESENSE_HOST=localhost
 ```
 
-如果你使用 [Laravel Sail](/docs/{{version}}/sail)，你可能需要调整 `TYPESENSE_HOST` 环境变量以匹配 Docker 容器名称。你还可以可选地指定安装的端口、路径和协议：
+如果你使用 [Laravel Sail](/docs/{{version}}/sail)，你可能需要调整 `TYPESENSE_HOST` 环境变量以匹配 Docker 容器名称。你还可以根据需要指定安装的端口、路径和协议：
 
 ```ini
 TYPESENSE_PORT=8108
@@ -216,7 +216,7 @@ TURBOPUFFER_REGION=gcp-us-central1
 <a name="configuring-searchable-data"></a>
 ### 配置可搜索数据
 
-默认情况下，给定模型的整个 `toArray` 形式将被持久化到其搜索索引中。如果你想自定义同步到搜索索引的数据，可以在模型上覆盖 `toSearchableArray` 方法：
+默认情况下，给定模型的完整 `toArray` 结果将被持久化到其搜索索引中。如果你想自定义同步到搜索索引的数据，可以在模型上覆盖 `toSearchableArray` 方法：
 
 ```php
 <?php
@@ -268,7 +268,7 @@ class Post extends Model
 
 `SearchUsing` 属性是可继承的，因此扩展 `Post` 的模型将使用相同的字段进行搜索。
 
-关联字段和 JSON 字段被索引为嵌套对象，因此上面的可搜索数组包含一个带有 `name` 键的 `author` 对象。如果你希望改为在扁平名称下索引字段，请使用字符串键为其指定别名：
+关联字段和 JSON 字段被索引为嵌套对象，因此上面的可搜索数组包含一个带有 `name` 键的 `author` 对象。如果你希望改用扁平名称来索引字段，请使用字符串键为其指定别名：
 
 ```php
 #[SearchUsing(['title', 'body', 'subtitle' => 'meta->subtitle', 'author' => 'author.name', 'tags' => 'tags.name'])]
@@ -278,7 +278,7 @@ class Post extends Model
 }
 ```
 
-别名字段会在其别名下进行索引，因此该模型的可搜索数组包含 `subtitle`、`author` 和 `tags` 键。你可以在每个引擎的 [where 子句](#where-clauses)中使用该别名，以及在任何接受该字段路径的地方使用它，例如 `SearchUsingPrefix` 属性。当使用数据库或集合引擎时，Scout 会将针对别名的 where 子句转换为针对关联模型或 JSON 列的查询：
+别名字段会以其别名进行索引，因此该模型的可搜索数组包含 `subtitle`、`author` 和 `tags` 键。你可以在每个引擎的 [where 子句](#where-clauses)中使用该别名，以及在任何接受该字段路径的地方使用它，例如 `SearchUsingPrefix` 属性。当使用数据库或集合引擎时，Scout 会将针对别名的 where 子句转换为针对关联模型或 JSON 列的查询：
 
 ```php
 $posts = Post::search('Laravel')->where('author', 'Taylor Otwell')->get();
@@ -323,7 +323,7 @@ class User extends Model
 ### 数据库引擎
 
 > [!WARNING]
-> 数据库引擎目前支持 MySQL 和 PostgreSQL，两者都提供对快速全文列索引的支持。
+> 数据库引擎目前支持 MySQL 和 PostgreSQL，两者都支持快速的全文列索引。
 
 `database` 引擎使用 MySQL / PostgreSQL 全文索引和 `LIKE` 子句直接搜索你现有的数据库。对于许多应用程序来说，这是添加搜索最简单、最实用的方式——无需外部服务或额外的基础设施。
 
@@ -467,12 +467,12 @@ Schema::table('posts', function (Blueprint $table) {
 | `language` | 文本搜索配置，例如 `english` 或 `public.english_unaccent`。 | `english` |
 | `mode` | 查询语法：`plain`、`phrase`、`websearch` 或 `raw`。 | `plain` |
 | `rank` | 排序函数：`ts_rank` 或 `ts_rank_cd`。 | `ts_rank` |
-| `trigram` | 用于容错匹配的列名或列数组。 | 无 |
+| `trigram` | 用于错别字容忍匹配的列名或列数组。 | 无 |
 | `trigram_mode` | 三元组匹配是作为 `fallback` 使用，还是使用 `blend` 与全文匹配混合。 | `fallback` |
 
 `plain` 模式搜索所有查询词，而 `phrase` 按顺序匹配词项。`websearch` 模式支持 Web 搜索语法，例如带引号的短语和排除词，而 `raw` 接受 PostgreSQL `tsquery` 语法。搜索存储的向量列时，`language` 必须与生成该列时使用的文本搜索配置匹配。
 
-要启用拼写容错，请在迁移和属性选项中同时指定三元组列：
+要启用错别字容忍，请在迁移和属性选项中同时指定三元组列：
 
 ```php
 #[SearchUsingFullText(['search_vector'], ['vector' => true, 'trigram' => ['title']])]
@@ -518,7 +518,7 @@ SCOUT_DRIVER=collection
 <a name="configuring-model-indexes"></a>
 ### 配置模型索引
 
-使用第三方引擎时，每个 Eloquent 模型都会与一个给定的搜索“索引”同步，该索引包含该模型的所有可搜索记录。默认情况下，每个模型将被持久化到与其典型“表”名称匹配的索引。通常，这是模型名称的复数形式；但是，你可以通过覆盖模型上的 `searchableAs` 方法来自由自定义模型的索引：
+使用第三方引擎时，每个 Eloquent 模型都会与一个给定的搜索“索引”同步，该索引包含该模型的所有可搜索记录。默认情况下，每个模型将被持久化到与其典型“表”名称匹配的索引。通常，这是模型名称的复数形式；但是，你可以通过覆盖模型上的 `searchableAs` 方法自定义模型的索引：
 
 ```php
 <?php
@@ -614,7 +614,7 @@ class User extends Model
 
 有时你可能希望在你的 Algolia 索引上配置额外的设置。虽然你可以通过 Algolia UI 管理这些设置，但有时直接从你应用程序的 `config/scout.php` 配置文件管理索引配置的期望状态会更高效。
 
-这种方法允许你通过应用程序的自动化部署管道部署这些设置，避免手动配置并确保多个环境之间的一致性。你可以配置可过滤属性、排序、分面或[任何其他支持的设置](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings)。
+这种方法允许你通过应用程序的自动化部署管道部署这些设置，避免手动配置并确保多个环境之间的一致性。你可以配置可过滤属性、排名、分面或[任何其他支持的设置](https://www.algolia.com/doc/rest-api/search/#tag/Indices/operation/setSettings)。
 
 要开始使用，请在你应用程序的 `config/scout.php` 配置文件中为每个索引添加设置：
 
@@ -661,7 +661,7 @@ Scout 允许你在使用 Algolia 时自动识别用户。在 Algolia 仪表板�
 SCOUT_IDENTIFY=true
 ```
 
-启用此功能还会将请求的 IP 地址和你经过认证用户的主要标识符传递给 Algolia，以便这些数据与用户发出的任何搜索请求相关联。
+启用此功能还会将请求的 IP 地址以及已认证用户的主要标识符传递给 Algolia，以便这些数据与该用户发出的任何搜索请求相关联。
 
 <a name="meilisearch-configuration"></a>
 ### Meilisearch
@@ -773,7 +773,7 @@ php artisan scout:sync-index-settings
 <a name="meilisearch-data-types"></a>
 #### 可搜索数据类型
 
-Meilisearch 只会对正确类型的数据执行过滤操作（`>`、`<` 等）。在自定义可搜索数据时，你应该确保数值被转换为正确的类型：
+Meilisearch 只会对正确类型的数据执行过滤操作（`>`、`<` 等）。在自定义可搜索数据时，你应该确保将数值转换为正确的类型：
 
 ```php
 public function toSearchableArray()
@@ -809,11 +809,11 @@ public function toSearchableArray(): array
 }
 ```
 
-你还应该在你应用程序的 `config/scout.php` 文件中定义 Typesense 集合 schema。集合 schema 描述了可通过 Typesense 搜索的每个字段的数据类型。有关所有可用 schema 选项的更多信息，请查阅 [Typesense 文档](https://typesense.org/docs/latest/api/collections.html#schema-parameters)。
+你还应该在你的应用程序的 `config/scout.php` 文件中定义 Typesense 集合 schema。集合 schema 描述了可通过 Typesense 搜索的每个字段的数据类型。有关所有可用 schema 选项的更多信息，请查阅 [Typesense 文档](https://typesense.org/docs/latest/api/collections.html#schema-parameters)。
 
 如果你需要在定义 Typesense 集合的 schema 后更改它，可以运行 `scout:flush` 和 `scout:import`，这将删除所有现有的索引数据并重新创建 schema。或者，你可以使用 Typesense 的 API 修改集合的 schema，而不移除任何索引数据。
 
-如果你的可搜索模型是可软删除的，你应该在你应用程序的 `config/scout.php` 配置文件中为该模型对应的 Typesense schema 定义一个 `__soft_deleted` 字段：
+如果你的可搜索模型是可软删除的，你应该在你的应用程序的 `config/scout.php` 配置文件中为该模型对应的 Typesense schema 定义一个 `__soft_deleted` 字段：
 
 ```php
 User::class => [
@@ -959,7 +959,7 @@ use App\Models\Article;
 ## 第三方引擎索引
 
 > [!NOTE]
-> 本节描述的索引功能主要在使用第三方引擎（Algolia、Meilisearch、Typesense 或 Turbopuffer）时相关。数据库引擎直接搜索你的数据库表，因此不需要手动管理索引。
+> 本节描述的索引功能主要与第三方引擎（Algolia、Meilisearch、Typesense 或 Turbopuffer）的使用相关。数据库引擎直接搜索你的数据库表，因此不需要手动管理索引。
 
 <a name="batch-import"></a>
 ### 批量导入
@@ -970,7 +970,7 @@ use App\Models\Article;
 php artisan scout:import "App\Models\Post"
 ```
 
-`scout:queue-import` 命令可用于使用[队列任务](/docs/{{version}}/queues)导入所有现有记录：
+`scout:queue-import` 命令可用于通过[队列任务](/docs/{{version}}/queues)导入所有现有记录：
 
 ```shell
 php artisan scout:queue-import "App\Models\Post" --chunk=500
@@ -985,7 +985,7 @@ php artisan scout:flush "App\Models\Post"
 <a name="modifying-the-import-query"></a>
 #### 修改导入查询
 
-如果你想修改用于检索模型以进行批量导入的查询，可以在模型上定义 `makeAllSearchableUsing` 方法。这是添加导入模型之前可能需要的任何预加载关系的绝佳位置：
+如果你想修改用于检索模型以进行批量导入的查询，可以在模型上定义 `makeAllSearchableUsing` 方法。这是在导入模型之前添加可能需要的任何预加载关系的绝佳位置：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1249,7 +1249,7 @@ $orders = Order::search('Star Trek')
 <a name="where-clauses"></a>
 ### Where 子句
 
-Scout 允许你为搜索查询添加“where”子句。例如，基本的相等性检查对于按所有者 ID 限定搜索查询范围很有用：
+Scout 允许你为搜索查询添加“where”子句。例如，基本的相等性检查对于按所有者 ID 对搜索查询进行作用域限定很有用：
 
 ```php
 use App\Models\Order;
@@ -1292,7 +1292,7 @@ $orders = Order::search('Star Trek')->whereNotIn(
 <a name="customizing-the-eloquent-results-query"></a>
 #### 自定义 Eloquent 结果查询
 
-在 Scout 从你应用程序的搜索引擎检索到匹配的 Eloquent 模型列表后，Eloquent 用于按其主键检索所有匹配的模型。你可以通过调用 `query` 方法来自定义此查询。`query` 方法接受一个闭包，该闭包将接收 Eloquent 查询构造器实例作为参数：
+在 Scout 从你的应用程序的搜索引擎检索到匹配的 Eloquent 模型列表后，Eloquent 用于按其主键检索所有匹配的模型。你可以通过调用 `query` 方法来自定义此查询。`query` 方法接受一个闭包，该闭包将接收 Eloquent 查询构造器实例作为参数：
 
 ```php
 use App\Models\Order;
@@ -1303,12 +1303,12 @@ $orders = Order::search('Star Trek')
     ->get();
 ```
 
-使用第三方引擎时，此回调会在相关模型已从搜索引擎检索之后被调用，因此它不应用于“过滤”结果——请改用 [Scout where 子句](#where-clauses)。但是，当使用数据库引擎时，`query` 方法的约束会直接应用于数据库查询，因此你也可以将其用于过滤。
+使用第三方引擎时，此回调会在相关模型已经从搜索引擎检索出来之后被调用，因此它不应用于“过滤”结果——请改用 [Scout where 子句](#where-clauses)。但是，当使用数据库引擎时，`query` 方法的约束会直接应用于数据库查询，因此你也可以将其用于过滤。
 
 <a name="pagination"></a>
 ### 分页
 
-除了检索模型集合外，你还可以使用 `paginate` 方法对搜索结果进行分页。该方法将返回一个 `Illuminate\Pagination\LengthAwarePaginator` 实例，就像你[分页传统 Eloquent 查询](/docs/{{version}}/pagination)一样：
+除了检索模型集合外，你还可以使用 `paginate` 方法对搜索结果进行分页。该方法将返回一个 `Illuminate\Pagination\LengthAwarePaginator` 实例，就像你[对传统 Eloquent 查询进行分页](/docs/{{version}}/pagination)一样：
 
 ```php
 use App\Models\Order;
@@ -1328,7 +1328,7 @@ $orders = Order::search('Star Trek')->paginate(15);
 $orders = Order::search('Star Trek')->simplePaginate(15);
 ```
 
-检索结果后，你可以使用 [Blade](/docs/{{version}}/blade) 显示结果并渲染页面链接，就像你分页传统 Eloquent 查询一样：
+检索到结果后，你可以使用 [Blade](/docs/{{version}}/blade) 显示结果并渲染页面链接，就像你对传统 Eloquent 查询进行分页一样：
 
 ```html
 <div class="container">
@@ -1357,7 +1357,7 @@ Route::get('/orders', function (Request $request) {
 <a name="soft-deleting"></a>
 ### 软删除
 
-如果你的已索引模型正在[软删除](/docs/{{version}}/eloquent#soft-deleting)并且你需要搜索软删除的模型，请将 `config/scout.php` 配置文件的 `soft_delete` 选项设置为 `true`：
+如果你的已索引模型[启用了软删除](/docs/{{version}}/eloquent#soft-deleting)并且你需要搜索软删除的模型，请将 `config/scout.php` 配置文件的 `soft_delete` 选项设置为 `true`：
 
 ```php
 'soft_delete' => true,
@@ -1421,12 +1421,12 @@ abstract public function getTotalCount($results);
 abstract public function flush($model);
 ```
 
-你可能会发现查看 `Laravel\Scout\Engines\AlgoliaEngine` 类上这些方法的实现很有帮助。该类将为你学习如何在你自己的引擎中实现这些方法提供一个良好的起点。
+你可能会发现查看 `Laravel\Scout\Engines\AlgoliaEngine` 类中这些方法的实现很有帮助。该类将为你学习如何在你自己的引擎中实现这些方法提供一个良好的起点。
 
 <a name="registering-the-engine"></a>
 #### 注册引擎
 
-编写自定义引擎后，你可以使用 Scout 引擎管理器的 `extend` 方法将其注册到 Scout。Scout 的引擎管理器可以从 Laravel 服务容器中解析。你应该在 `App\Providers\AppServiceProvider` 类的 `boot` 方法或你应用程序使用的任何其他服务提供者中调用 `extend` 方法：
+编写自定义引擎后，你可以使用 Scout 引擎管理器的 `extend` 方法将其注册到 Scout。Scout 的引擎管理器可以从 Laravel 服务容器中解析。你应该在 `App\Providers\AppServiceProvider` 类的 `boot` 方法或你的应用程序使用的任何其他服务提供者中调用 `extend` 方法：
 
 ```php
 use App\ScoutExtensions\MySqlSearchEngine;
@@ -1443,7 +1443,7 @@ public function boot(): void
 }
 ```
 
-引擎注册后，你可以在你应用程序的 `config/scout.php` 配置文件中将其指定为默认的 Scout `driver`：
+引擎注册后，你可以在你的应用程序的 `config/scout.php` 配置文件中将其指定为默认的 Scout `driver`：
 
 ```php
 'driver' => 'mysql',

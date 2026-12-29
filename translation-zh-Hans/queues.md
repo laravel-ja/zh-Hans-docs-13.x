@@ -410,7 +410,7 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUnique
 <a name="keeping-jobs-unique-until-processing-begins"></a>
 #### 保持任务唯一直到开始处理
 
-默认情况下，唯一任务在任务完成处理或失败所有重试尝试后才会“解锁”。然而，有时你可能希望任务在处理之前立即解锁。为此，你的任务应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
+默认情况下，唯一任务在任务完成处理或所有重试尝试均失败后才会“解锁”。然而，有时你可能希望任务在处理之前立即解锁。为此，你的任务应实现 `ShouldBeUniqueUntilProcessing` 契约，而不是 `ShouldBeUnique` 契约：
 
 ```php
 <?php
@@ -427,7 +427,7 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeUniqueUntilProcessing
 <a name="unique-job-locks"></a>
 #### 唯一任务锁
 
-在幕后，当分发一个 `ShouldBeUnique` 任务时，Laravel 会尝试使用 `uniqueId` 键获取一个 [锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则任务不会被分发。该锁在任务完成处理或失败所有重试尝试时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果你希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
+在幕后，当分发一个 `ShouldBeUnique` 任务时，Laravel 会尝试使用 `uniqueId` 键获取一个 [锁](/docs/{{version}}/cache#atomic-locks)。如果该锁已被持有，则任务不会被分发。该锁会在任务完成处理或所有重试尝试均失败时被释放。默认情况下，Laravel 会使用默认缓存驱动来获取此锁。不过，如果你希望使用其他驱动来获取锁，可以定义一个 `uniqueVia` 方法，返回应使用的缓存驱动：
 
 ```php
 use Illuminate\Contracts\Cache\Repository;
@@ -540,7 +540,7 @@ class UpdateSearchIndex implements ShouldQueue, ShouldBeEncrypted
 <a name="job-middleware"></a>
 ## 任务中间件
 
-任务中间件允许你在队列任务的执行周围包装自定义逻辑，减少任务本身的样板代码。例如，考虑以下 `handle` 方法，它利用 Laravel 的 Redis 速率限制功能，每五秒只允许处理一个任务：
+任务中间件允许你将自定义逻辑包裹在队列任务的执行过程中，从而减少任务本身的样板代码。例如，考虑以下 `handle` 方法，它利用 Laravel 的 Redis 速率限制功能，每五秒只允许处理一个任务：
 
 ```php
 use Illuminate\Support\Facades\Redis;
@@ -562,7 +562,7 @@ public function handle(): void
 }
 ```
 
-虽然这段代码是有效的，但 `handle` 方法的实现会变得杂乱，因为它塞满了 Redis 速率限制逻辑。此外，对于我们想要限速的任何其他任务，都必须重复这段速率限制逻辑。与其在 handle 方法中进行速率限制，不如定义一个处理速率限制的任务中间件：
+虽然这段代码是有效的，但 `handle` 方法的实现会变得杂乱，因为它充斥着 Redis 速率限制逻辑。此外，对于任何其他想要进行速率限制的任务，都必须重复这段速率限制逻辑。与其在 handle 方法中进行速率限制，不如定义一个处理速率限制的任务中间件：
 
 ```php
 <?php
@@ -696,7 +696,7 @@ public function middleware(): array
 <a name="rate-limiting-with-redis"></a>
 #### 使用 Redis 进行速率限制
 
-如果你使用 Redis，可以使用 `Illuminate\Queue\Middleware\RateLimitedWithRedis` 中间件，它是针对 Redis 进行微调的，比基本的速率限制中间件更高效：
+如果你使用 Redis，可以使用 `Illuminate\Queue\Middleware\RateLimitedWithRedis` 中间件，该中间件针对 Redis 进行了专门优化，比基本的速率限制中间件更高效：
 
 ```php
 use Illuminate\Queue\Middleware\RateLimitedWithRedis;
@@ -750,7 +750,7 @@ public function middleware(): array
 }
 ```
 
-如果你希望立即删除任何重叠的任务以便它们不被重试，可以使用 `dontRelease` 方法：
+如果你希望立即删除任何重叠的任务以免它们被重试，可以使用 `dontRelease` 方法：
 
 ```php
 /**
@@ -764,7 +764,7 @@ public function middleware(): array
 }
 ```
 
-`WithoutOverlapping` 中间件由 Laravel 的原子锁功能提供支持。有时，你的任务可能会以锁未被释放的方式意外失败或超时。因此，你可以使用 `expireAfter` 方法显式定义锁的过期时间。例如，下面的示例将指示 Laravel 在任务开始处理三分钟后释放 `WithoutOverlapping` 锁：
+`WithoutOverlapping` 中间件由 Laravel 的原子锁功能提供支持。有时，你的任务可能会意外失败或超时，导致锁未被释放。因此，你可以使用 `expireAfter` 方法显式定义锁的过期时间。例如，下面的示例将指示 Laravel 在任务开始处理三分钟后释放 `WithoutOverlapping` 锁：
 
 ```php
 /**
@@ -784,7 +784,7 @@ public function middleware(): array
 <a name="sharing-lock-keys"></a>
 #### 跨任务类共享锁键
 
-默认情况下，`WithoutOverlapping` 中间件只会防止同一类的任务重叠。因此，尽管两个不同的任务类可能使用相同的锁键，它们也不会被阻止重叠。不过，你可以使用 `shared` 方法指示 Laravel 跨任务类应用该键：
+默认情况下，`WithoutOverlapping` 中间件只会防止同一个类的任务重叠。因此，尽管两个不同的任务类可能使用相同的锁键，但它们之间的重叠也不会被阻止。不过，你可以使用 `shared` 方法指示 Laravel 跨任务类应用该键：
 
 ```php
 use Illuminate\Queue\Middleware\WithoutOverlapping;
@@ -1097,7 +1097,7 @@ ProcessPodcast::dispatchUnless($accountSuspended, $podcast);
 <a name="delayed-dispatching"></a>
 ### 延迟分发
 
-如果你希望指定某个任务不应立即可供队列 worker 处理，可以在分发任务时使用 `delay` 方法。例如，假设我们指定某个任务在分发后 10 分钟内不可供处理：
+如果你希望指定某个任务不应立即可供队列 worker 处理，可以在分发任务时使用 `delay` 方法。例如，假设我们指定某个任务在分发 10 分钟后才可供处理：
 
 ```php
 <?php
@@ -1171,9 +1171,9 @@ class PodcastController extends Controller
 ```
 
 <a name="deferred-dispatching"></a>
-#### 延后分发
+#### 延迟分发
 
-使用延后同步分发，你可以分发一个在当前进程内处理、但在 HTTP 响应已发送给用户之后才执行的任务。这使你能够同步处理“已入队”的任务，而不会拖慢用户的应用程序体验。要延后同步任务的执行，请将任务分发到 `deferred` 连接：
+使用延迟同步分发，你可以分发一个在当前进程内处理、但在 HTTP 响应已发送给用户之后才执行的任务。这使你能够同步处理“已入队”的任务，而不会拖慢用户的应用程序体验。要延迟同步任务的执行，请将任务分发到 `deferred` 连接：
 
 ```php
 RecordDelivery::dispatch($order)->onConnection('deferred');
@@ -1259,10 +1259,10 @@ class SyncPodcasts implements PreparesForDispatch, ShouldQueue
 如果由于事务期间发生的异常导致事务回滚，那么在该事务期间分发的任务将被丢弃。
 
 > [!NOTE]
-> 将 `after_commit` 配置选项设置为 `true` 还会导致任何队列化的事件监听器、邮件、通知和广播事件在所有已打开的数据库事务提交后才被分发。
+> 将 `after_commit` 配置选项设置为 `true` 还会导致任何队列化的事件监听器、mailable、通知和广播事件在所有已打开的数据库事务提交后才被分发。
 
 <a name="specifying-commit-dispatch-behavior-inline"></a>
-#### 内联指定提交分发行为
+#### 以内联方式指定提交时的分发行为
 
 如果你没有将 `after_commit` 队列连接配置选项设置为 `true`，你仍然可以指明某个特定任务应在所有已打开的数据库事务提交后才分发。为此，你可以在分发操作上链式调用 `afterCommit` 方法：
 
@@ -1281,7 +1281,7 @@ ProcessPodcast::dispatch($podcast)->beforeCommit();
 <a name="job-chaining"></a>
 ### 任务链
 
-任务链允许你指定一组队列任务，这些任务应在主任务成功执行后按顺序运行。如果链中的某个任务失败，其余任务将不会运行。要执行队列任务链，你可以使用 `Bus` 门面提供的 `chain` 方法。Laravel 的命令总线是队列任务分发所构建其上的更底层的组件：
+任务链允许你指定一组队列任务，这些任务应在主任务成功执行后按顺序运行。如果链中的某个任务失败，其余任务将不会运行。要执行队列任务链，你可以使用 `Bus` 门面提供的 `chain` 方法。Laravel 的命令总线是一个更底层的组件，队列任务分发便构建于其之上：
 
 ```php
 use App\Jobs\OptimizePodcast;
@@ -1296,7 +1296,7 @@ Bus::chain([
 ])->dispatch();
 ```
 
-除了链式调用任务类实例外，你还可以链式调用闭包：
+除了将任务类实例加入链中外，你还可以将闭包加入链中：
 
 ```php
 Bus::chain([
@@ -1327,7 +1327,7 @@ Bus::chain([
 <a name="adding-jobs-to-the-chain"></a>
 #### 向链中添加任务
 
-有时，你可能需要从链中的另一个任务内部向现有任务链的前端或末尾添加一个任务。你可以使用 `prependToChain` 和 `appendToChain` 方法来实现这一点：
+有时，你可能需要从链中的另一个任务内部，在现有任务链的开头或末尾添加一个任务。你可以使用 `prependToChain` 和 `appendToChain` 方法来实现这一点：
 
 ```php
 /**
@@ -1346,7 +1346,7 @@ public function handle(): void
 ```
 
 <a name="chain-failures"></a>
-#### 链失败
+#### 任务链失败
 
 在链式调用任务时，你可以使用 `catch` 方法指定一个闭包，当链中的某个任务失败时应调用该闭包。给定的回调将接收导致任务失败的 `Throwable` 实例：
 
@@ -1498,7 +1498,7 @@ class ProcessPodcast implements ShouldQueue
 
 除了为特定任务类路由外，你还可以向 `route` 方法传递接口、trait 或父类。这样做时，任何实现该接口、使用该 trait 或继承该父类的任务都会自动使用已配置的连接和队列。
 
-通常，你应该从服务提供者的 `boot` 方法中调用 `route` 方法：
+通常，你应该在服务提供者的 `boot` 方法中调用 `route` 方法：
 
 ```php
 use App\Concerns\RequiresVideo;
@@ -1534,7 +1534,7 @@ Queue::route([
 ```
 
 > [!NOTE]
-> 队列路由仍然可以被任务按单个任务进行覆盖。
+> 队列路由仍然可以被单个任务逐一覆盖。
 
 你可以使用 `forward` 方法将任务从一个队列转发到另一个队列和/或连接。当你需要更改队列基础设施而不修改单个任务或分发位置时，这会很有用：
 
@@ -1727,7 +1727,7 @@ class ProcessPodcast implements ShouldQueue
 当存在此属性时，worker 会在任务处理期间在应用程序的缓存中存储一个标记。如果下次尝试该任务时该标记仍然存在，则上一次尝试将被计为一次异常。
 
 <a name="stopping-retries-by-exception"></a>
-#### 按异常停止重试
+#### 遇到异常时停止重试
 
 有时，某个异常表明队列任务应立即失败，而不是被释放以进行另一次尝试。你可以使用应用程序 `bootstrap/app.php` 文件中的 `dontRetry` 异常方法配置应停止任务重试的异常类型：
 
@@ -1784,7 +1784,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-有时，诸如套接字或传出的 HTTP 连接之类的 IO 阻塞进程可能不遵守你指定的超时。因此，在使用这些功能时，你应始终尝试同时使用它们的 API 指定超时。例如，在使用 [Guzzle](https://docs.guzzlephp.org) 时，你应始终指定连接超时和请求超时值。
+有时，诸如套接字或传出的 HTTP 连接之类的 IO 阻塞进程可能不遵守你指定的超时。因此，在使用这些功能时，你应始终尝试通过它们的 API 也指定超时。例如，在使用 [Guzzle](https://docs.guzzlephp.org) 时，你应始终指定连接超时和请求超时值。
 
 > [!WARNING]
 > 必须安装 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展才能指定任务超时。此外，任务的“超时”值应始终小于其 [“重试延迟”](#job-expiration) 值。否则，任务可能会在实际完成执行或超时之前被重新尝试。当使用 `--once` 选项调用 `queue:work` 命令时，`--timeout` 选项无效。
@@ -2015,7 +2015,7 @@ $this->release(10);
 $this->release(now()->plus(seconds: 10));
 ```
 
-如果你的任务定义了 [退避](#dealing-with-failed-jobs)，你可以使用 `releaseUsingBackoff` 方法，按退避为当前尝试指定的延迟来释放任务。当退避是一个数组且任务被尝试的次数超过数组中的值的数量时，将使用最后一个值。如果任务未定义退避，则会被释放以立即处理：
+如果你的任务定义了 [退避](#dealing-with-failed-jobs)，你可以使用 `releaseUsingBackoff` 方法，按退避为当前尝试指定的延迟来释放任务。当退避是一个数组且任务尝试次数超过数组中值的个数时，将使用最后一个值。如果任务未定义退避，则会被立即释放处理：
 
 ```php
 use Illuminate\Queue\Attributes\Backoff;
@@ -2070,7 +2070,7 @@ $this->fail('Something went wrong.');
 <a name="fail-jobs-on-exceptions"></a>
 #### 遇到特定异常时使任务失败
 
-`FailOnException` [任务中间件](#job-middleware) 允许你在抛出特定异常时短路重试。这允许对暂时性异常（例如外部 API 错误）进行重试，但对持久性异常（例如用户权限被撤销）使任务永久失败：
+`FailOnException` [任务中间件](#job-middleware) 允许你在抛出特定异常时短路重试。这允许对暂时性异常（例如外部 API 错误）进行重试，但在出现持久性异常（例如用户权限被撤销）时使任务永久失败：
 
 ```php
 <?php
@@ -2177,7 +2177,7 @@ class ImportCsv implements ShouldQueue
 
 当运行多个队列 worker 时，批次中的任务将并行处理。因此，任务完成的顺序可能与它们被添加到批次的顺序不同。有关如何按顺序运行一系列任务的信息，请参阅我们关于 [任务链与批次](#chains-and-batches) 的文档。
 
-在这个例子中，假设我们正在将一个批次的队列任务入队，每个任务处理 CSV 文件中的一定数量的行：
+在这个例子中，假设我们正在将一批任务加入队列，每个任务处理 CSV 文件中的一定数量的行：
 
 ```php
 use App\Jobs\ImportCsv;
@@ -2286,7 +2286,7 @@ Bus::chain([
 <a name="adding-jobs-to-batches"></a>
 ### 向批次添加任务
 
-有时，从批处理任务内部向批次添加额外任务可能很有用。当你需要批处理数千个任务而这些任务在 Web 请求期间分发可能耗时过长时，这种模式会很有用。因此，你可能希望分发初始的一批“加载器”任务，这些任务会向批次中填充更多任务：
+有时，从批处理任务内部向批次添加额外任务可能很有用。当你需要批处理数千个任务而这些任务在 Web 请求期间分发可能耗时过长时，这种模式会很有用。因此，你可能希望分发初始的一批“加载器”任务，这些任务会向批次中水合更多任务：
 
 ```php
 $batch = Bus::batch([
@@ -2298,7 +2298,7 @@ $batch = Bus::batch([
 })->name('Import Contacts')->dispatch();
 ```
 
-在这个例子中，我们将使用 `LoadImportBatch` 任务向批次中填充额外的任务。为此，我们可以在批次实例上使用 `add` 方法，该实例可以通过任务的 `batch` 方法访问：
+在这个例子中，我们将使用 `LoadImportBatch` 任务向批次中水合额外的任务。为此，我们可以在批次实例上使用 `add` 方法，该实例可以通过任务的 `batch` 方法访问：
 
 ```php
 use App\Jobs\ImportContacts;
@@ -2398,7 +2398,7 @@ public function handle(): void
 }
 ```
 
-正如你在前面的示例中可能注意到的，批处理任务通常应在继续执行之前确定其对应的批次是否已被取消。不过，为方便起见，你可以为任务分配 `SkipIfBatchCancelled` [中间件](#job-middleware) 代替。如其名称所示，此中间件将指示 Laravel 在任务对应的批次已被取消时不处理该任务：
+正如你在前面的示例中可能注意到的，批处理任务通常应在继续执行之前确定其对应的批次是否已被取消。不过，为方便起见，你可以改为给任务分配 `SkipIfBatchCancelled` [中间件](#job-middleware)。如其名称所示，此中间件将指示 Laravel 在任务对应的批次已被取消时不处理该任务：
 
 ```php
 use Illuminate\Queue\Middleware\SkipIfBatchCancelled;
@@ -2441,7 +2441,7 @@ $batch = Bus::batch([
 ```
 
 <a name="retrying-failed-batch-jobs"></a>
-#### 重试失败批处理任务
+#### 重试失败的批处理任务
 
 为方便起见，Laravel 提供了一个 `queue:retry-batch` Artisan 命令，允许你轻松重试给定批次中所有失败的任务。此命令接受应重试其失败任务的批次的 UUID：
 
@@ -2468,7 +2468,7 @@ use Illuminate\Support\Facades\Schedule;
 Schedule::command('queue:prune-batches --hours=48')->daily();
 ```
 
-有时，你的 `job_batches` 表可能会积累从未成功完成的批次的批次记录，例如某个任务失败且该任务从未成功重试的批次。你可以使用 `unfinished` 选项指示 `queue:prune-batches` 命令修剪这些未完成的批次记录：
+有时，你的 `job_batches` 表可能会积累从未成功完成的批次的记录，例如某个任务失败且该任务从未成功重试的批次。你可以使用 `unfinished` 选项指示 `queue:prune-batches` 命令修剪这些未完成的批次记录：
 
 ```php
 use Illuminate\Support\Facades\Schedule;
@@ -2541,7 +2541,7 @@ composer require aws/aws-sdk-php
 <a name="queueing-closures"></a>
 ## 将闭包加入队列
 
-除了将任务类分发到队列外，你还可以分发闭包。这对于需要在当前请求周期之外执行的快速、简单的任务非常合适。当将闭包分发到队列时，闭包的代码内容会被以加密方式签名，以防其在传输过程中被修改：
+除了将任务类分发到队列外，你还可以分发闭包。这对于需要在当前请求周期之外执行的快速、简单的任务非常合适。当将闭包分发到队列时，闭包的代码内容会经过加密签名，以防其在传输过程中被修改：
 
 ```php
 use App\Models\Podcast;
@@ -2650,9 +2650,9 @@ php artisan queue:work --stop-when-empty
 ```
 
 <a name="processing-jobs-for-a-given-number-of-seconds"></a>
-#### 处理任务给定秒数
+#### 按给定秒数处理任务
 
-`--max-time` 选项可用于指示 worker 处理任务给定的秒数然后退出。当与 [Supervisor](#supervisor-configuration) 结合使用时，此选项可能很有用，这样你的 worker 在处理任务给定时间后会自动重启，从而释放它们可能积累的内存：
+`--max-time` 选项可用于指示 worker 在给定的秒数内处理任务然后退出。当与 [Supervisor](#supervisor-configuration) 结合使用时，此选项可能很有用，这样你的 worker 在处理任务达到指定时长后会自动重启，从而释放它们可能积累的内存：
 
 ```shell
 # Process jobs for one hour and then exit...
@@ -2690,7 +2690,7 @@ php artisan queue:work --memory=60%
 
 基于百分比的限制需要 PHP `memory_limit` 为有限值。如果 PHP 的内存限制为无限制（`-1`），请改用兆字节为单位的限制。[Supervisor](#supervisor-configuration) 之类的进程监视器可以在 worker 退出后自动重启它。
 
-守护进程式的队列 worker 在每次处理任务之前不会“重新启动”框架。因此，你应在每个任务完成后释放任何重型资源。例如，如果你正在使用 [图像操作](/docs/{{version}}/images) 的 [GD 库](https://www.php.net/manual/en/book.image.php)，则应在处理完图像后使用 `imagedestroy` 释放内存。
+守护进程式的队列 worker 在每次处理任务之前不会“重新启动”框架。因此，你应在每个任务完成后释放任何重型资源。例如，如果你正在使用 [GD 库](https://www.php.net/manual/en/book.image.php) 进行 [图像操作](/docs/{{version}}/images)，则应在处理完图像后使用 `imagedestroy` 释放内存。
 
 <a name="queue-priorities"></a>
 ### 队列优先级
@@ -2777,7 +2777,7 @@ class ImportProducts implements ShouldQueue, Interruptible
 }
 ```
 
-`interrupted` 方法仅在任务当前正在运行时 worker 收到进程信号时才会被调用。它不能替代 [超时](#worker-timeouts) 或任务的 [`failed` 方法](#cleaning-up-after-failed-jobs)。
+`interrupted` 方法只在 worker 于任务运行期间收到进程信号时才会被调用。它不能替代 [超时](#worker-timeouts) 或任务的 [`failed` 方法](#cleaning-up-after-failed-jobs)。
 
 <a name="job-expirations-and-timeouts"></a>
 ### 任务过期与超时
@@ -2986,7 +2986,7 @@ public function backoff(): int
 }
 ```
 
-你可以通过定义退避值数组来轻松配置“指数”退避。在这个例子中，如果还有剩余尝试次数，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试为 10 秒：
+你可以通过定义退避值数组来轻松配置“指数”退避。在这个例子中，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，如果还有剩余尝试次数，之后每次重试均为 10 秒：
 
 ```php
 <?php
@@ -3059,7 +3059,7 @@ class ProcessPodcast implements ShouldQueue
 
 - 任务超时。
 - 任务在执行期间遇到未处理的异常。
-- 任务被手动或由中间件释放回队列。
+- 任务被手动释放回队列，或被中间件释放回队列。
 
 </div>
 
@@ -3074,7 +3074,7 @@ class ProcessPodcast implements ShouldQueue
 php artisan queue:failed
 ```
 
-`queue:failed` 命令将列出任务 ID、连接、队列、失败时间以及其他有关任务的信息。任务 ID 可用于重试失败的任务。例如，要重试 ID 为 `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece` 的失败任务，请发出以下命令：
+`queue:failed` 命令将列出任务 ID、连接、队列、失败时间以及其他有关任务的信息。任务 ID 可用于重试失败的任务。例如，要重试 ID 为 `ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece` 的失败任务，请运行以下命令：
 
 ```shell
 php artisan queue:retry ce7bb17c-cdd8-41f0-a8ec-7b4fef4e5ece
@@ -3113,7 +3113,7 @@ php artisan queue:forget 91401d2c-0784-4f43-824c-34f94a33c24d
 php artisan queue:flush
 ```
 
-`queue:flush` 命令会从队列中移除所有失败任务记录，无论失败任务有多旧。你可以使用 `--hours` 选项只删除在特定小时数之前或更早失败的任务：
+`queue:flush` 命令会从队列中移除所有失败任务记录，无论失败任务有多旧。你可以使用 `--hours` 选项只删除失败时间超过指定小时数的任务：
 
 ```shell
 php artisan queue:flush --hours=48
@@ -3149,7 +3149,7 @@ class ProcessPodcast implements ShouldQueue
 php artisan queue:prune-failed
 ```
 
-默认情况下，所有超过 24 小时的失败任务记录都会被修剪。如果你向命令提供 `--hours` 选项，则只保留在最近 N 小时内插入的失败任务记录。例如，以下命令将删除所有在超过 48 小时前插入的失败任务记录：
+默认情况下，所有超过 24 小时的失败任务记录都会被修剪。如果你向命令提供 `--hours` 选项，则只保留在最近 N 小时内插入的失败任务记录。例如，以下命令将删除所有插入时间超过 48 小时的失败任务记录：
 
 ```shell
 php artisan queue:prune-failed --hours=48
@@ -3246,12 +3246,12 @@ php artisan queue:clear redis --queue=emails
 ```
 
 > [!WARNING]
-> 清空队列中的任务仅适用于 SQS、Redis 和 database 队列驱动。此外，SQS 消息删除过程最多需要 60 秒，因此在你清空队列后最多 60 秒内发送到 SQS 队列的任务也可能被删除。
+> 清空队列中的任务仅适用于 SQS、Redis 和数据库队列驱动。此外，SQS 消息删除过程最多需要 60 秒，因此在你清空队列后最多 60 秒内发送到 SQS 队列的任务也可能被删除。
 
 <a name="monitoring-your-queues"></a>
 ## 监控队列
 
-如果你的队列突然涌入大量任务，可能会不堪重负，导致任务的等待时间很长。如果你愿意，Laravel 可以在队列任务数量超过指定阈值时提醒你。
+如果你的队列突然涌入大量任务，可能会不堪重负，导致任务要等待很久才能完成。如果你愿意，Laravel 可以在队列任务数量超过指定阈值时提醒你。
 
 要开始使用，你应调度 `queue:monitor` 命令，使其 [每分钟运行](/docs/{{version}}/scheduling)。该命令接受你希望监控的队列名称以及所需的任务数量阈值：
 
@@ -3286,7 +3286,7 @@ public function boot(): void
 <a name="testing"></a>
 ## 测试
 
-在测试分发任务的代码时，你可能希望指示 Laravel 不要实际执行任务本身，因为任务的代码可以直接且独立于分发它的代码进行测试。当然，要测试任务本身，你可以在测试中实例化任务实例并直接调用 `handle` 方法。
+在测试分发任务的代码时，你可能希望指示 Laravel 不要实际执行任务本身，因为任务的代码可以直接测试，与分发它的代码相互独立。当然，要测试任务本身，你可以在测试中实例化任务实例并直接调用 `handle` 方法。
 
 你可以使用 `Queue` 门面的 `fake` 方法，防止队列任务实际被推入队列。在调用 `Queue` 门面的 `fake` 方法后，你可以断言应用程序尝试将任务推入了队列：
 
@@ -3465,7 +3465,7 @@ Bus::assertChained([
 ]);
 ```
 
-如你在上面的示例中所见，链式任务数组可以是任务类名的数组。不过，你也可以提供实际任务实例的数组。这样做时，Laravel 将确保这些任务实例具有相同的类，并且具有与你的应用程序分发的链式任务相同的属性值：
+如你在上面的示例中所见，链式任务数组可以是任务类名的数组。不过，你也可以提供实际任务实例的数组。这样做时，Laravel 将确保这些任务实例属于相同的类，并且其属性值与你应用程序分发的链式任务相同：
 
 ```php
 Bus::assertChained([
@@ -3543,7 +3543,7 @@ Bus::assertBatched(function (PendingBatch $batch) {
 });
 ```
 
-`hasJobs` 方法可用于待处理批次上，以验证批次包含预期的任务。该方法接受任务实例、类名或闭包组成的数组：
+`hasJobs` 方法可以在待处理批次上使用，以验证批次包含预期的任务。该方法接受任务实例、类名或闭包组成的数组：
 
 ```php
 Bus::assertBatched(function (PendingBatch $batch) {
@@ -3606,7 +3606,7 @@ $this->assertEmpty($batch->added);
 <a name="testing-job-queue-interactions"></a>
 ### 测试任务 / 队列交互
 
-有时，你可能需要测试队列任务 [将自身释放回队列](#manually-releasing-a-job)。或者，你可能需要测试任务删除了自身。你可以通过实例化任务并调用 `withFakeQueueInteractions` 方法来测试这些队列交互。
+有时，你可能需要测试队列任务 [是否将自身释放回队列](#manually-releasing-a-job)。或者，你可能需要测试任务是否删除了自身。你可以通过实例化任务并调用 `withFakeQueueInteractions` 方法来测试这些队列交互。
 
 任务的队列交互被伪造后，你可以在任务上调用 `handle` 方法。调用任务后，有多种断言方法可用于验证任务的队列交互：
 

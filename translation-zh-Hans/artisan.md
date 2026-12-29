@@ -160,7 +160,7 @@ class SendEmails extends Command
 <a name="exit-codes"></a>
 #### 退出码
 
-如果 `handle` 方法没有返回任何内容且命令成功执行，命令将以 `0` 退出码退出，表示成功。但是，`handle` 方法可以选择性地返回一个整数，以手动指定命令的退出码：
+如果 `handle` 方法没有返回任何内容且命令成功执行，命令将以退出码 `0` 退出，表示成功。但是，`handle` 方法可以选择性地返回一个整数，以手动指定命令的退出码：
 
 ```php
 $this->error('Something went wrong.');
@@ -168,7 +168,7 @@ $this->error('Something went wrong.');
 return 1;
 ```
 
-如果你想从命令内的任何方法让命令“失败”，可以使用 `fail` 方法。`fail` 方法会立即终止命令执行并返回退出码 `1`：
+如果你想在命令内的任何方法中使命令“失败”，可以使用 `fail` 方法。`fail` 方法会立即终止命令执行并返回退出码 `1`：
 
 ```php
 $this->fail('Something went wrong.');
@@ -177,7 +177,7 @@ $this->fail('Something went wrong.');
 <a name="closure-commands"></a>
 ### 闭包命令
 
-基于闭包的命令提供了一种替代将控制台命令定义为类的方式。正如路由闭包是控制器的替代方案，你可以将命令闭包视为命令类的替代方案。
+基于闭包的命令为定义控制台命令提供了除类之外的另一种方式。正如路由闭包是控制器的替代方案，你可以将命令闭包视为命令类的替代方案。
 
 尽管 `routes/console.php` 文件并不定义 HTTP 路由，但它定义了应用程序中基于控制台的入口点（路由）。在此文件中，你可以使用 `Artisan::command` 方法定义所有基于闭包的控制台命令。`command` 方法接受两个参数：[命令签名](#defining-input-expectations)以及一个接收命令参数和选项的闭包：
 
@@ -237,7 +237,7 @@ class SendEmails extends Command implements Isolatable
 }
 ```
 
-当你将命令标记为 `Isolatable` 时，Laravel 会自动为该命令提供 `--isolated` 选项，无需在命令的选项中显式定义它。当使用该选项调用命令时，Laravel 将确保没有该命令的其他实例正在运行。Laravel 通过尝试使用应用程序的默认缓存驱动获取原子锁来实现这一点。如果该命令的其他实例正在运行，则该命令不会执行；但是，该命令仍将以成功的退出状态码退出：
+当你将命令标记为 `Isolatable` 时，Laravel 会自动为该命令提供 `--isolated` 选项，无需在命令的选项中显式定义它。当使用该选项调用命令时，Laravel 将确保没有该命令的其他实例正在运行。Laravel 通过尝试使用应用程序的默认缓存驱动获取原子锁来实现这一点。如果该命令的其他实例正在运行，则该命令不会执行；但是，该命令仍会以表示成功的退出状态码退出：
 
 ```shell
 php artisan mail:send 1 --isolated
@@ -334,7 +334,7 @@ php artisan mail:send 1 --queue
 <a name="options-with-values"></a>
 #### 带值的选项
 
-接下来，让我们看一个期望值的选项。如果用户必须为选项指定值，则应在选项名称后加上 `=` 符号：
+接下来，让我们看一个需要接收值的选项。如果用户必须为选项指定值，则应在选项名称后加上 `=` 符号：
 
 ```php
 /**
@@ -381,13 +381,13 @@ php artisan mail:send 1 -Qdefault
 'mail:send {user*}'
 ```
 
-运行此命令时，可以按顺序将 `user` 参数传递给命令行。例如，以下命令将把 `user` 的值设置为以 `1` 和 `2` 为值的数组：
+运行此命令时，可以在命令行中按顺序传入 `user` 参数。例如，以下命令将把 `user` 的值设置为以 `1` 和 `2` 为值的数组：
 
 ```shell
 php artisan mail:send 1 2
 ```
 
-此 `*` 字符可以与可选参数定义结合使用，以允许参数的零个或多个实例：
+此 `*` 字符可以与可选参数定义结合使用，以允许某个参数出现零次或多次：
 
 ```php
 'mail:send {user?*}'
@@ -474,7 +474,7 @@ return [
 ];
 ```
 
-如果你希望完全控制提示，可以提供一个用于提示用户并返回其答案的闭包：
+如果你希望对提示拥有完全控制权，可以提供一个用于提示用户并返回其答案的闭包：
 
 ```php
 use App\Models\User;
@@ -496,7 +496,7 @@ return [
 > [!NOTE]
 全面的 [Laravel Prompts](/docs/{{version}}/prompts) 文档包含了有关可用提示及其用法的更多信息。
 
-如果你希望提示用户选择或输入[选项](#options)，可以在命令的 `handle` 方法中包含提示。但是，如果你只想在用户也被自动提示缺失参数后才提示用户，那么可以实现 `afterPromptingForMissingArguments` 方法：
+如果你希望提示用户选择或输入[选项](#options)，可以在命令的 `handle` 方法中包含提示。但是，如果你只想在系统为缺失参数自动提示过用户之后再进行提示，那么可以实现 `afterPromptingForMissingArguments` 方法：
 
 ```php
 use Symfony\Component\Console\Input\InputInterface;
@@ -541,7 +541,7 @@ public function handle(): void
 $arguments = $this->arguments();
 ```
 
-选项可以像参数一样轻松地使用 `option` 方法获取。要以数组形式获取所有选项，请调用 `options` 方法：
+选项可以像参数一样，使用 `option` 方法轻松获取。要以数组形式获取所有选项，请调用 `options` 方法：
 
 ```php
 // Retrieve a specific option...
@@ -599,7 +599,7 @@ public function handle(): void
 $name = $this->ask('What is your name?', 'Taylor');
 ```
 
-`secret` 方法与 `ask` 类似，但用户在控制台中键入时，其输入对他们不可见。此方法在询问密码等敏感信息时很有用：
+`secret` 方法与 `ask` 类似，但用户在控制台中键入时看不到自己输入的内容。此方法在询问密码等敏感信息时很有用：
 
 ```php
 $password = $this->secret('What is the password?');
@@ -608,7 +608,7 @@ $password = $this->secret('What is the password?');
 <a name="asking-for-confirmation"></a>
 #### 请求确认
 
-如果你需要向用户询问简单的“是或否”确认，可以使用 `confirm` 方法。默认情况下，此方法将返回 `false`。但是，如果用户响应提示输入 `y` 或 `yes`，该方法将返回 `true`。
+如果你需要向用户询问简单的“是或否”确认，可以使用 `confirm` 方法。默认情况下，此方法将返回 `false`。但是，如果用户在提示时输入 `y` 或 `yes`，该方法将返回 `true`。
 
 ```php
 if ($this->confirm('Do you wish to continue?')) {
@@ -616,7 +616,7 @@ if ($this->confirm('Do you wish to continue?')) {
 }
 ```
 
-如有必要，你可以通过将 `true` 作为第二个参数传递给 `true` 方法，指定确认提示默认返回 `confirm`：
+如有必要，你可以通过将 `true` 作为第二个参数传递给 `confirm` 方法，指定确认提示默认返回 `true`：
 
 ```php
 if ($this->confirm('Do you wish to continue?', true)) {
@@ -694,7 +694,7 @@ public function handle(): void
 $this->error('Something went wrong!');
 ```
 
-你可以使用 `line` 方法显示普通、无颜色的文本：
+你可以使用 `line` 方法显示不带颜色的纯文本：
 
 ```php
 $this->line('Display this on the screen');
@@ -727,7 +727,7 @@ $this->table(
 <a name="progress-bars"></a>
 #### 进度条
 
-对于长时间运行的任务，显示一个进度条来告知用户任务完成程度可能会很有帮助。使用 `withProgressBar` 方法，Laravel 将显示进度条，并为给定可迭代值的每次迭代推进其进度：
+对于长运行的任务，显示一个进度条来告知用户任务的完成程度可能会很有帮助。使用 `withProgressBar` 方法时，Laravel 会显示进度条，并在遍历给定可迭代值时逐项推进进度：
 
 ```php
 use App\Models\User;
@@ -737,7 +737,7 @@ $users = $this->withProgressBar(User::all(), function (User $user) {
 });
 ```
 
-有时，你可能需要对进度条的推进方式进行更手动的控制。首先，定义此过程将迭代的总步数。然后，在处理每个项目后推进进度条：
+有时，你可能需要对进度条的推进方式施加更多手动控制。首先，定义此过程将迭代的总步数。然后，在处理每个项目后推进进度条：
 
 ```php
 $users = App\Models\User::all();
@@ -824,7 +824,7 @@ Route::post('/mail', function () {
 <a name="passing-boolean-values"></a>
 #### 传递布尔值
 
-如果你需要指定不接受字符串值的选项的值，例如 `migrate:refresh` 命令上的 `--force` 标志，则应传递 `true` 或 `false` 作为该选项的值：
+如果你需要为不接受字符串值的选项指定值，例如 `migrate:refresh` 命令上的 `--force` 标志，则应传递 `true` 或 `false` 作为该选项的值：
 
 ```php
 $exitCode = Artisan::call('migrate:refresh', [
@@ -917,7 +917,7 @@ $this->trap([SIGTERM, SIGQUIT], function (int $signal) {
 <a name="the-dev-command"></a>
 ## dev 命令
 
-`dev` Artisan 命令在单个终端窗口中启动本地开发所需的所有进程。默认情况下，它会并发运行 PHP 开发服务器、队列 worker、通过 [Pail](/docs/{{version}}/logging#tailing-log-messages-using-pail) 进行的日志尾部跟踪以及 Vite 资源编译：
+`dev` Artisan 命令在单个终端窗口中启动本地开发所需的所有进程。默认情况下，它会并发运行 PHP 开发服务器、队列 worker、通过 [Pail](/docs/{{version}}/logging#tailing-log-messages-using-pail) 实时跟踪日志以及 Vite 资源编译：
 
 ```shell
 php artisan dev
@@ -994,7 +994,7 @@ php artisan dev:list
 <a name="restarting-failed-processes"></a>
 #### 重启失败的进程
 
-如果进程崩溃，Laravel 将在短暂延迟后重启它，最多五次，然后将其标记为失败。在启动后一秒内死亡的进程不会被重启，因为它很可能一开始就没有成功启动。使用 `r` 手动重启进程会重置计数器。
+如果进程崩溃，Laravel 将在短暂延迟后重启它，最多五次，然后将其标记为失败。在启动后一秒内就退出的进程不会被重启，因为它很可能一开始就没有成功启动。使用 `r` 手动重启进程会重置计数器。
 
 你可以使用 `--no-restart` 选项为单次运行禁用此行为：
 
@@ -1021,7 +1021,7 @@ DevCommands::only('server', 'vite');
 DevCommands::except('queue');
 ```
 
-你可以使用 `withoutVendorCommands` 和 `withoutDefaultCommands` 方法排除由包或 Laravel 的默认命令注册的命令：
+你可以使用 `withoutVendorCommands` 和 `withoutDefaultCommands` 方法排除由包注册的命令或 Laravel 的默认命令：
 
 ```php
 DevCommands::withoutVendorCommands();

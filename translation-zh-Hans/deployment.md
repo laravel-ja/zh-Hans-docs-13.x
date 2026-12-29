@@ -138,7 +138,7 @@ Laravel 需要向 `bootstrap/cache` 和 `storage` 目录写入，因此你应确
 <a name="optimization"></a>
 ## 优化
 
-将应用部署到生产环境时，有多种文件应当被缓存，包括你的配置、事件、路由和视图。Laravel 提供了一个单一且便捷的 `optimize` Artisan 命令，可以缓存所有这些文件。该命令通常应作为应用部署过程的一部分来调用：
+将应用部署到生产环境时，有多种文件应当被缓存，包括你的配置、事件、路由和视图。Laravel 提供了一个便捷的 `optimize` Artisan 命令，可以缓存所有这些文件。该命令通常应作为应用部署过程的一部分来调用：
 
 ```shell
 php artisan optimize
@@ -169,7 +169,7 @@ php artisan config:cache
 <a name="caching-events"></a>
 ### 缓存事件
 
-在部署过程中，你应该缓存应用的自动发现的事件到监听器的映射。这可以通过在部署期间调用 `event:cache` Artisan 命令来完成：
+在部署过程中，你应该缓存应用自动发现的事件与监听器之间的映射。这可以通过在部署期间调用 `event:cache` Artisan 命令来完成：
 
 ```shell
 php artisan event:cache
@@ -201,9 +201,9 @@ php artisan view:cache
 ## 重新加载服务
 
 > [!NOTE]
-> 部署到 [Laravel Cloud](https://cloud.laravel.com) 时，没有必要使用 `reload` 命令，因为所有服务的优雅重新加载会自动处理。
+> 部署到 [Laravel Cloud](https://cloud.laravel.com) 时，没有必要使用 `reload` 命令，因为系统会自动处理所有服务的优雅重载。
 
-在部署应用的新版本之后，任何长运行的服务（例如队列 worker、Laravel Reverb 或 Laravel Octane）都应重新加载 / 重启，以使用新代码。Laravel 提供了一个单一的 `reload` Artisan 命令，它将终止这些服务：
+在部署应用的新版本之后，任何长运行的服务（例如队列 worker、Laravel Reverb 或 Laravel Octane）都应重新加载 / 重启，以使用新代码。Laravel 提供了一个 `reload` Artisan 命令，它将终止这些服务：
 
 ```shell
 php artisan reload
@@ -214,7 +214,7 @@ php artisan reload
 <a name="debug-mode"></a>
 ## 调试模式
 
-`config/app.php` 配置文件中的 debug 选项决定了实际向用户显示多少关于错误的信息。默认情况下，该选项被设置为遵循 `APP_DEBUG` 环境变量的值，该变量存储在应用的 `.env` 文件中。
+`config/app.php` 配置文件中的 debug 选项决定了实际向用户显示多少关于错误的信息。默认情况下，该选项采用 `APP_DEBUG` 环境变量的值，该变量存储在应用的 `.env` 文件中。
 
 > [!WARNING]
 > **在生产环境中，该值应始终为 `false`。如果 `APP_DEBUG` 变量在生产环境中被设置为 `true`，你将面临向应用最终用户暴露敏感配置值的风险。**
@@ -224,7 +224,7 @@ php artisan reload
 
 Laravel 包含一个内置的健康检查路由，可用于监控应用的状态。在生产环境中，该路由可用于向正常运行时间监视器、负载均衡器或 Kubernetes 等编排系统报告应用的状态。
 
-默认情况下，健康检查路由在 `/up` 提供服务，如果应用启动时没有异常，将返回 200 HTTP 响应。否则，将返回 500 HTTP 响应。你可以在应用的 `bootstrap/app` 文件中配置该路由的 URI：
+默认情况下，健康检查路由的路径为 `/up`，如果应用启动时没有异常，将返回 200 HTTP 响应。否则，将返回 500 HTTP 响应。你可以在应用的 `bootstrap/app` 文件中配置该路由的 URI：
 
 ```php
 ->withRouting(
@@ -243,9 +243,9 @@ Laravel 包含一个内置的健康检查路由，可用于监控应用的状态
 <a name="laravel-cloud"></a>
 #### Laravel Cloud
 
-如果你希望获得一个为 Laravel 调优的全托管、自动扩缩容部署平台，请查看 [Laravel Cloud](https://cloud.laravel.com)。Laravel Cloud 是一个面向 Laravel 的健壮部署平台，提供托管计算、数据库、缓存和对象存储。
+如果你希望获得一个为 Laravel 调优的全托管、自动扩缩容部署平台，请查看 [Laravel Cloud](https://cloud.laravel.com)。Laravel Cloud 是一个面向 Laravel 的健壮部署平台，提供托管计算资源、数据库、缓存和对象存储。
 
-在 Cloud 上启动你的 Laravel 应用，爱上可扩展的简洁性。Laravel Cloud 由 Laravel 的创造者精心调优，可与框架无缝协作，让你可以像往常一样编写你的 Laravel 应用。
+在 Cloud 上启动你的 Laravel 应用，体验可扩展的简洁性。Laravel Cloud 由 Laravel 的创造者精心调优，可与框架无缝协作，让你可以像往常一样编写你的 Laravel 应用。
 
 <a name="laravel-forge"></a>
 #### Laravel Forge

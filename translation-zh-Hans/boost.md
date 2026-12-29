@@ -31,7 +31,7 @@
 
 Laravel Boost 通过提供必要的指南和智能体技能来加速 AI 辅助开发，帮助 AI 智能体编写遵循 Laravel 最佳实践的高质量 Laravel 应用程序。
 
-Boost 还提供了一个强大的 Laravel 生态系统文档 API，它将内置的 MCP 工具与包含超过 17,000 条 Laravel 专属信息的大型知识库相结合，并全部通过使用嵌入的语义搜索能力加以增强，以提供精确且具备上下文感知的结果。Boost 会指示 Claude Code 和 Cursor 等 AI 智能体使用此 API 来了解最新的 Laravel 功能和最佳实践。
+Boost 还提供了一个强大的 Laravel 生态系统文档 API，它将内置的 MCP 工具与包含超过 17,000 条 Laravel 专属信息的大型知识库相结合，并借助基于嵌入的语义搜索能力加以增强，以提供精确且具备上下文感知的结果。Boost 会指示 Claude Code 和 Cursor 等 AI 智能体使用此 API 来了解最新的 Laravel 功能和最佳实践。
 
 <a name="installation"></a>
 ## 安装
@@ -48,7 +48,7 @@ composer require laravel/boost --dev
 php artisan boost:install
 ```
 
-`boost:install` 命令会为你在安装过程中选择的编码智能体生成相关的智能体指南和技能文件。如果 `CLAUDE.md` 或 `AGENTS.md` 之类的指南文件已经存在，Boost 只会替换其 `<laravel-boost-guidelines>` 块内部的内容，因此你在该块之外编写的任何内容都会被保留。
+`boost:install` 命令会为你在安装过程中选择的编程智能体生成相关的智能体指南和技能文件。如果 `CLAUDE.md` 或 `AGENTS.md` 之类的指南文件已经存在，Boost 只会替换其 `<laravel-boost-guidelines>` 块内部的内容，因此你在该块之外编写的任何内容都会被保留。
 
 安装 Laravel Boost 后，你就可以开始使用 Cursor、Claude Code 或你选择的 AI 智能体进行编码了。
 
@@ -111,7 +111,7 @@ php artisan boost:update
 }
 ```
 
-默认情况下，`boost:update` 命令还会扫描你的应用程序中任何新安装的包，并提示发布相应的指南和技能。当命令以非交互方式运行时（例如从 Composer 脚本运行），此提示会被跳过。如果你希望 Boost 只更新已在应用程序中发布的现有 Boost 资源，可以使用 `--no-discover` 选项：
+默认情况下，`boost:update` 命令还会扫描你的应用程序中任何新安装的包，并提示是否发布相应的指南和技能。当命令以非交互方式运行时（例如从 Composer 脚本运行），此提示会被跳过。如果你希望 Boost 只更新已在应用程序中发布的现有 Boost 资源，可以使用 `--no-discover` 选项：
 
 ```shell
 php artisan boost:update --no-discover
@@ -120,7 +120,7 @@ php artisan boost:update --no-discover
 <a name="mcp-server"></a>
 ## MCP 服务器
 
-Laravel Boost 提供了一个 MCP（Model Context Protocol）服务器，它暴露工具供 AI 智能体与你的 Laravel 应用程序交互。这些工具使智能体能够检查应用程序结构、查询数据库、执行代码等。
+Laravel Boost 提供了一个 MCP（Model Context Protocol）服务器，它提供工具供 AI 智能体与你的 Laravel 应用程序交互。这些工具使智能体能够检查应用程序结构、查询数据库、执行代码等。
 
 <a name="available-mcp-tools"></a>
 ### 可用的 MCP 工具
@@ -133,8 +133,8 @@ Laravel Boost 提供了一个 MCP（Model Context Protocol）服务器，它暴�
 | 数据库连接           | 检查可用的数据库连接，包括默认连接                                                                          |
 | 数据库查询           | 对数据库执行查询                                                                                            |
 | 数据库 Schema        | 读取数据库 schema                                                                                           |
-| 获取绝对 URL         | 将相对路径 URI 转换为绝对路径，以便智能体生成有效的 URL                                                      |
-| 最后的错误           | 从应用程序的日志文件中读取最后一条错误                                                                      |
+| 获取绝对 URL         | 将相对路径 URI 转换为绝对 URI，以便智能体生成有效的 URL                                                      |
+| 最近错误           | 从应用程序的日志文件中读取最近一条错误                                                                      |
 | 读取日志条目         | 读取最后 N 条日志条目，可选择特定的日志通道                                                                  |
 | 记录规则             | 将持久的[项目规则](#project-rules)记录到 `.ai/rules` 中，以便后续智能体继承它                                |
 | 搜索文档             | 查询 Laravel 托管的文档 API 服务，根据已安装的包检索文档                                                    |
@@ -172,7 +172,7 @@ AI 指南是可组合的指令文件，它们在启动时预先加载，为 AI �
 <a name="available-ai-guidelines"></a>
 ### 可用的 AI 指南
 
-Laravel Boost 为以下包和框架包含 AI 指南。`core` 指南为 AI 提供针对给定包的通用、概括性建议，适用于所有版本。
+Laravel Boost 为以下包和框架提供了 AI 指南。`core` 指南为 AI 提供针对给定包的通用、概括性建议，适用于所有版本。
 
 <div class="overflow-auto">
 
@@ -218,7 +218,7 @@ Laravel Boost 为以下包和框架包含 AI 指南。`core` 指南为 AI 提供
 <a name="third-party-package-ai-guidelines"></a>
 ### 第三方包 AI 指南
 
-如果你维护第三方包并希望 Boost 为其包含 AI 指南，可以通过向包中添加 `resources/boost/guidelines/core.blade.php` 文件来实现。当你包的用户运行 `php artisan boost:install` 时，Boost 将自动加载你的指南。
+如果你维护第三方包并希望 Boost 为其包含 AI 指南，可以通过向包中添加 `resources/boost/guidelines/core.blade.php` 文件来实现。当你的包的用户运行 `php artisan boost:install` 时，Boost 将自动加载你的指南。
 
 AI 指南应简要概述你的包的功能，概述任何必需的文件结构或约定，并说明如何创建或使用其主要功能（附带示例命令或代码片段）。请保持指南简明、可操作，并专注于最佳实践，以便 AI 能为你的用户生成正确的代码。以下是一个示例：
 
@@ -292,7 +292,7 @@ $result = PackageName::featureTwo($param1, $param2);
 <a name="third-party-package-skills"></a>
 ### 第三方包技能
 
-如果你维护第三方包并希望 Boost 为其包含技能，可以通过向包中添加 `resources/boost/skills/{skill-name}/SKILL.md` 文件来实现。当你包的用户运行 `php artisan boost:install` 时，Boost 将根据用户偏好自动安装你的技能。
+如果你维护第三方包并希望 Boost 为其包含技能，可以通过向包中添加 `resources/boost/skills/{skill-name}/SKILL.md` 文件来实现。当你的包的用户运行 `php artisan boost:install` 时，Boost 将根据用户偏好自动安装你的技能。
 
 Boost 技能支持 [Agent Skills 格式](https://agentskills.io/what-are-skills)，并且应组织为一个包含 `SKILL.md` 文件的文件夹，其中带有 YAML frontmatter 和 Markdown 指令。`SKILL.md` 文件必须包含必需的 frontmatter（`name` 和 `description`），并可选择性地包含脚本、模板和参考资料。
 
@@ -336,12 +336,12 @@ Laravel Boost 提供了两种不同的方式向 AI 智能体提供有关你的�
 
 </div>
 
-指南和技能都描述 Laravel 生态系统。要捕获你自己应用程序的约定，你应使用[项目规则](#project-rules)。
+指南和技能都描述 Laravel 生态系统。要记录你自己应用程序的约定，你应使用[项目规则](#project-rules)。
 
 <a name="project-rules"></a>
 ## 项目规则
 
-指南和技能教智能体如何编写 Laravel，而项目规则教它们如何编写你的应用程序。规则是你否则需要在每个新会话中重新解释的任何内容：
+指南和技能教智能体如何编写 Laravel，而项目规则教它们如何编写你的应用程序。规则指的是原本在每个新会话中你都需要重新解释的任何内容：
 
 <div class="content-list" markdown="1">
 
@@ -370,7 +370,7 @@ current tenant's query scope. Extending Laravel's base controller directly will 
 data across tenants.
 ```
 
-此外，Boost 维护一个 `.ai/rules/index.md` 文件，它将 glob 映射到其规则文件。智能体被指示在规划或编辑任何文件之前查阅此索引，因此规则仅在相关时才会被加载：
+此外，Boost 维护一个 `.ai/rules/index.md` 文件，它将 glob 映射到其规则文件。智能体会按照指示在规划或编辑任何文件之前查阅此索引，因此规则仅在相关时才会被加载：
 
 ```markdown
 # Project Rules Index
@@ -402,7 +402,7 @@ Remember that all money values are stored as integer cents, never as floats.
 <a name="inferring-your-applications-conventions"></a>
 ### 推断你的应用程序约定
 
-逐一记录规则在往后是可行的；然而，现有的应用程序已经包含多年的约定。`infer-conventions` 技能将根据你已经编写的代码来引导生成你的规则。要开始使用，请让你的智能体使用该技能：
+今后逐一记录规则是可行的；然而，现有的应用程序已经积累了多年的约定。`infer-conventions` 技能将根据你已经编写的代码来引导生成你的规则。要开始使用，请让你的智能体使用该技能：
 
 ```text
 Use the infer-conventions skill
@@ -424,9 +424,9 @@ BOOST_RULES_ENABLED=false
 <a name="documentation-api"></a>
 ## 文档 API
 
-Laravel Boost 包含一个文档 API，为 AI 智能体提供对包含超过 17,000 条 Laravel 专属信息的大型知识库的访问。该 API 使用带嵌入的语义搜索来提供精确、具备上下文感知的结果。
+Laravel Boost 包含一个文档 API，让 AI 智能体能够访问包含超过 17,000 条 Laravel 专属信息的大型知识库。该 API 使用带嵌入的语义搜索来提供精确、具备上下文感知的结果。
 
-`Search Docs` MCP 工具允许智能体查询 Laravel 托管的文档 API 服务，根据你已安装的包检索文档。Boost 的 AI 指南和技能会自动指示你的编码智能体使用此 API。
+`Search Docs` MCP 工具允许智能体查询 Laravel 托管的文档 API 服务，根据你已安装的包检索文档。Boost 的 AI 指南和技能会自动指示你的编程智能体使用此 API。
 
 <div class="overflow-auto">
 

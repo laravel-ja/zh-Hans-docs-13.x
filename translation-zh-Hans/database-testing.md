@@ -155,7 +155,7 @@ class ExampleTest extends TestCase
 }
 ```
 
-或者，你可以指示 Laravel 在每个使用 `RefreshDatabase` trait 的测试之前自动填充数据库。你可以通过向基本测试类添加 `Seed` 属性来实现这一点：
+或者，你可以指示 Laravel 在每个使用 `RefreshDatabase` trait 的测试之前自动填充数据库。你可以通过向基础测试类添加 `Seed` 属性来实现这一点：
 
 ```php
 <?php
@@ -195,7 +195,7 @@ class OrderTest extends TestCase
 <a name="available-assertions"></a>
 ## 可用的断言
 
-Laravel 为你的 [Pest](https://pestphp.com) 或 [PHPUnit](https://phpunit.de) 功能测试提供了若干数据库断言。我们将在下面讨论这些断言中的每一个。
+Laravel 为你的 [Pest](https://pestphp.com) 或 [PHPUnit](https://phpunit.de) 功能测试提供了若干数据库断言。我们将在下面逐一讨论这些断言。
 
 <a name="assert-database-count"></a>
 #### assertDatabaseCount

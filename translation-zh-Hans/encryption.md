@@ -13,12 +13,12 @@ Laravel 的加密服务提供了一个简单、便捷的接口，可通过 OpenS
 <a name="configuration"></a>
 ## 配置
 
-在使用 Laravel 的加密器之前，你必须在 `config/app.php` 配置文件中设置 `key` 配置选项。此配置值由 `APP_KEY` 环境变量驱动。你应使用 `php artisan key:generate` 命令生成该变量的值，因为 `key:generate` 命令会使用 PHP 的安全随机字节生成器为你的应用构建一个密码学安全的密钥。通常，`APP_KEY` 环境变量的值会在 [Laravel 的安装](/docs/{{version}}/installation) 期间为你生成。
+在使用 Laravel 的加密器之前，你必须在 `config/app.php` 配置文件中设置 `key` 配置选项。该配置值由 `APP_KEY` 环境变量决定。你应使用 `php artisan key:generate` 命令生成该变量的值，因为 `key:generate` 命令会使用 PHP 的安全随机字节生成器为你的应用构建一个密码学安全的密钥。通常，`APP_KEY` 环境变量的值会在 [Laravel 的安装](/docs/{{version}}/installation) 期间为你生成。
 
 <a name="gracefully-rotating-encryption-keys"></a>
 ### 优雅地轮换加密密钥
 
-如果你更改了应用的加密密钥，所有已认证的用户会话都将从你的应用中被登出。这是因为每个 Cookie（包括会话 Cookie）都由 Laravel 加密。此外，先前加密密钥所加密的任何数据也将无法再被解密。
+如果你更改了应用的加密密钥，所有已认证的用户会话都将从你的应用退出登录。这是因为每个 Cookie（包括会话 Cookie）都由 Laravel 加密。此外，先前加密密钥所加密的任何数据也将无法再被解密。
 
 为缓解此问题，Laravel 允许你在应用的 `APP_PREVIOUS_KEYS` 环境变量中列出先前的加密密钥。该变量可以包含一个以逗号分隔的列表，列出你所有先前的加密密钥：
 
@@ -29,7 +29,7 @@ APP_PREVIOUS_KEYS="base64:2nLsGFGzyoae2ax3EF2Lyq/hH6QghBGLIq5uL+Gp8/w="
 
 当你设置此环境变量后，Laravel 在加密值时始终使用“当前”加密密钥。然而，在解密值时，Laravel 会先尝试当前密钥，如果使用当前密钥解密失败，Laravel 将尝试所有先前的密钥，直到其中一个密钥能够解密该值。
 
-这种优雅解密的方案允许用户即使加密密钥被轮换，也能不间断地继续使用你的应用。
+这种优雅解密方案使用户即使在加密密钥被轮换后，也能不间断地继续使用你的应用。
 
 <a name="using-the-encrypter"></a>
 ## 使用加密器
@@ -67,7 +67,7 @@ class DigitalOceanTokenController extends Controller
 <a name="decrypting-a-value"></a>
 #### 解密值
 
-你可以使用 `Crypt` 门面提供的 `decryptString` 方法解密值。如果该值无法被正确解密，例如消息认证码无效时，将抛出 `Illuminate\Contracts\Encryption\DecryptException`：
+你可以使用 `Crypt` 门面提供的 `decryptString` 方法解密值。如果该值无法被正确解密，例如消息认证码无效，将抛出 `Illuminate\Contracts\Encryption\DecryptException`：
 
 ```php
 use Illuminate\Contracts\Encryption\DecryptException;

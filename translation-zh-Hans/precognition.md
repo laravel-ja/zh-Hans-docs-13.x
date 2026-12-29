@@ -493,7 +493,7 @@ form.setValidationTimeout(3000);
 <a name="repopulating-old-form-data"></a>
 #### 重新填充旧表单数据
 
-在上面讨论的用户创建示例中，我们使用 Precognition 执行实时验证；但是，我们执行的是传统的服务器端表单提交来提交表单。因此，表单应该填充任何来自服务器端表单提交返回的“旧”输入和验证错误：
+在上面讨论的用户创建示例中，我们使用 Precognition 执行实时验证；但是，我们执行的是传统的服务器端表单提交来提交表单。因此，表单应该用服务器端表单提交返回的任何“旧”输入和验证错误来填充：
 
 ```html
 <form x-data="{
@@ -532,7 +532,7 @@ form.setValidationTimeout(3000);
 <a name="configuring-axios"></a>
 ### 配置 Axios
 
-Precognition 验证库使用 [Axios](https://github.com/axios/axios) HTTP 客户端向你的应用程序后端发送请求。为方便起见，你的应用程序可以根据需要自定义 Axios 实例。例如，在使用 `laravel-precognition-vue` 库时，你可以在应用程序的 `resources/js/app.js` 文件中为每个发出的请求添加额外的请求头：
+Precognition 验证库使用 [Axios](https://github.com/axios/axios) HTTP 客户端向你的应用程序后端发送请求。为方便起见，你的应用程序可以根据需要自定义 Axios 实例。例如，在使用 `laravel-precognition-vue` 库时，你可以在应用程序的 `resources/js/app.js` 文件中为每个发出的请求添加额外的请求标头：
 
 ```js
 import { client } from 'laravel-precognition-vue';
@@ -641,7 +641,7 @@ form.validateFiles();
 <a name="managing-side-effects"></a>
 ## 处理副作用
 
-为路由添加 `HandlePrecognitiveRequests` 中间件时，你应该考虑 _其他_ 中间件中是否存在在预知请求期间应跳过的副作用。
+为路由添加 `HandlePrecognitiveRequests` 中间件时，你应该考虑 _其他_ 中间件中是否存在预知请求期间应跳过的副作用。
 
 例如，你可能有一个中间件用于递增每个用户与应用程序的“交互”总数，但你可能不希望将预知请求计为一次交互。为此，我们可以在递增交互计数之前检查请求的 `isPrecognitive` 方法：
 
@@ -673,7 +673,7 @@ class InteractionMiddleware
 <a name="testing"></a>
 ## 测试
 
-如果你想在测试中发出预知请求，Laravel 的 `TestCase` 包含一个 `withPrecognition` 辅助函数，它会添加 `Precognition` 请求头。
+如果你想在测试中发出预知请求，Laravel 的 `TestCase` 包含一个 `withPrecognition` 辅助函数，它会添加 `Precognition` 请求标头。
 
 此外，如果你想断言预知请求成功，例如没有返回任何验证错误，可以在响应上使用 `assertSuccessfulPrecognition` 方法：
 

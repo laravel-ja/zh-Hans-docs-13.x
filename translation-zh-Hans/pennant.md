@@ -52,7 +52,7 @@ composer require laravel/pennant
 php artisan vendor:publish --provider="Laravel\Pennant\PennantServiceProvider"
 ```
 
-最后，你应该运行应用程序的数据库迁移。这将创建一个 `features` 表，Pennant 使用该表来驱动其 `database` 驱动程序：
+最后，你应该运行应用程序的数据库迁移。这将创建一个 `features` 表，供 Pennant 的 `database` 驱动程序使用：
 
 ```shell
 php artisan migrate
@@ -145,7 +145,7 @@ class NewApi
 }
 ```
 
-如果你想手动解析基于类功能的实例，可以调用 `Feature` 门面上的 `instance` 方法：
+如果你想手动解析基于类的功能的实例，可以调用 `Feature` 门面上的 `instance` 方法：
 
 ```php
 use App\Features\NewApi;
@@ -423,7 +423,7 @@ public function boot(): void
 <a name="intercepting-feature-checks"></a>
 ### 拦截功能检查
 
-有时，在检索给定功能的存储值之前执行一些内存检查会很有用。设想你正在一个功能标志后面开发新的 API，并希望能够在不清除存储中任何已解析功能值的情况下禁用新 API。如果你发现新 API 中存在缺陷，可以轻松地对除内部团队成员之外的所有人禁用该 API，修复缺陷，然后为之前有权访问该功能的用户重新启用新 API。
+有时，在检索给定功能的存储值之前执行一些内存检查会很有用。设想你正在一个功能标志后面开发新的 API，并希望能够在不丢失存储中任何已解析功能值的情况下禁用新 API。如果你发现新 API 中存在缺陷，可以轻松地对除内部团队成员之外的所有人禁用该 API，修复缺陷，然后为之前有权访问该功能的用户重新启用新 API。
 
 你可以通过[基于类的功能](#class-based-features)的 `before` 方法来实现这一点。如果存在 `before` 方法，它会在从存储中检索值之前始终在内存中运行。如果该方法返回非 `null` 值，则会在该请求期间使用它来代替功能的存储值：
 
@@ -462,7 +462,7 @@ class NewApi
 }
 ```
 
-你也可以利用这一特性来安排某个此前处于功能标志之后的功能的全局推出：
+你也可以利用这一特性，为某个此前由功能标志控制的功能安排全局推出：
 
 ```php
 <?php
@@ -509,7 +509,7 @@ Feature::flushCache();
 <a name="specifying-the-scope"></a>
 ### 指定作用域
 
-如前所述，功能通常是针对当前已认证的用户进行检查的。但是，这可能并不总是符合你的需求。因此，你可以通过 `Feature` 门面的 `for` 方法指定你希望针对其检查给定功能的作用域：
+如前所述，功能通常是针对当前已认证的用户进行检查的。但是，这可能并不总是符合你的需求。因此，你可以通过 `Feature` 门面的 `for` 方法指定检查给定功能时所用的作用域：
 
 ```php
 return Feature::for($user)->active('new-api')
@@ -842,7 +842,7 @@ Feature::for($users)->loadAll();
 <a name="updating-values"></a>
 ## 更新值
 
-首次解析功能的值时，底层驱动程序会将结果存储到存储中。这通常是必要的，以确保你的用户在不同请求之间获得一致的体验。但是，有时你可能希望手动更新功能的存储值。
+首次解析功能的值时，底层驱动程序会将结果保存到存储中。这通常是必要的，以确保你的用户在不同请求之间获得一致的体验。但是，有时你可能希望手动更新功能的存储值。
 
 要实现这一点，你可以使用 `activate` 和 `deactivate` 方法将功能切换为“开”或“关”：
 
@@ -895,7 +895,7 @@ Feature::deactivateForEveryone('new-api');
 <a name="purging-features"></a>
 ### 清除功能
 
-有时，从存储中清除整个功能会很有用。如果你已从应用程序中移除该功能，或者对功能定义做出了调整并希望将其推出给所有用户，通常就需要这样做。
+有时，从存储中清除整个功能会很有用。如果你已从应用程序中移除该功能，或者对功能定义做出了调整并希望将其发布给所有用户，通常就需要这样做。
 
 你可以使用 `purge` 方法移除某个功能的所有存储值：
 
@@ -1020,7 +1020,7 @@ public function test_it_can_control_feature_values()
 <a name="implementing-the-driver"></a>
 #### 实现驱动程序
 
-如果 Pennant 现有的存储驱动程序都不符合你应用程序的需求，你可以编写自己的存储驱动程序。你的自定义驱动程序应实现 `Laravel\Pennant\Contracts\Driver` 接口：
+如果 Pennant 现有的存储驱动程序都不符合你的应用程序的需求，你可以编写自己的存储驱动程序。你的自定义驱动程序应实现 `Laravel\Pennant\Contracts\Driver` 接口：
 
 ```php
 <?php
@@ -1045,7 +1045,7 @@ class RedisFeatureDriver implements Driver
 现在，我们只需要使用 Redis 连接实现这些方法即可。有关如何实现每个方法的示例，请查看[Pennant 源代码](https://github.com/laravel/pennant/blob/1.x/src/Drivers/DatabaseDriver.php)中的 `Laravel\Pennant\Drivers\DatabaseDriver`
 
 > [!NOTE]
-> Laravel 并未附带用于存放扩展的目录。你可以将它们放在任何喜欢的位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `RedisFeatureDriver`。
+> Laravel 并未附带用于存放扩展的目录。你可以将它们放在任何你喜欢的位置。在此示例中，我们创建了一个 `Extensions` 目录来存放 `RedisFeatureDriver`。
 
 <a name="registering-the-driver"></a>
 #### 注册驱动程序
@@ -1140,7 +1140,7 @@ Pennant 会分发各种事件，这些事件在跟踪整个应用程序中的功
 
 ### `Laravel\Pennant\Events\UnknownFeatureResolved`
 
-首次为特定作用域解析未知功能时，会分发此事件。如果你打算移除某个功能标志，却不小心在整个应用程序中留下了对它的零散引用，那么监听此事件可能会很有用：
+首次为特定作用域解析未知功能时，会分发此事件。如果你打算移除某个功能标志，却不小心在整个应用程序中留下了对它的游离引用，那么监听此事件可能会很有用：
 
 ```php
 <?php
@@ -1174,7 +1174,7 @@ class AppServiceProvider extends ServiceProvider
 
 当向[不支持 null](#nullable-scope) 的功能定义传递 `null` 作用域时，会分发此事件。
 
-这种情况会被优雅地处理，功能将返回 `false`。但是，如果你想退出此功能的默认优雅行为，可以在应用程序 `AppServiceProvider` 的 `boot` 方法中为此事件注册一个监听器：
+这种情况会被妥善处理，功能将返回 `false`。但是，如果你不想使用这种默认的妥善处理行为，可以在应用程序 `AppServiceProvider` 的 `boot` 方法中为此事件注册一个监听器：
 
 ```php
 use Illuminate\Support\Facades\Log;

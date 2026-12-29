@@ -23,7 +23,7 @@
 <a name="meet-laravel"></a>
 ## 认识 Laravel
 
-Laravel 是一个 Web 应用程序框架，具有富有表现力、优雅的语法。Web 框架为创建应用程序提供了结构和起点，让你可以专注于打造出色的事物，而由我们来处理细节。
+Laravel 是一个 Web 应用程序框架，拥有富有表现力且优雅的语法。Web 框架为创建应用程序提供了结构和起点，让你可以专注于打造出色的事物，而由我们来处理细节。
 
 Laravel 致力于提供出色的开发者体验，同时提供强大的功能，例如完善的依赖注入、富有表现力的数据库抽象层、队列和计划任务、单元测试和集成测试等等。
 
@@ -36,7 +36,7 @@ Laravel 致力于提供出色的开发者体验，同时提供强大的功能，
 
 #### 渐进式框架
 
-我们喜欢称 Laravel 为“渐进式”框架。我们所说的意思是，Laravel 会与你一同成长。如果你刚刚迈入 Web 开发的第一步，Laravel 庞大的文档、指南和 [视频教程](https://laracasts.com)库将帮助你掌握基础知识，而不会让你感到不知所措。
+我们喜欢称 Laravel 为“渐进式”框架。我们所说的意思是，Laravel 会与你一同成长。如果你刚刚迈出 Web 开发的第一步，Laravel 庞大的文档、指南和 [视频教程](https://laracasts.com)库将帮助你掌握基础知识，而不会让你感到不知所措。
 
 如果你是一名资深开发者，Laravel 为你提供了强大的工具，用于[依赖注入](/docs/{{version}}/container)、[单元测试](/docs/{{version}}/testing)、[队列](/docs/{{version}}/queues)、[实时事件](/docs/{{version}}/broadcasting)等等。Laravel 针对构建专业的 Web 应用程序进行了精细调优，能够应对企业级工作负载。
 
@@ -48,11 +48,11 @@ Laravel 具有极强的可扩展性。得益于 PHP 对扩展友好的特性，�
 
 #### 面向智能体的框架
 
-Laravel 明确的约定和定义良好的结构，使其成为使用 Cursor 和 Claude Code 等工具进行 [AI 辅助开发](/docs/{{version}}/ai)的理想框架。当你要求 AI 智能体添加一个控制器时，它清楚地知道该把它放在哪里。当你需要一个新的迁移时，命名约定和文件位置都是可预测的。这种一致性消除了在更灵活的框架中常常让 AI 工具感到困惑的猜测工作。
+Laravel 有主见的约定和定义良好的结构，使其成为使用 Cursor 和 Claude Code 等工具进行 [AI 辅助开发](/docs/{{version}}/ai)的理想框架。当你要求 AI 智能体添加一个控制器时，它清楚地知道该把它放在哪里。当你需要一个新的迁移时，命名约定和文件位置都是可预测的。这种一致性消除了在更灵活的框架中常常让 AI 工具受挫的反复猜测。
 
 除了文件组织之外，Laravel 富有表现力的语法和全面的文档还为 AI 智能体提供了生成准确、地道代码所需的上下文。像 Eloquent 关系、表单请求和中间件等功能都遵循智能体可以可靠理解和复制的模式。其结果就是，AI 生成的代码看起来就像是由经验丰富的 Laravel 开发者编写的一样，而不是从通用 PHP 代码片段中拼凑出来的。
 
-要了解更多关于 Laravel 为何是 AI 辅助开发完美选择的原因，请查看我们关于[智能体开发](/docs/{{version}}/ai)的文档。
+要了解为什么 Laravel 是 AI 辅助开发的理想选择，请查看我们关于[智能体开发](/docs/{{version}}/ai)的文档。
 
 #### 社区框架
 
@@ -108,7 +108,7 @@ curl -fsSL https://laravel.com/install.sh | sh
 powershell -ExecutionPolicy Bypass -c "irm https://laravel.com/install.ps1 | iex"
 ```
 
-安装程序会将 `laravel` 命令放置于 `~/.laravel/bin`（Windows 上为 `%USERPROFILE%\.laravel\bin`），并将该目录添加到你的 `PATH` 中，因此在使用之前请先打开一个新的终端。当 CLI 发布新版本时，`laravel new` 会通知你并主动为你更新。
+安装程序会将 `laravel` 命令放置于 `~/.laravel/bin`（Windows 上为 `%USERPROFILE%\.laravel\bin`），并将该目录添加到你的 `PATH` 中，因此在使用之前请先打开一个新的终端。当 CLI 发布新版本时，`laravel new` 会通知你并询问是否为你更新。
 
 #### 解决 PATH 冲突
 
@@ -120,7 +120,7 @@ laravel --version
 
 输出应以 `Laravel CLI` 开头。如果它打印的是其他安装器的版本，那么说明你的 `PATH` 中还有另一个目录排在 `~/.laravel/bin` 前面。你可以在 macOS 和 Linux 上运行 `which -a laravel`，或在 Windows 的 PowerShell 中运行 `Get-Command laravel -All`，来检查 `PATH` 上的所有 `laravel` 可执行文件。
 
-要在 macOS 和 Linux 上将新的 Laravel CLI 放在首位，请将安装程序添加到你的 shell 配置文件（例如 `~/.zshrc` 或 `~/.bashrc`）中的 `PATH` 行移到任何 Herd 或 Composer 的 `PATH` 条目之下。如果你是用 Composer 安装的较早版本的安装器并且不再需要它，也可以使用 `composer global remove laravel/installer` 将其移除。在 Windows 上，请将 `%USERPROFILE%\.laravel\bin` 移到用户 `Path` 环境变量中 Herd 或 Composer 目录的上方。然后打开一个新的终端，再次运行 `laravel --version` 进行确认。
+要在 macOS 和 Linux 上将新的 Laravel CLI 放在首位，请将安装程序在你的 shell 配置文件（例如 `~/.zshrc` 或 `~/.bashrc`）中添加的 `PATH` 行移到任何 Herd 或 Composer 的 `PATH` 条目之下。如果你是用 Composer 安装的较早版本的安装器并且不再需要它，也可以使用 `composer global remove laravel/installer` 将其移除。在 Windows 上，请将 `%USERPROFILE%\.laravel\bin` 移到用户 `Path` 环境变量中 Herd 或 Composer 目录的上方。然后打开一个新的终端，再次运行 `laravel --version` 进行确认。
 
 > [!NOTE]
 > 如需功能完善、图形化的 PHP 安装与管理体验，请查看 [Laravel Herd](#installation-using-herd)。
@@ -142,7 +142,7 @@ npm install && npm run build
 composer run dev
 ```
 
-启动开发服务器后，你可以在 Web 浏览器中通过 [http://localhost:8000](http://localhost:8000) 访问你的应用程序。接下来，你可以[开始迈向 Laravel 生态系统的后续步骤](#next-steps)。当然，你可能还想[配置一个数据库](#databases-and-migrations)并运行必要的迁移。
+启动开发服务器后，你可以在 Web 浏览器中通过 [http://localhost:8000](http://localhost:8000) 访问你的应用程序。接下来，你可以[迈出深入 Laravel 生态系统的下一步](#next-steps)。当然，你可能还想[配置一个数据库](#databases-and-migrations)并运行必要的迁移。
 
 > [!NOTE]
 > 如果你希望在开发 Laravel 应用程序时有一个良好的开端，可以考虑使用我们的[入门套件](/docs/{{version}}/starter-kits)之一。Laravel 入门套件为你的新 Laravel 应用程序提供了后端和前端的认证脚手架。
@@ -261,7 +261,7 @@ composer global require laravel/lsp
 
 如需对 Laravel 提供广泛而强大的支持，请查看 [PhpStorm](https://www.jetbrains.com/phpstorm/laravel/?utm_source=laravel.com&utm_medium=link&utm_campaign=laravel-2025&utm_content=partner&ref=laravel-2025)，这是 JetBrains 出品的 IDE。PhpStorm 内置的 Laravel 框架支持包括 Blade 模板、针对 Eloquent 模型、路由、视图、翻译和组件的智能自动补全，以及在 Laravel 项目中强大的代码生成和导航功能。
 
-对于追求基于云的开发体验的开发者，[Firebase Studio](https://firebase.studio/) 提供了直接在浏览器中使用 Laravel 进行构建的即时访问。无需任何设置，Firebase Studio 让你可以从任何设备轻松开始构建 Laravel 应用程序。
+对于追求基于云的开发体验的开发者，[Firebase Studio](https://firebase.studio/) 让你可以直接在浏览器中即时开始使用 Laravel 进行构建。无需任何设置，Firebase Studio 让你可以从任何设备轻松开始构建 Laravel 应用程序。
 
 <a name="laravel-and-ai"></a>
 ## Laravel 与 AI
@@ -270,7 +270,7 @@ composer global require laravel/lsp
 
 当你在 Laravel 应用程序中安装 Boost 后，AI 智能体将可以使用超过 15 个专用工具，包括了解你正在使用哪些软件包、查询数据库、搜索 Laravel 文档、读取浏览器日志、生成测试以及通过 Tinker 执行代码的能力。
 
-此外，Boost 还让 AI 智能体能够访问超过 17,000 份向量化的 Laravel 生态系统文档，这些文档特定于你已安装的软件包版本。这意味着智能体可以提供针对你项目所使用确切版本的指导。
+此外，Boost 还让 AI 智能体能够访问超过 17,000 份向量化的 Laravel 生态系统文档，这些文档特定于你已安装的软件包版本。这意味着智能体可以提供针对你项目所使用的确切版本的指导。
 
 Boost 还包含由 Laravel 维护的 AI 指南，帮助智能体在生成 Laravel 代码时遵循框架约定、编写适当的测试并避免常见的陷阱。
 
@@ -289,7 +289,7 @@ composer require laravel/boost --dev
 php artisan boost:install
 ```
 
-安装程序会自动检测你的 IDE 和 AI 智能体，让你选择加入适合你项目的功能。Boost 尊重现有的项目约定，默认情况下不会强制执行带有主观性的风格规则。
+安装程序会自动检测你的 IDE 和 AI 智能体，让你可以选择启用适合你项目的功能。Boost 尊重现有的项目约定，默认情况下不会强制执行带有主观性的风格规则。
 
 > [!NOTE]
 > 要了解更多关于 Boost 的信息，请查看 [GitHub 上的 Laravel Boost 仓库](https://github.com/laravel/boost)。

@@ -288,7 +288,7 @@ $class = class_basename('Foo\Bar\Baz');
 <a name="method-e"></a>
 #### `e()` {.collection-method}
 
-`e` 函数运行 PHP 的 `htmlspecialchars` 函数，默认将 `double_encode` 选项设置为 `true`：
+`e` 函数调用 PHP 的 `htmlspecialchars` 函数，默认将 `double_encode` 选项设置为 `true`：
 
 ```php
 echo e('<html>foo</html>');
@@ -577,7 +577,7 @@ $doesntContain = Str::doesntContain('This is name', 'MY', ignoreCase: true);
 <a name="method-deduplicate"></a>
 #### `Str::deduplicate()` {.collection-method}
 
-`Str::deduplicate` 方法将给定字符串中连续出现的字符替换为该字符的单个实例。默认情况下，该方法对空格进行去重：
+`Str::deduplicate` 方法将给定字符串中连续重复出现的某个字符替换为单个该字符。默认情况下，该方法对空格进行去重：
 
 ```php
 use Illuminate\Support\Str;
@@ -675,7 +675,7 @@ $result = Str::endsWith('This is my name', ['this', 'foo']);
 <a name="method-excerpt"></a>
 #### `Str::excerpt()` {.collection-method}
 
-`Str::excerpt` 方法从给定字符串中提取与字符串中第一个短语匹配的摘录：
+`Str::excerpt` 方法从给定字符串中提取摘录，该摘录与短语在该字符串中的首次出现相匹配：
 
 ```php
 use Illuminate\Support\Str;
@@ -705,7 +705,7 @@ $excerpt = Str::excerpt('This is my name', 'name', [
 <a name="method-str-finish"></a>
 #### `Str::finish()` {.collection-method}
 
-`Str::finish` 方法在字符串不以给定值结尾时，向字符串添加该值的单个实例：
+`Str::finish` 方法在字符串不以给定值结尾时，向字符串追加一次该值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1058,7 +1058,7 @@ $string = Str::mask('taylor@example.com', '*', 3);
 // tay***************
 ```
 
-如有需要，你可以向 `mask` 方法提供负数作为第三个参数，这将指示该方法从字符串末尾的给定距离处开始屏蔽：
+如有需要，你可以向 `mask` 方法提供负数作为第三个参数，这会让该方法从距字符串末尾指定距离处开始屏蔽：
 
 ```php
 $string = Str::mask('taylor@example.com', '*', -15, 3);
@@ -1265,7 +1265,7 @@ $label = Str::plural('car', 1000, prependCount: true);
 <a name="method-str-plural-studly"></a>
 #### `Str::pluralStudly()` {.collection-method}
 
-`Str::pluralStudly` 方法将 StudlyCaps 大小写格式的单数单词字符串转换为复数形式。该函数支持 [Laravel 单复数转换器所支持的任何语言](/docs/{{version}}/localization#pluralization-language)：
+`Str::pluralStudly` 方法将驼峰形式的单数单词字符串转换为复数形式。该函数支持 [Laravel 单复数转换器所支持的任何语言](/docs/{{version}}/localization#pluralization-language)：
 
 ```php
 use Illuminate\Support\Str;
@@ -1413,7 +1413,7 @@ $replaced = Str::replaceArray('?', ['8:30', '9:00'], $string);
 <a name="method-str-replace-first"></a>
 #### `Str::replaceFirst()` {.collection-method}
 
-`Str::replaceFirst` 方法替换给定值在字符串中的第一次出现：
+`Str::replaceFirst` 方法替换字符串中第一次出现的给定值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1426,7 +1426,7 @@ $replaced = Str::replaceFirst('the', 'a', 'the quick brown fox jumps over the la
 <a name="method-str-replace-last"></a>
 #### `Str::replaceLast()` {.collection-method}
 
-`Str::replaceLast` 方法替换给定值在字符串中的最后一次出现：
+`Str::replaceLast` 方法替换字符串中最后一次出现的给定值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1453,7 +1453,7 @@ $replaced = Str::replaceMatches(
 // '15015551000'
 ```
 
-`replaceMatches` 方法还接受一个闭包，该闭包将以字符串中与给定模式匹配的每个部分作为参数被调用，允许你在闭包内执行替换逻辑并返回替换后的值：
+`replaceMatches` 方法还接受一个闭包，调用该闭包时会将字符串中与给定模式匹配的每个部分作为参数传入，允许你在闭包内执行替换逻辑并返回替换后的值：
 
 ```php
 use Illuminate\Support\Str;
@@ -1722,7 +1722,7 @@ $base64 = Str::toBase64('Laravel');
 <a name="method-str-transliterate"></a>
 #### `Str::transliterate()` {.collection-method}
 
-`Str::transliterate` 方法将尝试将给定字符串转换为其最接近的 ASCII 表示：
+`Str::transliterate` 方法会尝试将给定字符串转换为其最接近的 ASCII 表示：
 
 ```php
 use Illuminate\Support\Str;
@@ -1774,7 +1774,7 @@ $string = Str::rtrim('  foo bar  ');
 <a name="method-str-ucfirst"></a>
 #### `Str::ucfirst()` {.collection-method}
 
-`Str::ucfirst` 方法返回首字符大写的给定字符串：
+`Str::ucfirst` 方法将给定字符串的首字符转换为大写后返回：
 
 ```php
 use Illuminate\Support\Str;
@@ -1845,7 +1845,7 @@ use Illuminate\Support\Str;
 $date = Carbon::createFromId((string) Str::ulid());
 ```
 
-在测试期间，“伪造” `Str::ulid` 方法返回的值可能会很有用。为此，你可以使用 `createUlidsUsing` 方法：
+在测试期间，你可能需要“伪造” `Str::ulid` 方法返回的值。为此，你可以使用 `createUlidsUsing` 方法：
 
 ```php
 use Symfony\Component\Uid\Ulid;
@@ -1889,7 +1889,7 @@ use Illuminate\Support\Str;
 return (string) Str::uuid();
 ```
 
-在测试期间，“伪造” `Str::uuid` 方法返回的值可能会很有用。为此，你可以使用 `createUuidsUsing` 方法：
+在测试期间，你可能需要“伪造” `Str::uuid` 方法返回的值。为此，你可以使用 `createUuidsUsing` 方法：
 
 ```php
 use Ramsey\Uuid\Uuid;
@@ -1936,7 +1936,7 @@ Str::wordCount('Hello, world!'); // 2
 <a name="method-str-word-wrap"></a>
 #### `Str::wordWrap()` {.collection-method}
 
-`Str::wordWrap` 方法将字符串换行到给定字符数：
+`Str::wordWrap` 方法将字符串按给定的字符数进行换行：
 
 ```php
 use Illuminate\Support\Str;
@@ -1993,7 +1993,7 @@ $string = str('Taylor')->append(' Otwell');
 // 'Taylor Otwell'
 ```
 
-如果未向 `str` 函数提供参数，该函数将返回一个将方法调用代理到 `Illuminate\Support\Str` 的对象：
+如果未向 `str` 函数提供参数，该函数将返回一个把方法调用代理到 `Illuminate\Support\Str` 的对象：
 
 ```php
 $snake = str()->snake('FooBar');
@@ -2015,7 +2015,7 @@ echo trans('messages.welcome');
 <a name="method-trans-choice"></a>
 #### `trans_choice()` {.collection-method}
 
-`trans_choice` 函数翻译给定的翻译键并进行词形变化：
+`trans_choice` 函数按词形变化翻译给定的翻译键：
 
 ```php
 echo trans_choice('messages.notifications', $unreadCount);
@@ -2026,7 +2026,7 @@ echo trans_choice('messages.notifications', $unreadCount);
 <a name="fluent-strings"></a>
 ## 流畅字符串
 
-流畅字符串提供了更流畅、面向对象的接口来处理字符串值，与传统的字符串操作相比，允许你使用更可读的语法将多个字符串操作链接在一起。
+流畅字符串提供了更流畅、面向对象的接口来处理字符串值，与传统的字符串操作相比，允许你使用更易读的语法链式调用多个字符串操作。
 
 <a name="method-fluent-str-after"></a>
 #### `after` {.collection-method}
@@ -2096,7 +2096,7 @@ $string = Str::of('ü')->ascii();
 <a name="method-fluent-str-basename"></a>
 #### `basename` {.collection-method}
 
-`basename` 方法将返回给定字符串的尾部名称组件：
+`basename` 方法将返回给定字符串末尾的名称部分：
 
 ```php
 use Illuminate\Support\Str;
@@ -2360,7 +2360,7 @@ $string = Str::of('/foo/bar/baz')->dirname();
 // '/foo/bar'
 ```
 
-如有必要，你可以指定要从字符串中修剪的目录层数：
+如有必要，你可以指定要从字符串中去除的目录层数：
 
 ```php
 use Illuminate\Support\Str;
@@ -2509,7 +2509,7 @@ $result = Str::of('Laravel')->exactly('Laravel');
 <a name="method-fluent-str-excerpt"></a>
 #### `excerpt` {.collection-method}
 
-`excerpt` 方法从字符串中提取与字符串中第一个短语匹配的摘录：
+`excerpt` 方法从字符串中提取与字符串中短语首次出现位置匹配的摘录：
 
 ```php
 use Illuminate\Support\Str;
@@ -2595,7 +2595,7 @@ $hashed = Str::of('secret')->hash(algorithm: 'sha256');
 <a name="method-fluent-str-headline"></a>
 #### `headline` {.collection-method}
 
-`headline` 方法会将按大小写、连字符或下划线分隔的字符串转换为以空格分隔的字符串，并将每个单词的首字母大写：
+`headline` 方法会将由大小写变化、连字符或下划线分隔的字符串转换为以空格分隔的字符串，并将每个单词的首字母大写：
 
 ```php
 use Illuminate\Support\Str;
@@ -2864,7 +2864,7 @@ $converted = Str::of('fooBar')->kebab();
 <a name="method-fluent-str-lcfirst"></a>
 #### `lcfirst` {.collection-method}
 
-`lcfirst` 方法返回首字符小写的给定字符串：
+`lcfirst` 方法返回将首字符小写后的字符串：
 
 ```php
 use Illuminate\Support\Str;
@@ -3287,7 +3287,7 @@ $replaced = Str::of($string)->replaceArray('?', ['8:30', '9:00']);
 <a name="method-fluent-str-replace-first"></a>
 #### `replaceFirst` {.collection-method}
 
-`replaceFirst` 方法替换给定值在字符串中的第一次出现：
+`replaceFirst` 方法替换字符串中给定值的第一次出现：
 
 ```php
 use Illuminate\Support\Str;
@@ -3323,7 +3323,7 @@ $replaced = Str::of('(+1) 501-555-1000')->replaceMatches('/[^A-Za-z0-9]++/', '')
 // '15015551000'
 ```
 
-`replaceMatches` 方法还接受一个闭包，该闭包将以字符串中与给定模式匹配的每个部分作为参数被调用，允许你在闭包内执行替换逻辑并返回替换后的值：
+`replaceMatches` 方法还接受一个闭包，该闭包会接收字符串中与给定模式匹配的每个部分作为参数，让你可以在闭包内执行替换逻辑并返回替换后的值：
 
 ```php
 use Illuminate\Support\Str;
@@ -3372,7 +3372,7 @@ $replaced = Str::of('Hello World')->replaceEnd('Hello', 'Laravel');
 <a name="method-fluent-str-scan"></a>
 #### `scan` {.collection-method}
 
-`scan` 方法根据 [`sscanf` PHP 函数](https://www.php.net/manual/en/function.sscanf.php)支持的格式将字符串输入解析为集合：
+`scan` 方法根据 [`sscanf` PHP 函数](https://www.php.net/manual/en/function.sscanf.php)支持的格式，从字符串中解析输入并将其转换为集合：
 
 ```php
 use Illuminate\Support\Str;
@@ -3668,7 +3668,7 @@ $uri = Str::of('https://example.com')->toUri();
 <a name="method-fluent-str-transliterate"></a>
 #### `transliterate` {.collection-method}
 
-`transliterate` 方法将尝试将给定字符串转换为其最接近的 ASCII 表示：
+`transliterate` 方法会尝试将给定字符串转换为其最接近的 ASCII 表示：
 
 ```php
 use Illuminate\Support\Str;
@@ -3732,7 +3732,7 @@ $string = Str::of('/Laravel/')->rtrim('/');
 <a name="method-fluent-str-ucfirst"></a>
 #### `ucfirst` {.collection-method}
 
-`ucfirst` 方法返回首字符大写的给定字符串：
+`ucfirst` 方法返回将给定字符串的首字符大写后的结果：
 
 ```php
 use Illuminate\Support\Str;
@@ -3904,7 +3904,7 @@ $string = Str::of('disney world')->whenDoesntStartWith('sea', function (Stringab
 <a name="method-fluent-str-when-empty"></a>
 #### `whenEmpty` {.collection-method}
 
-如果字符串为空，`whenEmpty` 方法会调用给定的闭包。如果闭包返回一个值，该值也将由 `whenEmpty` 方法返回。如果闭包没有返回值，则将返回流畅字符串实例：
+如果字符串为空，`whenEmpty` 方法会调用给定的闭包。如果闭包返回一个值，`whenEmpty` 方法也会返回该值。如果闭包没有返回值，则返回流畅字符串实例：
 
 ```php
 use Illuminate\Support\Str;
@@ -3920,7 +3920,7 @@ $string = Str::of('  ')->trim()->whenEmpty(function (Stringable $string) {
 <a name="method-fluent-str-when-not-empty"></a>
 #### `whenNotEmpty` {.collection-method}
 
-如果字符串不为空，`whenNotEmpty` 方法会调用给定的闭包。如果闭包返回一个值，该值也将由 `whenNotEmpty` 方法返回。如果闭包没有返回值，则将返回流畅字符串实例：
+如果字符串不为空，`whenNotEmpty` 方法会调用给定的闭包。如果闭包返回一个值，`whenNotEmpty` 方法也会返回该值。如果闭包没有返回值，则返回流畅字符串实例：
 
 ```php
 use Illuminate\Support\Str;

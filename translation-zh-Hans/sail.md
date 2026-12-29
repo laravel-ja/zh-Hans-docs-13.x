@@ -98,7 +98,7 @@ sail up
 <a name="configuring-a-shell-alias"></a>
 ### 配置 Shell 别名
 
-默认情况下，Sail 命令是通过所有新 Laravel 应用程序中都包含的 `vendor/bin/sail` 脚本来调用的：
+默认情况下，Sail 命令是通过所有新 Laravel 应用程序自带的 `vendor/bin/sail` 脚本来调用的：
 
 ```shell
 ./vendor/bin/sail up
@@ -129,7 +129,7 @@ Laravel Sail 的 `compose.yaml` 文件定义了多种 Docker 容器，它们协�
 sail up
 ```
 
-要让所有 Docker 容器在后台启动，可以以 "分离" 模式启动 Sail：
+要让所有 Docker 容器在后台启动，可以以 “分离” 模式启动 Sail：
 
 ```shell
 sail up -d
@@ -172,7 +172,7 @@ sail php script.php
 <a name="executing-composer-commands"></a>
 ### 执行 Composer 命令
 
-Composer 命令可以使用 `composer` 命令来执行。Laravel Sail 的应用程序容器包含了 Composer 安装：
+Composer 命令可以使用 `composer` 命令来执行。Laravel Sail 的应用程序容器中已包含 Composer：
 
 ```shell
 sail composer require laravel/sanctum
@@ -273,7 +273,7 @@ TYPESENSE_API_KEY=xyz
 <a name="file-storage"></a>
 ## 文件存储
 
-如果你计划在生产环境中运行应用程序时使用 Amazon S3 存储文件，你可能希望在安装 Sail 时安装 [RustFS](https://rustfs.com) 服务。RustFS 提供与 S3 兼容的 API，你可以使用 Laravel 的 `s3` 文件存储驱动程序在本地进行开发，而无需在生产 S3 环境中创建 "test" 存储桶。如果你在安装 Sail 时选择安装 RustFS，应用程序的 `compose.yaml` 文件中将添加一个 RustFS 配置部分。
+如果你计划在生产环境中运行应用程序时使用 Amazon S3 存储文件，你可能希望在安装 Sail 时安装 [RustFS](https://rustfs.com) 服务。RustFS 提供与 S3 兼容的 API，你可以使用 Laravel 的 `s3` 文件存储驱动程序在本地进行开发，而无需在生产 S3 环境中创建 “test” 存储桶。如果你在安装 Sail 时选择安装 RustFS，应用程序的 `compose.yaml` 文件中将添加一个 RustFS 配置部分。
 
 默认情况下，应用程序的 `filesystems` 配置文件已经包含针对 `s3` 磁盘的磁盘配置。除了使用该磁盘与 Amazon S3 交互外，你还可以通过简单地修改控制其配置的相关环境变量，将其用于与任何 S3 兼容的文件存储服务（例如 RustFS）交互。例如，使用 RustFS 时，你的文件系统环境变量配置应定义如下：
 
@@ -290,7 +290,7 @@ AWS_USE_PATH_STYLE_ENDPOINT=true
 <a name="running-tests"></a>
 ## 运行测试
 
-Laravel 开箱即用地提供了出色的测试支持，你可以使用 Sail 的 `test` 命令来运行应用程序的[功能测试和单元测试](/docs/{{version}}/testing)。Pest / PHPUnit 接受的任何 CLI 选项也可以传递给 `test` 命令：
+Laravel 提供了开箱即用的出色测试支持，你可以使用 Sail 的 `test` 命令来运行应用程序的[功能测试和单元测试](/docs/{{version}}/testing)。Pest / PHPUnit 接受的任何 CLI 选项也可以传递给 `test` 命令：
 
 ```shell
 sail test
@@ -569,7 +569,7 @@ sail debug migrate
 <a name="sail-customization"></a>
 ## 自定义
 
-由于 Sail 本质上就是 Docker，你可以自由地自定义它几乎所有的内容。要发布 Sail 自有的 Dockerfile，可以执行 `sail:publish` 命令：
+由于 Sail 本质上就是 Docker，你几乎可以自由定制它的所有内容。要发布 Sail 自有的 Dockerfile，可以执行 `sail:publish` 命令：
 
 ```shell
 sail artisan sail:publish

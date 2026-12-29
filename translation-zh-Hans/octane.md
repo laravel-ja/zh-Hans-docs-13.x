@@ -101,12 +101,12 @@ services:
       XDG_DATA_HOME:  /var/www/html/data # [tl! add]
 ```
 
-通常，你应通过 `https://localhost` 访问你的 FrankenPHP Sail 应用程序，因为使用 `https://127.0.0.1` 需要额外配置，并且是[不推荐](https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker)的。
+通常，你应通过 `https://localhost` 访问你的 FrankenPHP Sail 应用程序，因为使用 `https://127.0.0.1` 需要额外配置，而且这种做法是[不推荐](https://frankenphp.dev/docs/known-issues/#using-https127001-with-docker)的。
 
 <a name="frankenphp-via-docker"></a>
 #### 通过 Docker 使用 FrankenPHP
 
-使用 FrankenPHP 的官方 Docker 镜像可以提供更好的性能，并使用 FrankenPHP 静态安装所不包含的额外扩展。此外，官方 Docker 镜像还支持在不原生支持 FrankenPHP 的平台上运行 FrankenPHP，例如 Windows。FrankenPHP 的官方 Docker 镜像既适用于本地开发，也适用于生产环境。
+使用 FrankenPHP 的官方 Docker 镜像可以获得更好的性能，并能够使用 FrankenPHP 静态安装版所不包含的额外扩展。此外，官方 Docker 镜像还支持在不原生支持 FrankenPHP 的平台上运行 FrankenPHP，例如 Windows。FrankenPHP 的官方 Docker 镜像既适用于本地开发，也适用于生产环境。
 
 你可以将以下 Dockerfile 作为将基于 FrankenPHP 的 Laravel 应用程序容器化的起点：
 
@@ -294,7 +294,7 @@ stopwaitsecs=3600
 > [!NOTE]
 > 如果你还没有准备好管理自己的服务器配置，或者不熟悉如何配置运行健壮的 Laravel Octane 应用程序所需的各种服务，请查看 [Laravel Cloud](https://cloud.laravel.com)，它提供完全托管的 Laravel Octane 支持。
 
-在生产环境中，你应在诸如 Nginx 或 Apache 之类的传统 Web 服务器后面为你的 Octane 应用程序提供服务。这样做可以让 Web 服务器提供图像和样式表等静态资源，并管理你的 SSL 证书终止。
+在生产环境中，你应在诸如 Nginx 或 Apache 之类的传统 Web 服务器后面为你的 Octane 应用程序提供服务。这样做可以让 Web 服务器提供图像和样式表等静态资源，并管理 SSL 证书的终止。
 
 在下面的 Nginx 配置示例中，Nginx 将提供站点的静态资源，并将请求代理到运行在 8000 端口上的 Octane 服务器：
 
@@ -373,7 +373,7 @@ npm install --save-dev chokidar
 <a name="specifying-the-worker-count"></a>
 ### 指定 worker 数量
 
-默认情况下，Octane 将为你的机器提供的每个 CPU 核心启动一个应用程序请求 worker。这些 worker 随后将用于在传入的 HTTP 请求进入应用程序时为其提供服务。你可以在调用 `octane:start` 命令时使用 `--workers` 选项手动指定要启动的 worker 数量：
+默认情况下，Octane 将为你的机器提供的每个 CPU 核心启动一个应用程序请求 worker。这些 worker 随后将用于处理进入应用程序的传入 HTTP 请求。你可以在调用 `octane:start` 命令时使用 `--workers` 选项手动指定要启动的 worker 数量：
 
 ```shell
 php artisan octane:start --workers=4
@@ -464,7 +464,7 @@ public function register(): void
 }
 ```
 
-在此示例中，如果 `Service` 实例在应用程序启动过程中被解析，则容器将被注入到该服务中，并且该同一容器将在后续请求中由 `Service` 实例持有。对于你的特定应用程序，这**可能**不会造成问题；但是，它可能导致容器意外缺少在启动周期后期或由后续请求添加的绑定。
+在此示例中，如果 `Service` 实例在应用程序启动过程中被解析，则容器将被注入到该服务中，并且该 `Service` 实例在后续请求中将持有同一个容器。对于你的特定应用程序，这**可能**不会造成问题；但是，它可能导致容器意外缺少在启动周期后期或由后续请求添加的绑定。
 
 作为一种变通方法，你可以停止将该绑定注册为单例，或者将容器解析器闭包注入到服务中，该闭包始终解析当前的容器实例：
 
@@ -504,7 +504,7 @@ public function register(): void
 }
 ```
 
-在此示例中，如果 `Service` 实例在应用程序启动过程中被解析，则 HTTP 请求将被注入到该服务中，并且该同一请求将在后续请求中由 `Service` 实例持有。因此，所有标头、输入和查询字符串数据以及所有其他请求数据都将是不正确的。
+在此示例中，如果 `Service` 实例在应用程序启动过程中被解析，则 HTTP 请求将被注入到该服务中，并且该 `Service` 实例在后续请求中将持有同一个请求。因此，所有标头、输入和查询字符串数据以及所有其他请求数据都将是不正确的。
 
 作为一种变通方法，你可以停止将该绑定注册为单例，或者将请求解析器闭包注入到服务中，该闭包始终解析当前的请求实例。或者，最推荐的做法是仅在运行时将对象所需的特定请求信息传递给该对象的某个方法：
 
@@ -531,9 +531,9 @@ $service->method($request->input('name'));
 > 在控制器方法和路由闭包上对 `Illuminate\Http\Request` 实例进行类型提示是可以接受的。
 
 <a name="configuration-repository-injection"></a>
-### 配置仓库注入
+### 配置仓储对象注入
 
-通常，你应避免将配置仓库实例注入其他对象的构造函数中。例如，以下绑定将配置仓库注入到一个绑定为单例的对象中：
+通常，你应避免将配置仓储对象实例注入其他对象的构造函数中。例如，以下绑定将配置仓储对象注入到一个绑定为单例的对象中：
 
 ```php
 use App\Service;
@@ -550,9 +550,9 @@ public function register(): void
 }
 ```
 
-在此示例中，如果配置值在请求之间发生变化，该服务将无法访问新值，因为它依赖于原始的仓库实例。
+在此示例中，如果配置值在请求之间发生变化，该服务将无法访问新值，因为它依赖的是原始的仓储对象实例。
 
-作为一种变通方法，你可以停止将该绑定注册为单例，或者将配置仓库解析器闭包注入到该类中：
+作为一种变通方法，你可以停止将该绑定注册为单例，或者将配置仓储对象解析器闭包注入到该类中：
 
 ```php
 use App\Service;
@@ -568,7 +568,7 @@ $this->app->singleton(Service::class, function () {
 });
 ```
 
-全局 `config` 将始终返回最新版本的配置仓库，因此在你的应用程序中使用是安全的。
+全局 `config` 将始终返回最新版本的配置仓储对象，因此在你的应用程序中使用是安全的。
 
 <a name="managing-memory-leaks"></a>
 ### 管理内存泄漏
@@ -681,7 +681,7 @@ Cache::store('octane')->interval('random', function () {
 > [!WARNING]
 > 此功能需要 [Swoole](#swoole)。
 
-使用 Swoole 时，你可以定义并操作自己任意的 [Swoole 表](https://www.swoole.co.uk/docs/modules/swoole-table)。Swoole 表提供极高的性能吞吐量，并且这些表中的数据可供服务器上的所有 worker 访问。但是，当服务器重启时，其中的数据将丢失。
+使用 Swoole 时，你可以定义并操作你自己的任意 [Swoole 表](https://www.swoole.co.uk/docs/modules/swoole-table)。Swoole 表提供极高的性能吞吐量，并且这些表中的数据可供服务器上的所有 worker 访问。但是，当服务器重启时，其中的数据将丢失。
 
 表应在应用程序 `octane` 配置文件的 `tables` 配置数组中定义。一个最多允许 1000 行的示例表已经为你配置好了。如下所示，可以通过在列类型之后指定列大小来配置字符串列的最大大小：
 

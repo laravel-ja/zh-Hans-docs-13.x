@@ -89,7 +89,7 @@ $translated = $collection->toLocale('es');
 <a name="available-methods"></a>
 ## 可用方法
 
-在剩余的集合文档中，我们将讨论 `Collection` 类上可用的每个方法。请记住，所有这些方法都可以链式调用，以便流畅地操作底层数组。此外，几乎所有方法都会返回一个新的 `Collection` 实例，允许你在需要时保留集合的原始副本：
+在剩余的大部分集合文档中，我们将讨论 `Collection` 类上可用的每个方法。请记住，所有这些方法都可以链式调用，以便流畅地操作底层数组。此外，几乎所有方法都会返回一个新的 `Collection` 实例，允许你在需要时保留集合的原始副本：
 
 <style>
     .collection-method-list > p {
@@ -392,7 +392,7 @@ $chunks->all();
 // [[1, 2, 3, 4], [5, 6, 7]]
 ```
 
-当使用 [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/) 之类的网格系统在[视图](/docs/{{version}}/views)中工作时，此方法特别有用。例如，假设你有一个想要在网格中显示的 [Eloquent](/docs/{{version}}/eloquent) 模型集合：
+当在[视图](/docs/{{version}}/views)中使用 [Bootstrap](https://getbootstrap.com/docs/5.3/layout/grid/) 之类的网格系统时，此方法特别有用。例如，假设你有一个想要在网格中显示的 [Eloquent](/docs/{{version}}/eloquent) 模型集合：
 
 ```blade
 @foreach ($products->chunk(3) as $chunk)
@@ -407,7 +407,7 @@ $chunks->all();
 <a name="method-chunkby"></a>
 #### `chunkBy()` {.collection-method}
 
-`chunkBy` 方法通过将给定键或回调具有相同值的相邻项分组，将集合拆分成多个较小的集合。例如，你可以对共享同一父级的相邻产品进行分组：
+`chunkBy` 方法通过将对于给定键或回调具有相同值的相邻项分组，将集合拆分成多个较小的集合。例如，你可以对共享同一父级的相邻产品进行分组：
 
 ```php
 $chunks = $products->chunkBy('parent');
@@ -552,7 +552,7 @@ $concatenated->all();
 // ['John Doe', 'Jane Doe', 'Johnny Doe']
 ```
 
-`concat` 方法会为连接到原始集合上的项重新索引数字键。要在关联集合中保留键，请参阅 [merge](#method-merge) 方法。
+`concat` 方法会为拼接到原始集合上的项以数字方式重新索引键。要在关联集合中保留键，请参阅 [merge](#method-merge) 方法。
 
 <a name="method-contains"></a>
 #### `contains()` {.collection-method}
@@ -583,7 +583,7 @@ $collection->contains('New York');
 // false
 ```
 
-你还可以向 `contains` 方法传递一个键 / 值对，它将确定给定对是否存在于集合中：
+你还可以向 `contains` 方法传递一个键 / 值对，它将确定该键值对是否存在于集合中：
 
 ```php
 $collection = collect([
@@ -603,7 +603,7 @@ $collection->contains('product', 'Bookcase');
 <a name="method-containsstrict"></a>
 #### `containsStrict()` {.collection-method}
 
-此方法与 [contains](#method-contains) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [contains](#method-contains) 方法具有相同的签名；但是，所有值都会以“严格”方式进行比较。
 
 > [!NOTE]
 > 使用 [Eloquent 集合](/docs/{{version}}/eloquent-collections#method-contains)时，此方法的行为会有所不同。
@@ -653,7 +653,7 @@ $counted->all();
 <a name="method-crossjoin"></a>
 #### `crossJoin()` {.collection-method}
 
-`crossJoin` 方法在给定数组或集合之间交叉连接集合的值，返回包含所有可能组合的笛卡尔积：
+`crossJoin` 方法将集合的值与给定数组或集合进行交叉连接，返回包含所有可能组合的笛卡尔积：
 
 ```php
 $collection = collect([1, 2]);
@@ -833,7 +833,7 @@ $collection->doesntContain('Desk');
 // false
 ```
 
-你还可以向 `doesntContain` 方法传递一个键 / 值对，它将确定给定对是否不存在于集合中：
+你还可以向 `doesntContain` 方法传递一个键 / 值对，它将确定该键值对是否不存在于集合中：
 
 ```php
 $collection = collect([
@@ -851,7 +851,7 @@ $collection->doesntContain('product', 'Bookcase');
 <a name="method-doesntcontainstrict"></a>
 #### `doesntContainStrict()` {.collection-method}
 
-此方法与 [doesntContain](#method-doesntcontain) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [doesntContain](#method-doesntcontain) 方法具有相同的签名；但是，所有值都会以“严格”方式进行比较。
 
 <a name="method-dot"></a>
 #### `dot()` {.collection-method}
@@ -918,7 +918,7 @@ $employees->duplicates('position');
 <a name="method-duplicatesstrict"></a>
 #### `duplicatesStrict()` {.collection-method}
 
-此方法与 [duplicates](#method-duplicates) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [duplicates](#method-duplicates) 方法具有相同的签名；但是，所有值都以“严格”方式进行比较。
 
 <a name="method-each"></a>
 #### `each()` {.collection-method}
@@ -975,7 +975,7 @@ return $collection->ensure(User::class);
 return $collection->ensure([User::class, Customer::class]);
 ```
 
-也可以指定 `string`、`int`、`float`、`bool` 和 `array` 等原始类型：
+也可以指定 `string`、`int`、`float`、`bool` 和 `array` 等原语类型：
 
 ```php
 return $collection->ensure('int');
@@ -1126,7 +1126,7 @@ $collection->firstWhere('age', '>=', 18);
 // ['name' => 'Diego', 'age' => 23]
 ```
 
-与 [where](#method-where) 方法类似，你可以向 `firstWhere` 方法传递一个参数。在这种情况下，`firstWhere` 方法将返回给定项键的值为“真值”的第一个项：
+与 [where](#method-where) 方法类似，你可以向 `firstWhere` 方法传递一个参数。在这种情况下，`firstWhere` 方法将返回第一个其给定键值为“真值”的项：
 
 ```php
 $collection->firstWhere('age');
@@ -1137,7 +1137,7 @@ $collection->firstWhere('age');
 <a name="method-flatmap"></a>
 #### `flatMap()` {.collection-method}
 
-`flatMap` 方法遍历集合，并将每个值传递给给定的闭包。闭包可以自由地修改项并将其返回，从而形成一个新的修改项集合。然后，数组被展平一层：
+`flatMap` 方法遍历集合，并将每个值传递给给定的闭包。闭包可以自由修改项并将其返回，从而形成一个由修改后的项组成的新集合。然后数组会被展平一层：
 
 ```php
 $collection = collect([
@@ -1158,7 +1158,7 @@ $flattened->all();
 <a name="method-flatten"></a>
 #### `flatten()` {.collection-method}
 
-`flatten` 方法将多维集合展平为一个单一的维度：
+`flatten` 方法将多维集合展平为一维：
 
 ```php
 $collection = collect([
@@ -1247,7 +1247,7 @@ $collection->forget(['name', 'framework']);
 <a name="method-forpage"></a>
 #### `forPage()` {.collection-method}
 
-`forPage` 方法返回一个新集合，其中包含将出现在给定页码上的项。该方法接受页码作为第一个参数，每页显示的项数作为第二个参数：
+`forPage` 方法返回一个新集合，其中包含给定页码上会显示的项。该方法接受页码作为第一个参数，并将每页显示的项数作为第二个参数：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1279,7 +1279,7 @@ $collection = Collection::fromJson($json);
 <a name="method-get"></a>
 #### `get()` {.collection-method}
 
-`get` 方法返回给定键处的项。如果键不存在，则返回 `null`：
+`get` 方法返回给定键对应的项。如果键不存在，则返回 `null`：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1289,7 +1289,7 @@ $value = $collection->get('name');
 // Taylor
 ```
 
-你可以选择性地传递默认值作为第二个参数：
+你可以选择将默认值作为第二个参数传递：
 
 ```php
 $collection = collect(['name' => 'Taylor', 'framework' => 'Laravel']);
@@ -1338,7 +1338,7 @@ $grouped->all();
 */
 ```
 
-除了传递字符串 `key` 之外，你还可以传递回调。回调应返回你希望用于分组键的值：
+你可以改为传递回调，而不是传递字符串 `key`。回调应返回你希望用作分组键的值：
 
 ```php
 $grouped = $collection->groupBy(function (array $item, int $key) {
@@ -1424,7 +1424,7 @@ $collection->has(['amount', 'price']);
 <a name="method-hasany"></a>
 #### `hasAny()` {.collection-method}
 
-`hasAny` 方法确定给定键中是否有任何一个存在于集合中：
+`hasAny` 方法确定集合中是否存在任意一个给定的键：
 
 ```php
 $collection = collect(['account_id' => 1, 'product' => 'Desk', 'amount' => 5]);
@@ -1486,7 +1486,7 @@ collect([1, 2, 3])->hasSole(fn (int $item) => $item === 2);
 <a name="method-implode"></a>
 #### `implode()` {.collection-method}
 
-`implode` 方法连接集合中的项。其参数取决于集合中项的类型。如果集合包含数组或对象，你应该传递你希望连接的属性的键，以及你希望在值之间放置的“粘合”字符串：
+`implode` 方法连接集合中的项。其参数取决于集合中项的类型。如果集合包含数组或对象，你应该传递你希望连接的属性的键，以及你希望在值之间放置的粘合字符串：
 
 ```php
 $collection = collect([
@@ -1499,7 +1499,7 @@ $collection->implode('product', ', ');
 // 'Desk, Chair'
 ```
 
-如果集合包含简单的字符串或数值，你应该将“粘合”字符串作为该方法的唯一参数传递：
+如果集合包含简单的字符串或数值，你应该将粘合字符串作为该方法的唯一参数传递：
 
 ```php
 collect([1, 2, 3, 4, 5])->implode('-');
@@ -1507,7 +1507,7 @@ collect([1, 2, 3, 4, 5])->implode('-');
 // '1-2-3-4-5'
 ```
 
-如果你希望格式化被连接的项的值，可以向 `implode` 方法传递一个闭包：
+如果你希望格式化被连接的值，可以向 `implode` 方法传递一个闭包：
 
 ```php
 $collection->implode(function (array $item, int $key) {
@@ -1657,7 +1657,7 @@ collect([])->join(', ', ' and '); // ''
 <a name="method-keyby"></a>
 #### `keyBy()` {.collection-method}
 
-`keyBy` 方法按给定键为集合建立键。如果有多个项具有相同的键，只有最后一个会出现在新集合中：
+`keyBy` 方法以给定的键作为集合的键。如果有多个项具有相同的键，只有最后一个会出现在新集合中：
 
 ```php
 $collection = collect([
@@ -1677,7 +1677,7 @@ $keyed->all();
 */
 ```
 
-你也可以向该方法传递回调。回调应返回用于为集合建立键的值：
+你也可以向该方法传递回调。回调应返回用作集合键的值：
 
 ```php
 $keyed = $collection->keyBy(function (array $item, int $key) {
@@ -1736,7 +1736,7 @@ collect([1, 2, 3, 4])->last();
 <a name="method-lazy"></a>
 #### `lazy()` {.collection-method}
 
-`lazy` 方法从底层项数组返回一个新的 [LazyCollection](#lazy-collections) 实例：
+`lazy` 方法基于底层的项数组返回一个新的 [LazyCollection](#lazy-collections) 实例：
 
 ```php
 $lazyCollection = collect([1, 2, 3, 4])->lazy();
@@ -1781,7 +1781,7 @@ $collection = Collection::make([1, 2, 3]);
 <a name="method-map"></a>
 #### `map()` {.collection-method}
 
-`map` 方法遍历集合，并将每个值传递给给定的回调。回调可以自由地修改项并将其返回，从而形成一个新的修改项集合：
+`map` 方法遍历集合，并将每个值传递给给定的回调。回调可以自由修改项并将其返回，从而形成一个由修改后的项组成的新集合：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -1826,7 +1826,7 @@ $currencies->all();
 <a name="method-mapspread"></a>
 #### `mapSpread()` {.collection-method}
 
-`mapSpread` 方法遍历集合中的项，将每个嵌套项的值传递给给定的闭包。闭包可以自由地修改项并将其返回，从而形成一个新的修改项集合：
+`mapSpread` 方法遍历集合中的项，将每个嵌套项的值传递给给定的闭包。闭包可以自由地修改项并将其返回，从而形成一个由修改后的项组成的新集合：
 
 ```php
 $collection = collect([0, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
@@ -1982,7 +1982,7 @@ $merged->all();
 <a name="method-mergerecursive"></a>
 #### `mergeRecursive()` {.collection-method}
 
-`mergeRecursive` 方法将给定数组或集合递归地与原始集合合并。如果给定项中的字符串键与原始集合中的字符串键匹配，则这些键的值会合并到一个数组中，并且这一过程是递归进行的：
+`mergeRecursive` 方法递归地将给定数组或集合与原始集合合并。如果给定项中的字符串键与原始集合中的字符串键匹配，则这些键的值会合并到一个数组中，并且这一过程是递归进行的：
 
 ```php
 $collection = collect(['product_id' => 1, 'price' => 100]);
@@ -2066,7 +2066,7 @@ $users = collect([
 <a name="method-nth"></a>
 #### `nth()` {.collection-method}
 
-`nth` 方法创建一个由每第 n 个元素组成的新集合：
+`nth` 方法创建一个由每隔 n 个元素组成的新集合：
 
 ```php
 $collection = collect(['a', 'b', 'c', 'd', 'e', 'f']);
@@ -2076,7 +2076,7 @@ $collection->nth(4);
 // ['a', 'e']
 ```
 
-你可以选择性地传递起始偏移量作为第二个参数：
+你可以选择传入起始偏移量作为第二个参数：
 
 ```php
 $collection->nth(4, 1);
@@ -2112,9 +2112,9 @@ $filtered->all();
 <a name="method-pad"></a>
 #### `pad()` {.collection-method}
 
-`pad` 方法将用给定值填充数组，直到数组达到指定大小。此方法的行为类似于 PHP 的 [array_pad](https://secure.php.net/manual/en/function.array-pad.php) 函数。
+`pad` 方法使用给定值填充数组，直到数组达到指定大小。此方法的行为类似于 PHP 的 [array_pad](https://secure.php.net/manual/en/function.array-pad.php) 函数。
 
-要向左填充，你应指定负数的大小。如果给定大小的绝对值小于或等于数组的长度，则不会进行填充：
+要向左填充，你应指定一个负数。如果给定大小的绝对值小于或等于数组的长度，则不会进行填充：
 
 ```php
 $collection = collect(['A', 'B', 'C']);
@@ -2257,7 +2257,7 @@ $plucked->all();
 // ['Desk', 'Chair']
 ```
 
-你还可以指定希望结果集合如何建立键：
+你还可以指定结果集合以什么作为键：
 
 ```php
 $plucked = $collection->pluck('name', 'product_id');
@@ -2439,7 +2439,7 @@ $collection->random();
 // 4 - (retrieved randomly)
 ```
 
-你可以向 `random` 传递一个整数，以指定你希望随机检索多少个项。当明确传递你希望接收的项数时，始终会返回一个项集合：
+你可以向 `random` 传递一个整数，以指定你希望随机检索多少个项。当显式传递你希望获取的项数时，总是会返回一个包含这些项的集合：
 
 ```php
 $random = $collection->random(3);
@@ -2466,7 +2466,7 @@ $random->all();
 <a name="method-range"></a>
 #### `range()` {.collection-method}
 
-`range` 方法返回一个包含指定范围之间整数的集合：
+`range` 方法返回一个包含指定范围内整数的集合：
 
 ```php
 $collection = collect()->range(3, 6);
@@ -2955,7 +2955,7 @@ $sorted->values()->all();
 // [1, 2, 3, 4, 5]
 ```
 
-如果你的排序需求更复杂，可以向 `sort` 传递一个带有你自己算法的回调。请参阅 PHP 文档中关于 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的内容，集合的 `sort` 方法内部使用的就是它。
+如果你的排序需求更复杂，可以向 `sort` 传递一个实现自定义算法的回调。请参阅 PHP 文档中关于 [uasort](https://secure.php.net/manual/en/function.uasort.php#refsect1-function.uasort-parameters) 的内容，集合的 `sort` 方法内部使用的就是它。
 
 > [!NOTE]
 > 如果你需要对嵌套数组或对象的集合进行排序，请参阅 [sortBy](#method-sortby) 和 [sortByDesc](#method-sortbydesc) 方法。
@@ -3329,7 +3329,7 @@ $subset->all();
 // [1, 2]
 ```
 
-你也可以向 `takeUntil` 方法传递一个简单值，以获取项，直到找到给定值：
+你也可以向 `takeUntil` 方法传递一个简单值，以获取直到找到给定值之前的所有项：
 
 ```php
 $collection = collect([1, 2, 3, 4]);
@@ -3367,7 +3367,7 @@ $subset->all();
 <a name="method-tap"></a>
 #### `tap()` {.collection-method}
 
-`tap` 方法将集合传递给给定的回调，允许你在特定点“轻点”集合，对项执行某些操作而不影响集合本身。然后，集合由 `tap` 方法返回：
+`tap` 方法将集合传递给给定的回调，允许你在特定点“切入”集合，对项执行某些操作而不影响集合本身。然后，集合由 `tap` 方法返回：
 
 ```php
 collect([2, 4, 3, 1, 5])
@@ -3572,7 +3572,7 @@ $unique->values()->all();
 <a name="method-uniquestrict"></a>
 #### `uniqueStrict()` {.collection-method}
 
-此方法与 [unique](#method-unique) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [unique](#method-unique) 方法具有相同的签名；但是，所有值均采用“严格”比较。
 
 <a name="method-unless"></a>
 #### `unless()` {.collection-method}
@@ -3861,7 +3861,7 @@ $filtered->all();
 <a name="method-wherestrict"></a>
 #### `whereStrict()` {.collection-method}
 
-此方法与 [where](#method-where) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [where](#method-where) 方法具有相同的签名；但是，所有值都以“严格”方式进行比较。
 
 <a name="method-wherebetween"></a>
 #### `whereBetween()` {.collection-method}
@@ -3893,7 +3893,7 @@ $filtered->all();
 <a name="method-wherein"></a>
 #### `whereIn()` {.collection-method}
 
-`whereIn` 方法从集合中移除不具有包含在给定数组中的指定项值的元素：
+`whereIn` 方法从集合中移除指定项值不包含在给定数组中的元素：
 
 ```php
 $collection = collect([
@@ -3920,7 +3920,7 @@ $filtered->all();
 <a name="method-whereinstrict"></a>
 #### `whereInStrict()` {.collection-method}
 
-此方法与 [whereIn](#method-wherein) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [whereIn](#method-wherein) 方法具有相同的签名；但是，所有值都以“严格”方式进行比较。
 
 <a name="method-whereinstanceof"></a>
 #### `whereInstanceOf()` {.collection-method}
@@ -3973,7 +3973,7 @@ $filtered->all();
 <a name="method-wherenotin"></a>
 #### `whereNotIn()` {.collection-method}
 
-`whereNotIn` 方法从集合中移除具有包含在给定数组中的指定项值的元素：
+`whereNotIn` 方法从集合中移除指定项值包含在给定数组中的元素：
 
 ```php
 $collection = collect([
@@ -4000,7 +4000,7 @@ $filtered->all();
 <a name="method-wherenotinstrict"></a>
 #### `whereNotInStrict()` {.collection-method}
 
-此方法与 [whereNotIn](#method-wherenotin) 方法具有相同的签名；但是，所有值都使用“严格”比较进行比较。
+此方法与 [whereNotIn](#method-wherenotin) 方法具有相同的签名；但是，所有值都以“严格”方式进行比较。
 
 <a name="method-wherenotnull"></a>
 #### `whereNotNull()` {.collection-method}
@@ -4386,7 +4386,7 @@ $lazyCollection->each(function (int $number) {
 // 59
 ```
 
-为了说明此方法的用法，假设一个应用使用游标从数据库提交发票。你可以定义一个[调度任务](/docs/{{version}}/scheduling)，每 15 分钟运行一次，并且最多只处理 14 分钟的发票：
+为了说明此方法的用法，假设一个应用使用游标从数据库提交发票。你可以定义一个[计划任务](/docs/{{version}}/scheduling)，每 15 分钟运行一次，并且最多只处理 14 分钟的发票：
 
 ```php
 use App\Models\Invoice;
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-`throttle` 方法将对延迟集合进行节流，使每个值在指定的秒数后返回。当你需要与会对传入请求进行限流的外部 API 交互时，此方法特别有用：
+`throttle` 方法将对延迟集合进行节流，使每个值在指定的秒数后返回。当你与对传入请求进行速率限制的外部 API 交互时，此方法特别有用：
 
 ```php
 use App\Models\User;

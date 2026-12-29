@@ -24,7 +24,7 @@ Laravel 提供了使用填充类向数据库填充数据的能力。所有填充
 php artisan make:seeder UserSeeder
 ```
 
-填充类默认只包含一个方法：`run`。当执行 `db:seed` [Artisan 命令](/docs/{{version}}/artisan)时会调用该方法。在 `run` 方法中，你可以按任意方式向数据库插入数据。你可以使用[查询构造器](/docs/{{version}}/queries)手动插入数据，也可以使用 [Eloquent 模型工厂](/docs/{{version}}/eloquent-factories)。
+填充器类默认只包含一个方法：`run`。当执行 `db:seed` [Artisan 命令](/docs/{{version}}/artisan)时会调用该方法。在 `run` 方法中，你可以按任意方式向数据库插入数据。你可以使用[查询构造器](/docs/{{version}}/queries)手动插入数据，也可以使用 [Eloquent 模型工厂](/docs/{{version}}/eloquent-factories)。
 
 例如，让我们修改默认的 `DatabaseSeeder` 类，并在 `run` 方法中添加一条数据库插入语句：
 
@@ -60,7 +60,7 @@ class DatabaseSeeder extends Seeder
 <a name="using-model-factories"></a>
 ### 使用模型工厂
 
-当然，为每个模型种子手动指定属性是很繁琐的。相反，你可以使用[模型工厂](/docs/{{version}}/eloquent-factories)方便地生成大量数据库记录。首先，请查看[模型工厂文档](/docs/{{version}}/eloquent-factories)以了解如何定义工厂。
+当然，为每个模型的种子数据手动指定属性是很繁琐的。相反，你可以使用[模型工厂](/docs/{{version}}/eloquent-factories)方便地生成大量数据库记录。首先，请查看[模型工厂文档](/docs/{{version}}/eloquent-factories)以了解如何定义工厂。
 
 例如，让我们创建 50 个用户，每个用户都有一篇关联的帖子：
 
@@ -82,7 +82,7 @@ public function run(): void
 <a name="calling-additional-seeders"></a>
 ### 调用其他填充器
 
-在 `DatabaseSeeder` 类中，你可以使用 `call` 方法执行其他填充类。使用 `call` 方法可以让你将数据库填充拆分为多个文件，从而使没有任何单个填充类变得过大。`call` 方法接受一个应被执行的填充类数组：
+在 `DatabaseSeeder` 类中，你可以使用 `call` 方法执行其他填充类。使用 `call` 方法可以让你将数据库填充拆分为多个文件，从而避免任何单个填充类变得过大。`call` 方法接受一个应被执行的填充类数组：
 
 ```php
 /**
@@ -130,7 +130,7 @@ class DatabaseSeeder extends Seeder
 <a name="running-seeders"></a>
 ## 运行填充器
 
-你可以执行 `db:seed` Artisan 命令来填充数据库。默认情况下，`db:seed` 命令运行 `Database\Seeders\DatabaseSeeder` 类，该类可以依次调用其他填充类。但是，你可以使用 `--class` 选项指定要单独运行的特定填充类：
+你可以执行 `db:seed` Artisan 命令来填充数据库。默认情况下，`db:seed` 命令运行 `Database\Seeders\DatabaseSeeder` 类，该类可以进而调用其他填充类。但是，你可以使用 `--class` 选项指定要单独运行的特定填充器类：
 
 ```shell
 php artisan db:seed
@@ -149,7 +149,7 @@ php artisan migrate:fresh --seed --seeder=UserSeeder
 <a name="forcing-seeding-production"></a>
 #### 在生产环境中强制运行填充器
 
-某些填充操作可能会导致你修改或丢失数据。为了保护你避免对生产数据库运行填充命令，在 `production` 环境中执行填充器之前，系统会提示你确认。要强制填充器运行而不提示，请使用 `--force` 标志：
+某些填充操作可能会导致你修改或丢失数据。为了防止你对生产数据库运行填充命令，在 `production` 环境中执行填充器之前，系统会提示你确认。要强制填充器运行而不提示，请使用 `--force` 标志：
 
 ```shell
 php artisan db:seed --force

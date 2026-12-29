@@ -44,7 +44,7 @@
 <a name="introduction"></a>
 ## 简介
 
-Laravel 包含 Eloquent，这是一个对象关系映射器（ORM），使与数据库的交互变得愉快。使用 Eloquent 时，每个数据库表都有一个对应的“模型”，用于与该表进行交互。除了从数据库表中检索记录外，Eloquent 模型还允许你从表中插入、更新和删除记录。
+Laravel 包含 Eloquent，这是一个对象关系映射器（ORM），让你能够愉快地与数据库交互。使用 Eloquent 时，每个数据库表都有一个对应的“模型”，用于与该表进行交互。除了从数据库表中检索记录外，Eloquent 模型还允许你从表中插入、更新和删除记录。
 
 > [!NOTE]
 > 在开始之前，请务必在应用程序的 `config/database.php` 配置文件中配置数据库连接。有关配置数据库的更多信息，请查看[数据库配置文档](/docs/{{version}}/database#configuration)。
@@ -377,7 +377,7 @@ Model::withoutTimestamps(fn () => $post->increment('reads'));
 <a name="database-connections"></a>
 ### 数据库连接
 
-默认情况下，所有 Eloquent 模型都将使用为你的应用程序配置的默认数据库连接。如果你希望指定在与特定模型交互时应使用的其他连接，可以使用 `Connection` 属性：
+默认情况下，所有 Eloquent 模型都将使用为你的应用程序配置的默认数据库连接。如果你希望为特定模型指定其他连接，可以使用 `Connection` 属性：
 
 ```php
 <?php
@@ -397,7 +397,7 @@ class Flight extends Model
 <a name="default-attribute-values"></a>
 ### 默认属性值
 
-默认情况下，新实例化的模型实例不会包含任何属性值。如果你想为模型的某些属性定义默认值，可以在模型上定义 `$attributes` 属性。放入 `$attributes` 数组的属性值应采用原始的“可存储”格式，就像刚从数据库中读取一样：
+默认情况下，新实例化的模型不包含任何属性值。如果你想为模型的某些属性定义默认值，可以在模型上定义 `$attributes` 属性。放入 `$attributes` 数组的属性值应采用原始的“可存储”格式，就像刚从数据库中读取一样：
 
 ```php
 <?php
@@ -471,7 +471,7 @@ Model::preventSilentlyDiscardingAttributes(! $this->app->isProduction());
 <a name="retrieving-models"></a>
 ## 检索模型
 
-创建模型及其[关联的数据库表](/docs/{{version}}/migrations#generating-migrations)后，你就可以开始从数据库中检索数据了。你可以将每个 Eloquent 模型视为一个强大的[查询构建器](/docs/{{version}}/queries)，它允许你流畅地查询与模型关联的数据库表。模型的 `all` 方法将检索模型关联数据库表中的所有记录：
+创建模型及其[关联的数据库表](/docs/{{version}}/migrations#generating-migrations)后，你就可以开始从数据库中检索数据了。你可以将每个 Eloquent 模型视为一个强大的[查询构建器](/docs/{{version}}/queries)，它允许你流畅地查询与模型关联的数据库表。模型的 `all` 方法将检索模型所关联的数据库表中的所有记录：
 
 ```php
 use App\Models\Flight;
@@ -484,7 +484,7 @@ foreach (Flight::all() as $flight) {
 <a name="building-queries"></a>
 #### 构建查询
 
-Eloquent 的 `all` 方法将返回模型表中的所有结果。不过，由于每个 Eloquent 模型都充当[查询构建器](/docs/{{version}}/queries)，你可以向查询添加额外的约束，然后调用 `get` 方法检索结果：
+Eloquent 的 `all` 方法将返回模型表中的所有结果。不过，由于每个 Eloquent 模型都充当[查询构造器](/docs/{{version}}/queries)，你可以向查询添加额外的约束，然后调用 `get` 方法检索结果：
 
 ```php
 $flights = Flight::where('active', 1)
@@ -494,7 +494,7 @@ $flights = Flight::where('active', 1)
 ```
 
 > [!NOTE]
-> 由于 Eloquent 模型是查询构建器，你应查看 Laravel [查询构建器](/docs/{{version}}/queries)提供的所有方法。在编写 Eloquent 查询时，你可以使用其中的任何方法。
+> 由于 Eloquent 模型是查询构造器，你应查看 Laravel [查询构造器](/docs/{{version}}/queries)提供的所有方法。在编写 Eloquent 查询时，你可以使用其中的任何方法。
 
 <a name="refreshing-models"></a>
 #### 刷新模型
@@ -507,7 +507,7 @@ $flight = Flight::where('number', 'FR 900')->first();
 $freshFlight = $flight->fresh();
 ```
 
-`refresh` 方法将使用数据库中的最新数据重新填充现有模型。此外，它所有已加载的关系也会一并刷新：
+`refresh` 方法将使用数据库中的最新数据重新水合现有模型。此外，它所有已加载的关系也会一并刷新：
 
 ```php
 $flight = Flight::where('number', 'FR 900')->first();
@@ -532,9 +532,9 @@ DB::transaction(function () use ($flight) {
 <a name="collections"></a>
 ### 集合
 
-正如我们所见，像 `all` 和 `get` 这样的 Eloquent 方法会从数据库中检索多条记录。然而，这些方法并不返回普通的 PHP 数组。而是返回 `Illuminate\Database\Eloquent\Collection` 的实例。
+正如我们所见，像 `all` 和 `get` 这样的 Eloquent 方法会从数据库中检索多条记录。然而，这些方法返回的并不是普通的 PHP 数组，而是 `Illuminate\Database\Eloquent\Collection` 的实例。
 
-Eloquent 的 `Collection` 类继承了 Laravel 的基础 `Illuminate\Support\Collection` 类，后者提供了[多种有用的方法](/docs/{{version}}/collections#available-methods)来操作数据集合。例如，`reject` 方法可以根据所调用闭包的结果从集合中移除模型：
+Eloquent 的 `Collection` 类继承了 Laravel 的基础 `Illuminate\Support\Collection` 类，后者提供了[多种有用的方法](/docs/{{version}}/collections#available-methods)来操作数据集合。例如，可以使用 `reject` 方法根据闭包的执行结果从集合中移除模型：
 
 ```php
 $flights = Flight::where('destination', 'Paris')->get();
@@ -572,7 +572,7 @@ Flight::chunk(200, function (Collection $flights) {
 });
 ```
 
-传递给 `chunk` 方法的第一个参数是你希望每个“分块”接收的记录数。作为第二个参数传递的闭包将针对从数据库中检索到的每个分块调用。将执行一次数据库查询来检索传递给闭包的每个记录分块。
+传递给 `chunk` 方法的第一个参数是你希望每个“分块”接收的记录数。作为第二个参数传递的闭包将对从数据库中检索到的每个分块各调用一次。检索每一个传给闭包的记录分块时，都会执行一次数据库查询。
 
 如果你根据某一列过滤 `chunk` 方法的结果，并且在遍历结果时还会更新该列，则应使用 `chunkById` 方法。在这些场景中使用 `chunk` 方法可能导致意外且不一致的结果。在内部，`chunkById` 方法始终检索 `id` 列大于前一个分块中最后一个模型的模型：
 
@@ -599,7 +599,7 @@ Flight::where(function ($query) {
 <a name="chunking-using-lazy-collections"></a>
 ### 使用延迟集合分块
 
-`lazy` 方法在幕后以分块方式执行查询，因此与[`chunk` 方法](#chunking-results)类似。不过，`lazy` 方法不会将每个分块直接原样传入回调，而是返回一个扁平化的 Eloquent 模型 [LazyCollection](/docs/{{version}}/collections#lazy-collections)，让你可以像单一流一样与结果交互：
+`lazy` 方法在幕后以分块方式执行查询，因此与[`chunk` 方法](#chunking-results)类似。不过，`lazy` 方法不会将每个分块直接原样传入回调，而是返回一个扁平化的 Eloquent 模型 [LazyCollection](/docs/{{version}}/collections#lazy-collections)，让你可以把结果当作单一数据流来操作：
 
 ```php
 use App\Models\Flight;
@@ -624,7 +624,7 @@ Flight::where('departed', true)
 
 与 `lazy` 方法类似，`cursor` 方法可用于在遍历数万条 Eloquent 模型记录时显著降低应用程序的内存消耗。
 
-`cursor` 方法只会执行一次数据库查询；但是，各个 Eloquent 模型只有在实际遍历时才会被填充。因此，在遍历游标时，任何时刻内存中只保留一个 Eloquent 模型。
+`cursor` 方法只会执行一次数据库查询；但是，各个 Eloquent 模型只有在实际遍历时才会被水合。因此，在遍历游标时，任何时刻内存中只保留一个 Eloquent 模型。
 
 > [!WARNING]
 > 由于 `cursor` 方法一次只能在内存中保存一个 Eloquent 模型，因此它无法预加载关系。如果你需要预加载关系，请考虑改用 [`lazy` 方法](#chunking-using-lazy-collections)。
@@ -653,7 +653,7 @@ foreach ($users as $user) {
 }
 ```
 
-尽管 `cursor` 方法比普通查询使用的内存少得多（因为它一次只在内存中保存一个 Eloquent 模型），但它最终仍会耗尽内存。这是[因为 PHP 的 PDO 驱动会在其缓冲区中内部缓存所有原始查询结果](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php)。如果你要处理非常大量的 Eloquent 记录，请考虑改用 [`lazy` 方法](#chunking-using-lazy-collections)。
+尽管 `cursor` 方法比普通查询使用的内存少得多（因为它一次只在内存中保存一个 Eloquent 模型），但它最终仍会耗尽内存。这是[因为 PHP 的 PDO 驱动会在其缓冲区中缓存所有原始查询结果](https://www.php.net/manual/en/mysqlinfo.concepts.buffering.php)。如果你要处理非常大量的 Eloquent 记录，请考虑改用 [`lazy` 方法](#chunking-using-lazy-collections)。
 
 <a name="advanced-subqueries"></a>
 ### 高级子查询
@@ -661,9 +661,9 @@ foreach ($users as $user) {
 <a name="subquery-selects"></a>
 #### 子查询选择
 
-Eloquent 还提供高级子查询支持，允许你在单个查询中从相关表提取信息。例如，假设我们有一个航班 `destinations` 表和一个到目的地的 `flights` 表。`flights` 表包含一个 `arrived_at` 列，指示航班到达目的地的时间。
+Eloquent 还提供高级子查询支持，允许你在单个查询中从相关表提取信息。例如，假设我们有一个存储目的地 `destinations` 的表，以及一个存储飞往这些目的地的航班 `flights` 的表。`flights` 表包含一个 `arrived_at` 列，指示航班到达目的地的时间。
 
-利用查询构建器的 `select` 和 `addSelect` 方法提供的子查询功能，我们可以使用单个查询选择所有 `destinations` 以及最近到达该目的地的航班名称：
+利用查询构造器的 `select` 和 `addSelect` 方法提供的子查询功能，我们可以使用单个查询选择所有 `destinations` 以及最近到达该目的地的航班名称：
 
 ```php
 use App\Models\Destination;
@@ -679,7 +679,7 @@ return Destination::addSelect(['last_flight' => Flight::select('name')
 <a name="subquery-ordering"></a>
 #### 子查询排序
 
-此外，查询构建器的 `orderBy` 函数支持子查询。继续使用我们的航班示例，我们可以利用此功能根据最后一班航班到达目的地的时间对所有目的地进行排序。同样，这可以在执行单个数据库查询时完成：
+此外，查询构造器的 `orderBy` 函数支持子查询。继续使用我们的航班示例，我们可以利用此功能根据最后一班航班到达目的地的时间对所有目的地进行排序。同样，这可以在执行单个数据库查询时完成：
 
 ```php
 return Destination::orderByDesc(
@@ -798,7 +798,7 @@ $flight = Flight::firstOrNew(
 <a name="retrieving-aggregates"></a>
 ### 检索聚合值
 
-与 Eloquent 模型交互时，你还可以使用 Laravel [查询构建器](/docs/{{version}}/queries)提供的 `count`、`sum`、`max` 以及其他[聚合方法](/docs/{{version}}/queries#aggregates)。正如你所料，这些方法返回一个标量值，而不是 Eloquent 模型实例：
+与 Eloquent 模型交互时，你还可以使用 Laravel [查询构造器](/docs/{{version}}/queries)提供的 `count`、`sum`、`max` 以及其他[聚合方法](/docs/{{version}}/queries#aggregates)。正如你所料，这些方法返回一个标量值，而不是 Eloquent 模型实例：
 
 ```php
 $count = Flight::where('active', 1)->count();
@@ -843,7 +843,7 @@ class FlightController extends Controller
 }
 ```
 
-在此示例中，我们将传入 HTTP 请求中的 `name` 字段分配给 `App\Models\Flight` 模型实例的 `name` 属性。当我们调用 `save` 方法时，一条记录将被插入数据库。调用 `save` 方法时，模型的 `created_at` 和 `updated_at` 时间戳将自动设置，因此无需手动设置。
+在此示例中，我们将传入的 HTTP 请求中的 `name` 字段分配给 `App\Models\Flight` 模型实例的 `name` 属性。当我们调用 `save` 方法时，一条记录将被插入数据库。调用 `save` 方法时，模型的 `created_at` 和 `updated_at` 时间戳将自动设置，因此无需手动设置。
 
 如果你希望在数据库事务内保存模型，可以使用 `saveOrFail` 方法。如果保存期间抛出异常，事务将自动回滚：
 
@@ -851,7 +851,7 @@ class FlightController extends Controller
 $flight->saveOrFail();
 ```
 
-或者，你可以使用 `create` 方法用一条 PHP 语句“保存”新模型。`create` 方法将向你返回插入的模型实例：
+或者，你可以使用 `create` 方法用一条 PHP 语句“保存”新模型。`create` 方法会返回插入的模型实例：
 
 ```php
 use App\Models\Flight;
@@ -895,7 +895,7 @@ $flight = Flight::updateOrCreate(
 );
 ```
 
-使用 `firstOrCreate` 或 `updateOrCreate` 等方法时，你可能不知道创建了新模型还是更新了现有模型。`wasRecentlyCreated` 属性指示模型是否在其当前生命周期内被创建：
+使用 `firstOrCreate` 或 `updateOrCreate` 等方法时，你可能不知道创建了新模型还是更新了现有模型。`wasRecentlyCreated` 属性表示模型是否在其当前生命周期内被创建：
 
 ```php
 $flight = Flight::updateOrCreate(
@@ -918,10 +918,10 @@ Flight::where('active', 1)
     ->update(['delayed' => 1]);
 ```
 
-`update` 方法期望一个列和值对的数组，表示应更新的列。`update` 方法返回受影响的行数。
+`update` 方法接受由列和值对组成的数组，表示应更新的列。`update` 方法返回受影响的行数。
 
 > [!WARNING]
-> 通过 Eloquent 发出批量更新时，不会为被更新的模型触发 `saving`、`saved`、`updating` 和 `updated` 模型事件。这是因为发出批量更新时，模型实际上从未被检索。
+> 通过 Eloquent 执行批量更新时，不会为被更新的模型触发 `saving`、`saved`、`updating` 和 `updated` 模型事件。这是因为执行批量更新时，模型实际上从未被检索。
 
 <a name="examining-attribute-changes"></a>
 #### 检查属性更改
@@ -977,7 +977,7 @@ $user->wasChanged('first_name'); // false
 $user->wasChanged(['first_name', 'title']); // true
 ```
 
-`getOriginal` 方法返回一个包含模型原始属性的数组，无论自检索以来模型发生了任何更改。如有需要，你可以传递特定属性名称以获取特定属性的原始值：
+`getOriginal` 方法返回一个包含模型原始属性的数组，无论自检索模型以来发生了什么更改。如有需要，你可以传递特定属性名称以获取特定属性的原始值：
 
 ```php
 $user = User::find(1);
@@ -1027,7 +1027,7 @@ $user->getPrevious();
 <a name="mass-assignment"></a>
 ### 批量赋值
 
-你可以使用 `create` 方法用一条 PHP 语句“保存”新模型。该方法将向你返回插入的模型实例：
+你可以使用 `create` 方法用一条 PHP 语句“保存”新模型。该方法会返回插入的模型实例：
 
 ```php
 use App\Models\Flight;
@@ -1073,7 +1073,7 @@ $flight->fill(['name' => 'Amsterdam to Frankfurt']);
 <a name="mass-assignment-json-columns"></a>
 #### 批量赋值与 JSON 列
 
-分配 JSON 列时，每个列的可批量赋值键都必须在模型的 `Fillable` 属性中指定。出于安全考虑，Laravel 在使用 `Guarded` 属性时不支持更新嵌套的 JSON 属性：
+为 JSON 列赋值时，每个列的可批量赋值键都必须在模型的 `Fillable` 属性中指定。出于安全考虑，Laravel 在使用 `Guarded` 属性时不支持更新嵌套的 JSON 属性：
 
 ```php
 use Illuminate\Database\Eloquent\Attributes\Fillable;
@@ -1127,7 +1127,7 @@ public function boot(): void
 <a name="upserts"></a>
 ### Upsert
 
-Eloquent 的 `upsert` 方法可用于以单个原子操作更新或创建记录。该方法的第一个参数包含要插入或更新的值，而第二个参数列出在关联表中唯一标识记录的列。该方法的第三个也是最后一个参数是一个数组，包含如果数据库中已存在匹配记录时应更新的列。如果模型启用了时间戳，`upsert` 方法将自动设置 `created_at` 和 `updated_at` 时间戳：
+Eloquent 的 `upsert` 方法可用于以单个原子操作更新或创建记录。该方法的第一个参数包含要插入或更新的值，而第二个参数列出在关联表中唯一标识记录的列。该方法的第三个也是最后一个参数是一个数组，指定当数据库中已存在匹配记录时应更新的列。如果模型启用了时间戳，`upsert` 方法将自动设置 `created_at` 和 `updated_at` 时间戳：
 
 ```php
 Flight::upsert([
@@ -1137,7 +1137,7 @@ Flight::upsert([
 ```
 
 > [!WARNING]
-> 除 SQL Server 外，所有数据库都要求 `upsert` 方法第二个参数中的列具有“主键”或“唯一”索引。此外，MariaDB 和 MySQL 数据库驱动会忽略 `upsert` 方法的第二个参数，并始终使用表的“主键”和“唯一”索引来检测现有记录。
+> 除 SQL Server 外，所有数据库都要求 `upsert` 方法第二个参数中的列具有“主键”或“唯一”索引。此外，MariaDB 和 MySQL 数据库驱动程序会忽略 `upsert` 方法的第二个参数，并始终使用表的“主键”和“唯一”索引来检测现有记录。
 
 <a name="deleting-models"></a>
 ## 删除模型
@@ -1203,7 +1203,7 @@ $deleted = Flight::query()->delete();
 <a name="soft-deleting"></a>
 ### 软删除
 
-除了真正从数据库中移除记录之外，Eloquent 还可以“软删除”模型。当模型被软删除时，它们实际上并未从数据库中移除。相反，模型上会设置一个 `deleted_at` 属性，指示模型被“删除”的日期和时间。要为模型启用软删除，请将 `Illuminate\Database\Eloquent\SoftDeletes` trait 添加到模型：
+除了真正从数据库中移除记录之外，Eloquent 还可以“软删除”模型。当模型被软删除时，它们实际上并未从数据库中移除，而是会在模型上设置一个 `deleted_at` 属性，指示模型被“删除”的日期和时间。要为模型启用软删除，请将 `Illuminate\Database\Eloquent\SoftDeletes` trait 添加到模型：
 
 ```php
 <?php
@@ -1237,7 +1237,7 @@ Schema::table('flights', function (Blueprint $table) {
 });
 ```
 
-现在，当你在模型上调用 `delete` 方法时，`deleted_at` 列将被设置为当前日期和时间。但是，模型的数据库记录将保留在表中。当查询使用软删除的模型时，软删除的模型将自动排除在所有查询结果之外。
+现在，当你在模型上调用 `delete` 方法时，`deleted_at` 列将被设置为当前日期和时间。但是，模型的数据库记录将保留在表中。当查询使用软删除的模型时，软删除的模型将自动从所有查询结果中排除。
 
 要确定给定模型实例是否已被软删除，可以使用 `trashed` 方法：
 
@@ -1321,7 +1321,7 @@ $flights = Flight::onlyTrashed()
 <a name="pruning-models"></a>
 ## 修剪模型
 
-有时你可能希望定期删除不再需要的模型。为此，你可以向希望定期修剪的模型添加 `Illuminate\Database\Eloquent\Prunable` 或 `Illuminate\Database\Eloquent\MassPrunable` trait。向模型添加其中一个 trait 后，实现一个 `prunable` 方法，该方法返回一个 Eloquent 查询构建器，用于解析不再需要的模型：
+有时你可能希望定期删除不再需要的模型。为此，你可以向希望定期修剪的模型添加 `Illuminate\Database\Eloquent\Prunable` 或 `Illuminate\Database\Eloquent\MassPrunable` trait。向模型添加其中一个 trait 后，实现一个 `prunable` 方法，该方法返回一个 Eloquent 查询构建器，用于确定不再需要的模型：
 
 ```php
 <?php
@@ -1382,7 +1382,7 @@ Schedule::command('model:prune', [
 ])->daily();
 ```
 
-你可以通过使用 `--pretend` 选项执行 `model:prune` 命令来测试 `prunable` 查询。在模拟模式下，`model:prune` 命令将仅报告如果命令实际运行将修剪多少条记录：
+你可以通过使用 `--pretend` 选项执行 `model:prune` 命令来测试 `prunable` 查询。在模拟模式下，`model:prune` 命令将仅报告如果该命令实际运行将会修剪的记录数：
 
 ```shell
 php artisan model:prune --pretend
@@ -1442,7 +1442,7 @@ $billing = $shipping->replicate()->fill([
 $billing->save();
 ```
 
-要将一个或多个属性排除在复制到新模型之外，可以向 `replicate` 方法传递一个数组：
+要排除一个或多个属性、使其不被复制到新模型，可以向 `replicate` 方法传递一个数组：
 
 ```php
 $flight = Flight::create([
@@ -1616,7 +1616,7 @@ User::withoutGlobalScopesExcept([
 
 局部作用域允许你定义常见的查询约束集合，以便在整个应用程序中轻松重用。例如，你可能需要频繁检索所有被视为“受欢迎”的用户。要定义作用域，请向 Eloquent 方法添加 `Scope` 属性。
 
-作用域应始终返回相同的查询构建器实例或 `void`：
+作用域应始终返回相同的查询构造器实例或 `void`：
 
 ```php
 <?php
@@ -1668,7 +1668,7 @@ $users = User::popular()->orWhere(function (Builder $query) {
 })->get();
 ```
 
-不过，由于这可能很繁琐，Laravel 提供了一个“高阶” `orWhere` 方法，允许你无需使用闭包即可流畅地将作用域链接在一起：
+不过，由于这可能很繁琐，Laravel 提供了一个“高阶” `orWhere` 方法，允许你无需使用闭包即可流畅地将各作用域串联起来：
 
 ```php
 $users = User::popular()->orWhere->active()->get();
@@ -1707,12 +1707,12 @@ class User extends Model
 $users = User::ofType('admin')->get();
 ```
 
-带属性的作用域方法应为 `protected`。从模型类内部调用带属性的作用域时，请通过查询构建器实例调用作用域，例如 `static::query()->ofType('admin')`，以确保调用经过 Eloquent 的作用域处理。
+带属性的作用域方法应为 `protected`。从模型类内部调用带属性的作用域时，请通过查询构造器实例调用作用域，例如 `static::query()->ofType('admin')`，以确保调用经过 Eloquent 的作用域处理。
 
 <a name="pending-attributes"></a>
 ### 待定属性
 
-如果你希望使用作用域创建具有与约束作用域所用属性相同的属性的模型，可以在构建作用域查询时使用 `withAttributes` 方法：
+如果你希望用作用域创建模型，并让这些模型带有与约束该作用域时相同的属性，可以在构建作用域查询时使用 `withAttributes` 方法：
 
 ```php
 <?php
@@ -1757,7 +1757,7 @@ $query->withAttributes([
 <a name="after-query-callbacks"></a>
 ### 查询后回调
 
-`afterQuery` 方法允许你注册一个闭包，该闭包将在查询执行后使用查询结果调用。这在[局部作用域](#local-scopes)中特别有用，因为它允许作用域修改其检索到的模型：
+`afterQuery` 方法允许你注册一个闭包，该闭包会在查询执行完成后被调用，并接收查询结果。这在[局部作用域](#local-scopes)中特别有用，因为它允许作用域修改其检索到的模型：
 
 ```php
 #[Scope]
@@ -1839,7 +1839,7 @@ class User extends Authenticatable
 <a name="events-using-closures"></a>
 ### 使用闭包
 
-你无需使用自定义事件类，而是可以注册在分发各种模型事件时执行的闭包。通常，你应在模型的 `booted` 方法中注册这些闭包：
+你可以不使用自定义事件类，而是注册在分发各种模型事件时执行的闭包。通常，你应在模型的 `booted` 方法中注册这些闭包：
 
 ```php
 <?php

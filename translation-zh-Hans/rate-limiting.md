@@ -28,7 +28,7 @@ Laravel 提供了一个简单易用的速率限制抽象，它与应用程序的
 <a name="basic-usage"></a>
 ## 基本用法
 
-可以使用 `Illuminate\Support\Facades\RateLimiter` 门面与速率限制器进行交互。速率限制器提供的最简单的方法是 `attempt` 方法，它会针对给定的秒数对给定的回调进行速率限制。
+可以使用 `Illuminate\Support\Facades\RateLimiter` 门面与速率限制器进行交互。速率限制器提供的最简单的方法是 `attempt` 方法，它会在给定的秒数内对给定的回调进行速率限制。
 
 当回调没有剩余的尝试次数时，`attempt` 方法会返回 `false`；否则，`attempt` 方法将返回回调的结果或 `true`。`attempt` 方法接受的第一个参数是速率限制器的“键”，它可以是你选择的、代表正在被限制的操作的任何字符串：
 
@@ -92,7 +92,7 @@ if (RateLimiter::increment('send-message:'.$user->id) > $perMinute) {
 // Send message...
 ```
 
-或者，你可以使用 `remaining` 方法检索给定键剩余的尝试次数。如果给定键还有剩余的重试次数，你可以调用 `increment` 方法来增加总尝试次数：
+或者，你可以使用 `remaining` 方法获取给定键剩余的尝试次数。如果给定键还有剩余的重试次数，你可以调用 `increment` 方法来增加总尝试次数：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;
@@ -104,7 +104,7 @@ if (RateLimiter::remaining('send-message:'.$user->id, $perMinute = 5)) {
 }
 ```
 
-如果你想将给定速率限制器键的值增加多于一次，可以向 `increment` 方法提供所需的数量：
+如果你想将给定速率限制器键的值一次增加超过 1，可以向 `increment` 方法提供所需的增量：
 
 ```php
 RateLimiter::increment('send-message:'.$user->id, amount: 5);
@@ -113,7 +113,7 @@ RateLimiter::increment('send-message:'.$user->id, amount: 5);
 <a name="determining-limiter-availability"></a>
 #### 确定限制器的可用性
 
-当某个键没有剩余的尝试次数时，`availableIn` 方法会返回距离再次有可用尝试次数还剩的秒数：
+当某个键没有剩余的尝试次数时，`availableIn` 方法会返回还需等待多少秒才能再次获得可用的尝试次数：
 
 ```php
 use Illuminate\Support\Facades\RateLimiter;

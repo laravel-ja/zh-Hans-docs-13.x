@@ -59,7 +59,7 @@ composer require laravel/prompts
 <a name="text"></a>
 ### 文本
 
-`text` 函数会以给定的问题提示用户，接受他们的输入，然后将其返回：
+`text` 函数会以给定的问题提示用户，接受其输入，然后将其返回：
 
 ```php
 use function Laravel\Prompts\text;
@@ -129,7 +129,7 @@ $name = text(
 <a name="textarea"></a>
 ### 文本域
 
-`textarea` 函数会以给定的问题提示用户，通过多行文本域接受他们的输入，然后将其返回：
+`textarea` 函数会以给定的问题提示用户，通过多行文本域接受其输入，然后将其返回：
 
 ```php
 use function Laravel\Prompts\textarea;
@@ -198,7 +198,7 @@ $story = textarea(
 <a name="number"></a>
 ### 数字
 
-`number` 函数会以给定的问题提示用户，接受他们的数字输入，然后将其返回。`number` 函数允许用户使用上下方向键来调整数字：
+`number` 函数会以给定的问题提示用户，接受其数字输入，然后将其返回。`number` 函数允许用户使用上下方向键来调整数字：
 
 ```php
 use function Laravel\Prompts\number;
@@ -336,7 +336,7 @@ $password = password(
 <a name="confirm"></a>
 ### 确认
 
-如果你需要向用户请求“是或否”确认，可以使用 `confirm` 函数。用户可以使用方向键，或按 `y` 或 `n` 来选择其响应。该函数将返回 `true` 或 `false`。
+如果你需要向用户请求“是或否”确认，可以使用 `confirm` 函数。用户可以使用方向键，或按 `y` 或 `n` 来做出选择。该函数将返回 `true` 或 `false`。
 
 ```php
 use function Laravel\Prompts\confirm;
@@ -557,7 +557,7 @@ $permissions = multiselect(
 ```
 
 <a name="multiselect-required"></a>
-#### 要求提供值
+#### 必填值
 
 默认情况下，用户可以选择零个或多个选项。你可以传递 `required` 参数来强制要求至少选择一个选项：
 
@@ -801,7 +801,7 @@ $id = search(
 <a name="multisearch"></a>
 ### 多选搜索
 
-如果你有很多可搜索的选项，并且需要用户能够选择多个项目，`multisearch` 函数允许用户输入搜索查询来筛选结果，然后使用方向键和空格键选择选项：
+如果你有很多可搜索的选项，并且需要用户能够选择多个选项，`multisearch` 函数允许用户输入搜索查询来筛选结果，然后使用方向键和空格键选择选项：
 
 ```php
 use function Laravel\Prompts\multisearch;
@@ -830,7 +830,7 @@ $selected = multisearch(
 );
 ```
 
-你还可以包含占位符文本和信息提示：
+你还可以提供占位符文本和信息提示：
 
 ```php
 $ids = multisearch(
@@ -945,7 +945,7 @@ $name = autocomplete(
 );
 ```
 
-你还可以包含占位符文本、默认值以及信息提示：
+你还可以提供占位符文本、默认值以及信息提示：
 
 ```php
 $name = autocomplete(
@@ -1034,7 +1034,7 @@ $name = text(
 <a name="forms"></a>
 ## 表单
 
-通常，你会有多个提示依次显示，以在执行其他操作之前收集信息。你可以使用 `form` 函数创建一组分组的提示供用户填写：
+通常，你会有多个提示依次显示，以在执行其他操作之前收集信息。你可以使用 `form` 函数创建一组供用户填写的提示：
 
 ```php
 use function Laravel\Prompts\form;
@@ -1088,9 +1088,9 @@ outro("Your name is {$responses['name']} and you are {$responses['age']} years o
 ```
 
 <a name="informational-messages"></a>
-## 信息消息
+## 信息提示
 
-`note`、`info`、`warning`、`error` 和 `alert` 函数可用于显示信息消息：
+`note`、`info`、`warning`、`error` 和 `alert` 函数可用于显示信息提示：
 
 ```php
 use function Laravel\Prompts\info;
@@ -1139,7 +1139,7 @@ callout(
 ```
 
 <a name="callout-rich-content"></a>
-#### 富内容
+#### 丰富内容
 
 除了传递字符串，你还可以传递由字符串和元素组成的数组来构建丰富的结构化标注框。`Element` 类提供了用于创建标题、无序列表、有序列表、键值列表和链接的工厂方法：
 
@@ -1195,7 +1195,7 @@ callout('Server Health Check', [
 <a name="tables"></a>
 ## 表格
 
-`table` 函数使显示多行多列的数据变得简单。你只需提供表的列名和数据即可：
+`table` 函数可以轻松显示多行多列的数据。你只需提供表的列名和数据即可：
 
 ```php
 use function Laravel\Prompts\table;
@@ -1209,7 +1209,7 @@ table(
 <a name="spin"></a>
 ## 旋转指示器
 
-`spin` 函数在执行指定的回调时显示一个旋转指示器以及可选的消息。它用于指示正在进行的进程，并在完成时返回回调的结果：
+`spin` 函数在执行指定的回调时显示一个旋转指示器以及可选的消息。它用于指示正在进行的过程，并在完成时返回回调的结果：
 
 ```php
 use function Laravel\Prompts\spin;
@@ -1221,7 +1221,7 @@ $response = spin(
 ```
 
 > [!WARNING]
-> `spin` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展来为旋转指示器制作动画。当此扩展不可用时，将改为显示静态版本的旋转指示器。
+> `spin` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展才能让旋转指示器显示动画。当此扩展不可用时，将改为显示静态版本的旋转指示器。
 
 <a name="progress"></a>
 ## 进度条
@@ -1278,7 +1278,7 @@ $progress->finish();
 <a name="task"></a>
 ## 任务
 
-`task` 函数在执行给定回调时显示一个带标签的任务，其中包含旋转指示器和滚动的实时输出区域。它非常适合封装依赖安装或部署脚本等长时间运行的进程，提供对正在发生的事情的实时可见性：
+`task` 函数在执行给定回调时显示一个带标签的任务，其中包含旋转指示器和滚动的实时输出区域。它非常适合包装依赖安装或部署脚本等长时间运行的过程，让你实时了解正在发生的情况：
 
 ```php
 use function Laravel\Prompts\task;
@@ -1294,7 +1294,7 @@ task(
 该回调会接收一个 `Logger` 实例，你可以使用它在任务的输出区域中显示日志行、状态消息和流式文本。
 
 > [!WARNING]
-> `task` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展来为旋转指示器制作动画。当此扩展不可用时，将改为显示任务的静态版本。
+> `task` 函数需要 [PCNTL](https://www.php.net/manual/en/book.pcntl.php) PHP 扩展才能让旋转指示器显示动画。当此扩展不可用时，将改为显示任务的静态版本。
 
 <a name="task-logging"></a>
 #### 记录日志行
@@ -1316,7 +1316,7 @@ task(
 <a name="task-status-messages"></a>
 #### 状态消息
 
-你可以使用 `success`、`warning` 和 `error` 方法来显示状态消息。这些消息会作为稳定的高亮消息显示在滚动日志区域的上方：
+你可以使用 `success`、`warning` 和 `error` 方法来显示状态消息。这些消息会作为固定不动的高亮消息显示在滚动日志区域的上方：
 
 ```php
 task(
@@ -1389,7 +1389,7 @@ task(
 <a name="task-streaming"></a>
 #### 流式文本
 
-对于逐步产生输出的进程（例如 AI 生成的响应），`partial` 方法允许你逐词或逐块地流式传输文本。流完成后，调用 `commitPartial` 以完成输出：
+对于逐步产生输出的过程（例如 AI 生成的响应），`partial` 方法允许你逐词或逐块地流式传输文本。流完成后，调用 `commitPartial` 以完成输出：
 
 ```php
 task(
@@ -1439,7 +1439,7 @@ task(
 <a name="stream"></a>
 ## 流式输出
 
-`stream` 函数显示流入终端的文本，非常适合显示 AI 生成的内容或任何逐步到达的文本：
+`stream` 函数显示流式输出到终端的文本，非常适合显示 AI 生成的内容或任何逐步到达的文本：
 
 ```php
 use function Laravel\Prompts\stream;
@@ -1490,7 +1490,7 @@ clear();
 <a name="terminal-width"></a>
 #### 终端宽度
 
-如果任何标签、选项或验证消息的长度超过用户终端的“列”数，它将被自动截断以适应。如果你的用户可能使用较窄的终端，请考虑尽量减少这些字符串的长度。通常安全的最大长度为 74 个字符，以支持 80 个字符宽的终端。
+如果任何标签、选项或验证消息的长度超过用户终端的“列”数，它会被自动截断以适应终端宽度。如果你的用户可能使用较窄的终端，请考虑尽量减少这些字符串的长度。通常安全的最大长度为 74 个字符，以支持 80 个字符宽的终端。
 
 <a name="terminal-height"></a>
 #### 终端高度

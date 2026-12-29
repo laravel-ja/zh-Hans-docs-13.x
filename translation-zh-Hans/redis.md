@@ -15,7 +15,7 @@
 
 [Redis](https://redis.io) 是一个开源的、高级的键值存储。由于键可以包含[字符串](https://redis.io/docs/latest/develop/data-types/strings/)、[哈希](https://redis.io/docs/latest/develop/data-types/hashes/)、[列表](https://redis.io/docs/latest/develop/data-types/lists/)、[集合](https://redis.io/docs/latest/develop/data-types/sets/)和[有序集合](https://redis.io/docs/latest/develop/data-types/sorted-sets/)，因此它通常被称为数据结构服务器。
 
-在与 Laravel 一起使用 Redis 之前，我们建议你通过 PECL 安装并使用 [PhpRedis](https://github.com/phpredis/phpredis) PHP 扩展。与“用户态”PHP 包相比，该扩展的安装更加复杂，但对于大量使用 Redis 的应用程序，它可能会带来更好的性能。如果你正在使用 [Laravel Sail](/docs/{{version}}/sail)，该扩展已安装在你应用程序的 Docker 容器中。
+在与 Laravel 一起使用 Redis 之前，我们建议你通过 PECL 安装并使用 [PhpRedis](https://github.com/phpredis/phpredis) PHP 扩展。与“用户态”PHP 包相比，该扩展的安装更加复杂，但对于大量使用 Redis 的应用程序，它可能会带来更好的性能。如果你正在使用 [Laravel Sail](/docs/{{version}}/sail)，该扩展已安装在你的应用程序的 Docker 容器中。
 
 如果你无法安装 PhpRedis 扩展，可以通过 Composer 安装 `predis/predis` 包。Predis 是一个完全用 PHP 编写的 Redis 客户端，不需要任何额外的扩展：
 
@@ -96,7 +96,7 @@ REDIS_PREFIX=laravel-staging-database-
 如果你的应用程序使用了 [Horizon](/docs/{{version}}/horizon)，Horizon 会在单独的前缀下存储自己的数据，可以使用 `HORIZON_PREFIX` 环境变量进行配置。
 
 > [!WARNING]
-> 更改现有应用程序的前缀将导致之前前缀下存储的所有队列任务和缓存值被忽略。
+> 更改现有应用程序的前缀将导致此前的前缀下存储的所有队列任务和缓存值被忽略。
 
 <a name="configuring-the-connection-scheme"></a>
 #### 配置连接方案
@@ -208,7 +208,7 @@ REDIS_PREFIX=laravel-staging-database-
 ],
 ```
 
-除了默认配置选项外，PhpRedis 还支持以下额外的连接参数：`name`、`persistent`、`persistent_id`、`prefix`、`read_timeout`、`retry_interval`、`max_retries`、`backoff_algorithm`、`backoff_base`、`backoff_cap`、`timeout` 和 `context`。你可以将其中任何选项添加到 `config/database.php` 配置文件中的 Redis 服务器配置：
+除了默认配置选项外，PhpRedis 还支持以下额外的连接参数：`name`、`persistent`、`persistent_id`、`prefix`、`read_timeout`、`retry_interval`、`max_retries`、`backoff_algorithm`、`backoff_base`、`backoff_cap`、`timeout` 和 `context`。你可以将其中任何选项添加到 `config/database.php` 配置文件中的 Redis 服务器配置中：
 
 ```php
 'default' => [
@@ -255,7 +255,7 @@ REDIS_PREFIX=laravel-staging-database-
 ],
 ```
 
-Predis 3.4.0 及更高版本通过 `Retry` 类内置支持重试与退避配置。你可以使用 `max_retries` 选项配置重试次数，并使用 `retry` 选项配置退避策略。`retry` 选项应是一个以以下策略类之一作为键的数组：`NoBackoff`、`EqualBackoff` 或 `ExponentialBackoff`：
+Predis 3.4.0 及更高版本通过 `Retry` 类内置支持重试与退避配置。你可以使用 `max_retries` 选项配置重试次数，并使用 `retry` 选项配置退避策略。`retry` 选项应是一个以下列策略类之一作为键的数组：`NoBackoff`、`EqualBackoff` 或 `ExponentialBackoff`：
 
 ```php
 use Predis\Retry\Strategy\ExponentialBackoff;
@@ -377,7 +377,7 @@ $values = Redis::command('lrange', ['name', 5, 10]);
 <a name="using-multiple-redis-connections"></a>
 #### 使用多个 Redis 连接
 
-应用程序的 `config/database.php` 配置文件允许你定义多个 Redis 连接 / 服务器。你可以使用 `Redis` 门面的 `connection` 方法获取某个特定 Redis 连接的连接实例：
+应用程序的 `config/database.php` 配置文件允许你定义多个 Redis 连接 / 服务器。你可以使用 `Redis` 门面的 `connection` 方法获取指定 Redis 连接的实例：
 
 ```php
 $redis = Redis::connection('connection-name');
@@ -392,7 +392,7 @@ $redis = Redis::connection();
 <a name="transactions"></a>
 ### 事务
 
-`Redis` 门面的 `transaction` 方法为 Redis 原生的 `MULTI` 和 `EXEC` 命令提供了一个便捷的封装。`transaction` 方法只接受一个参数——闭包。该闭包将接收一个 Redis 连接实例，并可以向该实例发出任何它想要的命令。闭包内发出的所有 Redis 命令都将在单个原子事务中执行：
+`Redis` 门面的 `transaction` 方法为 Redis 原生的 `MULTI` 和 `EXEC` 命令提供了一个便捷的封装。`transaction` 方法只接受一个参数——闭包。该闭包将接收一个 Redis 连接实例，并可以向该实例发出任意命令。闭包内发出的所有 Redis 命令都将在单个原子事务中执行：
 
 ```php
 use Redis;
@@ -411,9 +411,9 @@ Facades\Redis::transaction(function (Redis $redis) {
 
 `eval` 方法提供了另一种在单个原子操作中执行多个 Redis 命令的方式。不过，`eval` 方法的优势在于它能够在该操作期间与 Redis 键值交互并检查这些键值。Redis 脚本使用 [Lua 编程语言](https://www.lua.org)编写。
 
-`eval` 方法乍看之下可能有些令人害怕，但我们将通过一个基础示例来破冰。`eval` 方法需要几个参数。首先，你应该将 Lua 脚本（作为字符串）传递给该方法。其次，你应该传递脚本会与之交互的键的数量（作为整数）。第三，你应该传递这些键的名称。最后，你可以传递脚本中需要访问的任何其他附加参数。
+`eval` 方法乍一看可能有些吓人，但我们将通过一个基础示例来破冰。`eval` 方法需要几个参数。首先，你应该将 Lua 脚本（作为字符串）传递给该方法。其次，你应该传递脚本会与之交互的键的数量（作为整数）。第三，你应该传递这些键的名称。最后，你可以传递脚本中需要访问的任何其他附加参数。
 
-在这个示例中，我们将增加一个计数器、检查它的新值，并在第一个计数器的值大于五时增加第二个计数器。最后，我们将返回第一个计数器的值：
+在这个示例中，我们将递增一个计数器、检查它的新值，并在第一个计数器的值大于五时递增第二个计数器。最后，我们将返回第一个计数器的值：
 
 ```php
 $value = Redis::eval(<<<'LUA'
@@ -433,7 +433,7 @@ LUA, 2, 'first-counter', 'second-counter');
 <a name="pipelining-commands"></a>
 ### 管道命令
 
-有时你可能需要执行几十个 Redis 命令。你可以不必为每个命令都向 Redis 服务器发起一次网络往返，而是使用 `pipeline` 方法。`pipeline` 方法接受一个参数：一个接收 Redis 实例的闭包。你可以向这个 Redis 实例发出所有命令，它们将同时发送到 Redis 服务器，以减少与服务器的网络往返次数。这些命令仍将按照发出的顺序执行：
+有时你可能需要执行几十个 Redis 命令。你不必为每个命令都向 Redis 服务器发起一次网络往返，可以使用 `pipeline` 方法。`pipeline` 方法接受一个参数：一个接收 Redis 实例的闭包。你可以向这个 Redis 实例发出所有命令，它们将同时发送到 Redis 服务器，以减少与服务器的网络往返次数。这些命令仍将按照发出的顺序执行：
 
 ```php
 use Redis;
@@ -449,9 +449,9 @@ Facades\Redis::pipeline(function (Redis $pipe) {
 <a name="pubsub"></a>
 ## 发布 / 订阅
 
-Laravel 为 Redis 的 `publish` 和 `subscribe` 命令提供了一个便捷的接口。这些 Redis 命令允许你在给定的“频道”上监听消息。你可以向该频道发布消息，消息可以来自另一个应用程序，甚至可以使用另一种编程语言，这使得应用程序和进程之间的通信变得简单。
+Laravel 为 Redis 的 `publish` 和 `subscribe` 命令提供了一个便捷的接口。这些 Redis 命令允许你在给定的“频道”上监听消息。你可以从另一个应用程序向该频道发布消息，甚至可以使用另一种编程语言来发布，这使得应用程序和进程之间的通信变得简单。
 
-首先，我们使用 `subscribe` 方法设置一个频道监听器。我们将把这个方法调用放在 [Artisan 命令](/docs/{{version}}/artisan) 中，因为调用 `subscribe` 方法会启动一个长时间运行的进程：
+首先，我们使用 `subscribe` 方法设置一个频道监听器。我们将把这个方法调用放在 [Artisan 命令](/docs/{{version}}/artisan) 中，因为调用 `subscribe` 方法会启动一个长运行进程：
 
 ```php
 <?php

@@ -143,7 +143,7 @@ Slack 的 API 提供了[不同类型的访问令牌](https://api.slack.com/authe
 
 默认情况下，`slack` 驱动程序会生成一个 `user` 令牌，调用驱动程序的 `user` 方法将返回用户的详情。
 
-如果你的应用程序要向归你的应用程序用户所有的外部 Slack 工作区发送通知，那么机器人令牌主要是有用的。要生成机器人令牌，请在将用户重定向到 Slack 进行认证之前调用 `asBotUser` 方法：
+如果你的应用程序需要向由应用程序用户所有的外部 Slack 工作区发送通知，那么机器人令牌会非常有用。要生成机器人令牌，请在将用户重定向到 Slack 进行认证之前调用 `asBotUser` 方法：
 
 ```php
 return Socialite::driver('slack')
@@ -152,7 +152,7 @@ return Socialite::driver('slack')
     ->redirect();
 ```
 
-此外，在 Slack 认证后将用户重定向回你的应用程序之后，你必须在调用 `user` 方法之前调用 `asBotUser` 方法：
+此外，当 Slack 在认证后将用户重定向回你的应用程序时，你必须在调用 `user` 方法之前调用 `asBotUser` 方法：
 
 ```php
 $user = Socialite::driver('slack')->asBotUser()->user();
@@ -163,7 +163,7 @@ $user = Socialite::driver('slack')->asBotUser()->user();
 <a name="optional-parameters"></a>
 ### 可选参数
 
-许多 OAuth 提供者支持重定向请求上的其他可选参数。要在请求中包含任何可选参数，请使用关联数组调用 `with` 方法：
+许多 OAuth 提供者支持在重定向请求中传入其他可选参数。要在请求中包含可选参数，请使用关联数组调用 `with` 方法：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -243,7 +243,7 @@ Laravel Socialite 提供了一种便捷的方式来测试 OAuth 认证流程，�
 <a name="faking-the-redirect"></a>
 #### 伪造重定向
 
-要测试你的应用程序是否正确地将用户重定向到 OAuth 提供者，你可以在向重定向路由发出请求之前调用 `fake` 方法。这将导致 Socialite 返回重定向到伪造的授权 URL，而不是重定向到实际的 OAuth 提供者：
+要测试你的应用程序是否正确地将用户重定向到 OAuth 提供者，你可以在向重定向路由发出请求之前调用 `fake` 方法。这将使 Socialite 返回一个指向伪造授权 URL 的重定向，而不是重定向到实际的 OAuth 提供者：
 
 ```php
 use Laravel\Socialite\Socialite;
@@ -299,4 +299,4 @@ $fakeUser = User::fake([
 ]);
 ```
 
-OAuth 1 用户可以使用 `Laravel\Socialite\One\User` 类来伪造。
+可以使用 `Laravel\Socialite\One\User` 类来伪造 OAuth 1 用户。

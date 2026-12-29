@@ -224,7 +224,7 @@ $ipAddress = $request->ip();
 $ipAddresses = $request->ips();
 ```
 
-一般而言，IP 地址应被视为不可信的、由用户控制的输入，仅用于信息目的。
+一般而言，IP 地址应被视为不可信的、由用户控制的输入，仅供参考。
 
 <a name="content-negotiation"></a>
 ### 内容协商
@@ -243,7 +243,7 @@ if ($request->accepts(['text/html', 'application/json'])) {
 }
 ```
 
-你可以使用 `prefers` 方法来确定给定内容类型数组中请求最偏好哪一种内容类型。如果请求不接受提供的任何内容类型，将返回 `null`：
+你可以使用 `prefers` 方法来确定请求最偏好给定内容类型数组中的哪一种内容类型。如果请求不接受提供的任何内容类型，将返回 `null`：
 
 ```php
 $preferred = $request->prefers(['text/html', 'application/json']);
@@ -257,7 +257,7 @@ if ($request->expectsJson()) {
 }
 ```
 
-如果你需要确定请求是特别偏好 Markdown，还是在其他内容类型中接受 Markdown（例如在为 AI 智能体或其他消费 Markdown 响应的客户端提供服务时），你可以使用 `wantsMarkdown` 和 `acceptsMarkdown` 方法：
+如果你需要确定请求是特别偏好 Markdown，还是在其他内容类型中接受 Markdown（例如在为 AI 智能体或其他使用 Markdown 响应的客户端提供服务时），你可以使用 `wantsMarkdown` 和 `acceptsMarkdown` 方法：
 
 ```php
 if ($request->wantsMarkdown()) {
@@ -359,13 +359,13 @@ $input = $request->input();
 $name = $request->query('name');
 ```
 
-如果请求的查询字符串值数据不存在，将返回该方法的第二个参数：
+如果请求中不存在所请求的查询字符串数据，将返回该方法的第二个参数：
 
 ```php
 $name = $request->query('name', 'Helen');
 ```
 
-你可以不带任何参数调用 `query` 方法，以获取所有查询字符串值作为关联数组：
+你可以不带任何参数调用 `query` 方法，以关联数组形式获取所有查询字符串值：
 
 ```php
 $query = $request->query();
@@ -410,7 +410,7 @@ $archived = $request->boolean('archived');
 <a name="retrieving-input-values-strictly"></a>
 #### 严格获取输入值
 
-`string`、`integer`、`float` 和 `boolean` 方法会转换它们收到的任何输入。例如，`?count=abc` 会被 `integer` 方法转换为 `0`，而 `?name[]=taylor` 会导致 `string` 方法触发 "Array to string conversion" 错误。如果你希望在输入不具有预期类型时收到默认值，可以将 `strict: true` 传递给这些方法：
+`string`、`integer`、`float` 和 `boolean` 方法会对其接收到的任何输入进行类型转换。例如，`?count=abc` 会被 `integer` 方法转换为 `0`，而 `?name[]=taylor` 会导致 `string` 方法触发 "Array to string conversion" 错误。如果你希望在输入不具有预期类型时收到默认值，可以将 `strict: true` 传递给这些方法：
 
 ```php
 $count = $request->integer('count', 5, strict: true);
@@ -501,7 +501,7 @@ $status = $request->enum('status', Status::class);
 $status = $request->enum('status', Status::class, Status::Pending);
 ```
 
-如果输入值是对应于 PHP 枚举的值数组，你可以使用 `enums` 方法将该值数组作为枚举实例获取：
+如果输入值是一个由对应 PHP 枚举的值组成的数组，你可以使用 `enums` 方法将该值数组作为枚举实例获取：
 
 ```php
 use App\Enums\Product;
@@ -524,7 +524,7 @@ $user = $request->modelOrFail('user_id', User::class);
 $users = $request->models('user_ids', User::class);
 ```
 
-如果省略模型类，Laravel 将通过移除 `_id` 或 `_ids` 后缀并将剩余名称转换为单数“驼峰”形式来从输入键猜测模型。模型从你的应用程序的 `Models` 命名空间解析，如果不存在这样的模型，则回退到应用程序的根命名空间：
+如果省略模型类，Laravel 将通过移除 `_id` 或 `_ids` 后缀并将剩余名称转换为单数“驼峰”形式来根据输入键猜测模型。模型从你的应用程序的 `Models` 命名空间解析，如果不存在这样的模型，则回退到应用程序的根命名空间：
 
 ```php
 $user = $request->model('user_id'); // App\Models\User
@@ -671,7 +671,7 @@ $request->whenFilled('name', function (string $input) {
 });
 ```
 
-要确定给定键是否从请求中缺失，可以使用 `missing` 和 `whenMissing` 方法：
+要确定给定键是否在请求中缺失，可以使用 `missing` 和 `whenMissing` 方法：
 
 ```php
 if ($request->missing('name')) {
@@ -688,7 +688,7 @@ $request->whenMissing('name', function () {
 <a name="merging-additional-input"></a>
 ### 合并额外输入
 
-有时你可能需要手动将额外的输入合并到请求的现有输入数据中。为此，你可以使用 `merge` 方法。如果请求中已存在给定的输入键，它将被传递给 `merge` 方法的数据覆盖：
+有时你可能需要手动将额外的输入合并到请求的现有输入数据中。为此，你可以使用 `merge` 方法。如果请求中已存在给定的输入键，则会被传入 `merge` 方法的数据覆盖：
 
 ```php
 $request->merge(['votes' => 0]);
@@ -703,7 +703,7 @@ $request->mergeIfMissing(['votes' => 0]);
 <a name="old-input"></a>
 ### 旧输入
 
-Laravel 允许你在下一次请求期间保留一次请求的输入。此功能对于在检测到验证错误后重新填充表单特别有用。然而，如果你使用 Laravel 包含的[验证功能](/docs/{{version}}/validation)，你可能不需要直接手动使用这些会话输入闪存方法，因为 Laravel 的一些内置验证设施会自动调用它们。
+Laravel 允许你将上一次请求的输入保留到下一次请求中。此功能对于在检测到验证错误后重新填充表单特别有用。不过，如果你使用的是 Laravel 自带的[验证功能](/docs/{{version}}/validation)，你可能不需要直接手动使用这些会话输入闪存方法，因为 Laravel 的一些内置验证设施会自动调用它们。
 
 <a name="flashing-input-to-the-session"></a>
 #### 将输入闪存到会话
@@ -714,7 +714,7 @@ Laravel 允许你在下一次请求期间保留一次请求的输入。此功能
 $request->flash();
 ```
 
-你还可以使用 `flashOnly` 和 `flashExcept` 方法将请求数据的子集闪存到会话。这些方法对于将密码等敏感信息排除在会话之外很有用：
+你还可以使用 `flashOnly` 和 `flashExcept` 方法将请求数据的子集闪存到会话。这些方法有助于避免将密码等敏感信息存入会话：
 
 ```php
 $request->flashOnly(['username', 'email']);
@@ -725,7 +725,7 @@ $request->flashExcept('password');
 <a name="flashing-input-then-redirecting"></a>
 #### 闪存输入后重定向
 
-由于你经常希望将输入闪存到会话然后重定向到上一页，你可以使用 `withInput` 方法轻松地将输入闪存链接到重定向：
+由于你经常希望在将输入闪存到会话后重定向到上一页，可以使用 `withInput` 方法轻松地在重定向时链式闪存输入：
 
 ```php
 return redirect('/form')->withInput();
@@ -767,7 +767,7 @@ $value = $request->cookie('name');
 <a name="input-trimming-and-normalization"></a>
 ## 输入修剪与规范化
 
-默认情况下，Laravel 会在应用程序的全局中间件栈中包含 `Illuminate\Foundation\Http\Middleware\TrimStrings` 和 `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` 中间件。这些中间件会自动修剪请求上所有传入的字符串字段，并将任何空字符串字段转换为 `null`。这使你不必在路由和控制器中担心这些规范化问题。
+默认情况下，Laravel 会在应用程序的全局中间件栈中包含 `Illuminate\Foundation\Http\Middleware\TrimStrings` 和 `Illuminate\Foundation\Http\Middleware\ConvertEmptyStringsToNull` 中间件。这些中间件会自动修剪请求中所有传入的字符串字段，并将任何空字符串字段转换为 `null`。这使你不必在路由和控制器中担心这些规范化问题。
 
 #### 禁用输入规范化
 
@@ -861,9 +861,9 @@ $extension = $request->photo->extension();
 
 要存储上传的文件，你通常会使用已配置的[文件系统](/docs/{{version}}/filesystem)之一。`UploadedFile` 类有一个 `store` 方法，可将上传的文件移动到你的某个磁盘，该磁盘可以是本地文件系统上的位置，也可以是 Amazon S3 等云存储位置。
 
-`store` 方法接受文件相对于文件系统配置的根目录应存储的路径。此路径不应包含文件名，因为会自动生成唯一 ID 作为文件名。
+`store` 方法接受相对于文件系统所配置根目录的存储路径。此路径不应包含文件名，因为会自动生成唯一 ID 作为文件名。
 
-`store` 方法还接受一个可选的第二参数，用于指定应存储文件的磁盘名称。该方法将返回文件相对于磁盘根的路径：
+`store` 方法还接受一个可选的第二参数，用于指定应存储文件的磁盘名称。该方法将返回文件相对于磁盘根目录的路径：
 
 ```php
 $path = $request->photo->store('images');
@@ -917,7 +917,7 @@ $path = $request->photo->storeAs('images', 'filename.jpg', 's3');
 <a name="trusting-all-proxies"></a>
 #### 信任所有代理
 
-如果你使用 Amazon AWS 或其他“云”负载均衡器提供商，你可能不知道实际均衡器的 IP 地址。在这种情况下，你可以使用 `*` 信任所有代理：
+如果你使用 Amazon AWS 或其他“云”负载均衡器提供商，你可能不知道实际负载均衡器的 IP 地址。在这种情况下，你可以使用 `*` 信任所有代理：
 
 ```php
 ->withMiddleware(function (Middleware $middleware): void {

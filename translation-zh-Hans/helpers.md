@@ -8,7 +8,7 @@
     - [延迟函数](#deferred-functions)
     - [抽奖](#lottery)
     - [管道](#pipeline)
-    - [休眠](#sleep)
+    - [Sleep](#sleep)
     - [Timebox](#timebox)
     - [URI](#uri)
 
@@ -238,7 +238,7 @@ Laravel 提供了各种全局的“辅助”PHP 函数。其中许多函数由�
 <a name="method-array-accessible"></a>
 #### `Arr::accessible()` {.collection-method .first-collection-method}
 
-`Arr::accessible` 方法判断给定值是否可被数组访问：
+`Arr::accessible` 方法判断给定的值是否可以通过数组方式访问：
 
 ```php
 use Illuminate\Support\Arr;
@@ -320,7 +320,7 @@ $value = Arr::boolean($array, 'name');
 <a name="method-array-collapse"></a>
 #### `Arr::collapse()` {.collection-method}
 
-`Arr::collapse` 方法将数组的数组或集合折叠成一个单一的数组：
+`Arr::collapse` 方法将由多个数组或集合组成的数组折叠为一个数组：
 
 ```php
 use Illuminate\Support\Arr;
@@ -892,7 +892,7 @@ $filtered = Arr::onlyValues($array, [1, 2], strict: true);
 <a name="method-array-partition"></a>
 #### `Arr::partition()` {.collection-method}
 
-`Arr::partition` 方法可以与 PHP 数组解构结合使用，将通过与未通过给定真值测试的元素分离开来：
+`Arr::partition` 方法可以与 PHP 数组解构结合使用，将通过给定真值测试的元素与未通过的元素分离开来：
 
 ```php
 <?php
@@ -932,7 +932,7 @@ $names = Arr::pluck($array, 'developer.name');
 // ['Taylor', 'Abigail']
 ```
 
-你还可以指定结果列表的键方式：
+你还可以指定结果列表以何种方式设置键：
 
 ```php
 use Illuminate\Support\Arr;
@@ -995,7 +995,7 @@ $keyed = Arr::prependKeysWith($array, 'product.');
 <a name="method-array-pull"></a>
 #### `Arr::pull()` {.collection-method}
 
-`Arr::pull` 方法返回并从数组中移除一个键 / 值对：
+`Arr::pull` 方法从数组中移除并返回一个键 / 值对：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1009,7 +1009,7 @@ $name = Arr::pull($array, 'name');
 // $array: ['price' => 100]
 ```
 
-可以将默认值作为第三个参数传递给该方法。如果键不存在，将返回该值：
+可以将默认值作为第三个参数传递给该方法。如果键不存在，将返回该默认值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1068,7 +1068,7 @@ $random = Arr::random($array);
 // 4 - (retrieved randomly)
 ```
 
-你还可以将要返回的项数指定为可选的第二个参数。请注意，提供此参数将返回一个数组，即使只需要一个项也是如此：
+你还可以将要返回的项数指定为可选的第二个参数。请注意，提供此参数将返回一个数组，即使只需要一项也是如此：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1098,7 +1098,7 @@ $filtered = Arr::reject($array, function (string|int $value, int $key) {
 <a name="method-array-select"></a>
 #### `Arr::select()` {.collection-method}
 
-`Arr::select` 方法从数组中选择值组成数组：
+`Arr::select` 方法从数组中选取一组值：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1253,7 +1253,7 @@ $sorted = array_values(Arr::sortDesc($array, function (array $value) {
 <a name="method-array-sort-recursive"></a>
 #### `Arr::sortRecursive()` {.collection-method}
 
-`Arr::sortRecursive` 方法使用 `sort` 函数对数字索引的子数组、使用 `ksort` 函数对关联子数组进行递归排序：
+`Arr::sortRecursive` 方法对数字索引的子数组使用 `sort` 函数排序，对关联子数组使用 `ksort` 函数排序，从而递归地对数组进行排序：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1284,7 +1284,7 @@ $sorted = Arr::sortRecursiveDesc($array);
 <a name="method-array-string"></a>
 #### `Arr::string()` {.collection-method}
 
-`Arr::string` 方法使用“点”表示法从深度嵌套的数组中检索值（就像 [Arr::get()](#method-array-get) 那样），但如果请求的值不是 `string`，则抛出 `InvalidArgumentException`：
+`Arr::string` 方法使用“点”表示法从深度嵌套的数组中检索值（就像 [Arr::get()](#method-array-get) 那样），但如果所请求的值不是 `string`，则抛出 `InvalidArgumentException`：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1328,7 +1328,7 @@ $chunk = Arr::take($array, -2);
 <a name="method-array-to-css-classes"></a>
 #### `Arr::toCssClasses()` {.collection-method}
 
-`Arr::toCssClasses` 方法按条件编译 CSS 类字符串。该方法接受一个类数组，其中数组键包含你希望添加的一个或多个类，而值是布尔表达式。如果数组元素具有数字键，则它始终会被包含在渲染的类列表中：
+`Arr::toCssClasses` 方法按条件编译 CSS 类字符串。该方法接受一个由类组成的数组，其中数组键包含你希望添加的一个或多个类，而值是布尔表达式。如果数组元素具有数字键，则它始终会被包含在渲染的类列表中：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1369,7 +1369,7 @@ $classes = Arr::toCssStyles($array);
 <a name="method-array-undot"></a>
 #### `Arr::undot()` {.collection-method}
 
-`Arr::undot` 方法将使用“点”表示法的单维数组展开为多维数组：
+`Arr::undot` 方法将使用“点”表示法的一维数组展开为多维数组：
 
 ```php
 use Illuminate\Support\Arr;
@@ -1826,7 +1826,7 @@ $number = Number::ordinal(21);
 <a name="method-number-pairs"></a>
 #### `Number::pairs()` {.collection-method}
 
-`Number::pairs` 方法根据指定的范围和步长值生成一组数字对（子范围）数组。该方法可用于将较大的数字范围划分为更小、更易管理的子范围，例如用于分页或批处理任务。`pairs` 方法返回一个数组的数组，其中每个内部数组表示一对（子范围）数字：
+`Number::pairs` 方法根据指定的范围和步长值生成一个由数字对（子范围）组成的数组。该方法可用于将较大的数字范围划分为更小、更易管理的子范围，例如用于分页或批处理任务。`pairs` 方法返回一个嵌套数组，其中每个内部数组表示一对（子范围）数字：
 
 ```php
 use Illuminate\Support\Number;
@@ -1919,7 +1919,7 @@ $percentage = Number::percentage(10, precision: 2, locale: 'de');
 <a name="method-number-spell"></a>
 #### `Number::spell()` {.collection-method}
 
-`Number::spell` 方法将给定数字转换为单词字符串：
+`Number::spell` 方法将给定数字转换为由单词组成的字符串：
 
 ```php
 use Illuminate\Support\Number;
@@ -1960,7 +1960,7 @@ $number = Number::spell(10, until: 10);
 <a name="method-number-spell-ordinal"></a>
 #### `Number::spellOrdinal()` {.collection-method}
 
-`Number::spellOrdinal` 方法以单词字符串的形式返回数字的序数表示：
+`Number::spellOrdinal` 方法以由单词组成的字符串形式返回数字的序数表示：
 
 ```php
 use Illuminate\Support\Number;
@@ -1998,7 +1998,7 @@ $number = Number::trim(12.30);
 <a name="method-number-use-locale"></a>
 #### `Number::useLocale()` {.collection-method}
 
-`Number::useLocale` 方法全局设置默认数字区域设置，这会影响后续调用 `Number` 类方法时数字和货币的格式方式：
+`Number::useLocale` 方法全局设置默认数字区域设置，这会影响后续调用 `Number` 类方法时数字和货币的格式化方式：
 
 ```php
 use Illuminate\Support\Number;
@@ -2028,7 +2028,7 @@ $number = Number::withLocale('de', function () {
 <a name="method-number-use-currency"></a>
 #### `Number::useCurrency()` {.collection-method}
 
-`Number::useCurrency` 方法全局设置默认数字货币，这会影响后续调用 `Number` 类方法时的货币格式方式：
+`Number::useCurrency` 方法全局设置默认数字货币，这会影响后续调用 `Number` 类方法时货币的格式化方式：
 
 ```php
 use Illuminate\Support\Number;
@@ -2061,7 +2061,7 @@ $number = Number::withCurrency('GBP', function () {
 <a name="method-app-path"></a>
 #### `app_path()` {.collection-method}
 
-`app_path` 函数返回应用程序 `app` 目录的完全限定路径。你还可以使用 `app_path` 函数生成相对于应用程序目录的文件的完全限定路径：
+`app_path` 函数返回应用程序 `app` 目录的完全限定路径。你还可以使用 `app_path` 函数生成相对于应用程序目录的某个文件的完全限定路径：
 
 ```php
 $path = app_path();
@@ -2172,7 +2172,7 @@ $url = action([UserController::class, 'profile'], ['id' => 1]);
 <a name="method-asset"></a>
 #### `asset()` {.collection-method}
 
-`asset` 函数使用当前请求的方案（HTTP 或 HTTPS）为资源生成 URL：
+`asset` 函数使用当前请求的协议（HTTP 或 HTTPS）为资源生成 URL：
 
 ```php
 $url = asset('img/photo.jpg');
@@ -2238,7 +2238,7 @@ use App\Http\Controllers\UserController;
 return to_action([UserController::class, 'show'], ['user' => 1]);
 ```
 
-如有必要，你可以将应分配给重定向的 HTTP 状态码以及任何额外的响应头作为第三个和第四个参数传递给 `to_action` 方法：
+如有必要，你可以将应分配给重定向的 HTTP 状态码以及任何额外的响应标头作为第三个和第四个参数传递给 `to_action` 方法：
 
 ```php
 return to_action(
@@ -2258,7 +2258,7 @@ return to_action(
 return to_route('users.show', ['user' => 1]);
 ```
 
-如有必要，你可以将应分配给重定向的 HTTP 状态码以及任何额外的响应头作为第三个和第四个参数传递给 `to_route` 方法：
+如有必要，你可以将应分配给重定向的 HTTP 状态码以及任何额外的响应标头作为第三个和第四个参数传递给 `to_route` 方法：
 
 ```php
 return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
@@ -2267,7 +2267,7 @@ return to_route('users.show', ['user' => 1], 302, ['X-Framework' => 'Laravel']);
 <a name="method-uri"></a>
 #### `uri()` {.collection-method}
 
-`uri` 函数为给定的 URI 生成[流式 URI 实例](#uri)：
+`uri` 函数为给定的 URI 生成[流畅 URI 实例](#uri)：
 
 ```php
 $uri = uri('https://example.com')
@@ -2332,7 +2332,7 @@ $previous = url()->previous();
 abort(403);
 ```
 
-你还可以提供异常的消息以及应发送给浏览器的自定义 HTTP 响应头：
+你还可以提供异常的消息以及应发送给浏览器的自定义 HTTP 响应标头：
 
 ```php
 abort(403, 'Unauthorized.', $headers);
@@ -2347,7 +2347,7 @@ abort(403, 'Unauthorized.', $headers);
 abort_if(! Auth::user()->isAdmin(), 403);
 ```
 
-与 `abort` 方法一样，你还可以将异常的响应文本作为第三个参数、自定义响应头数组作为第四个参数传递给该函数。
+与 `abort` 方法一样，你还可以将异常的响应文本作为第三个参数、自定义响应标头数组作为第四个参数传递给该函数。
 
 <a name="method-abort-unless"></a>
 #### `abort_unless()` {.collection-method}
@@ -2358,7 +2358,7 @@ abort_if(! Auth::user()->isAdmin(), 403);
 abort_unless(Auth::user()->isAdmin(), 403);
 ```
 
-与 `abort` 方法一样，你还可以将异常的响应文本作为第三个参数、自定义响应头数组作为第四个参数传递给该函数。
+与 `abort` 方法一样，你还可以将异常的响应文本作为第三个参数、自定义响应标头数组作为第四个参数传递给该函数。
 
 <a name="method-app"></a>
 #### `app()` {.collection-method}
@@ -2430,7 +2430,7 @@ blank(false);
 // false
 ```
 
-`blank` 的反面请参见 [filled](#method-filled) 函数。
+与 `blank` 相反的操作请参见 [filled](#method-filled) 函数。
 
 <a name="method-broadcast"></a>
 #### `broadcast()` {.collection-method}
@@ -2476,7 +2476,7 @@ $value = cache('key');
 $value = cache('key', 'default');
 ```
 
-你可以通过向该函数传递键 / 值对数组来向缓存添加项。你还应该传递缓存值应被视为有效的秒数或持续时间：
+你可以通过向该函数传递键 / 值对数组来向缓存添加项。你还应该传递缓存值被视为有效的秒数或时长：
 
 ```php
 cache(['key' => 'value'], 300);
@@ -2574,12 +2574,12 @@ $token = csrf_token();
 $password = decrypt($value);
 ```
 
-`decrypt` 的反面请参见 [encrypt](#method-encrypt) 函数。
+与 `decrypt` 相反的操作请参见 [encrypt](#method-encrypt) 函数。
 
 <a name="method-dd"></a>
 #### `dd()` {.collection-method}
 
-`dd` 函数转储给定变量并结束脚本执行：
+`dd` 函数打印给定变量并结束脚本执行：
 
 ```php
 dd($value);
@@ -2610,7 +2610,7 @@ dispatch_sync(new App\Jobs\SendEmails);
 <a name="method-dump"></a>
 #### `dump()` {.collection-method}
 
-`dump` 函数转储给定变量：
+`dump` 函数打印给定变量：
 
 ```php
 dump($value);
@@ -2618,7 +2618,7 @@ dump($value);
 dump($value1, $value2, $value3, ...);
 ```
 
-如果你想在转储变量后停止执行脚本，请改用 [dd](#method-dd) 函数。
+如果你想在打印变量后停止执行脚本，请改用 [dd](#method-dd) 函数。
 
 <a name="method-encrypt"></a>
 #### `encrypt()` {.collection-method}
@@ -2629,7 +2629,7 @@ dump($value1, $value2, $value3, ...);
 $secret = encrypt('my-secret-value');
 ```
 
-`encrypt` 的反面请参见 [decrypt](#method-decrypt) 函数。
+与 `encrypt` 相反的操作请参见 [decrypt](#method-decrypt) 函数。
 
 <a name="method-env"></a>
 #### `env()` {.collection-method}
@@ -2794,7 +2794,7 @@ $value = old('value', 'default');
 <a name="method-once"></a>
 #### `once()` {.collection-method}
 
-`once` 函数执行给定的回调，并在请求期间将结果缓存在内存中。之后使用相同回调对 `once` 函数的任何调用都将返回先前缓存的结果：
+`once` 函数执行给定的回调，并在请求期间将结果缓存在内存中。之后使用相同回调调用 `once` 函数时，都将返回先前缓存的结果：
 
 ```php
 function random(): int
@@ -2809,7 +2809,7 @@ random(); // 123 (cached result)
 random(); // 123 (cached result)
 ```
 
-当从对象实例内部执行 `once` 函数时，缓存的结果将对该对象实例唯一：
+当从对象实例内部执行 `once` 函数时，缓存的结果将为该对象实例所独有：
 
 ```php
 <?php
@@ -2863,7 +2863,7 @@ $policy = policy(App\Models\User::class);
 <a name="method-redirect"></a>
 #### `redirect()` {.collection-method}
 
-`redirect` 函数返回[重定向 HTTP 响应](/docs/{{version}}/responses#redirects)，或者在没有参数调用时返回重定向器实例：
+`redirect` 函数返回[重定向 HTTP 响应](/docs/{{version}}/responses#redirects)，或者在未传入参数时返回重定向器实例：
 
 ```php
 return redirect($to = null, $status = 302, $headers = [], $secure = null);
@@ -3075,7 +3075,7 @@ $user = tap($user)->update([
 ]);
 ```
 
-要向类中添加 `tap` 方法，可以将 `Illuminate\Support\Traits\Tappable` trait 添加到该类中。该 trait 的 `tap` 方法接受一个 Closure 作为其唯一参数。对象实例本身将被传递给 Closure，然后由 `tap` 方法返回：
+要向类中添加 `tap` 方法，可以将 `Illuminate\Support\Traits\Tappable` trait 添加到该类中。该 trait 的 `tap` 方法接受一个闭包作为其唯一参数。对象实例本身将被传递给闭包，然后由 `tap` 方法返回：
 
 ```php
 return $user->tap(function (User $user) {
@@ -3146,7 +3146,7 @@ $result = transform(5, $callback);
 // 10
 ```
 
-可以将默认值或闭包作为第三个参数传递给该函数。如果给定值为空白，将返回该值：
+可以将默认值或闭包作为第三个参数传递给该函数。如果给定值为空白，将返回该默认值或闭包的返回值：
 
 ```php
 $result = transform(null, $callback, 'The value is blank');
@@ -3193,7 +3193,7 @@ $result = value(function (string $name) {
 <a name="method-view"></a>
 #### `view()` {.collection-method}
 
-`view` 函数检索[视图](/docs/{{version}}/views)实例：
+`view` 函数获取[视图](/docs/{{version}}/views)实例：
 
 ```php
 return view('auth.login');
@@ -3326,7 +3326,7 @@ Cache::put('metrics', $metrics, minutes(10));
 
 虽然 Laravel 的[队列任务](/docs/{{version}}/queues)允许你将任务排队以进行后台处理，但有时你可能有简单的任务想要延迟执行，而不必配置或维护长时间运行的队列 worker。
 
-延迟函数允许你将闭包的执行推迟到 HTTP 响应发送给用户之后，从而让应用程序保持快速和响应性。要延迟闭包的执行，只需将闭包传递给 `Illuminate\Support\defer` 函数：
+延迟函数允许你将闭包的执行推迟到 HTTP 响应发送给用户之后，从而让应用程序保持快速、响应灵敏。要延迟闭包的执行，只需将闭包传递给 `Illuminate\Support\defer` 函数：
 
 ```php
 use App\Services\Metrics;
@@ -3413,7 +3413,7 @@ abstract class TestCase extends BaseTestCase
 <a name="lottery"></a>
 ### 抽奖
 
-Laravel 的 lottery 类可用于根据一组给定的几率执行回调。当你只想为一定百分比的传入请求执行代码时，这特别有用：
+Laravel 的抽奖类可用于根据一组给定的几率执行回调。当你只想为一定百分比的传入请求执行代码时，这特别有用：
 
 ```php
 use Illuminate\Support\Lottery;
@@ -3424,7 +3424,7 @@ Lottery::odds(1, 20)
     ->choose();
 ```
 
-你可以将 Laravel 的 lottery 类与其他 Laravel 功能结合使用。例如，你可能希望只向异常处理器报告一小部分慢查询。而且，由于 lottery 类是可调用的，我们可以将该类的实例传递给任何接受可调用对象的方法：
+你可以将 Laravel 的抽奖类与其他 Laravel 功能结合使用。例如，你可能希望只向异常处理器报告一小部分慢查询。而且，由于抽奖类是可调用的，我们可以将该类的实例传递给任何接受可调用对象的方法：
 
 ```php
 use Carbon\CarbonInterval;
@@ -3440,7 +3440,7 @@ DB::whenQueryingForLongerThan(
 <a name="testing-lotteries"></a>
 #### 测试抽奖
 
-Laravel 提供了一些简单的方法，让你轻松测试应用程序的 lottery 调用：
+Laravel 提供了一些简单的方法，让你轻松测试应用程序的抽奖调用：
 
 ```php
 // Lottery will always win...
@@ -3459,7 +3459,7 @@ Lottery::determineResultsNormally();
 <a name="pipeline"></a>
 ### 管道
 
-Laravel 的 `Pipeline` 门面提供了一种便捷的方式，将给定输入“管道化”通过一系列可调用类、闭包或可调用对象，让每个类都有机会检查或修改输入，并调用管道中的下一个可调用对象：
+Laravel 的 `Pipeline` 门面提供了一种便捷的方式，将给定输入以“管道”方式依次通过一系列可调用类、闭包或可调用对象，让每个类都有机会检查或修改输入，并调用管道中的下一个可调用对象：
 
 ```php
 use Closure;
@@ -3512,9 +3512,9 @@ $user = Pipeline::send($user)
 ```
 
 <a name="sleep"></a>
-### 休眠
+### Sleep
 
-Laravel 的 `Sleep` 类是对 PHP 原生 `sleep` 和 `usleep` 函数的轻量级封装，提供更好的可测试性，同时暴露对开发者友好的 API 以处理时间：
+Laravel 的 `Sleep` 类是对 PHP 原生 `sleep` 和 `usleep` 函数的轻量级封装，提供更好的可测试性，同时提供一套对开发者友好的 API 来处理时间：
 
 ```php
 use Illuminate\Support\Sleep;
@@ -3566,7 +3566,7 @@ Sleep::for(1)->second()->and(10)->milliseconds();
 ```
 
 <a name="testing-sleep"></a>
-#### 测试休眠
+#### 测试 Sleep
 
 在测试使用 `Sleep` 类或 PHP 原生 sleep 函数的代码时，测试会暂停执行。正如你所料，这会使测试套件明显变慢。例如，假设你正在测试以下代码：
 
@@ -3701,7 +3701,7 @@ use Illuminate\Support\Timebox;
 }, microseconds: 10000);
 ```
 
-如果闭包内抛出异常，该类将遵守定义的延迟，并在延迟后重新抛出异常。
+如果闭包内抛出异常，该类会遵循所定义的延迟，并在延迟结束后重新抛出异常。
 
 <a name="uri"></a>
 ### URI
@@ -3774,7 +3774,7 @@ $uri = $uri->withQuery(['sort' => 'name']);
 $uri = $uri->withQueryIfMissing(['page' => 1]);
 ```
 
-`replaceQuery` 方法可用于用新的查询字符串完全替换现有查询字符串：
+`replaceQuery` 方法可用于将现有查询字符串完全替换为新的查询字符串：
 
 ```php
 $uri = $uri->replaceQuery(['page' => 1]);

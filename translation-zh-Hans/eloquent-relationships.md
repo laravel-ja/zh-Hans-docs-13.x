@@ -14,7 +14,7 @@
     - [通过中间表列过滤查询](#filtering-queries-via-intermediate-table-columns)
     - [通过中间表列排序查询](#ordering-queries-via-intermediate-table-columns)
     - [定义自定义中间表模型](#defining-custom-intermediate-table-models)
-        - [自动填充 pivot 关系](#automatically-hydrating-pivot-relationships)
+        - [自动水合 pivot 关系](#automatically-hydrating-pivot-relationships)
 - [多态关系](#polymorphic-relationships)
     - [一对一](#one-to-one-polymorphic-relations)
     - [一对多](#one-to-many-polymorphic-relations)
@@ -64,7 +64,7 @@
 <a name="defining-relationships"></a>
 ## 定义关系
 
-Eloquent 关系被定义为 Eloquent 模型类上的方法。由于关系同时也可以作为功能强大的[查询构建器](/docs/{{version}}/queries)，将关系定义为方法可以提供强大的方法链式调用和查询能力。例如，我们可以在这个 `posts` 关系上链式添加额外的查询约束：
+Eloquent 关系被定义为 Eloquent 模型类上的方法。由于关系同时也可以作为功能强大的[查询构造器](/docs/{{version}}/queries)，将关系定义为方法可以提供强大的方法链式调用和查询能力。例如，我们可以在这个 `posts` 关系上链式添加额外的查询约束：
 
 ```php
 $user->posts()->where('active', 1)->get();
@@ -75,7 +75,7 @@ $user->posts()->where('active', 1)->get();
 <a name="one-to-one"></a>
 ### 一对一 / hasOne
 
-一对一关系是一种非常基础的数据库关系。例如，一个 `User` 模型可能关联一个 `Phone` 模型。要定义这种关系，我们将在 `User` 模型上放置一个 `phone` 方法。`phone` 方法应调用 `hasOne` 方法并返回其结果。`hasOne` 方法通过模型的 `Illuminate\Database\Eloquent\Model` 基类提供给你的模型使用：
+一对一关系是一种非常基础的数据库关系。例如，一个 `User` 模型可能关联一个 `Phone` 模型。要定义这种关系，我们将在 `User` 模型上放置一个 `phone` 方法。`phone` 方法应调用 `hasOne` 方法并返回其结果。你的模型可通过其 `Illuminate\Database\Eloquent\Model` 基类使用 `hasOne` 方法：
 
 ```php
 <?php
@@ -205,7 +205,7 @@ foreach ($comments as $comment) {
 }
 ```
 
-由于所有关系也可以作为查询构建器使用，你可以通过调用 `comments` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
+由于所有关系也可以作为查询构造器使用，你可以通过调用 `comments` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
 
 ```php
 $comment = Post::find(1)->comments()
@@ -222,7 +222,7 @@ return $this->hasMany(Comment::class, 'foreign_key', 'local_key');
 ```
 
 <a name="automatically-hydrating-parent-models-on-children"></a>
-#### 自动在子模型上填充父模型
+#### 自动在子模型上水合父模型
 
 即使使用 Eloquent 预加载，在遍历子模型的同时尝试从子模型访问父模型时，仍可能出现“N + 1”查询问题：
 
@@ -236,9 +236,9 @@ foreach ($posts as $post) {
 }
 ```
 
-在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上填充父 `Post` 模型。
+在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上水合父 `Post` 模型。
 
-如果你希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `hasMany` 关系时调用 `chaperone` 方法：
+如果你希望 Eloquent 自动将父模型水合到子模型上，可以在定义 `hasMany` 关系时调用 `chaperone` 方法：
 
 ```php
 <?php
@@ -260,7 +260,7 @@ class Post extends Model
 }
 ```
 
-或者，如果你希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
+或者，如果你希望在运行时选择启用自动父模型水合，可以在预加载关系时调用 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -432,7 +432,7 @@ public function oldestOrder(): HasOne
 
 默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时你可能希望使用不同的排序条件从较大的关系中获取单个模型。
 
-例如，使用 `ofMany` 方法，你可以获取用户最昂贵的订单。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
+例如，使用 `ofMany` 方法，你可以获取用户最昂贵的订单。`ofMany` 方法的第一个参数是可排序列，第二个参数是查询关联模型时要应用的聚合函数（`min` 或 `max`）：
 
 ```php
 /**
@@ -448,7 +448,7 @@ public function largestOrder(): HasOne
 > 由于 PostgreSQL 不支持对 UUID 列执行 `MAX` 函数，目前无法将多个中的一个关系与 PostgreSQL UUID 列结合使用。
 
 <a name="converting-many-relationships-to-has-one-relationships"></a>
-#### 将“多个”关系转换为 hasOne 关系
+#### 将“一对多”关系转换为 hasOne 关系
 
 通常，当使用 `latestOfMany`、`oldestOfMany` 或 `ofMany` 方法获取单个模型时，你已经为同一个模型定义了“一对多”关系。为方便起见，Laravel 允许你在该关系上调用 `one` 方法，轻松地将此关系转换为“一对一”关系：
 
@@ -504,7 +504,7 @@ public function currentPricing(): HasOne
 <a name="has-one-through"></a>
 ### 远程一对一
 
-“远程一对一”关系定义了与另一个模型的一对一关系。但是，该关系表明声明模型可以通过_经由_第三个模型来与另一个模型的一个实例相匹配。
+“远程一对一”关系定义了与另一个模型的一对一关系。但是，该关系表明声明模型可以_经由_第三个模型与另一个模型的一个实例相匹配。
 
 例如，在一个车辆维修店应用程序中，每个 `Mechanic` 模型可能关联一个 `Car` 模型，每个 `Car` 模型可能关联一个 `Owner` 模型。虽然技工和车主在数据库中没有直接关系，但技工可以_经由_ `Car` 模型访问车主。让我们看一下定义此关系所需的表：
 
@@ -804,7 +804,7 @@ foreach ($user->roles as $role) {
 }
 ```
 
-由于所有关系也可以作为查询构建器使用，你可以通过调用 `roles` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
+由于所有关系也可以作为查询构造器使用，你可以通过调用 `roles` 方法并继续在查询上链式添加条件，从而为关系查询添加更多约束：
 
 ```php
 $roles = User::find(1)->roles()->orderBy('name')->get();
@@ -1019,9 +1019,9 @@ class RoleUser extends Pivot
 ```
 
 <a name="automatically-hydrating-pivot-relationships"></a>
-#### 自动填充 pivot 关系
+#### 自动水合 pivot 关系
 
-当自定义 pivot 模型为声明模型和关联模型定义 `belongsTo` 关系时，你可以调用 `chaperone` 来自动在每个 pivot 模型上填充这些关系。这避免了通过 pivot 访问模型时的额外查询：
+当自定义 pivot 模型为声明模型和关联模型定义 `belongsTo` 关系时，你可以调用 `chaperone` 来自动在每个 pivot 模型上水合这些关系。这避免了通过 pivot 访问模型时的额外查询：
 
 ```php
 use Illuminate\Database\Eloquent\Model;
@@ -1072,7 +1072,7 @@ return $this->belongsToMany(User::class)
 <a name="one-to-one-polymorphic-table-structure"></a>
 #### 表结构
 
-一对一多态关系与典型的一对一关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，一篇博客 `Post` 和一个 `User` 可以共享与 `Image` 模型的多态关系。使用一对一多态关系，你可以让一个唯一的图片表同时与文章和用户关联。首先，让我们检查表结构：
+一对一多态关系与典型的一对一关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，一篇博客 `Post` 和一个 `User` 可以共享与 `Image` 模型的多态关系。使用一对一多态关系，你可以让一个唯一的图片表同时与文章和用户关联。首先，让我们查看表结构：
 
 ```text
 posts
@@ -1095,7 +1095,7 @@ images
 <a name="one-to-one-polymorphic-model-structure"></a>
 #### 模型结构
 
-接下来，让我们检查构建此关系所需的模型定义：
+接下来，让我们查看构建此关系所需的模型定义：
 
 ```php
 <?php
@@ -1191,7 +1191,7 @@ public function imageable(): MorphTo
 <a name="one-to-many-polymorphic-table-structure"></a>
 #### 表结构
 
-一对多多态关系与典型的一对多关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，假设你应用程序的用户可以在文章和视频上“评论”。使用多态关系，你可以使用单个 `comments` 表来包含文章和视频的评论。首先，让我们检查构建此关系所需的表结构：
+一对多多态关系与典型的一对多关系类似；但是，子模型可以使用单个关联属于多种类型的模型。例如，假设你应用程序的用户可以在文章和视频上“评论”。使用多态关系，你可以使用单个 `comments` 表来包含文章和视频的评论。首先，让我们查看构建此关系所需的表结构：
 
 ```text
 posts
@@ -1214,7 +1214,7 @@ comments
 <a name="one-to-many-polymorphic-model-structure"></a>
 #### 模型结构
 
-接下来，让我们检查构建此关系所需的模型定义：
+接下来，让我们查看构建此关系所需的模型定义：
 
 ```php
 <?php
@@ -1292,7 +1292,7 @@ $commentable = $comment->commentable;
 `Comment` 模型上的 `commentable` 关系将返回 `Post` 或 `Video` 实例，具体取决于评论的父模型是哪种类型。
 
 <a name="polymorphic-automatically-hydrating-parent-models-on-children"></a>
-#### 自动在子模型上填充父模型
+#### 自动在子模型上水合父模型
 
 即使使用 Eloquent 预加载，在遍历子模型的同时尝试从子模型访问父模型时，仍可能出现“N + 1”查询问题：
 
@@ -1306,9 +1306,9 @@ foreach ($posts as $post) {
 }
 ```
 
-在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上填充父 `Post` 模型。
+在上面的示例中，引入了“N + 1”查询问题，因为尽管为每个 `Post` 模型都预加载了评论，但 Eloquent 不会自动在每个子 `Comment` 模型上水合父 `Post` 模型。
 
-如果你希望 Eloquent 自动将父模型填充到子模型上，可以在定义 `morphMany` 关系时调用 `chaperone` 方法：
+如果你希望 Eloquent 自动将父模型水合到子模型上，可以在定义 `morphMany` 关系时调用 `chaperone` 方法：
 
 ```php
 class Post extends Model
@@ -1323,7 +1323,7 @@ class Post extends Model
 }
 ```
 
-或者，如果你希望在运行时选择启用自动父模型填充，可以在预加载关系时调用 `chaperone` 方法：
+或者，如果你希望在运行时选择启用自动父模型水合，可以在预加载关系时调用 `chaperone` 方法：
 
 ```php
 use App\Models\Post;
@@ -1362,7 +1362,7 @@ public function oldestImage(): MorphOne
 
 默认情况下，`latestOfMany` 和 `oldestOfMany` 方法将根据模型的主键（该主键必须可排序）获取最新或最旧的关联模型。不过，有时你可能希望使用不同的排序条件从较大的关系中获取单个模型。
 
-例如，使用 `ofMany` 方法，你可以获取用户“最喜欢”的图片。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
+例如，使用 `ofMany` 方法，你可以获取用户获“赞”最多的图片。`ofMany` 方法接受可排序列作为第一个参数，以及在查询关联模型时要应用的聚合函数（`min` 或 `max`）：
 
 ```php
 /**
@@ -1383,7 +1383,7 @@ public function bestImage(): MorphOne
 <a name="many-to-many-polymorphic-table-structure"></a>
 #### 表结构
 
-多对多多态关系比“morph one”和“morph many”关系稍复杂一些。例如，一个 `Post` 模型和一个 `Video` 模型可以共享与 `Tag` 模型的多态关系。在这种情况下使用多对多多态关系，你的应用程序可以拥有一个唯一的标签表，该表可以与文章或视频关联。首先，让我们检查构建此关系所需的表结构：
+多对多多态关系比“morph one”和“morph many”关系稍复杂一些。例如，一个 `Post` 模型和一个 `Video` 模型可以共享与 `Tag` 模型的多态关系。在这种情况下使用多对多多态关系，你的应用程序可以用一张表保存不重复的标签，这些标签可以与文章或视频关联。首先，让我们检查构建此关系所需的表结构：
 
 ```text
 posts
@@ -1412,7 +1412,7 @@ taggables
 
 接下来，我们准备在模型上定义关系。`Post` 和 `Video` 模型都将包含一个 `tags` 方法，该方法调用 Eloquent 基类提供的 `morphToMany` 方法。
 
-`morphToMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表名称分配的命名及其包含的键，我们将该关系称为“taggable”：
+`morphToMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表分配的名称及其包含的键，我们将该关系称为“taggable”：
 
 ```php
 <?php
@@ -1439,7 +1439,7 @@ class Post extends Model
 
 接下来，在 `Tag` 模型上，你应该为其可能的每个父模型定义一个方法。因此，在本例中，我们将定义一个 `posts` 方法和一个 `videos` 方法。这两个方法都应返回 `morphedByMany` 方法的结果。
 
-`morphedByMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表名称分配的命名及其包含的键，我们将该关系称为“taggable”：
+`morphedByMany` 方法接受关联模型的名称以及“关系名称”。根据我们为中间表分配的名称及其包含的键，我们将该关系称为“taggable”：
 
 ```php
 <?php
@@ -1529,7 +1529,7 @@ $class = Relation::getMorphedModel($alias);
 ```
 
 > [!WARNING]
-> 向现有应用程序添加“morph map”时，数据库中每个仍包含完全限定类的可多态 `*_type` 列值都需要转换为其“map”名称。
+> 向现有应用程序添加“morph map”时，数据库中每个仍包含完全限定类名的多态 `*_type` 列值都需要转换为其“map”名称。
 
 <a name="dynamic-relationships"></a>
 ### 动态关系
@@ -1553,7 +1553,7 @@ Order::resolveRelationUsing('customer', function (Order $orderModel) {
 <a name="querying-relations"></a>
 ## 查询关系
 
-由于所有 Eloquent 关系都是通过方法定义的，你可以调用这些方法来获取关系的实例，而无需实际执行查询来加载关联模型。此外，所有类型的 Eloquent 关系也可以作为[查询构建器](/docs/{{version}}/queries)使用，允许你继续将约束链式添加到关系查询上，然后再对数据库执行 SQL 查询。
+由于所有 Eloquent 关系都是通过方法定义的，你可以调用这些方法来获取关系的实例，而无需实际执行查询来加载关联模型。此外，所有类型的 Eloquent 关系也可以作为[查询构建器](/docs/{{version}}/queries)使用，允许你继续以链式方式向关系查询添加约束，然后再对数据库执行 SQL 查询。
 
 例如，假设有一个博客应用程序，其中 `User` 模型关联了许多 `Post` 模型：
 
@@ -1701,7 +1701,7 @@ $posts = Post::whereHas('comments', function (Builder $query) {
 $users = User::whereAttachedTo($role)->get();
 ```
 
-你还可以向 `whereAttachedTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索与集合中任何模型附加的模型：
+你还可以向 `whereAttachedTo` 方法提供一个[集合](/docs/{{version}}/eloquent-collections)实例。这样做时，Laravel 将检索附加到集合中任意模型的模型：
 
 ```php
 $tags = Tag::whereLike('name', '%laravel%')->get();
@@ -1795,7 +1795,7 @@ $comments = Comment::whereDoesntHaveMorph(
 )->get();
 ```
 
-有时你可能需要根据关联多态模型的“类型”添加查询约束。传递给 `whereHasMorph` 方法的闭包可以作为其第二个参数接收 `$type` 值。此参数允许你检查正在构建的查询的“类型”：
+有时你可能需要根据关联多态模型的“类型”添加查询约束。传递给 `whereHasMorph` 方法的闭包可以接收 `$type` 值作为第二个参数。此参数允许你检查正在构建的查询的“类型”：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1822,7 +1822,7 @@ $comments = Comment::whereMorphedTo('commentable', $post)
 <a name="querying-all-morph-to-related-models"></a>
 #### 查询所有关联模型
 
-除了传递可能的多态模型数组之外，你还可以提供 `*` 作为通配符值。这将指示 Laravel 从数据库中检索所有可能的多态类型。Laravel 将执行一个额外的查询来完成此操作：
+你可以不传递可能的多态模型数组，而是提供 `*` 作为通配符值。这将指示 Laravel 从数据库中检索所有可能的多态类型。Laravel 将执行一个额外的查询来完成此操作：
 
 ```php
 use Illuminate\Database\Eloquent\Builder;
@@ -1838,7 +1838,7 @@ $comments = Comment::whereHasMorph('commentable', '*', function (Builder $query)
 <a name="counting-related-models"></a>
 ### 统计关联模型数量
 
-有时你可能想统计给定关系的关联模型数量，而不实际加载这些模型。为此，你可以使用 `withCount` 方法。`withCount` 方法将在结果模型上放置一个 `{relation}_count` 属性：
+有时你可能想统计给定关系的关联模型数量，而不实际加载这些模型。为此，你可以使用 `withCount` 方法。`withCount` 方法会在结果模型上添加一个 `{relation}_count` 属性：
 
 ```php
 use App\Models\Post;
@@ -1890,7 +1890,7 @@ $book = Book::first();
 $book->loadCount('genres');
 ```
 
-如果你需要为计数查询设置额外的查询约束，可以传递一个以你希望计数的关系为键的数组。数组值应该是接收查询构建器实例的闭包：
+如果你需要为计数查询设置额外的查询约束，可以传递一个以你希望计数的关系为键的数组。数组值应该是接收查询构造器实例的闭包：
 
 ```php
 $book->loadCount(['reviews' => function (Builder $query) {
@@ -1912,7 +1912,7 @@ $posts = Post::select(['title', 'body'])
 <a name="other-aggregate-functions"></a>
 ### 其他聚合函数
 
-除了 `withCount` 方法之外，Eloquent 还提供了 `withMin`、`withMax`、`withAvg`、`withSum` 和 `withExists` 方法。这些方法将在结果模型上放置一个 `{relation}_{function}_{column}` 属性：
+除了 `withCount` 方法之外，Eloquent 还提供了 `withMin`、`withMax`、`withAvg`、`withSum` 和 `withExists` 方法。这些方法会在结果模型上添加一个 `{relation}_{function}_{column}` 属性：
 
 ```php
 use App\Models\Post;
@@ -1974,7 +1974,7 @@ $activities = ActivityFeed::with([
 <a name="morph-to-deferred-count-loading"></a>
 #### 延迟计数加载
 
-假设我们已经获取了一组 `ActivityFeed` 模型，现在想为与活动馈送关联的各种 `parentable` 模型加载嵌套关系计数。你可以使用 `loadMorphCount` 方法来实现这一点：
+假设我们已经获取了一组 `ActivityFeed` 模型，现在想为与这些活动信息流关联的各种 `parentable` 模型加载嵌套关系计数。你可以使用 `loadMorphCount` 方法来实现这一点：
 
 ```php
 $activities = ActivityFeed::with('parentable')->get();
@@ -2022,7 +2022,7 @@ foreach ($books as $book) {
 }
 ```
 
-此循环将执行一次查询以获取数据库表中的所有书籍，然后为每本书执行另一次查询以获取该书的作者。因此，如果我们有 25 本书，上面的代码将运行 26 次查询：一次用于原始书籍，另外 25 次查询用于获取每本书的作者。
+此循环将执行一次查询以获取数据库表中的所有书籍，然后为每本书执行另一次查询以获取该书的作者。因此，如果我们有 25 本书，上面的代码将运行 26 次查询：一次用于获取所有书籍，另外 25 次查询用于获取每本书的作者。
 
 幸运的是，我们可以使用预加载将此操作减少到仅两次查询。在构建查询时，你可以使用 `with` 方法指定应预加载哪些关系：
 
@@ -2188,7 +2188,7 @@ $users = User::with(['posts' => function ($query) {
 }])->get();
 ```
 
-在本例中，Eloquent 只会预加载 `title` 列包含单词 `code` 的文章。你可以调用其他[查询构建器](/docs/{{version}}/queries)方法进一步自定义预加载操作：
+在本例中，Eloquent 只会预加载 `title` 列包含单词 `code` 的文章。你可以调用其他[查询构造器](/docs/{{version}}/queries)方法进一步自定义预加载操作：
 
 ```php
 $users = User::with(['posts' => function ($query) {
@@ -2221,7 +2221,7 @@ $comments = Comment::with(['commentable' => function (MorphTo $morphTo) {
 <a name="constraining-eager-loads-with-relationship-existence"></a>
 #### 结合关系存在性约束预加载
 
-有时你可能会发现自己需要在检查关系是否存在的同时，基于相同条件加载该关系。例如，你可能希望只获取具有匹配给定查询条件的子 `Post` 模型的 `User` 模型，同时预加载匹配的文章。你可以使用 `withWhereHas` 方法来实现这一点：
+有时你可能需要在检查关系是否存在的同时，基于相同条件加载该关系。例如，你可能希望只获取其子 `Post` 模型匹配给定查询条件的 `User` 模型，同时预加载这些匹配的文章。你可以使用 `withWhereHas` 方法来实现这一点：
 
 ```php
 use App\Models\User;
@@ -2462,7 +2462,7 @@ $post->comments()->createMany([
 ]);
 ```
 
-`createQuietly` 和 `createManyQuietly` 方法可用于在不调度任何事件的情况下创建一个或多个模型：
+`createQuietly` 和 `createManyQuietly` 方法可用于在不分发任何事件的情况下创建一个或多个模型：
 
 ```php
 $user = User::find(1);

@@ -38,7 +38,7 @@ php artisan make:resource UserResource
 <a name="generating-resource-collections"></a>
 #### 资源集合
 
-除了生成转换单个模型的资源之外，你还可以生成负责转换模型集合的资源。这使你的 JSON 响应能够包含与给定资源的整个集合相关的链接和其他元信息。
+除了生成转换单个模型的资源之外，你还可以生成负责转换模型集合的资源。这使你的 JSON 响应能够包含与给定资源的整个集合相关的链接和其他元数据。
 
 要创建资源集合，你应在创建资源时使用 `--collection` 标志。或者，在资源名称中包含 `Collection` 一词将向 Laravel 表明应创建一个集合资源。集合资源继承 `Illuminate\Http\Resources\Json\ResourceCollection` 类：
 
@@ -52,9 +52,9 @@ php artisan make:resource UserCollection
 ## 概念概览
 
 > [!NOTE]
-> 这是资源和资源集合的高层级概览。强烈建议你阅读本文档的其他部分，以更深入地了解资源为你提供的自定义能力和强大功能。
+> 这是资源和资源集合的概要介绍。强烈建议你阅读本文档的其他部分，以更深入地了解资源为你提供的自定义能力和强大功能。
 
-在深入探讨编写资源时可用的所有选项之前，让我们先高层级地了解一下资源在 Laravel 中的使用方式。资源类表示一个需要转换为 JSON 结构的单个模型。例如，下面是一个简单的 `UserResource` 资源类：
+在深入探讨编写资源时可用的所有选项之前，让我们先大致了解一下资源在 Laravel 中的使用方式。资源类表示一个需要转换为 JSON 结构的单个模型。例如，下面是一个简单的 `UserResource` 资源类：
 
 ```php
 <?php
@@ -84,7 +84,7 @@ class UserResource extends JsonResource
 }
 ```
 
-每个资源类都定义一个 `toArray` 方法，当资源作为路由或控制器方法的响应被返回时，该方法返回将转换为 JSON 的属性数组。
+每个资源类都定义一个 `toArray` 方法，当资源从路由或控制器方法作为响应返回时，该方法返回需要转换为 JSON 的属性数组。
 
 请注意，我们可以直接从 `$this` 变量访问模型属性。这是因为资源类会自动将属性和方法访问代理到底层模型，以便于访问。定义资源后，可以将其从路由或控制器返回。资源通过其构造函数接受底层模型实例：
 
@@ -103,7 +103,7 @@ Route::get('/user/{id}', function (string $id) {
 return User::findOrFail($id)->toResource();
 ```
 
-当调用 `toResource` 方法时，Laravel 将尝试在离模型命名空间最近的 `Http\Resources` 命名空间中查找与模型名称匹配且可选地带有 `Resource` 后缀的资源。
+当调用 `toResource` 方法时，Laravel 将尝试在离模型命名空间最近的 `Http\Resources` 命名空间中查找与模型名称匹配、并且可选择性地带有 `Resource` 后缀的资源。
 
 如果你的资源类不遵循此命名约定，或者位于不同的命名空间中，你可以使用 `UseResource` 属性为模型指定默认资源：
 
@@ -289,7 +289,7 @@ class UserCollection extends ResourceCollection
 ## 编写资源
 
 > [!NOTE]
-> 如果你尚未阅读[概念概览](#concept-overview)，强烈建议你在继续阅读本文档之前先阅读它。
+> 如果你尚未阅读[概念概览](#concept-overview)，强烈建议你在继续阅读本文档之前先阅读该部分。
 
 资源只需要将给定模型转换为数组。因此，每个资源都包含一个 `toArray` 方法，该方法将模型的属性转换为适合 API 的数组，并可从应用程序的路由或控制器返回：
 
@@ -621,7 +621,7 @@ public function paginationInformation($request, $paginated, $default)
 <a name="conditional-attributes"></a>
 ### 条件属性
 
-有时，你可能希望仅当满足给定条件时才在资源响应中包含某个属性。例如，你可能希望仅当当前用户是“管理员”时才包含某个值。Laravel 提供了多种辅助方法，以在这种情况下为你提供帮助。`when` 方法可用于有条件地向资源响应添加属性：
+有时，你可能希望仅当满足给定条件时才在资源响应中包含某个属性。例如，你可能希望仅当当前用户是“管理员”时才包含某个值。Laravel 提供了多种辅助方法来帮助你应对这种情况。`when` 方法可用于有条件地向资源响应添加属性：
 
 ```php
 /**
@@ -642,7 +642,7 @@ public function toArray(Request $request): array
 }
 ```
 
-在此示例中，仅当已认证用户的 `isAdmin` 方法返回 `true` 时，最终的资源响应才会返回 `secret` 键。如果该方法返回 `false`，则在将资源响应发送给客户端之前，`secret` 键将被移除。`when` 方法让你能够以表达清晰的方式定义资源，而无需在构建数组时求助于条件语句。
+在此示例中，仅当已认证用户的 `isAdmin` 方法返回 `true` 时，最终的资源响应才会返回 `secret` 键。如果该方法返回 `false`，则在将资源响应发送给客户端之前，`secret` 键将被移除。`when` 方法让你能够富于表现力地定义资源，而无需在构建数组时求助于条件语句。
 
 `when` 方法还接受一个闭包作为第二个参数，使你仅在给定条件为 `true` 时才计算最终值：
 
@@ -667,7 +667,7 @@ public function toArray(Request $request): array
 <a name="merging-conditional-attributes"></a>
 #### 合并条件属性
 
-有时，你可能有多个属性应基于同一个条件才包含在资源响应中。在这种情况下，你可以使用 `mergeWhen` 方法，仅当给定条件为 `true` 时将这些属性包含在响应中：
+有时，你可能有多个属性，需要基于同一个条件才包含在资源响应中。在这种情况下，你可以使用 `mergeWhen` 方法，仅当给定条件为 `true` 时将这些属性包含在响应中：
 
 ```php
 /**
@@ -770,7 +770,7 @@ public function toArray(Request $request): array
 <a name="conditional-pivot-information"></a>
 #### 条件 pivot 信息
 
-除了有条件地在资源响应中包含关系信息之外，你还可以使用 `whenPivotLoaded` 方法有条件地包含多对多关系中间表中的数据。`whenPivotLoaded` 方法接受 pivot 表的名称作为第一个参数。第二个参数应为一个闭包，如果模型上可用 pivot 信息，则返回要返回的值：
+除了有条件地在资源响应中包含关系信息之外，你还可以使用 `whenPivotLoaded` 方法有条件地包含多对多关系中间表中的数据。`whenPivotLoaded` 方法接受 pivot 表的名称作为第一个参数。第二个参数应为一个闭包，当模型上存在 pivot 信息时，返回要包含的值：
 
 ```php
 /**
@@ -885,7 +885,7 @@ class UserCollection extends ResourceCollection
 <a name="adding-meta-data-when-constructing-resources"></a>
 #### 在构造资源时添加元数据
 
-在路由或控制器中构造资源实例时，你也可以添加顶层数据。所有资源都可用的 `additional` 方法接受一个应添加到资源响应的数据数组：
+在路由或控制器中构造资源实例时，你也可以添加顶层数据。所有资源都可用的 `additional` 方法接受一个数组，其中包含应添加到资源响应的数据：
 
 ```php
 return User::all()
@@ -1036,7 +1036,7 @@ public $relationships = [
 ];
 ```
 
-当将关系名称列为值时，Laravel 将解析相应的 Eloquent 关系并自动发现合适的资源类。如果需要显式指定资源类，你可以将关系定义为键/类对：
+当把关系名称作为值列出时，Laravel 将解析相应的 Eloquent 关系并自动发现合适的资源类。如果需要显式指定资源类，你可以将关系定义为键/类对：
 
 ```php
 use App\Http\Resources\UserResource;
@@ -1131,7 +1131,7 @@ GET /api/posts/1?include=comments.author
 <a name="jsonapi-relationship-depth"></a>
 #### 关系深度
 
-默认情况下，嵌套关系包含受最大深度限制。你可以使用 `maxRelationshipDepth` 方法自定义此限制，通常在一个应用程序的服务提供者中设置：
+默认情况下，嵌套关系包含受最大深度限制。你可以使用 `maxRelationshipDepth` 方法自定义此限制，通常在应用程序的某个服务提供者中设置：
 
 ```php
 use Illuminate\Http\Resources\JsonApi\JsonApiResource;
@@ -1225,7 +1225,7 @@ public function toMeta(Request $request): array
 }
 ```
 
-这将在响应中的资源对象添加 `links` 和 `meta` 键：
+这将为响应中的资源对象添加 `links` 和 `meta` 键：
 
 ```json
 {
@@ -1258,7 +1258,7 @@ Route::get('/user/{id}', function (string $id) {
 });
 ```
 
-但是，有时你可能需要在将发出的 HTTP 响应发送给客户端之前对其进行自定义。有两种方法可以做到这一点。首先，你可以将 `response` 方法链式调用到资源上。该方法将返回一个 `Illuminate\Http\JsonResponse` 实例，让你完全控制响应的标头：
+但是，有时你可能需要在将发出的 HTTP 响应发送给客户端之前对其进行自定义。有两种方法可以做到这一点。首先，你可以对资源链式调用 `response` 方法。该方法将返回一个 `Illuminate\Http\JsonResponse` 实例，让你完全控制响应的标头：
 
 ```php
 use App\Http\Resources\UserResource;

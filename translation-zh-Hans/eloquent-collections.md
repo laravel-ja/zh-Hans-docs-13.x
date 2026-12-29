@@ -7,7 +7,7 @@
 <a name="introduction"></a>
 ## 简介
 
-所有返回多个模型结果的 Eloquent 方法都会返回 `Illuminate\Database\Eloquent\Collection` 类的实例，包括通过 `get` 方法检索的结果以及通过关系访问的结果。Eloquent 集合对象扩展了 Laravel 的[基础集合](/docs/{{version}}/collections)，因此它自然地继承了数十个方法，用于流畅地处理底层的 Eloquent 模型数组。请务必查阅 Laravel 集合文档，了解所有这些有用方法的全部内容！
+所有返回多个模型结果的 Eloquent 方法都会返回 `Illuminate\Database\Eloquent\Collection` 类的实例，包括通过 `get` 方法检索的结果以及通过关系访问的结果。Eloquent 集合对象扩展了 Laravel 的[基础集合](/docs/{{version}}/collections)，因此它自然地继承了数十个方法，用于流畅地处理底层的 Eloquent 模型数组。请务必查阅 Laravel 集合文档，全面了解这些有用的方法！
 
 所有集合也充当迭代器，允许你像遍历简单的 PHP 数组一样遍历它们：
 
@@ -41,7 +41,7 @@ $names = User::all()->reject(function (User $user) {
 
 所有 Eloquent 集合都扩展了基础的 [Laravel 集合](/docs/{{version}}/collections#available-methods)对象；因此，它们继承了基础集合类提供的所有强大方法。
 
-此外，`Illuminate\Database\Eloquent\Collection` 类提供了超集的方法来帮助你管理模型集合。大多数方法返回 `Illuminate\Database\Eloquent\Collection` 实例；但是，某些方法（如 `pluck`）返回 `Illuminate\Support\Collection` 实例。
+此外，`Illuminate\Database\Eloquent\Collection` 类提供了一整套额外的方法来帮助你管理模型集合。大多数方法返回 `Illuminate\Database\Eloquent\Collection` 实例；但是，某些方法（如 `pluck`）返回 `Illuminate\Support\Collection` 实例。
 
 <style>
     .collection-method-list > p {
@@ -95,7 +95,7 @@ $names = User::all()->reject(function (User $user) {
 <a name="method-append"></a>
 #### `append($attributes)` {.collection-method .first-collection-method}
 
-`append` 方法可用于指定某个属性应为集合中的每个模型[追加](/docs/{{version}}/eloquent-serialization#appending-values-to-json)。该方法接受一个属性数组或单个属性：
+`append` 方法可用于指定为集合中的每个模型[追加](/docs/{{version}}/eloquent-serialization#appending-values-to-json)某个属性。该方法接受一个属性数组或单个属性：
 
 ```php
 $users->append('team');
@@ -159,7 +159,7 @@ $user = $users->findOrFail(1);
 <a name="method-fresh"></a>
 #### `fresh($with = [])` {.collection-method}
 
-`fresh` 方法从数据库中检索集合中每个模型的一个全新实例。此外，任何指定的关系都将被预加载：
+`fresh` 方法从数据库中检索集合中每个模型的新实例。此外，任何指定的关系都将被预加载：
 
 ```php
 $users = $users->fresh();
@@ -318,7 +318,7 @@ $users->toQuery()->update([
 <a name="method-unique"></a>
 #### `unique($key = null, $strict = false)` {.collection-method}
 
-`unique` 方法返回集合中所有唯一的模型。任何与集合中另一个模型具有相同主键的模型都将被移除：
+`unique` 方法返回集合中所有不重复的模型。任何与集合中另一个模型具有相同主键的模型都将被移除：
 
 ```php
 $users = $users->unique();
@@ -386,6 +386,6 @@ class User extends Model
 }
 ```
 
-一旦你在模型上定义了 `newCollection` 方法或添加了 `CollectedBy` 属性，每当 Eloquent 通常会返回 `Illuminate\Database\Eloquent\Collection` 实例时，你都将收到自定义集合的实例。
+一旦你在模型上定义了 `newCollection` 方法或添加了 `CollectedBy` 属性，每当 Eloquent 通常会返回 `Illuminate\Database\Eloquent\Collection` 实例时，你都将获得自定义集合的实例。
 
-如果你想为应用程序中的每个模型使用自定义集合，你应该在一个基模型类上定义 `newCollection` 方法，并让应用程序的所有模型都扩展该类。
+如果你想为应用程序中的每个模型使用自定义集合，你应该在一个基础模型类上定义 `newCollection` 方法，并让应用程序的所有模型都扩展该类。

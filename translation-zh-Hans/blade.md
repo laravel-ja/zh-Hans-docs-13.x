@@ -29,7 +29,7 @@
     - [手动注册组件](#manually-registering-components)
 - [匿名组件](#anonymous-components)
     - [匿名索引组件](#anonymous-index-components)
-    - [数据属性 / 属性](#data-properties-attributes)
+    - [数据成员属性 / 属性](#data-properties-attributes)
     - [访问父级数据](#accessing-parent-data)
     - [匿名组件路径](#anonymous-component-paths)
 - [构建布局](#building-layouts)
@@ -52,7 +52,7 @@
 
 Blade 是 Laravel 附带的简单而强大的模板引擎。与某些 PHP 模板引擎不同，Blade 不限制你在模板中使用原生 PHP 代码。事实上，所有 Blade 模板都会被编译成原生 PHP 代码并缓存，直到模板被修改，这意味着 Blade 对你的应用程序几乎不增加任何开销。Blade 模板文件使用 `.blade.php` 文件扩展名，通常存储在 `resources/views` 目录中。
 
-Blade 视图可以通过全局 `view` 助手从路由或控制器返回。当然，正如[视图](/docs/{{version}}/views)文档中所提到的，可以使用 `view` 助手的第二个参数将数据传递给 Blade 视图：
+Blade 视图可以通过全局 `view` 辅助函数从路由或控制器返回。当然，正如[视图](/docs/{{version}}/views)文档中所提到的，可以使用 `view` 辅助函数的第二个参数将数据传递给 Blade 视图：
 
 ```php
 Route::get('/', function () {
@@ -83,9 +83,9 @@ Hello, {{ $name }}.
 ```
 
 > [!NOTE]
-> Blade 的 `{{ }}` 输出语句会自动通过 PHP 的 `htmlspecialchars` 函数处理，以防止 XSS 攻击。
+> Blade 的 `{{ }}` 回显语句会自动通过 PHP 的 `htmlspecialchars` 函数处理，以防止 XSS 攻击。
 
-你不仅限于显示传递给视图的变量的内容。你还可以输出任何 PHP 函数的结果。事实上，你可以在 Blade 输出语句中放置任何你想要的 PHP 代码：
+你不仅限于显示传递给视图的变量的内容。你还可以回显任何 PHP 函数的结果。事实上，你可以在 Blade 回显语句中放置任何你想要的 PHP 代码：
 
 ```blade
 The current UNIX timestamp is {{ time() }}.
@@ -138,7 +138,7 @@ Hello, {{ $name }}.
 ```
 
 > [!WARNING]
-> 在输出应用程序用户提供的内容时，请务必非常小心。在显示用户提供的数据时，你通常应使用转义的双花括号语法来防止 XSS 攻击。
+> 在回显应用程序用户提供的内容时，请务必非常小心。在显示用户提供的数据时，你通常应使用转义的双花括号语法来防止 XSS 攻击。
 
 <a name="blade-and-javascript-frameworks"></a>
 ### Blade 与 JavaScript 框架
@@ -151,7 +151,7 @@ Hello, {{ $name }}.
 Hello, @{{ name }}.
 ```
 
-在此示例中，`@` 符号将被 Blade 移除；但是，`{{ name }}` 表达式将保持不变，允许由你的 JavaScript 框架来渲染。
+在此示例中，`@` 符号将被 Blade 移除；但是，`{{ name }}` 表达式将保持不变，从而允许你的 JavaScript 框架对其进行渲染。
 
 `@` 符号也可以用于转义 Blade 指令：
 
@@ -174,7 +174,7 @@ Hello, @{{ name }}.
 </script>
 ```
 
-但是，你不必手动调用 `json_encode`，可以使用 `Illuminate\Support\Js::from` 方法。`from` 方法接受与 PHP 的 `json_encode` 函数相同的参数；但是，它会确保生成的 JSON 已正确转义，以便包含在 HTML 引号内。`from` 方法将返回一个 `JSON.parse` JavaScript 语句的字符串，该语句会将给定的对象或数组转换为有效的 JavaScript 对象：
+但是，你不必手动调用 `json_encode`，可以使用 `Illuminate\Support\Js::from` 方法。`from` 方法接受与 PHP 的 `json_encode` 函数相同的参数；但是，它会确保生成的 JSON 已正确转义，以便包含在 HTML 引号内。`from` 方法将返回一个包含 `JSON.parse` JavaScript 语句的字符串，该语句会将给定的对象或数组转换为有效的 JavaScript 对象：
 
 ```blade
 <script>
@@ -196,7 +196,7 @@ Hello, @{{ name }}.
 <a name="the-at-verbatim-directive"></a>
 #### `@verbatim` 指令
 
-如果你在模板的很大一部分中显示 JavaScript 变量，可以将 HTML 包裹在 `@verbatim` 指令中，这样就不必在每个 Blade 输出语句前添加 `@` 符号：
+如果你在模板的很大一部分中显示 JavaScript 变量，可以将 HTML 包裹在 `@verbatim` 指令中，这样就不必在每个 Blade 回显语句前添加 `@` 符号：
 
 ```blade
 @verbatim
@@ -209,7 +209,7 @@ Hello, @{{ name }}.
 <a name="blade-directives"></a>
 ## Blade 指令
 
-除了模板继承和显示数据之外，Blade 还为常见的 PHP 控制结构（如条件语句和循环）提供了便捷的快捷方式。这些快捷方式提供了一种非常简洁、简明的方式来使用 PHP 控制结构，同时与其 PHP 对应结构保持相似。
+除了模板继承和显示数据之外，Blade 还为常见的 PHP 控制结构（如条件语句和循环）提供了便捷的简写。这些简写提供了一种非常简洁、精炼的方式来使用 PHP 控制结构，同时与其 PHP 对应结构保持相似。
 
 <a name="if-statements"></a>
 ### if 语句
@@ -234,7 +234,7 @@ Hello, @{{ name }}.
 @endunless
 ```
 
-除了已经讨论过的条件指令之外，`@isset` 和 `@empty` 指令还可以用作各自 PHP 函数的便捷快捷方式：
+除了已经讨论过的条件指令之外，`@isset` 和 `@empty` 指令还可以用作各自 PHP 函数的便捷简写：
 
 ```blade
 @isset($records)
@@ -276,7 +276,7 @@ Hello, @{{ name }}.
 <a name="environment-directives"></a>
 #### 环境指令
 
-你可以使用 `@production` 指令检查应用程序是否在 production 环境中运行：
+你可以使用 `@production` 指令检查应用程序是否在生产环境中运行：
 
 ```blade
 @production
@@ -324,7 +324,7 @@ Hello, @{{ name }}.
 <a name="session-directives"></a>
 #### 会话指令
 
-`@session` 指令可用于判断某个[会话](/docs/{{version}}/session)值是否存在。如果会话值存在，将评估 `@session` 和 `@endsession` 指令内的模板内容。在 `@session` 指令的内容中，你可以输出 `$value` 变量来显示会话值：
+`@session` 指令可用于判断某个[会话](/docs/{{version}}/session)值是否存在。如果会话值存在，将求值 `@session` 和 `@endsession` 指令内的模板内容。在 `@session` 指令的内容中，你可以回显 `$value` 变量来显示会话值：
 
 ```blade
 @session('status')
@@ -337,7 +337,7 @@ Hello, @{{ name }}.
 <a name="context-directives"></a>
 #### 上下文指令
 
-`@context` 指令可用于判断某个[上下文](/docs/{{version}}/context)值是否存在。如果上下文值存在，将评估 `@context` 和 `@endcontext` 指令内的模板内容。在 `@context` 指令的内容中，你可以输出 `$value` 变量来显示上下文值：
+`@context` 指令可用于判断某个[上下文](/docs/{{version}}/context)值是否存在。如果上下文值存在，将求值 `@context` 和 `@endcontext` 指令内的模板内容。在 `@context` 指令的内容中，你可以回显 `$value` 变量来显示上下文值：
 
 ```blade
 @context('canonical')
@@ -391,7 +391,7 @@ switch 语句可以使用 `@switch`、`@case`、`@break`、`@default` 和 `@ends
 ```
 
 > [!NOTE]
-> 在遍历 `foreach` 循环时，你可以使用[循环变量](#the-loop-variable)来获取有关循环的有价值信息，例如你处于循环的第一次还是最后一次迭代。
+> 在遍历 `foreach` 循环时，你可以使用[循环变量](#the-loop-variable)来获取有关循环的有价值信息，例如当前是循环的第一次还是最后一次迭代。
 
 在使用循环时，你还可以使用 `@continue` 和 `@break` 指令跳过当前迭代或结束循环：
 
@@ -424,7 +424,7 @@ switch 语句可以使用 `@switch`、`@case`、`@break`、`@default` 和 `@ends
 <a name="the-loop-variable"></a>
 ### 循环变量
 
-在遍历 `foreach` 循环时，循环内部将有一个 `$loop` 变量可用。此变量提供对一些有用信息的访问，例如当前循环索引以及是否是通过循环的第一次或最后一次迭代：
+在遍历 `foreach` 循环时，循环内部将有一个 `$loop` 变量可用。此变量提供了一些有用的信息，例如当前循环索引，以及当前是否为第一次或最后一次迭代：
 
 ```blade
 @foreach ($users as $user)
@@ -461,11 +461,11 @@ switch 语句可以使用 `@switch`、`@case`、`@break`、`@default` 和 `@ends
 | `$loop->index`     | 当前循环迭代的索引（从 0 开始）。                       |
 | `$loop->iteration` | 当前循环迭代（从 1 开始）。                             |
 | `$loop->remaining` | 循环中剩余的迭代次数。                                 |
-| `$loop->count`     | 被迭代的数组中的项目总数。                             |
-| `$loop->first`     | 是否为通过循环的第一次迭代。                           |
-| `$loop->last`      | 是否为通过循环的最后一次迭代。                         |
-| `$loop->even`      | 是否为通过循环的偶数次迭代。                           |
-| `$loop->odd`       | 是否为通过循环的奇数次迭代。                           |
+| `$loop->count`     | 正在迭代的数组中的项总数。                             |
+| `$loop->first`     | 是否为循环的第一次迭代。                               |
+| `$loop->last`      | 是否为循环的最后一次迭代。                             |
+| `$loop->even`      | 是否为偶数次迭代。                                     |
+| `$loop->odd`       | 是否为奇数次迭代。                                     |
 | `$loop->depth`     | 当前循环的嵌套层级。                                   |
 | `$loop->parent`    | 在嵌套循环中，父级的循环变量。                         |
 
@@ -579,7 +579,7 @@ Blade 的 `@include` 指令允许你从另一个视图中包含 Blade 视图。�
 </div>
 ```
 
-即使包含的视图将继承父视图中所有可用的数据，你也可以传递一个附加数据数组，这些数据应对包含的视图可用：
+即使包含的视图会继承父视图中所有可用的数据，你也可以传递一个包含附加数据的数组，使其在包含的视图中可用：
 
 ```blade
 @include('view.name', ['status' => 'complete'])
@@ -702,7 +702,7 @@ Blade 的 `@include` 指令允许你从另一个视图中包含 Blade 视图。�
 @use('App\Models\{Flight, Airport}')
 ```
 
-`@use` 指令还支持通过使用 `function` 或 `const` 修饰符作为导入路径的前缀来导入 PHP 函数和常量：
+`@use` 指令还支持在导入路径前添加 `function` 或 `const` 修饰符，以导入 PHP 函数和常量：
 
 ```blade
 @use(function App\Helpers\format_currency)
@@ -716,7 +716,7 @@ Blade 的 `@include` 指令允许你从另一个视图中包含 Blade 视图。�
 @use(const App\Constants\MAX_ATTEMPTS, 'MAX_TRIES')
 ```
 
-函数和 const 修饰符也支持分组导入，允许你在单个指令中从同一命名空间导入多个符号：
+分组导入同时支持 function 和 const 两种修饰符，允许你在单个指令中从同一命名空间导入多个符号：
 
 ```blade
 @use(function App\Helpers\{format_currency, format_date})
@@ -776,7 +776,7 @@ Blade 还允许你在视图中定义注释。但是，与 HTML 注释不同，Bl
 php artisan make:component Alert
 ```
 
-`make:component` 命令还会为组件创建一个视图模板。该视图将放置在 `resources/views/components` 目录中。当为你自己的应用程序编写组件时，组件会在 `app/View/Components` 目录和 `resources/views/components` 目录中自动发现，因此通常不需要进一步注册组件。
+`make:component` 命令还会为组件创建一个视图模板。该视图将放置在 `resources/views/components` 目录中。当为你自己的应用程序编写组件时，组件会在 `app/View/Components` 目录和 `resources/views/components` 目录中被自动发现，因此通常不需要进一步注册组件。
 
 你也可以在子目录中创建组件：
 
@@ -789,7 +789,7 @@ php artisan make:component Forms/Input
 <a name="manually-registering-package-components"></a>
 #### 手动注册包组件
 
-当为你自己的应用程序编写组件时，组件会在 `app/View/Components` 目录和 `resources/views/components` 目录中自动发现。
+当为你自己的应用程序编写组件时，组件会在 `app/View/Components` 目录和 `resources/views/components` 目录中被自动发现。
 
 但是，如果你正在构建一个使用 Blade 组件的包，你将需要手动注册组件类及其 HTML 标签别名。你通常应在包的服务提供者的 `boot` 方法中注册组件：
 
@@ -825,7 +825,7 @@ public function boot(): void
 }
 ```
 
-这将允许使用 `package-name::` 语法通过其供应商命名空间来使用包组件：
+这样，你就可以通过 `package-name::` 语法按供应商命名空间使用包组件：
 
 ```blade
 <x-nightshade::calendar />
@@ -894,7 +894,7 @@ App\View\Components\Card\Body
 <x-alert type="error" :message="$message"/>
 ```
 
-你应该在组件类的构造函数中定义组件的所有数据属性。组件上的所有公共属性都将自动对组件的视图可用。不需要从组件的 `render` 方法将数据传递给视图：
+你应该在组件类的构造函数中定义组件的所有数据属性。组件上的所有公共属性都会自动提供给组件的视图使用。不需要从组件的 `render` 方法将数据传递给视图：
 
 ```php
 <?php
@@ -1064,7 +1064,7 @@ class Alert extends Component
 <x-alert type="error" :message="$message" class="mt-4"/>
 ```
 
-所有不属于组件构造函数的属性都会自动添加到组件的“属性包”中。此属性包通过 `$attributes` 变量自动对组件可用。所有属性都可以通过输出此变量在组件内渲染：
+所有不属于组件构造函数的属性都会自动添加到组件的“属性包”中。该属性包会通过 `$attributes` 变量自动提供给组件使用。所有属性都可以通过输出此变量在组件内渲染：
 
 ```blade
 <div {{ $attributes }}>
@@ -1103,7 +1103,7 @@ class Alert extends Component
 <a name="conditionally-merge-classes"></a>
 #### 有条件地合并类
 
-有时你可能希望在给定条件为 `true` 时合并类。你可以通过 `class` 方法实现这一点，该方法接受一个类数组，其中数组键包含你希望添加的类，而值是布尔表达式。如果数组元素具有数字键，则它将始终包含在渲染的类列表中：
+有时你可能希望在给定条件为 `true` 时合并类。你可以通过 `class` 方法实现这一点，该方法接受一个类名数组，其中数组键包含你希望添加的类名，而值是布尔表达式。如果数组元素具有数字键，则它将始终包含在渲染的类列表中：
 
 ```blade
 <div {{ $attributes->class(['p-4', 'bg-red' => $hasError]) }}>
@@ -1111,7 +1111,7 @@ class Alert extends Component
 </div>
 ```
 
-如果你需要将其他属性合并到组件上，可以在 `class` 方法上链式调用 `merge` 方法：
+如果你需要将其他属性合并到组件上，可以在调用 `class` 方法之后链式调用 `merge` 方法：
 
 ```blade
 <button {{ $attributes->class(['p-4'])->merge(['type' => 'button']) }}>
@@ -1402,7 +1402,7 @@ php artisan make:component Alert --inline
 <a name="using-attributes-slots-within-component-class"></a>
 #### 在内联视图中访问属性和插槽
 
-如果你需要在类的 `render` 方法中使用组件名称、属性或插槽，可以改为返回一个闭包。该闭包仅接收一个 `$data` 数组作为其唯一参数：
+如果你需要在类的 `render` 方法中使用组件名称、属性或插槽，可以改为返回一个闭包。该闭包只接收一个 `$data` 数组作为参数：
 
 ```php
 use Closure;
@@ -1451,7 +1451,7 @@ public function render(): Closure
 > [!NOTE]
 > 以下关于手动注册组件的文档主要适用于编写包含视图组件的 Laravel 包的人。如果你不是在编写包，则这部分组件文档可能与你无关。
 
-当为你自己的应用程序编写组件时，组件会在 `app/View/Components` 目录和 `resources/views/components` 目录中自动发现。
+当为你自己的应用程序编写组件时，组件会在 `app/View/Components` 目录和 `resources/views/components` 目录中被自动发现。
 
 但是，如果你正在构建一个使用 Blade 组件的包，或将组件放置在非常规目录中，你将需要手动注册组件类及其 HTML 标签别名，以便 Laravel 知道在哪里找到该组件。你通常应在包的服务提供者的 `boot` 方法中注册组件：
 
@@ -1618,7 +1618,7 @@ php artisan make:component forms.input --view
 
 如前所述，匿名组件通常通过在 `resources/views/components` 目录中放置一个 Blade 模板来定义。但是，你有时可能希望除默认路径之外，向 Laravel 注册其他匿名组件路径。
 
-`anonymousComponentPath` 方法接受匿名组件位置的“路径”作为其第一个参数，以及组件应放置在其下的可选“命名空间”作为其第二个参数。通常，此方法应从应用程序的某个[服务提供者](/docs/{{version}}/providers)的 `boot` 方法中调用：
+`anonymousComponentPath` 方法接受匿名组件位置的“路径”作为第一个参数，以及可选的“命名空间”（组件应置于该命名空间之下）作为第二个参数。通常，此方法应从应用程序的某个[服务提供者](/docs/{{version}}/providers)の `boot` 方法中调用：
 
 ```php
 /**
@@ -1630,7 +1630,7 @@ public function boot(): void
 }
 ```
 
-当组件路径像上面的示例那样在注册时未指定前缀，它们也可以在你的 Blade 组件中不带相应前缀地渲染。例如，如果上面注册的路径中存在一个 `panel.blade.php` 组件，它可以像这样渲染：
+当像上面的示例那样注册组件路径且未指定前缀时，它们也可以在你的 Blade 组件中不带相应前缀渲染。例如，如果上面注册的路径中存在一个 `panel.blade.php` 组件，它可以像这样渲染：
 
 ```blade
 <x-panel />
@@ -1691,7 +1691,7 @@ Blade::anonymousComponentPath(__DIR__.'/../components', 'dashboard');
 </x-layout>
 ```
 
-请记住，注入到组件中的内容将提供给 `layout` 组件内的默认 `$slot` 变量。正如你可能已经注意到的，如果提供了 `$title` 插槽，我们的 `layout` 也会遵循它；否则，将显示默认标题。我们可以使用[组件文档](#components)中讨论的标准插槽语法从任务列表视图注入自定义标题：
+请记住，注入到组件中的内容将提供给 `layout` 组件内的默认 `$slot` 变量。正如你可能已经注意到的，如果提供了 `$title` 插槽，我们的 `layout` 也会接受它；否则，将显示默认标题。我们可以使用[组件文档](#components)中讨论的标准插槽语法从任务列表视图注入自定义标题：
 
 ```blade
 <!-- resources/views/tasks.blade.php -->
@@ -1869,7 +1869,7 @@ Route::get('/tasks', function () {
 <a name="stacks"></a>
 ## 堆栈
 
-Blade 允许你推送到命名堆栈，这些堆栈可以在另一个视图或布局的某个位置渲染。这对于指定子视图所需的任何 JavaScript 库特别有用：
+Blade 允许你将内容推送到命名堆栈中，这些堆栈可以在另一个视图或布局的某个位置渲染。这对于指定子视图所需的任何 JavaScript 库特别有用：
 
 ```blade
 @push('scripts')
@@ -2076,7 +2076,7 @@ Cost: {{ $money }}
 <a name="custom-if-statements"></a>
 ### 自定义 if 语句
 
-在定义简单的自定义条件语句时，编写自定义指令有时比必要的更复杂。因此，Blade 提供了一个 `Blade::if` 方法，允许你使用闭包快速定义自定义条件指令。例如，让我们定义一个自定义条件，用于检查为应用程序配置的默认“磁盘”。我们可以在 `AppServiceProvider` 的 `boot` 方法中这样做：
+在定义简单的自定义条件语句时，编写自定义指令有时过于复杂。因此，Blade 提供了一个 `Blade::if` 方法，允许你使用闭包快速定义自定义条件指令。例如，让我们定义一个自定义条件，用于检查为应用程序配置的默认“磁盘”。我们可以在 `AppServiceProvider` 的 `boot` 方法中这样做：
 
 ```php
 use Illuminate\Support\Facades\Blade;

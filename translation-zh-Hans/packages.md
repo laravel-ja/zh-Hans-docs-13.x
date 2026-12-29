@@ -37,7 +37,7 @@
 laravel package my-package
 ```
 
-交互式配置脚本将为你的软件包个性化骨架，设置你的命名空间、服务提供者，以及你需要的功能，例如配置文件、路由、视图、翻译、迁移、资源、命令和门面。
+交互式配置脚本会根据你的软件包对骨架进行个性化设置，配置你的命名空间、服务提供者，以及只保留你需要的功能，例如配置文件、路由、视图、翻译、迁移、资源、命令和门面。
 
 <a name="a-note-on-facades"></a>
 ### 关于门面的说明
@@ -47,7 +47,7 @@ laravel package my-package
 <a name="package-discovery"></a>
 ## 软件包发现
 
-Laravel 应用程序的 `bootstrap/providers.php` 文件包含应由 Laravel 加载的服务提供者列表。但是，你无需让用户手动将你的服务提供者添加到列表中，而是可以在软件包的 `composer.json` 文件的 `extra` 部分定义提供者，以便 Laravel 自动加载它。除了服务提供者之外，你还可以列出任何希望注册的[门面](/docs/{{version}}/facades)：
+Laravel 应用程序的 `bootstrap/providers.php` 文件包含应由 Laravel 加载的服务提供者列表。但是，你无需让用户手动将你的服务提供者添加到列表中，而是可以在软件包的 `composer.json` 文件的 `extra` 部分定义你的服务提供者，以便 Laravel 自动加载它。除了服务提供者之外，你还可以列出任何希望注册的[门面](/docs/{{version}}/facades)：
 
 ```json
 "extra": {
@@ -104,7 +104,7 @@ Laravel 应用程序的 `bootstrap/providers.php` 文件包含应由 Laravel 加
 <a name="configuration"></a>
 ### 配置
 
-通常，你需要将你的软件包的配置文件发布到应用程序的 `config` 目录。这将允许你软件包的用户轻松覆盖你的默认配置选项。要允许你的配置文件被发布，请从服务提供者的 `boot` 方法中调用 `publishes` 方法：
+通常，你需要将你的软件包的配置文件发布到应用程序的 `config` 目录。这将允许你的软件包的用户轻松覆盖你的默认配置选项。要允许你的配置文件被发布，请从服务提供者的 `boot` 方法中调用 `publishes` 方法：
 
 ```php
 /**
@@ -118,7 +118,7 @@ public function boot(): void
 }
 ```
 
-现在，当你软件包的用户执行 Laravel 的 `vendor:publish` 命令时，你的文件将被复制到指定的发布位置。一旦你的配置被发布，其值就可以像任何其他配置文件一样被访问：
+现在，当你的软件包的用户执行 Laravel 的 `vendor:publish` 命令时，你的文件将被复制到指定的发布位置。一旦你的配置被发布，其值就可以像任何其他配置文件一样被访问：
 
 ```php
 $value = config('courier.option');
@@ -147,7 +147,7 @@ public function register(): void
 ```
 
 > [!WARNING]
-> 此方法只合并配置数组的第一层。如果你的用户部分定义了多维配置数组，缺失的选项将不会被合并。
+> 此方法只合并配置数组的第一层。如果你的用户只定义了多维配置数组的一部分，缺失的选项将不会被合并。
 
 <a name="routes"></a>
 ### 路由
@@ -196,7 +196,7 @@ public function boot(): void
 }
 ```
 
-软件包的翻译行使用 `package::file.line` 语法约定进行引用。因此，你可以像这样从 `messages` 文件中加载 `courier` 软件包的 `welcome` 行：
+软件包的翻译条目使用 `package::file.line` 语法约定进行引用。因此，你可以像这样从 `messages` 文件中加载 `courier` 软件包的 `welcome` 条目：
 
 ```php
 echo trans('courier::messages.welcome');
@@ -233,7 +233,7 @@ public function boot(): void
 }
 ```
 
-现在，当你软件包的用户执行 Laravel 的 `vendor:publish` Artisan 命令时，你软件包的语言文件将被发布到指定的发布位置。
+现在，当你的软件包的用户执行 Laravel 的 `vendor:publish` Artisan 命令时，你的软件包的语言文件将被发布到指定的发布位置。
 
 <a name="views"></a>
 ### 视图
@@ -282,7 +282,7 @@ public function boot(): void
 }
 ```
 
-现在，当你软件包的用户执行 Laravel 的 `vendor:publish` Artisan 命令时，你软件包的视图将被复制到指定的发布位置。
+现在，当你的软件包的用户执行 Laravel 的 `vendor:publish` Artisan 命令时，你的软件包的视图将被复制到指定的发布位置。
 
 <a name="view-components"></a>
 ### 视图组件
@@ -325,7 +325,7 @@ public function boot(): void
 }
 ```
 
-这将允许使用 `package-name::` 语法通过其供应商命名空间来使用软件包组件：
+这样你就可以借助 `package-name::` 语法，通过组件的供应商命名空间来使用软件包组件：
 
 ```blade
 <x-nightshade::calendar />
@@ -337,7 +337,7 @@ Blade 会通过对组件名称进行 pascal 大小写转换，自动检测与该
 <a name="anonymous-components"></a>
 #### 匿名组件
 
-如果你的软件包包含匿名组件，它们必须放在你软件包的“views”目录内的 `components` 目录中（如 [loadViewsFrom 方法](#views)所指明的）。然后，你可以通过在组件名称前加上软件包的视图命名空间来渲染它们：
+如果你的软件包包含匿名组件，它们必须放在你的软件包的“views”目录内的 `components` 目录中（如 [loadViewsFrom 方法](#views)所指明的）。然后，你可以通过在组件名称前加上软件包的视图命名空间来渲染它们：
 
 ```blade
 <x-courier::alert />
@@ -363,7 +363,7 @@ public function boot(): void
 <a name="commands"></a>
 ## 命令
 
-要将你的软件包的 Artisan 命令注册到 Laravel，你可以使用 `commands` 方法。该方法期望一个命令类名数组。一旦命令注册完成，你就可以使用 [Artisan CLI](/docs/{{version}}/artisan) 执行它们：
+要将你的软件包的 Artisan 命令注册到 Laravel，你可以使用 `commands` 方法。该方法接受一个包含命令类名的数组。一旦命令注册完成，你就可以使用 [Artisan CLI](/docs/{{version}}/artisan) 执行它们：
 
 ```php
 use Courier\Console\Commands\InstallCommand;
@@ -386,7 +386,7 @@ public function boot(): void
 <a name="optimize-commands"></a>
 ### 优化命令
 
-Laravel 的[优化命令](/docs/{{version}}/deployment#optimization)会缓存应用程序的配置、事件、路由和视图。使用 `optimizes` 方法，你可以注册你软件包自己的 Artisan 命令，这些命令应在 `optimize` 和 `optimize:clear` 命令被执行时被调用：
+Laravel 的[优化命令](/docs/{{version}}/deployment#optimization)会缓存应用程序的配置、事件、路由和视图。使用 `optimizes` 方法，你可以注册自己软件包的 Artisan 命令，这些命令应在执行 `optimize` 和 `optimize:clear` 命令时被调用：
 
 ```php
 /**
@@ -406,7 +406,7 @@ public function boot(): void
 <a name="reload-commands"></a>
 ### 重载命令
 
-Laravel 的[重载命令](/docs/{{version}}/deployment#reloading-services)会终止任何正在运行的服务，以便它们可以由系统进程监视器自动重启。使用 `reloads` 方法，你可以注册你软件包自己的 Artisan 命令，这些命令应在 `reload` 命令被执行时被调用：
+Laravel 的[重载命令](/docs/{{version}}/deployment#reloading-services)会终止任何正在运行的服务，以便它们可以由系统进程监视器自动重启。使用 `reloads` 方法，你可以注册自己软件包的 Artisan 命令，这些命令应在执行 `reload` 命令时被调用：
 
 ```php
 /**
@@ -423,7 +423,7 @@ public function boot(): void
 <a name="public-assets"></a>
 ## 公共资源
 
-你的软件包可能包含 JavaScript、CSS 和图像等资源。要将这些资源发布到应用程序的 `public` 目录，请使用服务提供者的 `publishes` 方法。在此示例中，我们还会添加一个 `public` 资源组标签，它可用于轻松发布相关资源的组：
+你的软件包可能包含 JavaScript、CSS 和图像等资源。要将这些资源发布到应用程序的 `public` 目录，请使用服务提供者的 `publishes` 方法。在此示例中，我们还会添加一个 `public` 资源组标签，它可用于轻松发布一组相关的资源：
 
 ```php
 /**
@@ -446,7 +446,7 @@ php artisan vendor:publish --tag=public --force
 <a name="publishing-file-groups"></a>
 ## 发布文件组
 
-你可能希望分别发布软件包的资源组和资源。例如，你可能希望允许你的用户发布你的软件包的配置文件，而不必被迫发布你的软件包的资源。你可以在从软件包的服务提供者调用 `publishes` 方法时为它们“打标签”来实现这一点。例如，让我们使用标签在软件包服务提供者的 `boot` 方法中为 `courier` 软件包定义两个发布组（`courier-config` 和 `courier-migrations`）：
+你可能希望将软件包的资源分组、分别发布。例如，你可能希望允许你的用户发布你的软件包的配置文件，而不必被迫发布你的软件包的资源。你可以在从软件包的服务提供者调用 `publishes` 方法时为它们“打标签”来实现这一点。例如，让我们使用标签在软件包服务提供者的 `boot` 方法中为 `courier` 软件包定义两个发布组（`courier-config` 和 `courier-migrations`）：
 
 ```php
 /**

@@ -25,22 +25,22 @@
     - [编写消息](#writing-the-message)
     - [自定义组件](#customizing-the-components)
 - [数据库通知](#database-notifications)
-    - [先决条件](#database-prerequisites)
+    - [前提条件](#database-prerequisites)
     - [格式化数据库通知](#formatting-database-notifications)
     - [访问通知](#accessing-the-notifications)
     - [将通知标记为已读](#marking-notifications-as-read)
 - [广播通知](#broadcast-notifications)
-    - [先决条件](#broadcast-prerequisites)
+    - [前提条件](#broadcast-prerequisites)
     - [格式化广播通知](#formatting-broadcast-notifications)
     - [监听通知](#listening-for-notifications)
 - [短信通知](#sms-notifications)
-    - [先决条件](#sms-prerequisites)
+    - [前提条件](#sms-prerequisites)
     - [格式化短信通知](#formatting-sms-notifications)
-    - [自定义“发件”号码](#customizing-the-from-number)
+    - [自定义“发送方”号码](#customizing-the-from-number)
     - [添加客户端引用](#adding-a-client-reference)
     - [路由短信通知](#routing-sms-notifications)
 - [Slack 通知](#slack-notifications)
-    - [先决条件](#slack-prerequisites)
+    - [前提条件](#slack-prerequisites)
     - [格式化 Slack 通知](#formatting-slack-notifications)
     - [Slack 交互性](#slack-interactivity)
     - [路由 Slack 通知](#routing-slack-notifications)
@@ -66,7 +66,7 @@
 php artisan make:notification InvoicePaid
 ```
 
-该命令会在你的 `app/Notifications` 目录中生成一个新的通知类。每个通知类都包含一个 `via` 方法以及数量不定的消息构建方法（例如 `toMail` 或 `toDatabase`），用于将通知转换为针对该特定频道定制的消息。
+该命令会在你的 `app/Notifications` 目录中生成一个新的通知类。每个通知类都包含一个 `via` 方法以及任意数量的消息构建方法（例如 `toMail` 或 `toDatabase`），用于将通知转换为针对该特定频道定制的消息。
 
 <a name="sending-notifications"></a>
 ## 发送通知
@@ -126,7 +126,7 @@ Notification::sendNow($developers, new DeploymentCompleted($deployment));
 > [!NOTE]
 > 如果你想使用 Telegram 或 Pusher 等其他投递频道，请查看社区驱动的 [Laravel Notification Channels 网站](http://laravel-notification-channels.com)。
 
-`via` 方法接收一个 `$notifiable` 实例，该实例是通知所发送到的类的实例。你可以使用 `$notifiable` 来确定通知应该在哪些频道上投递：
+`via` 方法接收一个 `$notifiable` 实例，该实例是接收通知的类的实例。你可以使用 `$notifiable` 来确定通知应该在哪些频道上投递：
 
 ```php
 /**
@@ -176,7 +176,7 @@ $user->notify(new InvoicePaid($invoice));
 <a name="delaying-notifications"></a>
 #### 延迟通知
 
-如果你想延迟通知的投递，可以将 `delay` 方法链式调用到通知实例上：
+如果你想延迟通知的投递，可以在实例化通知时链式调用 `delay` 方法：
 
 ```php
 $delay = now()->plus(minutes: 10);
@@ -356,7 +356,7 @@ public function retryUntil(): DateTime
 <a name="queued-notification-middleware"></a>
 #### 队列化通知中间件
 
-队列化的通知可以[像队列任务一样](/docs/{{version}}/queues#job-middleware)定义中间件。首先，请在通知类上定义一个 `middleware` 方法。`middleware` 方法将接收 `$notifiable` 和 `$channel` 变量，让你可以根据通知的目标位置自定义返回的中间件：
+队列化的通知可以[像队列任务一样](/docs/{{version}}/queues#job-middleware)定义中间件。首先，请在通知类上定义一个 `middleware` 方法。`middleware` 方法将接收 `$notifiable` 和 `$channel` 变量，让你可以根据通知的接收目标自定义返回的中间件：
 
 ```php
 use Illuminate\Queue\Middleware\RateLimited;
@@ -379,7 +379,7 @@ public function middleware(object $notifiable, string $channel)
 <a name="queued-notifications-and-database-transactions"></a>
 #### 队列化通知与数据库事务
 
-当队列化通知在数据库事务中分发时，它们可能会在数据库事务提交之前就被队列处理。此时，你在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务中创建的任何模型或数据库记录可能还不存在于数据库中。如果你的通知依赖于这些模型，那么在处理发送队列化通知的任务时可能会发生意外错误。
+当队列化通知在数据库事务中分发时，队列可能会在数据库事务提交之前处理它们。此时，你在数据库事务期间对模型或数据库记录所做的任何更新可能尚未反映到数据库中。此外，在事务中创建的任何模型或数据库记录可能还不存在于数据库中。如果你的通知依赖于这些模型，那么在处理发送队列化通知的任务时可能会发生意外错误。
 
 如果你的队列连接的 `after_commit` 配置选项设置为 `false`，你仍然可以在发送通知时调用 `afterCommit` 方法，以表明某个特定的队列化通知应在所有打开的数据库事务提交之后再分发：
 
@@ -452,7 +452,7 @@ public function afterSending(object $notifiable, string $channel, mixed $respons
 <a name="on-demand-notifications"></a>
 ### 按需通知
 
-有时你可能需要向未存储为应用程序“用户”的人发送通知。使用 `Notification` 门面的 `route` 方法，你可以在发送通知之前指定临时的通知路由信息：
+有时你可能需要向尚未作为应用程序“用户”存储的收件人发送通知。使用 `Notification` 门面的 `route` 方法，你可以在发送通知之前指定临时的通知路由信息：
 
 ```php
 use Illuminate\Broadcasting\Channel;
@@ -540,7 +540,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="other-mail-notification-formatting-options"></a>
 #### 其他邮件通知格式化选项
 
-除了在通知类中定义文本“行”之外，你还可以使用 `view` 方法指定用于渲染通知电子邮件的自定义模板：
+若不希望在通知类中定义文本“行”，你可以使用 `view` 方法指定用于渲染通知电子邮件的自定义模板：
 
 ```php
 /**
@@ -554,7 +554,7 @@ public function toMail(object $notifiable): MailMessage
 }
 ```
 
-你可以通过将视图名称作为传递给 `view` 方法的数组的第二个元素，为邮件消息指定纯文本视图：
+你可以将视图名称作为数组第二个元素传递给 `view` 方法，从而为邮件消息指定纯文本视图：
 
 ```php
 /**
@@ -796,7 +796,7 @@ public function toMail(object $notifiable): MailMessage
 <a name="customizing-the-symfony-message"></a>
 ### 自定义 Symfony 消息
 
-`MailMessage` 类的 `withSymfonyMessage` 方法允许你注册一个闭包，该闭包将在发送消息之前以 Symfony Message 实例调用。这为你提供了在消息投递之前对其进行深度自定义的机会：
+`MailMessage` 类的 `withSymfonyMessage` 方法允许你注册一个闭包，该闭包将在发送消息之前以 Symfony Message 实例作为参数被调用。这为你提供了在消息投递之前对其进行深度自定义的机会：
 
 ```php
 use Symfony\Component\Mime\Email;
@@ -973,7 +973,7 @@ This is the panel content.
 php artisan vendor:publish --tag=laravel-mail
 ```
 
-该命令会将 Markdown 邮件组件发布到 `resources/views/vendor/mail` 目录中。`mail` 目录将包含一个 `html` 目录和一个 `text` 目录，每个目录中都包含每个可用组件各自的表示形式。你可以随意以任何方式自定义这些组件。
+该命令会将 Markdown 邮件组件发布到 `resources/views/vendor/mail` 目录中。`mail` 目录将包含一个 `html` 目录和一个 `text` 目录，这两个目录分别包含每个可用组件的对应表示形式。你可以随意以任何方式自定义这些组件。
 
 <a name="customizing-the-css"></a>
 #### 自定义 CSS
@@ -1001,7 +1001,7 @@ public function toMail(object $notifiable): MailMessage
 ## 数据库通知
 
 <a name="database-prerequisites"></a>
-### 先决条件
+### 前提条件
 
 `database` 通知频道将通知信息存储在数据库表中。该表将包含通知类型等信息，以及描述该通知的 JSON 数据结构。
 
@@ -1036,7 +1036,7 @@ public function toArray(object $notifiable): array
 }
 ```
 
-当通知存储在应用程序的数据库中时，`type` 列默认设置为通知的类名，而 `read_at` 列将为 `null`。不过，你可以通过在通知类中定义 `databaseType` 和 `initialDatabaseReadAtValue` 方法来定制此行为：
+当通知存储在应用程序的数据库中时，`type` 列默认设置为通知的类名，而 `read_at` 列将为 `null`。不过，你可以通过在通知类中定义 `databaseType` 和 `initialDatabaseReadAtValue` 方法来自定义此行为：
 
 ```php
 use Illuminate\Support\Carbon;
@@ -1136,14 +1136,14 @@ $user->notifications()->delete();
 ## 广播通知
 
 <a name="broadcast-prerequisites"></a>
-### 先决条件
+### 前提条件
 
-在广播通知之前，你应该配置并熟悉 Laravel 的[事件广播](/docs/{{version}}/broadcasting)服务。事件广播提供了一种从由 JavaScript 驱动的前端对服务端 Laravel 事件做出响应的方法。
+在广播通知之前，你应该配置并熟悉 Laravel 的[事件广播](/docs/{{version}}/broadcasting)服务。事件广播提供了一种方式，让你可以从由 JavaScript 驱动的前端对服务端 Laravel 事件做出响应。
 
 <a name="formatting-broadcast-notifications"></a>
 ### 格式化广播通知
 
-`broadcast` 频道使用 Laravel 的[事件广播](/docs/{{version}}/broadcasting)服务广播通知，让你的由 JavaScript 驱动的前端能够实时捕获通知。如果通知支持广播，你可以在通知类上定义一个 `toBroadcast` 方法。该方法将接收一个 `$notifiable` 实体，并应返回一个 `BroadcastMessage` 实例。如果 `toBroadcast` 方法不存在，则将使用 `toArray` 方法收集应广播的数据。返回的数据将被编码为 JSON，并广播到你的由 JavaScript 驱动的前端。让我们看一个 `toBroadcast` 方法的示例：
+`broadcast` 频道使用 Laravel 的[事件广播](/docs/{{version}}/broadcasting)服务广播通知，让由 JavaScript 驱动的前端能够实时捕获通知。如果通知支持广播，你可以在通知类上定义一个 `toBroadcast` 方法。该方法将接收一个 `$notifiable` 实体，并应返回一个 `BroadcastMessage` 实例。如果 `toBroadcast` 方法不存在，则将使用 `toArray` 方法收集应广播的数据。返回的数据将被编码为 JSON，并广播到由 JavaScript 驱动的前端。让我们看一个 `toBroadcast` 方法的示例：
 
 ```php
 use Illuminate\Notifications\Messages\BroadcastMessage;
@@ -1189,7 +1189,7 @@ public function broadcastType(): string
 <a name="listening-for-notifications"></a>
 ### 监听通知
 
-通知将使用 `{notifiable}.{id}` 约定格式化的私有频道进行广播。因此，如果你向 ID 为 `1` 的 `App\Models\User` 实例发送通知，该通知将在 `App.Models.User.1` 私有频道上广播。使用 [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation) 时，你可以轻松地使用 `notification` 方法监听频道上的通知：
+通知将使用按 `{notifiable}.{id}` 约定格式化的私有频道进行广播。因此，如果你向 ID 为 `1` 的 `App\Models\User` 实例发送通知，该通知将在 `App.Models.User.1` 私有频道上广播。使用 [Laravel Echo](/docs/{{version}}/broadcasting#client-side-installation) 时，你可以轻松地使用 `notification` 方法监听频道上的通知：
 
 ```js
 Echo.private('App.Models.User.' + userId)
@@ -1333,7 +1333,7 @@ class User extends Authenticatable
 ## 短信通知
 
 <a name="sms-prerequisites"></a>
-### 先决条件
+### 前提条件
 
 Laravel 中的短信通知发送由 [Vonage](https://www.vonage.com/)（前身为 Nexmo）提供支持。在通过 Vonage 发送通知之前，你需要安装 `laravel/vonage-notification-channel` 和 `guzzlehttp/guzzle` 包：
 
@@ -1341,7 +1341,7 @@ Laravel 中的短信通知发送由 [Vonage](https://www.vonage.com/)（前身�
 composer require laravel/vonage-notification-channel guzzlehttp/guzzle
 ```
 
-该包包含一个[配置文件](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php)。不过，你不需要将此配置文件导出到你自己的应用程序。你只需使用 `VONAGE_KEY` 和 `VONAGE_SECRET` 环境变量来定义你的 Vonage 公钥和私钥即可。
+该包包含一个[配置文件](https://github.com/laravel/vonage-notification-channel/blob/3.x/config/vonage.php)。不过，你不需要将此配置文件导出到你自己的应用程序。你只需使用 `VONAGE_KEY` 和 `VONAGE_SECRET` 环境变量来定义你的 Vonage 公开密钥和私密密钥即可。
 
 定义密钥后，你应该设置 `VONAGE_SMS_FROM` 环境变量，用于定义默认情况下发送短信消息所使用的电话号码。你可以在 Vonage 控制面板中生成此电话号码：
 
@@ -1456,7 +1456,7 @@ class User extends Authenticatable
 ## Slack 通知
 
 <a name="slack-prerequisites"></a>
-### 先决条件
+### 前提条件
 
 在发送 Slack 通知之前，你应该通过 Composer 安装 Slack 通知频道：
 
@@ -1487,7 +1487,7 @@ composer require laravel/slack-notification-channel
 <a name="formatting-slack-notifications"></a>
 ### 格式化 Slack 通知
 
-如果通知支持以 Slack 消息形式发送，你应该在通知类上定义一个 `toSlack` 方法。该方法将接收一个 `$notifiable` 实体，并应返回一个 `Illuminate\Notifications\Slack\SlackMessage` 实例。你可以使用 [Slack 的 Block Kit API](https://api.slack.com/block-kit) 构建丰富的通知。以下示例可以在 [Slack 的 Block Kit 构建器](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D) 中预览：
+如果通知支持以 Slack 消息形式发送，你应该在通知类上定义一个 `toSlack` 方法。该方法将接收一个 `$notifiable` 实体，并应返回一个 `Illuminate\Notifications\Slack\SlackMessage` 实例。你可以使用 [Slack 的 Block Kit API](https://api.slack.com/block-kit) 构建丰富的通知。以下示例可以在 [Slack 的 Block Kit Builder](https://app.slack.com/block-kit-builder/T01KWS6K23Z#%7B%22blocks%22:%5B%7B%22type%22:%22header%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Invoice%20Paid%22%7D%7D,%7B%22type%22:%22context%22,%22elements%22:%5B%7B%22type%22:%22plain_text%22,%22text%22:%22Customer%20%231234%22%7D%5D%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22An%20invoice%20has%20been%20paid.%22%7D,%22fields%22:%5B%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20No:*%5Cn1000%22%7D,%7B%22type%22:%22mrkdwn%22,%22text%22:%22*Invoice%20Recipient:*%5Cntaylor@laravel.com%22%7D%5D%7D,%7B%22type%22:%22divider%22%7D,%7B%22type%22:%22section%22,%22text%22:%7B%22type%22:%22plain_text%22,%22text%22:%22Congratulations!%22%7D%7D%5D%7D) 中预览：
 
 ```php
 use Illuminate\Notifications\Slack\BlockKit\Blocks\ContextBlock;
@@ -1651,11 +1651,11 @@ return (new SlackMessage)
 
 要将 Slack 通知定向到合适的 Slack 团队和频道，请在可通知模型上定义一个 `routeNotificationForSlack` 方法。该方法可以返回以下三个值之一：
 
-- `null` - 将路由推迟到通知自身中配置的频道。你可以在构建 `SlackMessage` 时使用 `to` 方法，在通知内部配置频道。
-- 一个指定要将通知发送到的 Slack 频道的字符串，例如 `#support-channel`。
+- `null` - 将路由交由通知自身中配置的频道处理。你可以在构建 `SlackMessage` 时使用 `to` 方法，在通知内部配置频道。
+- 一个字符串，指定要将通知发送到的 Slack 频道，例如 `#support-channel`。
 - 一个 `SlackRoute` 实例，它允许你指定 OAuth 令牌和频道名称，例如 `SlackRoute::make($this->slack_channel, $this->slack_token)`。该方法应当用于向外部工作区发送通知。
 
-例如，从 `routeNotificationForSlack` 方法返回 `#support-channel` 将会把通知发送到与应用程序 `services.php` 配置文件中的 Bot User OAuth 令牌所关联工作区中的 `#support-channel` 频道：
+例如，从 `routeNotificationForSlack` 方法返回 `#support-channel` 会将通知发送到 `#support-channel` 频道，该频道位于应用程序 `services.php` 配置文件中 Bot User OAuth 令牌所关联的工作区中：
 
 ```php
 <?php
@@ -1686,7 +1686,7 @@ class User extends Authenticatable
 > [!NOTE]
 > 在向外部 Slack 工作区发送通知之前，你的 Slack 应用必须已完成[分发](#slack-app-distribution)。
 
-当然，你经常会想向应用程序用户拥有的 Slack 工作区发送通知。要做到这一点，你首先需要获取该用户的 Slack OAuth 令牌。幸运的是，[Laravel Socialite](/docs/{{version}}/socialite) 包含一个 Slack 驱动，让你可以轻松地使用 Slack 对应用程序用户进行认证并[获取机器人令牌](/docs/{{version}}/socialite#slack-bot-scopes)。
+当然，你经常会想向应用程序用户拥有的 Slack 工作区发送通知。要做到这一点，你首先需要获取该用户的 Slack OAuth 令牌。幸运的是，[Laravel Socialite](/docs/{{version}}/socialite) 包含一个 Slack 驱动程序，让你可以轻松地使用 Slack 对应用程序用户进行认证并[获取机器人令牌](/docs/{{version}}/socialite#slack-bot-scopes)。
 
 一旦你获取了机器人令牌并将其存储在应用程序的数据库中，你就可以使用 `SlackRoute::make` 方法将通知路由到该用户的工作区。此外，你的应用程序很可能还需要为用户提供一个指定应将通知发送到哪个频道的机会：
 
@@ -1762,9 +1762,9 @@ $user->notify(new InvoicePaid($invoice));
 <a name="testing"></a>
 ## 测试
 
-你可以使用 `Notification` 门面的 `fake` 方法来阻止通知被发送。通常情况下，发送通知与你实际测试的代码无关。大多数时候，只需断言 Laravel 被指示发送某个给定通知就足够了。
+你可以使用 `Notification` 门面的 `fake` 方法来阻止通知被发送。通常情况下，发送通知与你实际测试的代码无关。大多数情况下，只需断言已让 Laravel 发送某个特定通知就足够了。
 
-调用 `Notification` 门面的 `fake` 方法后，你可以断言通知被指示发送给用户，甚至可以检查通知接收到的数据：
+调用 `Notification` 门面的 `fake` 方法后，你可以断言已向用户发送通知，甚至可以检查通知所接收到的数据：
 
 ```php tab=Pest
 <?php
@@ -1970,7 +1970,7 @@ public function handle(NotificationSent $event): void
 <a name="custom-channels"></a>
 ## 自定义频道
 
-Laravel 自带了一些通知频道，但你可能想编写自己的驱动来通过其他频道投递通知。Laravel 让这变得很简单。首先，定义一个包含 `send` 方法的类。该方法应接收两个参数：`$notifiable` 和 `$notification`。
+Laravel 自带了一些通知频道，但你可能想编写自己的驱动程序来通过其他频道投递通知。Laravel 让这变得很简单。首先，定义一个包含 `send` 方法的类。该方法应接收两个参数：`$notifiable` 和 `$notification`。
 
 在 `send` 方法中，你可以调用通知上的方法以获取你的频道能够理解的消息对象，然后以你希望的任何方式将通知发送给 `$notifiable` 实例：
 

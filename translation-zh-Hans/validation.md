@@ -32,7 +32,7 @@
     - [错误消息索引与位置](#error-message-indexes-and-positions)
 - [验证文件](#validating-files)
 - [验证密码](#validating-passwords)
-- [从 JSON 架构派生规则](#deriving-rules-from-json-schemas)
+- [从 JSON schema 派生规则](#deriving-rules-from-json-schemas)
 - [自定义验证规则](#custom-validation-rules)
     - [使用规则对象](#using-rule-objects)
     - [使用闭包](#using-closures)
@@ -48,7 +48,7 @@ Laravel 内置了大量便捷的验证规则，你可以将它们应用于数据
 <a name="validation-quickstart"></a>
 ## 验证快速上手
 
-为了解 Laravel 强大的验证功能，让我们看一个完整的示例：验证表单并将错误消息显示回给用户。通过阅读这一高层概述，你将对如何使用 Laravel 验证传入的请求数据有一个良好的整体认识：
+为了解 Laravel 强大的验证功能，让我们看一个完整的示例：验证表单并将错误消息显示给用户。通过阅读这一高层概述，你将对如何使用 Laravel 验证传入的请求数据有一个良好的整体认识：
 
 <a name="quick-defining-the-routes"></a>
 ### 定义路由
@@ -105,9 +105,9 @@ class PostController extends Controller
 <a name="quick-writing-the-validation-logic"></a>
 ### 编写验证逻辑
 
-现在我们准备好为 `store` 方法填充验证新博客文章的逻辑。为此，我们将使用 `Illuminate\Http\Request` 对象提供的 `validate` 方法。如果验证规则通过，代码将继续正常执行；但是，如果验证失败，将抛出 `Illuminate\Validation\ValidationException` 异常，并自动向用户发回相应的错误响应。
+现在我们可以在 `store` 方法中补全验证新博客文章的逻辑。为此，我们将使用 `Illuminate\Http\Request` 对象提供的 `validate` 方法。如果验证规则通过，代码将继续正常执行；但是，如果验证失败，将抛出 `Illuminate\Validation\ValidationException` 异常，并自动向用户发回相应的错误响应。
 
-如果在传统 HTTP 请求期间验证失败，将生成一个重定向到先前 URL 的重定向响应。如果传入的请求是 XHR 请求，则将返回[包含验证错误消息的 JSON 响应](#validation-error-response-format)。
+如果在传统 HTTP 请求期间验证失败，将生成一个指向先前 URL 的重定向响应。如果传入的请求是 XHR 请求，则将返回[包含验证错误消息的 JSON 响应](#validation-error-response-format)。
 
 为了更好地理解 `validate` 方法，让我们回到 `store` 方法：
 
@@ -166,7 +166,7 @@ $request->validate([
 ]);
 ```
 
-另一方面，如果你的字段名包含字面句点，可以通过用反斜杠转义该句点来明确阻止其被解释为“点”语法：
+另一方面，如果你的字段名中包含实际的句点，可以通过用反斜杠转义该句点来明确阻止其被解释为“点”语法：
 
 ```php
 $request->validate([
@@ -180,7 +180,7 @@ $request->validate([
 
 那么，如果传入的请求字段未通过给定的验证规则会怎样？如前所述，Laravel 会自动将用户重定向回其先前的位置。此外，所有验证错误和[请求输入](/docs/{{version}}/requests#retrieving-old-input)都会自动[闪存到会话](/docs/{{version}}/session#flash-data)。
 
-`Illuminate\View\Middleware\ShareErrorsFromSession` 中间件（由 `web` 中间件组提供）会与应用程序的所有视图共享一个 `$errors` 变量。应用此中间件后，你的视图中将始终可用 `$errors` 变量，因此你可以方便地假定 `$errors` 变量始终已定义并可安全使用。`$errors` 变量将是 `Illuminate\Support\MessageBag` 的实例。有关使用此对象的更多信息，[请查阅其文档](#working-with-error-messages)。
+`Illuminate\View\Middleware\ShareErrorsFromSession` 中间件（由 `web` 中间件组提供）会与应用程序的所有视图共享一个 `$errors` 变量。应用此中间件后，你的视图中将始终可以使用 `$errors` 变量，因此你可以方便地假定 `$errors` 变量始终已定义并可安全使用。`$errors` 变量将是 `Illuminate\Support\MessageBag` 的实例。有关使用此对象的更多信息，[请查阅其文档](#working-with-error-messages)。
 
 因此，在我们的示例中，验证失败时用户将被重定向到控制器的 `create` 方法，使我们能够在视图中显示错误消息：
 
@@ -217,7 +217,7 @@ Laravel 的每条内置验证规则都有一个错误消息，位于应用程序
 <a name="quick-xhr-requests-and-validation"></a>
 #### XHR 请求与验证
 
-在此示例中，我们使用传统表单向应用程序发送数据。然而，许多应用程序会从 JavaScript 驱动的前端接收 XHR 请求。在 XHR 请求期间使用 `validate` 方法时，Laravel 不会生成重定向响应。相反，Laravel 会生成一个[包含所有验证错误的 JSON 响应](#validation-error-response-format)。此 JSON 响应将带有 422 HTTP 状态码发送。
+在此示例中，我们使用传统表单向应用程序发送数据。然而，许多应用程序会从 JavaScript 驱动的前端接收 XHR 请求。在 XHR 请求期间使用 `validate` 方法时，Laravel 不会生成重定向响应。相反，Laravel 会生成一个[包含所有验证错误的 JSON 响应](#validation-error-response-format)。此 JSON 响应将以 422 HTTP 状态码发送。
 
 <a name="the-at-error-directive"></a>
 #### `@error` 指令
@@ -313,7 +313,7 @@ $request->validate([
 <a name="creating-form-requests"></a>
 ### 创建表单请求
 
-对于更复杂的验证场景，你可能需要创建一个“表单请求”。表单请求是自定义的请求类，封装了各自验证和授权逻辑。要创建表单请求类，你可以使用 `make:request` Artisan CLI 命令：
+对于更复杂的验证场景，你可能需要创建一个“表单请求”。表单请求是自定义的请求类，封装了自身的验证和授权逻辑。要创建表单请求类，你可以使用 `make:request` Artisan CLI 命令：
 
 ```shell
 php artisan make:request StorePostRequest
@@ -341,7 +341,7 @@ public function rules(): array
 > [!NOTE]
 > 你可以在 `rules` 方法的签名中类型提示所需的任何依赖。它们将通过 Laravel [服务容器](/docs/{{version}}/container)自动解析。
 
-那么，验证规则是如何被评估的呢？你只需在控制器方法上类型提示该请求。传入的表单请求会在调用控制器方法之前得到验证，这意味着你无需用任何验证逻辑弄乱控制器：
+那么，验证规则是如何被评估的呢？你只需在控制器方法上类型提示该请求。传入的表单请求会在调用控制器方法之前得到验证，这意味着你无需在控制器中堆砌任何验证逻辑：
 
 ```php
 /**
@@ -531,7 +531,7 @@ class StorePostRequest extends FormRequest
 <a name="customizing-the-error-bag"></a>
 #### 自定义错误包
 
-当表单请求验证失败时，错误会被闪存到 `default` 错误包。如果你需要将错误存储在不同的[命名的错误包](#named-error-bags)中，可以在表单请求上使用 `ErrorBag` 属性：
+当表单请求验证失败时，错误会被闪存到 `default` 错误包。如果你需要将错误存储在另一个[命名的错误包](#named-error-bags)中，可以在表单请求上使用 `ErrorBag` 属性：
 
 ```php
 <?php
@@ -551,7 +551,7 @@ class LoginRequest extends FormRequest
 <a name="authorizing-form-requests"></a>
 ### 授权表单请求
 
-表单请求类还包含一个 `authorize` 方法。在此方法中，你可以确定已认证的用户是否确实有权更新给定资源。例如，你可以确定用户是否确实拥有他们试图更新的博客评论。很可能你会在此方法中与[授权门和策略](/docs/{{version}}/authorization)交互：
+表单请求类还包含一个 `authorize` 方法。在此方法中，你可以确定已认证的用户是否确实有权更新给定资源。例如，你可以确定用户是否确实拥有他们试图更新的博客评论。很可能你会在此方法中与[授权门禁和策略](/docs/{{version}}/authorization)交互：
 
 ```php
 use App\Models\Comment;
@@ -865,7 +865,7 @@ $validated = $request->safe()->except(['name', 'email']);
 $validated = $request->safe()->all();
 ```
 
-此外，`Illuminate\Support\ValidatedInput` 实例可以像数组一样被迭代和访问：
+此外，`Illuminate\Support\ValidatedInput` 实例可以像数组一样进行迭代和访问：
 
 ```php
 // Validated data may be iterated...
@@ -910,7 +910,7 @@ echo $errors->first('email');
 <a name="retrieving-all-error-messages-for-a-field"></a>
 #### 检索字段的所有错误消息
 
-如果你需要检索给定字段所有消息的数组，请使用 `get` 方法：
+如果你需要检索给定字段的所有消息数组，请使用 `get` 方法：
 
 ```php
 foreach ($errors->get('email') as $message) {
@@ -929,7 +929,7 @@ foreach ($errors->get('attachments.*') as $message) {
 <a name="retrieving-all-error-messages-for-all-fields"></a>
 #### 检索所有字段的所有错误消息
 
-要检索所有字段所有消息的数组，请使用 `all` 方法：
+要检索所有字段的所有消息数组，请使用 `all` 方法：
 
 ```php
 foreach ($errors->all() as $message) {
@@ -963,7 +963,7 @@ Laravel 的每条内置验证规则都有一个错误消息，位于应用程序
 <a name="custom-messages-for-specific-attributes"></a>
 #### 针对特定属性的自定义消息
 
-你可以在应用程序的验证语言文件中自定义用于指定属性与规则组合的错误消息。为此，请将你的消息自定义项添加到应用程序的 `lang/xx/validation.php` 语言文件的 `custom` 数组中：
+你可以在应用程序的验证语言文件中自定义用于指定的属性与规则组合的错误消息。为此，请将你的消息自定义项添加到应用程序的 `lang/xx/validation.php` 语言文件的 `custom` 数组中：
 
 ```php
 'custom' => [
@@ -1005,7 +1005,7 @@ Validator::make($request->all(), [
 The credit card number field is required when payment type is cc.
 ```
 
-你可以在 `lang/xx/validation.php` 语言文件中定义一个 `values` 数组，以便用更友好的值表示来替代显示 `cc` 作为支付类型的值：
+你可以在 `lang/xx/validation.php` 语言文件中定义一个 `values` 数组，指定更友好的值表示，而不是将 `cc` 显示为支付类型的值：
 
 ```php
 'values' => [
@@ -1237,7 +1237,7 @@ use Illuminate\Validation\Rule;
 'website' => [Rule::nullable(), Rule::activeUrl()],
 ```
 
-方法名使用驼峰命名法，例如 `Rule::hexColor()`、`Rule::macAddress()` 和 `Rule::requiredArrayKeys(['name', 'email'])`。依赖其他字段的规则接受字段名或比较值作为参数：
+方法名使用驼峰式，例如 `Rule::hexColor()`、`Rule::macAddress()` 和 `Rule::requiredArrayKeys(['name', 'email'])`。依赖其他字段的规则接受字段名或比较值作为参数：
 
 ```php
 'terms' => [Rule::acceptedIf('account_type', ['personal', 'business'])],
@@ -1258,12 +1258,12 @@ use Illuminate\Validation\Rule;
 <a name="rule-accepted"></a>
 #### accepted
 
-待验证字段必须是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。这对于验证“服务条款”的接受或类似字段很有用。
+待验证字段必须是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。这对于验证“服务条款”是否被接受或类似字段很有用。
 
 <a name="rule-accepted-if"></a>
 #### accepted_if:anotherfield,value,...
 
-如果另一个待验证字段等于指定值，则待验证字段必须是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。这对于验证“服务条款”的接受或类似字段很有用。
+如果另一个待验证字段等于指定值，则待验证字段必须是 `"yes"`、`"on"`、`1`、`"1"`、`true` 或 `"true"`。这对于验证“服务条款”是否被接受或类似字段很有用。
 
 <a name="rule-active-url"></a>
 #### active_url
@@ -1287,7 +1287,7 @@ Validator::fakeDnsLookups();
 'start_date' => ['required', 'date', 'after:tomorrow']
 ```
 
-除了传递由 `strtotime` 计算的日期字符串之外，你还可以指定另一个字段来与日期进行比较：
+你也可以不传递要由 `strtotime` 计算的日期字符串，而是指定另一个字段来与该日期进行比较：
 
 ```php
 'finish_date' => ['required', 'date', 'after:start_date']
@@ -1304,7 +1304,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-`afterToday` 和 `todayOrAfter` 方法可用于以流畅的方式表达日期必须晚于今天，或今天及之后：
+`afterToday` 和 `todayOrAfter` 方法可用于以流畅的方式分别表达“日期必须晚于今天”和“日期必须为今天或之后”：
 
 ```php
 'start_date' => [
@@ -1332,7 +1332,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-anyof"></a>
 #### anyOf
 
-`Rule::anyOf` 验证规则允许你指定待验证字段必须满足任意一组给定的验证规则集。例如，以下规则将验证 `username` 字段是电子邮件地址，或者是长度至少为 6 个字符的字母数字字符串（包括破折号）：
+`Rule::anyOf` 验证规则允许你指定待验证字段必须满足给定验证规则集中的任意一组。例如，以下规则将验证 `username` 字段是电子邮件地址，或者是长度至少为 6 个字符的字母数字字符串（包括破折号）：
 
 ```php
 use Illuminate\Validation\Rule;
@@ -1453,7 +1453,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-`beforeToday` 和 `todayOrBefore` 方法可用于以流畅的方式表达日期必须早于今天，或今天及之前：
+`beforeToday` 和 `todayOrBefore` 方法可用于以流畅的方式分别表达“日期必须早于今天”和“日期必须为今天或之前”：
 
 ```php
 'start_date' => [
@@ -1567,7 +1567,7 @@ Validator::make($data, [
 <a name="rule-date"></a>
 #### date
 
-根据 `strtotime` PHP 函数，待验证字段必须是一个有效的、非相对日期。
+待验证字段必须是通过 `strtotime` PHP 函数判断的有效、非相对日期。
 
 <a name="rule-date-equals"></a>
 #### date_equals:_date_
@@ -1631,7 +1631,7 @@ use Illuminate\Validation\Rule;
 <a name="rule-digits"></a>
 #### digits:_value_
 
-待验证的整数必须具有恰好为 _value_ 的长度。
+待验证的整数的长度必须恰好为 _value_。
 
 <a name="rule-digits-between"></a>
 #### digits_between:_min_,_max_
@@ -1724,7 +1724,7 @@ distinct 默认使用松散比较。要使用严格比较，你可以将 `strict
 <a name="rule-email"></a>
 #### email
 
-待验证字段必须格式化为电子邮件地址。此验证规则利用 [egulias/email-validator](https://github.com/egulias/EmailValidator) 包来验证电子邮件地址。默认情况下会应用 `RFCValidation` 验证器，但你也可以应用其他验证样式：
+待验证字段必须符合电子邮件地址的格式。此验证规则利用 [egulias/email-validator](https://github.com/egulias/EmailValidator) 包来验证电子邮件地址。默认情况下会应用 `RFCValidation` 验证器，但你也可以应用其他验证样式：
 
 ```php
 'email' => ['email:rfc,dns']
@@ -1737,9 +1737,9 @@ distinct 默认使用松散比较。要使用严格比较，你可以将 `strict
 - `rfc`：`RFCValidation` - 根据[支持的 RFC](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs)验证电子邮件地址。
 - `strict`：`NoRFCWarningsValidation` - 根据[支持的 RFC](https://github.com/egulias/EmailValidator?tab=readme-ov-file#supported-rfcs)验证电子邮件地址，在发现警告时失败（例如末尾句点和多个连续句点）。
 - `dns`：`DNSCheckValidation` - 确保电子邮件地址的域具有有效的 MX 记录。
-- `spoof`：`SpoofCheckValidation` - 确保电子邮件地址不包含同形异义或欺骗性 Unicode 字符。
-- `filter`：`FilterEmailValidation` - 确保电子邮件地址根据 PHP 的 `filter_var` 函数有效。
-- `filter_unicode`：`FilterEmailValidation::unicode()` - 确保电子邮件地址根据 PHP 的 `filter_var` 函数有效，并允许某些 Unicode 字符。
+- `spoof`：`SpoofCheckValidation` - 确保电子邮件地址不包含同形字或欺骗性 Unicode 字符。
+- `filter`：`FilterEmailValidation` - 确保电子邮件地址符合 PHP 的 `filter_var` 函数的要求。
+- `filter_unicode`：`FilterEmailValidation::unicode()` - 确保电子邮件地址符合 PHP 的 `filter_var` 函数的要求，并允许某些 Unicode 字符。
 
 </div>
 
@@ -1804,7 +1804,7 @@ Validator::validate($input, [
 <a name="rule-enum"></a>
 #### enum
 
-`Enum` 规则是一个基于类的规则，用于验证待验证字段是否包含有效的枚举值。`Enum` 规则接受枚举的名称作为其唯一的构造函数参数。验证原始值时，应向 `Enum` 规则提供一个 backed Enum（带后备值的枚举）：
+`Enum` 规则是一个基于类的规则，用于验证待验证字段是否包含有效的枚举值。`Enum` 规则接受枚举的名称作为其唯一的构造函数参数。验证原语值时，应向 `Enum` 规则提供一个 backed Enum（带后备值的枚举）：
 
 ```php
 use App\Enums\ServerStatus;
@@ -1815,7 +1815,7 @@ $request->validate([
 ]);
 ```
 
-`Enum` 规则的 `only` 和 `except` 方法可用于限制哪些枚举用例应被视为有效：
+`Enum` 规则的 `only` 和 `except` 方法可用于限制哪些枚举成员应被视为有效：
 
 ```php
 Rule::enum(ServerStatus::class)
@@ -1923,7 +1923,7 @@ Validator::make($request->all(), [
 'email' => ['exists:connection.staff,email']
 ```
 
-你不必直接指定表名，而是可以指定应用于确定表名的 Eloquent 模型：
+你不必直接指定表名，而是可以指定用于确定表名的 Eloquent 模型：
 
 ```php
 'user_id' => ['exists:App\Models\User,id']
@@ -1963,14 +1963,14 @@ Validator::make($data, [
 <a name="rule-extensions"></a>
 #### extensions:_foo_,_bar_,...
 
-待验证文件必须具有与所列扩展名之一相对应的用户分配的扩展名：
+待验证文件的用户分配扩展名必须与所列扩展名之一相对应：
 
 ```php
 'photo' => ['required', 'extensions:jpg,png'],
 ```
 
 > [!WARNING]
-> 你绝不应仅依赖按用户分配的扩展名来验证文件。此规则通常应始终与 [mimes](#rule-mimes) 或 [mimetypes](#rule-mimetypes) 规则结合使用。
+> 你绝不应仅凭用户分配的扩展名来验证文件。此规则通常应始终与 [mimes](#rule-mimes) 或 [mimetypes](#rule-mimetypes) 规则结合使用。
 
 <a name="rule-file"></a>
 #### file
@@ -1985,12 +1985,12 @@ Validator::make($data, [
 <a name="rule-gt"></a>
 #### gt:_field_
 
-待验证字段必须大于给定的 _field_ 或 _value_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估使用与 [size](#rule-size) 规则相同的约定。
+待验证字段必须大于给定的 _field_ 或 _value_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估方式与 [size](#rule-size) 规则相同。
 
 <a name="rule-gte"></a>
 #### gte:_field_
 
-待验证字段必须大于或等于给定的 _field_ 或 _value_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估使用与 [size](#rule-size) 规则相同的约定。
+待验证字段必须大于或等于给定的 _field_ 或 _value_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估方式与 [size](#rule-size) 规则相同。
 
 <a name="rule-hex-color"></a>
 #### hex_color
@@ -2049,7 +2049,7 @@ Validator::make($input, [
 <a name="rule-in-array-keys"></a>
 #### in_array_keys:_value_.*
 
-待验证字段必须是一个数组，其中至少有一个给定 _values_ 作为数组中的键：
+待验证字段必须是一个数组，且给定的 _values_ 中至少有一个作为该数组的键：
 
 ```php
 'config' => ['array', 'in_array_keys:timezone']
@@ -2100,12 +2100,12 @@ Validator::make($input, [
 <a name="rule-lt"></a>
 #### lt:_field_
 
-待验证字段必须小于给定的 _field_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估使用与 [size](#rule-size) 规则相同的约定。
+待验证字段必须小于给定的 _field_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估方式与 [size](#rule-size) 规则相同。
 
 <a name="rule-lte"></a>
 #### lte:_field_
 
-待验证字段必须小于或等于给定的 _field_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估使用与 [size](#rule-size) 规则相同的约定。
+待验证字段必须小于或等于给定的 _field_。两个字段必须属于相同类型。字符串、数值、数组和文件的评估方式与 [size](#rule-size) 规则相同。
 
 <a name="rule-lowercase"></a>
 #### lowercase
@@ -2237,7 +2237,7 @@ Validator::make($data, [
 <a name="rule-numeric"></a>
 #### numeric
 
-待验证字段必须是[numeric](https://www.php.net/manual/en/function.is-numeric.php)。
+待验证字段必须是[数值](https://www.php.net/manual/en/function.is-numeric.php)。
 
 你可以使用 `strict` 参数，仅当字段值是整数或浮点类型时才认为该字段有效。数字字符串将被视为无效：
 
@@ -2354,7 +2354,7 @@ Validator::make($request->all(), [
 <a name="rule-prohibits"></a>
 #### prohibits:_anotherfield_,...
 
-如果待验证字段不是缺失或为空，则 _anotherfield_ 中的所有字段必须缺失或为空。字段满足以下任一条件即被视为“空”：
+如果待验证字段既不缺失也不为空，则 _anotherfield_ 中的所有字段必须缺失或为空。字段满足以下任一条件即被视为“空”：
 
 <div class="content-list" markdown="1">
 
@@ -2509,7 +2509,7 @@ use Illuminate\Validation\Rule;
 ],
 ```
 
-字符串规则构建器为常见的字符串约束提供了方法，包括 `alpha`、`alphaDash`、`alphaNumeric`、`ascii`、`between`、`doesntEndWith`、`doesntStartWith`、`endsWith`、`exactly`、`lowercase`、`max`、`min`、`startsWith` 和 `uppercase`。由于该规则构建器是可条件化的，你还可以使用 `when` 和 `unless` 方法有条件地应用约束。
+字符串规则构建器为常见的字符串约束提供了方法，包括 `alpha`、`alphaDash`、`alphaNumeric`、`ascii`、`between`、`doesntEndWith`、`doesntStartWith`、`endsWith`、`exactly`、`lowercase`、`max`、`min`、`startsWith` 和 `uppercase`。由于该规则构建器支持条件调用，你还可以使用 `when` 和 `unless` 方法有条件地应用约束。
 
 <a name="rule-timezone"></a>
 #### timezone
@@ -2539,7 +2539,7 @@ use Illuminate\Validation\Rule;
 
 **指定自定义表 / 列名：**
 
-你不必直接指定表名，而是可以指定应用于确定表名的 Eloquent 模型：
+你不必直接指定表名，而是可以指定应该用于确定表名的 Eloquent 模型：
 
 ```php
 'email' => ['unique:App\Models\User,email_address']
@@ -2647,7 +2647,7 @@ Rule::unique('users')->withoutTrashed('was_deleted_at');
 <a name="rule-ulid"></a>
 #### ulid
 
-待验证字段必须是有效的[通用唯一按字典序排序标识符](https://github.com/ulid/spec)（ULID）。
+待验证字段必须是有效的[通用唯一且按字典序可排序的标识符](https://github.com/ulid/spec)（ULID）。
 
 <a name="rule-uuid"></a>
 #### uuid
@@ -2713,7 +2713,7 @@ $validator = Validator::make($data, [
 <a name="complex-conditional-validation"></a>
 #### 复杂的条件验证
 
-有时你可能希望基于更复杂的条件逻辑添加验证规则。例如，你可能希望仅当另一个字段的值大于 100 时才要求某个字段。或者，你可能需要在另一个字段存在时才要求两个字段具有给定值。添加这些验证规则并不一定是件痛苦的事。首先，使用你永远不变的_静态规则_创建一个 `Validator` 实例：
+有时你可能希望基于更复杂的条件逻辑添加验证规则。例如，你可能希望仅当另一个字段的值大于 100 时才将某个字段设为必填。或者，你可能需要仅在另一个字段存在时才要求两个字段具有给定值。添加这些验证规则并不一定是件痛苦的事。首先，使用你的永不变化的_静态规则_创建一个 `Validator` 实例：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2801,7 +2801,7 @@ Validator::make($input, [
 <a name="validating-nested-array-input"></a>
 ### 验证嵌套数组输入
 
-验证基于嵌套数组的表单输入字段并不一定是件痛苦的事。你可以使用“点表示法”来验证数组中的属性。例如，如果传入的 HTTP 请求包含 `photos[profile]` 字段，你可以这样验证它：
+验证基于嵌套数组的表单输入字段并不一定很麻烦。你可以使用“点表示法”来验证数组中的属性。例如，如果传入的 HTTP 请求包含 `photos[profile]` 字段，你可以这样验证它：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -2878,7 +2878,7 @@ Validator::validate($input, [
 ]);
 ```
 
-给定上面的示例，验证将失败，用户将看到以下错误：_"请描述照片 #2。"_
+在上面的示例中，验证将失败，用户将看到以下错误：_"请描述照片 #2。"_
 
 如有必要，你可以通过 `second-index`、`second-position`、`third-index`、`third-position` 等引用更深层嵌套的索引和位置。
 
@@ -2915,7 +2915,7 @@ Validator::validate($input, [
 <a name="validating-files-file-sizes"></a>
 #### 验证文件大小
 
-为方便起见，最小和最大文件大小可以指定为带有表示文件大小单位的后缀的字符串。支持 `kb`、`mb`、`gb` 和 `tb` 后缀：
+为方便起见，最小和最大文件大小可以通过带后缀的字符串来指定，后缀用于表示文件大小单位。支持 `kb`、`mb`、`gb` 和 `tb` 后缀：
 
 ```php
 File::types(['mp3', 'wav'])
@@ -3007,7 +3007,7 @@ Password::min(8)->numbers();
 Password::min(8)->symbols();
 ```
 
-此外，你可以使用 `uncompromised` 方法确保密码未在公开的密码数据泄露中遭到泄露：
+此外，你可以使用 `uncompromised` 方法确保密码未出现在公开的密码泄露数据中：
 
 ```php
 Password::min(8)->uncompromised();
@@ -3087,9 +3087,9 @@ Password::defaults(function () {
 ```
 
 <a name="deriving-rules-from-json-schemas"></a>
-## 从 JSON 架构派生规则
+## 从 JSON Schema 派生规则
 
-如果你的应用程序使用 Laravel 的 [JSON Schema](/docs/{{version}}/ai-sdk#tools) 构建器或原始 JSON Schema 定义（例如 [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas) 中的工具输入）来描述数据结构，你可以使用 `JsonSchema::rules` 方法从对象架构自动派生 Laravel 验证规则：
+如果你的应用程序使用 Laravel 的 [JSON Schema](/docs/{{version}}/ai-sdk#tools) 构建器或原始 JSON Schema 定义（例如 [Laravel MCP](/docs/{{version}}/mcp#tool-input-schemas) 中的工具输入）来描述数据结构，你可以使用 `JsonSchema::rules` 方法从对象 schema 自动派生 Laravel 验证规则：
 
 ```php
 use Illuminate\JsonSchema\JsonSchema;
@@ -3155,7 +3155,7 @@ Laravel 提供了多种有用的验证规则；不过，你可能希望指定一
 php artisan make:rule Uppercase
 ```
 
-创建规则后，我们准备好定义其行为。规则对象包含单个方法：`validate`。此方法接收属性名、属性值以及一个回调，该回调应在验证失败时以验证错误消息被调用：
+规则创建完成后，我们就可以定义其行为了。规则对象只包含一个方法：`validate`。此方法接收属性名、属性值，以及一个在验证失败时应被调用并传入验证错误消息的回调：
 
 ```php
 <?php
@@ -3281,7 +3281,7 @@ class Uppercase implements ValidationRule, ValidatorAwareRule
 <a name="using-closures"></a>
 ### 使用闭包
 
-如果你在整个应用程序中只需要一次自定义规则的功能，可以使用闭包代替规则对象。该闭包接收属性名、属性值以及一个 `$fail` 回调，该回调应在验证失败时被调用：
+如果你只需要在整个应用程序中使用一次某自定义规则的功能，可以使用闭包代替规则对象。该闭包接收属性名、属性值，以及一个在验证失败时应被调用的 `$fail` 回调：
 
 ```php
 use Illuminate\Support\Facades\Validator;
@@ -3322,4 +3322,4 @@ php artisan make:rule Uppercase --implicit
 ```
 
 > [!WARNING]
-> “隐式”规则只是_暗示_该属性是必需的。它是否实际使缺失或为空的属性无效，取决于你。
+> “隐式”规则只是_暗示_该属性是必需的。至于是否真正将缺失或为空的属性判定为无效，则由你决定。

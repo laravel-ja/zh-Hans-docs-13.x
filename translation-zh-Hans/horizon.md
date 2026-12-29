@@ -215,7 +215,7 @@ protected function gate(): void
 <a name="job-timeout"></a>
 ### 任务超时
 
-同样，你可以在 supervisor 级别设置 `timeout` 值，它指定 worker 进程可以运行任务多少秒后被强制终止。一旦终止，任务将根据你的队列配置被重试或标记为失败：
+同样，你可以在 supervisor 级别设置 `timeout` 值，它指定 worker 进程在强制终止之前可以运行任务多少秒。一旦终止，任务将根据你的队列配置被重试或标记为失败：
 
 ```php
 'environments' => [
@@ -247,7 +247,7 @@ protected function gate(): void
 ],
 ```
 
-你还可以通过为 `backoff` 值使用数组来配置“指数”退避。在此示例中，如果仍有剩余尝试次数，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试均为 10 秒：
+你还可以通过为 `backoff` 值使用数组来配置“指数”退避。在此示例中，第一次重试的延迟为 1 秒，第二次重试为 5 秒，第三次重试为 10 秒，之后每次重试（如果仍有剩余尝试次数）均为 10 秒：
 
 ```php
 'environments' => [
@@ -263,7 +263,7 @@ protected function gate(): void
 <a name="other-worker-options"></a>
 ### 其他 worker 选项
 
-除了 `tries`、`timeout` 和 `backoff` 之外，每个 supervisor 还接受其他几个选项，用于控制其 worker 进程的行为方式以及何时自动重启。对于长时间运行的进程，定期重启 worker 是一种良好的做法，因为它有助于防止内存泄漏：
+除了 `tries`、`timeout` 和 `backoff` 之外，每个 supervisor 还接受其他几个选项，用于控制其 worker 进程的行为方式以及何时自动重启。对于长运行进程，定期重启 worker 是一种良好的做法，因为它有助于防止内存泄漏：
 
 ```php
 'environments' => [
@@ -295,7 +295,7 @@ protected function gate(): void
 <a name="silenced-jobs"></a>
 ### 静默任务
 
-有时，你可能不希望查看应用程序或第三方包分发的某些任务。与其让这些任务占用“已完成任务”列表的空间，你可以将它们静默。要开始使用，请将任务类的类名添加到应用程序 `horizon` 配置文件的 `silenced` 配置选项中：
+有时，你可能不希望查看应用程序或第三方包分发的某些任务。与其让这些任务占用“已完成任务”列表的空间，你可以将这些任务设为静默。要开始使用，请将任务类的类名添加到应用程序 `horizon` 配置文件的 `silenced` 配置选项中：
 
 ```php
 'silenced' => [
@@ -488,7 +488,7 @@ class ProcessPodcast implements ShouldQueue, Silenced
 
 <div class="content-list" markdown="1">
 
-- `minProcesses` 定义 worker 进程总计的最小数量。此值必须大于或等于 1。
+- `minProcesses` 定义 worker 进程总数的最小值。此值必须大于或等于 1。
 - `maxProcesses` 定义 Horizon 可扩展到的 worker 进程最大总数。
 
 </div>
@@ -583,7 +583,7 @@ php artisan horizon:listen --poll
 
 当你准备好将 Horizon 部署到应用程序的实际服务器时，应配置一个进程监视器来监视 `php artisan horizon` 命令，并在其意外退出时重启它。别担心，我们将在下面讨论如何安装进程监视器。
 
-在应用程序的部署过程中，你应指示 Horizon 进程终止，以便它将被进程监视器重启并接收你的代码更改：
+在应用程序的部署过程中，你应指示 Horizon 进程终止，以便它会被进程监视器重启并加载你更新后的代码：
 
 ```shell
 php artisan horizon:terminate
@@ -618,7 +618,7 @@ stdout_logfile=/home/forge/example.com/horizon.log
 stopwaitsecs=3600
 ```
 
-定义 Supervisor 配置时，你应确保 `stopwaitsecs` 的值大于最长运行任务所消耗的秒数。否则，Supervisor 可能会在任务完成处理之前将其终止。
+定义 Supervisor 配置时，你应确保 `stopwaitsecs` 的值大于运行时间最长的任务所消耗的秒数。否则，Supervisor 可能会在任务完成处理之前将其终止。
 
 > [!NOTE]
 > 虽然上面的示例适用于基于 Ubuntu 的服务器，但 Supervisor 配置文件的位置和文件扩展名在其他服务器操作系统之间可能有所不同。请查阅服务器文档以获取更多信息。
@@ -729,7 +729,7 @@ class SendRenderNotifications implements ShouldQueue
 ## 通知
 
 > [!NOTE]
-> 当配置 Horizon 发送 Slack 或 SMS 通知时，你应查阅[相关通知频道的先决条件](/docs/{{version}}/notifications)。
+> 当配置 Horizon 发送 Slack 或 SMS 通知时，你应查阅[相关通知频道的前提条件](/docs/{{version}}/notifications)。
 
 如果你希望在某个队列的等待时间过长时收到通知，可以使用 `Horizon::routeMailNotificationsTo`、`Horizon::routeSlackNotificationsTo` 和 `Horizon::routeSmsNotificationsTo` 方法。你可以在应用程序 `App\Providers\HorizonServiceProvider` 的 `boot` 方法中调用这些方法：
 

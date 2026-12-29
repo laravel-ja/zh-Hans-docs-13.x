@@ -241,7 +241,7 @@ Gate::define('edit-settings', function (User $user) {
 <a name="intercepting-gate-checks"></a>
 ### 拦截门禁检查
 
-有时，你可能希望将所有权能授予某个特定用户。你可以使用 `before` 方法定义一个在所有其他授权检查之前运行的闭包：
+有时，你可能希望将所有能力授予某个特定用户。你可以使用 `before` 方法定义一个在所有其他授权检查之前运行的闭包：
 
 ```php
 use App\Models\User;
@@ -483,7 +483,7 @@ public function update(User $user, Post $post): Response
 <a name="methods-without-models"></a>
 ### 不需要模型的方法
 
-某些策略方法只接收当前已认证用户的实例。这种情况在授权 `create` 操作时最为常见。例如，如果你正在创建一个博客，你可能希望判断某个用户是否被授权创建任何帖子。在这些情况下，你的策略方法应该只期望接收一个用户实例：
+某些策略方法只接收当前已认证用户的实例。这种情况在授权 `create` 操作时最为常见。例如，如果你正在创建一个博客，你可能希望判断某个用户是否被授权创建任何帖子。在这些情况下，你的策略方法应该只接收一个用户实例：
 
 ```php
 /**
@@ -498,7 +498,7 @@ public function create(User $user): bool
 <a name="guest-users"></a>
 ### 访客用户
 
-默认情况下，如果传入的 HTTP 请求不是由已认证用户发起的，所有门禁和策略都会自动返回 `false`。但是，你可以通过声明“可选”类型提示或为用户参数定义提供 `null` 默认值，允许这些授权检查传递到你的门禁和策略：
+默认情况下，如果传入的 HTTP 请求不是由已认证用户发起的，所有门禁和策略都会自动返回 `false`。但是，你可以通过声明“可选”类型提示或为用户参数提供 `null` 默认值，让这些授权检查继续传递到你的门禁和策略：
 
 ```php
 <?php
@@ -755,7 +755,7 @@ Route::post('/post', function () {
 @endcannot
 ```
 
-这些指令是编写 `@if` 和 `@unless` 语句的便捷快捷方式。上面的 `@can` 和 `@cannot` 语句等价于以下语句：
+这些指令是编写 `@if` 和 `@unless` 语句的便捷简写形式。上面的 `@can` 和 `@cannot` 语句等价于以下语句：
 
 ```blade
 @if (Auth::user()->can('update', $post))
@@ -831,7 +831,7 @@ public function update(Request $request, Post $post): RedirectResponse
 
 尽管授权必须始终在服务器端处理，但为前端应用程序提供授权数据以便正确渲染应用程序的 UI 通常会很方便。Laravel 没有定义向由 Inertia 驱动的前端公开授权信息所必需的约定。
 
-但是，如果你正在使用 Laravel 基于 Inertia 的[入门套件](/docs/{{version}}/starter-kits)之一，你的应用程序已经包含一个 `HandleInertiaRequests` 中间件。在该中间件的 `share` 方法中，你可以返回将提供给应用程序中所有 Inertia 页面的共享数据。这些共享数据可以作为为用户定义授权信息的便捷位置：
+但是，如果你正在使用 Laravel 基于 Inertia 的[入门套件](/docs/{{version}}/starter-kits)之一，你的应用程序已经包含一个 `HandleInertiaRequests` 中间件。在该中间件的 `share` 方法中，你可以返回将提供给应用程序中所有 Inertia 页面的共享数据。这些共享数据可以作为定义用户授权信息的便捷位置：
 
 ```php
 <?php

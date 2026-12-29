@@ -136,7 +136,7 @@ App::bind(Transistor::class, function (Application $app) {
 });
 ```
 
-你可以使用 `bindIf` 方法仅当给定类型尚未注册绑定时才注册容器绑定：
+你可以使用 `bindIf` 方法，仅当给定类型尚未注册绑定时才注册容器绑定：
 
 ```php
 $this->app->bindIf(Transistor::class, function (Application $app) {
@@ -170,7 +170,7 @@ $this->app->singleton(Transistor::class, function (Application $app) {
 });
 ```
 
-你可以使用 `singletonIf` 方法仅当给定类型尚未注册绑定时才注册单例容器绑定：
+你可以使用 `singletonIf` 方法，仅当给定类型尚未注册绑定时才注册单例容器绑定：
 
 ```php
 $this->app->singletonIf(Transistor::class, function (Application $app) {
@@ -212,7 +212,7 @@ $this->app->scoped(Transistor::class, function (Application $app) {
 });
 ```
 
-你可以使用 `scopedIf` 方法仅当给定类型尚未注册绑定时才注册作用域容器绑定：
+你可以使用 `scopedIf` 方法，仅当给定类型尚未注册绑定时才注册作用域容器绑定：
 
 ```php
 $this->app->scopedIf(Transistor::class, function (Application $app) {
@@ -362,7 +362,7 @@ $this->app->when([VideoController::class, UploadController::class])
 <a name="contextual-attributes"></a>
 ### 上下文属性
 
-由于上下文绑定常用于注入驱动器的实现或配置值，Laravel 提供了多种上下文绑定属性，允许你注入这些类型的值，而无需在服务提供者中手动定义上下文绑定。
+由于上下文绑定常用于注入驱动程序的实现或配置值，Laravel 提供了多种上下文绑定属性，允许你注入这些类型的值，而无需在服务提供者中手动定义上下文绑定。
 
 例如，`Storage` 属性可用于注入特定的[存储磁盘](/docs/{{version}}/filesystem)：
 
@@ -633,7 +633,7 @@ use App\Services\Transistor;
 $transistor = $this->app->make(Transistor::class);
 ```
 
-如果你类的某些依赖无法通过容器解析，你可以将它们作为关联数组传递给 `makeWith` 方法来注入。例如，我们可以手动传递 `Transistor` 服务所需的 `$id` 构造函数参数：
+如果你的类中有某些依赖无法通过容器解析，你可以将它们作为关联数组传递给 `makeWith` 方法来注入。例如，我们可以手动传递 `Transistor` 服务所需的 `$id` 构造函数参数：
 
 ```php
 use App\Services\Transistor;
@@ -660,7 +660,7 @@ $transistor = App::make(Transistor::class);
 $transistor = app(Transistor::class);
 ```
 
-如果你希望将 Laravel 容器实例本身注入到由容器解析的类中，你可以在该类的构造函数上类型提示 `Illuminate\Container\Container` 类：
+如果你希望将 Laravel 容器实例本身注入到由容器解析的类中，你可以在该类的构造函数中类型提示 `Illuminate\Container\Container` 类：
 
 ```php
 use Illuminate\Container\Container;
