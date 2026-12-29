@@ -10,7 +10,7 @@
     - [条件属性](#conditional-attributes)
     - [条件关系](#conditional-relationships)
     - [添加元数据](#adding-meta-data)
-    - [JSON:API 资源](#jsonapi-resources)
+- [JSON:API 资源](#jsonapi-resources)
     - [生成 JSON:API 资源](#generating-jsonapi-resources)
     - [定义属性](#defining-jsonapi-attributes)
     - [定义关系](#defining-jsonapi-relationships)
