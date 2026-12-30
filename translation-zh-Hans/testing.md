@@ -8,6 +8,7 @@
     - [测试覆盖率报告](#reporting-test-coverage)
     - [剖析测试](#profiling-tests)
 - [配置缓存](#configuration-caching)
+- [事件发现缓存](#event-discovery-caching)
 
 <a name="introduction"></a>
 ## 简介
@@ -278,3 +279,36 @@ class ConfigTest extends TestCase
     // ...
 }
 ```
+
+<a name="event-discovery-caching"></a>
+## 事件发现缓存
+
+为了避免在每次 Laravel 为测试启动应用程序时扫描应用程序的[事件发现](/docs/{{version}}/events#event-discovery)路径，你可以使用 `Illuminate\Foundation\Testing\WithCachedEvents` trait。使用此 trait 的测试会在同一测试进程内复用内存中已发现的监听器：
+
+```php tab=Pest
+<?php
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+
+pest()->use(WithCachedEvents::class);
+
+// ...
+```
+
+```php tab=PHPUnit
+<?php
+
+namespace Tests\Feature;
+
+use Illuminate\Foundation\Testing\WithCachedEvents;
+use Tests\TestCase;
+
+class EventTest extends TestCase
+{
+    use WithCachedEvents;
+
+    // ...
+}
+```
+
+如果你的测试依赖于不同的[动态发现的监听器](/docs/{{version}}/events#dynamic-event-discovery)，请不要在这些测试中使用该 trait，以便 Laravel 每次都发现它们的监听器。

@@ -167,7 +167,7 @@ php artisan folio:page "users/[...ids]"
 <a name="route-model-binding"></a>
 ## 路由模型绑定
 
-如果页面模板文件名中的通配符段与你应用程序中的某个 Eloquent 模型相对应，Folio 将自动利用 Laravel 的路由模型绑定功能，并尝试将解析后的模型实例注入到你的页面中：
+如果页面模板文件名中的某个通配符段与应用程序中的某个 Eloquent 模型相对应，Folio 将自动利用 Laravel 的路由模型绑定功能，并尝试将解析出的模型实例注入到你的页面中：
 
 ```shell
 php artisan folio:page "users/[User]"
