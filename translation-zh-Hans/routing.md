@@ -183,7 +183,7 @@ Route::view('/welcome', 'welcome', ['name' => 'Taylor']);
 <a name="listing-your-routes"></a>
 ### 列出你的路由
 
-`route:list` Artisan 命令可以轻松提供你的应用程序定义的所有路由的概览：
+`route:list` Artisan 命令可以轻松列出你的应用程序定义的所有路由：
 
 ```shell
 php artisan route:list

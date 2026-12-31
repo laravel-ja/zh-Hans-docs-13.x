@@ -586,7 +586,7 @@ Storage::putFile('photos', new File('/path/to/photo'), 'public');
 <a name="file-uploads"></a>
 ### 文件上传
 
-在 Web 应用程序中，存储文件最常见的用例之一就是存储用户上传的文件，例如照片和文档。Laravel 使用上传文件实例上的 `store` 方法让存储上传文件变得非常简单。调用 `store` 方法并传入你希望存储上传文件的路径：
+在 Web 应用程序中，存储文件的一个常见用途就是保存用户上传的文件，例如照片和文档。Laravel 使用上传文件实例上的 `store` 方法让存储上传文件变得非常简单。调用 `store` 方法并传入你希望存储上传文件的路径：
 
 ```php
 <?php

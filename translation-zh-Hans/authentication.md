@@ -59,7 +59,7 @@
 
 为 `App\Models\User` 模型构建数据库 schema 时，请确保密码列的长度至少为 60 个字符。当然，新的 Laravel 应用程序中包含的 `users` 表迁移已经创建了一个超过此长度的列。
 
-此外，你还应验证你的 `users`（或等效）表包含一个可为空的、长度为 100 个字符的字符串 `remember_token` 列。该列将用于存储选择“记住我”选项登录应用程序的用户的令牌。同样，新的 Laravel 应用程序中包含的默认 `users` 表迁移已经包含此列。
+此外，你还应验证你的 `users`（或等效）表包含一个可为空的、长度为 100 个字符的字符串 `remember_token` 列。该列将用于存储选择“记住我”选项登录应用的用户令牌。同样，新的 Laravel 应用程序中包含的默认 `users` 表迁移已经包含此列。
 
 <a name="ecosystem-overview"></a>
 ### 生态系统概览
@@ -232,7 +232,7 @@ Route::get('/flights', function () {
 <a name="login-throttling"></a>
 ### 登录节流
 
-如果你使用我们的[应用程序入门套件](/docs/{{version}}/starter-kits)之一，登录尝试将自动应用速率限制。默认情况下，如果用户在多次尝试后仍未提供正确的凭据，将在一分钟内无法登录。节流针对用户的用户名 / 电子邮件地址和 IP 地址的组合分别生效。
+如果你使用的是我们的某个[应用程序入门套件](/docs/{{version}}/starter-kits)，登录尝试将自动应用速率限制。默认情况下，如果用户在多次尝试后仍未提供正确的凭据，将在一分钟内无法登录。节流针对用户的用户名 / 电子邮件地址和 IP 地址的组合分别生效。
 
 > [!NOTE]
 > 如果你想对应用程序中的其他路由进行速率限制，请查阅[速率限制文档](/docs/{{version}}/routing#rate-limiting)。
@@ -581,12 +581,12 @@ Route::post('/confirm-password', function (Request $request) {
 })->middleware(['auth', 'throttle:6,1']);
 ```
 
-在继续之前，让我们更详细地检查此路由。首先，确定请求的 `password` 字段确实与已认证用户的密码匹配。如果密码有效，我们需要告知 Laravel 的会话该用户已确认其密码。`passwordConfirmed` 方法将在用户的会话中设置一个时间戳，Laravel 可以使用该时间戳来确定用户上次确认密码的时间。最后，我们可以将用户重定向到其预期目的地。
+在继续之前，我们详细看一下这个路由。首先，确定请求的 `password` 字段确实与已认证用户的密码匹配。如果密码有效，我们需要告知 Laravel 的会话该用户已确认其密码。`passwordConfirmed` 方法将在用户的会话中设置一个时间戳，Laravel 可以使用该时间戳来确定用户上次确认密码的时间。最后，我们可以将用户重定向到其预期目的地。
 
 <a name="password-confirmation-protecting-routes"></a>
 ### 保护路由
 
-你应确保任何需要最近确认过密码才能执行的操作所对应的路由都分配了 `password.confirm` 中间件。该中间件包含在 Laravel 的默认安装中，会自动将用户的预期目的地存储在会话中，以便用户在确认密码后可以被重定向到该位置。在将用户的预期目的地存储在会话中后，该中间件会将用户重定向到 `password.confirm` [命名路由](/docs/{{version}}/routing#named-routes)：
+你应确保任何需要最近确认过密码才能执行的操作所对应的路由都分配了 `password.confirm` 中间件。该中间件包含在 Laravel 的默认安装中，会自动将用户的预期目的地存储在会话中，以便用户在确认密码后被重定向到该位置。在将用户的预期目的地存储在会话中后，该中间件会将用户重定向到 `password.confirm` [命名路由](/docs/{{version}}/routing#named-routes)：
 
 ```php
 Route::get('/settings', function () {
@@ -742,7 +742,7 @@ class AppServiceProvider extends ServiceProvider
 
 `Illuminate\Contracts\Auth\UserProvider` 实现负责从持久化存储系统（如 MySQL、MongoDB 等）中获取 `Illuminate\Contracts\Auth\Authenticatable` 实现。这两个接口使 Laravel 认证机制能够继续运行，无论用户数据如何存储，还是使用什么类型的类来表示已认证的用户：
 
-让我们来看一下 `Illuminate\Contracts\Auth\UserProvider` 契约：
+我们来看一下 `Illuminate\Contracts\Auth\UserProvider` 契约：
 
 ```php
 <?php

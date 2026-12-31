@@ -360,7 +360,7 @@ Context::forget(['first_key', 'second_key']);
 <a name="hidden-context"></a>
 ## 隐藏上下文
 
-上下文提供了存储“隐藏”数据的能力。这些隐藏信息不会被附加到日志中，也无法通过上文所述的获取数据方法访问。上下文提供了一组不同的方法来与隐藏上下文信息交互：
+上下文提供了存储“隐藏”数据的能力。这些隐藏信息不会附加到日志中，也无法通过上文所述的获取数据方法访问。上下文提供了一组不同的方法来与隐藏上下文信息交互：
 
 ```php
 use Illuminate\Support\Facades\Context;
@@ -422,7 +422,7 @@ public function boot(): void
 ```
 
 > [!NOTE]
-> 你不应在 `dehydrating` 回调中使用 `Context` 门面，因为这会更改当前进程的上下文。请确保只对传递给回调的仓储对象进行更改。
+> 你不应在 `dehydrating` 回调中使用 `Context` 门面，因为这会更改当前进程的上下文。请确保只修改传递给回调的仓储对象。
 
 <a name="hydrated"></a>
 ### 水合

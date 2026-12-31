@@ -446,7 +446,7 @@ php artisan vendor:publish --tag=public --force
 <a name="publishing-file-groups"></a>
 ## 发布文件组
 
-你可能希望将软件包的资源分组、分别发布。例如，你可能希望允许你的用户发布你的软件包的配置文件，而不必被迫发布你的软件包的资源。你可以在从软件包的服务提供者调用 `publishes` 方法时为它们“打标签”来实现这一点。例如，让我们使用标签在软件包服务提供者的 `boot` 方法中为 `courier` 软件包定义两个发布组（`courier-config` 和 `courier-migrations`）：
+你可能希望将软件包的资源分组、分别发布。例如，你可能希望允许用户只发布软件包的配置文件，而不必发布软件包的资源。你可以在从软件包的服务提供者调用 `publishes` 方法时为它们“打标签”来实现这一点。例如，让我们使用标签在软件包服务提供者的 `boot` 方法中为 `courier` 软件包定义两个发布组（`courier-config` 和 `courier-migrations`）：
 
 ```php
 /**

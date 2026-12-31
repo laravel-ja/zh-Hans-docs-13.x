@@ -255,7 +255,7 @@ class ProcessPodcast implements ShouldQueue
 }
 ```
 
-在这个例子中，请注意我们可以将 [Eloquent 模型](/docs/{{version}}/eloquent) 直接传入队列任务的构造函数。由于该任务使用了 `Queueable` trait，Eloquent 模型及其已加载的关联在任务处理时会优雅地被序列化和反序列化。
+在这个例子中，请注意我们可以将 [Eloquent 模型](/docs/{{version}}/eloquent) 直接传入队列任务的构造函数。由于该任务使用了 `Queueable` trait，Eloquent 模型及其已加载的关联在任务处理时会自动序列化和反序列化。
 
 如果你的队列任务在其构造函数中接受一个 Eloquent 模型，则只有该模型的标识符会被序列化到队列中。当任务实际被处理时，队列系统会自动从数据库中重新检索完整的模型实例及其已加载的关联。这种模型序列化方式允许向队列驱动发送更小的任务载荷。
 
@@ -1563,7 +1563,7 @@ Queue::forward([
 
 任务尝试是 Laravel 队列系统的核心概念，并为许多高级功能提供支持。虽然它们乍看之下可能令人困惑，但在修改默认配置之前理解它们的工作方式很重要。
 
-当任务被分发时，它会被推入队列。随后 worker 会取走它并尝试执行它。这就是一次任务尝试。
+任务被分发后会被推入队列，随后 worker 取走任务并尝试执行，这就是一次任务尝试。
 
 然而，一次尝试并不一定意味着任务的 `handle` 方法已被执行。尝试还可以通过以下几种方式被“消耗”：
 
@@ -1621,7 +1621,7 @@ public function tries(): int
 <a name="time-based-attempts"></a>
 #### 基于时间的尝试
 
-作为定义任务在失败前可被尝试多少次的一种替代方案，你可以定义任务不应再被尝试的时间。这允许任务在给定时间范围内被尝试任意次数。要定义任务不应再被尝试的时间，请在任务类中添加 `retryUntil` 方法。该方法应返回一个 `DateTime` 实例：
+如果不想定义任务在失败前可以被尝试多少次，你也可以定义任务不应再被尝试的时间。这允许任务在给定时间范围内被尝试任意次数。要定义任务不应再被尝试的时间，请在任务类中添加 `retryUntil` 方法。该方法应返回一个 `DateTime` 实例：
 
 ```php
 use DateTime;
@@ -1742,7 +1742,7 @@ use Illuminate\Foundation\Configuration\Exceptions;
 })
 ```
 
-如果你需要更精细地控制何时停止重试，可以向 `dontRetryWhen` 方法提供一个闭包。当闭包返回 `true` 时，任务将被标记为失败且不会被重试：
+如果你需要更精细地控制何时停止重试，可以向 `dontRetryWhen` 方法提供一个闭包。当闭包返回 `true` 时，任务会标记为失败，也不会再重试：
 
 ```php
 use App\Exceptions\PodcastProcessingException;
@@ -2582,7 +2582,7 @@ dispatch(function () use ($podcast) {
 <a name="the-queue-work-command"></a>
 ### `queue:work` 命令
 
-Laravel 包含一个 Artisan 命令，它会启动队列 worker 并在新任务被推入队列时处理这些任务。你可以使用 `queue:work` Artisan 命令运行 worker。请注意，一旦 `queue:work` 命令启动，它将持续运行，直到你手动停止它或关闭终端：
+Laravel 包含一个 Artisan 命令，它会启动队列 worker 并在新任务被推入队列时处理这些任务。你可以使用 `queue:work` Artisan 命令运行 worker。注意，一旦 `queue:work` 命令启动，它就会持续运行，直到你手动停止它或关闭终端：
 
 ```shell
 php artisan queue:work

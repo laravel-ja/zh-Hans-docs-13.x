@@ -778,7 +778,7 @@ useEcho(
 <a name="defining-broadcast-events"></a>
 ## 定义广播事件
 
-要告知 Laravel 某个事件应被广播，你必须在事件类上实现 `Illuminate\Contracts\Broadcasting\ShouldBroadcast` 接口。该接口已被导入到框架生成的所有事件类中，因此你可以轻松地将其添加到任何事件中。
+要告知 Laravel 某个事件应被广播，你必须在事件类上实现 `Illuminate\Contracts\Broadcasting\ShouldBroadcast` 接口。该接口已导入到框架生成的所有事件类中，因此你可以轻松地将其添加到任何事件中。
 
 `ShouldBroadcast` 接口要求你实现单个方法：`broadcastOn`。`broadcastOn` 方法应返回事件应广播到的一个频道或频道数组。这些频道应是 `Channel`、`PrivateChannel` 或 `PresenceChannel` 的实例。`Channel` 的实例表示任何用户都可以订阅的公共频道，而 `PrivateChannels` 和 `PresenceChannels` 表示需要[频道授权](#authorizing-channels)的私有频道：
 
@@ -860,7 +860,7 @@ public function broadcastAs(): string
 }
 ```
 
-然而，如果你希望对广播载荷进行更细粒度的控制，可以给事件添加一个 `broadcastWith` 方法。该方法应返回你希望作为事件载荷广播的数据数组：
+如果想更细粒度地控制广播载荷，可以给事件添加一个 `broadcastWith` 方法。该方法应返回你希望作为事件载荷广播的数据数组：
 
 ```php
 /**

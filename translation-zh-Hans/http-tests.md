@@ -2205,7 +2205,7 @@ $this->assertAuthenticatedAs($user, $guard = null);
 <a name="validation-assertions"></a>
 ## 验证断言
 
-Laravel 提供了两个主要的与验证相关的断言，可用于确保请求中提供的数据是有效的或无效的。
+Laravel 提供了两种主要的验证相关断言，可用于确保请求中提供的数据是有效的或无效的。
 
 <a name="validation-assert-valid"></a>
 #### assertValid

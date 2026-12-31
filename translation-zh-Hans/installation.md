@@ -96,7 +96,7 @@ Set-ExecutionPolicy Bypass -Scope Process -Force; [System.Net.ServicePointManage
 /bin/bash -c "$(curl -fsSL https://php.new/install/linux/8.5)"
 ```
 
-运行上述命令之一后，你应当重启终端会话。通过 `php.new` 安装 PHP 和 Composer 后，若想进行更新，可以在终端中重新运行该命令。
+运行上述任一命令后，你应当重启终端会话。通过 `php.new` 安装 PHP 和 Composer 后，若想进行更新，可以在终端中重新运行该命令。
 
 接下来，安装 [Laravel CLI](https://github.com/laravel/cli)，它用于创建新的 Laravel 应用程序并运行应用程序的命令：
 

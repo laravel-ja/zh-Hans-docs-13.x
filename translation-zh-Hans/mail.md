@@ -313,7 +313,7 @@ MAIL_MAILER=failover
 <a name="generating-mailables"></a>
 ## 生成 mailable
 
-构建 Laravel 应用程序时，你的应用程序发送的每种类型的电子邮件都由一个“mailable”类表示。这些类存储在 `app/Mail` 目录中。如果你的应用程序中没有看到此目录，不必担心，因为当你使用 `make:mail` Artisan 命令创建第一个 mailable 类时，它会自动生成：
+构建 Laravel 应用程序时，你的应用程序发送的每类邮件都由一个“mailable”类表示。这些类存储在 `app/Mail` 目录中。如果你的应用程序中没有看到此目录，不必担心，因为当你使用 `make:mail` Artisan 命令创建第一个 mailable 类时，它会自动生成：
 
 ```shell
 php artisan make:mail OrderShipped

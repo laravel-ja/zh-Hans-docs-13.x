@@ -80,7 +80,7 @@ public function boot(): void
 <a name="authorizing-actions-via-gates"></a>
 ### 授权操作
 
-要使用门禁授权操作，你应该使用 `Gate` 门面提供的 `allows` 或 `denies` 方法。请注意，你不需要将当前已认证的用户传递给这些方法。Laravel 会自动负责将用户传入门禁闭包。通常的做法是在应用程序的控制器中，在执行需要授权的操作之前调用门禁授权方法：
+要使用门禁授权操作，你应该使用 `Gate` 门面提供的 `allows` 或 `denies` 方法。你不需要把当前已认证的用户传给这些方法。Laravel 会自动负责将用户传入门禁闭包。通常的做法是在应用程序的控制器中，在执行需要授权的操作之前调用门禁授权方法：
 
 ```php
 <?php
@@ -367,7 +367,7 @@ class Order extends Model
 <a name="policy-methods"></a>
 ### 策略方法
 
-一旦策略类注册完成，你就可以为其授权的每个操作添加方法。例如，让我们在 `PostPolicy` 上定义一个 `update` 方法，用于判断给定的 `App\Models\User` 是否可以更新给定的 `App\Models\Post` 实例。
+一旦策略类注册完成，你就可以为其授权的每个操作添加方法。例如，我们在 `PostPolicy` 上定义一个 `update` 方法，用于判断给定的 `App\Models\User` 是否可以更新给定的 `App\Models\Post` 实例。
 
 `update` 方法将接收 `User` 和 `Post` 实例作为参数，并应返回 `true` 或 `false`，以指示该用户是否被授权更新给定的 `Post`。因此，在这个示例中，我们将验证用户的 `id` 是否与帖子上的 `user_id` 匹配：
 
@@ -831,7 +831,7 @@ public function update(Request $request, Post $post): RedirectResponse
 
 尽管授权必须始终在服务器端处理，但为前端应用程序提供授权数据以便正确渲染应用程序的 UI 通常会很方便。Laravel 没有定义向由 Inertia 驱动的前端公开授权信息所必需的约定。
 
-但是，如果你正在使用 Laravel 基于 Inertia 的[入门套件](/docs/{{version}}/starter-kits)之一，你的应用程序已经包含一个 `HandleInertiaRequests` 中间件。在该中间件的 `share` 方法中，你可以返回将提供给应用程序中所有 Inertia 页面的共享数据。这些共享数据可以作为定义用户授权信息的便捷位置：
+但是，如果你正在使用 Laravel 的某个基于 Inertia 的[入门套件](/docs/{{version}}/starter-kits)，你的应用程序已经包含一个 `HandleInertiaRequests` 中间件。在该中间件的 `share` 方法中，你可以返回将提供给应用程序中所有 Inertia 页面的共享数据。这些共享数据可以作为定义用户授权信息的便捷位置：
 
 ```php
 <?php

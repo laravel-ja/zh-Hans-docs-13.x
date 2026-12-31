@@ -1312,7 +1312,7 @@ $collection->get('email', function () {
 <a name="method-groupby"></a>
 #### `groupBy()` {.collection-method}
 
-`groupBy` 方法按给定键对集合的项进行分组：
+`groupBy` 方法按给定键给集合的项分组：
 
 ```php
 $collection = collect([
@@ -1507,7 +1507,7 @@ collect([1, 2, 3, 4, 5])->implode('-');
 // '1-2-3-4-5'
 ```
 
-如果你希望格式化被连接的值，可以向 `implode` 方法传递一个闭包：
+如果你希望格式化连接后的值，可以向 `implode` 方法传递一个闭包：
 
 ```php
 $collection->implode(function (array $item, int $key) {
@@ -2943,7 +2943,7 @@ $collection->sole();
 <a name="method-sort"></a>
 #### `sort()` {.collection-method}
 
-`sort` 方法对集合进行排序。排序后的集合保留原始数组键，因此在以下示例中，我们将使用 [values](#method-values) 方法将键重置为连续编号的索引：
+`sort` 方法会对集合排序。排序后的集合保留原始数组键，因此在以下示例中，我们将使用 [values](#method-values) 方法将键重置为连续编号的索引：
 
 ```php
 $collection = collect([5, 3, 1, 2, 4]);
@@ -3199,7 +3199,7 @@ $collection->all();
 // [1, 2, 4, 5]
 ```
 
-此外，你还可以传递第三个参数，其中包含用于替换从集合中移除的项的新项：
+你还可以传递第三个参数，其中包含用于替换从集合中移除的项的新项：
 
 ```php
 $collection = collect([1, 2, 3, 4, 5]);
@@ -3269,7 +3269,7 @@ $collection->sum('pages');
 // 1272
 ```
 
-此外，你可以传递自己的闭包来确定要对集合中的哪些值求和：
+你也可以传入自己的闭包，决定对集合中的哪些值求和：
 
 ```php
 $collection = collect([
@@ -3577,7 +3577,7 @@ $unique->values()->all();
 <a name="method-unless"></a>
 #### `unless()` {.collection-method}
 
-`unless` 方法将执行给定的回调，除非传递给该方法的第一个参数求值为 `true`。集合实例和传递给 `unless` 方法的第一个参数将被提供给闭包：
+`unless` 方法将执行给定的回调，除非传递给该方法的第一个参数求值为 `true`。集合实例和传递给 `unless` 方法的第一个参数会传给闭包：
 
 ```php
 $collection = collect([1, 2, 3]);
@@ -4421,7 +4421,7 @@ $array = $lazyCollection->take(3)->all();
 <a name="method-throttle"></a>
 #### `throttle()` {.collection-method}
 
-`throttle` 方法将对延迟集合进行节流，使每个值在指定的秒数后返回。当你与对传入请求进行速率限制的外部 API 交互时，此方法特别有用：
+`throttle` 方法会对延迟集合节流，使每个值在指定的秒数后返回。当你与对传入请求进行速率限制的外部 API 交互时，此方法特别有用：
 
 ```php
 use App\Models\User;

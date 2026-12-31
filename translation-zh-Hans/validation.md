@@ -2164,7 +2164,7 @@ Validator::make($input, [
 此验证规则不会验证 MIME 类型与用户分配给文件的扩展名是否一致。例如，即使文件名为 `photo.txt`，`mimes:png` 验证规则也会认为包含有效 PNG 内容的文件是有效的 PNG 图像。如果你希望验证文件的用户分配扩展名，可以使用 [extensions](#rule-extensions) 规则。
 
 > [!WARNING]
-> 通过图像验证并不能阻止以 `.php` 扩展名存储的文件作为 PHP 被执行。以 GIF 或 JPEG 魔术字节开头的文件可以通过 `mimes:gif` 或 `mimes:jpg` 验证，同时包含 PHP 载荷。存储上传文件时，请始终使用系统生成的文件名（例如 `hashName()`），并配置你的 Web 服务器以禁止在存储目录内执行 PHP。
+> 通过图像验证并不能阻止以 `.php` 扩展名存储的文件作为 PHP 执行。以 GIF 或 JPEG 魔术字节开头的文件可以通过 `mimes:gif` 或 `mimes:jpg` 验证，同时包含 PHP 载荷。存储上传文件时，请始终使用系统生成的文件名（例如 `hashName()`），并配置你的 Web 服务器以禁止在存储目录内执行 PHP。
 
 <a name="rule-min"></a>
 #### min:_value_

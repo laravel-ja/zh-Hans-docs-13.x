@@ -669,7 +669,7 @@ use Laravel\Ai\Contracts\ConversationStore;
 $store = app(ConversationStore::class);
 ```
 
-消息使用游标按最新优先进行分页，并返回为 `StoredMessage` 实例，其中包含每条消息的 ID、时间戳、用量、元数据和附件：
+消息使用游标分页，最新的在前，并返回为 `StoredMessage` 实例，其中包含每条消息的 ID、时间戳、用量、元数据和附件：
 
 ```php
 $messages = $store->paginateConversationMessages($conversationId, perPage: 25);
@@ -1346,7 +1346,7 @@ public function tools(): iterable
 }
 ```
 
-被包装的工具不需要任何修改。服务提供者在它们与提示相关时会搜索并加载它们，之后智能体就可以像调用任何其他工具一样调用它们。
+包装后的工具不需要任何修改。只要工具与提示相关，服务提供者就会搜索并加载它们，之后智能体就可以像调用其他工具一样调用它们。
 
 使用 Anthropic 时，可以使用 `strategy` 参数来确定服务提供者应如何搜索被延迟的工具。支持的策略有 `regex`（默认）和 `bm25`：
 
@@ -2725,7 +2725,7 @@ $documents = Document::query()
 <a name="caching-embeddings"></a>
 ### 缓存嵌入
 
-嵌入生成可以被缓存，以避免对相同输入进行冗余的 API 调用。要启用缓存，请将 `ai.caching.embeddings.cache` 配置选项设置为 `true`：
+嵌入生成可以缓存，以避免对相同输入进行冗余的 API 调用。要启用缓存，请将 `ai.caching.embeddings.cache` 配置选项设置为 `true`：
 
 ```php
 'caching' => [
@@ -2837,7 +2837,7 @@ $reranked = $posts->rerank(
 > [!WARNING]
 > 分类目前属于实验性功能，其 API 可能会在 AI SDK 未来的小版本中发生变化。
 
-分类允许你针对给定的字符串或数据数组提出一组固定的问题，并为每个问题获得带概率的类型化答案，而不是自由格式的文本。这对于路由、审核和评分很有用，因为你需要将答案与阈值进行比较，或在测试中对其进行断言。
+分类允许你针对给定的字符串或数据数组提出一组固定的问题，并为每个问题获得带概率的类型化答案，而不是自由格式的文本。这对于路由、审核和评分很有用，因为你需要将答案与阈值进行比较，或在测试中对它断言。
 
 `Laravel\Ai\Classification` 类可用于对内容进行分类。每个问题都有一个键，相应的答案可以使用该键从响应中检索：
 
@@ -3405,7 +3405,7 @@ $response = (new FileAssistant)->prompt('Delete the invoice.');
 $response->hasPendingApprovals(); // true
 ```
 
-此外，你可以伪造包含推理的响应。伪造会发出推理事件，因此推理也会在流式运行中报告：
+你还可以伪造包含推理的响应。伪造会发出推理事件，因此推理也会在流式运行中报告：
 
 ```php
 use Laravel\Ai\Responses\AgentResponse;
@@ -3425,7 +3425,7 @@ $response->reasoning; // 'They asked about pricing.'
 
 > **注意：** 当对返回结构化输出的智能体调用 `Agent::fake()` 且未显式提供伪造输出时，Laravel 会自动生成与智能体定义的输出 schema 匹配的伪造数据。
 
-提示智能体后，你可以对收到的提示进行断言：
+提示智能体后，你可以断言收到的提示：
 
 ```php
 use Laravel\Ai\Prompts\AgentPrompt;

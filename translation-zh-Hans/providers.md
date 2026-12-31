@@ -153,7 +153,7 @@ public function boot(ResponseFactory $response): void
 <a name="registering-providers"></a>
 ## 注册服务提供者
 
-所有服务提供者都注册在 `bootstrap/providers.php` 配置文件中。该文件返回一个数组，其中包含你的应用程序的服务提供者的类名：
+所有服务提供者都注册在 `bootstrap/providers.php` 配置文件中。该文件返回一个数组，其中包含你的应用程序中各服务提供者的类名：
 
 ```php
 <?php

@@ -124,7 +124,7 @@ php artisan migrate
 composer require aws/aws-sdk-php
 ```
 
-此外，你应确保为 DynamoDB 缓存存储配置选项提供值。通常，`AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 等选项应在应用程序的 `.env` 配置文件中定义：
+你还需要为 DynamoDB 缓存存储的配置选项提供值。通常，`AWS_ACCESS_KEY_ID` 和 `AWS_SECRET_ACCESS_KEY` 等选项应在应用程序的 `.env` 配置文件中定义：
 
 ```php
 'dynamodb' => [

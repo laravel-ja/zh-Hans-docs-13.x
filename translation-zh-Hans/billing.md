@@ -353,7 +353,7 @@ Route::get('/checkout/success', function (Request $request) {
 
 要了解如何使用 Cashier 和 Stripe Checkout 销售订阅，我们来看一个简单的场景：一个订阅服务提供基本的月度（`price_basic_monthly`）和年度（`price_basic_yearly`）计划。这两个价格可以在我们的 Stripe 仪表盘中归入一个“Basic”产品（`pro_basic`）。此外，我们的订阅服务可能还提供一个 Expert 计划，标识为 `pro_expert`。
 
-首先，让我们了解客户如何订阅我们的服务。可以想象，客户可能会点击我们应用程序定价页面上 Basic 计划的“订阅”按钮。该按钮或链接应将用户引导到一个 Laravel 路由，该路由为所选计划创建 Stripe Checkout 会话：
+首先，我们来看客户如何订阅我们的服务。可以想象，客户可能会点击我们应用程序定价页面上 Basic 计划的“订阅”按钮。该按钮或链接应将用户引导到一个 Laravel 路由，该路由为所选计划创建 Stripe Checkout 会话：
 
 ```php
 use Illuminate\Http\Request;
@@ -1202,7 +1202,7 @@ if ($user->subscription('default')->ended()) {
 
 如果订阅在创建后需要二次支付操作，该订阅将被标记为 `incomplete`。订阅状态存储在 Cashier 的 `subscriptions` 数据库表的 `stripe_status` 列中。
 
-同样，如果在切换价格时需要二次支付操作，订阅将被标记为 `past_due`。当你的订阅处于这两种状态之一时，在客户确认支付之前，它不会处于活跃状态。可以使用可计费模型或订阅实例上的 `hasIncompletePayment` 方法来判断订阅是否有未完成的支付：
+同样，如果在切换价格时需要二次支付操作，订阅将被标记为 `past_due`。当你的订阅处于这两种状态中的任意一种时，在客户确认支付之前，它不会处于活跃状态。可以使用可计费模型或订阅实例上的 `hasIncompletePayment` 方法来判断订阅是否有未完成的支付：
 
 ```php
 if ($user->hasIncompletePayment('default')) {
@@ -2571,7 +2571,7 @@ $subscription->withPaymentConfirmationOptions([
 <a name="strong-customer-authentication"></a>
 ## 强客户认证
 
-如果你的企业或你的某个客户位于欧洲，你将需要遵守欧盟的强客户认证 (SCA) 法规。这些法规由欧盟于 2019 年 9 月实施，旨在防止支付欺诈。幸运的是，Stripe 和 Cashier 已为构建符合 SCA 的应用程序做好了准备。
+如果你的企业或某个客户位于欧洲，你将需要遵守欧盟的强客户认证 (SCA) 法规。这些法规由欧盟于 2019 年 9 月实施，旨在防止支付欺诈。幸运的是，Stripe 和 Cashier 已为构建符合 SCA 的应用程序做好了准备。
 
 > [!NOTE]
 > 在开始之前，请查阅 [Stripe 关于 PSD2 和 SCA 的指南](https://stripe.com/guides/strong-customer-authentication)以及他们[关于新 SCA API 的文档](https://stripe.com/docs/strong-customer-authentication)。

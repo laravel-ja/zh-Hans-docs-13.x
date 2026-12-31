@@ -577,7 +577,7 @@ $doesntContain = Str::doesntContain('This is name', 'MY', ignoreCase: true);
 <a name="method-deduplicate"></a>
 #### `Str::deduplicate()` {.collection-method}
 
-`Str::deduplicate` 方法将给定字符串中连续重复出现的某个字符替换为单个该字符。默认情况下，该方法对空格进行去重：
+`Str::deduplicate` 方法将给定字符串中连续重复出现的某个字符替换为单个该字符。默认情况下，该方法会去掉重复的空格：
 
 ```php
 use Illuminate\Support\Str;

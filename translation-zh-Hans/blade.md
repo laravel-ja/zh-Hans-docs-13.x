@@ -533,13 +533,13 @@ switch 语句可以使用 `@switch`、`@case`、`@break`、`@default` 和 `@ends
 </select>
 ```
 
-此外，`@disabled` 指令可用于指示给定元素是否应“禁用”：
+`@disabled` 指令可用于指示给定元素是否应“禁用”：
 
 ```blade
 <button type="submit" @disabled($errors->isNotEmpty())>Submit</button>
 ```
 
-另外，`@readonly` 指令可用于指示给定元素是否应“只读”：
+`@readonly` 指令可用于指示给定元素是否应“只读”：
 
 ```blade
 <input
@@ -550,7 +550,7 @@ switch 语句可以使用 `@switch`、`@case`、`@break`、`@default` 和 `@ends
 />
 ```
 
-此外，`@required` 指令可用于指示给定元素是否应“必填”：
+`@required` 指令可用于指示给定元素是否应“必填”：
 
 ```blade
 <input
@@ -987,7 +987,7 @@ Blade 将渲染以下 HTML：
 <a name="component-methods"></a>
 #### 组件方法
 
-除了公共变量可用于组件模板之外，组件上的任何公共方法都可以被调用。例如，假设有一个具有 `isSelected` 方法的组件：
+除了公共变量可用于组件模板之外，组件上的任何公共方法都可以调用。例如，假设有一个具有 `isSelected` 方法的组件：
 
 ```php
 /**
@@ -1725,7 +1725,7 @@ Route::get('/tasks', function () {
 
 布局也可以通过“模板继承”来创建。在引入[组件](#components)之前，这是构建应用程序的主要方式。
 
-首先，让我们看一个简单的示例。首先，我们将检查一个页面布局。由于大多数 Web 应用程序在各个页面上保持相同的总体布局，将此布局定义为单个 Blade 视图很方便：
+首先，我们来看一个简单的示例。首先，我们将检查一个页面布局。由于大多数 Web 应用程序在各个页面上保持相同的总体布局，将此布局定义为单个 Blade 视图很方便：
 
 ```blade
 <!-- resources/views/layouts/app.blade.php -->
@@ -1746,9 +1746,9 @@ Route::get('/tasks', function () {
 </html>
 ```
 
-如你所见，此文件包含典型的 HTML 标记。但是，请注意 `@section` 和 `@yield` 指令。`@section` 指令，顾名思义，定义了一段内容，而 `@yield` 指令用于显示给定 section 的内容。
+如你所见，此文件包含典型的 HTML 标记。不过要注意 `@section` 和 `@yield` 指令。`@section` 指令，顾名思义，定义了一段内容，而 `@yield` 指令用于显示给定 section 的内容。
 
-现在我们已经为我们的应用程序定义了一个布局，让我们定义一个继承该布局的子页面。
+现在我们已经为我们的应用程序定义了一个布局，我们再来定义一个继承该布局的子页面。
 
 <a name="extending-a-layout"></a>
 #### 扩展布局

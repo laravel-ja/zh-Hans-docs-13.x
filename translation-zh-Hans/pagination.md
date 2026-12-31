@@ -39,7 +39,7 @@
 <a name="paginating-query-builder-results"></a>
 ### 对查询构造器结果分页
 
-对项进行分页有几种方式。最简单的是使用[查询构造器](/docs/{{version}}/queries)或 [Eloquent 查询](/docs/{{version}}/eloquent)上的 `paginate` 方法。`paginate` 方法会根据用户当前查看的页面，自动设置查询的 “limit” 和 “offset”。默认情况下，当前页由 HTTP 请求上 `page` 查询字符串参数的值确定。Laravel 会自动检测这个值，并自动将其插入到分页器生成的链接中。
+分页的方式有好几种。最简单的是使用[查询构造器](/docs/{{version}}/queries)或 [Eloquent 查询](/docs/{{version}}/eloquent)上的 `paginate` 方法。`paginate` 方法会根据用户当前查看的页面，自动设置查询的 “limit” 和 “offset”。默认情况下，当前页由 HTTP 请求上 `page` 查询字符串参数的值确定。Laravel 会自动检测这个值，并自动将其插入到分页器生成的链接中。
 
 在这个示例中，传给 `paginate` 方法的唯一参数是你希望“每页”显示的项数。这里，我们指定每页显示 `15` 项：
 

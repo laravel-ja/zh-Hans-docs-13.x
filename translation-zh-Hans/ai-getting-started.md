@@ -27,7 +27,7 @@ Laravel 提供用于在应用程序中构建 AI 的第一方软件包，无论�
 
 当你希望用户在 Slack、Telegram、GitHub、Microsoft Teams 或你自己页面上的聊天小部件中与你的智能体聊天时，请添加 [Laravel Converse](/docs/{{version}}/converse)。Converse 是可选的，因此你可以在需要聊天集成时随时安装它。
 
-要让 ChatGPT 和 Claude 等 AI 客户端读取你应用程序的数据或代表你的用户执行操作，请添加 [Laravel MCP](/docs/{{version}}/mcp)。它让你可以将应用程序的某些部分暴露为工具、资源和提示，供 MCP 客户端调用。它还可以反向工作：你的智能体可以[连接到外部 MCP 服务器](/docs/{{version}}/mcp#client)，例如 GitHub 或 Linear，并使用这些服务器提供的工具。
+要让 ChatGPT 和 Claude 等 AI 客户端读取你应用程序的数据或代表你的用户执行操作，请添加 [Laravel MCP](/docs/{{version}}/mcp)。Laravel MCP 让你可以将应用程序的某些部分暴露为工具、资源和提示，供 MCP 客户端调用。它还可以反向工作：你的智能体可以[连接到外部 MCP 服务器](/docs/{{version}}/mcp#client)，例如 GitHub 或 Linear，并使用这些服务器提供的工具。
 
 <a name="building-a-new-agent"></a>
 ## 构建新的智能体

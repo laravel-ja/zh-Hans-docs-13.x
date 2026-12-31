@@ -2580,7 +2580,7 @@ $user->roles()->syncWithoutDetaching([1, 2, 3]);
 <a name="toggling-associations"></a>
 #### 切换关联
 
-多对多关系还提供了一个 `toggle` 方法，它“切换”给定关联模型 ID 的附加状态。如果给定 ID 当前已附加，它将被分离。同样，如果它当前已分离，它将被附加：
+多对多关系还提供了一个 `toggle` 方法，它“切换”给定关联模型 ID 的附加状态。如果给定 ID 当前已附加，就会分离。如果当前已分离，就会附加：
 
 ```php
 $user->roles()->toggle([1, 2, 3]);

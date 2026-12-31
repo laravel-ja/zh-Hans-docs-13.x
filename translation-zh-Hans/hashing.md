@@ -32,7 +32,7 @@ php artisan config:publish hashing
 <a name="hashing-passwords"></a>
 ### 哈希密码
 
-你可以通过调用 `Hash` 门面上的 `make` 方法对密码进行哈希：
+你可以通过调用 `Hash` 门面上的 `make` 方法哈希密码：
 
 ```php
 <?php

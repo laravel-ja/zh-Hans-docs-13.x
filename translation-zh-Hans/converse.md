@@ -1554,7 +1554,7 @@ Button::make('approve-refund')
     ->once();
 ```
 
-每个回调请求都会发送一个 JSON 主体，其中包含 `type`、`actionId`、`value`、`user`、`threadId`、`messageId` 和 `deliveryId`。`deliveryId` 的值同样会出现在 `Converse-Delivery` 标头中，并且在重试之间保持不变，以便你对投递进行去重。
+每个回调请求都会发送一个 JSON 主体，其中包含 `type`、`actionId`、`value`、`user`、`threadId`、`messageId` 和 `deliveryId`。`deliveryId` 的值同样会出现在 `Converse-Delivery` 标头中，并且在重试之间保持不变，以便你对投递去重。
 
 Converse 会将回调按钮缓存 30 天。在 `once` 按钮首次被点击后，或者按钮过期后，点击会作为普通的 `Action` 事件回退到你的机器人，因此 `handleAction` 应忽略它不期望的 action ID。
 

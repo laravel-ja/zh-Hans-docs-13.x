@@ -53,7 +53,7 @@ Agent Kit 遵循 Laravel 的[目录结构](/docs/{{version}}/structure)，针对
 - `app/Ai/Agents` 存放你的智能体。新应用程序初始包含一个 `Assistant` 智能体。
 - `app/Ai/Tools` 存放智能体可以调用的工具。Artisan 在你第一次运行 `make:tool` 时创建此目录。
 - `routes/bot.php` 注册将智能体连接到聊天平台的机器人。
-- `tests/Evals` 存放你的评估，它们会向智能体发送真实提示并对其回答进行评分。
+- `tests/Evals` 存放你的评估，它们会向智能体发送真实提示并对回答评分。
 
 </div>
 
@@ -306,7 +306,7 @@ php artisan converse:chat weather
 <a name="evaluating-the-agent"></a>
 ### 评估智能体
 
-由于智能体的措辞每次运行都不同，精确字符串断言很脆弱。评估会向智能体发送真实提示，并让模型对每个回答是否符合你描述的标准进行评分。Agent Kit 包含 [Pest](https://pestphp.com) 的评估插件，它提供 `toSatisfy` 预期。将 `tests/Evals/AssistantTest.php` 中的示例评估替换为针对天气智能体的测试：
+由于智能体的措辞每次运行都不同，精确字符串断言很脆弱。评估会向智能体发送真实提示，并让模型按你描述的标准给每个回答评分。Agent Kit 包含 [Pest](https://pestphp.com) 的评估插件，它提供 `toSatisfy` 预期。将 `tests/Evals/AssistantTest.php` 中的示例评估替换为针对天气智能体的测试：
 
 ```php
 <?php

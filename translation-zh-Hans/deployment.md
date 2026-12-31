@@ -245,7 +245,7 @@ Laravel 包含一个内置的健康检查路由，可用于监控应用的状态
 
 如果你希望获得一个为 Laravel 调优的全托管、自动扩缩容部署平台，请查看 [Laravel Cloud](https://cloud.laravel.com)。Laravel Cloud 是一个面向 Laravel 的健壮部署平台，提供托管计算资源、数据库、缓存和对象存储。
 
-在 Cloud 上启动你的 Laravel 应用，体验可扩展的简洁性。Laravel Cloud 由 Laravel 的创造者精心调优，可与框架无缝协作，让你可以像往常一样编写你的 Laravel 应用。
+在 Cloud 上启动你的 Laravel 应用，感受简洁而可扩展的体验。Laravel Cloud 由 Laravel 的创造者精心调优，可与框架无缝协作，让你可以像往常一样编写你的 Laravel 应用。
 
 <a name="laravel-forge"></a>
 #### Laravel Forge

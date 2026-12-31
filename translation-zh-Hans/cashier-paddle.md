@@ -1044,7 +1044,7 @@ $user->subscription()->noProrate()->updateQuantity(10);
 <a name="quantities-for-subscription-with-multiple-products"></a>
 #### 包含多个产品的订阅的数量
 
-如果你的订阅是[包含多个产品的订阅](#subscriptions-with-multiple-products)，应将你希望增加或减少数量的价格的 ID 作为第二个参数传递给增加 / 减少方法：
+如果你的订阅是[包含多个产品的订阅](#subscriptions-with-multiple-products)，应将你想要增减数量的价格 ID 作为第二个参数传递给增加 / 减少方法：
 
 ```php
 $user->subscription()->incrementQuantity(1, 'price_chat');

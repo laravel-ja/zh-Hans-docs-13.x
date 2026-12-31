@@ -48,7 +48,7 @@ composer require laravel/boost --dev
 php artisan boost:install
 ```
 
-`boost:install` 命令会为你在安装过程中选择的编程智能体生成相关的智能体指南和技能文件。如果 `CLAUDE.md` 或 `AGENTS.md` 之类的指南文件已经存在，Boost 只会替换其 `<laravel-boost-guidelines>` 块内部的内容，因此你在该块之外编写的任何内容都会被保留。
+`boost:install` 命令会为你在安装过程中选择的编程智能体生成相关的智能体指南和技能文件。如果 `CLAUDE.md` 或 `AGENTS.md` 之类的指南文件已经存在，Boost 只会替换其 `<laravel-boost-guidelines>` 块内部的内容，因此你在该块之外编写的任何内容都会保留下来。
 
 安装 Laravel Boost 后，你就可以开始使用 Cursor、Claude Code 或你选择的 AI 智能体进行编码了。
 
@@ -99,7 +99,7 @@ codex mcp add laravel-boost -- php "artisan" "boost:mcp"
 php artisan boost:update
 ```
 
-你还可以通过将其添加到 Composer 的 "post-update-cmd" 脚本中来自动执行此过程：
+你还可以通过将其添加到 Composer 的“post-update-cmd”脚本中来自动执行此过程：
 
 ```json
 {
@@ -244,7 +244,7 @@ $result = PackageName::featureTwo($param1, $param2);
 
 [Agent Skills](https://agentskills.io/home) 是轻量级、有针对性的知识模块，智能体在处理特定领域时可以按需激活。与预先加载的指南不同，技能允许仅在相关时才加载详细的模式和最佳实践，从而减少上下文膨胀并提高 AI 生成代码的相关性。
 
-当你运行 `boost:install` 并选择技能作为功能时，技能会根据 `composer.json` 中检测到的包自动安装。例如，如果你的项目包含 `livewire/livewire`，将自动安装 `livewire-development` 技能。Boost 附带的技能（例如 `infer-conventions`）无论你拥有哪些包都会被安装。
+当你运行 `boost:install` 并选择技能作为功能时，技能会根据 `composer.json` 中检测到的包自动安装。例如，如果你的项目包含 `livewire/livewire`，将自动安装 `livewire-development` 技能。Boost 附带的技能（例如 `infer-conventions`）无论你拥有哪些包都会安装。
 
 <a name="available-skills"></a>
 ### 可用的技能
@@ -370,7 +370,7 @@ current tenant's query scope. Extending Laravel's base controller directly will 
 data across tenants.
 ```
 
-此外，Boost 维护一个 `.ai/rules/index.md` 文件，它将 glob 映射到其规则文件。智能体会按照指示在规划或编辑任何文件之前查阅此索引，因此规则仅在相关时才会被加载：
+此外，Boost 维护一个 `.ai/rules/index.md` 文件，它将 glob 映射到其规则文件。智能体会按照指示在规划或编辑任何文件之前查阅此索引，因此规则只在相关时才会加载：
 
 ```markdown
 # Project Rules Index
@@ -410,7 +410,7 @@ Use the infer-conventions skill
 
 该技能会按照 Laravel 约定维度的清单扫描你的应用程序，包括验证、控制器、授权、模型、架构、测试、前端、数据库和控制台，随后还会进行一次开放式遍历，寻找诸如基类、共享 trait 和模块布局等模式。
 
-该技能记录的是你的代码实际做了什么，而不是它应该做什么。它只记录有充分支持的非默认约定，跳过框架默认值以及 Pint 或 Rector 已经强制执行的任何内容，并且对于真正混合的模式会报告出来而不是记录下来。在编写任何规则之前，该技能会呈现它发现的每个约定及其支持证据，供你批准。如果你希望该技能在未经确认的情况下记录所有发现的约定，可以告诉它 "yolo"。
+该技能记录的是你的代码实际做了什么，而不是它应该做什么。该技能只记录有充分支持的非默认约定，跳过框架默认值以及 Pint 或 Rector 已经强制执行的任何内容，并且对于真正混合的模式会报告出来而不是记录下来。在编写任何规则之前，该技能会呈现它发现的每个约定及其支持证据，供你批准。如果你希望该技能在未经确认的情况下记录所有发现的约定，可以告诉它“yolo”。
 
 <a name="disabling-project-rules"></a>
 ### 禁用项目规则
