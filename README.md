@@ -54,8 +54,6 @@ PayPal 界面会以您的浏览器语言显示。旧的“Donate”按钮已不�
 
   在页面 <https://github.com/laravel-ja/zh-Hans-docs-13.x/issues> 点击“New issue”并提交报告。
 
-> 内置于官方文档的第三方包文档（如 Cashier-mollie 等）既不在英文原文中，也不在本翻译仓库中。由于这些文档的用户较少，原则上不翻译 mollie 等第三方包的文档。
-
 #### 通过 Pull Request 报告
 
 * 只修改 translation-zh-Hans 文件夹中的简体中文 Markdown 翻译文件，不要修改其他文件。
