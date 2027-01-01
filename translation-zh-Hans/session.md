@@ -84,13 +84,13 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * 显示给定用户的个人资料
      */
     public function show(Request $request, string $id): View
     {
         $value = $request->session()->get('key');
 
-        // ...
+        // ……
 
         $user = $this->users->find($id);
 
@@ -119,7 +119,7 @@ Route::get('/home', function () {
     // Retrieve a piece of data from the session...
     $value = session('key');
 
-    // Specifying a default value...
+    // 指定默认值
     $value = session('key', 'default');
 
     // Store a piece of data in the session...
@@ -157,7 +157,7 @@ $data = $request->session()->except(['username', 'email']);
 
 ```php
 if ($request->session()->has('users')) {
-    // ...
+    // ……
 }
 ```
 
@@ -165,7 +165,7 @@ if ($request->session()->has('users')) {
 
 ```php
 if ($request->session()->exists('users')) {
-    // ...
+    // ……
 }
 ```
 
@@ -173,7 +173,7 @@ if ($request->session()->exists('users')) {
 
 ```php
 if ($request->session()->missing('users')) {
-    // ...
+    // ……
 }
 ```
 
@@ -252,7 +252,7 @@ $request->session()->now('status', 'Task was successful!');
 `forget` 方法将从会话中删除一项数据。如果要删除会话中的所有数据，可以使用 `flush` 方法：
 
 ```php
-// Forget a single key...
+// 忘记单个键
 $request->session()->forget('name');
 
 // Forget multiple keys...
@@ -309,11 +309,11 @@ $request->session()->cache()->put(
 
 ```php
 Route::post('/profile', function () {
-    // ...
+    // ……
 })->block($lockSeconds = 10, $waitSeconds = 10);
 
 Route::post('/order', function () {
-    // ...
+    // ……
 })->block($lockSeconds = 10, $waitSeconds = 10);
 ```
 
@@ -325,7 +325,7 @@ Route::post('/order', function () {
 
 ```php
 Route::post('/profile', function () {
-    // ...
+    // ……
 })->block();
 ```
 
@@ -386,20 +386,20 @@ use Illuminate\Support\ServiceProvider;
 class SessionServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 注册任何应用程序服务
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 引导任何应用程序服务
      */
     public function boot(): void
     {
         Session::extend('mongo', function (Application $app) {
-            // Return an implementation of SessionHandlerInterface...
+            // 返回 SessionHandlerInterface 的实现
             return new MongoSessionHandler;
         });
     }

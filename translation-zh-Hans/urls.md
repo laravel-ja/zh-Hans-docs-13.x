@@ -69,7 +69,7 @@ echo urldecode($url);
 如果没有向 `url` 辅助函数提供路径，则会返回一个 `Illuminate\Routing\UrlGenerator` 实例，让你可以访问有关当前 URL 的信息：
 
 ```php
-// Get the current URL without the query string...
+// 获取不带查询字符串的当前 URL
 echo url()->current();
 
 // Get the current URL including the query string...
@@ -90,7 +90,7 @@ echo URL::current();
 有时，了解用户来自的上一个 URL 会很有帮助。你可以通过 `url` 辅助函数的 `previous` 和 `previousPath` 方法访问上一个 URL：
 
 ```php
-// Get the full URL for the previous request...
+// 获取上一个请求的完整 URL
 echo url()->previous();
 
 // Get the path for the previous request...
@@ -105,7 +105,7 @@ use Illuminate\Http\Request;
 Route::post('/users', function (Request $request) {
     $previousUri = $request->session()->previousUri();
 
-    // ...
+    // ……
 });
 ```
 
@@ -122,7 +122,7 @@ $previousRoute = $request->session()->previousRoute();
 
 ```php
 Route::get('/post/{post}', function (Post $post) {
-    // ...
+    // ……
 })->name('post.show');
 ```
 
@@ -138,7 +138,7 @@ echo route('post.show', ['post' => 1]);
 
 ```php
 Route::get('/post/{post}/comment/{comment}', function (Post $post, Comment $comment) {
-    // ...
+    // ……
 })->name('comment.show');
 
 echo route('comment.show', ['post' => 1, 'comment' => 3]);
@@ -205,7 +205,7 @@ Route::get('/unsubscribe/{user}', function (Request $request) {
         abort(401);
     }
 
-    // ...
+    // ……
 })->name('unsubscribe');
 ```
 
@@ -221,7 +221,7 @@ if (! $request->hasValidSignatureWhileIgnoring(['page', 'order'])) {
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
-    // ...
+    // ……
 })->name('unsubscribe')->middleware('signed');
 ```
 
@@ -229,7 +229,7 @@ Route::post('/unsubscribe/{user}', function (Request $request) {
 
 ```php
 Route::post('/unsubscribe/{user}', function (Request $request) {
-    // ...
+    // ……
 })->name('unsubscribe')->middleware('signed:relative');
 ```
 
@@ -291,7 +291,7 @@ $uri = Uri::temporarySignedRoute('user.index', now()->plus(minutes: 5));
 $uri = Uri::action([UserController::class, 'index']);
 $uri = Uri::action(InvokableController::class);
 
-// Generate a URI instance from the current request URL...
+// 从当前请求 URL 生成 URI 实例
 $uri = $request->uri();
 
 // Generate a URI instance from the previous request URL...
@@ -319,7 +319,7 @@ $uri = Uri::of('https://example.com')
 
 ```php
 Route::get('/{locale}/posts', function () {
-    // ...
+    // ……
 })->name('post.index');
 ```
 
@@ -338,7 +338,7 @@ use Symfony\Component\HttpFoundation\Response;
 class SetDefaultLocaleForUrls
 {
     /**
-     * Handle an incoming request.
+     * 处理传入的请求
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */

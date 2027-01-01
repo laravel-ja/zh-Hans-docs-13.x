@@ -40,13 +40,13 @@ use Illuminate\Support\Facades\Response;
 
 Route::get('/users', function () {
     return Response::json([
-        // ...
+        // ……
     ]);
 });
 
 Route::get('/users', function () {
     return response()->json([
-        // ...
+        // ……
     ]);
 });
 ```
@@ -93,7 +93,7 @@ test('basic example', function () {
 use Illuminate\Support\Facades\Cache;
 
 /**
- * A basic functional test example.
+ * 一个基本的功能测试示例
  */
 public function test_basic_example(): void
 {
@@ -164,7 +164,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * 显示给定用户的个人资料
      */
     public function showProfile(string $id): View
     {
@@ -183,7 +183,7 @@ class UserController extends Controller
 class Cache extends Facade
 {
     /**
-     * Get the registered name of the component.
+     * 获取组件的注册名称
      */
     protected static function getFacadeAccessor(): string
     {

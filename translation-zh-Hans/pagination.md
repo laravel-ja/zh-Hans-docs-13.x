@@ -54,7 +54,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show all application users.
+     * 显示所有应用程序用户
      */
     public function index(): View
     {
@@ -190,7 +190,7 @@ Route::get('/users', function () {
 
     $users->withPath('/admin/users');
 
-    // ...
+    // ……
 });
 ```
 
@@ -207,7 +207,7 @@ Route::get('/users', function () {
 
     $users->appends(['sort' => 'votes']);
 
-    // ...
+    // ……
 });
 ```
 
@@ -326,7 +326,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 引导任何应用程序服务
      */
     public function boot(): void
     {
@@ -346,7 +346,7 @@ Laravel 包含使用 [Bootstrap CSS](https://getbootstrap.com/) 构建的分页�
 use Illuminate\Pagination\Paginator;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {

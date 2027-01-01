@@ -161,7 +161,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -232,7 +232,7 @@ class InvoicePaid extends Notification implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new notification instance.
+     * 创建新的通知实例
      */
     public function __construct()
     {
@@ -304,7 +304,7 @@ class InvoicePaid extends Notification implements ShouldQueue
 {
     use Queueable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -324,7 +324,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 {
     use Queueable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -334,7 +334,7 @@ class InvoicePaid extends Notification implements ShouldQueue, ShouldBeEncrypted
 use DateTime;
 
 /**
- * Calculate the number of seconds to wait before retrying the notification.
+ * 计算重试通知前等待的秒数
  */
 public function backoff(): int
 {
@@ -342,7 +342,7 @@ public function backoff(): int
 }
 
 /**
- * Determine the time at which the notification should timeout.
+ * 确定通知应超时的时间
  */
 public function retryUntil(): DateTime
 {
@@ -405,7 +405,7 @@ class InvoicePaid extends Notification implements ShouldQueue
     use Queueable;
 
     /**
-     * Create a new notification instance.
+     * 创建新的通知实例
      */
     public function __construct()
     {
@@ -445,7 +445,7 @@ public function shouldSend(object $notifiable, string $channel): bool
  */
 public function afterSending(object $notifiable, string $channel, mixed $response): void
 {
-    // ...
+    // ……
 }
 ```
 
@@ -558,7 +558,7 @@ public function toMail(object $notifiable): MailMessage
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -573,7 +573,7 @@ public function toMail(object $notifiable): MailMessage
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -619,7 +619,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * Route notifications for the mail channel.
+     * 为邮件通道路由通知
      *
      * @return  array<string, string>|string
      */
@@ -718,7 +718,7 @@ public function toMail(object $notifiable): MailMessage
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -740,7 +740,7 @@ public function toMail(object $notifiable): MailMessage
 use App\Mail\InvoicePaid as InvoicePaidMailable;
 
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): Mailable
 {
@@ -759,7 +759,7 @@ public function toMail(object $notifiable): Mailable
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -778,7 +778,7 @@ public function toMail(object $notifiable): MailMessage
 
 ```php
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -802,7 +802,7 @@ public function toMail(object $notifiable): MailMessage
 use Symfony\Component\Mime\Email;
 
 /**
- * Get the mail representation of the notification.
+ * 获取通知的邮件表示
  */
 public function toMail(object $notifiable): MailMessage
 {
@@ -1050,7 +1050,7 @@ public function databaseType(object $notifiable): string
 }
 
 /**
- * Get the initial value for the "read_at" column.
+ * 获取 "read_at" 列的初始值
  */
 public function initialDatabaseReadAtValue(): ?Carbon
 {
@@ -1320,7 +1320,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * The channels the user receives notification broadcasts on.
+     * 用户接收通知广播的频道
      */
     public function receivesBroadcastNotificationsOn(): string
     {
@@ -1443,7 +1443,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * Route notifications for the Vonage channel.
+     * 为 Vonage 频道路由通知
      */
     public function routeNotificationForVonage(Notification $notification): string
     {
@@ -1585,10 +1585,10 @@ public function toSlack(object $notifiable): SlackMessage
             $block->text('An invoice has been paid.');
         })
         ->actionsBlock(function (ActionsBlock $block) {
-             // ID defaults to "button_acknowledge_invoice"...
+             // ID 默认为 "button_acknowledge_invoice"
             $block->button('Acknowledge Invoice')->primary();
 
-            // Manually configure the ID...
+            // 手动配置 ID
             $block->button('Deny')->danger()->id('deny_invoice');
         });
 }
@@ -1671,7 +1671,7 @@ class User extends Authenticatable
     use Notifiable;
 
     /**
-     * Route notifications for the Slack channel.
+     * 为 Slack 频道路由通知
      */
     public function routeNotificationForSlack(Notification $notification): mixed
     {
@@ -1775,9 +1775,9 @@ use Illuminate\Support\Facades\Notification;
 test('orders can be shipped', function () {
     Notification::fake();
 
-    // Perform order shipping...
+    // 执行订单发货
 
-    // Assert that no notifications were sent...
+    // 断言未发送任何通知
     Notification::assertNothingSent();
 
     // Assert a notification was sent to the given users...
@@ -1816,9 +1816,9 @@ class ExampleTest extends TestCase
     {
         Notification::fake();
 
-        // Perform order shipping...
+        // 执行订单发货
 
-        // Assert that no notifications were sent...
+        // 断言未发送任何通知
         Notification::assertNothingSent();
 
         // Assert a notification was sent to the given users...
@@ -1901,7 +1901,7 @@ class CheckNotificationStatus
      */
     public function handle(NotificationSending $event): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -1947,7 +1947,7 @@ class LogNotification
      */
     public function handle(NotificationSent $event): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -1984,7 +1984,7 @@ use Illuminate\Notifications\Notification;
 class VoiceChannel
 {
     /**
-     * Send the given notification.
+     * 发送给定的通知
      */
     public function send(object $notifiable, Notification $notification): void
     {
@@ -2013,7 +2013,7 @@ class InvoicePaid extends Notification
     use Queueable;
 
     /**
-     * Get the notification channels.
+     * 获取通知频道
      */
     public function via(object $notifiable): string
     {
@@ -2021,11 +2021,11 @@ class InvoicePaid extends Notification
     }
 
     /**
-     * Get the voice representation of the notification.
+     * 获取通知的语音表示
      */
     public function toVoice(object $notifiable): VoiceMessage
     {
-        // ...
+        // ……
     }
 }
 ```

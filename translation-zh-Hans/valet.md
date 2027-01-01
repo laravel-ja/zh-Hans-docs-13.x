@@ -336,7 +336,7 @@ valet set-ngrok-token YOUR_TOKEN_HERE
 <?php
 
 return [
-    // Set $_SERVER['key'] to "value" for the laravel.test site...
+    // 将 laravel.test 站点的 $_SERVER['key'] 设置为 "value"
     'laravel' => [
         'key' => 'value',
     ],
@@ -453,7 +453,7 @@ use Valet\Drivers\LaravelValetDriver;
 class LocalValetDriver extends LaravelValetDriver
 {
     /**
-     * Determine if the driver serves the request.
+     * 确定驱动程序是否处理该请求
      */
     public function serves(string $sitePath, string $siteName, string $uri): bool
     {
@@ -461,7 +461,7 @@ class LocalValetDriver extends LaravelValetDriver
     }
 
     /**
-     * Get the fully resolved path to the application's front controller.
+     * 获取应用程序前端控制器的完全解析路径
      */
     public function frontControllerPath(string $sitePath, string $siteName, string $uri): string
     {

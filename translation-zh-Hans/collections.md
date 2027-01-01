@@ -929,7 +929,7 @@ $employees->duplicates('position');
 $collection = collect([1, 2, 3, 4]);
 
 $collection->each(function (int $item, int $key) {
-    // ...
+    // ……
 });
 ```
 
@@ -952,7 +952,7 @@ $collection->each(function (int $item, int $key) {
 $collection = collect([['John Doe', 35], ['Jane Doe', 33]]);
 
 $collection->eachSpread(function (string $name, int $age) {
-    // ...
+    // ……
 });
 ```
 
@@ -4381,7 +4381,7 @@ $lazyCollection->each(function (int $number) {
 
 // 1
 // 2
-// ...
+// ……
 // 58
 // 59
 ```
@@ -4405,7 +4405,7 @@ Invoice::pending()->cursor()
 `each` 方法会立即为集合中的每个项调用给定的回调，而 `tapEach` 方法只在项被逐一拉出列表时才调用给定的回调：
 
 ```php
-// Nothing has been dumped so far...
+// 目前尚未打印任何内容
 $lazyCollection = LazyCollection::times(INF)->tapEach(function (int $value) {
     dump($value);
 });
@@ -4430,7 +4430,7 @@ User::where('vip', true)
     ->cursor()
     ->throttle(seconds: 1)
     ->each(function (User $user) {
-        // Call external API...
+        // 调用外部 API
     });
 ```
 
@@ -4440,14 +4440,14 @@ User::where('vip', true)
 `remember` 方法返回一个新的延迟集合，它会记住已经枚举过的任何值，并且在后续的集合枚举中不会再次检索它们：
 
 ```php
-// No query has been executed yet...
+// 尚未执行任何查询
 $users = User::cursor()->remember();
 
 // The query is executed...
-// The first 5 users are hydrated from the database...
+// 前 5 个用户从数据库水合
 $users->take(5)->all();
 
-// First 5 users come from the collection's cache...
+// 前 5 个用户来自集合的缓存
 // The rest are hydrated from the database...
 $users->take(20)->all();
 ```

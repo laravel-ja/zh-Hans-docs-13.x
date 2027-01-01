@@ -171,7 +171,7 @@ Laravel 还提供了 `seeInOutput` 和 `seeInErrorOutput` 方法，它们提供�
 
 ```php
 if (Process::run('ls -la')->seeInOutput('laravel')) {
-    // ...
+    // ……
 }
 ```
 
@@ -201,7 +201,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 });
 
 if ($result->successful()) {
-    // ...
+    // ……
 }
 ```
 
@@ -232,7 +232,7 @@ $result = Process::pipe(function (Pipe $pipe) {
     $pipe->as('first')->command('cat example.txt');
     $pipe->as('second')->command('grep -i "laravel"');
 }, function (string $type, string $output, string $key) {
-    // ...
+    // ……
 });
 ```
 
@@ -245,7 +245,7 @@ $result = Process::pipe(function (Pipe $pipe) {
 $process = Process::timeout(120)->start('bash import.sh');
 
 while ($process->running()) {
-    // ...
+    // ……
 }
 
 $result = $process->wait();
@@ -256,7 +256,7 @@ $result = $process->wait();
 ```php
 $process = Process::timeout(120)->start('bash import.sh');
 
-// ...
+// ……
 
 $result = $process->wait();
 ```
@@ -325,7 +325,7 @@ $process = Process::timeout(120)->start('bash import.sh');
 while ($process->running()) {
     $process->ensureNotTimedOut();
 
-    // ...
+    // ……
 
     sleep(1);
 }
@@ -347,11 +347,11 @@ $pool = Process::pool(function (Pool $pool) {
     $pool->path(__DIR__)->command('bash import-2.sh');
     $pool->path(__DIR__)->command('bash import-3.sh');
 })->start(function (string $type, string $output, int $key) {
-    // ...
+    // ……
 });
 
 while ($pool->running()->isNotEmpty()) {
-    // ...
+    // ……
 }
 
 $results = $pool->wait();
@@ -388,7 +388,7 @@ $pool = Process::pool(function (Pool $pool) {
     $pool->as('second')->command('bash import-2.sh');
     $pool->as('third')->command('bash import-3.sh');
 })->start(function (string $type, string $output, string $key) {
-    // ...
+    // ……
 });
 
 $results = $pool->wait();
@@ -446,10 +446,10 @@ test('process is invoked', function () {
 
     $response = $this->get('/import');
 
-    // Simple process assertion...
+    // 简单的进程断言
     Process::assertRan('bash import.sh');
 
-    // Or, inspecting the process configuration...
+    // 或者，检查进程配置
     Process::assertRan(function (PendingProcess $process, ProcessResult $result) {
         return $process->command === 'bash import.sh' &&
                $process->timeout === 60;
@@ -475,10 +475,10 @@ class ExampleTest extends TestCase
 
         $response = $this->get('/import');
 
-        // Simple process assertion...
+        // 简单的进程断言
         Process::assertRan('bash import.sh');
 
-        // Or, inspecting the process configuration...
+        // 或者，检查进程配置
         Process::assertRan(function (PendingProcess $process, ProcessResult $result) {
             return $process->command === 'bash import.sh' &&
                    $process->timeout === 60;
@@ -679,9 +679,9 @@ Process::fake([
     'ls *' => 'Test output...',
 ]);
 
-// Fake response is returned...
+// 返回伪造响应
 Process::run('ls -la');
 
-// An exception is thrown...
+// 抛出异常
 Process::run('bash import.sh');
 ```

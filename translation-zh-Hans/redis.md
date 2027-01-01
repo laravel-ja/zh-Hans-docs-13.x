@@ -143,7 +143,7 @@ REDIS_PREFIX=laravel-staging-database-
         ],
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -159,10 +159,10 @@ REDIS_PREFIX=laravel-staging-database-
     'client' => env('REDIS_CLIENT', 'phpredis'),
 
     'clusters' => [
-        // ...
+        // ……
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -176,7 +176,7 @@ REDIS_PREFIX=laravel-staging-database-
 
     'client' => env('REDIS_CLIENT', 'predis'),
 
-    // ...
+    // ……
 ],
 ```
 
@@ -204,7 +204,7 @@ REDIS_PREFIX=laravel-staging-database-
 
     'client' => env('REDIS_CLIENT', 'phpredis'),
 
-    // ...
+    // ……
 ],
 ```
 
@@ -250,7 +250,7 @@ REDIS_PREFIX=laravel-staging-database-
 
 ```php
 'default' => [
-    // ...
+    // ……
     'command_retries' => env('REDIS_COMMAND_RETRIES', 0),
 ],
 ```
@@ -262,12 +262,12 @@ use Predis\Retry\Strategy\ExponentialBackoff;
 
 'default' => [
     'url' => env('REDIS_URL'),
-    // ...
+    // ……
     'retry' => [
         ExponentialBackoff::class => [
             env('REDIS_BACKOFF_BASE', 100),
             env('REDIS_BACKOFF_CAP', 1000),
-            true, // Enable jitter...
+            true, // 启用抖动
         ],
     ],
     'max_retries' => env('REDIS_MAX_RETRIES', 3),
@@ -281,7 +281,7 @@ use Predis\Retry\Strategy\NoBackoff;
 
 'clusters' => [
     'default' => [
-        // ...
+        // ……
     ],
 ],
 
@@ -323,7 +323,7 @@ PhpRedis 扩展也可以配置为使用多种序列化器和压缩算法。这�
         'compression' => Redis::COMPRESSION_LZ4,
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -347,7 +347,7 @@ use Illuminate\View\View;
 class UserController extends Controller
 {
     /**
-     * Show the profile for the given user.
+     * 显示给定用户的个人资料
      */
     public function show(string $id): View
     {
@@ -495,7 +495,7 @@ class RedisSubscribe extends Command
 use Illuminate\Support\Facades\Redis;
 
 Route::get('/publish', function () {
-    // ...
+    // ……
 
     Redis::publish('test-channel', json_encode([
         'name' => 'Adam Wathan'

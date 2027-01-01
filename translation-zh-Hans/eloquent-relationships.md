@@ -158,7 +158,7 @@ public function user(): BelongsTo
 
 ```php
 /**
- * Get the user that owns the phone.
+ * 获取拥有该电话的用户
  */
 public function user(): BelongsTo
 {
@@ -182,7 +182,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Post extends Model
 {
     /**
-     * Get the comments for the blog post.
+     * 获取博客文章的评论
      */
     public function comments(): HasMany
     {
@@ -201,7 +201,7 @@ use App\Models\Post;
 $comments = Post::find(1)->comments;
 
 foreach ($comments as $comment) {
-    // ...
+    // ……
 }
 ```
 
@@ -251,7 +251,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Post extends Model
 {
     /**
-     * Get the comments for the blog post.
+     * 获取博客文章的评论
      */
     public function comments(): HasMany
     {
@@ -286,7 +286,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Comment extends Model
 {
     /**
-     * Get the post that owns the comment.
+     * 获取拥有该评论的文章
      */
     public function post(): BelongsTo
     {
@@ -325,7 +325,7 @@ public function post(): BelongsTo
 
 ```php
 /**
- * Get the post that owns the comment.
+ * 获取拥有该评论的文章
  */
 public function post(): BelongsTo
 {
@@ -340,7 +340,7 @@ public function post(): BelongsTo
 
 ```php
 /**
- * Get the author of the post.
+ * 获取文章的作者
  */
 public function user(): BelongsTo
 {
@@ -352,7 +352,7 @@ public function user(): BelongsTo
 
 ```php
 /**
- * Get the author of the post.
+ * 获取文章的作者
  */
 public function user(): BelongsTo
 {
@@ -454,7 +454,7 @@ public function largestOrder(): HasOne
 
 ```php
 /**
- * Get the user's orders.
+ * 获取用户的订单
  */
 public function orders(): HasMany
 {
@@ -462,7 +462,7 @@ public function orders(): HasMany
 }
 
 /**
- * Get the user's largest order.
+ * 获取用户的最大订单
  */
 public function largestOrder(): HasOne
 {
@@ -537,7 +537,7 @@ use Illuminate\Database\Eloquent\Relations\HasOneThrough;
 class Mechanic extends Model
 {
     /**
-     * Get the car's owner.
+     * 获取汽车的所有者
      */
     public function carOwner(): HasOneThrough
     {
@@ -551,7 +551,7 @@ class Mechanic extends Model
 或者，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。例如，如果 `Mechanic` 模型有一个 `cars` 关系，而 `Car` 模型有一个 `owner` 关系，你可以这样定义连接技工和车主的“远程一对一”关系：
 
 ```php
-// String based syntax...
+// 基于字符串的语法
 return $this->through('cars')->has('owner');
 
 // Dynamic syntax...
@@ -567,14 +567,14 @@ return $this->throughCars()->hasOwner();
 class Mechanic extends Model
 {
     /**
-     * Get the car's owner.
+     * 获取汽车的所有者
      */
     public function carOwner(): HasOneThrough
     {
         return $this->hasOneThrough(
             Owner::class,
             Car::class,
-            'mechanic_id', // Foreign key on the cars table...
+            'mechanic_id', // cars 表上的外键
             'car_id', // Foreign key on the owners table...
             'id', // Local key on the mechanics table...
             'id' // Local key on the cars table...
@@ -586,7 +586,7 @@ class Mechanic extends Model
 或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对一”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
 
 ```php
-// String based syntax...
+// 基于字符串的语法
 return $this->through('cars')->has('owner');
 
 // Dynamic syntax...
@@ -627,7 +627,7 @@ use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 class Application extends Model
 {
     /**
-     * Get all of the deployments for the application.
+     * 获取应用的所有部署
      */
     public function deployments(): HasManyThrough
     {
@@ -641,7 +641,7 @@ class Application extends Model
 或者，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。例如，如果 `Application` 模型有一个 `environments` 关系，而 `Environment` 模型有一个 `deployments` 关系，你可以这样定义连接应用程序和部署的“远程一对多”关系：
 
 ```php
-// String based syntax...
+// 基于字符串的语法
 return $this->through('environments')->has('deployments');
 
 // Dynamic syntax...
@@ -663,7 +663,7 @@ class Application extends Model
         return $this->hasManyThrough(
             Deployment::class,
             Environment::class,
-            'application_id', // Foreign key on the environments table...
+            'application_id', // environments 表上的外键
             'environment_id', // Foreign key on the deployments table...
             'id', // Local key on the applications table...
             'id' // Local key on the environments table...
@@ -675,7 +675,7 @@ class Application extends Model
 或者，如前所述，如果关系涉及的所有模型上已经定义了相关关系，你可以通过调用 `through` 方法并提供这些关系的名称，以流畅的方式定义“远程一对多”关系。这种方法的优势在于可以重用现有关系上已定义的键约定：
 
 ```php
-// String based syntax...
+// 基于字符串的语法
 return $this->through('environments')->has('deployments');
 
 // Dynamic syntax...
@@ -698,7 +698,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class User extends Model
 {
     /**
-     * Get the user's posts.
+     * 获取用户的文章
      */
     public function posts(): HasMany
     {
@@ -706,7 +706,7 @@ class User extends Model
     }
 
     /**
-     * Get the user's featured posts.
+     * 获取用户的精选文章
      */
     public function featuredPosts(): HasMany
     {
@@ -800,7 +800,7 @@ use App\Models\User;
 $user = User::find(1);
 
 foreach ($user->roles as $role) {
-    // ...
+    // ……
 }
 ```
 
@@ -995,7 +995,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 
 class RoleUser extends Pivot
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1014,7 +1014,7 @@ use Illuminate\Database\Eloquent\Relations\Pivot;
 #[Table(incrementing: true)]
 class RoleUser extends Pivot
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1122,7 +1122,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 class Post extends Model
 {
     /**
-     * Get the post's image.
+     * 获取文章的图片
      */
     public function image(): MorphOne
     {
@@ -1136,7 +1136,7 @@ use Illuminate\Database\Eloquent\Relations\MorphOne;
 class User extends Model
 {
     /**
-     * Get the user's image.
+     * 获取用户的图片
      */
     public function image(): MorphOne
     {
@@ -1227,7 +1227,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class Comment extends Model
 {
     /**
-     * Get the parent commentable model (post or video).
+     * 获取父级可评论模型（文章或视频）
      */
     public function commentable(): MorphTo
     {
@@ -1241,7 +1241,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Post extends Model
 {
     /**
-     * Get all of the post's comments.
+     * 获取文章的所有评论
      */
     public function comments(): MorphMany
     {
@@ -1255,7 +1255,7 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 class Video extends Model
 {
     /**
-     * Get all of the video's comments.
+     * 获取视频的所有评论
      */
     public function comments(): MorphMany
     {
@@ -1275,7 +1275,7 @@ use App\Models\Post;
 $post = Post::find(1);
 
 foreach ($post->comments as $comment) {
-    // ...
+    // ……
 }
 ```
 
@@ -1425,7 +1425,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Post extends Model
 {
     /**
-     * Get all of the tags for the post.
+     * 获取文章的所有标签
      */
     public function tags(): MorphToMany
     {
@@ -1452,7 +1452,7 @@ use Illuminate\Database\Eloquent\Relations\MorphToMany;
 class Tag extends Model
 {
     /**
-     * Get all of the posts that are assigned this tag.
+     * 获取分配了此标签的所有文章
      */
     public function posts(): MorphToMany
     {
@@ -1460,7 +1460,7 @@ class Tag extends Model
     }
 
     /**
-     * Get all of the videos that are assigned this tag.
+     * 获取分配了此标签的所有视频
      */
     public function videos(): MorphToMany
     {
@@ -1480,7 +1480,7 @@ use App\Models\Post;
 $post = Post::find(1);
 
 foreach ($post->tags as $tag) {
-    // ...
+    // ……
 }
 ```
 
@@ -1492,11 +1492,11 @@ use App\Models\Tag;
 $tag = Tag::find(1);
 
 foreach ($tag->posts as $post) {
-    // ...
+    // ……
 }
 
 foreach ($tag->videos as $video) {
-    // ...
+    // ……
 }
 ```
 
@@ -1568,7 +1568,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class User extends Model
 {
     /**
-     * Get all of the posts for the user.
+     * 获取用户的所有文章
      */
     public function posts(): HasMany
     {
@@ -1641,7 +1641,7 @@ use App\Models\User;
 $user = User::find(1);
 
 foreach ($user->posts as $post) {
-    // ...
+    // ……
 }
 ```
 
@@ -1776,7 +1776,7 @@ use App\Models\Post;
 use App\Models\Video;
 use Illuminate\Database\Eloquent\Builder;
 
-// Retrieve comments associated to posts or videos with a title like code%...
+// 检索与标题类似 code% 的文章或视频关联的评论
 $comments = Comment::whereHasMorph(
     'commentable',
     [Post::class, Video::class],
@@ -2001,7 +2001,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Book extends Model
 {
     /**
-     * Get the author that wrote the book.
+     * 获取撰写该书的作者
      */
     public function author(): BelongsTo
     {
@@ -2085,7 +2085,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class ActivityFeed extends Model
 {
     /**
-     * Get the parent of the activity feed record.
+     * 获取活动流记录的父级
      */
     public function parentable(): MorphTo
     {
@@ -2139,14 +2139,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Book extends Model
 {
     /**
-     * The relationships that should always be loaded.
+     * 应始终加载的关系
      *
      * @var array
      */
     protected $with = ['author'];
 
     /**
-     * Get the author that wrote the book.
+     * 获取撰写该书的作者
      */
     public function author(): BelongsTo
     {
@@ -2154,7 +2154,7 @@ class Book extends Model
     }
 
     /**
-     * Get the genre of the book.
+     * 获取书籍的类型
      */
     public function genre(): BelongsTo
     {
@@ -2276,7 +2276,7 @@ use Illuminate\Database\Eloquent\Relations\MorphTo;
 class ActivityFeed extends Model
 {
     /**
-     * Get the parent of the activity feed record.
+     * 获取活动流记录的父级
      */
     public function parentable(): MorphTo
     {
@@ -2308,7 +2308,7 @@ $activities = ActivityFeed::with('parentable')
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -2353,7 +2353,7 @@ return $users->withRelationshipAutoloading();
 use Illuminate\Database\Eloquent\Model;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {

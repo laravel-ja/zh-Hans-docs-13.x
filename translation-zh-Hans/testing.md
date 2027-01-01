@@ -68,7 +68,7 @@ class LocationServiceTest extends TestCase
     #[UnitTest]
     public function test_get_state_returns_state_from_abbreviation(): void
     {
-        // This test runs without booting the application...
+        // 此测试在不启动应用程序的情况下运行
     }
 }
 ```
@@ -184,29 +184,29 @@ use PHPUnit\Framework\TestCase;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 引导任何应用程序服务
      */
     public function boot(): void
     {
         ParallelTesting::setUpProcess(function (int $token) {
-            // ...
+            // ……
         });
 
         ParallelTesting::setUpTestCase(function (int $token, TestCase $testCase) {
-            // ...
+            // ……
         });
 
-        // Executed when a test database is created...
+        // 在创建测试数据库时执行
         ParallelTesting::setUpTestDatabase(function (string $database, int $token) {
             Artisan::call('db:seed');
         });
 
         ParallelTesting::tearDownTestCase(function (int $token, TestCase $testCase) {
-            // ...
+            // ……
         });
 
         ParallelTesting::tearDownProcess(function (int $token) {
-            // ...
+            // ……
         });
     }
 }
@@ -261,7 +261,7 @@ use Illuminate\Foundation\Testing\WithCachedConfig;
 
 pest()->use(WithCachedConfig::class);
 
-// ...
+// ……
 ```
 
 ```php tab=PHPUnit
@@ -276,7 +276,7 @@ class ConfigTest extends TestCase
 {
     use WithCachedConfig;
 
-    // ...
+    // ……
 }
 ```
 
@@ -292,7 +292,7 @@ use Illuminate\Foundation\Testing\WithCachedEvents;
 
 pest()->use(WithCachedEvents::class);
 
-// ...
+// ……
 ```
 
 ```php tab=PHPUnit
@@ -307,7 +307,7 @@ class EventTest extends TestCase
 {
     use WithCachedEvents;
 
-    // ...
+    // ……
 }
 ```
 

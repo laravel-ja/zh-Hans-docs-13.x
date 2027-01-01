@@ -219,7 +219,7 @@ use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 
 /**
- * Register any application services.
+ * 注册任何应用程序服务
  */
 public function register(): void
 {
@@ -250,7 +250,7 @@ use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 
 /**
- * Register any application services.
+ * 注册任何应用程序服务
  */
 public function register(): void
 {
@@ -283,7 +283,7 @@ use Laravel\Telescope\IncomingEntry;
 use Laravel\Telescope\Telescope;
 
 /**
- * Register any application services.
+ * 注册任何应用程序服务
  */
 public function register(): void
 {
@@ -306,7 +306,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
 'watchers' => [
     Watchers\CacheWatcher::class => true,
     Watchers\CommandWatcher::class => true,
-    // ...
+    // ……
 ],
 ```
 
@@ -318,7 +318,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
         'enabled' => env('TELESCOPE_QUERY_WATCHER', true),
         'slow' => 100,
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -343,7 +343,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
         'enabled' => env('TELESCOPE_COMMAND_WATCHER', true),
         'ignore' => ['key:generate'],
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -373,7 +373,7 @@ Telescope 的“监视器”会在请求或控制台命令执行时收集应用�
         'enabled' => env('TELESCOPE_GATE_WATCHER', true),
         'ignore_abilities' => ['viewNova'],
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -401,7 +401,7 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
         'level' => 'debug',
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -421,7 +421,7 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
         'enabled' => env('TELESCOPE_MODEL_WATCHER', true),
         'events' => ['eloquent.created*', 'eloquent.updated*'],
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -434,7 +434,7 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
         'events' => ['eloquent.created*', 'eloquent.updated*'],
         'hydrations' => true,
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -454,7 +454,7 @@ HTTP 客户端监视器记录应用程序发出的 [HTTP 客户端请求](/docs/
         'enabled' => env('TELESCOPE_QUERY_WATCHER', true),
         'slow' => 50,
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -474,7 +474,7 @@ Redis 监视器记录应用程序执行的所有 [Redis](/docs/{{version}}/redis
         'enabled' => env('TELESCOPE_REQUEST_WATCHER', true),
         'size_limit' => env('TELESCOPE_RESPONSE_SIZE_LIMIT', 64),
     ],
-    // ...
+    // ……
 ],
 ```
 
@@ -502,7 +502,7 @@ use Laravel\Telescope\Telescope;
  */
 public function register(): void
 {
-    // ...
+    // ……
 
     Telescope::avatar(function (?string $id, ?string $email) {
         return ! is_null($id)

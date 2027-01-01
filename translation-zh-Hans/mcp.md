@@ -111,7 +111,7 @@ use Laravel\Mcp\Server;
 class WeatherServer extends Server
 {
     /**
-     * The tools registered with this MCP server.
+     * 注册到此 MCP 服务器的工具
      *
      * @var array<int, class-string<\Laravel\Mcp\Server\Tool>>
      */
@@ -192,7 +192,7 @@ use Laravel\Mcp\Server\Attributes\Cacheable;
 class WeatherServer extends Server
 {
     /**
-     * Get the cache hints for individual MCP methods.
+     * 获取各个 MCP 方法的缓存提示
      *
      * @return array<string, \Laravel\Mcp\Server\Attributes\Cacheable>
      */
@@ -213,7 +213,7 @@ class WeatherServer extends Server
 #[Cacheable(ttlMs: 300_000, scope: CacheScope::Public)]
 class WeatherGuidelinesResource extends Resource
 {
-    // ...
+    // ……
 }
 ```
 
@@ -239,7 +239,7 @@ use Laravel\Mcp\Server\Tool;
 class CurrentWeatherTool extends Tool
 {
     /**
-     * Handle the tool request.
+     * 处理工具请求
      */
     public function handle(Request $request): Response
     {
@@ -251,7 +251,7 @@ class CurrentWeatherTool extends Tool
     }
 
     /**
-     * Get the tool's input schema.
+     * 获取工具的输入 schema
      *
      * @return array<string, \Illuminate\JsonSchema\Types\Type>
      */
@@ -351,7 +351,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Title('Get Optimistic Weather Forecast')]
 class CurrentWeatherTool extends Tool
 {
-    // ...
+    // ……
 }
 ```
 
@@ -473,7 +473,7 @@ class CurrentWeatherTool extends Tool
             'units' => 'in:celsius,fahrenheit',
         ]);
 
-        // Fetch weather data using the validated arguments...
+        // 使用已验证的参数获取天气数据
     }
 }
 ```
@@ -506,13 +506,13 @@ use Laravel\Mcp\Server\Tool;
 class CurrentWeatherTool extends Tool
 {
     /**
-     * Create a new tool instance.
+     * 创建新的工具实例
      */
     public function __construct(
         protected WeatherRepository $weather,
     ) {}
 
-    // ...
+    // ……
 }
 ```
 
@@ -539,7 +539,7 @@ class CurrentWeatherTool extends Tool
 
         $forecast = $weather->getForecastFor($location);
 
-        // ...
+        // ……
     }
 }
 ```
@@ -614,7 +614,7 @@ use Laravel\Mcp\Server\Tool;
 class CurrentWeatherTool extends Tool
 {
     /**
-     * Determine if the tool should be registered.
+     * 确定是否应注册该工具
      */
     public function shouldRegister(Request $request): bool
     {
@@ -641,7 +641,7 @@ use Laravel\Mcp\Response;
  */
 public function handle(Request $request): Response
 {
-    // ...
+    // ……
 
     return Response::text('Weather Summary: Sunny, 72°F');
 }
@@ -691,7 +691,7 @@ use Laravel\Mcp\Response;
  */
 public function handle(Request $request): array
 {
-    // ...
+    // ……
 
     return [
         Response::text('Weather Summary: Sunny, 72°F'),
@@ -880,7 +880,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Title('Weather Assistant Prompt')]
 class DescribeWeatherPrompt extends Prompt
 {
-    // ...
+    // ……
 }
 ```
 
@@ -961,7 +961,7 @@ class DescribeWeatherPrompt extends Prompt
 
         $tone = $validated['tone'];
 
-        // Generate the prompt response using the given tone...
+        // 使用给定语气生成提示响应
     }
 }
 ```
@@ -992,7 +992,7 @@ use Laravel\Mcp\Server\Prompt;
 class DescribeWeatherPrompt extends Prompt
 {
     /**
-     * Create a new prompt instance.
+     * 创建新的提示实例
      */
     public function __construct(
         protected WeatherRepository $weather,
@@ -1023,7 +1023,7 @@ class DescribeWeatherPrompt extends Prompt
     {
         $isAvailable = $weather->isServiceAvailable();
 
-        // ...
+        // ……
     }
 }
 ```
@@ -1044,7 +1044,7 @@ use Laravel\Mcp\Server\Prompt;
 class CurrentWeatherPrompt extends Prompt
 {
     /**
-     * Determine if the prompt should be registered.
+     * 确定是否应注册该提示
      */
     public function shouldRegister(Request $request): bool
     {
@@ -1144,7 +1144,7 @@ use Laravel\Mcp\Server\Attributes\Title;
 #[Title('Weather API Documentation')]
 class WeatherGuidelinesResource extends Resource
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1199,14 +1199,14 @@ class UserFileResource extends Resource implements HasUriTemplate
     }
 
     /**
-     * Handle the resource request.
+     * 处理资源请求
      */
     public function handle(Request $request): Response
     {
         $userId = $request->get('userId');
         $fileId = $request->get('fileId');
 
-        // Fetch and return the file content...
+        // 获取并返回文件内容
 
         return Response::text($content);
     }
@@ -1251,13 +1251,13 @@ class UserProfileResource extends Resource implements HasUriTemplate
 
     public function handle(Request $request): Response
     {
-        // Access the extracted variable
+        // 访问提取的变量
         $userId = $request->get('userId');
 
         // Access the full URI if needed
         $uri = $request->uri();
 
-        // Fetch user profile...
+        // 获取用户资料
 
         return Response::text("Profile for user {$userId}");
     }
@@ -1314,7 +1314,7 @@ class WeatherGuidelinesResource extends Resource
      */
     public function handle(Request $request): Response
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -1335,13 +1335,13 @@ use Laravel\Mcp\Server\Resource;
 class WeatherGuidelinesResource extends Resource
 {
     /**
-     * Create a new resource instance.
+     * 创建新的资源实例
      */
     public function __construct(
         protected WeatherRepository $weather,
     ) {}
 
-    // ...
+    // ……
 }
 ```
 
@@ -1424,7 +1424,7 @@ use Laravel\Mcp\Server\Resource;
 class WeatherGuidelinesResource extends Resource
 {
     /**
-     * Determine if the resource should be registered.
+     * 确定是否应注册该资源
      */
     public function shouldRegister(Request $request): bool
     {
@@ -1451,7 +1451,7 @@ use Laravel\Mcp\Response;
  */
 public function handle(Request $request): Response
 {
-    // ...
+    // ……
 
     return Response::text($weatherData);
 }
@@ -1605,7 +1605,7 @@ use Laravel\Mcp\Server\Tool;
 class ShowWeatherDashboard extends Tool
 {
     /**
-     * Handle the tool request.
+     * 处理工具请求
      */
     public function handle(Request $request): Response
     {
@@ -1628,7 +1628,7 @@ use Laravel\Mcp\Server\Ui\Enums\Visibility;
 #[RendersApp(resource: WeatherDashboardApp::class, visibility: [Visibility::App])]
 class GetWeatherData extends Tool
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1651,7 +1651,7 @@ use Laravel\Mcp\Server\Ui\Enums\Permission;
 )]
 class WeatherDashboardApp extends AppResource
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1792,7 +1792,7 @@ use Laravel\Mcp\Response;
 use Laravel\Mcp\ResponseFactory;
 
 /**
- * Handle the tool request.
+ * 处理工具请求
  */
 public function handle(Request $request): ResponseFactory
 {
@@ -1816,7 +1816,7 @@ class CurrentWeatherTool extends Tool
         'author' => 'Weather Team',
     ];
 
-    // ...
+    // ……
 }
 ```
 
@@ -1833,7 +1833,7 @@ use Laravel\Mcp\Server\Attributes\Icon;
 #[Icon('mcp/server-dark.svg', theme: IconTheme::Dark)]
 class WeatherServer extends Server
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1884,7 +1884,7 @@ use Laravel\Mcp\Response;
 public function handle(Request $request): Response
 {
     if ($request->clientSupports('sampling.tools')) {
-        // ...
+        // ……
     }
 
     return Response::text('Done.');
@@ -1899,11 +1899,11 @@ public function handle(Request $request): Response
 use Laravel\Mcp\Enums\Extension;
 
 if ($request->clientSupportsExtension(Extension::Ui)) {
-    // ...
+    // ……
 }
 
 if ($request->clientSupportsExtension('io.modelcontextprotocol/tasks')) {
-    // ...
+    // ……
 }
 ```
 
@@ -1950,7 +1950,7 @@ php artisan vendor:publish --tag=mcp-views
 use Laravel\Passport\Passport;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -2035,7 +2035,7 @@ public function handle(Request $request): Response
         return Response::error('Permission denied.');
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -2256,8 +2256,8 @@ $result = Mcp::client('github')->callTool('list_issues', [
     'repo' => 'framework',
 ]);
 
-$result->text(); // The text content of the response...
-(string) $result; // Equivalent to calling text()...
+$result->text(); // 响应的文本内容
+(string) $result; // 等同于调用 text()
 $result->isError; // Whether the tool reported an error...
 $result->structuredContent;  // Structured content, if any...
 ```
@@ -2311,9 +2311,9 @@ $result = Mcp::client('github')->getPrompt('issue_to_fix_workflow', [
     'description' => 'The installation section has a typo.',
 ]);
 
-$result->text(); // The text content of the messages...
-(string) $result; // Equivalent to calling text()...
-$result->messages; // The raw messages returned by the prompt...
+$result->text(); // 消息的文本内容
+(string) $result; // 等同于调用 text()
+$result->messages; // 提示返回的原始消息
 $result->description; // The prompt description, if any...
 ```
 
@@ -2350,8 +2350,8 @@ use Laravel\Mcp\Facades\Mcp;
 
 $result = Mcp::client('github')->readResource('repo://laravel/framework/contents/README.md');
 
-$result->content(); // The content of the resource, decoding base64 blobs as needed...
-(string) $result; // Equivalent to calling content()...
+$result->content(); // 资源的内容，按需解码 base64 blob
+(string) $result; // 等同于调用 content()
 $result->mimeType(); // The MIME type of the resource, if any...
 $result->contents; // The raw contents returned by the resource...
 ```
@@ -2400,7 +2400,7 @@ test('tool', function () {
 
 ```php tab=PHPUnit
 /**
- * Test a tool.
+ * 测试工具
  */
 public function test_tool(): void
 {

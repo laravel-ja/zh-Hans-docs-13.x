@@ -128,7 +128,7 @@ public static function prepare(): void
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 
 /**
- * Create the RemoteWebDriver instance.
+ * 创建 RemoteWebDriver 实例
  */
 protected function driver(): RemoteWebDriver
 {
@@ -271,7 +271,7 @@ protected function beforeTruncatingDatabase(): void
 }
 
 /**
- * Perform any work that should take place after the database has finished truncating.
+ * 执行数据库完成截断后应进行的任何工作
  */
 protected function afterTruncatingDatabase(): void
 {
@@ -326,7 +326,7 @@ public static function prepare(): void
 use Facebook\WebDriver\Remote\RemoteWebDriver;
 
 /**
- * Create the RemoteWebDriver instance.
+ * 创建 RemoteWebDriver 实例
  */
 protected function driver(): RemoteWebDriver
 {
@@ -844,7 +844,7 @@ $browser->clickLink($linkText);
 
 ```php
 if ($browser->seeLink($linkText)) {
-    // ...
+    // ……
 }
 ```
 
@@ -903,7 +903,7 @@ use Laravel\Dusk\OperatingSystem;
 class DuskServiceProvider extends ServiceProvider
 {
     /**
-     * Register Dusk's browser macros.
+     * 注册 Dusk 的浏览器宏
      */
     public function boot(): void
     {
@@ -1203,7 +1203,7 @@ $browser->whenAvailable('.modal', function (Browser $modal) {
 `waitForText` 方法可用于等待直到给定文本显示在页面上：
 
 ```php
-// Wait a maximum of five seconds for the text...
+// 最多等待五秒以获取文本
 $browser->waitForText('Hello World');
 
 // Wait a maximum of one second for the text...
@@ -1226,7 +1226,7 @@ $browser->waitUntilMissingText('Hello World', 1);
 `waitForLink` 方法可用于等待直到给定链接文本显示在页面上：
 
 ```php
-// Wait a maximum of five seconds for the link...
+// 最多等待五秒以获取链接
 $browser->waitForLink('Create');
 
 // Wait a maximum of one second for the link...
@@ -1239,7 +1239,7 @@ $browser->waitForLink('Create', 1);
 `waitForInput` 方法可用于等待直到给定输入字段在页面上可见：
 
 ```php
-// Wait a maximum of five seconds for the input...
+// 最多等待五秒以获取输入
 $browser->waitForInput($field);
 
 // Wait a maximum of one second for the input...
@@ -1344,7 +1344,7 @@ $browser->waitForEvent('load', '.selector');
 // Wait until the document is scrolled...
 $browser->waitForEvent('scroll', 'document');
 
-// Wait a maximum of five seconds until the window is resized...
+// 最多等待五秒直到窗口调整大小
 $browser->waitForEvent('resize', 'window', 5);
 ```
 
@@ -2201,7 +2201,7 @@ test('vue', function () {
 
 ```php tab=PHPUnit
 /**
- * A basic Vue test example.
+ * 一个基本的 Vue 测试示例
  */
 public function test_vue(): void
 {
@@ -2372,7 +2372,7 @@ class Dashboard extends Page
     // Other page methods...
 
     /**
-     * Create a new playlist.
+     * 创建一个新的播放列表
      */
     public function createPlaylist(Browser $browser, string $name): void
     {
@@ -2420,7 +2420,7 @@ use Laravel\Dusk\Component as BaseComponent;
 class DatePicker extends BaseComponent
 {
     /**
-     * Get the root selector for the component.
+     * 获取组件的根选择器
      */
     public function selector(): string
     {
@@ -2428,7 +2428,7 @@ class DatePicker extends BaseComponent
     }
 
     /**
-     * Assert that the browser page contains the component.
+     * 断言浏览器页面包含该组件
      */
     public function assert(Browser $browser): void
     {
@@ -2436,7 +2436,7 @@ class DatePicker extends BaseComponent
     }
 
     /**
-     * Get the element shortcuts for the component.
+     * 获取该组件的元素快捷方式
      *
      * @return array<string, string>
      */
@@ -2451,7 +2451,7 @@ class DatePicker extends BaseComponent
     }
 
     /**
-     * Select the given date.
+     * 选择给定日期
      */
     public function selectDate(Browser $browser, int $year, int $month, int $day): void
     {
@@ -2651,7 +2651,7 @@ environment:
   php: 8.2
   node: 16
 
-# Include Chrome in the build environment
+# 在构建环境中包含 Chrome
 services:
   - dusk
 
@@ -2667,7 +2667,7 @@ pipeline:
       composer install --no-interaction --prefer-dist --optimize-autoloader
       php artisan key:generate
 
-      # Create a dusk env file, ensuring APP_URL uses BUILD_HOST
+      # 创建 dusk 环境文件，确保 APP_URL 使用 BUILD_HOST
       cp -v .env .env.dusk.ci
       sed -i "s@APP_URL=.*@APP_URL=http://$BUILD_HOST:8000@g" .env.dusk.ci
 

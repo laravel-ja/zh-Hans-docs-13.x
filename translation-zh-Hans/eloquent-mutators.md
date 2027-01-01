@@ -82,7 +82,7 @@ use App\Support\Address;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
- * Interact with the user's address.
+ * 与用户的地址进行交互
  */
 protected function address(): Attribute
 {
@@ -126,7 +126,7 @@ protected function hash(): Attribute
 
 ```php
 /**
- * Interact with the user's address.
+ * 与用户的地址进行交互
  */
 protected function address(): Attribute
 {
@@ -189,7 +189,7 @@ use App\Support\Address;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 
 /**
- * Interact with the user's address.
+ * 与用户的地址进行交互
  */
 protected function address(): Attribute
 {
@@ -254,7 +254,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 获取应进行类型转换的属性
      *
      * @return array<string, string>
      */
@@ -273,7 +273,7 @@ class User extends Model
 $user = App\Models\User::find(1);
 
 if ($user->is_admin) {
-    // ...
+    // ……
 }
 ```
 
@@ -305,7 +305,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 获取应进行类型转换的属性
      *
      * @return array<string, string>
      */
@@ -333,7 +333,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 获取应进行类型转换的属性
      *
      * @return array<string, string>
      */
@@ -469,7 +469,7 @@ use App\Collections\OptionCollection;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 /**
- * Get the attributes that should be cast.
+ * 获取应进行类型转换的属性
  *
  * @return array<string, string>
  */
@@ -488,7 +488,7 @@ use App\ValueObjects\Option;
 use Illuminate\Database\Eloquent\Casts\AsCollection;
 
 /**
- * Get the attributes that should be cast.
+ * 获取应进行类型转换的属性
  *
  * @return array<string, string>
  */
@@ -517,7 +517,7 @@ class Option implements Arrayable, JsonSerializable
     public bool $isLocked;
 
     /**
-     * Create a new Option instance.
+     * 创建新的 Option 实例
      */
     public function __construct(array $data)
     {
@@ -527,7 +527,7 @@ class Option implements Arrayable, JsonSerializable
     }
 
     /**
-     * Get the instance as an array.
+     * 以数组形式获取该实例
      *
      * @return array{name: string, data: string, is_locked: bool}
      */
@@ -541,7 +541,7 @@ class Option implements Arrayable, JsonSerializable
     }
 
     /**
-     * Specify the data which should be serialized to JSON.
+     * 指定应序列化为 JSON 的数据
      *
      * @return array{name: string, data: string, is_locked: bool}
      */
@@ -561,7 +561,7 @@ class Option implements Arrayable, JsonSerializable
 use Illuminate\Database\Eloquent\Casts\AsVector;
 
 /**
- * Get the attributes that should be cast.
+ * 获取应进行类型转换的属性
  *
  * @return array<string, string>
  */
@@ -584,7 +584,7 @@ protected function casts(): array
 use Illuminate\Database\Eloquent\Casts\AsBinary;
 
 /**
- * Get the attributes that should be cast.
+ * 获取应进行类型转换的属性
  *
  * @return array<string, string>
  */
@@ -636,7 +636,7 @@ protected function casts(): array
 
 ```php
 /**
- * Prepare a date for array / JSON serialization.
+ * 为数组 / JSON 序列化准备日期
  */
 protected function serializeDate(DateTimeInterface $date): string
 {
@@ -652,7 +652,7 @@ use Illuminate\Database\Eloquent\Attributes\Table;
 #[Table(dateFormat: 'U')]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -704,7 +704,7 @@ use App\Enums\ServerStatus;
 use Illuminate\Database\Eloquent\Casts\AsEnumCollection;
 
 /**
- * Get the attributes that should be cast.
+ * 获取应进行类型转换的属性
  *
  * @return array<string, string>
  */
@@ -778,7 +778,7 @@ use Illuminate\Database\Eloquent\Model;
 class AsJson implements CastsAttributes
 {
     /**
-     * Cast the given value.
+     * 转换给定值
      *
      * @param  array<string, mixed>  $attributes
      * @return array<string, mixed>
@@ -793,7 +793,7 @@ class AsJson implements CastsAttributes
     }
 
     /**
-     * Prepare the given value for storage.
+     * 为存储准备给定值
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -821,7 +821,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Get the attributes that should be cast.
+     * 获取应进行类型转换的属性
      *
      * @return array<string, string>
      */
@@ -854,7 +854,7 @@ use InvalidArgumentException;
 class AsAddress implements CastsAttributes
 {
     /**
-     * Cast the given value.
+     * 转换给定值
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -871,7 +871,7 @@ class AsAddress implements CastsAttributes
     }
 
     /**
-     * Prepare the given value for storage.
+     * 为存储准备给定值
      *
      * @param  array<string, mixed>  $attributes
      * @return array<string, string>
@@ -921,7 +921,7 @@ class AsAddress implements CastsAttributes
 {
     public bool $withoutObjectCaching = true;
 
-    // ...
+    // ……
 }
 ```
 
@@ -972,14 +972,14 @@ use Illuminate\Database\Eloquent\Model;
 class AsHash implements CastsInboundAttributes
 {
     /**
-     * Create a new cast class instance.
+     * 创建新的类型转换类实例
      */
     public function __construct(
         protected string|null $algorithm = null,
     ) {}
 
     /**
-     * Prepare the given value for storage.
+     * 为存储准备给定值
      *
      * @param  array<string, mixed>  $attributes
      */
@@ -1003,7 +1003,7 @@ class AsHash implements CastsInboundAttributes
 
 ```php
 /**
- * Get the attributes that should be cast.
+ * 获取应进行类型转换的属性
  *
  * @return array<string, string>
  */
@@ -1110,7 +1110,7 @@ use Illuminate\Contracts\Database\Eloquent\CastsAttributes;
 
 class Address implements Castable
 {
-    // ...
+    // ……
 
     /**
      * Get the caster class to use when casting from / to this cast target.

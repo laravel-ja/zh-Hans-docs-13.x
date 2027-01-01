@@ -72,7 +72,7 @@ class SendPodcastNotification
      */
     public function handle(PodcastProcessed $event): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -85,7 +85,7 @@ class SendPodcastNotification
  */
 public function handle(PodcastProcessed|PodcastPublished $event): void
 {
-    // ...
+    // ……
 }
 ```
 
@@ -131,11 +131,11 @@ class SendPodcastNotification implements ShouldBeDiscovered
      */
     public function handle(PodcastProcessed $event): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Determine if the listener should be discovered.
+     * 确定是否应发现监听器
      */
     public static function shouldBeDiscovered(): bool
     {
@@ -155,7 +155,7 @@ use App\Domain\Orders\Listeners\SendPodcastNotification;
 use Illuminate\Support\Facades\Event;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -182,12 +182,12 @@ use App\Events\PodcastProcessed;
 use Illuminate\Support\Facades\Event;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
     Event::listen(function (PodcastProcessed $event) {
-        // ...
+        // ……
     });
 }
 ```
@@ -203,12 +203,12 @@ use function Illuminate\Events\queueable;
 use Illuminate\Support\Facades\Event;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
     Event::listen(queueable(function (PodcastProcessed $event) {
-        // ...
+        // ……
     }));
 }
 ```
@@ -217,7 +217,7 @@ public function boot(): void
 
 ```php
 Event::listen(queueable(function (PodcastProcessed $event) {
-    // ...
+    // ……
 })->onConnection('redis')->onQueue('podcasts')->delay(now()->plus(seconds: 10)));
 ```
 
@@ -230,9 +230,9 @@ use Illuminate\Support\Facades\Event;
 use Throwable;
 
 Event::listen(queueable(function (PodcastProcessed $event) {
-    // ...
+    // ……
 })->catch(function (PodcastProcessed $event, Throwable $e) {
-    // The queued listener failed...
+    // 队列化的监听器失败
 }));
 ```
 
@@ -243,7 +243,7 @@ Event::listen(queueable(function (PodcastProcessed $event) {
 
 ```php
 Event::listen('event.*', function (string $eventName, array $data) {
-    // ...
+    // ……
 });
 ```
 
@@ -267,7 +267,7 @@ class OrderShipped
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
-     * Create a new event instance.
+     * 创建一个新的事件实例
      */
     public function __construct(
         public Order $order,
@@ -331,7 +331,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -358,7 +358,7 @@ use Illuminate\Queue\Attributes\Queue;
 #[Delay(60)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 如果你想在运行时定义监听器的队列连接、队列名称或延迟，可以在监听器上定义 `viaConnection`、`viaQueue` 或 `withDelay` 方法：
@@ -373,7 +373,7 @@ public function viaConnection(): string
 }
 
 /**
- * Get the name of the listener's queue.
+ * 获取监听器的队列名称
  */
 public function viaQueue(): string
 {
@@ -381,7 +381,7 @@ public function viaQueue(): string
 }
 
 /**
- * Get the number of seconds before the job should be processed.
+ * 获取任务处理前等待的秒数
  */
 public function withDelay(OrderShipped $event): int
 {
@@ -411,11 +411,11 @@ class RewardGiftCard implements ShouldQueue
      */
     public function handle(OrderCreated $event): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Determine whether the listener should be queued.
+     * 确定监听器是否应被队列化
      */
     public function shouldQueue(OrderCreated $event): bool
     {
@@ -443,7 +443,7 @@ class SendShipmentNotification implements ShouldQueue
     use InteractsWithQueue;
 
     /**
-     * Handle the event.
+     * 处理事件
      */
     public function handle(OrderShipped $event): void
     {
@@ -503,7 +503,7 @@ class SendShipmentNotification implements ShouldQueue
     }
 
     /**
-     * Get the middleware the listener should pass through.
+     * 获取监听器应通过的中间件
      *
      * @return array<int, object>
      */
@@ -530,7 +530,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class SendShipmentNotification implements ShouldQueue, ShouldBeEncrypted
 {
-    // ...
+    // ……
 }
 ```
 
@@ -555,7 +555,7 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 {
     public function __invoke(LicenseSaved $event): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -576,7 +576,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 {
     /**
-     * The number of seconds after which the listener's unique lock will be released.
+     * 监听器的唯一锁将在多少秒后释放
      *
      * @var int
      */
@@ -584,11 +584,11 @@ class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 
     public function __invoke(LicenseSaved $event): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Get the unique ID for the listener.
+     * 获取监听器的唯一 ID
      */
     public function uniqueId(LicenseSaved $event): string
     {
@@ -618,7 +618,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class AcquireProductKey implements ShouldQueue, ShouldBeUniqueUntilProcessing
 {
-    // ...
+    // ……
 }
 ```
 
@@ -638,10 +638,10 @@ use Illuminate\Support\Facades\Cache;
 
 class AcquireProductKey implements ShouldQueue, ShouldBeUnique
 {
-    // ...
+    // ……
 
     /**
-     * Get the cache driver for the unique listener lock.
+     * 获取唯一监听器锁的缓存驱动程序
      */
     public function uniqueVia(LicenseSaved $event): Repository
     {
@@ -671,15 +671,15 @@ use Illuminate\Queue\Attributes\DebounceFor;
 class UpdateProductSearchIndex implements ShouldQueue
 {
     /**
-     * Handle the event.
+     * 处理事件
      */
     public function handle(ProductUpdated $event): void
     {
-        // Update the product's search index...
+        // 更新产品的搜索索引
     }
 
     /**
-     * Get the debounce ID for the listener.
+     * 获取监听器的防抖 ID
      */
     public function debounceId(ProductUpdated $event): string
     {
@@ -696,7 +696,7 @@ class UpdateProductSearchIndex implements ShouldQueue
 #[DebounceFor(30, maxWait: 120)]
 class UpdateProductSearchIndex implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -737,19 +737,19 @@ class SendShipmentNotification implements ShouldQueue
     use InteractsWithQueue;
 
     /**
-     * Handle the event.
+     * 处理事件
      */
     public function handle(OrderShipped $event): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Handle a job failure.
+     * 处理任务失败
      */
     public function failed(OrderShipped $event, Throwable $exception): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -776,7 +776,7 @@ class SendShipmentNotification implements ShouldQueue
 {
     use InteractsWithQueue;
 
-    // ...
+    // ……
 }
 ```
 
@@ -804,7 +804,7 @@ use Illuminate\Queue\Attributes\RetryFor;
 #[RetryFor(minutes: 5)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -824,7 +824,7 @@ use Illuminate\Queue\Attributes\Backoff;
 #[Backoff(3)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -832,7 +832,7 @@ class SendShipmentNotification implements ShouldQueue
 
 ```php
 /**
- * Calculate the number of seconds to wait before retrying the queued listener.
+ * 计算重试队列化监听器前等待的秒数
  */
 public function backoff(OrderShipped $event): int
 {
@@ -844,7 +844,7 @@ public function backoff(OrderShipped $event): int
 
 ```php
 /**
- * Calculate the number of seconds to wait before retrying the queued listener.
+ * 计算重试队列化监听器前等待的秒数
  *
  * @return list<int>
  */
@@ -877,7 +877,7 @@ class SendShipmentNotification implements ShouldQueue
     use InteractsWithQueue;
 
     /**
-     * Handle the event.
+     * 处理事件
      */
     public function handle(OrderShipped $event): void
     {
@@ -905,7 +905,7 @@ use Illuminate\Queue\Attributes\Timeout;
 #[Timeout(120)]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -923,7 +923,7 @@ use Illuminate\Queue\Attributes\FailOnTimeout;
 #[FailOnTimeout]
 class SendShipmentNotification implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -951,7 +951,7 @@ class OrderShipmentController extends Controller
     {
         $order = Order::findOrFail($request->order_id);
 
-        // Order shipment logic...
+        // 订单发货逻辑
 
         OrderShipped::dispatch($order);
 
@@ -994,7 +994,7 @@ class OrderShipped implements ShouldDispatchAfterCommit
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
-     * Create a new event instance.
+     * 创建一个新的事件实例
      */
     public function __construct(
         public Order $order,
@@ -1065,7 +1065,7 @@ class UserEventSubscriber
     public function handleUserLogout(Logout $event): void {}
 
     /**
-     * Register the listeners for the subscriber.
+     * 为订阅者注册监听器
      */
     public function subscribe(Dispatcher $events): void
     {
@@ -1106,7 +1106,7 @@ class UserEventSubscriber
     public function handleUserLogout(Logout $event): void {}
 
     /**
-     * Register the listeners for the subscriber.
+     * 为订阅者注册监听器
      *
      * @return array<string, string>
      */
@@ -1137,7 +1137,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 引导任何应用程序服务
      */
     public function boot(): void
     {
@@ -1163,9 +1163,9 @@ use Illuminate\Support\Facades\Event;
 test('orders can be shipped', function () {
     Event::fake();
 
-    // Perform order shipping...
+    // 执行订单发货
 
-    // Assert that an event was dispatched...
+    // 断言事件已被分发
     Event::assertDispatched(OrderShipped::class);
 
     // Assert an event was dispatched twice...
@@ -1203,7 +1203,7 @@ class ExampleTest extends TestCase
 
         // Perform order shipping...
 
-        // Assert that an event was dispatched...
+        // 断言事件已被分发
         Event::assertDispatched(OrderShipped::class);
 
         // Assert an event was dispatched twice...
@@ -1266,14 +1266,14 @@ test('orders can be processed', function () {
 
     // Other events are dispatched as normal...
     $order->update([
-        // ...
+        // ……
     ]);
 });
 ```
 
 ```php tab=PHPUnit
 /**
- * Test order process.
+ * 测试订单流程
  */
 public function test_orders_can_be_processed(): void
 {
@@ -1287,7 +1287,7 @@ public function test_orders_can_be_processed(): void
 
     // Other events are dispatched as normal...
     $order->update([
-        // ...
+        // ……
     ]);
 }
 ```
@@ -1321,9 +1321,9 @@ test('orders can be processed', function () {
         return $order;
     });
 
-    // Events are dispatched as normal and observers will run...
+    // 事件会正常分发，观察者也会运行
     $order->update([
-        // ...
+        // ……
     ]);
 });
 ```
@@ -1353,9 +1353,9 @@ class ExampleTest extends TestCase
             return $order;
         });
 
-        // Events are dispatched as normal and observers will run...
+        // 事件会正常分发，观察者也会运行
         $order->update([
-            // ...
+            // ……
         ]);
     }
 }

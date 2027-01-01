@@ -96,7 +96,7 @@ class Assistant implements Agent, Conversational, HasTools
     }
 
     /**
-     * Get the tools available to the agent.
+     * 获取智能体可用的工具
      *
      * @return list<Agent|Tool|ProviderTool>
      */
@@ -160,7 +160,7 @@ use Stringable;
 class CurrentWeatherTool implements Tool
 {
     /**
-     * Get the description of the tool's purpose.
+     * 获取工具用途的描述
      */
     public function description(): Stringable|string
     {
@@ -168,7 +168,7 @@ class CurrentWeatherTool implements Tool
     }
 
     /**
-     * Execute the tool.
+     * 执行工具
      */
     public function handle(Request $request): Stringable|string
     {
@@ -193,7 +193,7 @@ class CurrentWeatherTool implements Tool
     }
 
     /**
-     * Get the tool's schema definition.
+     * 获取工具的 schema 定义
      */
     public function schema(JsonSchema $schema): array
     {

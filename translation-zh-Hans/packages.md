@@ -156,7 +156,7 @@ public function register(): void
 
 ```php
 /**
- * Bootstrap any package services.
+ * 引导任何软件包服务
  */
 public function boot(): void
 {
@@ -171,7 +171,7 @@ public function boot(): void
 
 ```php
 /**
- * Bootstrap any package services.
+ * 引导任何软件包服务
  */
 public function boot(): void
 {
@@ -206,7 +206,7 @@ echo trans('courier::messages.welcome');
 
 ```php
 /**
- * Bootstrap any package services.
+ * 引导任何软件包服务
  */
 public function boot(): void
 {
@@ -317,7 +317,7 @@ public function boot(): void
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * 引导软件包的服务
  */
 public function boot(): void
 {
@@ -370,7 +370,7 @@ use Courier\Console\Commands\InstallCommand;
 use Courier\Console\Commands\NetworkCommand;
 
 /**
- * Bootstrap any package services.
+ * 引导任何软件包服务
  */
 public function boot(): void
 {
@@ -390,7 +390,7 @@ Laravel 的[优化命令](/docs/{{version}}/deployment#optimization)会缓存应
 
 ```php
 /**
- * Bootstrap any package services.
+ * 引导任何软件包服务
  */
 public function boot(): void
 {

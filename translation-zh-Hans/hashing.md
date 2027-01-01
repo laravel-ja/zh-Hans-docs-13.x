@@ -50,7 +50,7 @@ class PasswordController extends Controller
      */
     public function update(Request $request): RedirectResponse
     {
-        // Validate the new password length...
+        // 验证新密码长度
 
         $request->user()->fill([
             'password' => Hash::make($request->newPassword)

@@ -107,7 +107,7 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Bootstrap any application services.
+     * 引导任何应用程序服务
      */
     public function boot(): void
     {
@@ -159,7 +159,7 @@ Hello, @{{ name }}.
 {{-- Blade template --}}
 @@if()
 
-<!-- HTML output -->
+<!-- HTML 输出-->
 @if()
 ```
 
@@ -238,7 +238,7 @@ Hello, @{{ name }}.
 
 ```blade
 @isset($records)
-    // $records is defined and is not null...
+    // $records 已定义且不为 null
 @endisset
 
 @empty($records)
@@ -280,7 +280,7 @@ Hello, @{{ name }}.
 
 ```blade
 @production
-    // Production specific content...
+    // 生产环境特定内容
 @endproduction
 ```
 
@@ -731,7 +731,7 @@ Blade 的 `@include` 指令允许你从另一个视图中包含 Blade 视图。�
 ```blade
 <!doctype html>
 <head>
-    {{-- ... --}}
+    {{-- …… --}}
 
     @fonts
     @vite('resources/js/app.js')
@@ -817,7 +817,7 @@ public function boot(): void
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * 引导软件包的服务
  */
 public function boot(): void
 {
@@ -907,7 +907,7 @@ use Illuminate\View\View;
 class Alert extends Component
 {
     /**
-     * Create the component instance.
+     * 创建组件实例
      */
     public function __construct(
         public string $type,
@@ -915,7 +915,7 @@ class Alert extends Component
     ) {}
 
     /**
-     * Get the view / contents that represent the component.
+     * 获取表示该组件的视图 / 内容
      */
     public function render(): View
     {
@@ -939,7 +939,7 @@ class Alert extends Component
 
 ```php
 /**
- * Create the component instance.
+ * 创建组件实例
  */
 public function __construct(
     public string $alertType,
@@ -961,7 +961,7 @@ public function __construct(
 {{-- Short attribute syntax... --}}
 <x-profile :$userId :$name />
 
-{{-- Is equivalent to... --}}
+{{-- 等价于--}}
 <x-profile :user-id="$userId" :name="$name" />
 ```
 
@@ -991,7 +991,7 @@ Blade 将渲染以下 HTML：
 
 ```php
 /**
- * Determine if the given option is the currently selected option.
+ * 确定给定选项是否为当前选中的选项
  */
 public function isSelected(string $option): bool
 {
@@ -1016,7 +1016,7 @@ public function isSelected(string $option): bool
 use App\Services\AlertCreator;
 
 /**
- * Create the component instance.
+ * 创建组件实例
  */
 public function __construct(
     public AlertCreator $creator,
@@ -1040,14 +1040,14 @@ use Illuminate\View\Component;
 class Alert extends Component
 {
     /**
-     * The properties / methods that should not be exposed to the component template.
+     * 不应暴露给组件模板的成员属性 / 方法
      *
      * @var array
      */
     protected $except = ['type'];
 
     /**
-     * Create the component instance.
+     * 创建组件实例
      */
     public function __construct(
         public string $type,
@@ -1482,7 +1482,7 @@ public function boot(): void
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap your package's services.
+ * 引导软件包的服务
  */
 public function boot(): void
 {
@@ -2017,15 +2017,15 @@ use Illuminate\Support\ServiceProvider;
 class AppServiceProvider extends ServiceProvider
 {
     /**
-     * Register any application services.
+     * 注册任何应用程序服务
      */
     public function register(): void
     {
-        // ...
+        // ……
     }
 
     /**
-     * Bootstrap any application services.
+     * 引导任何应用程序服务
      */
     public function boot(): void
     {
@@ -2057,7 +2057,7 @@ use Illuminate\Support\Facades\Blade;
 use Money\Money;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -2082,7 +2082,7 @@ Cost: {{ $money }}
 use Illuminate\Support\Facades\Blade;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {

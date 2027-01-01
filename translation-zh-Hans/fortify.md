@@ -133,7 +133,7 @@ php artisan migrate
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -141,7 +141,7 @@ public function boot(): void
         return view('auth.login');
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -165,7 +165,7 @@ use Illuminate\Support\Facades\Hash;
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -178,7 +178,7 @@ public function boot(): void
         }
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -344,7 +344,7 @@ $request->user()->twoFactorQrCodeSvg();
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -352,7 +352,7 @@ public function boot(): void
         return view('auth.two-factor-challenge');
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -381,7 +381,7 @@ Fortify 使用 WebAuthn 支持通行密钥认证。通行密钥允许用户使�
 use Laravel\Fortify\Features;
 
 'features' => [
-    // ...
+    // ……
     Features::passkeys([
         'confirmPassword' => true,
     ]),
@@ -542,7 +542,7 @@ Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -550,7 +550,7 @@ public function boot(): void
         return view('auth.register');
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -581,7 +581,7 @@ Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -589,7 +589,7 @@ public function boot(): void
         return view('auth.forgot-password');
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -628,7 +628,7 @@ use Laravel\Fortify\Fortify;
 use Illuminate\Http\Request;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -636,7 +636,7 @@ public function boot(): void
         return view('auth.reset-password', ['request' => $request]);
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -679,7 +679,7 @@ Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -687,7 +687,7 @@ public function boot(): void
         return view('auth.verify-email');
     });
 
-    // ...
+    // ……
 }
 ```
 
@@ -717,7 +717,7 @@ Fortify 将负责定义当用户被 Laravel 内置的 `verified` 中间件重定
 
 ```php
 Route::get('/dashboard', function () {
-    // ...
+    // ……
 })->middleware(['verified']);
 ```
 
@@ -734,7 +734,7 @@ Fortify 的所有视图渲染逻辑都可以使用 `Laravel\Fortify\Fortify` 类
 use Laravel\Fortify\Fortify;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -742,7 +742,7 @@ public function boot(): void
         return view('auth.confirm-password');
     });
 
-    // ...
+    // ……
 }
 ```
 

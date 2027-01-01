@@ -328,7 +328,7 @@ Lab::Anthropic;
 Lab::OpenAI;
 Lab::OpenAICompatible;
 Lab::Gemini;
-// ...
+// ……
 ```
 
 <a name="agents"></a>
@@ -378,7 +378,7 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
     }
 
     /**
-     * Get the list of messages comprising the conversation so far.
+     * 获取截至目前构成对话的消息列表
      */
     public function messages(): iterable
     {
@@ -393,7 +393,7 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
     }
 
     /**
-     * Get the tools available to the agent.
+     * 获取智能体可用的工具
      *
      * @return Tool[]
      */
@@ -405,7 +405,7 @@ class SalesCoach implements Agent, Conversational, HasTools, HasStructuredOutput
     }
 
     /**
-     * Get the agent's structured output schema definition.
+     * 获取智能体的结构化输出 schema 定义
      */
     public function schema(JsonSchema $schema): array
     {
@@ -735,7 +735,7 @@ class SalesCoach implements Agent, HasStructuredOutput
 {
     use Promptable;
 
-    // ...
+    // ……
 
     /**
      * Get the agent's structured output schema definition.
@@ -776,7 +776,7 @@ class SalesCoach implements Agent, HasStructuredOutput
 {
     use Promptable;
 
-    // ...
+    // ……
 
     /**
      * Get the agent's structured output schema definition.
@@ -904,7 +904,7 @@ Route::get('/coach', function () {
 $stream = (new SalesCoach)->stream('Analyze this sales transcript...');
 
 foreach ($stream as $event) {
-    // ...
+    // ……
 }
 ```
 
@@ -916,7 +916,7 @@ use Laravel\Ai\Responses\StreamedAgentResponse;
 (new SalesCoach)
     ->stream('Analyze this sales transcript...')
     ->then(function (StreamedAgentResponse $response) {
-        $response->reasoning; // '' unless the model returned reasoning text...
+        $response->reasoning; // 除非模型返回了推理文本，否则为 ''
         $response->meta->citations;
     });
 ```
@@ -1066,7 +1066,7 @@ Echo.channel('channel-name')
         // event.type, event.message...
     })
     .listen('.stream_failed', (event) => {
-        // ...
+        // ……
     });
 ```
 
@@ -1092,7 +1092,7 @@ class SearchAgent implements Agent, HasTools
 {
     use Promptable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -1112,10 +1112,10 @@ Route::post('/coach', function (Request $request) {
     (new SalesCoach)
         ->queue($request->input('transcript'))
         ->then(function (AgentResponse $response) {
-            // ...
+            // ……
         })
         ->catch(function (Throwable $e) {
-            // ...
+            // ……
         });
 
     return back();
@@ -1146,7 +1146,7 @@ use Stringable;
 class RandomNumberGenerator implements Tool
 {
     /**
-     * Get the description of the tool's purpose.
+     * 获取工具用途的描述
      */
     public function description(): Stringable|string
     {
@@ -1162,7 +1162,7 @@ class RandomNumberGenerator implements Tool
     }
 
     /**
-     * Get the tool's schema definition.
+     * 获取工具的 schema 定义
      */
     public function schema(JsonSchema $schema): array
     {
@@ -1246,7 +1246,7 @@ class SupportAgent implements Agent, HasTools
 {
     use Promptable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -1678,7 +1678,7 @@ class CustomerSupportAgent implements Agent, HasTools
     }
 
     /**
-     * Get the tools available to the agent.
+     * 获取智能体可用的工具
      *
      * @return Tool[]
      */
@@ -1710,14 +1710,14 @@ class RefundsAgent implements Agent, CanActAsTool, HasTools
     }
 
     /**
-     * Get the agent's tool description.
+     * 获取智能体的工具描述
      */
     public function description(): string
     {
         return 'Determine whether an order is eligible for a refund and explain the next step.';
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -1736,7 +1736,7 @@ foreach ($stream as $event) {
         continue;
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -1767,7 +1767,7 @@ class SalesCoach implements Agent, HasMiddleware
 {
     use Promptable;
 
-    // ...
+    // ……
 
     /**
      * Get the agent's middleware.
@@ -1888,7 +1888,7 @@ public function middleware(): array
         // Stop when the user has pressed the "stop" button...
         Stop::when(fn (PendingStep $step) => Cache::has("chat:{$this->user->id}:stopped")),
 
-        // Stop when the run has used at least 50,000 input tokens...
+        // 当运行已使用至少 50,000 个输入令牌时停止
         Stop::unless(fn (PendingStep $step) => $step->usage->inputTokens < 50_000),
     ];
 }
@@ -1978,7 +1978,7 @@ class SalesCoach implements Agent
 {
     use Promptable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -2003,7 +2003,7 @@ class ComplexReasoner implements Agent
 {
     use Promptable;
 
-    // Will use the most capable model (e.g., Opus)...
+    // 将使用能力最强的模型（例如 Opus）
 }
 ```
 
@@ -2029,7 +2029,7 @@ class SalesCoach implements Agent, HasProviderOptions
 {
     use Promptable;
 
-    // ...
+    // ……
 
     /**
      * Get provider-specific generation options.
@@ -2108,7 +2108,7 @@ class SalesCoach implements Agent
 {
     use Promptable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -2137,7 +2137,7 @@ class SalesCoach implements Agent
 {
     use Promptable;
 
-    // ...
+    // ……
 }
 ```
 
@@ -2172,7 +2172,7 @@ class DeleteFile implements Approvable, Tool
     use InteractsWithApprovals;
 
     /**
-     * Get the description of the tool's purpose.
+     * 获取工具用途的描述
      */
     public function description(): Stringable|string
     {
@@ -2180,7 +2180,7 @@ class DeleteFile implements Approvable, Tool
     }
 
     /**
-     * Execute the tool.
+     * 执行工具
      */
     public function handle(Request $request): Stringable|string
     {
@@ -2190,7 +2190,7 @@ class DeleteFile implements Approvable, Tool
     }
 
     /**
-     * Get the tool's schema definition.
+     * 获取工具的 schema 定义
      */
     public function schema(JsonSchema $schema): array
     {
@@ -2438,7 +2438,7 @@ Image::of('A donut sitting on the kitchen counter')
     ->then(function (ImageResponse $image) {
         $path = $image->store();
 
-        // ...
+        // ……
     });
 ```
 
@@ -2506,7 +2506,7 @@ Audio::of('I love coding with Laravel.')
     ->then(function (AudioResponse $audio) {
         $path = $audio->store();
 
-        // ...
+        // ……
     });
 ```
 
@@ -2542,7 +2542,7 @@ use Laravel\Ai\Responses\TranscriptionResponse;
 Transcription::fromStorage('audio.mp3')
     ->queue()
     ->then(function (TranscriptionResponse $transcript) {
-        // ...
+        // ……
     });
 ```
 
@@ -2733,7 +2733,7 @@ $documents = Document::query()
         'cache' => true,
         'store' => env('CACHE_STORE', 'database'),
         'individually' => true,
-        // ...
+        // ……
     ],
 ],
 ```
@@ -2761,7 +2761,7 @@ $response = Embeddings::for(['Napa Valley has great wine.'])
 `toEmbeddings` Stringable 方法也接受 `cache` 参数：
 
 ```php
-// Cache with default duration...
+// 使用默认时长缓存
 $embeddings = Str::of('Napa Valley has great wine.')->toEmbeddings(cache: true);
 
 // Cache for a specific duration...
@@ -2784,10 +2784,10 @@ $response = Reranking::of([
     'React is a JavaScript library for building user interfaces.',
 ])->rerank('PHP frameworks');
 
-// Access the top result...
+// 访问排名第一的结果
 $response->first()->document; // "Laravel is a PHP web application framework."
 $response->first()->score;    // 0.95
-$response->first()->index;    // 1 (original position)
+$response->first()->index;    // 1（原始位置）
 ```
 
 `limit` 方法可用于限制返回的结果数，而 `timeout` 方法可用于指定 HTTP 超时时间（秒），默认值为 30：
@@ -2809,10 +2809,10 @@ $response = Reranking::of($documents)
 $posts = Post::all()
     ->rerank('body', 'Laravel tutorials');
 
-// Rerank by multiple fields (sent as JSON)...
+// 按多个字段重排序（以 JSON 发送）
 $reranked = $posts->rerank(['title', 'body'], 'Laravel tutorials');
 
-// Rerank using a closure to build the document...
+// 使用闭包构建文档以进行重排序
 $reranked = $posts->rerank(
     fn ($post) => $post->title.': '.$post->body,
     'Laravel tutorials'
@@ -2942,7 +2942,7 @@ $result = Classification::of('Inspect the products in these photos.', [
 use Illuminate\Support\Str;
 
 if (Str::of($message)->decide('Is this spam?')) {
-    // ...
+    // ……
 }
 
 $spam = Str::of($message)->decide('Is this spam?', criteria: [
@@ -3360,7 +3360,7 @@ $response = (new SalesCoach)->prompt(
 ```php
 use App\Ai\Agents\SalesCoach;
 
-// Automatically generate a fixed response for every prompt...
+// 为每个提示自动生成固定响应
 SalesCoach::fake();
 
 // Provide a list of prompt responses...
@@ -3369,7 +3369,7 @@ SalesCoach::fake([
     'Second response',
 ]);
 
-// Dynamically handle prompt responses based on the incoming prompt...
+// 根据传入的提示动态处理提示响应
 SalesCoach::fake(function (string $prompt) {
     return 'Response for: '.$prompt;
 });
@@ -3417,7 +3417,7 @@ SalesCoach::fake([
 $response = (new SalesCoach)->stream('What does it cost?');
 
 foreach ($response as $event) {
-    // ...
+    // ……
 }
 
 $response->reasoning; // 'They asked about pricing.'
@@ -3493,7 +3493,7 @@ use Laravel\Ai\Image;
 use Laravel\Ai\Prompts\ImagePrompt;
 use Laravel\Ai\Prompts\QueuedImagePrompt;
 
-// Automatically generate a fixed response for every prompt...
+// 为每个提示自动生成固定响应
 Image::fake();
 
 // Provide a list of prompt responses...
@@ -3552,7 +3552,7 @@ use Laravel\Ai\Audio;
 use Laravel\Ai\Prompts\AudioPrompt;
 use Laravel\Ai\Prompts\QueuedAudioPrompt;
 
-// Automatically generate a fixed response for every prompt...
+// 为每个提示自动生成固定响应
 Audio::fake();
 
 // Provide a list of prompt responses...
@@ -3611,7 +3611,7 @@ use Laravel\Ai\Transcription;
 use Laravel\Ai\Prompts\TranscriptionPrompt;
 use Laravel\Ai\Prompts\QueuedTranscriptionPrompt;
 
-// Automatically generate a fixed response for every prompt...
+// 为每个提示自动生成固定响应
 Transcription::fake();
 
 // Provide a list of prompt responses...
@@ -3620,7 +3620,7 @@ Transcription::fake([
     'Second transcription text.',
 ]);
 
-// Dynamically handle prompt responses based on the incoming prompt...
+// 根据传入的提示动态处理提示响应
 Transcription::fake(function (TranscriptionPrompt $prompt) {
     return 'Transcribed text...';
 });
@@ -3673,13 +3673,13 @@ use Laravel\Ai\Prompts\QueuedEmbeddingsPrompt;
 // Automatically generate fake embeddings of the proper dimensions for every prompt...
 Embeddings::fake();
 
-// Provide a list of prompt responses...
+// 提供提示响应列表
 Embeddings::fake([
     [$firstEmbeddingVector],
     [$secondEmbeddingVector],
 ]);
 
-// Dynamically handle prompt responses based on the incoming prompt...
+// 根据传入的提示动态处理提示响应
 Embeddings::fake(function (EmbeddingsPrompt $prompt) {
     return array_map(
         fn () => Embeddings::fakeEmbedding($prompt->dimensions),
@@ -3735,7 +3735,7 @@ use Laravel\Ai\Responses\Data\RankedDocument;
 // Automatically generate a fake reranked responses...
 Reranking::fake();
 
-// Provide custom responses...
+// 提供自定义响应
 Reranking::fake([
     [
         new RankedDocument(index: 0, document: 'First', score: 0.95),
@@ -3772,7 +3772,7 @@ use Laravel\Ai\Responses\Data\ChoiceAnswer;
 // Automatically generate fake answers...
 Classification::fake();
 
-// Provide answers for specific questions...
+// 为特定问题提供答案
 Classification::fake([
     [
         'urgent' => new BooleanAnswer(0.94),
@@ -3784,7 +3784,7 @@ Classification::fake([
     ],
 ]);
 
-// Build answers from the prompt...
+// 根据提示构建答案
 Classification::fake(fn (ClassificationPrompt $prompt) => [
     'urgent' => new BooleanAnswer($prompt->contains('ASAP') ? 1.0 : 0.0),
 ]);
@@ -3828,7 +3828,7 @@ Document::fromString('Hello, Laravel!', mimeType: 'text/plain')
     ->as('hello.txt')
     ->put();
 
-// Make assertions...
+// 进行断言
 Files::assertStored(fn (StorableFile $file) =>
     (string) $file === 'Hello, Laravel!' &&
         $file->mimeType() === 'text/plain'

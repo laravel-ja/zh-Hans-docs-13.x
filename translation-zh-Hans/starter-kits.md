@@ -125,7 +125,7 @@ resources/js/
 ├── components/    # Reusable React components
 ├── hooks/         # React hooks
 ├── layouts/       # Application layouts
-├── lib/           # Utility functions and configuration
+├── lib/           # 实用函数和配置
 ├── pages/         # Page components
 └── types/         # TypeScript definitions
 ```
@@ -195,7 +195,7 @@ import AuthLayoutTemplate from '@/layouts/auth/auth-split-layout'; // [tl! add]
 resources/js/
 ├── components/    # Reusable Svelte components
 ├── layouts/       # Application layouts
-├── lib/           # Utility functions and configuration and Svelte rune modules
+├── lib/           # 实用函数、配置和 Svelte rune 模块
 ├── pages/         # Page components
 └── types/         # TypeScript definitions
 ```
@@ -262,7 +262,7 @@ resources/js/
 ├── components/    # Reusable Vue components
 ├── composables/   # Vue composables / hooks
 ├── layouts/       # Application layouts
-├── lib/           # Utility functions and configuration
+├── lib/           # 实用函数和配置
 ├── pages/         # Page components
 └── types/         # TypeScript definitions
 ```
@@ -333,7 +333,7 @@ resources/views
 ├── layouts               # Application layouts
 ├── pages                 # Livewire pages
 ├── partials              # Reusable Blade partials
-├── dashboard.blade.php   # Authenticated user dashboard
+├── dashboard.blade.php   # 已认证用户仪表板
 ├── welcome.blade.php     # Guest user welcome page
 ```
 
@@ -585,11 +585,11 @@ laravel new my-app --using=example/starter-kit
 namespace App\Models;
 
 use Illuminate\Contracts\Auth\MustVerifyEmail;
-// ...
+// ……
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    // ...
+    // ……
 }
 ```
 

@@ -272,7 +272,7 @@ public function headers(): Headers
         'retry_after' => 60,
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -298,7 +298,7 @@ MAIL_MAILER=failover
         'retry_after' => 60,
     ],
 
-    // ...
+    // ……
 ],
 ```
 
@@ -390,7 +390,7 @@ return new Envelope(
 
 ```php
 /**
- * Get the message content definition.
+ * 获取消息内容定义
  */
 public function content(): Content
 {
@@ -454,14 +454,14 @@ class OrderShipped extends Mailable
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * 创建新的消息实例
      */
     public function __construct(
         public Order $order,
     ) {}
 
     /**
-     * Get the message content definition.
+     * 获取消息内容定义
      */
     public function content(): Content
     {
@@ -501,14 +501,14 @@ class OrderShipped extends Mailable
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * 创建新的消息实例
      */
     public function __construct(
         protected Order $order,
     ) {}
 
     /**
-     * Get the message content definition.
+     * 获取消息内容定义
      */
     public function content(): Content
     {
@@ -577,7 +577,7 @@ public function attachments(): array
 
 ```php
 /**
- * Get the attachments for the message.
+ * 获取消息的附件
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -593,7 +593,7 @@ public function attachments(): array
 
 ```php
 /**
- * Get the attachments for the message.
+ * 获取消息的附件
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -611,7 +611,7 @@ public function attachments(): array
 
 ```php
 /**
- * Get the attachments for the message.
+ * 获取消息的附件
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -632,7 +632,7 @@ public function attachments(): array
 
 ```php
 /**
- * Get the attachments for the message.
+ * 获取消息的附件
  *
  * @return array<int, \Illuminate\Mail\Mailables\Attachment>
  */
@@ -812,7 +812,7 @@ public function envelope(): Envelope
         subject: 'Order Shipped',
         using: [
             function (Email $message) {
-                // ...
+                // ……
             },
         ]
     );
@@ -1057,7 +1057,7 @@ use Illuminate\Queue\Attributes\Queue;
 #[Queue('emails')]
 class OrderShipped extends Mailable
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1071,7 +1071,7 @@ use Illuminate\Contracts\Queue\ShouldQueue;
 
 class OrderShipped extends Mailable implements ShouldQueue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1105,7 +1105,7 @@ class OrderShipped extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
     /**
-     * Create a new message instance.
+     * 创建新的消息实例
      */
     public function __construct()
     {
@@ -1137,11 +1137,11 @@ class OrderDelayed extends Mailable implements ShouldQueue
     use SerializesModels;
 
     /**
-     * Handle a queued email's failure.
+     * 处理队列化电子邮件的失败
      */
     public function failed(Throwable $exception): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -1307,9 +1307,9 @@ use Illuminate\Support\Facades\Mail;
 test('orders can be shipped', function () {
     Mail::fake();
 
-    // Perform order shipping...
+    // 执行订单发货
 
-    // Assert that no mailables were sent...
+    // 断言未发送任何 mailable
     Mail::assertNothingSent();
 
     // Assert that a mailable was sent...
@@ -1353,9 +1353,9 @@ class ExampleTest extends TestCase
     {
         Mail::fake();
 
-        // Perform order shipping...
+        // 执行订单发货
 
-        // Assert that no mailables were sent...
+        // 断言未发送任何 mailable
         Mail::assertNothingSent();
 
         // Assert that a mailable was sent...
@@ -1514,7 +1514,7 @@ class LogMessage
      */
     public function handle(MessageSending $event): void
     {
-        // ...
+        // ……
     }
 }
 ```
@@ -1538,7 +1538,7 @@ use Symfony\Component\Mime\MessageConverter;
 class MailchimpTransport extends AbstractTransport
 {
     /**
-     * Create a new Mailchimp transport instance.
+     * 创建新的 Mailchimp 传输实例
      */
     public function __construct(
         protected ApiClient $client,
@@ -1564,7 +1564,7 @@ class MailchimpTransport extends AbstractTransport
     }
 
     /**
-     * Get the string representation of the transport.
+     * 获取传输的字符串表示
      */
     public function __toString(): string
     {
@@ -1581,7 +1581,7 @@ use Illuminate\Support\Facades\Mail;
 use MailchimpTransactional\ApiClient;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -1601,7 +1601,7 @@ public function boot(): void
 'mailchimp' => [
     'transport' => 'mailchimp',
     'key' => env('MAILCHIMP_API_KEY'),
-    // ...
+    // ……
 ],
 ```
 
@@ -1630,7 +1630,7 @@ use Symfony\Component\Mailer\Bridge\Brevo\Transport\BrevoTransportFactory;
 use Symfony\Component\Mailer\Transport\Dsn;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -1651,6 +1651,6 @@ public function boot(): void
 ```php
 'brevo' => [
     'transport' => 'brevo',
-    // ...
+    // ……
 ],
 ```

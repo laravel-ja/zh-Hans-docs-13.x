@@ -37,12 +37,12 @@ use Illuminate\Support\Str;
 class UserFactory extends Factory
 {
     /**
-     * The current password being used by the factory.
+     * 工厂当前使用的密码
      */
     protected static ?string $password;
 
     /**
-     * Define the model's default state.
+     * 定义模型的默认状态
      *
      * @return array<string, mixed>
      */
@@ -58,7 +58,7 @@ class UserFactory extends Factory
     }
 
     /**
-     * Indicate that the model's email address should be unverified.
+     * 表示模型的电子邮件地址应未验证
      */
     public function unverified(): static
     {
@@ -104,7 +104,7 @@ use Database\Factories\Administration\FlightFactory;
 #[UseFactory(FlightFactory::class)]
 class Flight extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -132,7 +132,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 #[UseModel(Flight::class)]
 class FlightFactory extends Factory
 {
-    // ...
+    // ……
 }
 ```
 
@@ -189,13 +189,13 @@ class UserFactory extends Factory
     public function configure(): static
     {
         return $this->afterMaking(function (User $user) {
-            // ...
+            // ……
         })->afterCreating(function (User $user) {
-            // ...
+            // ……
         });
     }
 
-    // ...
+    // ……
 }
 ```
 
@@ -206,7 +206,7 @@ use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
- * Indicate that the user is suspended.
+ * 表示用户已被暂停
  */
 public function suspended(): Factory
 {
@@ -215,9 +215,9 @@ public function suspended(): Factory
             'account_status' => 'suspended',
         ];
     })->afterMaking(function (User $user) {
-        // ...
+        // ……
     })->afterCreating(function (User $user) {
-        // ...
+        // ……
     });
 }
 ```
@@ -634,7 +634,7 @@ public function definition(): array
 
 ```php
 /**
- * Define the model's default state.
+ * 定义模型的默认状态
  *
  * @return array<string, mixed>
  */

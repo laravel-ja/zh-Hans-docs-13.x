@@ -98,7 +98,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Hidden(['password'])]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -119,7 +119,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Visible(['first_name', 'last_name'])]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -166,7 +166,7 @@ use Illuminate\Database\Eloquent\Model;
 class User extends Model
 {
     /**
-     * Determine if the user is an administrator.
+     * 判断用户是否为管理员
      */
     protected function isAdmin(): Attribute
     {
@@ -190,7 +190,7 @@ use Illuminate\Database\Eloquent\Model;
 #[Appends(['is_admin'])]
 class User extends Model
 {
-    // ...
+    // ……
 }
 ```
 
@@ -225,7 +225,7 @@ return $user->withoutAppends()->toArray();
 
 ```php
 /**
- * Prepare a date for array / JSON serialization.
+ * 为数组 / JSON 序列化准备日期
  */
 protected function serializeDate(DateTimeInterface $date): string
 {

@@ -52,7 +52,7 @@ use App\Models\User;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -69,7 +69,7 @@ use App\Policies\PostPolicy;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -95,7 +95,7 @@ use Illuminate\Support\Facades\Gate;
 class PostController extends Controller
 {
     /**
-     * Update the given post.
+     * 更新给定的文章
      */
     public function update(Request $request, Post $post): RedirectResponse
     {
@@ -193,7 +193,7 @@ Gate::define('edit-settings', function (User $user) {
 $response = Gate::inspect('edit-settings');
 
 if ($response->allowed()) {
-    // The action is authorized...
+    // 该操作已获授权
 } else {
     echo $response->message();
 }
@@ -335,7 +335,7 @@ use App\Policies\OrderPolicy;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -382,7 +382,7 @@ use App\Models\User;
 class PostPolicy
 {
     /**
-     * Determine if the given post can be updated by the user.
+     * 确定给定文章是否可由用户更新
      */
     public function update(User $user, Post $post): bool
     {
@@ -409,7 +409,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Determine if the given post can be updated by the user.
+ * 确定给定文章是否可由用户更新
  */
 public function update(User $user, Post $post): Response
 {
@@ -427,7 +427,7 @@ use Illuminate\Support\Facades\Gate;
 $response = Gate::inspect('update', $post);
 
 if ($response->allowed()) {
-    // The action is authorized...
+    // 该操作已获授权
 } else {
     echo $response->message();
 }
@@ -452,7 +452,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Determine if the given post can be updated by the user.
+ * 确定给定文章是否可由用户更新
  */
 public function update(User $user, Post $post): Response
 {
@@ -470,7 +470,7 @@ use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
 /**
- * Determine if the given post can be updated by the user.
+ * 确定给定文章是否可由用户更新
  */
 public function update(User $user, Post $post): Response
 {
@@ -511,7 +511,7 @@ use App\Models\User;
 class PostPolicy
 {
     /**
-     * Determine if the given post can be updated by the user.
+     * 确定给定文章是否可由用户更新
      */
     public function update(?User $user, Post $post): bool
     {
@@ -566,7 +566,7 @@ use Illuminate\Http\Request;
 class PostController extends Controller
 {
     /**
-     * Update the given post.
+     * 更新给定的文章
      */
     public function update(Request $request, Post $post): RedirectResponse
     {
@@ -635,7 +635,7 @@ use Illuminate\Support\Facades\Gate;
 class PostController extends Controller
 {
     /**
-     * Update the given blog post.
+     * 更新给定的博客文章
      *
      * @throws \Illuminate\Auth\Access\AuthorizationException
      */
@@ -643,7 +643,7 @@ class PostController extends Controller
     {
         Gate::authorize('update', $post);
 
-        // The current user can update the blog post...
+        // 当前用户可以更新该博客文章
 
         return redirect('/posts');
     }
@@ -662,7 +662,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 /**
- * Create a new blog post.
+ * 创建新的博客文章
  *
  * @throws \Illuminate\Auth\Access\AuthorizationException
  */
@@ -670,7 +670,7 @@ public function create(Request $request): RedirectResponse
 {
     Gate::authorize('create', Post::class);
 
-    // The current user can create blog posts...
+    // 当前用户可以创建博客文章
 
     return redirect('/posts');
 }
@@ -745,7 +745,7 @@ Route::post('/post', function () {
 @elsecan('create', App\Models\Post::class)
     <!-- The current user can create new posts... -->
 @else
-    <!-- ... -->
+    <!-- …… -->
 @endcan
 
 @cannot('update', $post)
@@ -820,7 +820,7 @@ public function update(Request $request, Post $post): RedirectResponse
 {
     Gate::authorize('update', [$post, $request->category]);
 
-    // The current user can update the blog post...
+    // 当前用户可以更新该博客文章
 
     return redirect('/posts');
 }
@@ -844,10 +844,10 @@ use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
 {
-    // ...
+    // ……
 
     /**
-     * Define the props that are shared by default.
+     * 定义默认共享的 props
      *
      * @return array<string, mixed>
      */

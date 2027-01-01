@@ -166,7 +166,7 @@ BROADCAST_CONNECTION=pusher
 
 ```php
 'options' => [
-    // ...
+    // ……
     'encryption_master_key_base64' => env('PUSHER_ENCRYPTION_MASTER_KEY'),
 ],
 ```
@@ -707,7 +707,7 @@ public function broadcastOn(): array
 {
     return [
         new PrivateChannel('orders.'.$this->order->id),
-        // ...
+        // ……
     ];
 }
 ```
@@ -800,14 +800,14 @@ class ServerCreated implements ShouldBroadcast
     use SerializesModels;
 
     /**
-     * Create a new event instance.
+     * 创建一个新的事件实例
      */
     public function __construct(
         public User $user,
     ) {}
 
     /**
-     * Get the channels the event should broadcast on.
+     * 获取事件应广播到的频道
      *
      * @return array<int, \Illuminate\Broadcasting\Channel>
      */
@@ -841,7 +841,7 @@ public function broadcastAs(): string
 
 ```js
 .listen('.server.created', function (e) {
-    // ...
+    // ……
 });
 ```
 
@@ -887,7 +887,7 @@ use Illuminate\Queue\Attributes\Queue;
 #[Queue('default')]
 class ServerCreated implements ShouldBroadcast
 {
-    // ...
+    // ……
 }
 ```
 
@@ -895,7 +895,7 @@ class ServerCreated implements ShouldBroadcast
 
 ```php
 /**
- * The name of the queue on which to place the broadcasting job.
+ * 用于放置广播任务的队列名称
  */
 public function broadcastQueue(): string
 {
@@ -916,7 +916,7 @@ use Illuminate\Contracts\Broadcasting\ShouldBroadcastNow;
 
 class OrderShipmentStatusUpdated implements ShouldBroadcastNow
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1022,7 +1022,7 @@ Broadcast::channel('orders.{order}', function (User $user, Order $order) {
 
 ```php
 Broadcast::channel('channel', function () {
-    // ...
+    // ……
 }, ['guards' => ['web', 'admin']]);
 ```
 
@@ -1056,12 +1056,12 @@ use App\Models\User;
 class OrderChannel
 {
     /**
-     * Create a new channel instance.
+     * 创建一个新的频道实例
      */
     public function __construct() {}
 
     /**
-     * Authenticate the user's access to the channel.
+     * 认证用户对频道的访问权限
      */
     public function join(User $user, Order $order): array|bool
     {
@@ -1151,7 +1151,7 @@ class OrderShipmentStatusUpdated implements ShouldBroadcast
     use InteractsWithBroadcasting;
 
     /**
-     * Create a new event instance.
+     * 创建一个新的事件实例
      */
     public function __construct()
     {
@@ -1236,7 +1236,7 @@ use Illuminate\Contracts\Broadcasting\ShouldRescue;
 
 class ServerCreated implements ShouldBroadcast, ShouldRescue
 {
-    // ...
+    // ……
 }
 ```
 
@@ -1259,9 +1259,9 @@ Echo.channel(`orders.${this.order.id}`)
 
 ```js
 Echo.private(`orders.${this.order.id}`)
-    .listen(/* ... */)
-    .listen(/* ... */)
-    .listen(/* ... */);
+    .listen(/* …… */)
+    .listen(/* …… */)
+    .listen(/* …… */);
 ```
 
 <a name="stop-listening-for-events"></a>
@@ -1296,7 +1296,7 @@ Echo.leave(`orders.${this.order.id}`);
 ```js
 window.Echo = new Echo({
     broadcaster: 'pusher',
-    // ...
+    // ……
     namespace: 'App.Other.Namespace'
 });
 ```
@@ -1306,7 +1306,7 @@ window.Echo = new Echo({
 ```js
 Echo.channel('orders')
     .listen('.Namespace\\Event\\Class', (e) => {
-        // ...
+        // ……
     });
 ```
 
@@ -1400,10 +1400,10 @@ const { leaveChannel, leave, stopListening, listen } = useEcho(
     },
 );
 
-// Stop listening without leaving channel...
+// 停止监听但不离开频道
 stopListening();
 
-// Start listening again...
+// 再次开始监听
 listen();
 
 // Leave channel...
@@ -1425,10 +1425,10 @@ const { leaveChannel, leave, stopListening, listen } = useEcho(
     },
 );
 
-// Stop listening without leaving channel...
+// 停止监听但不离开频道
 stopListening();
 
-// Start listening again...
+// 再次开始监听
 listen();
 
 // Leave channel...
@@ -1451,10 +1451,10 @@ const { leaveChannel, leave, stopListening, listen } = useEcho(
     },
 );
 
-// Stop listening without leaving channel...
+// 停止监听但不离开频道
 stopListening();
 
-// Start listening again...
+// 再次开始监听
 listen();
 
 // Leave channel...
@@ -1647,7 +1647,7 @@ Broadcast::channel('chat.{roomId}', function (User $user, int $roomId) {
 ```js
 Echo.join(`chat.${roomId}`)
     .here((users) => {
-        // ...
+        // ……
     })
     .joining((user) => {
         console.log(user.name);
@@ -1693,11 +1693,11 @@ broadcast(new NewMessage($message))->toOthers();
 
 ```js
 Echo.join(`chat.${roomId}`)
-    .here(/* ... */)
-    .joining(/* ... */)
-    .leaving(/* ... */)
+    .here(/* …… */)
+    .joining(/* …… */)
+    .leaving(/* …… */)
     .listen('NewMessage', (e) => {
-        // ...
+        // ……
     });
 ```
 
@@ -1779,7 +1779,7 @@ class Post extends Model
     }
 
     /**
-     * Get the channels that model events should broadcast on.
+     * 获取模型事件应广播到的频道
      *
      * @return array<int, \Illuminate\Broadcasting\Channel|\Illuminate\Database\Eloquent\Model>
      */
@@ -1902,7 +1902,7 @@ public function broadcastAs(string $event): string|null
 }
 
 /**
- * Get the data to broadcast for the model.
+ * 获取要为模型广播的数据
  *
  * @return array<string, mixed>
  */

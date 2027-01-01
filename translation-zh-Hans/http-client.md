@@ -227,10 +227,10 @@ $response = Http::withHeaders([
 
 ```php
 // Basic authentication...
-$response = Http::withBasicAuth('taylor@laravel.com', 'secret')->post(/* ... */);
+$response = Http::withBasicAuth('taylor@laravel.com', 'secret')->post(/* …… */);
 
 // Digest authentication...
-$response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* ... */);
+$response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* …… */);
 ```
 
 <a name="bearer-tokens"></a>
@@ -239,7 +239,7 @@ $response = Http::withDigestAuth('taylor@laravel.com', 'secret')->post(/* ... */
 如果你希望快速向请求的 `Authorization` 标头添加 Bearer 令牌，可以使用 `withToken` 方法：
 
 ```php
-$response = Http::withToken('token')->post(/* ... */);
+$response = Http::withToken('token')->post(/* …… */);
 ```
 
 <a name="timeout"></a>
@@ -248,7 +248,7 @@ $response = Http::withToken('token')->post(/* ... */);
 `timeout` 方法可用于指定等待响应的最大秒数。默认情况下，HTTP 客户端在 30 秒后超时：
 
 ```php
-$response = Http::timeout(3)->get(/* ... */);
+$response = Http::timeout(3)->get(/* …… */);
 ```
 
 如果超过指定的超时时间，将抛出 `Illuminate\Http\Client\ConnectionException` 实例。
@@ -256,7 +256,7 @@ $response = Http::timeout(3)->get(/* ... */);
 你可以使用 `connectTimeout` 方法指定尝试连接到服务器时等待的最大秒数。默认值为 10 秒：
 
 ```php
-$response = Http::connectTimeout(3)->get(/* ... */);
+$response = Http::connectTimeout(3)->get(/* …… */);
 ```
 
 <a name="retries"></a>
@@ -265,7 +265,7 @@ $response = Http::connectTimeout(3)->get(/* ... */);
 如果你希望 HTTP 客户端在发生客户端或服务器错误时自动重试请求，可以使用 `retry` 方法。`retry` 方法接受请求应尝试的最大次数以及 Laravel 在两次尝试之间应等待的毫秒数：
 
 ```php
-$response = Http::retry(3, 100)->post(/* ... */);
+$response = Http::retry(3, 100)->post(/* …… */);
 ```
 
 如果你希望手动计算两次尝试之间休眠的毫秒数，可以将闭包作为第二个参数传递给 `retry` 方法：
@@ -275,13 +275,13 @@ use Exception;
 
 $response = Http::retry(3, function (int $attempt, Exception $exception) {
     return $attempt * 100;
-})->post(/* ... */);
+})->post(/* …… */);
 ```
 
 为方便起见，你也可以将一个数组作为第一个参数传递给 `retry` 方法。该数组将用于确定后续尝试之间休眠的毫秒数：
 
 ```php
-$response = Http::retry([100, 200])->post(/* ... */);
+$response = Http::retry([100, 200])->post(/* …… */);
 ```
 
 如有需要，你可以将第三个参数传递给 `retry` 方法。第三个参数应是一个可调用对象，用于确定是否实际尝试重试。例如，你可能希望仅当初始请求遇到 `ConnectionException` 时才重试该请求：
@@ -293,7 +293,7 @@ use Throwable;
 
 $response = Http::retry(3, 100, function (Throwable $exception, PendingRequest $request) {
     return $exception instanceof ConnectionException;
-})->post(/* ... */);
+})->post(/* …… */);
 ```
 
 如果一次请求尝试失败，你可能希望在新一次尝试之前更改请求。你可以通过修改传递给 `retry` 方法的可调用对象所接收的请求参数来实现这一点。例如，如果第一次尝试返回了认证错误，你可能希望使用新的授权令牌重试请求：
@@ -311,13 +311,13 @@ $response = Http::withToken($this->getToken())->retry(2, 0, function (Throwable 
     $request->withToken($this->getNewToken());
 
     return true;
-})->post(/* ... */);
+})->post(/* …… */);
 ```
 
 如果所有请求都失败，将抛出 `Illuminate\Http\Client\RequestException` 实例。如果你希望禁用此行为，可以提供值为 `false` 的 `throw` 参数。禁用后，在尝试完所有重试之后，将返回客户端收到的最后一个响应：
 
 ```php
-$response = Http::retry(3, 100, throw: false)->post(/* ... */);
+$response = Http::retry(3, 100, throw: false)->post(/* …… */);
 ```
 
 > [!WARNING]
@@ -353,7 +353,7 @@ $response->onError(callable $callback);
 ```php
 use Illuminate\Http\Client\Response;
 
-$response = Http::post(/* ... */);
+$response = Http::post(/* …… */);
 
 // Throw an exception if a client or server error occurred...
 $response->throw();
@@ -390,7 +390,7 @@ return $response['user']['id'];
 如果未发生错误，`throw` 方法会返回响应实例，允许你在 `throw` 方法之后链式调用其他操作：
 
 ```php
-return Http::post(/* ... */)->throw()->json();
+return Http::post(/* …… */)->throw()->json();
 ```
 
 如果你希望在抛出异常之前执行一些额外逻辑，可以将闭包传递给 `throw` 方法。闭包调用后会自动抛出异常，因此无需在闭包内部重新抛出该异常：
@@ -399,8 +399,8 @@ return Http::post(/* ... */)->throw()->json();
 use Illuminate\Http\Client\Response;
 use Illuminate\Http\Client\RequestException;
 
-return Http::post(/* ... */)->throw(function (Response $response, RequestException $e) {
-    // ...
+return Http::post(/* …… */)->throw(function (Response $response, RequestException $e) {
+    // ……
 })->json();
 ```
 
@@ -421,7 +421,7 @@ use Illuminate\Http\Client\RequestException;
 或者，你可以使用 `truncateExceptionsAt` 方法按请求自定义异常截断行为：
 
 ```php
-return Http::truncateExceptionsAt(240)->post(/* ... */);
+return Http::truncateExceptionsAt(240)->post(/* …… */);
 ```
 
 <a name="guzzle-middleware"></a>
@@ -450,7 +450,7 @@ $response = Http::withResponseMiddleware(
     function (ResponseInterface $response) {
         $header = $response->getHeader('X-Example');
 
-        // ...
+        // ……
 
         return $response;
     }
@@ -494,7 +494,7 @@ $response = Http::withOptions([
 use Illuminate\Support\Facades\Http;
 
 /**
- * Bootstrap any application services.
+ * 引导任何应用程序服务
  */
 public function boot(): void
 {
@@ -548,7 +548,7 @@ return $responses['first']->ok();
 
 ```php
 $responses = Http::pool(fn (Pool $pool) => [
-    // ...
+    // ……
 ], concurrency: 5);
 ```
 
@@ -601,15 +601,15 @@ $responses = Http::batch(fn (Batch $batch) => [
     $batch->get('http://localhost/second'),
     $batch->get('http://localhost/third'),
 ])->before(function (Batch $batch) {
-    // The batch has been created but no requests have been initialized...
+    // 批次已创建，但尚未初始化任何请求
 })->progress(function (Batch $batch, int|string $key, Response $response) {
-    // An individual request has completed successfully...
+    // 单个请求已成功完成
 })->then(function (Batch $batch, array $results) {
     // All requests completed successfully...
 })->catch(function (Batch $batch, int|string $key, Response|RequestException|ConnectionException $response) {
     // Batch request failure detected...
 })->finally(function (Batch $batch, array $results) {
-    // The batch has finished executing...
+    // 批次已完成执行
 })->send();
 ```
 
@@ -629,7 +629,7 @@ $responses = Http::batch(fn (Batch $batch) => [
 
 ```php
 $responses = Http::batch(fn (Batch $batch) => [
-    // ...
+    // ……
 ])->concurrency(5)->send();
 ```
 
@@ -651,7 +651,7 @@ $batch->failedRequests;
 // The number of requests that have been processed thus far...
 $batch->processedRequests();
 
-// Indicates if the batch has finished executing...
+// 指示批次是否已完成执行
 $batch->finished();
 
 // Indicates if the batch has request failures...
@@ -671,7 +671,7 @@ $responses = Http::batch(fn (Batch $batch) => [
     $batch->get('http://localhost/second'),
     $batch->get('http://localhost/third'),
 ])->then(function (Batch $batch, array $results) {
-    // All requests completed successfully...
+    // 所有请求均已成功完成
 })->defer();
 ```
 
@@ -717,7 +717,7 @@ use Illuminate\Support\Facades\Http;
 
 Http::fake();
 
-$response = Http::post(/* ... */);
+$response = Http::post(/* …… */);
 ```
 
 <a name="faking-specific-urls"></a>
@@ -739,7 +739,7 @@ Http::fake([
 
 ```php
 Http::fake([
-    // Stub a JSON response for GitHub endpoints...
+    // 为 GitHub 端点提供 JSON 响应存根
     'github.com/*' => Http::response(['foo' => 'bar'], 200, ['Headers']),
 
     // Stub a string response for all other endpoints...
@@ -787,7 +787,7 @@ $this->mock(GithubService::class)
 
 ```php
 Http::fake([
-    // Stub a series of responses for GitHub endpoints...
+    // 为 GitHub 端点提供一系列响应存根
     'github.com/*' => Http::sequence()
         ->push('Hello World', 200)
         ->push(['foo' => 'bar'], 200)
@@ -799,7 +799,7 @@ Http::fake([
 
 ```php
 Http::fake([
-    // Stub a series of responses for GitHub endpoints...
+    // 为 GitHub 端点提供一系列响应存根
     'github.com/*' => Http::sequence()
         ->push('Hello World', 200)
         ->push(['foo' => 'bar'], 200)
@@ -946,7 +946,7 @@ Http::fake([
 // An "ok" response is returned...
 Http::get('https://github.com/laravel/framework');
 
-// An exception is thrown...
+// 抛出异常
 Http::get('https://laravel.com');
 ```
 
@@ -964,7 +964,7 @@ Http::allowStrayRequests([
 // This request is executed...
 Http::get('http://127.0.0.1:5000/generate');
 
-// An exception is thrown...
+// 抛出异常
 Http::get('https://laravel.com');
 ```
 
